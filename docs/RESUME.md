@@ -1,0 +1,119 @@
+# Resume here (paused 2026-11-18 for the move to a Linux computer)
+
+A fresh session on the new computer reads this first, then CLAUDE.md. Nothing below is a secret; local files that hold
+secrets or private data are named in "Linux notes", never quoted.
+
+## Where things stand
+- Branch `app-expansion` (never commit to `master`; push only `app-expansion`, and only with the owner's OK).
+- App version 1.73.1. Last pushed commit before this file: `b6467a1` ("Question bank 1.3: blind solve of 91 changed").
+- Work tree at pause: clean except `docs/reviews/2026-11-17-legends-walk/` (partial screenshots of a stopped walk,
+  committed with this file, see item 5).
+- Nothing was running at pause: the agent dev server (port 3001) and every helper agent were stopped.
+
+## Open items, in order (each with its exact next step)
+
+### 1. The pre-made question bank (Security+), plan `docs/plans/2026-11-16-exam-format-questions.md` "Phase B"
+Status per objective (card counts in brackets; 10 questions per card):
+- **1.1 (12)**: shipped (120 questions, every pass + oversight). `public/careers/security-plus-sy0-701/bank/`.
+- **1.2 (36)**: shipped (360 questions, every pass + oversight stamp on all 360). Manifest rev 3, 480 questions in all.
+- **1.3 (21)**: 210 written in `dev/careers/sources/security-plus-sy0-701/bank/1-3.json`. Done on the current text:
+  p2 blind solve on all 210 (every answer matched); p1 + p3 on 207. NOT done: p1 + p3 on the 3 rewritten last
+  (`i1-3-c5ebe818.9`, `i1-3-e75812c9.6`, `i1-3-32194154.8`), **pass 4 (fact check) on all 210** (its reviewer was
+  stopped before stamping anything), **p2b** (second blind solver) on the BEST questions changed since the first
+  p2b, then oversight. The stamps file is the truth, not this list. Logs: `docs/reviews/bank-1-3-review-a.md`, `-review-b.md`, `-fixes.md`, `-round2.md`.
+  Next step: list what each question still lacks (`node dev/careers/build-bank.mjs security-plus-sy0-701 --allow-short`
+  prints a C21 line per missing stamp), then run the missing passes exactly as 1.2 did (logs `bank-1-2-*.md`).
+- **Not started (27 objectives)**: 1.4 (47), 2.1 (22), 2.2 (33), 2.3 (29), 2.4 (52), 2.5 (20), 3.1 (35), 3.2 (34),
+  3.3 (30), 3.4 (32), 4.1 (42), 4.2 (13), 4.3 (39), 4.4 (23), 4.5 (35), 4.6 (43), 4.7 (25), 4.8 (21), 4.9 (13),
+  5.1 (36), 5.2 (40), 5.3 (20), 5.4 (25), 5.5 (22), 5.6 (22).
+- How one objective is made (the process that worked): two writers in parallel on halves of the cards, each into its
+  own scratchpad file and a private `--src` copy (never two editors on one bank file); merge; one blind solver on all
+  (key-free copy; `p2`); a second blind solver on BEST/MOST (`p2b`); two reviewers doing pass 1 + pass 3 together on
+  halves WITHOUT editing (they list fixes); one writer applies every fix plus sweeps; re-review only what changed;
+  pass 4 fact check against primary sources; send to oversight; after its stamp, ship by building from a `--src`
+  copy that holds only the fully stamped objectives (`node dev/careers/build-bank.mjs security-plus-sy0-701
+  --allow-short --src <copy>`), commit the bank and `docs/reviews/bank-d1.jsonl`, bump the version.
+- Briefs the agents used (they lived in the session scratchpad, which does not move): their content is summed up in
+  the plan's Phase B and these review logs; rewrite them from `docs/reviews/bank-pilot-1-1-*.md` and the 1.2 logs.
+  The writer rules that matter most: every scenario names a role; exactly one defensible answer; CONTESTED (any
+  reputable source placing it differently = rewrite or drop); no absolute a source contradicts; wrong options are
+  real neighboring terms; an option naming a course card carries its id (check C16); no scene reused across the whole
+  bank; the key never the odd one out by form.
+- Tools: `dev/careers/build-bank.mjs`, `bankBuild.mjs`, `bank-stamp.mjs` (`p1 p2 p2b p3 p4 oversight`, `miss` records
+  a blind-solve mismatch and blocks the question until rewritten, `relink` fixes item links only and carries p1..p4,
+  never oversight). Short-card reasons: `bank/short.json`.
+
+### 2. Exam-format plan steps 1b to 1d (same plan, table "Step | Ships | Tests")
+- **1b** (next build step): show bank questions in the app (`kit/ExamQuestion.jsx`, `kit/ExamExplanation.jsx`,
+  QuizRunner delegation, bank picker and pick state, lessons, Weak spots, checkpoints, acronym recall, Report, the
+  one-time notice, classic fallback, no-key gates). Oversight's added rule: an option's `item` may point at a card on
+  an island the learner has not opened; no picker, explanation or "learn this term" link may open such a card.
+- **1c**: course fights (`exam/courseFight.js`, `legends/bossOdds.js`, NodeRun branches, attacks, the free question,
+  hint scroll, Legendary).
+- **1d**: live AI generation (`examGen.js`, `examLive.js`). Before it, ask oversight for an API-key allowance: about
+  130 of 150 allowed calls on the owner's key were already used.
+- Then steps 2 (task items kinds 1, 3, 4, 6, 8 first; scope item 4 says 1, 2, 3, 6, 8; settle it from the plan),
+  3 (the timed 90-question **mock exam**), 4 (task kinds 2, 5, 7).
+
+### 3. Legends is "overwhelming and hard to use" (the owner, 2026-11-15, still open)
+Oversight's instruction (2026-11-17): do not wait for the owner to name a screen. Run fresh angle agents that have not
+seen the code (a first-time user and a returning user), each walking every Legends screen in the running app at
+desktop and phone width with screenshots; an independent judge ranks screens worst to best; fix the worst first;
+walk again; report before and after. If the owner names a screen, it goes first. Status: the two walks were STARTED
+and STOPPED for the move; partial screenshots are in `docs/reviews/2026-11-17-legends-walk/` (no written findings).
+Next step: run both walks again from the start.
+
+### 4. Other owner asks still open (from this session's work log)
+- "Where are the memory hook buttons?" and "add features to make it easy to learn" (the owner, 2026-11-15): plan
+  `docs/plans/2026-11-15-owner-fixes.md` item 9 (Learn it + Memory hook on every lesson card, before the quiz) and
+  item 10 (an independent reviewer judges "easy to understand"). The checkboxes in that plan were never ticked; some
+  items are done (course mode and deck default, start choice, no course in a language mode). Next step: verify each
+  item in the running app and tick or finish it; fold item 10 into the Legends walk (item 3).
+- The ~855 course cards in the owner's Security+ Anki deck: keep, remove or leave? Waits on the owner; never delete
+  without a yes.
+- `docs/plans/2026-11-15-course-followups.md`: items 2, 3, 4, 6, 9 to 16 unchecked (grading error causes, 30 s
+  grading timeout, voice idle cap, no-key course start, quit mid-fight resume, ...).
+- Named by oversight at pause, details not found by this session (ask oversight or search the reviews): the
+  provider row's source link and its "not verified" label (model plan card, `docs/plans/2026-11-15-model-plan-
+  settings.md`); 3 imprecise course cards (see `docs/plans/2026-11-15-card-full-check.md` and
+  `docs/reviews/2026-11-15-full-check-*.md`).
+- Earlier leftovers: card correction pass for cards flagged in the full checks; the Spanish label of the ChatGPT
+  provider; the study guide's Restore gap (a deleted chapter is only restored by "Restore"); a toast covering
+  Continue on phones (minor).
+- Unverified sources noted by reviewers: Spitzner's 2003 honeytoken article (did not load), NIST SP 800-63-4 (63-3 and
+  63B were read).
+
+## Standing rules (full text in CLAUDE.md; these are the ones this work leans on)
+- The owner's rules in CLAUDE.md, especially: QA triple check on every change (tests, the real app at desktop and
+  phone, an independent review); bump `package.json` version on every behavior change; no em dashes in user text;
+  four locales; never the owner's own examples in code, tests or content; course content in our own words.
+- Question bank: four passes (p1 accuracy and CONTESTED, p2 blind solve, p2b second solver for BEST/MOST, p3 clarity
+  and format, p4 fact check against primary sources) plus the oversight stamp; any blind-solve mismatch means a
+  rewrite (`miss`); short cards need a recorded reason.
+- The copy rule: never copy, paraphrase or reconstruct any practice question, course text or outline wording; the
+  build refuses long overlaps with the outline and bans third-party names.
+- At most 3 helper agents at a time. Agents never touch port 3000 (the owner's app) and use port 3001.
+- Browser automation only with Playwright's bundled Chromium, muted; never the installed Chrome or Edge.
+- Git: no AI attribution anywhere; never push `master`; push `app-expansion` only with the owner's OK.
+
+## Prompt to paste into the new session
+> Read docs/RESUME.md and CLAUDE.md, then resume. Start with item 1 (finish objective 1.3 of the question bank: list
+> what each question still lacks, run the missing passes, send it to oversight), and run item 3 (the Legends walks)
+> alongside it, at most 3 helper agents. Push to app-expansion only after I say so.
+
+## Linux notes
+- Paths: every `C:\...` and `C:/Users/User/...` path in briefs and old logs is Windows only. The session scratchpad
+  does not move. Project paths are relative; use the repo root.
+- Windows-only scripts (not needed for the bank or tests): `scripts/*.ps1`, `launch-ebiki.vbs`, `scripts/splash.hta`,
+  `Install Ebiki.bat`; on Linux the launcher is `scripts/launch.sh`. `scripts/anki-toast-behind.ps1` is skipped.
+- A stray file named `nul` once appeared from a Windows redirect; on Linux use `/dev/null`.
+- Anki on Linux: data under `~/.local/share/Anki2` (or `$XDG_DATA_HOME`); AnkiConnect is the same add-on.
+- Never point automation at an installed Chrome; Playwright's bundled Chromium needs `npx playwright install chromium`.
+- Tests: `npx vitest run` (the bank: `npx vitest run src/features/legends/exam dev/careers`). Build: `npx vite build`.
+  Bank: `node dev/careers/build-bank.mjs security-plus-sy0-701 --preview --allow-short`. Course: `node
+  dev/careers/build-career.mjs security-plus-sy0-701`. Agent dev server: `npm run dev:agent` (port 3001).
+- Gitignored local files to copy by hand (contents never in git): `dev/careers/sources/security-plus-sy0-701/
+  outline.md`, `.../acronyms.txt`, `dev/careers/private/forbidden-phrases.json`, `keys.json`, `.env` (and `.env.bak`),
+  `chatgpt-auth.json` if used, `config.json`, `modes/`, `decks/`, `chats/`, `discover/`, `features/`, `players/`,
+  `datadir.json`, `launchmode.json`, `player.json`, `logs/`, `dev/raid-history/` (can be regenerated).
+- The other Ebiki session (ebiki-ai-flashcards-97) was idle; this session knows of no work of its own to carry over.
