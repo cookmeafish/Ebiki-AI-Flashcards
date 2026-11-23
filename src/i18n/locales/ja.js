@@ -1568,6 +1568,7 @@ export default {
   lg_briefingInPractice: "実際には:",
   lg_continueNext: "次はこれ",
   lg_showOnMap: "マップで見る",
+  lg_nextStep: "次へ：{title}",
   speech_local: "このコンピューター上（無料、初回のみ約 80 MB をダウンロード）",
   vm_cantHear: "何も聞こえません。マイクがオンで、ミュートされておらず、Ebiki に許可されているか確認してください。",
   vm_downloading: "無料の音声認識を準備中（初回のみ）: {p}%",

@@ -1627,6 +1627,7 @@ export default {
   lg_briefingInPractice: "In practice:",
   lg_continueNext: "Up next",
   lg_showOnMap: "Show on map",
+  lg_nextStep: "Next: {title}",
   speech_local: "On this computer (free, downloads about 80 MB once)",
   vm_cantHear: "I can't hear anything. Check that your microphone is on, not muted, and allowed for Ebiki.",
   vm_downloading: "Getting free speech recognition ready (first time only): {p}%",

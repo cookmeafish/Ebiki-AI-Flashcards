@@ -15,7 +15,7 @@ import { recordPractice } from '../kit'
 import { readEvidence, judgeLevelFromEvidence } from '../kit/evidenceJudge'
 import { knownTile, knownThinText } from './knownReason'
 import { useLegendsMap, updateMap, configureLegends, clearStep, claimReward, rewardKeyFor, LEGENDS_ID, useParkedMaps, switchMapKind, moveCourse } from './store'
-import { applyLegendaryResult, createMap, applyNodeResult, needsDetail, needsMoreAreas, starsFor, logDay, journeyDay, OPTIONAL_KINDS, regradeItem } from './map'
+import { applyLegendaryResult, createMap, applyNodeResult, needsDetail, needsMoreAreas, starsFor, logDay, journeyDay, OPTIONAL_KINDS, regradeItem, nextAdventureStep } from './map'
 import { recheckStrike, fightCtx } from '../kit'
 import LearnItPanel from '../kit/LearnItPanel'
 import { gradeFromStrike } from '../../config/grading'
@@ -26,7 +26,7 @@ import Questionnaire from './Questionnaire'
 import Placement from './PlacementExam'
 import MapView from './MapView'
 import { loadCareer, availableCareers, regionBossName } from './CareerMap'
-import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, CAREER_LAYOUT, ACRONYM_ORDER } from './career'
+import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
 import { chooseCourseDeck, prepareCourseDeck } from './deck'
 import NodeRun, { ItemAddList, NewQuestionsButton, ScrollTop } from './NodeRun'
 import EditPanel from './EditPanel'
@@ -112,7 +112,7 @@ function AllAnswers({ ctx: rawCtx, modeId, area, answers, fight }) {
   )
 }
 
-function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions }) {
+function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = null }) {
   const { t } = ctx
   const { node, area, res, passed, stars, areaDone, nextTitle, earnedLife, firstLegend, helper, flawless, nudgeIds = [] } = result
   const fight = node.kind === 'boss' || node.kind === 'legendary'
@@ -188,7 +188,9 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions }) {
       )}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
-        <ChunkyButton onClick={onBack} color={C.success}>{t('lg_toMap')}</ChunkyButton>
+        {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
+        {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="">▶ {t('lg_nextStep', { title: next.title })}</ChunkyButton>}
+        <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'}>{t('lg_toMap')}</ChunkyButton>
       </div>
       {node.kind !== 'talk' && node.kind !== 'adventure' && <NewQuestionsButton t={t} onClick={onNewQuestions} />}
     </div>
@@ -723,8 +725,14 @@ export default function LegendsScreen() {
       )
     }
     if (view === 'result' && result?.node) {
+      // The step to take next, by the same rule the map's Up next card uses (never the step just finished).
+      const step = isCareerMap(map) ? nextCareerStep(map.areas) : nextAdventureStep(map)
+      const next = step?.node && step.node.id !== result.node.id ? {
+        title: step.node.kind === 'boss' ? (step.area.bossName || t('lg_boss')) : (step.node.title || t(`lg_kind_${step.node.kind}`)),
+        run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); setResult(null); setOpenStep(null); setView('map'); return } setResult(null); setOpenStep({ area: step.area, node: step.node }); setView('node') },
+      } : null
       return (
-        <Result ctx={ctx} modeId={modeId} result={result} onNewQuestions={() => newQuestions(result.area, result.node)}
+        <Result ctx={ctx} modeId={modeId} result={result} next={next} onNewQuestions={() => newQuestions(result.area, result.node)}
           onBack={() => { setResult(null); setOpenStep(null); setView('map') }}
           onRetry={() => { const area = map.areas.find((a) => a.id === result.area.id) || result.area; const node = area.nodes.find((n) => n.id === result.node.id) || result.node; setOpenStep({ area, node, misses: (result.res.misses || []).map((m) => m.expected || m.asked).filter(Boolean), try: (openStep?.try || 0) + 1 }); setResult(null); setView('node') }} />
       )
