@@ -1,0 +1,26 @@
+# Bank 1.3: pass 4 (fact check), round 2
+
+Reviewer: a pass 4 agent that did not write or earlier review these three questions. Date: 2026-11-23. File: `dev/careers/sources/security-plus-sy0-701/bank/1-3.json`. Related: [pass 4](bank-1-3-pass4.md), [round 4](bank-1-3-round4.md), [fixes](bank-1-3-fixes.md).
+
+## Scope and method
+- Checked 3 questions, all rewritten since the first pass 4: i1-3-c5ebe818.9 (rev 3), i1-3-32194154.8 (rev 3), i1-3-d1b328e1.6 (rev 2).
+- For each: the key, every option's why line, the explain and the edge and runner where present, against a primary source, the card in `public/careers/security-plus-sy0-701.json` and `public/careers/security-plus-sy0-701/knowledge/d1.md` section 1.3, plus the CONTESTED rule (any reputable source placing the concept differently = FAIL) and the rule that a why line stating an absolute a source contradicts fails.
+- Each question was hashed (sha256 of its JSON object, first 12 hex) when read: d1b328e1.6 `ad447bba5496`, 32194154.8 `b9a2917219d5`, c5ebe818.9 `91469f9eeafd`. `git diff` shows the bank file unchanged by this pass. No question or stamp was edited; the stamp script was not run.
+
+## Sources read this pass
+- NIST SP 800-128 full text (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf, text extracted): 3.3.1 Implement access restrictions for change ("without access restrictions, there is nothing preventing someone from implementing changes outside of the process"); 3.3.2 steps iv to viii, step vii: "Stakeholders (e.g., users, management, help desk, etc.) are notified about the change, especially if the change implementation requires a service interruption or alters the functionality of the system. In the case of the latter situation, user and help desk training may be required."
+- NIST SP 800-53 Rev. 5 full text (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf, text extracted): CM-3 control and discussion (CCBs or CABs review and approve; implement approved changes); CM-5 Access Restrictions for Change (only qualified and authorized individuals; restrictions include "change windows (i.e., changes occur only during specified times)"); PL-4 Rules of Behavior (acceptable use agreements are a type of access agreement) and PL-4(1)(c): rules of behavior include restrictions on "Use of organization-provided identifiers (e.g., email addresses) ... for creating accounts on external sites/applications"; SI-14 Non-Persistence (reimaging and refresh; checked for c5ebe818.9 option C).
+- systemd systemctl manual (https://www.freedesktop.org/software/systemd/man/latest/systemctl.html, first 100,000 of 115,563 characters): `restart`: "Stop and then start one or more units specified on the command line"; `reboot`: "Shut down and reboot the system"; `enable`: enabled units "are started at boot".
+- CM-4 was not needed for these three and was not re-read.
+- No page failed to load.
+
+## Totals
+- Checked: 3. PASS: 3. FAIL: 0. CONTESTED: 0.
+
+## Questions
+
+| id | verdict | source | problem / note | proposed fix |
+|---|---|---|---|---|
+| i1-3-c5ebe818.9 | PASS | systemctl manual (`restart`, `reboot`, `enable`); d1.md Service restart ("A service restart is not a full system reboot, though a reboot restarts all services"); card i1-3-c5ebe818 | Key correct: a reboot shuts down the whole system, so the archive and ad scheduler stop too; `restart` acts only on the named unit. Option B why ("A reboot starts the streaming service again") holds for a service set to start at boot, which the change plan (reboot to apply the change) presumes. Option C why ("Neither a reboot nor a service restart rolls back a settings file") is broad: a non-persistent or reimaged system can come back in a known state (SI-14), but no source read says a reboot by itself reverts a file, and this server is not non-persistent. Option D why and the explain true. | none required. Optional hardening of option C why: "On this server neither a reboot nor a service restart undoes the edit to the settings file." |
+| i1-3-32194154.8 | PASS | NIST SP 800-53 Rev. 5 PL-4 and PL-4(1)(c), CM-5; NIST SP 800-128 3.3.1; d1.md Restricted activities (Common confusions: not "forbidden activities in general (like an acceptable use policy)"); card i1-3-32194154 | Key correct: rule 1 (no work email for personal sign-ups) is a use rule of the kind PL-4(1)(c) places in rules of behavior, of which acceptable use agreements are a type; rule 2 (touch only what the approved request names) is change scope, as the card and chapter define restricted activities and CM-5 / 800-128 3.3.1 enforce. Every why line and the explain agree. No source read places either rule under the other heading. | none |
+| i1-3-d1b328e1.6 | PASS | NIST SP 800-128 3.3.2 step vii (stakeholders notified, especially for a service interruption or changed functionality; training may be needed); NIST SP 800-53 Rev. 5 CM-5 (change windows = specified times); d1.md Stakeholders (step 3) and Maintenance window; card i1-3-d1b328e1 | Key correct: the notice to faculty, students and admissions about the outage and the new sign-in screen is the stakeholder notification step vii describes. Maintenance window why (the notice does not set the time) agrees with CM-5 and d1.md ("about WHEN"). Approval process and Test results why lines true. Edge and explain true. | none |

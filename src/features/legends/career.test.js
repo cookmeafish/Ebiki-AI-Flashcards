@@ -361,6 +361,19 @@ describe('the shipped Security+ course', () => {
   const OBJECTIVES = { '1.0': ['1.1', '1.2', '1.3', '1.4'], '2.0': ['2.1', '2.2', '2.3', '2.4', '2.5'], '3.0': ['3.1', '3.2', '3.3', '3.4'],
     '4.0': ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7', '4.8', '4.9'], '5.0': ['5.1', '5.2', '5.3', '5.4', '5.5', '5.6'] }
   const WEIGHT = { '1.0': 12, '2.0': 22, '3.0': 18, '4.0': 28, '5.0': 20 }
+  // A fact check (2026-11-16) found three cards stating a narrower or stronger claim than their sources: an upper
+  // estimate given as a count, a defense-in-depth layer listed as an equal fix, and one vendor stage given as the whole
+  // definition. The fixed wording must stay fixed.
+  it('keeps the fact-checked wording of the three corrected 2.3 cards', () => {
+    const text = JSON.stringify(raw)
+    expect(text).not.toContain('fewer than 18,000 customers installed them')
+    expect(text).toContain('may have had an affected version installed')
+    expect(text).not.toContain('fix: output encoding, input validation, Content Security Policy')
+    expect(text).toContain('a Content Security Policy is an extra layer, not the main fix')
+    expect(text).not.toContain('EOL = no longer sold')
+    expect(text).not.toContain('Hardware the manufacturer no longer sells.')
+    expect(text).toContain('sales stop first (end of sale)')
+  })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()
     expect(pkg.areas.map((a) => a.number)).toEqual(Object.keys(OBJECTIVES))
