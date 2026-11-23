@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 3,
+ "rev": 4,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -205,6 +205,96 @@
     "i1-2-ffabbe55": {
      "sig": "1x72hra",
      "slots": "d1d1s1s1S1S1S1S1A1D2"
+    }
+   }
+  },
+  "1.3": {
+   "file": "q-1-3.json",
+   "rev": 1,
+   "cards": {
+    "i1-3-14ab29d1": {
+     "sig": "ay3z8f",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-18150c04": {
+     "sig": "1ac9rui",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-1ff9c96c": {
+     "sig": "996lg7",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-32194154": {
+     "sig": "jrpwi4",
+     "slots": "d1d1s1s1s1S1S2A1S1S1"
+    },
+    "i1-3-33e7c006": {
+     "sig": "1s966pb",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-388470f9": {
+     "sig": "5em5h3",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-49f9d06c": {
+     "sig": "isj8vj",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-734d6e30": {
+     "sig": "1k16ehu",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-73536b57": {
+     "sig": "vdfmd",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-827980ed": {
+     "sig": "tk5rzq",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-8e31ede5": {
+     "sig": "yw8hqs",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-a44608df": {
+     "sig": "12ehqcq",
+     "slots": "d1d1s1s1S1S1S2A1S1S1"
+    },
+    "i1-3-abc0c1a4": {
+     "sig": "t8gte8",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-ad3cfe62": {
+     "sig": "1jdac6",
+     "slots": "d1d1s1s1S1S1A1S2S1S1"
+    },
+    "i1-3-b51cf78e": {
+     "sig": "4egmxt",
+     "slots": "d1d1s1s1s1S1S1A1S2S1"
+    },
+    "i1-3-ba3703a5": {
+     "sig": "436qlz",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-c5ebe818": {
+     "sig": "yytcdn",
+     "slots": "d1d1s1s1s1S1S1A1S2S1"
+    },
+    "i1-3-d1b328e1": {
+     "sig": "gafrie",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-d3624c41": {
+     "sig": "1csg6b5",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-e75812c9": {
+     "sig": "1ngp295",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-3-f9c862ac": {
+     "sig": "11iqxcz",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
     }
    }
   }
