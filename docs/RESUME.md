@@ -1,3 +1,15 @@
+# Update 2026-11-23 (first Linux session; stopped at the usage limit)
+- Linux: node_modules reinstalled (`npm ci`), all tests green, Playwright Chromium in `~/.ebiki-drive`,
+  `git config core.autocrlf input`. Engine selfcheck: 7 engine tests fail on Linux (`.anzuelo/local/docs/starter-feedback.md`).
+- Bank: 1.3 SHIPPED (1.74.0, 690 questions). 1.4: 470 written, p2 on 467, p2b on 23 (`docs/reviews/bank-1-4-p2.md`).
+  NEXT for 1.4: rerun the two p1+p3 reviewers (brief in the session scratchpad is lost: rewrite it from
+  `bank-1-4-p2.md` + this file; flags: 79e80afb.6 miss, 6739a71b.5, a5317701.7, 82dc7dfc.7, f292beae.7, 9c84aaa9.6
+  wording), one writer applies fixes, re-pass changed, p4 on all, then send to oversight.
+- Legends walks done (`docs/reviews/2026-11-23-legends-walk/`). Fixed: adventure Up next (1.74.1), codex count, result
+  Next step, quiz feedback scroll, raid card + "what a raid is" when Anki is closed (1.74.5). Next worst: course map
+  length (both walks' #1), adventure map opens on locked end, growing question count, boss-fight meters.
+- 3 imprecise 2.3 cards fixed (1.73.2); provider panel verified (no change needed).
+
 # Resume here (paused 2026-11-18 for the move to a Linux computer)
 
 A fresh session on the new computer reads this first, then CLAUDE.md. Nothing below is a secret; local files that hold

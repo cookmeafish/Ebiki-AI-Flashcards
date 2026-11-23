@@ -1777,6 +1777,7 @@ export default {
   lg_raid: "レイド",
   lg_raidTitle: "デイリーレイド",
   lg_raidTile: "デイリーレイド",
+  lg_raidWhat: "レイドは、今日デッキで復習予定のカードを使ったボス戦です。正解するたびにボスにダメージを与え、各カードへの最初の答えがAnkiの復習として記録されます。",
   lg_raidTileDesc: "期日のカードでボス戦。すべての回答が Anki に記録されます。",
   // Practice hub raid hero card (legends/RaidHero.jsx); lg_abilityLine_* = one line per raid ability
   lg_raidHeroNum: "レイドボス {n} / {total}",
@@ -1881,6 +1882,7 @@ export default {
   lg_raidVoiceNote: "英語（AI 用）",
   lg_raidVoiceSample: "セリフ例",
   lg_raidNoDeck: 'レイドで戦うには、Anki を開いてこのモードのデッキを選んでください。',
+  lg_raidAnkiClosed: 'Anki が閉じています。レイドで戦うには Anki を開いてください。',
   lg_raidReadFailed: '今はレイドを読み込めませんでした。何も失われていません。もう一度お試しください。',
   lg_raidNewerBoss: 'このレイドボスは新しいバージョンのEbikiから来ました。このパソコンのEbikiを更新すると戦えます。包囲の状態はそのまま残ります。',
   lg_raidTestFight: 'このボスと戦う',

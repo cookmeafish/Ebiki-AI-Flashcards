@@ -98,7 +98,8 @@ export default function RaidHero({ onOpen }) {
 
   const status = (() => {
     if (beaten) return { icon: '🏆', text: t('lg_raidHeroBeaten'), sub: t('lg_raidHeroNext', { n: s.num }) }
-    if (s.kind === 'anki') return { icon: '🔌', text: t('lg_raidNoDeck') }
+    // The mode has a deck and only Anki is closed: never "pick a deck" (the mode already has one).
+    if (s.kind === 'anki') return { icon: '🔌', text: t(deck ? 'lg_raidAnkiClosed' : 'lg_raidNoDeck') }
     if (s.kind === 'nokey') return { icon: '🔑', text: t('lg_raidNoKey') }
     if (s.kind === 'counting') return { icon: '⏳', text: t('lg_raidHeroCounting') }
     if (s.kind === 'unknown') return { icon: '❔', text: t('lg_raidHeroUnknown') }

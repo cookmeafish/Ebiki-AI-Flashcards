@@ -142,15 +142,20 @@ function Briefing({ t, item, colors, label, open: startOpen = false }) {
 }
 
 // THE NEXT STEP, one obvious button (the owner found the course map overwhelming).
+// The name of a course's next step (nextCareerStep's answer), shared by the Continue card and the result's Next button.
+export function careerStepLabel(t, { area, node, section }) {
+  return node.stage === 'region' ? `⚔️ ${t('lg_regionBoss')}: ${regionBossName(t, area, node)}`
+    : node.stage === 'final' ? `👑 ${t('lg_finalRaid')}: ${t('lg_finalRaidName')}`
+    : node.kind === 'boss' ? `🐉 ${node.stage === 'raid' ? t('lg_careerRaid') : t('lg_careerBoss')}: ${area.bossName || t('lg_boss')}`
+    : node.kind === 'checkpoint' ? `🚩 ${t('lg_careerCheckpoint')}: ${section?.short || ''}` : `📘 ${t('lg_continueLesson', { title: node.title })}`
+}
+
 function ContinueCard({ t, map, onOpen, onShow }) {
   const next = nextCareerStep(map.areas)
   if (!next) return null
   const { area, node, section, region } = next
   const colors = paletteColors(area.palette)
-  const label = node.stage === 'region' ? `⚔️ ${t('lg_regionBoss')}: ${regionBossName(t, area, node)}`
-    : node.stage === 'final' ? `👑 ${t('lg_finalRaid')}: ${t('lg_finalRaidName')}`
-    : node.kind === 'boss' ? `🐉 ${node.stage === 'raid' ? t('lg_careerRaid') : t('lg_careerBoss')}: ${area.bossName || t('lg_boss')}`
-    : node.kind === 'checkpoint' ? `🚩 ${t('lg_careerCheckpoint')}: ${section?.short || ''}` : `📘 ${t('lg_continueLesson', { title: node.title })}`
+  const label = careerStepLabel(t, next)
   return (
     <div data-continue="" style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', padding: '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
       <div style={{ flex: '1 1 220px', minWidth: 0 }}>

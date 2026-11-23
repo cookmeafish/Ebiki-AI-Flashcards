@@ -137,12 +137,15 @@ function AreaSection({ ctx, t, area, index, onOpen, onLegendary, preparing, refF
 // THE NEXT STEP, first thing on the adventure map (a returning learner could not tell which circle was next, and the
 // map opened mid-path with its title off screen): one card, one Continue button, and a link that shows the step on the
 // path. Same look as the course map's card.
+// The name of an adventure's next step (nextAdventureStep's node), shared by the Up next card and the result's Next.
+export const adventureStepLabel = (t, area, node) => `${KIND_ICON[node.kind] || '⭐'} ${node.kind === 'boss' ? (area.bossName || t('lg_boss')) : (node.title || t(`lg_kind_${node.kind}`))}`
+
 function UpNextCard({ t, map, onOpen, onShow, preparing }) {
   const next = nextAdventureStep(map)
   if (!next) return null
   const { area, index, node } = next
   const colors = paletteColors(area.palette)
-  const label = node ? `${KIND_ICON[node.kind] || '⭐'} ${node.kind === 'boss' ? (area.bossName || t('lg_boss')) : (node.title || t(`lg_kind_${node.kind}`))}` : (preparing ? `⏳ ${t('lg_areaPreparing')}` : t('lg_areaWaiting'))
+  const label = node ? adventureStepLabel(t, area, node) : (preparing ? `⏳ ${t('lg_areaPreparing')}` : t('lg_areaWaiting'))
   return (
     <div data-up-next="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 12, padding: '12px 14px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
       <div style={{ flex: '1 1 200px', minWidth: 0 }}>

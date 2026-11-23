@@ -19,6 +19,7 @@ import { EVENTS } from '../events'
 import { featureCfg, useActivityBusy } from '../registry'
 import { useHelpEntry } from '../kit/useHelp'
 import { ChunkyButton, EbiSays, Card, tCount } from '../ui'
+import RaidHero from './RaidHero'
 import { meaningLabel } from '../../utils/choicePool'
 import { QuizRunner, judgeStrike, recordReviews, recordPractice, studyBlock, studyBlockText, fightCtx, generationKey, withPoolChoicesAll, checkChoices } from '../kit'
 import FightSettings from './FightSettings'
@@ -271,7 +272,7 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
       storedRef.current = r.value
       if (!testMotif && isNewerRaidBoss(r.value)) { if (alive.current) { setRaid(null); setPhase('newer') } return }
       if (!ai.hasKey) throw new Error(t('lg_raidNoKey'))
-      if (ctx.ankiConnected === false || !deck) throw new Error(t('lg_raidNoDeck'))
+      if (ctx.ankiConnected === false || !deck) throw new Error(t(deck ? 'lg_raidAnkiClosed' : 'lg_raidNoDeck'))
       // Never during a study session: its pending ratings and the raid's reviews would answer the same due card twice,
       // and two loops driving Anki's one reviewer at once could rate the wrong card.
       // A session abandoned for 8 hours is ended here first (its ratings sent); only real pending work blocks.
@@ -664,9 +665,14 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
   if (phase === 'loading') return <div style={{ maxWidth: 560, margin: '60px auto' }}><EbiSays pose={poseFile('weapon')}>{t('lg_raidLoading')}</EbiSays></div>
   if (phase === 'error' || phase === 'none' || phase === 'beaten' || phase === 'newer') {
     const text = phase === 'newer' ? t('lg_raidNewerBoss') : phase === 'error' ? error : phase === 'none' ? t(siegeOf(storedRef.current) ? 'lg_raidNoneLeft' : 'lg_raidTooFew', { n: RAID.minCards }) : t('lg_raidBeatenToday')
+    // Not set up yet (no Anki, no deck or no key): the raid's own card (the boss, what is due, the reason) and what a
+    // raid is, as the Practice hub shows it. A bare "Open Anki..." was a dead end that never said what a raid was.
+    const setup = phase === 'error' && !testMotif && (ctx.ankiConnected === false || !deck || !ai.hasKey)
     return (
       <div style={{ maxWidth: 560, margin: '40px auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>
-        <EbiSays pose={poseFile(phase === 'beaten' ? 'party' : 'confused')}>{text}</EbiSays>
+        {setup && <RaidHero onOpen={load} />}
+        {setup && <div data-raid-what="" style={{ fontSize: 14, color: C.inkDim, lineHeight: 1.5 }}>{t('lg_raidWhat')}</div>}
+        {!setup && <EbiSays pose={poseFile(phase === 'beaten' ? 'party' : 'confused')}>{text}</EbiSays>}
         <Trophies ctx={ctx} raid={phase === 'newer' ? storedRef.current : raid} />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'flex-end' }}>
           <ChunkyButton variant="ghost" color={C.inkDim} onClick={onExit}>{t('lg_back')}</ChunkyButton>

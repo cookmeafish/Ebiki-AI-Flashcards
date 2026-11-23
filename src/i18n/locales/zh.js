@@ -1777,6 +1777,7 @@ export default {
   lg_raid: "突袭",
   lg_raidTitle: "每日突袭",
   lg_raidTile: "每日突袭",
+  lg_raidWhat: "突袭是用你的牌组今天到期的卡片进行的首领战：每答对一次就打中首领，你对每张卡片的第一次作答会算作它在 Anki 中的复习。",
   lg_raidTileDesc: "把到期卡片变成首领战。每个回答都会记入 Anki。",
   // Practice hub raid hero card (legends/RaidHero.jsx); lg_abilityLine_* = one line per raid ability
   lg_raidHeroNum: "突袭首领 第 {n} 个，共 {total} 个",
@@ -1881,6 +1882,7 @@ export default {
   lg_raidVoiceNote: "英文，供 AI 使用",
   lg_raidVoiceSample: "示例台词",
   lg_raidNoDeck: '打开 Anki 并为此模式选择一个卡组，才能进行突袭。',
+  lg_raidAnkiClosed: 'Anki 未打开。打开它才能进行突袭。',
   lg_raidReadFailed: '暂时无法读取突袭。没有丢失任何内容，请再试一次。',
   lg_raidNewerBoss: '这个突袭首领来自更新版本的 Ebiki。请在这台电脑上更新 Ebiki 后再挑战它；它的围攻进度会原样保留。',
   lg_raidTestFight: '挑战这个首领',

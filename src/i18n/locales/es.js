@@ -1776,6 +1776,7 @@ export default {
   lg_nemesisWaiting: "{boss} recuerda lo que te venció. Te espera la revancha.",
   lg_raid: "Incursión",
   lg_raidTitle: "Incursión diaria",
+  lg_raidWhat: "Una incursión es una pelea contra un jefe con las tarjetas que tu mazo tiene pendientes hoy: cada respuesta correcta golpea al jefe, y tu primera respuesta a cada tarjeta cuenta como su repaso en Anki.",
   lg_raidTile: "Incursión diaria",
   lg_raidTileDesc: "Tus tarjetas pendientes como pelea contra un jefe. Cada respuesta cuenta en Anki.",
   // Practice hub raid hero card (legends/RaidHero.jsx); lg_abilityLine_* = one line per raid ability
@@ -1881,6 +1882,7 @@ export default {
   lg_raidVoiceNote: "En inglés, para la IA",
   lg_raidVoiceSample: "Frase de ejemplo",
   lg_raidNoDeck: 'Abre Anki y elige un mazo para este modo para luchar en una incursión.',
+  lg_raidAnkiClosed: 'Anki está cerrado. Ábrelo para luchar en una incursión.',
   lg_raidReadFailed: 'No se pudo leer la incursión ahora mismo. No se perdió nada; inténtalo de nuevo.',
   lg_raidNewerBoss: 'Este jefe de incursión viene de una versión más nueva de Ebiki. Actualiza Ebiki en este equipo para luchar contra él; su asedio se conserva tal cual.',
   lg_raidTestFight: 'Luchar contra este jefe',

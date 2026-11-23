@@ -24,8 +24,8 @@ import { FIGHT_EXTRAS, isWrongish, appealOpen, learnItemFor } from './fightCheck
 import { planMap, detailAreas, extendIfNeeded, detailAreaNow, forgetRunning } from './generate'
 import Questionnaire from './Questionnaire'
 import Placement from './PlacementExam'
-import MapView from './MapView'
-import { loadCareer, availableCareers, regionBossName } from './CareerMap'
+import MapView, { adventureStepLabel } from './MapView'
+import { loadCareer, availableCareers, regionBossName, careerStepLabel } from './CareerMap'
 import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
 import { chooseCourseDeck, prepareCourseDeck } from './deck'
 import NodeRun, { ItemAddList, NewQuestionsButton, ScrollTop } from './NodeRun'
@@ -189,7 +189,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
         {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
-        {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="">▶ {t('lg_nextStep', { title: next.title })}</ChunkyButton>}
+        {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="" aria-label={next.text}><span aria-hidden="true">▶</span> {next.text}</ChunkyButton>}
         <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'}>{t('lg_toMap')}</ChunkyButton>
       </div>
       {node.kind !== 'talk' && node.kind !== 'adventure' && <NewQuestionsButton t={t} onClick={onNewQuestions} />}
@@ -727,8 +727,12 @@ export default function LegendsScreen() {
     if (view === 'result' && result?.node) {
       // The step to take next, by the same rule the map's Up next card uses (never the step just finished).
       const step = isCareerMap(map) ? nextCareerStep(map.areas) : nextAdventureStep(map)
+      // A replay (the step was already done) or a cheat win on a locked step: the open step may lie BEFORE it, so the
+      // button says Continue, never Next.
+      const replay = result.node.status === 'done' || result.node.status === 'locked'
       const next = step?.node && step.node.id !== result.node.id ? {
-        title: step.node.kind === 'boss' ? (step.area.bossName || t('lg_boss')) : (step.node.title || t(`lg_kind_${step.node.kind}`)),
+        text: replay ? `${t('lg_continue')}: ${isCareerMap(map) ? careerStepLabel(t, step) : adventureStepLabel(t, step.area, step.node)}`
+          : t('lg_nextStep', { title: isCareerMap(map) ? careerStepLabel(t, step) : adventureStepLabel(t, step.area, step.node) }),
         run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); setResult(null); setOpenStep(null); setView('map'); return } setResult(null); setOpenStep({ area: step.area, node: step.node }); setView('node') },
       } : null
       return (

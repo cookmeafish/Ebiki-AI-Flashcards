@@ -1836,6 +1836,7 @@ export default {
   lg_raid: "Raid",
   lg_raidTitle: "Daily raid",
   lg_raidTile: "Daily raid",
+  lg_raidWhat: "A raid is a boss fight over the cards your deck has due today: each right answer hits the boss, and your first answer to each card counts as its Anki review.",
   lg_raidTileDesc: "Your due cards as a boss fight. Every answer counts in Anki.",
   // Practice hub raid hero card (legends/RaidHero.jsx); lg_abilityLine_* = one line per raid ability
   lg_raidHeroNum: "Raid boss #{n} of {total}",
@@ -1940,6 +1941,7 @@ export default {
   lg_raidVoiceNote: "English, for the AI",
   lg_raidVoiceSample: "Sample line",
   lg_raidNoDeck: 'Open Anki and pick a deck for this mode to fight a raid.',
+  lg_raidAnkiClosed: 'Anki is closed. Open it to fight a raid.',
   lg_raidReadFailed: 'The raid could not be read right now. Nothing was lost; try again.',
   lg_raidNewerBoss: 'This raid boss comes from a newer version of Ebiki. Update Ebiki on this computer to fight it; its siege is kept as it is.',
   lg_raidTestFight: 'Fight this boss',

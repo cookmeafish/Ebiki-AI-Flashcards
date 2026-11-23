@@ -105,19 +105,39 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
   useFocusHold(phase !== 'done') // no pop-ups while answering
   // The feedback (right or wrong, the answer, Continue) opened below the fold on a phone: once it shows, the screen's
   // own scroll box moves just enough to bring its bottom into view (never scrollIntoView: it also moved the page root).
+  // It follows the box while it grows (a fight's note arriving late, an overturned verdict, a rule card, the no-key
+  // self-grade box) until the learner scrolls on their own. A fight's arena pinned at the top counts as the top edge,
+  // so "Not quite" never slides under the boss.
   const feedbackRef = useRef(null)
   useEffect(() => {
     const el = feedbackRef.current
-    if (phase !== 'feedback' || !el) return
+    if ((phase !== 'feedback' && phase !== 'self') || !el) return undefined
     let box = el.parentElement
     while (box && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement
-    if (!box) return
-    const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect()
-    const z = box.offsetHeight ? b.height / box.offsetHeight : 1 // the app's body zoom: rects are zoomed, scrollTop is not
-    const below = Math.min(r.bottom - b.bottom + 12, r.top - b.top - 12) // never past its own top ("Not quite")
-    if (below <= 0) return
+    if (!box) box = el.parentElement
+    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+    if (!box) return undefined
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    box.scrollTo({ top: box.scrollTop + below / (z || 1), behavior: calm ? 'auto' : 'smooth' })
+    let gaveUp = false // the learner scrolled (wheel, touch, keys): never fight them
+    const bring = () => {
+      if (gaveUp || !el.isConnected) return
+      const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect()
+      const z = box.offsetHeight ? b.height / box.offsetHeight : 1 // the app's body zoom: rects are zoomed, scrollTop is not
+      let top = b.top
+      for (const pin of box.querySelectorAll('[data-arena-pin], [data-raid-arena-pin]')) {
+        if (getComputedStyle(pin).position === 'sticky') top = Math.max(top, pin.getBoundingClientRect().bottom)
+      }
+      const below = Math.min(r.bottom - b.bottom + 12, r.top - top - 12) // never past its own top ("Not quite")
+      if (below <= 1) return
+      box.scrollTo({ top: box.scrollTop + below / (z || 1), behavior: calm ? 'auto' : 'smooth' })
+    }
+    const onUser = (e) => { if (e.type !== 'keydown' || ['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) gaveUp = true }
+    bring()
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => bring()) : null
+    ro?.observe(el)
+    const evs = ['wheel', 'touchmove', 'keydown']
+    for (const ev of evs) box.addEventListener(ev, onUser, { passive: true })
+    return () => { ro?.disconnect(); for (const ev of evs) box.removeEventListener(ev, onUser) }
   }, [phase, idx])
   // The pose pictures are big: load them up front so the feedback strip never shows an empty gap.
   useEffect(() => { for (const p of Object.values(POSE)) { const f = poseFile(p); if (f) { const im = new Image(); im.src = shrimpUrl(f) } } }, [])
@@ -464,7 +484,7 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
             <ChunkyButton onClick={next} color={tone}>{t('kit_continue')}</ChunkyButton>
           </div>
         ) : phase === 'self' ? (
-          <div data-quiz-self="" style={{ borderRadius: RADIUS.lg, padding: '14px 16px', display: 'grid', gap: 8, background: C.surfaceAlt, border: `2px solid ${C.border}` }}>
+          <div ref={feedbackRef} data-quiz-self="" style={{ borderRadius: RADIUS.lg, padding: '14px 16px', display: 'grid', gap: 8, background: C.surfaceAlt, border: `2px solid ${C.border}` }}>
             <div style={{ fontSize: 13.5, fontWeight: 700, color: C.inkDim }}>{t('kit_selfGradeWhy')}</div>
             {reveal && <div dir="auto" style={{ fontSize: 15, color: C.ink, fontWeight: 800 }}>{around('kit_answerWas', words(reveal, 'a'))}</div>}
             {reveal && popup('a')}
