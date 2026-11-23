@@ -552,6 +552,17 @@ export function mapProgress(map) {
   }
 }
 
+// THE NEXT STEP on an adventure map (a returning learner could not tell which circle was next): the area in progress
+// and its first open required step. `node` is null while that area's steps are still being made.
+// → { area, index, node } | null (finished, nothing open, or a built area with no open required step).
+export function nextAdventureStep(map) {
+  const area = currentArea(map)
+  if (!area) return null
+  const node = area.detailed ? (area.nodes || []).find((n) => !n.optional && n.status === 'open') || null : null
+  if (area.detailed && !node) return null
+  return { area, index: map.areas.indexOf(area), node }
+}
+
 // The map needs more areas planned: the learner is on its last area (or finished it).
 // (Every area finished counts too: a "plan more" that failed on the last area must be retried, not a dead end.)
 export const needsMoreAreas = (map) => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { tallyStudiedCard,
   slug, parseMapPlan, parseAreaDetail, createMap, normalizeMap, shapeMap, needsDetail, applyAreaDetail, applyNodeResult,
-  starsFor, adaptiveSplit, mapProgress, weakItems, ensureWeakNodes, applyLegendaryResult, WEAK_BONUS_LIVES, mergeEdit, parseMapEdit, editChanged, appendAreas, needsMoreAreas, currentArea, MAP_VERSION, MAP_VERSION_READ, AREAS,
+  starsFor, adaptiveSplit, mapProgress, weakItems, ensureWeakNodes, applyLegendaryResult, WEAK_BONUS_LIVES, mergeEdit, parseMapEdit, editChanged, appendAreas, needsMoreAreas, currentArea, nextAdventureStep, MAP_VERSION, MAP_VERSION_READ, AREAS,
 } from './map'
 
 const id = (s) => s
@@ -71,6 +71,34 @@ describe('parsing the plan', () => {
     expect(d.nodes.at(-1).kind).toBe('boss')
     expect(parseAreaDetail({ items: detailRaw(2).items }, id)).toBeNull()
     expect(parseAreaDetail(null, id)).toBeNull()
+  })
+})
+
+describe('the next step on an adventure map', () => {
+  it('names the area in progress and its first open required step, moves on, and is null when finished', () => {
+    let m = newMap()
+    let next = nextAdventureStep(m)
+    expect(next.index).toBe(0)
+    expect(next.node.id).toBe(m.areas[0].nodes[0].id)
+    m = applyNodeResult(m, m.areas[0].id, m.areas[0].nodes[0].id, { total: 10, correct: 10 }).map
+    next = nextAdventureStep(m)
+    expect(next.node.id).not.toBe(m.areas[0].nodes[0].id)
+    expect(next.node.optional).toBeFalsy()
+    expect(next.node.status).toBe('open')
+    m = normalizeMap({ ...m, areas: m.areas.map((a) => ({ ...a, frozen: true, status: 'done' })) })
+    expect(nextAdventureStep(m)).toBe(null)
+  })
+  it('gives the area with no step while its steps are still being made', () => {
+    const m = createMap({ modeId: 7, subject: { name: 'Spanish' }, plan: plan(2) }, 1)
+    const next = nextAdventureStep(m)
+    expect(next.index).toBe(0)
+    expect(next.node).toBe(null)
+    expect(nextAdventureStep(null)).toBe(null)
+  })
+  it('gives nothing (never "being prepared") for a built area with no open required step', () => {
+    const m = newMap()
+    const odd = { ...m, areas: m.areas.map((a, k) => (k === 0 ? { ...a, nodes: a.nodes.map((n) => (n.optional ? n : { ...n, status: 'locked' })) } : a)) }
+    expect(nextAdventureStep(odd)).toBe(null)
   })
 })
 

@@ -1567,6 +1567,7 @@ export default {
   lg_briefingSub: "先读的背景知识，不会出题。",
   lg_briefingInPractice: "实际中：",
   lg_continueNext: "下一步",
+  lg_showOnMap: "在地图上查看",
   speech_local: "在这台电脑上（免费，首次下载约 80 MB）",
   vm_cantHear: "我听不到任何声音。请检查麦克风是否打开、未静音，并已允许 Ebiki 使用。",
   vm_downloading: "正在准备免费语音识别（仅首次）：{p}%",

@@ -1567,6 +1567,7 @@ export default {
   lg_briefingSub: "Contexto para leer primero. No entra en preguntas.",
   lg_briefingInPractice: "En la práctica:",
   lg_continueNext: "Siguiente",
+  lg_showOnMap: "Ver en el mapa",
   speech_local: "En este equipo (gratis, descarga unos 80 MB una vez)",
   vm_cantHear: "No oigo nada. Comprueba que el micrófono esté encendido, sin silenciar y permitido para Ebiki.",
   vm_downloading: "Preparando el reconocimiento de voz gratuito (solo la primera vez): {p}%",

@@ -455,7 +455,8 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
     while (box && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement
     if (!box) return
     const z = (typeof ctx.getZoom === 'function' && ctx.getZoom()) || 1
-    box.scrollTo({ top: box.scrollTop + (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / z - 12, behavior: 'smooth' })
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    box.scrollTo({ top: box.scrollTop + (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / z - 12, behavior: calm ? 'auto' : 'smooth' })
   }, [islandId]) // eslint-disable-line react-hooks/exhaustive-deps
   const islands = map.areas.filter((a) => !isFinalArea(a))
   const area = islands.find((a) => a.id === islandId) || islands[0]

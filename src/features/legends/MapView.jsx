@@ -1,12 +1,13 @@
 // The map: a vertical scroll of areas (the first at the bottom), each an illustrated banner over a winding
 // ladder of round steps climbed bottom to top, the boss on top. Drawn by the app, never by the AI: the banner
-// and the boss are the hand-made files in public/assets/legends (./art.jsx). Scrolls to the learner's current area.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+// and the boss are the hand-made files in public/assets/legends (./art.jsx). Opens at the top; the Up next card
+// leads to the next step.
+import { useLayoutEffect, useRef, useState } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { bandFor, bandProgress } from '../kit/learner'
 import { ChunkyButton, ProgressBar, depthBorder, shade } from '../ui'
 import { AreaArt, BossArt, paletteColors } from './art'
-import { mapProgress } from './map'
+import { mapProgress, nextAdventureStep } from './map'
 import { LevelChip } from './LevelChip'
 export { LevelChip }
 import { CheatButton, CheatRow, useCheatToggle } from './CheatUI'
@@ -17,7 +18,6 @@ import { isCareerMap } from './career'
 export const KIND_ICON = { learn: '📘', practice: '✏️', scene: '📖', rule: '📐', talk: '💬', adventure: '🧭', checkpoint: '🚩', weak: '🎯', boss: '👑' }
 const NODE = { size: 66, boss: 88, swing: 72, gap: 26 }  // px: step button, boss button, sideways swing, vertical gap
 const MAX_W = 620
-const HEAD_STICKY_MAX = 0.4 // share of the screen's height the pinned map header may take
 
 function Stars({ n, size = 14 }) {
   return (
@@ -134,6 +134,31 @@ function AreaSection({ ctx, t, area, index, onOpen, onLegendary, preparing, refF
   )
 }
 
+// THE NEXT STEP, first thing on the adventure map (a returning learner could not tell which circle was next, and the
+// map opened mid-path with its title off screen): one card, one Continue button, and a link that shows the step on the
+// path. Same look as the course map's card.
+function UpNextCard({ t, map, onOpen, onShow, preparing }) {
+  const next = nextAdventureStep(map)
+  if (!next) return null
+  const { area, index, node } = next
+  const colors = paletteColors(area.palette)
+  const label = node ? `${KIND_ICON[node.kind] || '⭐'} ${node.kind === 'boss' ? (area.bossName || t('lg_boss')) : (node.title || t(`lg_kind_${node.kind}`))}` : (preparing ? `⏳ ${t('lg_areaPreparing')}` : t('lg_areaWaiting'))
+  return (
+    <div data-up-next="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 12, padding: '12px 14px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
+      <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+        <div style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.success }}>{t('lg_continueNext')}</div>
+        <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink, lineHeight: 1.25, overflowWrap: 'break-word' }}>{label}</div>
+        <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 700 }}>
+          <span style={{ color: colors.deep }}>{t('lg_areaN', { n: index + 1 })}</span> · {area.title}
+          {/* A real tap target (24 px tall at least): as bare text it was a thin word on a phone. */}
+          {node && <> · <button type="button" onClick={onShow} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>{t('lg_showOnMap')}</button></>}
+        </div>
+      </div>
+      {node && <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${label}`} onClick={() => onOpen(area, node)}>▶ {t('lg_continue')}</ChunkyButton>}
+    </div>
+  )
+}
+
 // `cheat`: cheat mode's actions (LegendsScreen), or null when it is off.
 export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpen, onLegendary, onEdit, onRestart, onRaid, kindSwitch = null, cheat = null }) {
   const { t, subject } = ctx
@@ -141,47 +166,44 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
   const titleClick = useCheatToggle(ctx)
   const currentRef = useRef(null)
   const stepRef = useRef(null)
-  const scrolled = useRef(false)
-  // The sticky header rests below the screen's scroll padding, and the map showed through that band above it: pull it
-  // up by exactly that padding (the asset view's pinned arena does the same).
-  // On a short or zoomed screen the header (title, heatmap, buttons) took most of the height and the map scrolled in a
-  // sliver under it: it stays pinned only while it uses at most HEAD_STICKY_MAX of the screen's height.
+  // The header starts at the very top of the screen's scroll box: it is pulled up by that box's padding.
   const headRef = useRef(null)
   const [headTop, setHeadTop] = useState(0)
-  const [stick, setStick] = useState(true)
+  // The header scrolls away with the page (pinned, it covered about a third of a desktop screen and the steps slid
+  // under it); the Up next card in it is the way back to the path.
+  // The map always opens at its top: coming back from a long result screen kept that screen's scroll and landed
+  // mid-path.
   useLayoutEffect(() => {
     let p = headRef.current?.parentElement
     while (p && !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p = p.parentElement
-    if (!p) return undefined
+    if (!p) return
     setHeadTop(-(parseFloat(getComputedStyle(p).paddingTop) || 0))
-    const fit = () => { const h = headRef.current?.offsetHeight || 0; setStick(!p.clientHeight || h <= p.clientHeight * HEAD_STICKY_MAX) }
-    fit()
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null
-    ro?.observe(p); if (headRef.current) ro?.observe(headRef.current)
-    return () => ro?.disconnect()
+    p.scrollTop = 0
   }, [])
   const current = map.areas.findIndex((a) => a.status === 'open')
-  // Center the current area inside the SCREEN's own scroll box: scrollIntoView also scrolled the page root
-  // (the header left the window and a blank band stayed at the bottom).
-  useEffect(() => {
-    const el = stepRef.current || currentRef.current // the next step to take, else its area
-    // Once per visit: to the area while its steps are still being made, then once more to the step itself.
-    if (!el || scrolled.current === 'step' || (scrolled.current === 'area' && !stepRef.current)) return
-    scrolled.current = stepRef.current ? 'step' : 'area'
+  // The map opens at its top (title + Up next). "Show on map" centers the next step inside the SCREEN's own scroll
+  // box (scrollIntoView also scrolled the page root). The old automatic scroll on open landed a phone mid-path with
+  // the title and the next step's name off screen.
+  const showStep = () => {
+    const el = stepRef.current || currentRef.current
+    if (!el) return
     let box = el.parentElement
     while (box && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement
     if (!box) return
     const z = (typeof ctx.getZoom === 'function' && ctx.getZoom()) || 1
     const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect()
-    box.scrollTop += (r.top - b.top - (b.height - Math.min(r.height, b.height)) / 2) / z
-  })
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    box.scrollTo({ top: box.scrollTop + (r.top - b.top - (b.height - Math.min(r.height, b.height)) / 2) / z, behavior: calm ? 'auto' : 'smooth' })
+    // Focus the step itself (never another button of the area, such as Legendary or a cheat button).
+    if (stepRef.current) stepRef.current.querySelector('button')?.focus({ preventScroll: true })
+  }
   const p = mapProgress(map)
   const career = isCareerMap(map) // a course (./career.js): island strip + objectives, never re-planned
   const reversed = map.areas.map((a, i) => ({ a, i })).reverse()
   return (
     <div style={{ maxWidth: MAX_W, margin: '0 auto' }}>
       <style>{'@keyframes lgPulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } } @media (prefers-reduced-motion: reduce) { [style*="lgPulse"] { animation: none !important } }'}</style>
-      <div ref={headRef} style={{ position: stick && !career ? 'sticky' : 'relative', top: stick && !career ? headTop : undefined, zIndex: 2, padding: `${8 - headTop}px 12px 10px`, margin: `${headTop}px -12px 0`, borderRadius: '0 0 16px 16px', background: `color-mix(in srgb, ${C.bg} 86%, transparent)`, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>
+      <div ref={headRef} style={{ padding: `${8 - headTop}px 12px 10px`, margin: `${headTop}px -12px 0` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 200px', minWidth: 0 }}>
             {career ? (<>
@@ -195,6 +217,7 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
           </div>
           {!career && <div style={{ flex: '0 1 220px' }}><LevelChip t={t} learner={learner} isLanguage={subject.isLanguage} /></div>}
         </div>
+        {!career && <UpNextCard t={t} map={map} onOpen={onOpen} onShow={showStep} preparing={!!busy} />}
         <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           {!career && <Journey t={t} days={map.days} />}
           {(map.helpers?.scroll > 0 || map.helpers?.shield > 0) && (

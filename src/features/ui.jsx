@@ -43,8 +43,9 @@ export function Card({ children, style, onClick, title }) {
 // The main call to action: solid color, uppercase, with a pressable bottom edge (moves only on :active,
 // via the app-wide .btn-press rule).
 export function ChunkyButton({ children, onClick, color = C.brand, textColor = C.white, disabled, style, variant = 'solid', type = 'button', ...rest }) {
-  // data-* attributes pass through (tests and the asset view find buttons by them); nothing else does.
-  const data = Object.fromEntries(Object.entries(rest).filter(([k]) => k.startsWith('data-')))
+  // data-* attributes pass through (tests and the asset view find buttons by them), and aria-* (a screen reader name
+  // that says more than the visible label); nothing else does.
+  const data = Object.fromEntries(Object.entries(rest).filter(([k]) => k.startsWith('data-') || k.startsWith('aria-')))
   const ghost = variant === 'ghost'
   // White text sits on the deep FILL of a token color (AA in both themes); other text colors keep the color itself.
   const fill = textColor === C.white ? fillFor(color) : color
