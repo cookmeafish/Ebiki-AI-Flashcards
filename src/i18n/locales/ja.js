@@ -1747,6 +1747,7 @@ export default {
   lg_storyHide: "隠す",
   lg_codex: "図鑑",
   lg_codexComplete: "図鑑コンプリート",
+  lg_codexPillTip: "{total}件中{learned}件を学習済み、うち{gold}件が金。図鑑を開くとすべて見られます。",
   lg_codexHow: "正解すると銅、安定すると銀、ボス戦でも正解すると金になります。答え続けてください。ミスすると金は色あせます。",
   lg_tier_new: "新規",
   lg_tier_bronze: "銅",

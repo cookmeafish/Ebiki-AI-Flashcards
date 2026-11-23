@@ -1747,6 +1747,7 @@ export default {
   lg_storyHide: "收起",
   lg_codex: "图鉴",
   lg_codexComplete: "图鉴完成",
+  lg_codexPillTip: "已学会 {learned}/{total}，其中 {gold} 个为金。打开图鉴查看全部。",
   lg_codexHow: "答对一次变铜，稳定答对变银，在首领战中也答对就变金。继续作答：出错的话金会褪色。",
   lg_tier_new: "新",
   lg_tier_bronze: "铜",

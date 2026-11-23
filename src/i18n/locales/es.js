@@ -1747,6 +1747,7 @@ export default {
   lg_storyHide: "Ocultar",
   lg_codex: "Códice",
   lg_codexComplete: "Códice completo",
+  lg_codexPillTip: "{learned} de {total} aprendidos, {gold} de ellos en oro. Abre el códice para ver cada elemento.",
   lg_codexHow: "Un elemento pasa a bronce cuando lo aciertas, a plata cuando es constante y a oro cuando además lo aciertas en una pelea contra un jefe. Sigue respondiendo: el oro se apaga si fallas.",
   lg_tier_new: "Nuevo",
   lg_tier_bronze: "Bronce",

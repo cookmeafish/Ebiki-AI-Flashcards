@@ -322,7 +322,9 @@ export function AreaExtras({ ctx, modeId, area }) {
   return (
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 8 }}>
       <StoryCard ctx={ctx} modeId={modeId} area={area} />
-      <button type="button" onClick={() => setModal('codex')} style={pill(C.purple)}>📔 {t('lg_codex')} {codex.gold}/{codex.total}{codex.complete ? ' 🏆' : ''}</button>
+      {/* Counts every item learned (bronze and up), gold apart: counting gold alone read "0/181" beside a codex full of
+          bronze, and progress looked lost. */}
+      <button type="button" onClick={() => setModal('codex')} className="tip" data-tip={t('lg_codexPillTip', { learned: codex.total - codex.new, total: codex.total, gold: codex.gold })} style={pill(C.purple)}>📔 {t('lg_codex')} {codex.total - codex.new}/{codex.total}{codex.gold > 0 && !codex.complete ? ` · 🥇 ${codex.gold}` : ''}{codex.complete ? ' 🏆' : ''}</button>
       {done && area.bonus && <button type="button" onClick={() => setModal('chest')} style={pill(C.warning)}>{area.chestOpened ? '🎁' : '🔒🎁'} {t('lg_chest')}</button>}
       {done && area.canDo?.length > 0 && <span style={{ fontSize: 12, fontWeight: 900, color: C.success }}>🛂 {t('lg_stamped')}</span>}
       {modal === 'codex' && <CodexModal ctx={ctx} modeId={modeId} area={area} onClose={() => setModal('')} />}

@@ -1806,6 +1806,7 @@ export default {
   lg_storyHide: "Hide",
   lg_codex: "Codex",
   lg_codexComplete: "Codex complete",
+  lg_codexPillTip: "{learned} of {total} learned so far, {gold} of them gold. Open the codex for every item.",
   lg_codexHow: "An item turns bronze when you answer it right, silver when it is steady, and gold once you also get it right in a boss fight. Keep answering: gold fades if it slips.",
   lg_tier_new: "New",
   lg_tier_bronze: "Bronze",
