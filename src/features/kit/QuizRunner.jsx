@@ -103,6 +103,22 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
   const total = questions.length
   const verdictSeq = useRef(0) // the answer whose feedback is on screen: a late note lands only on it
   useFocusHold(phase !== 'done') // no pop-ups while answering
+  // The feedback (right or wrong, the answer, Continue) opened below the fold on a phone: once it shows, the screen's
+  // own scroll box moves just enough to bring its bottom into view (never scrollIntoView: it also moved the page root).
+  const feedbackRef = useRef(null)
+  useEffect(() => {
+    const el = feedbackRef.current
+    if (phase !== 'feedback' || !el) return
+    let box = el.parentElement
+    while (box && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement
+    if (!box) return
+    const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect()
+    const z = box.offsetHeight ? b.height / box.offsetHeight : 1 // the app's body zoom: rects are zoomed, scrollTop is not
+    const below = Math.min(r.bottom - b.bottom + 12, r.top - b.top - 12) // never past its own top ("Not quite")
+    if (below <= 0) return
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    box.scrollTo({ top: box.scrollTop + below / (z || 1), behavior: calm ? 'auto' : 'smooth' })
+  }, [phase, idx])
   // The pose pictures are big: load them up front so the feedback strip never shows an empty gap.
   useEffect(() => { for (const p of Object.values(POSE)) { const f = poseFile(p); if (f) { const im = new Image(); im.src = shrimpUrl(f) } } }, [])
   const playCapRef = useRef(null)
@@ -426,7 +442,7 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
 
       <div style={{ marginTop: 'auto' }}>
         {phase === 'feedback' ? (
-          <div style={{
+          <div ref={feedbackRef} data-quiz-feedback="" style={{
             borderRadius: RADIUS.lg, padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap',
             background: partial ? `color-mix(in srgb, ${C.warning} 12%, ${C.surface})` : good ? C.successTint : C.dangerTint, border: `2px solid ${tone}`,
           }}>
