@@ -25,5 +25,14 @@ key tell. No dashes. A re-run of the absolutes scan finds no remaining "every no
 | 9c84aaa9.1 | Option C why: TPMs and enclaves are built into chips, an HSM is a hardware device, only a KMS is a service. |
 | 84899d00.5 | Option C why: a self-signed certificate gives the opener no anchor fixed in hardware. |
 
+## Round 5 additions
+Two FAIL fixes from [round 5](bank-1-4-round5.md), the reviewer's exact text; preview "no problems", no C10 warning on
+either id, no dashes.
+
+| id | rev | change |
+|---|---|---|
+| c5a77381.1 | 3 | Ask "Which statement about Windows EFS file encryption is accurate?"; key why and explain name EFS. |
+| 82dc7dfc.2 | 4 | Key text "Its entry may be dropped after expiry"; key why: the entry stays until one scheduled CRL after expiry, then may be dropped. |
+
 ## Not verified
-- Not stamped and not re-solved; all 13 go back through the review passes.
+- Not stamped and not re-solved; all 15 changed questions in this log go back through the review passes.
