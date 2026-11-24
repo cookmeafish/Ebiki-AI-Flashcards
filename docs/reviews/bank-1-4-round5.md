@@ -72,3 +72,30 @@ Sources read this session:
 ## Not verified
 - Not re-solved and not stamped.
 - Notes 1 and 2 rest on general knowledge, not on a source read this session.
+
+## Round 5 re-check
+
+Date: 2026-11-24. Scope: the two round 5 fails after their fixes, i1-4-c5a77381.1 and i1-4-82dc7dfc.2, current text
+of `dev/careers/sources/security-plus-sy0-701/bank/1-4.json` (c5a77381.1 rev 3, 82dc7dfc.2 rev 4), passes 1 and 3.
+The reviewer did not write either question. No bank or stamp edits.
+
+Sources read this session:
+- RFC 5280 section 3.3: "An entry MUST NOT be removed from the CRL until it appears on one regularly scheduled CRL
+  issued beyond the revoked certificate's validity period." Section 5.3.1: removeFromCRL "indicates that a certificate
+  is to be removed from a CRL because either the certificate expired or was removed from hold."
+- Microsoft, "Using Encrypting File System" (Windows XP, learn.microsoft.com bb457116), which includes the "How EFS
+  Works" material: "Only authorized users and designated data recovery agents can decrypt encrypted files"; "Even the
+  administrator account cannot open the file if that account is not designated as a data recovery agent"; "the
+  folder's list of files remains in plaintext"; copied or moved to a volume that is not NTFS 5 or later, "encrypted
+  files are stored as plaintext".
+- Linux kernel fscrypt documentation: "fscrypt protects the confidentiality of file contents and filenames" (a
+  file-level encryption system that does encrypt file names).
+
+| id | p1 | p3 | problem | exact fix |
+|---|---|---|---|---|
+| c5a77381.1 | FAIL | PASS | The round 5 p3 fix landed: the ask names EFS, so option C is false and the key is the one answer. Two whys state absolutes a source contradicts. (1) Option B why "File-level encryption cannot protect file names and other metadata": fscrypt is file-level and encrypts file names (kernel fscrypt docs). (2) Key why "other people signed in to the same PC cannot open the file": Microsoft says designated data recovery agents can decrypt any file in scope. The option texts and the decision are right. | Option B why: "EFS encrypts file contents only; the folder's list of file names stays in plaintext." Key why: "EFS encrypts per user, so other accounts on the same PC cannot open the file unless they are a designated recovery agent." Ask, options, other whys and explain unchanged. |
+| 82dc7dfc.2 | PASS | PASS | The round 5 p1 fix landed: key text "Its entry may be dropped after expiry" and its why match RFC 5280 section 3.3 (entry stays until one scheduled CRL past the validity period, then may go). Option A (hold released) is possible in general per section 5.3.1, but the stem's expiry date settles it and the why says nothing points to a cancelled revocation, so one defensible answer. Broadcaster also appears in the tokenization scene of 1-4 and in 1-1, with different decisions, so not a repeat. | |
+
+Totals: 2 re-checked, 1 PASS both (82dc7dfc.2), 1 FAIL on pass 1 (c5a77381.1, two why lines).
+Not verified: neither question re-solved or stamped; the Microsoft EFS page is the Windows XP edition (current
+Windows docs on these points were not found in this session, though the behavior is unchanged in what they say).
