@@ -387,6 +387,14 @@ describe('the shipped Security+ course', () => {
     expect(guide).not.toContain('old versions kept only as long as needed')
     expect(guide).not.toContain('Every participant node holds a copy of the whole ledger')
     expect(guide).not.toContain("The block is copied to every node's ledger")
+    // The same sweep over 1.1 to 1.3 (RADIUS hides more than the password; shallow clones; only commits are kept;
+    // a signature proves the key holder, given a certificate and a secret key; preventive controls are not perfect).
+    expect(guide).not.toContain('hides only the password;')
+    expect(guide).not.toContain('every copy holds the full history, so any copy can restore the server')
+    expect(guide).not.toContain('Version control records every change')
+    expect(guide).not.toContain('if the attempt is physically or technically impossible')
+    expect(text).not.toContain('can verify that only that signer could have created the signature')
+    expect(text).not.toContain('Tracking every change to code, configurations or documents')
   })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()
