@@ -357,3 +357,93 @@ describe('nav service: layers', () => {
     expect(order).toEqual(['b', 'a'])
   })
 })
+
+// A course (Legends career mode, docs/plans/2026-11-24-course-island-page.md): two slices, the view and the island page.
+// Continue on the overview changes BOTH in one render; Back from the step must stop at the island page first.
+describe('nav service: pushUnder (two slices changed in one action)', () => {
+  const course = () => {
+    const s = setup()
+    s.add('tab', 'legends')
+    s.add('legends.view', 'map', { rest: 'map', guard: (to) => (to === 'activity' ? 'skip' : true) })
+    s.add('legends.island', null, { rest: null })
+    s.nav.start()
+    // One render: both slices, then one look (as React's effects do).
+    s.both = (view, island) => { s.state['legends.view'] = view; s.state['legends.island'] = island; s.nav.changed() }
+    return s
+  }
+
+  it('Continue: Back from the step lands on the island page, a second Back on the overview, Forward stops there', async () => {
+    const { nav, state, both, tick } = course()
+    nav.pushUnder({ 'legends.view': 'map' })
+    both('activity', 'isle-1')
+    expect(nav._stack.length).toBe(3) // overview, island page, step
+    nav.back(); await tick()
+    expect(state['legends.view']).toBe('map')
+    expect(state['legends.island']).toBe('isle-1')
+    nav.back(); await tick()
+    expect(state['legends.island']).toBe(null)
+    nav.forward(); await tick()
+    expect(state['legends.island']).toBe('isle-1')
+    nav.forward(); await tick(); await tick() // the finished step is never reopened
+    expect(state['legends.view']).toBe('map')
+    expect(state['legends.island']).toBe('isle-1')
+  })
+
+  it('without it the same action is ONE entry (device Back skipped the island page)', async () => {
+    const { nav, both } = course()
+    both('activity', 'isle-1')
+    expect(nav._stack.length).toBe(2)
+    expect(nav._stack.at(0).values['legends.island']).toBe(null) // Back would land on the overview
+  })
+
+  it('Quit (view back to its rest value) unwinds to the island page entry, no new entry', async () => {
+    const { nav, state, both, set, tick } = course()
+    nav.pushUnder({ 'legends.view': 'map' })
+    both('activity', 'isle-1')
+    set('legends.view', 'map')
+    await tick()
+    expect(nav._stack.index).toBe(1)
+    expect(state['legends.island']).toBe('isle-1')
+    nav.back(); await tick()
+    expect(state['legends.island']).toBe(null)
+  })
+
+  it('result Next onto another island: Back lands on the NEW island page, then skips the finished result', async () => {
+    const { nav, state, both, set, tick } = course()
+    set('legends.island', 'isle-1') // a row tap
+    set('legends.view', 'activity') // a lesson, then its result (same entry)
+    nav.pushUnder({ 'legends.view': 'map' })
+    both('activity', 'isle-2') // Next opens the first lesson of island 2
+    nav.back(); await tick()
+    expect(state['legends.view']).toBe('map')
+    expect(state['legends.island']).toBe('isle-2')
+    nav.back(); await tick(); await tick() // the result entry of island 1 cannot be shown again: its island page
+    expect(state['legends.view']).toBe('map')
+    expect(state['legends.island']).toBe('isle-1')
+  })
+
+  it('adds nothing when the entry under would equal the current one; a change with nothing new pushes nothing', async () => {
+    const { nav, set } = course()
+    set('legends.island', 'isle-1')
+    const n = nav._stack.length
+    nav.pushUnder({ 'legends.view': 'map' })
+    set('legends.view', 'activity') // "Up next here" on the island page: the step only
+    expect(nav._stack.length).toBe(n + 1)
+    nav.changed() // a region toggle (not a slice): no entry
+    expect(nav._stack.length).toBe(n + 1)
+  })
+
+  it('is used by the next change only, and expires', async () => {
+    let t = 1000
+    const dev = createMemoryHistory()
+    const nav = createNav({ adapter: dev, now: () => t, randomId: () => 'r' })
+    const state = { v: 'map', i: null }
+    nav.register('v', { get: () => state.v, apply: (x) => { state.v = x }, rest: 'map' })
+    nav.register('i', { get: () => state.i, apply: (x) => { state.i = x }, rest: null })
+    nav.start()
+    nav.pushUnder({ v: 'map' })
+    t += 5000 // too late: a stale request never adds an entry
+    state.v = 'activity'; state.i = 'x'; nav.changed()
+    expect(nav._stack.length).toBe(2)
+  })
+})

@@ -11,6 +11,9 @@
 //     and the answer decides), 'skip' = that entry cannot be shown again (a finished quiz), try the next one along
 //   - a slice that mounts LATER (a screen opened by Back) restores itself from the current entry when it registers
 //   - setBlocker(fn): while fn() is true nothing moves (a dialog or the first-run wizard is up)
+//   - pushUnder(values): the NEXT new entry gets an entry under it, the same snapshot with these values over it. For one
+//     action changing two slices in one render (a course's Continue opens a step AND its island page) where Back must
+//     stop at the page between; two separate state commits would paint that page for a frame
 // The device side is an ADAPTER (platform.history in src/platform): push/replace/go/onPop like window.history, plus
 // onDeviceNav for buttons the device does not turn into history steps. ./memory.js is an in-memory adapter (tests,
 // and a phone port whose OS back button calls nav.back()).
@@ -34,6 +37,7 @@ export function createNav({ adapter, cap = NAV_CAP, now = () => Date.now(), rand
   let expecting = null // a device step we asked for, not yet reported: { seq, timer }
   let dirty = false    // a change arrived while busy/expecting: look again afterwards
   let blocker = null
+  let under = null     // pushUnder(): { values, until } for the next push
   let unsubs = []
 
   const live = () => { const v = {}; for (const [k, s] of slices) v[k] = s.get(); return v }
@@ -87,12 +91,22 @@ export function createNav({ adapter, cap = NAV_CAP, now = () => Date.now(), rand
       diff.push(k)
     }
     if (!diff.length) return
+    const u = under && now() <= under.until ? under.values : null
+    under = null // one change, whatever it turns out to be (a replace or an unwind needs no entry under it)
     const quiet = (k) => { const s = slices.get(k); return s.replace === true || !!s.replaceWhen?.(cur.values[k] ?? null, vals[k]) }
     if (diff.every(quiet)) { stack.replace(Object.fromEntries(diff.map((k) => [k, vals[k]]))); return }
     const closing = diff.every((k) => { const s = slices.get(k); return s.hasRest && same(vals[k], s.rest) })
     if (closing) {
       const j = stack.unwindTarget(snap)
       if (j >= 0) { stack.moveTo(j); syncDevice(); return }
+    }
+    if (u) {
+      // The entry under it: the live snapshot with the given values, unless the current entry already is that.
+      const mid = { ...snap, ...u }
+      if (!Object.keys(mid).every((k) => same(k in cur.values ? cur.values[k] : null, mid[k]))) {
+        const m = stack.push(mid)
+        dev().push(stateFor(m.seq))
+      }
     }
     const e = stack.push(snap)
     dev().push(stateFor(e.seq))
@@ -238,6 +252,9 @@ export function createNav({ adapter, cap = NAV_CAP, now = () => Date.now(), rand
     forward: () => { if (started) dev().go(1) },
     canGoBack: () => started && stack.index > 0,
     setBlocker: (fn) => { blocker = typeof fn === 'function' ? fn : null },
+    // The next new entry gets one under it (the live snapshot with `values` over it); kept for AWAIT_MS at most and used
+    // by the next change only (see the header).
+    pushUnder: (values) => { under = values && typeof values === 'object' ? { values: { ...values }, until: now() + AWAIT_MS } : null },
     _stack: stack,
   }
   return api

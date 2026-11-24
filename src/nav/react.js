@@ -38,6 +38,10 @@ export function useNavEntry(key, value, apply, opts = {}) {
   return useMemo(() => ({ remember: (data) => nav.remember(key, data) }), [key])
 }
 
+// One action changing two slices in the same render where Back must stop between them (a course's Continue opens the
+// step AND its island page): call this first with the in-between values (src/nav/index.js pushUnder).
+export const navPushUnder = (values) => nav.pushUnder(values)
+
 // A LAYER over the screen while `open` (a feature Modal): Back closes it (onClose) instead of changing the screen under
 // it; closing it any other way steps back; Forward never reopens it; closable false = Back is refused while it is up.
 // The key only has to be unique among layers open at once.

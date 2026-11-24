@@ -175,7 +175,8 @@ export function useIntent(target, onIntent) {
 // BACK / FORWARD for feature screens and sub-views: useNavEntry(key, value, apply, opts) (src/nav/react.js documents
 // it). A user change of `value` is a history entry; Back restores it through apply(). Keys are '<feature>.<what>'.
 // ctx.nav has back() / forward() / canGoBack() for buttons that should act like the device's Back.
-export { useNavEntry } from '../nav/react'
+// navPushUnder(values): one action changing two slices at once, Back stopping between them (src/nav/index.js pushUnder).
+export { useNavEntry, navPushUnder } from '../nav/react'
 
 export const useFocusHeld = () => useSyncExternalStore((fn) => { holdListeners.add(fn); return () => holdListeners.delete(fn) }, () => holds > 0)
 

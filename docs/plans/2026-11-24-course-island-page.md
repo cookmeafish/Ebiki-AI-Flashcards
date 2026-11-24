@@ -178,8 +178,11 @@ focused, reduced motion = instant).
   `CareerMap` as `island` + `onIsland(id|null)`. It survives a step being played because `LegendsScreen` stays
   mounted while `CareerMap` unmounts. (A2)
 - **Continue (overview)**: sets `island` to the step's island (null for the final raid) and opens the step in the same
-  handler, so the step's entry already carries the island. Back from the step (or its Quit) returns to that island's
-  page, a second Back to the overview. (A2, A5)
+  handler. Changed after review R1.1: that one render made ONE history entry, so device Back skipped the island page.
+  Continue (and result Next onto another island) first calls `navPushUnder({ 'legends.view': 'map' })` (new
+  `nav.pushUnder(values)` in `src/nav/index.js`): the push of the step gets the island page's entry under it, without
+  painting it. Every exit from the step (Quit, result Back, device Back) then lands on the island page, a second Back
+  on the overview. (A2, A5, R1.1, R1.2)
 - **"Show on map" (overview Up next)**: `onIsland(step.area.id)` plus a one-shot `focusStep` (node id) the island
   page consumes after its first layout: open the step's region, scroll the step tile to the centre of the screen's own
   scroll box (never `scrollIntoView`), focus the tile. (A1, A4)
@@ -205,7 +208,8 @@ focused, reduced motion = instant).
 - Progress beats memory: a remembered region is used only while the island's current region is the same one it was
   when they toggled (stored as `{ chosen, atCurrent }`). Once progress moves the current region (a region boss beaten),
   the new current region opens. (A2)
-- Not saved to disk, not a nav entry, cleared by a mode switch. Saved-state changes: none.
+- Not saved to disk, not a nav entry, cleared by a mode switch and by leaving the Legends tab (LegendsScreen unmounts;
+  progress decides the open region anyway, so this is by design, R1.5). Saved-state changes: none.
 
 ### 2.4 Phone layout (below 520 px of island-list width, same breakpoint as today)
 - Overview: header, Up next, library line, five 64 px rows, final raid row. Target: Continue fully visible on the first
@@ -237,9 +241,11 @@ focused, reduced motion = instant).
 - `resultBack(map, result)` → `{ island: id | null, labelKey: 'lg_toIsland' | 'lg_toMap' }`.
 - `nextOnIsland(map, areaId)` → the `nextCareerStep` answer when it is on that island, else null.
 - helpContext: `legendsWhere({ view: 'map', island })` and the "On screen" line (extend `helpContext.test.js`).
-- Nav: one `src/nav/nav.test.js` case with two slices (`legends.view`, `legends.island`) changed in one commit
-  (Continue): Back from the step lands on the island entry, a second Back on the overview; a toggle change of a
-  non-nav state pushes nothing.
+- Nav: `src/nav/nav.test.js` cases with two slices (`legends.view`, `legends.island`) changed in one commit
+  (Continue) after `pushUnder`: Back from the step lands on the island entry, a second Back on the overview, Forward
+  stops on the island page; without `pushUnder` it is one entry (the bug); Quit unwinds to the island entry; result
+  Next onto another island then Back lands on the NEW island; an under-entry equal to the current one is not added; a
+  stale request expires; a toggle change of a non-nav state pushes nothing.
 
 ### 2.7 i18n keys (all four locales, no em dashes; `locales.test.js` and `i18n-coverage.test.js` must pass)
 | Key | en | es | ja | zh |
@@ -251,6 +257,9 @@ focused, reduced motion = instant).
 | `lg_islandCleared` | Cleared | Superada | クリア | 已通关 |
 | `lg_upNextHere` | Up next here: {step} | Lo siguiente aquí: {step} | ここで次：{step} | 这里的下一步：{step} |
 | `lg_toIsland` | Back to Domain {n} | Volver al Dominio {n} | ドメイン{n}に戻る | 返回领域{n} |
+| `lg_islandStart` (F2) | Start here | Empieza aquí | ここから開始 | 从这里开始 |
+| `lg_islandHereRegion` (R1.6) | In progress, region {r} of {n} | En curso, región {r} de {n} | 進行中、リージョン{r}/{n} | 进行中，区域{r}/{n} |
+| `lg_showOnIsland` (F3) | Show on Domain {n} | Ver en el Dominio {n} | ドメイン{n}で表示 | 在领域{n}中显示 |
 Reused unchanged: `lg_showOnMap`, `lg_continueNext`, `lg_continue`, `lg_careerIslands`, `lg_briefingDomain`,
 `lg_careerRegions`, `lg_careerRegionsHow`, `lg_toMap`, `lg_stepsDone`, `lg_careerDomain`. `lg_careerIslandsAria`
 ("Pick an island") is retired: the list is labelled by its `h2` (`lg_careerIslands`) now, and the key is removed from
@@ -320,6 +329,35 @@ as fix 2 measured.
 
 ---
 
+### 2.13 Merged from the two angle reviews (build agent, 2026-11-24, before building)
+"F" = review "first-time and phone", "R" = review "returning, keyboard, power user". Each must-change item and what the
+build does. Where they touch the same thing the choice is said.
+| # | Item | From | Decision |
+|---|---|---|---|
+| M1 | Island intro (story open, "how regions work") stays until 2 steps of the island are done | F1 | `introShown(area)` (`INTRO_UNTIL = 2`) |
+| M2 | Current island with nothing done says "Start here" (`lg_islandStart`), not "In progress" | F2 | `islandRowFacts` state `start` |
+| M3 | Course Up next link says "Show on Domain {n}" (`lg_showOnIsland`); final raid keeps "Show on map" | F3 | done |
+| M4 | MapView's header is NOT drawn on the island page; its back row carries "‹ All islands" and "course title · Domain N" | F5 | done |
+| M5 | Up next card ABOVE the header button row (all widths), so Continue fits a phone at 150% and is the first Tab stop | F-phone1, R2.6 | Up next moves into the MapView header before the switch / Passport / More row on every width (one DOM order serves both reviews; the adventure map already does this). The fold of the buttons into "More" on phone is held back unless Continue still misses at 150% (measured, section 3) |
+| M6 | Region toggle keeps the tapped header in place (scroll anchor, instant) | F-phone2 | done |
+| M7 | Island page sets the scroll box to 0 on a fresh open; Back restores the overview's scrollTop and focuses the row | F-phone3, F-phone4, R2.4 | Conflict: F says focus with `preventScroll`, R says let the focus bring the row into view after the reset. Choice: restore the remembered scrollTop, then focus with `preventScroll` when the row is inside the box, else centre it inside the box (never `scrollIntoView`) and focus with `preventScroll`. Both goals hold: no page-root scroll, the row always visible |
+| M8 | Phone: story folded to one row from the start; banner stays 110 px | F-phone5 | done (`storyOpen` prop on `AreaExtras`) |
+| M9 | "Up next here" is the island page's solid CTA, full width on phone | F-phone6 | done |
+| M10 | "Bosses beaten" on an overview card only once a boss of that island is beaten | F4 | done |
+| M11 | Locked final raid row is not a button and says what opens it | F6 | already so (`lg_finalRaidLocked`), kept |
+| M12 | Back model: an island entry under the step (`nav.pushUnder`) | R1.1, R1.2 | done, 2.2 and 2.6 rewritten |
+| M13 | `legends.island` slice enabled in EVERY view while a course map is loaded | R1.3 | done |
+| M14 | Return from a step (Quit, result Back, device Back): the played step's tile centred and focused, else the island's next step, else the island heading; never `body` | R1.4, R2.3 | `returnFocusStep`; the island page places itself in a layout effect and MapView no longer resets the scroll for a course (child layout effects run first, the reset undid the placement) |
+| M15 | Region memo lives in LegendsScreen memory: cleared by a mode switch AND by leaving the Legends tab | R1.5 | stated in 2.3 below |
+| M16 | In-progress row names the region ("In progress, region 2 of 4", `lg_islandHereRegion`), badge and aria from one source | R1.6 | done |
+| M17 | Island page headings: island title `h1` (course title a non-heading eyebrow in the back row), "Regions" `h2`, each region `h3` wrapping its toggle `button` (`aria-expanded`, `aria-controls`); opening one never moves focus | R2.1, R2.2 | done; the overview keeps `h1` course title, `h2` islands |
+| M18 | `focusStep` survives a StrictMode double mount: cleared by the parent only after `.focus()` ran on a mounted element | R2.5 | done (a request object in LegendsScreen state, cleared by `onFocusDone`) |
+| M19 | Briefing toggle row: `aria-expanded`, its name says it is not quizzed | R2.7 | the row's text (and so its name) carries `lg_briefingSub` ("Not quizzed") |
+| M20 | `islandFor` also validates inside the slice's `apply` | R owner flags | done |
+| M21 | Real-app checks added: Continue, lesson, phone back (asks), island page; region toggle jump on phone; Continue at 150% phone; device Back paths; StrictMode focus; snapshots on Back without pop-in | F11, R judge rows | in section 3 rows 31 to 40 |
+Item 0 (fresh eyes per angle): the two reviews were fresh agents and between them covered all five angles of section 1
+(first-time and phone; returning, keyboard and power user), two reviewers rather than five.
+
 ## 3. Judge table (fill after building; an agent that did not build it walks the real result)
 
 | # | Item | Angle | Pass/fail | Evidence (screenshot / number) |
@@ -355,6 +393,16 @@ as fix 2 measured.
 | 28 | Cheat rows present where they were (cheat mode on) | A2 | | |
 | 29 | Saved map file byte-identical before and after browsing (no new fields) | A2 | | |
 | 30 | `npx vitest run` green, `npx vite build` ok, four locales complete, no em dashes | all | | |
+| 31 | Device Back (Alt+Left, phone back) from a step started by overview Continue lands on that step's island page | R1.1 | | |
+| 32 | Result Next across islands, then device Back: the NEW island's page | R1.2 | | |
+| 33 | Raid / Weak spots / Legendary / acronym drill from an island page, then Back: same island page | R1.3 | | |
+| 34 | Return from a step: the played tile centred and focused; never focus on `body` | R1.4, R2.3 | | |
+| 35 | Island page `h1`, headings in order, region heading wraps the toggle button | R2.1, R2.2 | | |
+| 36 | Keyboard pick of Legends: Continue is the first Tab stop | R2.6 | | |
+| 37 | `focusStep` survives the StrictMode double mount (dev build) | R2.5 | | |
+| 38 | Newcomer: Continue, lesson 1, Back: the "how regions work" line is on the island page | F1 | | |
+| 39 | Phone: toggle region 3 with region 2 open: the tapped header moves under 4 px | F-phone2 | | |
+| 40 | Phone 390x844 at 150%: Continue fully visible on the overview's first screen | F-phone1 | | |
 
 ## 4. Decisions that may need the owner
 1. **Desktop island list: keep the picture cards or use rows like the phone?** Recommendation: keep the picture cards on
@@ -376,3 +424,235 @@ as fix 2 measured.
 - The domain briefing folds into a toggle row in the island title card.
 Assumed: these four - why: each keeps an existing owner rule or adds no saved state - cost if wrong: a small layout move.
 Before building: judge item 0 (one fresh agent per angle reads this design).
+
+---
+
+## Angle review: first-time and phone (fresh reviewer, 2026-11-24)
+Read this design, the two walk findings, the judge, fix 2, the screenshots `first-time/05-course-map-desktop-0.png`,
+`06-course-map-phone-0.png`, `06-course-map-phone-2.png`, and the current `CareerMap.jsx` / `MapView.jsx` /
+`LegendsScreen.jsx` nav code. No code changed. Each angle judged on its own.
+
+### Angle 1: first-time learner who has never opened the course
+Serves them:
+- One short overview with Continue near the top answers the judge's #1 and "what do I do now".
+- The island page opening at its own top, with only the current region open, ends the "where am I on this long page"
+  problem; "All islands" twice (top and bottom) is a clear way back.
+- The briefing folded into one row removes a dashed box that read as a warning.
+
+Missing or confusing:
+1. **A Continue-only newcomer never sees the island intro.** The story box and the "how regions work" line show only
+   "until a step is done". A newcomer taps Continue on the overview (the design's main path), plays lesson 1, and the
+   first time they ever land on the island page (result Back) both are already gone. Change: hide them once the island
+   has 2 or more steps done (not 1), or once the island page has been shown in this page life AND a step is done
+   (in-memory, no saved state). Add a judge row: "newcomer, Continue, lesson, Back: the regions line is on the island
+   page".
+2. **"In progress" is false for a newcomer.** `currentIsland` is Domain 1 with 0 steps done, so `islandRowFacts`
+   returns `here` and the row says "In progress". Change: a fourth state `start` when `done === 0` on the current
+   island, label "Start here" (`lg_islandStart`, four locales), used in the row and the aria name.
+3. **"Show on map" on a course goes to an island page, not a map.** A1 named the risk but the key is reused unchanged.
+   Change: a course-only label "Show on Domain {n}" (`lg_showOnIsland`); the final raid keeps "Show on map".
+4. **Game numbers on the overview cards.** Desktop cards keep exam weight, steps AND "0 of 5 bosses beaten" (the
+   first-time walk, F2 sev 2: three numbers per card; the judge's 18 game words). Change: the "bosses beaten" line
+   shows only once one boss of that island is beaten; until then the card has exam weight and steps only.
+5. **The island page loses the course context.** Section 2.1 does not say whether MapView's own header (eyebrow,
+   course title, "N of 5 islands cleared", the button row) still renders above the island page. If it does, the page
+   is longer than measured; if it does not, the newcomer has no course title on screen. Change: state it: the MapView
+   header is NOT rendered on the island page; the back row reads "‹ All islands" left and "CompTIA Security+ ·
+   Domain 1.0" right (course short title + domain), so the page still says where it is.
+6. **The locked final raid row on the overview.** A newcomer will tap it. Change: the row is not a button; its text says
+   what opens it ("Opens when all 5 islands are cleared"), as one line, no fight button (keeps fix 2).
+
+What could go wrong:
+- Continue sets `island` and opens the step in one handler; if the nav entries are written in the wrong order, Back
+  from the first lesson lands on the overview and the newcomer never learns islands have pages. The nav test in 2.6
+  covers it; add the same path to the real-app checks (it is only in the judge table as #12).
+- A newcomer taps another island out of curiosity and starts a lesson there; "Up next" on the overview still points to
+  Domain 1. Acceptable (all islands open), but the island page of Domain 3 must not show "Up next here" (it does not,
+  by 2.1 item 4). Fine as designed.
+
+### Angle 2: a learner on a phone, one hand, touch only
+Serves them:
+- Island rows full width, 64 px, chevron; device back unwinds the slice; no sticky bars; bottom "All islands" where
+  the thumb is after scrolling; "Up next here" near the top of the island page is a one-thumb start.
+
+Missing or confusing:
+1. **Continue above the fold at 150% on 390x844 is not designed, only measured.** In the walk shot
+   (`06-course-map-phone-0.png`) Continue already ends about 50 px above the bottom bar at 100%, with a two-line course
+   title and the header buttons above it. At 150% it will not fit, and the target says all 8 cases. Change: on phone
+   width the Up next card renders ABOVE the header button row (eyebrow, title, cleared line, Up next, then the
+   switch / Passport / More row); if that still misses at 150%, the button row folds into the single "⋯ More" menu
+   (switch and Passport inside it) on phone width only. The owner rule (switch in the map header) still holds: it is in
+   the header's menu.
+2. **Exactly one region open makes the tapped header jump.** Opening region 3 closes region 2 above it; the page
+   shrinks above the thumb and region 3's header moves up by a screen or more, often off screen. Change: after a
+   region toggle, keep the tapped header at the same position in the scroll box (read its top before, set scrollTop
+   after layout, instant). Add a judge row: "toggle region 3 with region 2 open on phone: header moves under 4 px".
+3. **Back to the overview loses the overview's scroll place and may scroll the page root.** The overview remounts; its
+   scroll box is the shared `<main>`. Focusing the row with plain `focus()` lets the browser scroll the page root (the
+   same bug `scrollIntoView` had). Change: remember the overview's scrollTop in `LegendsScreen` memory when an island
+   opens, restore it on Back, then focus the row with `{ preventScroll: true }`.
+4. **"Opens at its top" needs an explicit reset.** `<main>` keeps the overview's scrollTop when the island page
+   replaces it (tapping Domain 5 from far down would land mid-page). Change: the island page sets the scroll box to 0
+   in a layout effect on open (not only "no smooth scroll").
+5. **The island page's top is still heavy for a newcomer on a phone.** Back row 44 + banner 110 + title card with the
+   open story box + briefing row + Up next here + regions header + the regions line + the region's objective briefing
+   rows before the first tile: the 1.5-screen target is likely to miss for a newcomer. The cut order in 2.4 folds the
+   story LAST-ish; on phone fold it FIRST: the story starts as a one-line "📖 Story ▸" row on phone width (still shown
+   to a newcomer, per angle 1 item 1, just folded). Keep the banner at 110 (it carries the owner's picture + raid boss
+   rule; at 96 the boss slot gets small).
+6. **"Up next here" as a ghost button is easy to miss and is the fastest phone start.** Change: on the island page it is
+   the solid green button (the page's one solid CTA; the overview's Continue is on another screen), full width on phone.
+7. **The result screen's Back on a phone.** The judge found Next about two screens down on the phone result; "Back to
+   Domain N" sits beside it. This design does not move them; note in 2.9 that the result layout is out of scope so the
+   island page is not blamed for the result's length, and run judge row 10 on phone too.
+
+What could go wrong:
+- A swipe-back on iOS Safari or the Android back button during a running lesson must ask (`nav_leaveRun`) and then land
+  on the island page, not the overview: covered by the existing guard only if the `legends.island` entry sits under
+  the activity entry. Add this path at 390x844 to 2.12.
+- A tap while flicking through the row list opens an island by accident: one Back fixes it. Acceptable.
+
+### Owner rules checked
+- **EVERY NEW IDEA rule (CLAUDE.md, 2026-11-15): angles by SEPARATE agents.** The design says its five angles came
+  from one agent. Item 0 must be done before building (this review covers two of the five; first-time and phone).
+- Switch in the map header: kept, but see phone item 1 (fold into "⋯ More" on phone width only if needed).
+- Domain pictures with the island's raid boss: kept; do not cut the phone banner to 96 px (phone item 5).
+- Scroll inside the screen's own box, never `scrollIntoView`: kept; extend it to the focus on Back (phone item 3).
+- No components declared inside components, no em dashes, four locales: the design keeps them. New keys from this
+  review: `lg_islandStart`, `lg_showOnIsland`.
+- Library-vs-deck note: unchanged on the overview. Fine.
+- No rule broken outright; item 0 is the open process gap.
+
+### Must change before building
+1. Keep the island intro (story, "how regions work") until 2+ steps are done, so a Continue-only newcomer sees it.
+2. "Start here" (not "In progress") on the current island with 0 steps done.
+3. "Show on Domain N" on the course Up next, not "Show on map".
+4. Say that MapView's header is not drawn on the island page; the back row carries course short title + domain.
+5. Phone: Up next above the header button row; fold the buttons into "⋯ More" if Continue still misses at 150%.
+6. Region toggle keeps the tapped header in place (scroll anchor).
+7. Island page resets the scroll box to 0 on open; Back restores the overview's scrollTop and focuses the row with
+   `preventScroll`.
+8. Phone: story folded to one row from the start; banner stays 110 px.
+9. "Up next here" is the solid CTA on the island page, full width on phone.
+10. Hide "bosses beaten" on overview cards until a boss of that island is beaten.
+11. Add to 2.12: Continue, lesson, phone back (asks), lands on island page; region toggle jump on phone; 150% phone
+    Continue.
+
+## Angle review: returning, keyboard, power user
+Fresh reviewer, 2026-11-24, design only (no code changed). Read this plan, the three walk files, the returning and
+first-time course-map screenshots, and `src/nav/history.js`, `src/nav/index.js`, `src/nav/react.js`,
+`LegendsScreen.jsx` (the `legends.view` slice) and `CareerMap.jsx`, so the Back claims below are checked against how
+the nav service really decides "push" versus "unwind".
+
+### R1. Returning learner mid-course with saved progress
+Serves them: Continue first on the overview; the in-progress region opens by itself; "Up next here"; the region memo
+that yields to progress; no saved-state change; layout 1 kept; result Back named "Back to Domain N".
+
+Problems and changes:
+1. **Back from a step started by overview Continue does NOT land on the island page as 2.2 says.** Continue commits
+   `{view: activity, island: X}` in one render, so the nav service pushes ONE entry on top of `{view: map, island:
+   null}`. Device Back (Alt+Left, mouse, phone) from the step therefore lands on the OVERVIEW. Only Quit and the result
+   Back button reach the island page, and only because `flush` finds no earlier `{map, X}` entry to unwind to and pushes
+   a new one. So one step has two different "backs" depending on which back the learner uses. The nav test in 2.6
+   ("Back from the step lands on the island entry") would fail as written.
+   Change: decide it explicitly. Recommended: every exit from a step (Quit, result Back, device Back) lands on the
+   step's island page. Build it by putting an island entry UNDER the step when Continue or result Next changes island
+   (a small nav-service call that pushes the intermediate snapshot without painting it, e.g. `nav.pushUnder(values)`;
+   two plain state commits would flash the island page for a frame). Rewrite the 2.2 Continue bullet and the 2.6 nav
+   case to match, and add the device-Back path to judge row 12.
+2. **Result Next to a step on ANOTHER island** (last lesson of Domain 1, Next opens Domain 2's first lesson): with the
+   design as written, device Back from that step skips the finished result entry ('skip') and lands on Domain 1's page
+   or the overview, not Domain 2's. With change 1 it lands on Domain 2's page. Add a judge row for it.
+3. **The island slice must not switch off mid-flow.** 2.2 enables `legends.island` only for views `map`, `node`,
+   `result`. A raid, Weak spots, Legendary or acronym drill opened from the island page may run under another view
+   (`raid` today), so the slice unregisters, its key drops out of the snapshots pushed meanwhile, and the way back
+   loses the island. Change: enable it whenever a career map is loaded, in every view.
+4. **Scroll and focus on return.** The island page "opens at its top" (2.1). For a returner who just played the 8th
+   tile of region 3, or one who opened another region to browse and played there, top-of-page plus "Up next here" is
+   acceptable but loses their place. Change: on return from a step (Quit, result Back, device Back) centre the tile of
+   the step just played (or the next one, if it opened) inside the screen's own scroll box, as Show on map does, and
+   focus it; keep scrollTop 0 only for a fresh open from the overview row. This also stops the MapView "always at the
+   top" effect from fighting it: run the island-page placement after that effect, in a layout effect.
+5. **Region memo lifetime.** It lives in `LegendsScreen` state, which unmounts when the learner leaves the Legends tab,
+   so a trip to Study clears it. That is acceptable (progress decides anyway) but say so in 2.3 next to "cleared by a
+   mode switch", so nobody files it as a bug.
+6. **Overview progress at a glance**: the row aria text has steps, but a returner also scans for "which region am I
+   in". Add the current region to the in-progress island's row ("In progress, region 2 of 4") from `islandRowFacts`, in
+   both the visible badge and the aria name (one source).
+
+### R2. Keyboard only and screen reader
+Serves them: real headings, named island rows, focus to the island heading on open and back to the row on Back,
+`aria-pressed` removed, "In progress" in words, region toggles not in history, reduced motion respected.
+
+Problems and changes:
+1. **The island page has no `h1`.** The overview's `h1` is the course title in the MapView header; the island page as
+   listed starts with a back row, banner and an `h2` island title. Change: on the island page the island title is the
+   `h1` (course title shown above it as a small non-heading eyebrow), regions `h2`; or keep the MapView header with its
+   `h1` on both screens. Pick one and state it in 2.5 so headings stay in order.
+2. **Region headers**: say the pattern exactly: `h3` (or `h2`, per 1) wrapping a `button` with `aria-expanded` and
+   `aria-controls`, never a `button` given `role="heading"`. Opening a region closes the other one ("exactly one
+   open"): never move focus when that happens, and the closed one must not hold the focused element.
+3. **Focus after a step ends is unspecified.** Quit, result Back and device Back to the island page re-mount it; today
+   focus falls to `body` and a screen reader announces nothing. Change: see R1.4 (focus the played step's tile); when
+   there is no tile (final raid, raid card) focus the island heading.
+4. **Focus back to the row must survive the overview's scroll reset.** MapView sets the scroll box to 0 on show; on
+   desktop island 5's card can sit below the fold after that. Change: restore focus to the `data-island-row` button
+   AFTER the reset and let it scroll into the screen's own box (not `preventScroll` here, not `scrollIntoView`).
+5. **One-shot `focusStep` versus StrictMode** (owner rule: never pair a one-shot guard with a cleanup-only flag). The
+   island page consumes `focusStep` after its first layout; StrictMode mounts twice, and a value cleared by the first
+   mount is gone for the real one. Change: clear `focusStep` only after `.focus()` really ran on a mounted, visible tile
+   (mount flag set on mount), and keep it if the tile is not in the DOM yet.
+6. **Tab order on the overview.** Header buttons (switch, Passport, More) come before Continue, so a keyboard learner
+   tabs three or more times to reach the main action on every visit. Change: when focus enters `<main>` by a keyboard
+   pick of the Legends sidebar entry, put it on Continue (or put the Up next card before the header buttons in DOM
+   order while keeping their visual place). Add to judge row 17 or 18.
+7. **The briefing toggle row** inside the title card needs `aria-expanded` and a name that says it is not quizzed
+   ("Briefing: Domain 1.0, not quizzed"), since the dashed box that carried that meaning is gone.
+
+### R3. Daily power user (opens Legends to continue fast)
+Serves them: overview first with Continue above the fold, no fetch or AI to open an island, result Next unchanged,
+two taps between islands, "Up next here" on the island page.
+
+Problems and changes:
+1. **Every daily visit stays one tap**, good; but with R1.1 unfixed the power user's habit "Continue, play, phone Back"
+   lands on the overview while "play, result Back" lands on the island page. Inconsistent Back is the thing they will
+   notice daily. R1.1 fixes it.
+2. **Passport, More and the switch only on the overview** costs one Back from an island page. Fine (decision 2), but
+   the codex and chest are only on island pages, so "check my codex" is Back, tap row, scroll. Acceptable; no change,
+   just keep the codex pill near the top of the title card (it already is).
+3. **Island page open time** (under 150 ms, no network) is right; also require that going Back to the overview does
+   not re-snapshot the five picture cards (the still snapshots are cached; check the `peekSnap` path paints them before
+   the first frame, no pop-in). Add to judge row 21.
+4. **Forward after Back** re-opens the island page; Forward must never land on a finished step (already 'skip').
+   With R1.1's intermediate entries, check Forward from the overview goes to the island page, then stops.
+
+### Owner-rule flags
+- Back / Forward rule "a screen mounting on an entry restores itself only on a plain true guard": the island slice has
+  no guard, fine; but its `apply` must validate the id (`islandFor`) since an entry can outlive a Start over or a
+  course/adventure switch (2.2 says "validated on every render": also validate inside `apply`).
+- "Mount flags are SET on mount": R2.5.
+- "No components declared inside components": the overview and island page as separate top-level components (2.11
+  says so; keep it).
+- Angles as SEPARATE agents (the "angles, build whole, judge" rule): this review is one such fresh pass for three
+  angles; it does not replace the other angles' fresh passes in judge item 0.
+
+### Judge rows to add
+| # | Item | Angle |
+|---|---|---|
+| 31 | Device Back (Alt+Left, phone back) from a step started by overview Continue lands on that step's island page, same as Quit and result Back | returning, power user |
+| 32 | Result Next across islands, then device Back: lands on the NEW island's page | returning |
+| 33 | Raid / Weak spots / Legendary / acronym drill from an island page, then Back: same island page | returning |
+| 34 | Return from a step: the played step's tile centred and focused; never focus on `body` | returning, keyboard |
+| 35 | Island page has an `h1` (or keeps the header's), headings in order, region heading wraps the toggle button | keyboard |
+| 36 | Keyboard pick of Legends: Continue reachable in one Tab or focused | keyboard, power user |
+| 37 | `focusStep` survives StrictMode double mount (dev build) | keyboard |
+
+### Must change before building (short list)
+1. Fix the Back model (R1.1, R1.2): one entry pushed by Continue means device Back skips the island page; add an
+   island entry under the step and rewrite the 2.2 bullet and 2.6 nav test.
+2. Enable the `legends.island` slice in every view while a career map is loaded (R1.3).
+3. Specify focus and scroll on return from a step: played tile centred and focused (R1.4, R2.3).
+4. Give the island page an `h1` and state the heading/accordion pattern (R2.1, R2.2).
+5. Restore focus to the island row after the overview's scroll reset (R2.4) and make `focusStep` StrictMode-safe
+   (R2.5).
+6. Put Continue first for keyboard users on the overview (R2.6).
