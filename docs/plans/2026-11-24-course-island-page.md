@@ -1,6 +1,6 @@
 # Course island page: the course map becomes an overview, each island gets its own page (2026-11-24)
 
-Status: DESIGN ONLY, nothing built. Related: [career mode](2026-11-14-career-mode.md),
+Status: BUILT (1.76.0 to 1.77.0, build agent 2026-11-24); judge table filled by the builder, independent judge pending. Related: [career mode](2026-11-14-career-mode.md),
 [course bosses](2026-11-15-course-bosses.md), [domain pictures](2026-11-15-domain-pictures.md),
 [course follow-ups](2026-11-15-course-followups.md), the walk in
 [docs/reviews/2026-11-23-legends-walk/](../reviews/2026-11-23-legends-walk/) (first-time/findings.md section 2,
@@ -362,47 +362,54 @@ Item 0 (fresh eyes per angle): the two reviews were fresh agents and between the
 
 | # | Item | Angle | Pass/fail | Evidence (screenshot / number) |
 |---|---|---|---|---|
-| 0 | One fresh agent per angle read this design before the build and nothing missing was left unaddressed | all | | |
-| 1 | Overview: title, header buttons, Up next, library note, island list, final raid; nothing else | A1 | | |
-| 2 | Continue visible without scrolling, 8 cases | A1, A3, A5 | | |
-| 3 | Overview length within target | A1, A3 | | |
-| 4 | Island rows look tappable (chevron, whole row) and open the island page | A1, A3 | | |
-| 5 | Island page opens at its top with the banner (topic picture + raid boss) | A1, owner | | |
-| 6 | First open lesson within 1.5 screens, desktop + phone, newcomer + returning | A1, A2, A3 | | |
-| 7 | Exactly one region open; the region in progress | A1, A2 | | |
-| 8 | Remembered region kept across a lesson; replaced once progress moves the current region | A2 | | |
-| 9 | Region toggles never create Back entries | A2, A4 | | |
-| 10 | Result Back says "Back to Domain N" and lands on that island page | A2 | | |
-| 11 | Quit from a running step lands on the island page | A2 | | |
-| 12 | Continue → Back → Back path: island page, then overview | A2, A5 | | |
-| 13 | Show on map opens the island page at the step, focused | A1, A4 | | |
-| 14 | "Up next here" line shown only when the next step is on this island | A5 | | |
-| 15 | Bottom "All islands" reachable on phone, above the bottom bar | A3 | | |
-| 16 | No sticky bars; no horizontal scroll; no mid-word breaks at 100% and 150% | A3 | | |
-| 17 | Headings h1/h2/h3 in order; island rows named with progress and state | A4 | | |
-| 18 | Focus to the island heading on open, back to the row on Back | A4 | | |
-| 19 | Reduced motion: no smooth scroll anywhere on these screens | A4 | | |
-| 20 | Legends tab from the sidebar opens the overview | A5 | | |
-| 21 | Island page opens under 150 ms, no network | A5 | | |
-| 22 | Course/adventure switch only in the overview header; works with an island open | A2, owner | | |
-| 23 | Library-vs-deck note unchanged on the overview | A1, owner | | |
-| 24 | Lesson cards still collapsed by default | owner | | |
-| 25 | Region bosses all distinct, raid after region bosses, final raid card unchanged | owner | | |
-| 26 | Layout-1 course renders fully on the island page | A2 | | |
-| 27 | Help names "course overview" / "island page of Domain N" | A1, A4 | | |
-| 28 | Cheat rows present where they were (cheat mode on) | A2 | | |
-| 29 | Saved map file byte-identical before and after browsing (no new fields) | A2 | | |
-| 30 | `npx vitest run` green, `npx vite build` ok, four locales complete, no em dashes | all | | |
-| 31 | Device Back (Alt+Left, phone back) from a step started by overview Continue lands on that step's island page | R1.1 | | |
-| 32 | Result Next across islands, then device Back: the NEW island's page | R1.2 | | |
-| 33 | Raid / Weak spots / Legendary / acronym drill from an island page, then Back: same island page | R1.3 | | |
-| 34 | Return from a step: the played tile centred and focused; never focus on `body` | R1.4, R2.3 | | |
-| 35 | Island page `h1`, headings in order, region heading wraps the toggle button | R2.1, R2.2 | | |
-| 36 | Keyboard pick of Legends: Continue is the first Tab stop | R2.6 | | |
-| 37 | `focusStep` survives the StrictMode double mount (dev build) | R2.5 | | |
-| 38 | Newcomer: Continue, lesson 1, Back: the "how regions work" line is on the island page | F1 | | |
-| 39 | Phone: toggle region 3 with region 2 open: the tapped header moves under 4 px | F-phone2 | | |
-| 40 | Phone 390x844 at 150%: Continue fully visible on the overview's first screen | F-phone1 | | |
+| 0 | One fresh agent per angle read this design before the build and nothing missing was left unaddressed | all | pass (2 reviewers for 5 angles) | the two reviews above, merged in 2.13 |
+| 1 | Overview: title, header buttons, Up next, library note, island list, final raid; nothing else | A1 | pass | `dt-new-light-z1-1/2-overview` |
+| 2 | Continue visible without scrolling, 8 cases | A1, A3, A5 | 6 of 8 pass | 100% desktop/phone both themes and 150% desktop: visible (bottom at 0.29 to 0.68 of the box). Phone 390x844 at 150%: FAIL, the app's own header and mode bar fill ~35% of the screen, Continue's card starts below the first screen |
+| 3 | Overview length within target | A1, A3 | desktop pass, phone fail | desktop 1.49 new / 1.44 returning (≤1.5). Phone 3.03 new (target 2.5), 2.67 returning (target 2.0): Up next card, library tiles (newcomer), 5 rows, final raid row and the trademark notice; was 9.4 |
+| 4 | Island rows look tappable (chevron, whole row) and open the island page | A1, A3 | pass | whole card/row is the button, "›" on both; rows ≥64 px |
+| 5 | Island page opens at its top with the banner (topic picture + raid boss) | A1, owner | pass | scrollTop 0 on open, all 5 banners carry their raid boss: titan, hydra, chronos, vampire, seraph |
+| 6 | First open lesson within 1.5 screens, desktop + phone, newcomer + returning | A1, A2, A3 | pass at 100% | desktop 1.41 new / 1.33 returning; phone 1.48 new / 1.44 returning (top of tile). At 150%: desktop 2.22/2.09, phone ~5: fail at 150% |
+| 7 | Exactly one region open; the region in progress | A1, A2 | pass | new: r1, returning: r2 |
+| 8 | Remembered region kept across a lesson; replaced once progress moves the current region | A2 | pass (app) + unit | r3 opened, lesson, back: r3 still open; progress rule in `courseNav.test.js` |
+| 9 | Region toggles never create Back entries | A2, A4 | pass | history.length unchanged after 2 toggles |
+| 10 | Result Back says "Back to Domain N" and lands on that island page | A2 | pass | "BACK TO DOMAIN 1.0", lands on security-d1 |
+| 11 | Quit from a running step lands on the island page | A2 | pass | the step's own button now reads "← Back to Domain 1.0" |
+| 12 | Continue → Back → Back path: island page, then overview | A2, A5 | pass | desktop and phone, device Back asks (nav_leaveRun) first |
+| 13 | Show on map opens the island page at the step, focused | A1, A4 | pass | link reads "Show on Domain 1.0"; tile focused and in view, desktop and phone |
+| 14 | "Up next here" line shown only when the next step is on this island | A5 | pass | unit (`nextOnIsland`) + seen only on Domain 1 |
+| 15 | Bottom "All islands" reachable on phone, above the bottom bar | A3 | pass | page bottom padding clears the bar (screens) |
+| 16 | No sticky bars; no horizontal scroll; no mid-word breaks at 100% and 150% | A3 | pass except phone 150% | no sticky bar; scrollWidth = clientWidth everywhere; no broken words at 100% (all cases) and desktop 150%; phone 150%: long words in lesson tiles ("Confidentiality,") still break, the tile label is ~80 px wide there |
+| 17 | Headings h1/h2/h3 in order; island rows named with progress and state | A4 | pass | overview h1 course, h2 islands; island h1, h2 Regions, h3 per region; row name "Domain 1.0: General Security Concepts, 15 of 48 steps done. In progress, region 2 of 4" |
+| 18 | Focus to the island heading on open, back to the row on Back | A4 | pass | H1 on open (row tap, Forward); row button on Back (button and device) |
+| 19 | Reduced motion: no smooth scroll anywhere on these screens | A4 | pass by code | island placement and toggles are instant always; only the final raid "Show on map" scroll is smooth, and not under reduced motion. Not run with the media flag |
+| 20 | Legends tab from the sidebar opens the overview | A5 | pass | desktop and phone bottom bar |
+| 21 | Island page opens under 150 ms, no network | A5 | pass with a note | 23 to 25 ms tap to painted; the first open fetches the region boss drawing once (art loader), no data or AI request |
+| 22 | Course/adventure switch only in the overview header; works with an island open | A2, owner | pass | switch in the overview header (phone: switch + "⋯" on one row, Passport moved into More); mode switch with an island open and back: overview (a bug found and fixed: the slice re-registered and restored the old island) |
+| 23 | Library-vs-deck note unchanged on the overview | A1, owner | pass | same component, tiles for a newcomer |
+| 24 | Lesson cards still collapsed by default | owner | pass by code | lesson screen untouched |
+| 25 | Region bosses all distinct, raid after region bosses, final raid card unchanged | owner | pass by code | career.js untouched; final raid card same component (on desktop it sits in the grid's free cell) |
+| 26 | Layout-1 course renders fully on the island page | A2 | pass (simulated) | a seed with regions removed and layout 1: ObjectiveCards with h3 toggles, one open; a real layout-1 save was not available |
+| 27 | Help names "course overview" / "island page of Domain N" | A1, A4 | pass (unit) | `helpContext.test.js`; live state carries `course` + `island`; not read back from a real Help prompt |
+| 28 | Cheat rows present where they were (cheat mode on) | A2 | pass | ⚡ rows under tiles and on the raid card |
+| 29 | Saved map file byte-identical before and after browsing (no new fields) | A2 | pass | no feature-data write while browsing (only stubbed config/modes posts the app always makes) |
+| 30 | `npx vitest run` green, `npx vite build` ok, four locales complete, no em dashes | all | pass | 271 files / 4293 tests; build ok; locale tests green |
+| 31 | Device Back (Alt+Left, phone back) from a step started by overview Continue lands on that step's island page | R1.1 | pass | `history.back()` (what Alt+Left does in a tab) + nav unit tests; Electron's Alt+Left not run (agents never run Electron) |
+| 32 | Result Next across islands, then device Back: the NEW island's page | R1.2 | pass (unit) | nav.test.js case; the app run was Next on the same island (lands right); a cross-island Next was not reached in the app |
+| 33 | Raid / Weak spots / Legendary / acronym drill from an island page, then Back: same island page | R1.3 | pass (acronym drill, Weak spots) | island raid and Legendary not run (locked in the seed) |
+| 34 | Return from a step: the played tile centred and focused; never focus on `body` | R1.4, R2.3 | pass | desktop and phone (phone first failed: placed before the phone layout settled; fixed) |
+| 35 | Island page `h1`, headings in order, region heading wraps the toggle button | R2.1, R2.2 | pass | h3 > button, aria-expanded, aria-controls on the open one |
+| 36 | Keyboard pick of Legends: Continue is the first Tab stop | R2.6 | pass | was "Show on Domain 1.0" first; the button now comes first in DOM order (drawn after the text) |
+| 37 | `focusStep` survives the StrictMode double mount (dev build) | R2.5 | pass | dev server runs StrictMode; every focus case above landed; the request is cleared by the parent only after `.focus()` ran |
+| 38 | Newcomer: Continue, lesson 1, Back: the "how regions work" line is on the island page | F1 | pass | `[data-regions-how]` present after lesson 1 |
+| 39 | Phone: toggle region 3 with region 2 open: the tapped header moves under 4 px | F-phone2 | pass | 0 px (r3, r1, r4), desktop and phone |
+| 40 | Phone 390x844 at 150%: Continue fully visible on the overview's first screen | F-phone1 | fail | see row 2: the app shell itself takes the first screen at that zoom; folding the map buttons cannot help since Continue sits above them |
+The build agent filled this table; an independent judge still has to redo it. Screens and scripts:
+`/tmp/claude-1000/-data-projects-Ebiki-AI-Flashcards/2d7bf460-8086-4e63-a8c3-d3b69b98ae0f/scratchpad/isl/` (`final-matrix.txt`,
+`final-flows.txt`, `final-flows-phone.txt`, `shots/`).
+Additions made while measuring (not in the reviews): on a phone, the lessons already done at the start of an objective
+fold into one "✅ 3" pill (expand to see them), closed region headers are at most two lines with their state beside the
+name, the region summary line shows only on wide screens, the island theme only during the intro, and the back row shows
+steps instead of the course name.
 
 ## 4. Decisions that may need the owner
 1. **Desktop island list: keep the picture cards or use rows like the phone?** Recommendation: keep the picture cards on
