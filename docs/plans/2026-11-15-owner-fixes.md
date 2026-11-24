@@ -13,7 +13,7 @@ The owner tested the new features on their own setup, and much of it did not wor
 3. [ ] **Course cards can't be deleted.** Cards that belong to a course are refused in the deck browser, so a course can't break. Proof: a test plus a screenshot.
 
 ## 2. First run as a new user
-4. [ ] **Start choice.** The first Legends screen chooses between "Career mode" and "Choose your own adventure"; it no longer defaults to the intro.
+4. [x] (2026-11-24: seen in the first-time walk, `docs/reviews/2026-11-23-legends-walk/first-time/01-first-screen-desktop.png`) **Start choice.** The first Legends screen chooses between "Career mode" and "Choose your own adventure"; it no longer defaults to the intro.
 5. [ ] **No CompTIA in Spanish.** A course is offered only to a mode it fits; the questionnaire never offers one.
 6. [ ] **Calmer map.**
    - A big "Continue: next step" button.
@@ -23,8 +23,11 @@ The owner tested the new features on their own setup, and much of it did not wor
 ## 3. Readability and learning
 7. [ ] **Formatted lesson cards:** 📖 meaning, 💡 example box, ⭐ key points as bullets, category tag. Few emoji, only where they help.
 8. [ ] **An example on every card:** fluff free, organized, accurate. Proof: the coverage test plus a rewrite of abstract examples (separate agent).
-9. [ ] **📖 Learn it and 🧠 Memory hook on every lesson card**, usable before the quiz. Proof: screenshot.
-10. [ ] **Easy to understand:** an independent reviewer reads the screens and answers that question.
+9. [x] **📖 Learn it and 🧠 Memory hook on every lesson card**, usable before the quiz. Proof: screenshot.
+   (2026-11-24, 1.74.13: every card has both when opened; the first card opens by itself so they are in view.
+   `docs/reviews/2026-11-23-legends-walk/lesson-phone-learnit-hook.png`.)
+10. [ ] (2026-11-24: an independent judge did this, `docs/reviews/2026-11-23-legends-walk/judge-2026-11-24.md`: "better,
+   not solved"; fixes 1 to 4 followed, a re-judge is next) **Easy to understand:** an independent reviewer reads the screens and answers that question.
 
 ## 4. Performance
 11. [ ] **The faint grid at the top of the map:** it is the empty practice calendar, not a slowdown. It is hidden while empty, and the map's load is measured.
