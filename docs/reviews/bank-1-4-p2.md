@@ -15,3 +15,15 @@ Stamped: p2 on 467, p2b on 23. The 5 unsettled questions go to rewrite with the 
 
 Note: the solvers saw that stored answer letters repeat per card. Learners never see stored order: the app deals option
 positions per quiz (`balancedOrder`, plan D2.4).
+
+## Round 2 (2026-11-24): the 112 changed after reviews A and B
+| Solver | Questions | Matched the key | Confident |
+|---|---|---|---|
+| p2 | 112 | 112 | 103 (9 "two could fit") |
+| p2b, the 10 changed BEST | 10 | 10 | 10 |
+
+Of the 9 "two could fit", the solver's own note says why the other option fails in 3 (c5a77381.6 whole-drive
+encryption does not stop staff on a running server; 79e80afb.6 full-disk encryption does not travel with a backup;
+82dc7dfc.6 OCSP drops the required list): judged tempting distractors, not two answers, and stamped p2 (coordinator's
+decision). The other 6 go to rewrite: 959d0133.1, 6b4f11cb.9, b7ab40d7.3, a5317701.7, a5317701.9, 84899d00.5 (also a
+wording slip: options say "lock" in a garage door opener stem).
