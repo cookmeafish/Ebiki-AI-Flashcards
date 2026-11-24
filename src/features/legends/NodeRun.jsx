@@ -648,7 +648,8 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
     )
     // The runner sits in a plain block: as a grid item its auto margins shrank it to its content (a short question made
     // a narrow quiz, and the column changed width from question to question).
-    if (!boss) return <div style={{ display: 'grid', gap: 4 }}>{renewRow}<div>{runner}</div></div>
+    // Under the running quiz, not above it beside the exit (a learner read it as part of the quiz's controls).
+    if (!boss) return <div style={{ display: 'grid', gap: 4 }}><div>{runner}</div>{renewRow}</div>
     // The fight ends when the boss has no health left (a win: stars count the answers given) or the learner no
     // lives (the rest of the questions count as missed).
     const outcome = fightOutcome(fs, o)
