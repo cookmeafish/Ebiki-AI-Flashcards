@@ -85,17 +85,36 @@ function CareerBanner({ map, area, height: tall }) {
   )
 }
 
-function IslandCard({ t, map, area, selected, onPick }) {
+const ISLAND_COMPACT_BELOW = 520 // px of the island grid's width: below it, island cards show no picture
+
+function IslandCard({ t, map, area, selected, onPick, compact = false }) {
   const colors = paletteColors(area.palette)
   const p = islandProgress(area)
+  if (compact) {
+    // One short row per island on a phone: the domain, its title, steps done and a thin bar.
+    return (
+      <button type="button" onClick={onPick} aria-pressed={selected} aria-label={`${t('lg_careerDomain', { n: area.number })}: ${area.title}, ${t('lg_stepsDone', { i: p.done, n: p.total })}`} className="btn-press" style={{
+        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 12px', textAlign: 'left', cursor: 'pointer', minWidth: 0,
+        borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
+        ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
+      }}>
+        <span style={{ minWidth: 0 }}>
+          <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
+          <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2 }}>{area.title}</span>
+        </span>
+        <span aria-hidden="true" style={{ fontSize: 12, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{p.done}/{p.total}</span>
+        <span aria-hidden="true" style={{ gridColumn: '1 / -1' }}><ProgressBar value={p.done} max={p.total} color={colors.deep} height={5} /></span>
+      </button>
+    )
+  }
   return (
     <button type="button" onClick={onPick} aria-pressed={selected} className="btn-press" style={{
       display: 'flex', flexDirection: 'column', gap: 6, padding: 0, overflow: 'hidden', textAlign: 'left', cursor: 'pointer', minWidth: 0,
       borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
       ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
     }}>
-      <CareerBanner map={map} area={area} height={76} />
-      <div style={{ padding: '0 10px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      {!compact && <CareerBanner map={map} area={area} height={76} />}
+      <div style={{ padding: compact ? '8px 10px 10px' : '0 10px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>
           {t('lg_careerDomain', { n: area.number })}
           {area.status === 'done' && <span aria-label={t('lg_areaDone')}>👑</span>}
@@ -311,6 +330,18 @@ export function FinalRaidCard({ t, map, onOpen, cheat }) {
   const cleared = islands.filter((a) => a.status === 'done').length
   const locked = node.status === 'locked'
   const done = node.status === 'done'
+  if (locked && !cheat) {
+    // Locked: one short row (a full card with a fight button looked ready to play and filled a phone screen).
+    return (
+      <div data-final-raid="" data-locked="" style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 12px', borderRadius: RADIUS.md, background: C.surfaceSunken, border: `2px solid ${C.border}` }}>
+        <LegendsArt kind="raids" motif={node.motif} height={40} width={40} round={RADIUS.sm} locked />
+        <div style={{ minWidth: 0, fontSize: 13, color: C.inkDim, fontWeight: 700, lineHeight: 1.35 }}>
+          <span style={{ color: C.ink, fontWeight: 900 }}>👑 {t('lg_finalRaid')}: {t('lg_finalRaidName')}</span><br />
+          🔒 {t('lg_finalRaidLocked', { i: cleared, n: islands.length })}
+        </div>
+      </div>
+    )
+  }
   return (
     <div data-final-raid="" style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', padding: 14, borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(locked ? C.border : C.warning, { bottomColor: locked ? C.border : shade(C.warning, 30) }) }}>
       <LegendsArt kind="raids" motif={node.motif} height={84} width={84} round={RADIUS.md} locked={locked} />
@@ -409,7 +440,8 @@ function BossCard({ t, area, colors, onOpen, onLegendary, ctx, cheat }) {
       </div>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {weak && <ChunkyButton variant="ghost" color={C.warning} disabled={weak.status === 'locked' && !cheat} onClick={() => onOpen(area, weak)}>🎯 {t('lg_kind_weak')}{area.bonusLife ? ' 💖' : ''}</ChunkyButton>}
-        <ChunkyButton color={C.danger} disabled={locked && !cheat} onClick={() => onOpen(area, boss)}>⚔️ {boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
+        {/* Locked, it is a plain grey outline (a bright red disabled button looked ready to fight). */}
+        <ChunkyButton color={locked && !cheat ? C.inkDim : C.danger} variant={locked && !cheat ? 'ghost' : 'solid'} disabled={locked && !cheat} onClick={() => onOpen(area, boss)}>⚔️ {boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
         {area.status === 'done' && (
           <ChunkyButton variant="ghost" color={C.purple} disabled={!ctx.ai.hasKey} onClick={() => onLegendary(area)}>🏅 {area.legendary ? t('lg_legendaryAgain') : t('lg_legendaryStart')}</ChunkyButton>
         )}
@@ -438,6 +470,17 @@ function LibraryNote({ t, map, deck }) {
       </span>
     </div>
   )
+  // Shown in full until the first step is done; after that one quiet line that opens it (it took the space under Up
+  // next on every visit).
+  const started = map.areas.some((a) => (a.nodes || []).some((n) => n.status === 'done'))
+  const [open, setOpen] = useState(false)
+  if (started && !open) {
+    return (
+      <button type="button" data-library-note="" aria-expanded="false" onClick={() => setOpen(true)} style={{ alignSelf: 'flex-start', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.inkDim, background: 'none', border: 'none', padding: '4px 0', cursor: 'pointer', minHeight: 28 }}>
+        ▸ 📚 {t('lg_libraryTitle', { n: items.length })} · 🃏 {deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone')}
+      </button>
+    )
+  }
   return (
     <div data-library-note="" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
       {tile('📚', t('lg_libraryTitle', { n: items.length }), t('lg_libraryBody'), C.info)}
@@ -452,6 +495,19 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
   // A picked island scrolls into view (on a phone the five cards stack, and the page changed out of sight).
   const pageRef = useRef(null)
   const picked = useRef(false)
+  // On a narrow screen the island cards drop their pictures (five stacked pictures pushed the lessons about 8 phone
+  // screens down); the chosen island's banner below keeps its picture.
+  const gridRef = useRef(null)
+  const [narrowGrid, setNarrowGrid] = useState(false)
+  useEffect(() => {
+    const el = gridRef.current
+    if (!el || typeof ResizeObserver !== 'function') return undefined
+    const fit = () => setNarrowGrid(el.clientWidth > 0 && el.clientWidth < ISLAND_COMPACT_BELOW)
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   // Inside the SCREEN's own scroll box, never scrollIntoView (it also scrolled the page root: header out of the window).
   useEffect(() => {
     const el = pageRef.current
@@ -482,8 +538,8 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
       <LibraryNote t={t} map={map} deck={ctx.subject?.modeDeck} />
       <div>
         <div style={{ fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase', marginBottom: 8 }}>🏝️ {t('lg_careerIslands', { course: map.career?.title || '' })}</div>
-        <div role="group" aria-label={t('lg_careerIslandsAria')} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
-          {map.areas.filter((a) => !isFinalArea(a)).map((a) => <IslandCard key={a.id} t={t} map={map} area={a} selected={a.id === area.id} onPick={() => { picked.current = true; setIslandId(a.id) }} />)}
+        <div ref={gridRef} role="group" aria-label={t('lg_careerIslandsAria')} style={{ display: 'grid', gridTemplateColumns: narrowGrid ? 'minmax(0, 1fr)' : 'repeat(auto-fill, minmax(150px, 1fr))', gap: narrowGrid ? 6 : 10 }}>
+          {map.areas.filter((a) => !isFinalArea(a)).map((a) => <IslandCard key={a.id} t={t} map={map} area={a} compact={narrowGrid} selected={a.id === area.id} onPick={() => { picked.current = true; setIslandId(a.id) }} />)}
         </div>
         <div style={{ marginTop: 10 }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></div>
         {careerFor(map.career?.id)?.noticeKey && <div style={{ fontSize: 11.5, color: C.inkFaint, marginTop: 8 }}>{t(careerFor(map.career.id).noticeKey)}</div>}
@@ -504,10 +560,12 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
             <AreaExtras ctx={ctx} modeId={ctx.subject.modeId} area={area} />
           </div>
         </div>
-        {area.brief && <Briefing key={area.id} t={t} colors={colors} label={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} open={!(area.nodes || []).some((n) => n.status === 'done')} />}
+        {/* Closed by default: open, it was a wall of text between the island and its lessons. */}
+        {area.brief && <Briefing key={area.id} t={t} colors={colors} label={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} />}
         {byRegion ? (<>
           <div style={{ fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase' }}>{t('lg_careerRegions', { n: area.regions.length })}</div>
-          <div style={{ fontSize: 13, color: C.inkDim, marginTop: -6 }}>{t('lg_careerRegionsHow')}</div>
+          {/* How regions work: for a first visit; once a step of the island is done the learner knows. */}
+          {!(area.nodes || []).some((n) => n.status === 'done') && <div style={{ fontSize: 13, color: C.inkDim, marginTop: -6 }}>{t('lg_careerRegionsHow')}</div>}
           {careerRegions(area).map((r, _i, regions) => (
             <RegionCard key={r.id} t={t} area={area} region={r} regions={regions} colors={colors} cheat={cheat} open={openId === r.id}
               onToggle={() => setOpenId((cur) => (cur === r.id ? null : r.id))} onOpen={onOpen} />

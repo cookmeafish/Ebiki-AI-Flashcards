@@ -41,7 +41,9 @@ const pill = (color) => ({ fontFamily: FONT.body, fontWeight: 900, fontSize: 12.
 // ── Story ──────────────────────────────────────────────────────────────────────────────────────────────────────
 function StoryCard({ ctx, modeId, area }) {
   const { t } = ctx
-  const [open, setOpen] = useState(!area.storySeen)
+  // Open on a first visit only: once a step of the area is done it stays a one-tap pill (a returning learner scrolled
+  // past it on every visit).
+  const [open, setOpen] = useState(!area.storySeen && !(area.nodes || []).some((n) => n.status === 'done'))
   if (!area.story?.length) return null
   const sid = `lg-story-${area.id}`
   const seen = () => { setOpen(false); if (!area.storySeen) updateMap(modeId, (m) => (m ? patchArea(m, area.id, { storySeen: true }) : m)) }
