@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 6,
+ "rev": 7,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -495,6 +495,111 @@
     "i1-4-f292beae": {
      "sig": "1sjau1i",
      "slots": "d1d1s1s1s1S1S1S1A1S2"
+    }
+   }
+  },
+  "2.1": {
+   "file": "q-2-1.json",
+   "rev": 1,
+   "cards": {
+    "i2-1-065ea13c": {
+     "sig": "tq986",
+     "slots": "d1d1s1s1A1S2--------",
+     "short": "More scenes would need hacktivists in wartime or pre-positioning, both contested."
+    },
+    "i2-1-28f3af6b": {
+     "sig": "zk2bnq",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-2cf358a6": {
+     "sig": "pt8ruj",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-32e687a4": {
+     "sig": "1cxzd6c",
+     "slots": "d1d1s1s1S1A1S2------",
+     "short": "Leaks and floods for a cause belong to the hacktivist card; further belief scenes would repeat them."
+    },
+    "i2-1-33ce6508": {
+     "sig": "g8bydt",
+     "slots": "d1d1s1s1S1A1S2------",
+     "short": "The course treats disruption as an effect serving another goal, so most further motive questions would also fit money or beliefs."
+    },
+    "i2-1-34d297c4": {
+     "sig": "5oqy3h",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-595d0ac6": {
+     "sig": "vtld10",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-5d300acf": {
+     "sig": "kwj0qh",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-67047160": {
+     "sig": "1ieepxc",
+     "slots": "d1d1s1s1A1S2S1------",
+     "short": "Each motivation in the overview card is tested again in its own card, so more overview questions would repeat them."
+    },
+    "i2-1-7441fae3": {
+     "sig": "q2xuwc",
+     "slots": "d1d1s1s1S1A1S2------",
+     "short": "Further scenes repeat the hidden, no-demand decision, and data exfiltration is partly true in any spying scene."
+    },
+    "i2-1-75573ecf": {
+     "sig": "14swbp4",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-765d31b4": {
+     "sig": "paf7wg",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-7bd60b6b": {
+     "sig": "c5cw5z",
+     "slots": "d1d1s1s1s1S2A1------",
+     "short": "Good intent without permission is contested, so only permission-based scenes are used."
+    },
+    "i2-1-8023de74": {
+     "sig": "pliiao",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-a602bca1": {
+     "sig": "ar3ojk",
+     "slots": "d1d1s1s1A1S2S1------",
+     "short": "The offboarding control is already tested by the insider card; further grudge scenes repeat the decision."
+    },
+    "i2-1-aacde5b1": {
+     "sig": "b1fafy",
+     "slots": "d1d1s1s1A1s1S2S1----",
+     "short": "Further scenes repeat the threat-for-payment decision."
+    },
+    "i2-1-b0dd9537": {
+     "sig": "5ms6p5",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-be91575f": {
+     "sig": "79nqi",
+     "slots": "d1d1s1s1A1S2s1------",
+     "short": "Most further scenes would also fit espionage, blackmail or financial gain; the kept questions stay on moving data out and its signs and defenses."
+    },
+    "i2-1-cc44e0ba": {
+     "sig": "1sty8et",
+     "slots": "d1d1s1s1A1S2--------",
+     "short": "Further scenes repeat the no-demand, no-cause, no-grudge decision."
+    },
+    "i2-1-d01a9792": {
+     "sig": "18bc7df",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-f924dd16": {
+     "sig": "1a6mxsk",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i2-1-fe8ab197": {
+     "sig": "ldrho4",
+     "slots": "d1d1s1s1S1A1S2s1----",
+     "short": "Further scenes repeat the fraud or sale decision."
     }
    }
   }
