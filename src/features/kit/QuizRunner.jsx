@@ -53,6 +53,7 @@ import { judgeAnswer } from './judge'
 import { questionAnswersOf, ensurePrefixHint } from './fightSettings'
 import { choicePromptFor, isWordAnswer } from '../../utils/prefixHint'
 import TalkButton from './TalkButton'
+import { quizProgress } from './quizProgress'
 import TierChip from './TierChip'
 import { speak } from '../../speech'
 import { imeActive, choiceIndex } from '../../utils/keys'
@@ -101,6 +102,7 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
   const [override, setOverride] = useState(null) // { i, q }
   const q = override && override.i === idx ? override.q : questions[idx]
   const total = questions.length
+  const prog = quizProgress(questions, idx, phase === 'feedback') // shown count: the main set only, never growing
   const verdictSeq = useRef(0) // the answer whose feedback is on screen: a late note lands only on it
   useFocusHold(phase !== 'done') // no pop-ups while answering
   // The feedback (right or wrong, the answer, Continue) opened below the fold on a phone: once it shows, the screen's
@@ -392,9 +394,9 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <button onClick={quit} aria-label={t('kit_quit')} data-tip={t('kit_quit')} className="tip tip-b"
           style={{ border: 'none', background: 'transparent', color: C.inkFaint, fontSize: 22, cursor: 'pointer', padding: 4 }}>✕</button>
-        <ProgressBar value={idx + (phase === 'feedback' ? 1 : 0)} max={total} color={C.success} style={{ flex: 1, height: 16 }} label={t('ui_progress')} />
+        <ProgressBar value={prog.done} max={Math.max(1, prog.n)} color={C.success} style={{ flex: 1, height: 16 }} label={t('ui_progress')} />
       </div>
-      {title && <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.purple }}>{title} · {t('kit_progress', { i: idx + 1, n: total })}{q._retry ? ` · 🔁 ${t('kit_again')}` : ''}</div>}
+      {title && <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.purple }}>{title} · {prog.kind === 'retry' ? `🔁 ${t('kit_retryProgress', { i: prog.ri, n: prog.rn })}` : t('kit_progress', { i: prog.i, n: prog.n })}</div>}
       {header && header(q, asChoice ? 'choice' : 'typed')}
       {q.tier != null && <div data-quiz-tier={q.tier} style={{ display: 'flex' }}><TierChip t={t} tier={q.tier} /></div>}
       <div dir="auto" data-quiz-prompt="" style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 22, color: C.ink, lineHeight: glossMap && Object.keys(glossMap).length ? 2.2 : 1.35, whiteSpace: 'pre-wrap' }}>{words(shownPrompt, 'q', { guarded: true, gloss: true })}</div>

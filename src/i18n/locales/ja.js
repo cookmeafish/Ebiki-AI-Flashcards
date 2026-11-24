@@ -1103,6 +1103,7 @@ export default {
   help_messages: "Ebi との会話",
   kit_quitConfirm: '今やめますか？ここまでの回答は記録されます。',
   kit_again: "もう一度",
+  kit_retryProgress: "もう一度：{n}問中{i}問目",
   kit_progress: '{n} 問中 {i} 問目',
   kit_tapTalk: 'タップして話す',
   kit_tapStop: 'タップして送信',

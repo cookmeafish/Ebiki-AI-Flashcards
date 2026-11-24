@@ -1103,6 +1103,7 @@ export default {
   help_messages: "与 Ebi 的对话",
   kit_quitConfirm: '现在停止吗？已作答的部分仍然计算。',
   kit_again: "再来一次",
+  kit_retryProgress: "再来一次：第 {i} 题，共 {n} 题",
   kit_progress: '第 {i} 题，共 {n} 题',
   kit_tapTalk: '点击说话',
   kit_tapStop: '点击发送',

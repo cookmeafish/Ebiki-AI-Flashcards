@@ -1103,6 +1103,7 @@ export default {
   help_messages: "Conversación con Ebi",
   kit_quitConfirm: '¿Parar ahora? Tus respuestas hasta aquí cuentan.',
   kit_again: "Otra vez",
+  kit_retryProgress: "Otra vez: {i} de {n}",
   kit_progress: 'Pregunta {i} de {n}',
   kit_tapTalk: 'Toca para hablar',
   kit_tapStop: 'Toca para enviar',

@@ -1162,6 +1162,7 @@ export default {
   help_messages: "Conversation with Ebi",
   kit_quitConfirm: 'Stop now? Your answers so far still count.',
   kit_again: "Once more",
+  kit_retryProgress: "Once more: {i} of {n}",
   kit_progress: 'Question {i} of {n}',
   kit_tapTalk: 'Tap to talk',
   kit_tapStop: 'Tap to send',
