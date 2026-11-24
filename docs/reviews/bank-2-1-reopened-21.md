@@ -94,3 +94,36 @@ likely organized crime". b0dd9537.2, .3, .5, .8 and aacde5b1.4 were reworded aft
 - Heads-up, not a question fail: d2a.md "Comparing threat actors" step 3 reads "Is the goal payment? Organized crime,
   unless the clue names a state." A state actor rarely names itself; "unless a clue points to a state" would match the
   r10 wording ("no sign of state links").
+
+## Last two
+Reviewer: a separate agent that did not write, fix or earlier review these two. Date: 2026-11-24. Passes 1, 3 and 4 on
+the whole of `i2-1-765d31b4.3` and `i2-1-b0dd9537.5` after the option whys above were rewritten.
+
+- Hash check (sha256 of the question object, first 12 hex), start and end: 765d31b4.3 4024184eb7d8, b0dd9537.5
+  4fac7165921f. Whole file sha256 821b274d...b26e7 at start and end. No bank or stamp file changed; the stamp script
+  was not run.
+- Both rewrites landed word for word as the fix column above gives them.
+- Sources read this session: CISA AA22-187A ("North Korean state-sponsored cyber actors used Maui ransomware" against
+  Healthcare and Public Health organizations; they "likely assume healthcare organizations are willing to pay
+  ransoms"). UK NCSC and NCA, "Ransomware, extortion and the cyber crime ecosystem" ("Many criminals are not experts
+  in conducting attacks"; the buy-a-build model "tends to appeal most to the smaller groups with lower skill levels";
+  "highly organised criminals operating much like legitimate businesses" beside "smaller, less-organised criminal
+  groups"; RaaS portals and a negotiation platform; "Most ransomware incidents are not due to sophisticated attack
+  techniques"; criminals "primarily concerned with financial benefit"). The r10 cards (Organized crime "often well
+  funded; skill ranges from highly professional groups to low skilled members using bought tools ... profit with no
+  sign of state links points to organized crime"; Nation-state nuance "decide by who is behind the attack";
+  Resources example "a lone hacktivist relies on free tools"). d2a.md 2.1: Nation-state, Hacktivist ("hacks to
+  promote a ... cause rather than for profit"; defacement "replaces page content with a protest message"), Organized
+  crime, Threat actor attributes, Comparing threat actors (step 3 now "unless a clue points to a state").
+- Fault hunt: no money, ransom, negotiators or a portal stated as PROOF of an actor (both b0dd9537.5 whys that name
+  the type carry "with nothing pointing to a state" and say "fits"); no "would never" claim (the stem's "would write
+  its own malware" is the board member's claim the key refutes); no line calls all criminals skilled or funded (the
+  key and explain say they vary, as NCSC does); nation-state resources hedged ("typically").
+
+| id | p1 | p3 | p4 | note | fix |
+|---|---|---|---|---|---|
+| i2-1-765d31b4.3 | PASS | PASS | PASS | New option 2 why is true (a defacement is within a lone attacker's reach; the chapter's hacktivist range runs from "lone people with free tools"; the Resources card example). Key (custom tools, years-long campaign) matches the Nation-state card and d2a.md "can afford zero-day exploits and custom implants". Flood script and reused password whys true. One defensible answer; role (security director, utility) stays the same; option ids right (null item a plain description, C16). No dashes. | none |
+| i2-1-b0dd9537.5 | PASS | PASS | PASS | New option 0 why hedged and true; key why matches NCSC (skilled groups to buy-a-build smaller ones) and r10. Option 2 why matches AA22-187A (criminals and some states hit hospitals). Option 3 why ("hacktivists act for a cause, not money") is the card and chapter definition, not a contradicted absolute about a source case. Explain "the biggest groups write their own tools, while smaller ones rent or buy them" matches NCSC's in-house and buy-a-build models. Role (board member, hospital group) consistent; one defensible answer. | none |
+
+Totals for the last two: pass 1 2 PASS, pass 3 2 PASS, pass 4 2 PASS. With the 19 above, all 21 reopened questions
+now pass.
