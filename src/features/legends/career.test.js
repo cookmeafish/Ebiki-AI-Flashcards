@@ -374,6 +374,20 @@ describe('the shipped Security+ course', () => {
     expect(text).not.toContain('Hardware the manufacturer no longer sells.')
     expect(text).toContain('sales stop first (end of sale)')
   })
+  // Pass 4 of the 1.4 question bank found absolutes primary sources contradict (lightweight nodes keep no ledger copy;
+  // reversible tokens exist; cloud key services keep old key versions; some files and fields stay encrypted in
+  // transit). The corrected wording must stay corrected, in the cards and the study guide.
+  it('keeps the fact-checked wording of the corrected 1.4 cards and chapter', () => {
+    const text = JSON.stringify(raw)
+    expect(text).not.toContain('copied to every participant')
+    expect(text).not.toContain('Not encryption, the token cannot be decrypted')
+    expect(text).toContain('a vault token cannot be decrypted, only looked up')
+    const guide = fs.readFileSync(path.resolve(__dirname, '../../../public/careers/security-plus-sy0-701/knowledge/d1.md'), 'utf8')
+    expect(guide).not.toContain('none protects data moving over a network')
+    expect(guide).not.toContain('old versions kept only as long as needed')
+    expect(guide).not.toContain('Every participant node holds a copy of the whole ledger')
+    expect(guide).not.toContain("The block is copied to every node's ledger")
+  })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()
     expect(pkg.areas.map((a) => a.number)).toEqual(Object.keys(OBJECTIVES))
