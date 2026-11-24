@@ -1769,6 +1769,7 @@ export default {
   lg_chestAdded: "El tesoro está en tu mazo.",
   lg_chestInDeck: "En tu mazo",
   lg_passport: "Pasaporte",
+  lg_more: "Más",
   lg_passportHow: "Lo que sabes hacer. Cada zona sella su página cuando vences a su jefe.",
   lg_passportEmpty: "Tu pasaporte se llena a medida que se crean zonas.",
   lg_stamped: "Sellado",

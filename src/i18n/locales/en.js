@@ -1828,6 +1828,7 @@ export default {
   lg_chestAdded: "The treasure is in your deck.",
   lg_chestInDeck: "In your deck",
   lg_passport: "Passport",
+  lg_more: "More",
   lg_passportHow: "What you can do. Each area stamps its page when you beat its boss.",
   lg_passportEmpty: "Your passport fills in as new areas are made.",
   lg_stamped: "Stamped",

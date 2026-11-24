@@ -404,7 +404,7 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
           style={{ border: 'none', background: 'transparent', color: C.inkFaint, fontSize: 22, cursor: 'pointer', padding: 4 }}>✕</button>
         <ProgressBar value={prog.done} max={Math.max(1, prog.n)} color={C.success} style={{ flex: 1, height: 16 }} label={t('ui_progress')} />
       </div>
-      {title && <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.purple }}>{title} · {prog.kind === 'retry' ? `🔁 ${t('kit_retryProgress', { i: prog.ri, n: prog.rn })}` : t('kit_progress', { i: prog.i, n: prog.n })}</div>}
+      {title && <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.purple }}>{title} · <span style={{ whiteSpace: 'nowrap' }}>{prog.kind === 'retry' ? `🔁 ${t('kit_retryProgress', { i: prog.ri, n: prog.rn })}` : t('kit_progress', { i: prog.i, n: prog.n })}</span></div>}
       {header && header(q, asChoice ? 'choice' : 'typed')}
       {q.tier != null && <div data-quiz-tier={q.tier} style={{ display: 'flex' }}><TierChip t={t} tier={q.tier} /></div>}
       <div dir="auto" data-quiz-prompt="" style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 22, color: C.ink, lineHeight: glossMap && Object.keys(glossMap).length ? 2.2 : 1.35, whiteSpace: 'pre-wrap' }}>{words(shownPrompt, 'q', { guarded: true, gloss: true })}</div>

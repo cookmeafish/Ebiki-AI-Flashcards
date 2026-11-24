@@ -169,6 +169,7 @@ function UpNextCard({ t, map, onOpen, onShow, preparing }) {
 export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpen, onLegendary, onEdit, onRestart, onRaid, kindSwitch = null, cheat = null }) {
   const { t, subject } = ctx
   const [passport, setPassport] = useState(false)
+  const [more, setMore] = useState(false) // the "More" row (Change my map, Start over)
   const titleClick = useCheatToggle(ctx)
   const currentRef = useRef(null)
   const stepRef = useRef(null)
@@ -233,12 +234,18 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
           )}
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
-          {!career && <ChunkyButton variant="ghost" color={C.purple} onClick={onEdit} disabled={!ctx.ai.hasKey} style={{ fontSize: 12, padding: '7px 12px' }}>✏️ {t('lg_changeMap')}</ChunkyButton>}
           {kindSwitch && <ChunkyButton variant="ghost" color={C.info} data-kind-switch onClick={kindSwitch.run} style={{ fontSize: 12, padding: '7px 12px' }}>{kindSwitch.label}</ChunkyButton>}
           <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>
           {onRaid && !career && <ChunkyButton variant="ghost" color={C.warning} onClick={onRaid} style={{ fontSize: 12, padding: '7px 12px' }}>⚔️ {t('lg_raid')}</ChunkyButton>}
-          <ChunkyButton variant="ghost" color={C.danger} onClick={onRestart} style={{ fontSize: 12, padding: '7px 12px' }}>↺ {t('lg_restart')}</ChunkyButton>
+          {/* Rare or risky actions behind "More" (Start over sat one tap from Continue in the same size and red). */}
+          <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: '7px 12px' }}>⋯ {t('lg_more')}</ChunkyButton>
         </div>
+        {more && (
+          <div data-map-more-menu="" style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+            {!career && <ChunkyButton variant="ghost" color={C.purple} onClick={onEdit} disabled={!ctx.ai.hasKey} style={{ fontSize: 12, padding: '7px 12px' }}>✏️ {t('lg_changeMap')}</ChunkyButton>}
+            <ChunkyButton variant="ghost" color={C.danger} onClick={onRestart} style={{ fontSize: 12, padding: '7px 12px' }}>↺ {t('lg_restart')}</ChunkyButton>
+          </div>
+        )}
         {cheat && (
           <CheatRow style={{ justifyContent: 'flex-start', marginTop: 8 }}>
             <CheatButton onClick={cheat.setLevel}>⚡ {t('lg_cheatLevel')}</CheatButton>

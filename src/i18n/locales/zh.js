@@ -1769,6 +1769,7 @@ export default {
   lg_chestAdded: "宝物已加入你的卡组。",
   lg_chestInDeck: "已在卡组中",
   lg_passport: "护照",
+  lg_more: "更多",
   lg_passportHow: "你能做到的事。打败区域首领后，那一页就会盖章。",
   lg_passportEmpty: "随着新区域的生成，你的护照会逐渐填满。",
   lg_stamped: "已盖章",

@@ -1769,6 +1769,7 @@ export default {
   lg_chestAdded: "宝物をデッキに追加しました。",
   lg_chestInDeck: "デッキにあります",
   lg_passport: "パスポート",
+  lg_more: "その他",
   lg_passportHow: "できること。ボスを倒すとそのエリアのページにスタンプが押されます。",
   lg_passportEmpty: "新しいエリアができるとパスポートが埋まっていきます。",
   lg_stamped: "スタンプ済み",

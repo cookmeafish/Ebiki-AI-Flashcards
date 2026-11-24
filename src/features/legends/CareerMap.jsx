@@ -5,7 +5,7 @@
 //      each holding its lessons (in order) and its checkpoint;
 //   3. the BOSS card at the end, saying what opens it.
 // Also `loadCareer` (browser half: fetches a package file).
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { ChunkyButton, ProgressBar, depthBorder, shade, tCount } from '../ui'
 import { AreaArt, BossArt, LegendsArt, paletteColors } from './art'
@@ -97,16 +97,18 @@ function IslandCard({ t, map, area, selected, onPick, compact = false }) {
     // One short row per island on a phone: the domain, its title, steps done and a thin bar.
     return (
       <button type="button" onClick={onPick} aria-pressed={selected} aria-label={`${t('lg_careerDomain', { n: area.number })}: ${area.title}, ${t('lg_stepsDone', { i: p.done, n: p.total })}`} className="btn-press" style={{
-        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 12px', textAlign: 'left', cursor: 'pointer', minWidth: 0,
+        display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 12px', textAlign: 'left', cursor: 'pointer', minWidth: 0,
         borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
         ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
       }}>
+        {/* Each domain keeps its topic picture (the owner asked for one per domain), small. */}
+        {careerTopicArt(map, area) ? <img src={careerTopicArt(map, area)} alt="" width={40} height={40} style={{ width: 40, height: 40, objectFit: 'contain', borderRadius: RADIUS.sm }} /> : <span aria-hidden="true" />}
         <span style={{ minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
           <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2 }}>{area.title}</span>
         </span>
         <span aria-hidden="true" style={{ fontSize: 12, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{p.done}/{p.total}</span>
-        <span aria-hidden="true" style={{ gridColumn: '1 / -1' }}><ProgressBar value={p.done} max={p.total} color={colors.deep} height={5} /></span>
+        <span aria-hidden="true" style={{ gridColumn: '2 / -1' }}><ProgressBar value={p.done} max={p.total} color={colors.deep} height={5} /></span>
       </button>
     )
   }
@@ -480,17 +482,20 @@ function LibraryNote({ t, map, deck }) {
   // next on every visit).
   const started = map.areas.some((a) => (a.nodes || []).some((n) => n.status === 'done'))
   const [open, setOpen] = useState(false)
-  if (started && !open) {
-    return (
-      <button type="button" data-library-note="" aria-expanded="false" onClick={() => setOpen(true)} style={{ alignSelf: 'flex-start', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.inkDim, background: 'none', border: 'none', padding: '4px 0', cursor: 'pointer', minHeight: 28 }}>
-        ▸ 📚 {t('lg_libraryTitle', { n: items.length })} · 🃏 {deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone')}
-      </button>
-    )
-  }
-  return (
+  const tiles = (
     <div data-library-note="" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
       {tile('📚', t('lg_libraryTitle', { n: items.length }), t('lg_libraryBody'), C.info)}
       {tile('🃏', deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone'), tCount(t, 'lg_yourDeckBody', inDeck), C.success)}
+    </div>
+  )
+  if (!started) return tiles
+  // One toggle line that stays in place (focus stays on it) and opens and closes the tiles below it.
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <button type="button" data-library-toggle="" aria-expanded={open} onClick={() => setOpen((v) => !v)} style={{ alignSelf: 'flex-start', textAlign: 'left', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.inkDim, background: 'none', border: 'none', padding: '4px 0', cursor: 'pointer', minHeight: 28 }}>
+        {open ? '▾' : '▸'} 📚 {t('lg_libraryTitle', { n: items.length })} · 🃏 {deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone')}
+      </button>
+      {open && tiles}
     </div>
   )
 }
@@ -505,7 +510,8 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
   // screens down); the chosen island's banner below keeps its picture.
   const gridRef = useRef(null)
   const [narrowGrid, setNarrowGrid] = useState(false)
-  useEffect(() => {
+  // Measured before the first paint: measured after it, a phone drew five picture cards first and swapped them.
+  useLayoutEffect(() => {
     const el = gridRef.current
     if (!el || typeof ResizeObserver !== 'function') return undefined
     const fit = () => setNarrowGrid(el.clientWidth > 0 && el.clientWidth < ISLAND_COMPACT_BELOW)
@@ -563,7 +569,8 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
             </div>
             <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 21, color: C.ink, lineHeight: 1.2 }}>{area.title}</div>
             {area.theme && <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.4 }}>{area.theme}</div>}
-            <AreaExtras ctx={ctx} modeId={ctx.subject.modeId} area={area} />
+            {/* Keyed per island: the story box's "open on a first visit" belongs to each island, not the first one shown. */}
+            <AreaExtras key={area.id} ctx={ctx} modeId={ctx.subject.modeId} area={area} />
           </div>
         </div>
         {/* Closed by default: open, it was a wall of text between the island and its lessons. */}
