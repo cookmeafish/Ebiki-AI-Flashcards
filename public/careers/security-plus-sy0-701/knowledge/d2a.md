@@ -146,7 +146,7 @@ APT means advanced persistent threat: a long, adaptive, hidden campaign.
 How to pick the actor from a clue:
 1. Does the person already have legitimate access? Then choose between insider threat (misuse, on purpose or by mistake) and shadow IT (unapproved tools for convenience).
 2. Is there a cause or protest message? Hacktivist.
-3. Is the goal payment? Organized crime, unless the clue names a state.
+3. Is the goal payment? Organized crime, unless a clue points to a state.
 4. Is it long, stealthy and aimed at secrets or infrastructure? Nation-state.
 5. Is it noisy, with downloaded tools and no plan? Unskilled attacker.
 
