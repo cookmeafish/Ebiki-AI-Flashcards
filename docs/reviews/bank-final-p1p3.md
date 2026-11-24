@@ -49,3 +49,17 @@ i1-4-27320b93.1, i1-4-82dc7dfc.0, i1-4-82dc7dfc.6.
 - SP 800-111 and Microsoft "Adding Users to an Encrypted File" were not re-read this session; their claims were taken
   from the round 2 log and checked against d1.md, which says the same.
 - No blind solve was run on the proposed 9c84aaa9.1 options.
+
+## Re-check of 9c84aaa9.1
+
+Reviewer who did not write or earlier review it. Options as stored after commit 621d02d. Sources read this session:
+course cards i1-4-9c84aaa9, i1-4-2c8a9b3f (TPM), i1-4-ca308a3c (HSM), i1-4-bcc5302a (KMS); d1.md 1.4 tools comparison
+(lines 1914 to 1935) and secure enclave section (1895 to 1910); NIST CSRC glossary "hardware security module" (SP 800-57
+Part 2 Rev.1: "A physical computing device that safeguards and manages cryptographic keys"); AWS KMS developer guide
+overview (KMS keys "are protected by FIPS 140-3 Security Level 3 validated hardware security modules").
+
+| id | p1 | p3 | problem | exact fix |
+|---|---|---|---|---|
+| i1-4-9c84aaa9.1 | PASS | PASS | Key true: d1.md "the tools stack ... a KMS for policy, an HSM to hold the KMS's master keys, and TPMs or enclaves" and the scale column; AWS KMS overview shows a KMS built on HSMs. A false as a general claim and its why true (AWS: KMS keys protected by HSMs; d1.md 1931). C false: NIST SP 800-57 Pt 2 calls an HSM a physical device; TPM card says chip or firmware module, never a software service; why's "even when rented as a cloud service" is accurate. D false: d1.md 1933 "A KMS is not hardware"; the per-laptop chip is a TPM (TPM card). No absolute left in any option; lengths 33 to 45 characters, no length tell. One defensible answer. No scene (definition), and .0 and .1 are the card's only two plain definitions. No dashes. Heads-up, not a fail: the key still carries the only hedge word ("often"), but each wrong option is now a concrete claim that only knowledge of the tools rules out, so the earlier form tell is gone. | none |
+
+Not verified: no blind solve was run on the new options.
