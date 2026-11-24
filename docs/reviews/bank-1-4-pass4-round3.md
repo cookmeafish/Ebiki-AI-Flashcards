@@ -54,3 +54,23 @@ Reviewer: a pass 4 agent that did not write or earlier review these questions. D
 ## Other checks
 - No dashes in any fix above. Option item ids not touched by the fixes.
 - Not done: no blind re-solve; the three fixes are not applied or rechecked.
+
+## Re-check
+
+Reviewer: a pass 4 agent that did not write or earlier review these three questions. Date: 2026-11-24. Scope: the three FAILs above, after their fixes. No question or stamp edited.
+
+Hashes (sorted keys, SHA-256, first 16 hex) at the start and end of this re-check, unchanged: 2c8a9b3f.3 `e93533d569940f78`, 27320b93.2 `2ec6da109a86845c`, 126fb5a6.3 `bb4076ebdc618678`.
+
+Sources read this session:
+- Microsoft Learn, TPM fundamentals, Anti-hammering: "TPMs have anti-hammering protection that is designed to prevent brute force attacks, or more complex dictionary attacks"; "allow only a limited number of authorization failures before it prevents more attempts"; Windows TPM 2.0 locks after 32 failures, forgets one every 10 minutes; "Both BitLocker and Windows Hello use the TPM to prevent PIN brute-force attacks"; the TPM "is installed on the motherboard of a computer".
+- PCI SSC Tokenization Guidelines (2011, text extracted from the PDF this session): table 1 (one format keeps "first 6, last 4 of PAN"); 2.1.1 (random number "not mathematically derived from the PAN"; "recovery of the original PAN must not be computationally feasible knowing only the token"; a reversible-encryption token "is an encrypted PAN"); 2.1.2 (token and PAN "typically stored in the card-data vault"); 2.1.3 (vault "often presents the most attractive target"); 4.1 (high-value tokens "may therefore have the same value to an attacker").
+- CA/Browser Forum Baseline Requirements (BR.md): 3.2.2.4 "validating the Applicant's ownership or control of the domain"; 4.2.1 "any data, document, or completed validation used MUST be obtained within the maximum number of days prior to issuing the Certificate" (200 days from 2026-03-15, 100 from 2027-03-15, 10 from 2029-03-15); subscriber profiles: DV allows no organization name, OV carries a verified organization name (3.2.2.1).
+- d1.md 1.4: TPM, HSM ("comes as a network appliance or a plug-in card ... serves many applications"), TPM vs HSM table, Tokenization, Data masking, Self-signed vs third-party ("A public CA does not make a site safe; it confirms who controls the name"). Cards i1-4-2c8a9b3f, ca308a3c, 6f2d42bd, 959d0133, 27320b93, 95a8f79d, 126fb5a6.
+
+| id | verdict | finding | exact fix |
+|---|---|---|---|
+| i1-4-2c8a9b3f.3 | PASS | Option A why now "a separate device, an appliance or plug-in card serving many systems, not a chip built into one laptop": matches d1.md HSM and the HSM card. Key why ("resists dictionary attacks by locking out further guesses") matches Microsoft anti-hammering; the stem's guesses at the startup code fit TPM plus PIN, which Microsoft says the TPM protects from brute force. Escrow and partition whys true. Explain matches the TPM card. Runner and edge null. | none |
+| i1-4-27320b93.2 | PASS | Stem now fixes the token as "a random value that keeps no digits of the card", which is PCI 2.1.1's random method (not mathematically derived), so the key is settled and the table 1 truncated format is excluded; option D is now wrong from the stem. B (not ciphertext) and C (not a hash) true for a random token. Key why "turns back only through a lookup in the vault" matches 2.1.1 (not recoverable from the token alone) and 2.1.2. "which the attackers did not reach" is read from the stem (they copied the membership database; the vault is the provider's); acceptable. Explain matches 2.1.3 and hedges payment-capable tokens per 4.1. | none |
+| i1-4-126fb5a6.3 | PASS | Key why and explain now say control "when the CA checked it", consistent with 4.2.1 reuse of an earlier validation. Key text true for every public CA certificate (3.2.2.4 applies to DV, OV and EV). "does not judge the business" holds: OV and EV verify the organization's identity, not its honesty or practices. Option B, C, D whys true; none claims "only". Explain matches d1.md. | none |
+
+Totals: 3 PASS, 0 FAIL. Not done: no blind re-solve of these three.
