@@ -199,3 +199,189 @@ Reviewer: the pass 4 agent, which did not write or earlier review these question
 | i2-1-fe8ab197.5 | 00e6ffc8f524955d | 00e6ffc8f524955d |
 | i2-1-fe8ab197.6 | 0da260f4c38b3ed9 | 0da260f4c38b3ed9 |
 | i2-1-fe8ab197.7 | 2d76064a85f7efc1 | 2d76064a85f7efc1 |
+
+
+# Set A
+
+Reviewer: a separate pass 4 agent that did not write or earlier review these questions. Date: 2026-11-24. Same file and method as set B above; another fixer was editing other questions in the file at the same time, so only the ids below were read.
+
+## Scope and method
+- Checked the 75 questions listed for this set (10 cards). Each was hashed at the start and again at the end with `questionHash(shapeExamQuestion(q).q)`: none changed.
+- For each: the key, every why line, the explain and any edge and runner, against the sources below, `cards/d2-cards.r7.json` and `public/careers/security-plus-sy0-701/knowledge/d2a.md` section 2.1. CONTESTED, or an absolute a source read contradicts, is a FAIL.
+- No question and no stamp was edited.
+
+## Sources read this pass
+- CISA, Defining Insider Threats, https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats : insider "any person who has or had authorized access to or knowledge of an organization's resources"; negligent insiders usually know the policies; accidental insiders "mistakenly" cause risk; collusive threats work with "an external threat actor"; third-party threats from contractors or vendors given access.
+- NIST CSRC glossary, threat actor, https://csrc.nist.gov/glossary/term/threat_actor : SP 800-150 "An individual or a group posing a threat"; SP 800-221; NISTIR 8286.
+- NIST CSRC glossary, advanced persistent threat, https://csrc.nist.gov/glossary/term/advanced_persistent_threat : sophisticated expertise and significant resources; pursues objectives repeatedly over an extended period; adapts to defenders.
+- UK NCSC and NCA, Ransomware, extortion and the cyber crime ecosystem, https://www.ncsc.gov.uk/whitepaper/ransomware-extortion-and-the-cyber-crime-ecosystem : attackers threaten to leak stolen data; some groups extort without encryption; initial access brokers sell access; ransomware actors buy exploit code.
+- Verizon 2025 DBIR Executive Summary, https://www.verizon.com/business/resources/reports/2025-dbir-executive-summary.pdf (text extracted with pdfjs): "approximately 28% of incidents involving those [state-sponsored] actors had a Financial motive".
+- CISA AA25-343A, https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-343a : GRU unit 74455 likely helped create and fund CARR; CISM created NoName057(16); the groups run "less sophisticated, lower-impact attacks" than APT groups, use default or weak passwords on exposed VNC, DDoS, defacement and hack and leak, and pose as volunteer hacktivists.
+- MITRE ATT&CK G0016 APT29, https://attack.mitre.org/groups/G0016/ : attributed to Russia's SVR; "has obtained and used a variety of tools including Mimikatz, SDelete, Tor, meek, and Cobalt Strike"; also AdFind and BloodHound.
+- No page failed to load (the DBIR PDF came back as binary and was read through pdfjs).
+
+## Totals
+- Checked: 75. PASS: 69. FAIL: 6 (two of them CONTESTED: 765d31b4.1, 765d31b4.9).
+- Error rate: 6 / 75 = 8.0%.
+- Pattern: why lines that rule out a nation-state by low skill or noise ("a state actor would not"), and why lines that treat public tools as the mark of an unskilled attacker. Both are absolutes the sources contradict: state-created fronts run basic, noisy attacks (AA25-343A) and APTs use public tools (APT29). Also the chapter's own line 99 ("the money motive does" separate organized crime from a nation-state) contradicts its line 33 and the DBIR; worth fixing in d2a.md too, outside this pass.
+- Changed while working: none.
+
+## Questions
+
+| id | verdict | source | problem / note | proposed fix |
+|---|---|---|---|---|
+| i2-1-28f3af6b.0 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.1 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.2 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.3 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.4 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.5 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.7 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-28f3af6b.9 | PASS | NCSC/NCA ecosystem paper (extortion for payment is criminal); CISA AA25-343A (hacktivist fronts deface, DDoS, hack and leak); card Hacktivist; d2a.md Hacktivist | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.0 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.1 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.2 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.3 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.5 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.6 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.7 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.8 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-2cf358a6.9 | PASS | card Shadow IT (internal, usually not malicious, unmanaged and unpatched, convenience or slow approval); d2a.md Shadow IT | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.0 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.1 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.3 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.5 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.6 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.8 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-34d297c4.9 | PASS | NIST CSRC threat actor (SP 800-150, SP 800-221, NISTIR 8286); card Attributes of threat actors; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.0 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.1 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.2 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.3 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.4 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.5 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.6 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-595d0ac6.9 | PASS | NIST CSRC threat actor (SP 800-150 "An individual or a group posing a threat"); CISA Defining Insider Threats (unintentional threats); card Threat actors; d2a.md Threat actor | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.0 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.1 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.2 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.3 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.4 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.6 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.7 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.8 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-5d300acf.9 | PASS | CISA Defining Insider Threats (insider; negligence, accidental, intentional, collusive, third-party); card Insider threat; d2a.md Insider threat | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.0 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.1 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.2 | FAIL | CISA AA25-343A (state-created groups CARR, NoName057(16) run low-sophistication attacks with basic tools); card Unskilled attacker | Nation-state why says a state actor "would hide its tracks", an absolute: AA25-343A shows state-created groups running noisy, basic attacks under public personas. | Nation-state why: "Nothing links the scan to a government, and asking in public how to run a free scanner shows little skill." |
+| i2-1-75573ecf.3 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.4 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.5 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-75573ecf.7 | FAIL | CISA AA25-343A (state-linked groups deface and seek attention under volunteer personas, "less sophisticated, lower-impact attacks"); card Unskilled attacker | Nation-state why says a state actor "would not" deface a site to boast; AA25-343A shows state-linked fronts defacing and seeking attention with low skill. | Nation-state why: "Nothing ties the defacement to a government, and a boast with no cause fits a notoriety seeker better." |
+| i2-1-75573ecf.8 | FAIL | CISA AA25-343A (state-funded DDoS fronts with basic tools and limited capability); card Unskilled attacker | Nation-state why says a state actor "would not" send an undisguised default tool flood; AA25-343A shows state-funded groups running basic DDoS tools. | Nation-state why: "Nothing ties the traffic to a government, and an undisguised default tool from one address fits a low-skill attacker better." |
+| i2-1-75573ecf.9 | PASS | NCSC/NCA ecosystem paper (bought tools, opportunistic access); card Unskilled attacker; d2a.md Unskilled attacker | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-765d31b4.1 | FAIL | MITRE ATT&CK G0016 APT29 (attributed to Russia's SVR; "has obtained and used a variety of tools including Mimikatz, SDelete, Tor, meek, and Cobalt Strike"); NIST CSRC APT (SP 800-30 Rev. 1, SP 800-39: persistence, adapts to defenders) | Why line "Reusing public tools marks an unskilled attacker, not an advanced campaign" is contradicted: APT29 reuses public tools. CONTESTED distractor as written. | Option text: "A quick attack run once with downloaded tools". Why: "An APT is defined by a long campaign that adapts, not by its tools; APTs use public tools too, alongside custom ones." |
+| i2-1-765d31b4.2 | PASS | NIST CSRC APT (SP 800-30 Rev. 1, SP 800-39: extended period, adapts to defenders); DBIR 2025 (28% of state-sponsored incidents financial); card Nation-state; d2a.md line 33 | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-765d31b4.4 | PASS | NIST CSRC APT (SP 800-30 Rev. 1, SP 800-39: extended period, adapts to defenders); DBIR 2025 (28% of state-sponsored incidents financial); card Nation-state; d2a.md line 33 | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-765d31b4.6 | PASS | NIST CSRC APT (SP 800-30 Rev. 1, SP 800-39: extended period, adapts to defenders); DBIR 2025 (28% of state-sponsored incidents financial); card Nation-state; d2a.md line 33 | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-765d31b4.7 | PASS | NIST CSRC APT (SP 800-30 Rev. 1, SP 800-39: extended period, adapts to defenders); DBIR 2025 (28% of state-sponsored incidents financial); card Nation-state; d2a.md line 33 | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-765d31b4.9 | FAIL | MITRE ATT&CK G0016 APT29 (Mimikatz, Cobalt Strike, AdFind, BloodHound); NIST CSRC APT | Distractor "Relying on downloaded public tools" is defensible as expected APT behavior (APT29 relies on Cobalt Strike and Mimikatz), and its why "Reusing public tools marks an unskilled attacker" is contradicted. CONTESTED. | Option text: "Running public tools on default settings". Why: "Default settings with no stealth mark an unskilled attacker; APTs also use public tools but tune them, add custom ones and hide." |
+| i2-1-b0dd9537.1 | PASS | NCSC/NCA ecosystem paper (access brokers sell access, extortion only, bought exploit code); DBIR 2025; card Organized crime | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-b0dd9537.2 | PASS | NCSC/NCA ecosystem paper (access brokers sell access, extortion only, bought exploit code); DBIR 2025; card Organized crime | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-b0dd9537.3 | FAIL | Verizon 2025 DBIR executive summary ("approximately 28% of incidents involving those [state-sponsored] actors had a Financial motive"); card Nation-state keyPoints (decide by who is behind the attack, not by the motive alone); d2a.md line 33 | Key is right, but the explain says "Skill and funding do not separate organized crime from a nation-state; the money motive does", an absolute the DBIR and the nation-state card contradict. | Explain: "Skill and funding do not separate organized crime from a nation-state. A quick ransom with no sign of state links points to organized crime, though some states also steal money, so who is behind the attack decides." |
+| i2-1-b0dd9537.6 | PASS | NCSC/NCA ecosystem paper (access brokers sell access, extortion only, bought exploit code); DBIR 2025; card Organized crime | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-b0dd9537.7 | PASS | NCSC/NCA ecosystem paper (access brokers sell access, extortion only, bought exploit code); DBIR 2025; card Organized crime | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-b0dd9537.9 | PASS | NCSC/NCA ecosystem paper (access brokers sell access, extortion only, bought exploit code); DBIR 2025; card Organized crime | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.0 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.1 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.2 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.4 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.5 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.6 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.7 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.8 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-d01a9792.9 | PASS | CISA Defining Insider Threats (insider = authorized access, third parties); card Internal vs external; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-f924dd16.0 | PASS | NIST CSRC APT (significant resources); card Resources/funding; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-f924dd16.1 | PASS | NIST CSRC APT (significant resources); card Resources/funding; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-f924dd16.2 | PASS | NIST CSRC APT (significant resources); card Resources/funding; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+| i2-1-f924dd16.3 | PASS | NIST CSRC APT (significant resources); card Resources/funding; d2a.md attributes | Key correct; every why line, the explain and any edge true. | none |
+
+## Hashes (start and end, first 16 hex)
+
+| id | start | end |
+|---|---|---|
+| i2-1-28f3af6b.0 | f83efeea550a3f7e | f83efeea550a3f7e |
+| i2-1-28f3af6b.1 | 555e51371b25c548 | 555e51371b25c548 |
+| i2-1-28f3af6b.2 | 8f21d4d2b84fe4e1 | 8f21d4d2b84fe4e1 |
+| i2-1-28f3af6b.3 | 2a83804909f69e36 | 2a83804909f69e36 |
+| i2-1-28f3af6b.4 | b65ab5ad9447d9db | b65ab5ad9447d9db |
+| i2-1-28f3af6b.5 | d8310b346e8afae3 | d8310b346e8afae3 |
+| i2-1-28f3af6b.7 | e5e1ab5b7ac25842 | e5e1ab5b7ac25842 |
+| i2-1-28f3af6b.9 | 36fc6139b22e86b4 | 36fc6139b22e86b4 |
+| i2-1-2cf358a6.0 | 9acc9962803e2088 | 9acc9962803e2088 |
+| i2-1-2cf358a6.1 | 1272acb7cdc45c31 | 1272acb7cdc45c31 |
+| i2-1-2cf358a6.2 | 463667cf6a1cbc96 | 463667cf6a1cbc96 |
+| i2-1-2cf358a6.3 | f3f803af41a5047f | f3f803af41a5047f |
+| i2-1-2cf358a6.5 | e18851c6489c58d1 | e18851c6489c58d1 |
+| i2-1-2cf358a6.6 | 0dba0e6a176d9224 | 0dba0e6a176d9224 |
+| i2-1-2cf358a6.7 | aba3850b7a651c8a | aba3850b7a651c8a |
+| i2-1-2cf358a6.8 | 4d3e6436fc011d1a | 4d3e6436fc011d1a |
+| i2-1-2cf358a6.9 | e45a82c7eedc54d9 | e45a82c7eedc54d9 |
+| i2-1-34d297c4.0 | 30d75d5730e68298 | 30d75d5730e68298 |
+| i2-1-34d297c4.1 | c1149f2881500209 | c1149f2881500209 |
+| i2-1-34d297c4.3 | e470b2e5d1c09269 | e470b2e5d1c09269 |
+| i2-1-34d297c4.5 | 59868784469c651f | 59868784469c651f |
+| i2-1-34d297c4.6 | bc30396efb5b2cc9 | bc30396efb5b2cc9 |
+| i2-1-34d297c4.8 | a7e681898f994a20 | a7e681898f994a20 |
+| i2-1-34d297c4.9 | 5495f954a9b13096 | 5495f954a9b13096 |
+| i2-1-595d0ac6.0 | d869c662825c82e6 | d869c662825c82e6 |
+| i2-1-595d0ac6.1 | fefaa973afed0e8f | fefaa973afed0e8f |
+| i2-1-595d0ac6.2 | fd6875dcb961f919 | fd6875dcb961f919 |
+| i2-1-595d0ac6.3 | 75698bc88cbac74a | 75698bc88cbac74a |
+| i2-1-595d0ac6.4 | c787f29013271958 | c787f29013271958 |
+| i2-1-595d0ac6.5 | 1f6a4909a74bf5fd | 1f6a4909a74bf5fd |
+| i2-1-595d0ac6.6 | 9bc04e4a3fc079f4 | 9bc04e4a3fc079f4 |
+| i2-1-595d0ac6.9 | bec6f6f337d759c4 | bec6f6f337d759c4 |
+| i2-1-5d300acf.0 | cd8c08e2a547a14b | cd8c08e2a547a14b |
+| i2-1-5d300acf.1 | c83f99610322f1fc | c83f99610322f1fc |
+| i2-1-5d300acf.2 | 262da3d3cf9ee1c5 | 262da3d3cf9ee1c5 |
+| i2-1-5d300acf.3 | d93e121f7a7e01f6 | d93e121f7a7e01f6 |
+| i2-1-5d300acf.4 | c1f096a0c3753db0 | c1f096a0c3753db0 |
+| i2-1-5d300acf.6 | 339d3ec2548bd13c | 339d3ec2548bd13c |
+| i2-1-5d300acf.7 | ed9a67424ac183d8 | ed9a67424ac183d8 |
+| i2-1-5d300acf.8 | 419af012ca8b0c1e | 419af012ca8b0c1e |
+| i2-1-5d300acf.9 | 0342114752aacd24 | 0342114752aacd24 |
+| i2-1-75573ecf.0 | b2918f0ec3528510 | b2918f0ec3528510 |
+| i2-1-75573ecf.1 | b72059f5b3797a42 | b72059f5b3797a42 |
+| i2-1-75573ecf.2 | b2b4e704fec94398 | b2b4e704fec94398 |
+| i2-1-75573ecf.3 | f5c24019759df413 | f5c24019759df413 |
+| i2-1-75573ecf.4 | d46b9d5283daad0b | d46b9d5283daad0b |
+| i2-1-75573ecf.5 | 4141f12280d4ee70 | 4141f12280d4ee70 |
+| i2-1-75573ecf.7 | 2d30863784f3645f | 2d30863784f3645f |
+| i2-1-75573ecf.8 | 874ad4ad4ecb9fb8 | 874ad4ad4ecb9fb8 |
+| i2-1-75573ecf.9 | e8c5f39782fc8c33 | e8c5f39782fc8c33 |
+| i2-1-765d31b4.1 | 24b389db5e267933 | 24b389db5e267933 |
+| i2-1-765d31b4.2 | a494fb49d7259f38 | a494fb49d7259f38 |
+| i2-1-765d31b4.4 | d29edd10e51912d1 | d29edd10e51912d1 |
+| i2-1-765d31b4.6 | d57114fb14b99845 | d57114fb14b99845 |
+| i2-1-765d31b4.7 | ace380c32ae0aa48 | ace380c32ae0aa48 |
+| i2-1-765d31b4.9 | 769bcac7d8f97ead | 769bcac7d8f97ead |
+| i2-1-b0dd9537.1 | 65e1d0ba4bb88681 | 65e1d0ba4bb88681 |
+| i2-1-b0dd9537.2 | b6846781eb28f039 | b6846781eb28f039 |
+| i2-1-b0dd9537.3 | a0f19d7bfc176aed | a0f19d7bfc176aed |
+| i2-1-b0dd9537.6 | aaed5294633af8df | aaed5294633af8df |
+| i2-1-b0dd9537.7 | 8ccee4fac43ea0f8 | 8ccee4fac43ea0f8 |
+| i2-1-b0dd9537.9 | 33aa833832702303 | 33aa833832702303 |
+| i2-1-d01a9792.0 | 28ea0849c5238fea | 28ea0849c5238fea |
+| i2-1-d01a9792.1 | 667bf987cdfbd060 | 667bf987cdfbd060 |
+| i2-1-d01a9792.2 | bd2137f81c6defba | bd2137f81c6defba |
+| i2-1-d01a9792.4 | 4b95e6baeca65c36 | 4b95e6baeca65c36 |
+| i2-1-d01a9792.5 | a262290089a77364 | a262290089a77364 |
+| i2-1-d01a9792.6 | f74a3f97d3fd87ff | f74a3f97d3fd87ff |
+| i2-1-d01a9792.7 | c54a69415406c565 | c54a69415406c565 |
+| i2-1-d01a9792.8 | 0844f5093abfeed2 | 0844f5093abfeed2 |
+| i2-1-d01a9792.9 | 27e0124de414c1a3 | 27e0124de414c1a3 |
+| i2-1-f924dd16.0 | 6e34faec26d59f99 | 6e34faec26d59f99 |
+| i2-1-f924dd16.1 | dc0f6546a7a616a1 | dc0f6546a7a616a1 |
+| i2-1-f924dd16.2 | 4b4ff459d039ed40 | 4b4ff459d039ed40 |
+| i2-1-f924dd16.3 | 1453a6aaf1ae4318 | 1453a6aaf1ae4318 |
