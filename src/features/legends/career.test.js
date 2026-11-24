@@ -414,6 +414,15 @@ describe('the shipped Security+ course', () => {
     expect(guide).not.toContain('Money-driven attackers choose victims')
     expect(guide).toContain('so prevention alone may not keep it out')
     expect(guide).not.toContain('from a nation-state; the money motive does')
+    // The 2.2 sweep: unsupported systems can still get a rare emergency fix, DMARC does not stop lookalike domains,
+    // multifactor also helps against BEC takeover, built-in accounts are not "published" passwords, one MSP breach
+    // is not always every client.
+    expect(text).not.toContain('so new vulnerabilities stay open forever')
+    expect(guide).not.toContain('stays open permanently')
+    expect(guide).not.toContain('those records stop spoofing but not account takeover')
+    expect(guide).not.toContain('so only process controls')
+    expect(guide).not.toContain('gives access to every client it manages')
+    expect(guide).toContain('but not lookalike domains, faked display names or account takeover')
   })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()

@@ -265,7 +265,7 @@ Defenses work in layers: filtering for spam and malware, sender authentication r
 
 **Why it matters:** One click can start ransomware or wire fraud. Email reaches every employee, so even a low success rate yields victims.
 
-**Common confusions:** Email is the vector; phishing is the social engineering technique carried by it. A real compromised mailbox passes sender authentication checks, so those records stop spoofing but not account takeover.
+**Common confusions:** Email is the vector; phishing is the social engineering technique carried by it. A real compromised mailbox passes sender authentication checks. When a domain enforces those records, they block forged use of that exact domain, but not lookalike domains, faked display names or account takeover.
 
 **Scenario:** Clue: staff receive a message that appears to come from the internal help desk, saying their password expires today and linking to a sign-in page on an unfamiliar domain. Answer: an email-based phishing vector. The closest wrong answer, a watering hole, fails because the attacker contacts the victims directly instead of waiting for them on a site they already visit.
 
@@ -326,7 +326,7 @@ How a voice attack usually runs:
 
 **Why it matters:** Help desks that reset passwords by phone are prime targets; a convincing call can hand over an account protected by multifactor authentication. Call-back verification to a known number and strict identity checks for resets break the chain.
 
-**Common confusions:** Vishing is the attack technique; voice call is the vector. Caller ID proves nothing, since it can be faked. A caller with a false story is also pretexting; when the phone channel is the point, the technique is vishing.
+**Common confusions:** Vishing is the attack technique; voice call is the vector. Caller ID is not proof of identity, since it can be faked. A caller with a false story is also pretexting; when the phone channel is the point, the technique is vishing.
 
 **Scenario:** Clue: a caller claiming to be from the service desk asks an employee to approve "a test push notification" while he fixes her mailbox. Answer: a voice call vector (vishing) used to defeat multifactor authentication. The closest wrong answer, smishing, fails because the contact came through a phone call, not a text message.
 
@@ -375,13 +375,13 @@ How it works:
 **Scenario:** Clue: several employees' laptops were infected the same morning; all had visited the same industry news site, and only those with an outdated browser were hit. Answer: a drive-by download. The closest wrong answer, file-based attachment, fails because no file was opened; the page itself delivered the exploit.
 
 ### Unsupported systems and applications as a threat vector
-Unsupported systems and applications have passed the end of their vendor's support period, so they no longer receive security updates. Any flaw found after support ends stays open permanently, and attackers keep using exploits for it because they keep working.
+Unsupported systems and applications have passed the end of their vendor's support period, so they no longer receive security updates. A flaw found after support ends normally stays open, apart from a rare emergency fix or a paid extended update program, and attackers keep using exploits for it because they keep working.
 
 How support typically ends, using one large vendor's fixed lifecycle as the model:
 1. Mainstream support: security updates, other fixes and feature requests are provided.
 2. Extended support: security updates continue, but no new features or non-security fixes.
 3. End of support: security updates stop, apart from a paid extended security update program for some products.
-4. After that, every new vulnerability is permanent unless the system is upgraded, replaced or isolated.
+4. After that, new vulnerabilities stay open unless the system is upgraded or replaced; isolating it only limits who can reach the flaw.
 
 **Why it matters:** Old systems often run critical processes (factory control, medical devices, a billing app that only works on an old OS), so they stay in service. Government secure-by-design guidance asks vendors to state support periods at the time of sale for this reason. Mitigations: plan upgrades before support ends, isolate what cannot be upgraded on segmented networks, and add compensating controls such as strict allow lists and monitoring.
 
@@ -452,7 +452,7 @@ How to shrink it: inventory listening ports with regular scans, disable unneeded
 **Scenario:** Clue: an internet scan of the company's range shows a remote administration service answering on a branch router, though no one administers it from outside. Answer: an open service port vector; disable the service or block the port at the edge. The closest wrong answer, default credentials, fails because the clue describes the exposed service, not a password problem, though both often appear together.
 
 ### Default credentials as a threat vector (factory passwords)
-Default credentials are the usernames and passwords set by the manufacturer or installer, such as an admin account with a published password, built-in operating system accounts like Guest or Administrator, and service accounts created automatically by a platform. They are documented in manuals and shared online, so leaving them unchanged lets anyone log in.
+Default credentials are the usernames and passwords set by the manufacturer or installer, such as an admin account with a published password. Built-in accounts are a related risk: their names (Guest, Administrator, platform service accounts) are well known, and some come with a blank or fixed password, such as a Windows Guest account switched on with its default blank password. Published defaults appear in manuals and online lists, so leaving them unchanged lets anyone who can reach the login sign in.
 
 How default credential attacks work:
 1. The attacker finds a device or management page, usually through scanning.
@@ -471,11 +471,11 @@ The Mirai botnet in 2016 tried a list of 62 common default username and password
 A supply chain attack reaches an organization through a third party it trusts, by manipulating products, updates or access before or while they reach the customer. The objective lists three kinds of third parties: managed service providers (MSPs), which run customers' IT remotely; vendors, which supply products or services and may hold network access; and suppliers, which provide hardware, components or materials.
 
 How each path is abused:
-1. MSP: breaking into one provider's remote management tools gives access to every client it manages. In July 2021 a flaw in an on-premises remote monitoring and management product used by many MSPs was used to push ransomware to those MSPs' downstream customers.
+1. MSP: breaking into one provider's remote management tools can give access to many or all of the clients it manages. In July 2021 a flaw in an on-premises remote monitoring and management product used by many MSPs was used to push ransomware to those MSPs' downstream customers.
 2. Vendor: credentials or a connection given to a vendor become the attacker's way in, or a vendor's software update carries malicious code.
 3. Supplier: counterfeit or tampered hardware arrives already weakened.
 
-Controls named in government guidance: least privilege for provider accounts, keeping them out of administrator groups and disabled when unused, multifactor authentication on every account, a dedicated connection for provider access, monitoring and logging of provider activity, and contracts requiring security controls and incident notification.
+Controls named in government guidance: least privilege for provider accounts, keeping them out of administrator groups and disabled when unused, multifactor authentication on every provider account that can reach the customer's systems, a dedicated connection for provider access, monitoring and logging of provider activity, and contracts requiring security controls and incident notification.
 
 **Why it matters:** One breach upstream creates many victims downstream, and the traffic arrives from a trusted source, so normal defenses let it in. A large 2025 breach study found third parties involved in about 30 percent of breaches, double the previous year.
 
@@ -576,7 +576,7 @@ How a combined attack is built:
 3. Make the request feel routine or urgent, so checking seems unnecessary or rude.
 4. Collect the information or access, often in small pieces from several people.
 
-**Why it matters:** Help desks, receptionists and finance teams are trained to be helpful, which is exactly what this exploits. Rules that require verification through a separate known channel, badges and escorts for visitors, and call-back procedures stop most attempts.
+**Why it matters:** Help desks, receptionists and finance teams are trained to be helpful, which is exactly what this exploits. Rules that require verification through a separate known channel, badges and escorts for visitors, and call-back procedures make most of these attempts much harder.
 
 **Common confusions:** Impersonation is about who the attacker claims to be; pretexting is about the story told. A clue stressing "a made-up scenario" points to pretexting; one stressing "posed as the CEO" points to impersonation. Brand impersonation copies a whole company's look, not a person.
 
@@ -595,7 +595,7 @@ The US Federal Bureau of Investigation reported about 55.5 billion dollars in ex
 
 **Why it matters:** A single fraudulent transfer can cost a company millions, and recovery depends on reporting within hours.
 
-**Common confusions:** BEC often uses phishing first, but it is defined by the fraud request from a business mailbox. When the message comes from the real hacked account, sender authentication checks pass, so only process controls (out-of-band verification, dual approval) stop it.
+**Common confusions:** BEC often uses phishing first, but it is defined by the fraud request from a business mailbox. When the message comes from the real hacked account, sender authentication checks pass, so process controls (out-of-band verification, dual approval) are what stop the payment; multifactor authentication helps prevent the takeover in the first place.
 
 **Scenario:** Clue: accounts payable receives a message from a long-standing supplier's genuine address, in an existing invoice thread, asking that this month's payment go to a new bank account. Answer: business email compromise. The closest wrong answer, typosquatting, fails because the sender domain is the supplier's real one; the mailbox itself was taken over.
 
