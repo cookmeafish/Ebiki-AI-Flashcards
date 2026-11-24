@@ -1710,6 +1710,8 @@ export default {
   lg_showOnIsland: "Show on Domain {n}",
   lg_briefing: "Briefing",
   lg_doneFold: "Done: {n}",
+  lg_helpers: "Helpers",
+  lg_islandsHead: "Islands",
   lg_careerDomain: "Domain {n}",
   lg_careerWeight: "{p}% of the exam",
   lg_careerObjectives: "Objectives ({n})",

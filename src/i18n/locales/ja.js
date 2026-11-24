@@ -1651,6 +1651,8 @@ export default {
   lg_showOnIsland: "ドメイン {n} で表示",
   lg_briefing: "ブリーフィング",
   lg_doneFold: "完了：{n}",
+  lg_helpers: "お助けアイテム",
+  lg_islandsHead: "島",
   lg_careerDomain: "ドメイン {n}",
   lg_careerWeight: "試験の {p}%",
   lg_careerObjectives: "目標 ({n})",

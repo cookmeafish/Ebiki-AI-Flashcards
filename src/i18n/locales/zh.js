@@ -1651,6 +1651,8 @@ export default {
   lg_showOnIsland: "在领域 {n} 中显示",
   lg_briefing: "简介",
   lg_doneFold: "已完成：{n}",
+  lg_helpers: "道具",
+  lg_islandsHead: "岛屿",
   lg_careerDomain: "领域 {n}",
   lg_careerWeight: "占考试 {p}%",
   lg_careerObjectives: "目标（{n}）",

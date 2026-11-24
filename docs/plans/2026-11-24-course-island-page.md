@@ -403,7 +403,20 @@ Item 0 (fresh eyes per angle): the two reviews were fresh agents and between the
 | 38 | Newcomer: Continue, lesson 1, Back: the "how regions work" line is on the island page | F1 | pass | `[data-regions-how]` present after lesson 1 |
 | 39 | Phone: toggle region 3 with region 2 open: the tapped header moves under 4 px | F-phone2 | pass | 0 px (r3, r1, r4), desktop and phone |
 | 40 | Phone 390x844 at 150%: Continue fully visible on the overview's first screen | F-phone1 | fail | see row 2: the app shell itself takes the first screen at that zoom; folding the map buttons cannot help since Continue sits above them |
-The build agent filled this table; an independent judge still has to redo it. Screens and scripts:
+The independent judge's table: [../reviews/2026-11-24-island-page-judge.md](../reviews/2026-11-24-island-page-judge.md)
+(pass with 8 fixes). Fixed in 1.78.2 and re-measured with the judge's own scripts (cheat mode on, as the owner runs it):
+| Judge fail | Fix | Before → after |
+|---|---|---|
+| 1 Phone overview length | compact island row (picture at row height, number chip + title, state + bar + steps on one line; "In progress" on the row, the region in its name), "Islands" heading on a phone | rows 110-182 → 94-117 screen px (70-87 layout px); returning 3.13 → 2.78 (2.32 without cheats), newcomer 3.49 → 3.17, es 3.27 → 2.95, ja 3.23 → 2.88, zh 3.35 → 2.79. Still over 2.0 / 2.5: the Up next card, the cheat pills, the library tiles (newcomer) and the trademark notice |
+| 2 Phone at 148% | the focused heading is brought into the box when it sits below the first screen; under 300 px no steps beside "All islands"; banner 64 px (raid boss still drawn beside the picture) | h1 focus in view (was below); back row no "1..."; no split words on the island page; first lesson 3.93 screens, Continue still 2.1 screens down (the app shell takes the first screen; outside this page) |
+| 3 Closed region names cut | closed phone header shows the first objective's name (the rest in its button's name), two whole lines, state wraps below when needed | "Security controls", "Cryptographic solutions (part 2 of 2)" whole |
+| 4 Desktop overview with cheats | locked final raid is always the one-line cell (cheat: a small ⚡ bypass); an open final raid takes its own grid row | cards 258-274 px (was up to 418); overview 1.71 → 1.52 newcomer with cheats |
+| 5 Locked raid solid button in cheat mode | grey locked look + ⚡ on the final raid, island raid and region boss rows | shots/v3-ph-ret-isl-security-d1-5.png |
+| 6 Back moved the desktop overview | the old place is kept whenever any part of the row is visible | judge repro: 233 → 0 |
+| 7 Stray "📜 1" | on a course, the helpers sit in the button row, labelled "Helpers:" (`lg_helpers`, four locales) | |
+| 8 es/ja phone returning first lesson | (compact headers above) | 1.51 → 1.45 |
+| Row 32 (was not run) | seeded: a lesson won on Domain 3 from its page, Next opens Domain 1's next lesson | device Back → Domain 1's page (tile focused), Back → Domain 3's page, Back → overview: PASS |
+The builder's first table above is kept as written. Screens and scripts:
 `/tmp/claude-1000/-data-projects-Ebiki-AI-Flashcards/2d7bf460-8086-4e63-a8c3-d3b69b98ae0f/scratchpad/isl/` (`final-matrix.txt`,
 `final-flows.txt`, `final-flows-phone.txt`, `shots/`).
 Additions made while measuring (not in the reviews): on a phone, the lessons already done at the start of an objective

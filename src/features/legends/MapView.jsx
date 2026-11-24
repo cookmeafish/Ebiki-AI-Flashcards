@@ -217,6 +217,11 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
     if (stepRef.current) stepRef.current.querySelector('button')?.focus({ preventScroll: true })
   }
   const p = mapProgress(map)
+  const helpers = (map.helpers?.scroll > 0 || map.helpers?.shield > 0) ? (
+    <span className="tip" data-tip={t('lg_helpersTip')} style={{ fontSize: 13, fontWeight: 900, color: C.purple }}>
+      {career ? `${t('lg_helpers')}: ` : ''}{map.helpers.scroll > 0 ? `📜 ${map.helpers.scroll} ` : ''}{map.helpers.shield > 0 ? `🛡 ${map.helpers.shield}` : ''}
+    </span>
+  ) : null
   const reversed = map.areas.map((a, i) => ({ a, i })).reverse()
   if (islandPage) {
     return (
@@ -247,21 +252,21 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
         {!career && <UpNextCard t={t} map={map} onOpen={onOpen} onShow={showStep} preparing={!!busy} />}
         {/* A course's Up next sits here too, before the buttons: the first Tab stop, and on the first phone screen. */}
         {career && course && <ContinueCard t={t} map={map} onContinue={course.onContinue} onShow={course.onShow} />}
-        <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          {!career && <Journey t={t} days={map.days} />}
-          {(map.helpers?.scroll > 0 || map.helpers?.shield > 0) && (
-            <span className="tip" data-tip={t('lg_helpersTip')} style={{ fontSize: 13, fontWeight: 900, color: C.purple }}>
-              {map.helpers.scroll > 0 ? `📜 ${map.helpers.scroll} ` : ''}{map.helpers.shield > 0 ? `🛡 ${map.helpers.shield}` : ''}
-            </span>
-          )}
-        </div>
-        <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+        {!career && (
+          <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Journey t={t} days={map.days} />
+            {helpers}
+          </div>
+        )}
+        <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           {kindSwitch && <ChunkyButton variant="ghost" color={C.info} data-kind-switch onClick={kindSwitch.run} style={{ fontSize: 12, padding: '7px 12px' }}>{kindSwitch.label}</ChunkyButton>}
           {!passportInMore && <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>}
           {onRaid && !career && <ChunkyButton variant="ghost" color={C.warning} onClick={onRaid} style={{ fontSize: 12, padding: '7px 12px' }}>⚔️ {t('lg_raid')}</ChunkyButton>}
           {/* Rare or risky actions behind "More" (Start over sat one tap from Continue in the same size and red). */}
           {/* A course on a phone: "⋯" alone (named "More"), so it fits on the switch's row. */}
           <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} aria-label={passportInMore ? t('lg_more') : undefined} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: passportInMore ? '7px 14px' : '7px 12px', minWidth: 44 }}><span aria-hidden="true">⋯</span>{passportInMore ? '' : ` ${t('lg_more')}`}</ChunkyButton>
+          {/* A course: its helpers in this row, labelled (alone on a line of their own, "📜 1" said nothing). */}
+          {career && helpers}
         </div>
         {more && (
           <div data-map-more-menu="" style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
