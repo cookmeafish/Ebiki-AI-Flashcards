@@ -242,7 +242,7 @@ A threat vector, also called an attack vector, is the route or method an attacke
 
 How the two relate when hardening:
 1. Inventory the attack surface: services, open ports, installed software, accounts, devices, third-party connections, people who can be tricked.
-2. Remove what is not needed: close ports, uninstall software, disable unused accounts, change defaults. Each removal shrinks the surface for good.
+2. Remove what is not needed: close ports, uninstall software, disable unused accounts, change defaults. Each removal shrinks the surface until a change or reinstall adds it back, so check it again.
 3. Control the vectors that must stay: filter email, scan files, require authentication on network ports, train people.
 The common wrong order is buying vector-specific tools before removing unneeded exposure, which leaves more to defend.
 
@@ -707,7 +707,7 @@ Name the vector from how the attack reaches the target.
 
 In the table, SMS is Short Message Service, IM is instant messaging, SVG is scalable vector graphics and MSP is managed service provider.
 
-**Common confusions:** One attack often uses two vectors: an email (message-based) carrying a macro document (file-based). Name the one the clue emphasizes. Removing a vector entirely (closing a port, changing a default password, disabling removable storage) shrinks the attack surface for good, while filtering a vector that must stay open (email) only lowers the odds, so both kinds of control are needed.
+**Common confusions:** One attack often uses two vectors: an email (message-based) carrying a macro document (file-based). Name the one the clue emphasizes. Removing a vector entirely (closing a port, changing a default password, disabling removable storage) shrinks the attack surface as long as it stays removed, while filtering a vector that must stay open (email) only lowers the odds, so both kinds of control are needed.
 
 **Scenario:** Clue: malware reached a factory network that has no internet connection. Answer: a removable device vector is the most likely path. The closest wrong answer, message-based email, fails because the isolated network receives no email.
 
