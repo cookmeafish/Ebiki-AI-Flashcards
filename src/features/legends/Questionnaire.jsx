@@ -81,7 +81,8 @@ export default function Questionnaire({ t, subject, onDone, onBack, focus = fals
               <span aria-hidden="true" style={{ display: 'flex', gap: 3, alignItems: 'flex-end', height: 22 }}>
                 {KNOW_LEVELS.map((b) => <span key={b} style={{ width: 6, height: 6 + b * 3, borderRadius: 2, background: b <= n ? C.info : C.surfaceSunken }} />)}
               </span>
-              {t(`lg_know_${n}`)}
+              {/* "Everyday things" is a language-course phrase: other subjects get their own wording. */}
+              {t(n === 3 && !subject?.isLanguage ? 'lg_know_3_general' : `lg_know_${n}`)}
             </Tile>
           ))}
         </div>
@@ -134,16 +135,24 @@ export default function Questionnaire({ t, subject, onDone, onBack, focus = fals
               <span style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{t('lg_startCareerDesc')}</span>
             </Tile>
           ))}
-          <Tile onClick={() => finish({ ...answers, path: 'new' })} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-            <span style={{ fontSize: 30 }}>🌱</span>
-            <span style={{ fontFamily: FONT.display, fontSize: 18 }}>{t('lg_startNew')}</span>
-            <span style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{t('lg_startNewDesc')}</span>
-          </Tile>
-          <Tile onClick={() => finish({ ...answers, path: 'place' })} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-            <span style={{ fontSize: 30 }}>🧭</span>
-            <span style={{ fontFamily: FONT.display, fontSize: 18 }}>{t('lg_startPlace')}</span>
-            <span style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{t('lg_startPlaceDesc')}</span>
-          </Tile>
+          {/* The tile that fits the earlier "how much do you know" answer comes first. */}
+          {(() => {
+            const newTile = (
+              <Tile key="new" onClick={() => finish({ ...answers, path: 'new' })} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+                <span style={{ fontSize: 30 }}>🌱</span>
+                <span style={{ fontFamily: FONT.display, fontSize: 18 }}>{t('lg_startNew')}</span>
+                <span style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{t('lg_startNewDesc')}</span>
+              </Tile>
+            )
+            const placeTile = (
+              <Tile key="place" onClick={() => finish({ ...answers, path: 'place' })} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+                <span style={{ fontSize: 30 }}>🧭</span>
+                <span style={{ fontFamily: FONT.display, fontSize: 18 }}>{t('lg_startPlace')}</span>
+                <span style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{t('lg_startPlaceDesc')}</span>
+              </Tile>
+            )
+            return (answers.selfRating || 1) >= 3 ? [placeTile, newTile] : [newTile, placeTile]
+          })()}
           {(() => {
             const tile = knownTile(t, evidence)
             return (
