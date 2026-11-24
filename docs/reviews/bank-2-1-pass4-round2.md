@@ -102,3 +102,44 @@ Reviewer: a pass 4 agent that did not write these questions. Date: 2026-11-24. F
 | i2-1-33ce6508.2 | 4df9b9cee1351ad5 | 4df9b9cee1351ad5 |
 | i2-1-7bd60b6b.2 | 012355b89b8e5d99 | 012355b89b8e5d99 |
 | i2-1-cc44e0ba.3 | 1e185512a895826d | 1e185512a895826d |
+
+## Round 3
+
+Reviewer: a pass 4 agent that did not write these questions. Date: 2026-11-24. Scope: the 8 questions fixed after [2.1 round 2](bank-2-1-round2.md), two of them new (i2-1-8023de74.3, i2-1-7bd60b6b.2). Each was hashed at the start and at the end with `questionHash(shapeExamQuestion(q).q)`: no hash changed, and the whole file hash stayed `21da2ee6ea19a45e…`. No question and no stamp was edited.
+
+### Sources read this round
+- CISA, Defining Insider Threats (https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats): insider "has or had authorized access to or knowledge of an organization's resources"; negligent insiders "are generally familiar with security and/or IT policies but choose to ignore them", example "ignoring messages to install new updates and security patches"; accidental example "mistyping an email address and accidentally sending a sensitive business document to a competitor"; intentional insiders act "for personal benefit or to act on a personal grievance", many "motivated to 'get even'" after a lack of promotion or termination.
+- CISA BOD 20-01 (https://www.cisa.gov/binding-operational-directive-20-01): coordinated disclosure gives "time to fix the vulnerability before it is publicly known"; a policy may ask for "a reasonably time-limited response period"; a defined window before public disclosure must not be unreasonable, and "anything more than 90 days begins to veer away from what is reasonable"; bug bounties are distinct from a VDP and not required.
+- HackerOne, Disclosure Guidelines (https://www.hackerone.com/disclosure-guidelines): a report "will initially remain non-public to allow the Security Team sufficient time to publish a remediation"; public disclosure is by program setting (default 30 days after Resolved, mutual agreement, or disabled), with a 180 day last resort.
+- CERT/CC, CERT Guide to Coordinated Vulnerability Disclosure, landing page (https://certcc.github.io/CERT-Guide-to-CVD/): CVD coordinates sharing between stakeholders and disclosing vulnerabilities "and their mitigations" to the public.
+- CISA AA25-343A (https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-343a): hacktivist groups "have limited capabilities", "primarily seeking notoriety".
+- Verizon 2025 DBIR Executive Summary PDF (text extracted locally with pdfjs): "approximately 28% of incidents involving those [state-sponsored] actors had a Financial motive".
+- `cards/d2-cards.r7.json` (2.1 cards: Nation-state, Hacktivist, Insider threat, Organized crime, Shadow IT, Resources/funding, Level of sophistication/capability, Ethical) and `d2a.md` section 2.1 (whole section).
+- No page failed to load.
+
+### Totals
+- Checked: 8. PASS: 8. FAIL: 0. CONTESTED: 0. Both round 2 fails (i2-1-b0dd9537.8 Nation-state why, i2-1-2cf358a6.4 key why) now match the sources. Two soft notes, neither a fail.
+
+| id | verdict | source | problem / note | proposed fix |
+|---|---|---|---|---|
+| i2-1-765d31b4.3 | PASS | card Resources/funding (custom tools, zero-days, long campaigns); card Nation-state; d2a.md Nation-state and APT | Key correct; every why, the explain true. | none |
+| i2-1-28f3af6b.8 | PASS | CISA Defining Insider Threats ("has or had authorized access"; "get even" after termination); d2a.md Hacktivist confusions ("A leak by an angry employee is an insider threat, not hacktivism, unless the clue stresses a cause") | Round 2 soft note resolved: the Nation-state why no longer claims a state would keep leaks hidden. | none |
+| i2-1-b0dd9537.8 | PASS | DBIR 2025 (about 28% of state-sponsored incidents financial); card Organized crime; d2a.md Organized crime confusions | Round 2 fail fixed: the Nation-state why now says nothing points to a state, no absolute. | none |
+| i2-1-2cf358a6.4 | PASS | card Shadow IT ("usually not malicious"); d2a.md Shadow IT ("intent is convenience, not harm"); CISA negligent (ignoring patches) and accidental (wrong recipient); CISA intentional ("get even" after lack of promotion) | Round 2 fail fixed: the key why now states no intent to harm. Each distractor's insider type matches CISA's examples. | none |
+| i2-1-34d297c4.4 | PASS | card Insider threat (least privilege, monitoring); d2a.md attributes (position first; access substitutes for skill); card Resources/funding | Round 2 soft note resolved: the zero-day why now says "rarely uses". | none |
+| i2-1-f924dd16.9 | PASS | card Resources/funding ("Highest: nation-states and organized crime; lowest: unskilled attackers and many hacktivists"); d2a.md comparison table | Key correct; every why, the explain true. | none |
+| i2-1-8023de74.3 | PASS | card Level of sophistication ("from running others' scripts to writing custom malware"; "single groups vary"); d2a.md attributes (funding and sophistication separate; an insider can be unskilled yet dangerous) and comparison table (insider sophistication "Varies") | Soft: the key why calls a custom script that erases audit records and disguises exports "high skill". A DBA can do this with modest skill, but writing her own concealing tool sits on the custom side of the card's scale, and every distractor rests on a reason the sources reject, so the key is not contested. Optional: "shows real skill" in place of "shows high skill". | none |
+| i2-1-7bd60b6b.2 | PASS | BOD 20-01 (time to fix before public; windows up to about 90 days reasonable); HackerOne Disclosure Guidelines (reports stay non-public to allow remediation); CERT/CC CVD guide; card Ethical; d2a.md ethical hacking steps | 60 days is inside what BOD 20-01 calls reasonable. Soft: under some bounty programs public disclosure after the fix also needs the program's agreement or is not allowed; the key ("Wait for the fix before publishing") is still the only ethical option offered. | none |
+
+### Hash check (start and end)
+
+| id | start | end |
+|---|---|---|
+| i2-1-765d31b4.3 | 5912a57a60da8316 | 5912a57a60da8316 |
+| i2-1-28f3af6b.8 | f8064606f083c78f | f8064606f083c78f |
+| i2-1-b0dd9537.8 | f2c3f787498868c3 | f2c3f787498868c3 |
+| i2-1-2cf358a6.4 | 46edd98a4b097456 | 46edd98a4b097456 |
+| i2-1-34d297c4.4 | dcfa0e0d382b5cf8 | dcfa0e0d382b5cf8 |
+| i2-1-f924dd16.9 | 3ad07dee571271ef | 3ad07dee571271ef |
+| i2-1-8023de74.3 | edff2dbe28b3539d | edff2dbe28b3539d |
+| i2-1-7bd60b6b.2 | 576f0d9d1aadf8ab | 576f0d9d1aadf8ab |
