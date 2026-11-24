@@ -1,17 +1,20 @@
-// CAREER MODE's map body (./career.js; docs/plans/2026-11-14-career-mode.md). MapView draws the header and hands a
-// career map to this instead of the long ladder of areas, which a course of ~800 items made unusable:
-//   1. the ISLAND STRIP: one card per domain (number, title, exam weight, progress, crown), one tap to pick;
-//   2. the ISLAND PAGE: its banner and story, then its OBJECTIVES as numbered cards, the one in progress expanded,
-//      each holding its lessons (in order) and its checkpoint;
-//   3. the BOSS card at the end, saying what opens it.
+// CAREER MODE's map body (./career.js; docs/plans/2026-11-14-career-mode.md). TWO SCREENS
+// (docs/plans/2026-11-24-course-island-page.md: one long page with the course AND an island on it was the worst screen):
+//   1. the COURSE OVERVIEW (`CourseOverview`, under MapView's header with its Up next card): the library note, one card
+//      (desktop) or row (phone) per island that OPENS its page, the final raid;
+//   2. an ISLAND PAGE (`IslandPage`, MapView draws no header then): "All islands", the island's banner and title card,
+//      "Up next here", its REGIONS (layout 1: OBJECTIVES), one open, each holding its lessons and its boss, then the
+//      acronyms and the island's raid card.
+// Which island is shown lives in LegendsScreen (a Back/Forward slice); the pure rules are ./courseNav.js.
 // Also `loadCareer` (browser half: fetches a package file).
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { ChunkyButton, ProgressBar, depthBorder, shade, tCount } from '../ui'
 import { AreaArt, BossArt, LegendsArt, paletteColors } from './art'
 import { AreaExtras } from './Extras'
 import { CheatButton, CheatRow } from './CheatUI'
-import { careerSections, checkpointsLeft, currentSection, currentIsland, careerFor, shapePackage, nextCareerStep, CAREER, careerRegions, currentRegion, regionBossesLeft, isFinalArea, isAcronymTrack, careerTopicArt, ACRONYM_TIERS, mustKnowCovered } from './career'
+import { careerSections, checkpointsLeft, careerFor, shapePackage, nextCareerStep, CAREER, careerRegions, regionBossesLeft, isFinalArea, isAcronymTrack, careerTopicArt, ACRONYM_TIERS, mustKnowCovered } from './career'
+import { islandRowFacts, islandOpenRegion, islandCurrent, nextOnIsland, introShown, returnFocusStep } from './courseNav'
 import { itemSections } from '../kit/itemSections'
 import { QUIZ_SIZE } from './prompt'
 
@@ -37,10 +40,50 @@ export async function availableCareers(list) {
 const required = (area) => (area.nodes || []).filter((n) => !n.optional)
 // A region boss's name ("Region 2 Guardian"), the same on the map, the Continue card and in the fight.
 export const regionBossName = (t, area, node) => node?.bossName || t('lg_regionBossName', { n: (area?.regions || []).find((r) => r.id === node?.region)?.n || 1 })
-const bossesOf = (area) => (area.nodes || []).filter((n) => n.kind === 'boss')
 const islandProgress = (area) => { const r = required(area); return { done: r.filter((n) => n.status === 'done').length, total: r.length } }
-// The island to show first: one in progress, else the first unfinished, else the first.
-const startIsland = (areas) => currentIsland(areas)?.id
+
+// SCROLL AND FOCUS inside the SCREEN's own scroll box (<main>'s scroller), never scrollIntoView (it also scrolled the
+// page root: the header left the window). Positions from getBoundingClientRect are real pixels, scrollTop is layout
+// pixels: divided by the app zoom.
+export function scrollBoxOf(el) {
+  let box = el?.parentElement
+  while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+  return box || null
+}
+const zoomOf = (ctx) => (typeof ctx?.getZoom === 'function' && ctx.getZoom()) || 1
+const calmMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+// Centre `el` in the box (instant: a page placing itself on open must never animate; a learner's own tap may).
+export function centerIn(el, box, ctx, { smooth = false } = {}) {
+  if (!el || !box) return
+  const z = zoomOf(ctx)
+  const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect()
+  const top = box.scrollTop + (r.top - b.top - (b.height - Math.min(r.height, b.height)) / 2) / z
+  if (smooth && !calmMotion()) box.scrollTo({ top, behavior: 'smooth' })
+  else box.scrollTop = top
+}
+// Is `el` wholly inside the box's visible part?
+const inBox = (el, box) => { const r = el.getBoundingClientRect(); const b = box.getBoundingClientRect(); return r.top >= b.top && r.bottom <= b.bottom }
+// The button of a step's tile (StepChip, a region boss row, the raid card's buttons: each carries data-step).
+const stepButton = (root, id) => {
+  if (!root || !id) return null
+  const el = root.querySelector(`[data-step="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id}"]`)
+  return el ? (el.matches('button') ? el : el.querySelector('button')) : null
+}
+// Watches a box's width (layout px, before the first paint): the phone layouts switch on it. `again` = re-attach when
+// the element behind the ref may have changed.
+export function useNarrow(ref, below = ISLAND_COMPACT_BELOW, again = null) {
+  const [narrow, setNarrow] = useState(false)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver !== 'function') return undefined
+    const fit = () => setNarrow(el.clientWidth > 0 && el.clientWidth < below)
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [again]) // eslint-disable-line react-hooks/exhaustive-deps
+  return narrow
+}
 
 // A DOMAIN'S BANNER (docs/plans/2026-11-15-domain-pictures.md): the domain's topic picture, with the domain's raid
 // boss tucked into its own box on the LEFT (still, whole, never over the picture or any text). Both decorative: the
@@ -90,47 +133,70 @@ export const fightLook = (locked, color) => (locked ? { color: C.inkDim, variant
 
 const ISLAND_COMPACT_BELOW = 520 // px of the island grid's width: below it, island cards show no picture
 
-function IslandCard({ t, map, area, selected, onPick, compact = false }) {
+// The words of an island's state (courseNav islandRowFacts), the same in the badge and the row's screen reader name.
+const islandStateText = (t, f) => (f.state === 'cleared' ? t('lg_islandCleared') : f.state === 'start' ? t('lg_islandStart')
+  : f.state === 'here' ? (f.region ? t('lg_islandHereRegion', { r: f.region.n, n: f.region.of }) : t('lg_islandHere')) : '')
+function IslandBadge({ t, facts, color }) {
+  const text = islandStateText(t, facts)
+  if (!text || facts.state === 'cleared') return null // cleared: the crown says it
+  return <span aria-hidden="true" data-island-state={facts.state} style={{ display: 'inline-block', fontSize: 11, fontWeight: 900, color, background: `color-mix(in srgb, ${color} 14%, transparent)`, borderRadius: RADIUS.pill, padding: '2px 8px', whiteSpace: 'nowrap' }}>{text}</span>
+}
+
+// One island of the overview: it OPENS the island's page (it used to select the island drawn below the list). The whole
+// card or row is the button; its name says the domain, the title, the progress and the state in words.
+function IslandCard({ t, map, area, onOpen, compact = false }) {
   const colors = paletteColors(area.palette)
-  const p = islandProgress(area)
+  const f = islandRowFacts(area, map)
+  const aria = t('lg_islandRowAria', { n: area.number, title: area.title, i: f.done, total: f.total, state: islandStateText(t, f) }).trim()
   if (compact) {
-    // One short row per island on a phone: a small topic picture, the domain, its title, steps done and a thin bar.
+    // One short row per island on a phone: a small topic picture, the domain, its title, steps done, a thin bar and a
+    // chevron (the row opens something).
     const topic = careerTopicArt(map, area)
     return (
-      <button type="button" onClick={onPick} aria-pressed={selected} aria-label={`${t('lg_careerDomain', { n: area.number })}: ${area.title}, ${t('lg_stepsDone', { i: p.done, n: p.total })}`} className="btn-press" style={{
-        display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 12px', textAlign: 'left', cursor: 'pointer', minWidth: 0,
+      <button type="button" onClick={onOpen} data-island-row={area.id} aria-label={aria} className="btn-press" style={{
+        display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 5, padding: '8px 8px 8px 12px', minHeight: 64, width: '100%', boxSizing: 'border-box', textAlign: 'left', cursor: 'pointer', minWidth: 0,
         borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
-        ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
+        ...depthBorder(C.border, { width: 2, bottomColor: C.border }),
       }}>
         {/* Each domain keeps its topic picture (the owner asked for one per domain), small. */}
         {/* The topic pictures are 2:1, so the box is too (a square drew them at half height). */}
-        {topic ? <img src={topic} alt="" width={56} height={28} style={{ width: 56, height: 28, objectFit: 'contain', borderRadius: RADIUS.sm }} /> : <span aria-hidden="true" />}
-        <span style={{ minWidth: 0 }}>
-          <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
-          <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2 }}>{area.title}</span>
+        {topic ? <img src={topic} alt="" width={56} height={28} style={{ width: 56, height: 28, objectFit: 'contain', borderRadius: RADIUS.sm, gridColumn: 1, gridRow: '1 / 3' }} /> : <span aria-hidden="true" style={{ gridColumn: 1, gridRow: '1 / 3' }} />}
+        <span aria-hidden="true" style={{ minWidth: 0, gridColumn: 2, gridRow: 1 }}>
+          <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
+            <IslandBadge t={t} facts={f} color={C.success} />
+          </span>
+          <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</span>
         </span>
-        <span aria-hidden="true" style={{ fontSize: 12, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{p.done}/{p.total}</span>
-        <span aria-hidden="true" style={{ gridColumn: '2 / -1' }}><ProgressBar value={p.done} max={p.total} color={colors.deep} height={5} /></span>
+        <span aria-hidden="true" style={{ gridColumn: 3, gridRow: '1 / 3', fontSize: 22, lineHeight: 1, color: C.inkDim, fontWeight: 700, padding: '0 2px' }}>›</span>
+        {/* The bar with its count under the title (beside it, the count squeezed a long title to four lines). */}
+        <span aria-hidden="true" style={{ gridColumn: 2, gridRow: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ flex: 1, minWidth: 0 }}><ProgressBar value={f.done} max={f.total} color={colors.deep} height={5} /></span>
+          <span style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{f.done}/{f.total}</span>
+        </span>
       </button>
     )
   }
   return (
-    <button type="button" onClick={onPick} aria-pressed={selected} className="btn-press" style={{
-      display: 'flex', flexDirection: 'column', gap: 6, padding: 0, overflow: 'hidden', textAlign: 'left', cursor: 'pointer', minWidth: 0,
+    <button type="button" onClick={onOpen} data-island-row={area.id} aria-label={aria} className="btn-press" style={{
+      display: 'flex', flexDirection: 'column', gap: 6, padding: 0, overflow: 'hidden', textAlign: 'left', cursor: 'pointer', minWidth: 0, width: '100%', height: '100%', boxSizing: 'border-box',
       borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
-      ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
+      ...depthBorder(C.border, { width: 2, bottomColor: C.border }),
     }}>
-      {!compact && <CareerBanner map={map} area={area} height={76} />}
-      <div style={{ padding: compact ? '8px 10px 10px' : '0 10px 10px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <CareerBanner map={map} area={area} height={76} />
+      <div aria-hidden="true" style={{ padding: '0 10px 10px', display: 'flex', flexDirection: 'column', gap: 4, width: '100%', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>
           {t('lg_careerDomain', { n: area.number })}
-          {area.status === 'done' && <span aria-label={t('lg_areaDone')}>👑</span>}
+          {area.status === 'done' && <span>👑</span>}
+          <span style={{ marginLeft: 'auto', fontSize: 18, lineHeight: 1, color: C.inkDim, textTransform: 'none' }}>›</span>
         </div>
-        <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 14.5, lineHeight: 1.2 }}>{area.title}</div>
-        {area.weight > 0 && <div style={{ fontSize: 12, color: C.inkDim, fontWeight: 700 }}>{t('lg_careerWeight', { p: area.weight })}</div>}
-        <ProgressBar value={p.done} max={p.total} color={colors.deep} height={8} label={t('lg_stepsDone', { i: p.done, n: p.total })} />
-        <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700 }}>{t('lg_stepsDone', { i: p.done, n: p.total })}</div>
-        {bossesOf(area).length > 1 && <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700 }}>⚔️ {t('lg_bossesBeaten', { i: bossesOf(area).filter((n) => n.status === 'done').length, n: bossesOf(area).length })}</div>}
+        <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 14.5, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</div>
+        {(f.state === 'start' || f.state === 'here') && <div><IslandBadge t={t} facts={f} color={C.success} /></div>}
+        <ProgressBar value={f.done} max={f.total} color={colors.deep} height={8} />
+        {/* Steps and exam weight on one line (two lines made the overview longer than a screen and a half). */}
+        <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700, lineHeight: 1.35 }}>{t('lg_stepsDone', { i: f.done, n: f.total })}{area.weight > 0 ? ` · ${t('lg_careerWeight', { p: area.weight })}` : ''}</div>
+        {/* Only once a boss of this island is beaten (three numbers per card read as a game before one question). */}
+        {f.bosses > 1 && f.bossesBeaten > 0 && <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700 }}>⚔️ {t('lg_bossesBeaten', { i: f.bossesBeaten, n: f.bosses })}</div>}
       </div>
     </button>
   )
@@ -138,8 +204,10 @@ function IslandCard({ t, map, area, selected, onPick, compact = false }) {
 
 // A BRIEFING (the domain's or an objective's overview, kind 'brief'): background to read first, laid out like a
 // mission briefing, never like a flashcard (the owner: "make sure it looks like a briefer"): no card front, no Add to
-// deck, no hook, never quizzed. Collapsible; `open` = shown open at first.
-function Briefing({ t, item, colors, label, open: startOpen = false }) {
+// deck, no hook, never quizzed. Collapsible; `open` = shown open at first. `row`: one quiet line inside a card (the
+// island's title card: a dashed box of its own pushed the regions down a fifth of a phone screen); its name still says
+// it is not quizzed.
+function Briefing({ t, item, colors, label, open: startOpen = false, row = false, short = false }) {
   const [open, setOpen] = useState(startOpen)
   if (!item) return null
   const secs = itemSections(item.back)
@@ -147,24 +215,48 @@ function Briefing({ t, item, colors, label, open: startOpen = false }) {
   const example = secs.find((x) => x.role === 'example')?.text || ''
   const points = secs.find((x) => x.role === 'points')?.points || []
   return (
-    <div data-briefing="" style={{ borderRadius: RADIUS.md, background: C.surface, border: `2px dashed color-mix(in srgb, ${colors.deep} 60%, ${C.border})` }}>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="card-head" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, width: '100%', padding: '10px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink }}>
-        <span aria-hidden="true" style={{ fontSize: 18 }}>📋</span>
-        <span style={{ flex: '1 1 8em', minWidth: 0 }}>
-          <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.08em', textTransform: 'uppercase', color: colors.deep }}>{label}</span>
-          <span style={{ display: 'block', fontSize: 12.5, color: C.inkDim }}>{t('lg_briefingSub')}</span>
-        </span>
+    <div data-briefing="" data-briefing-row={row ? '' : undefined} style={row ? { marginTop: 8, borderTop: `1px solid ${C.border}` } : { borderRadius: RADIUS.md, background: C.surface, border: `2px dashed color-mix(in srgb, ${colors.deep} 60%, ${C.border})` }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={row || short ? `${label}. ${t('lg_briefingSub')}` : undefined} className="card-head" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: row ? 8 : 10, width: '100%', minHeight: row ? 44 : undefined, padding: row ? '6px 0' : '10px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink }}>
+        <span aria-hidden="true" style={{ fontSize: row ? 15 : 18 }}>📋</span>
+        {row ? (
+          <span style={{ flex: '1 1 8em', minWidth: 0, fontSize: 12.5, lineHeight: 1.35 }}>
+            {/* `short` (a phone): the label only on screen; the name still says "not quizzed". */}
+            <span style={{ fontWeight: 900, color: colors.deep }}>{label}</span>{!short && <span style={{ color: C.inkDim }}> · {t('lg_briefingSub')}</span>}
+          </span>
+        ) : (
+          <span style={{ flex: '1 1 8em', minWidth: 0 }}>
+            <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.08em', textTransform: 'uppercase', color: colors.deep }}>{label}</span>
+            {!short && <span style={{ display: 'block', fontSize: 12.5, color: C.inkDim }}>{t('lg_briefingSub')}</span>}
+          </span>
+        )}
         <span aria-hidden="true" style={{ fontSize: 13, color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
       </button>
-      {open && (
-        <div style={{ padding: '0 16px 14px', fontSize: 14, lineHeight: 1.6, color: C.ink, display: 'grid', gap: 8 }}>
-          {what && <div>{what}</div>}
-          {points.length > 0 && <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 2 }}>{points.map((x, i) => <li key={i}>{x}</li>)}</ul>}
-          {example && <div><b>{t('lg_briefingInPractice')}</b> {example}</div>}
-        </div>
-      )}
+      {open && <BriefingBody t={t} what={what} points={points} example={example} style={{ padding: row ? '0 0 8px' : '0 16px 14px' }} />}
     </div>
   )
+}
+function BriefingBody({ t, what, points, example, style }) {
+  return (
+    <div style={{ fontSize: 14, lineHeight: 1.6, color: C.ink, display: 'grid', gap: 8, ...style }}>
+      {what && <div>{what}</div>}
+      {points.length > 0 && <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 2 }}>{points.map((x, i) => <li key={i}>{x}</li>)}</ul>}
+      {example && <div><b>{t('lg_briefingInPractice')}</b> {example}</div>}
+    </div>
+  )
+}
+// The domain briefing as a PILL beside Story and Codex (a phone: its own row pushed the lessons down); open, its text
+// takes the whole width under the pills. Same name as the row: it says it is not quizzed.
+function BriefingPill({ t, item, colors, label, name = label }) {
+  const [open, setOpen] = useState(false)
+  if (!item) return null
+  const secs = itemSections(item.back)
+  return (<>
+    <button type="button" data-briefing="" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={`${name}. ${t('lg_briefingSub')}`}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minHeight: 32, padding: '3px 10px', borderRadius: RADIUS.pill, border: `2px dashed color-mix(in srgb, ${colors.deep} 60%, ${C.border})`, background: 'transparent', color: colors.deep, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+      <span aria-hidden="true">📋</span> {label} <span aria-hidden="true" style={{ color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none' }}>▸</span>
+    </button>
+    {open && <BriefingBody t={t} what={secs.find((x) => x.role === 'meaning')?.text || ''} points={secs.find((x) => x.role === 'points')?.points || []} example={secs.find((x) => x.role === 'example')?.text || ''} style={{ flexBasis: '100%', paddingTop: 4 }} />}
+  </>)
 }
 
 // THE NEXT STEP, one obvious button (the owner found the course map overwhelming).
@@ -178,22 +270,29 @@ export function careerStepLabel(t, { area, node, section }, { icon = true } = {}
   return icon ? `${pic} ${text}` : text
 }
 
-function ContinueCard({ t, map, onOpen, onShow }) {
+// THE COURSE'S UP NEXT CARD, in the overview's header (before its buttons: the first Tab stop, and on a phone at 150%
+// it stays on the first screen). Continue opens the step (`onContinue(next)`: LegendsScreen puts the island page
+// under it, so Back from the step lands there); the link opens the step's island page at the step (`onShow(next)`).
+export function ContinueCard({ t, map, onContinue, onShow }) {
   const next = nextCareerStep(map.areas)
   if (!next) return null
-  const { area, node, section, region } = next
+  const { area, section, region } = next
   const colors = paletteColors(area.palette)
   const label = careerStepLabel(t, next)
+  const final = isFinalArea(area)
   return (
-    <div data-continue="" style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', padding: '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
+    <div data-continue="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 12, padding: '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
       <div style={{ flex: '1 1 220px', minWidth: 0 }}>
         <div style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.success }}>{t('lg_continueNext')}</div>
-        <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink, lineHeight: 1.25, overflowWrap: 'break-word', hyphens: 'auto' }}>{label}</div>
+        <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink, lineHeight: 1.25, overflowWrap: 'break-word' }}>{label}</div>
         <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 700 }}>
-          {isFinalArea(area) ? <span style={{ color: colors.deep }}>{t('lg_finalRaidAll')}</span> : <span style={{ color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}</span>}{region ? ` · ${t('lg_region', { n: region.n })}` : ''}{section ? ` · ${section.id} ${section.short}` : ''}
+          {final ? <span style={{ color: colors.deep }}>{t('lg_finalRaidAll')}</span> : <span style={{ color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}</span>}{region ? ` · ${t('lg_region', { n: region.n })}` : ''}{section ? ` · ${section.id} ${section.short}` : ''}
+          {/* A real tap target (28 px tall): as bare text it was a thin word on a phone. On a course it opens the island
+              page, so it names the island ("Show on map" sounded like the adventure map). */}
+          {' · '}<button type="button" data-show-step="" onClick={() => onShow(next)} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>{final ? t('lg_showOnMap') : t('lg_showOnIsland', { n: area.number })}</button>
         </div>
       </div>
-      <ChunkyButton color={C.success} onClick={() => { onShow(area.id); onOpen(area, node) }}>▶ {t('lg_continue')}</ChunkyButton>
+      <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${careerStepLabel(t, next, { icon: false })}`} onClick={() => onContinue(next)}>▶ {t('lg_continue')}</ChunkyButton>
     </div>
   )
 }
@@ -206,7 +305,7 @@ function StepChip({ t, node, onOpen, colors, cheat, area }) {
   const label = check ? t('lg_careerCheckpoint') : node.title || t(`lg_kind_${node.kind}`)
   // 210 px at least: at 170 px three tiles fit a row and long words ("Confidentiality") broke mid-word.
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: check ? '1 1 100%' : '1 1 210px', minWidth: 0 }}>
+    <div data-step={node.id} style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: check ? '1 1 100%' : '1 1 210px', minWidth: 0 }}>
       <button type="button" disabled={locked && !cheat} onClick={() => onOpen(node)} className={locked && !cheat ? undefined : 'btn-press'}
         aria-label={`${label}${locked ? ` (${t('lg_locked')})` : done ? ` (${t('lg_done')})` : ''}`}
         style={{
@@ -219,7 +318,7 @@ function StepChip({ t, node, onOpen, colors, cheat, area }) {
         <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 }}>
           {/* break-word, not anywhere: "anywhere" let the label shrink below its longest word, so a phone at 150% broke
               "Categ/ories" mid-word (a judge); now a word moves whole to the next line. */}
-          <span style={{ fontWeight: 800, fontSize: check ? 14.5 : 13.5, lineHeight: 1.25, overflowWrap: 'break-word', hyphens: 'auto' }}>{label}</span>
+          <span style={{ fontWeight: 800, fontSize: check ? 14.5 : 13.5, lineHeight: 1.25, overflowWrap: 'break-word' }}>{label}</span>
           {check && <span style={{ fontSize: 12, color: C.inkDim, fontWeight: 600 }}>{t('lg_careerCheckpointDesc', { n: Math.min(QUIZ_SIZE.checkpoint, (node.itemIds || []).length * 3), p: 70 })}</span>}
         </span>
         {done && <span aria-hidden="true" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{'⭐'.repeat(Math.max(1, node.stars || 1))}</span>}
@@ -234,18 +333,25 @@ function StepChip({ t, node, onOpen, colors, cheat, area }) {
   )
 }
 
-function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat }) {
+// A region or objective header: a real heading (h3, under the island page's h2) WRAPPING its toggle button (never a
+// button given role="heading"); the button says whether its body is open and which element that body is.
+const headStyle = { margin: 0, font: 'inherit' }
+function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat, narrow = false }) {
   const frac = section.lessons ? section.lessonsDone / section.lessons : 0
   const cp = section.checkpoint
   const status = section.done ? `✅ ${t('lg_careerCleared')}` : cp && cp.status === 'open' ? `🚩 ${t('lg_careerCheckpointReady')}` : t('lg_careerLessons', { i: section.lessonsDone, n: section.lessons })
+  const bodyId = `lg-obj-${area.id}-${section.id}`.replace(/[^\w-]/g, '_')
   return (
-    <div style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(section.done ? C.warning : open ? colors.deep : C.border, { bottomColor: section.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="card-head" style={{
+    <div data-region={section.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(section.done ? C.warning : open ? colors.deep : C.border, { bottomColor: section.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
+      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={bodyId} className="card-head" style={{
         display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', width: '100%', padding: '12px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink,
       }}>
-        <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 14, textAlign: 'center' }}>{section.id}</span>
+        {!narrow && <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 14, textAlign: 'center' }}>{section.id}</span>}
         <span style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: '1 1 150px', overflowWrap: 'break-word' }}>
-          <span style={{ fontWeight: 900, fontSize: 15, lineHeight: 1.25 }}>{section.short}</span>
+          <span style={{ fontWeight: 900, fontSize: 15, lineHeight: 1.25 }}>
+            {narrow && <span style={{ display: 'inline-block', padding: '1px 6px', marginRight: 6, borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontSize: 12.5, lineHeight: 1.3 }}>{section.id}</span>}
+            {section.short}
+          </span>
           <span style={{ fontSize: 12.5, color: C.inkDim, lineHeight: 1.35 }}>{section.title}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <span style={{ flex: 1, minWidth: 60 }}><ProgressBar value={section.done ? 1 : frac} max={1} color={section.done ? C.warning : colors.deep} height={7} /></span>
@@ -253,9 +359,9 @@ function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat
           </span>
         </span>
         <span aria-hidden="true" style={{ fontSize: 14, color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
-      </button>
+      </button></h3>
       {open && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '0 14px 14px' }}>
+        <div id={bodyId} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '0 14px 14px' }}>
           {section.brief && <div style={{ flex: '1 1 100%' }}><Briefing t={t} colors={colors} label={t('lg_briefingObjective', { id: section.id })} item={(area.items || []).find((it) => it.id === section.brief)} /></div>}
           {section.nodes.map((n) => <StepChip key={n.id} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
         </div>
@@ -271,38 +377,68 @@ const partLabel = (t, sec, region, regions) => {
   return holders.length > 1 ? `${sec.short} ${t('lg_regionPart', { i: holders.indexOf(region) + 1, n: holders.length })}` : sec.short
 }
 
-function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, cheat }) {
+// `narrow` (a phone): the region badge sits inline before the title (as its own column it squeezed the title to four
+// lines and pushed the lessons down).
+function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, cheat, narrow = false }) {
   const boss = region.boss
   const frac = region.lessons ? region.lessonsDone / region.lessons : 0
   const status = region.done ? `✅ ${t('lg_careerCleared')}` : boss && boss.status === 'open' ? `⚔️ ${t('lg_regionReady')}` : t('lg_careerLessons', { i: region.lessonsDone, n: region.lessons })
   const items = new Set(region.nodes.filter((n) => n.kind !== 'boss').flatMap((n) => n.itemIds || [])).size
+  const bodyId = `lg-region-${area.id}-${region.id}`.replace(/[^\w-]/g, '_')
+  const [showDone, setShowDone] = useState(false)
   return (
     <div data-region={region.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(region.done ? C.warning : open ? colors.deep : C.border, { bottomColor: region.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="card-head" style={{
+      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={bodyId} className="card-head" style={{
         display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', width: '100%', padding: '12px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink,
       }}>
-        <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 13, textAlign: 'center', lineHeight: 1.15 }}>{t('lg_regionShort', { n: region.n })}</span>
+        {!narrow && <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 13, textAlign: 'center', lineHeight: 1.15 }}>{t('lg_regionShort', { n: region.n })}</span>}
         <span style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: '1 1 150px', overflowWrap: 'break-word' }}>
-          <span style={{ fontWeight: 900, fontSize: 15, lineHeight: 1.25 }}>{region.sections.map((s) => partLabel(t, s, region, regions)).join(' · ')}</span>
-          <span style={{ fontSize: 12.5, color: C.inkDim, lineHeight: 1.35 }}>{t('lg_regionSummary', { ids: region.sections.map((s) => s.id).join(', '), k: items, l: region.lessons })}</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ flex: 1, minWidth: 60 }}><ProgressBar value={region.done ? 1 : frac} max={1} color={region.done ? C.warning : colors.deep} height={7} /></span>
-            <span style={{ fontSize: 12, fontWeight: 800, color: region.done ? C.warning : C.inkDim, whiteSpace: 'nowrap' }}>{status}</span>
-          </span>
+          {/* A phone: a CLOSED region is one line, its name cut short (the whole name stays in its button's name) and
+              its state beside it; the summary is left out (the bar and "Lessons: i/n" say it). Three closed four-line
+              headers pushed the lessons in progress a screen down. */}
+          {narrow && !open ? (
+            <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
+              <span style={{ flex: '1 1 0', minWidth: 0, fontWeight: 900, fontSize: 15, lineHeight: 1.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ display: 'inline-block', padding: '1px 6px', marginRight: 6, borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontSize: 12.5, lineHeight: 1.3 }}>{t('lg_regionShort', { n: region.n })}</span>
+                {region.sections.map((s) => partLabel(t, s, region, regions)).join(' · ')}
+              </span>
+              <span style={{ flex: 'none', fontSize: 12, fontWeight: 800, color: region.done ? C.warning : C.inkDim, whiteSpace: 'nowrap' }}>{status}</span>
+            </span>
+          ) : (<>
+            <span style={{ fontWeight: 900, fontSize: 15, lineHeight: 1.25 }}>
+              {narrow && <span style={{ display: 'inline-block', padding: '1px 6px', marginRight: 6, borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontSize: 12.5, lineHeight: 1.3 }}>{t('lg_regionShort', { n: region.n })}</span>}
+              {region.sections.map((s) => partLabel(t, s, region, regions)).join(' · ')}
+            </span>
+            {!narrow && <span style={{ fontSize: 12.5, color: C.inkDim, lineHeight: 1.35 }}>{t('lg_regionSummary', { ids: region.sections.map((s) => s.id).join(', '), k: items, l: region.lessons })}</span>}
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span style={{ flex: 1, minWidth: 60 }}><ProgressBar value={region.done ? 1 : frac} max={1} color={region.done ? C.warning : colors.deep} height={7} /></span>
+              <span style={{ fontSize: 12, fontWeight: 800, color: region.done ? C.warning : C.inkDim, whiteSpace: 'nowrap' }}>{status}</span>
+            </span>
+          </>)}
         </span>
         <span aria-hidden="true" style={{ fontSize: 14, color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
-      </button>
+      </button></h3>
       {open && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '0 14px 14px' }}>
+        <div id={bodyId} style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '0 14px 14px' }}>
           {region.sections.map((s) => {
             const own = region.nodes.filter((n) => n.section === s.id && n.kind !== 'boss')
             const startsHere = own.some((n) => /-l1$/.test(n.id))
+            // On a phone the lessons already done at the start of an objective fold into one line (a returning learner
+            // scrolled past a screen of finished tiles to the next one); one tap shows them.
+            const lead = own.findIndex((n) => n.status !== 'done')
+            const doneLead = narrow ? (lead < 0 ? own.length : lead) : 0
+            const fold = doneLead >= 2 && !showDone
             return (
               <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ fontSize: 12, fontWeight: 900, color: colors.deep, letterSpacing: '.03em' }}>{s.id} · {s.short}</div>
-                {startsHere && s.brief && <Briefing t={t} colors={colors} label={t('lg_briefingObjective', { id: s.id })} item={(area.items || []).find((it) => it.id === s.brief)} />}
+                {startsHere && s.brief && <Briefing short={narrow} t={t} colors={colors} label={t('lg_briefingObjective', { id: s.id })} item={(area.items || []).find((it) => it.id === s.brief)} />}
+                {doneLead >= 2 && (
+                  <button type="button" data-done-fold="" aria-expanded={!fold} onClick={() => setShowDone((v) => !v)} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 10px', borderRadius: RADIUS.pill, border: `2px solid color-mix(in srgb, ${C.warning} 45%, transparent)`, background: 'transparent', color: C.ink, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+                    <span aria-hidden="true">✅ </span>{t('lg_doneFold', { n: doneLead })} <span aria-hidden="true" style={{ color: C.inkDim }}>{fold ? '▸' : '▾'}</span>
+                  </button>
+                )}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  {own.map((n) => <StepChip key={n.id} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
+                  {(fold ? own.slice(doneLead) : own).map((n) => <StepChip key={n.id} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
                 </div>
               </div>
             )
@@ -318,7 +454,7 @@ function RegionBossRow({ t, area, region, node, colors, cheat, onOpen }) {
   const locked = node.status === 'locked'
   const done = node.status === 'done'
   return (
-    <div data-region-boss={region.id} style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', padding: 12, borderRadius: RADIUS.md, background: `color-mix(in srgb, ${colors.deep} 12%, ${C.surface})`, ...depthBorder(locked ? C.border : colors.deep, { width: 2, bottomColor: locked ? C.border : shade(colors.deep, 30) }) }}>
+    <div data-region-boss={region.id} data-step={node.id} style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', padding: 12, borderRadius: RADIUS.md, background: `color-mix(in srgb, ${colors.deep} 12%, ${C.surface})`, ...depthBorder(locked ? C.border : colors.deep, { width: 2, bottomColor: locked ? C.border : shade(colors.deep, 30) }) }}>
       <BossArt area={{ ...area, motif: node.motif || area.motif }} size={56} locked={locked} />
       <div style={{ flex: '1 1 180px', minWidth: 0 }}>
         <div style={{ fontSize: 11, fontWeight: 900, letterSpacing: '.05em', textTransform: 'uppercase', color: colors.deep }}>⚔️ {t('lg_regionBoss')}</div>
@@ -411,8 +547,8 @@ function AcronymCard({ t, area, colors, cheat, onOpen }) {
       </div>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <ChunkyButton color={C.info} onClick={() => setOpen((v) => !v)} aria-expanded={open}>📘 {open ? t('lg_acronymsHide') : t('lg_acronymsLearn')}</ChunkyButton>
-        {drill && <ChunkyButton variant="ghost" color={C.info} onClick={() => onOpen(area, drill)}>🎯 {drill.tier === 'must' ? t('lg_acronymsDrillCore', { q: drill.count || CAREER.acronymDrill }) : t('lg_acronymsDrill', { q: drill.count || CAREER.acronymDrill })}</ChunkyButton>}
-        {drillAll && <ChunkyButton variant="ghost" color={C.info} onClick={() => onOpen(area, drillAll)}>🎯 {t('lg_acronymsDrillAll', { q: drillAll.count || CAREER.acronymDrill })}</ChunkyButton>}
+        {drill && <ChunkyButton variant="ghost" color={C.info} data-step={drill.id} onClick={() => onOpen(area, drill)}>🎯 {drill.tier === 'must' ? t('lg_acronymsDrillCore', { q: drill.count || CAREER.acronymDrill }) : t('lg_acronymsDrill', { q: drill.count || CAREER.acronymDrill })}</ChunkyButton>}
+        {drillAll && <ChunkyButton variant="ghost" color={C.info} data-step={drillAll.id} onClick={() => onOpen(area, drillAll)}>🎯 {t('lg_acronymsDrillAll', { q: drillAll.count || CAREER.acronymDrill })}</ChunkyButton>}
       </div>
       {open && (!tiers.length || !tiers[0].tier ? chips(lessons) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -449,11 +585,11 @@ function BossCard({ t, area, colors, onOpen, onLegendary, ctx, cheat }) {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        {weak && <ChunkyButton variant="ghost" color={C.warning} disabled={weak.status === 'locked' && !cheat} onClick={() => onOpen(area, weak)}>🎯 {t('lg_kind_weak')}{area.bonusLife ? ' 💖' : ''}</ChunkyButton>}
+        {weak && <ChunkyButton variant="ghost" color={C.warning} data-step={weak.id} disabled={weak.status === 'locked' && !cheat} onClick={() => onOpen(area, weak)}>🎯 {t('lg_kind_weak')}{area.bonusLife ? ' 💖' : ''}</ChunkyButton>}
         {/* Locked, it is a plain grey outline (a bright red disabled button looked ready to fight). */}
-        <ChunkyButton {...fightLook(locked && !cheat, C.danger)} disabled={locked && !cheat} onClick={() => onOpen(area, boss)}>⚔️ {boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
+        <ChunkyButton {...fightLook(locked && !cheat, C.danger)} data-step={boss.id} disabled={locked && !cheat} onClick={() => onOpen(area, boss)}>⚔️ {boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
         {area.status === 'done' && (
-          <ChunkyButton variant="ghost" color={C.purple} disabled={!ctx.ai.hasKey} onClick={() => onLegendary(area)}>🏅 {area.legendary ? t('lg_legendaryAgain') : t('lg_legendaryStart')}</ChunkyButton>
+          <ChunkyButton variant="ghost" color={C.purple} data-step={`${area.id}-legendary`} disabled={!ctx.ai.hasKey} onClick={() => onLegendary(area)}>🏅 {area.legendary ? t('lg_legendaryAgain') : t('lg_legendaryStart')}</ChunkyButton>
         )}
       </div>
       {cheat && (
@@ -502,99 +638,204 @@ function LibraryNote({ t, map, deck }) {
   )
 }
 
-export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
+const sectionHead = { margin: 0, fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase' }
+
+// THE COURSE OVERVIEW (under MapView's header and its Up next card): the library note, the island list, the final raid.
+// Nothing of one island is drawn here. `focus` (LegendsScreen, one request): { on: 'overview', island } = back from that
+// island's page (the overview's old scroll place, focus on its row), { on: 'overview', final } = the final raid card.
+// A request is cleared (onFocusDone) only after focus really landed (StrictMode mounts twice).
+export function CourseOverview({ ctx, map, cheat, onOpen, onIsland, focus = null, onFocusDone, scrollMemo }) {
   const { t } = ctx
-  const [islandId, setIslandId] = useState(() => startIsland(map.areas))
-  // A picked island scrolls into view (on a phone the five cards stack, and the page changed out of sight).
-  const pageRef = useRef(null)
-  const picked = useRef(false)
-  // On a narrow screen the island cards become short rows with a small topic picture (five stacked full cards pushed the lessons about 8 phone
-  // screens down); the chosen island's banner below keeps its picture.
+  const rootRef = useRef(null)
+  // On a narrow screen the island cards become short rows with a small topic picture (five stacked full cards filled
+  // about 4 phone screens). Measured before the first paint: a phone drew five picture cards first and swapped them.
   const gridRef = useRef(null)
-  const [narrowGrid, setNarrowGrid] = useState(false)
-  // Measured before the first paint: measured after it, a phone drew five picture cards first and swapped them.
+  const narrowGrid = useNarrow(gridRef, ISLAND_COMPACT_BELOW)
+  // The overview's scroll place, kept while it scrolls, so Back from an island page returns there. A LAYOUT effect: its
+  // cleanup runs before the island page puts the box at 0 (a passive one heard that and kept 0).
   useLayoutEffect(() => {
-    const el = gridRef.current
-    if (!el || typeof ResizeObserver !== 'function') return undefined
-    const fit = () => setNarrowGrid(el.clientWidth > 0 && el.clientWidth < ISLAND_COMPACT_BELOW)
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  // Inside the SCREEN's own scroll box, never scrollIntoView (it also scrolled the page root: header out of the window).
-  useEffect(() => {
-    const el = pageRef.current
-    if (!picked.current || !el) return
-    let box = el.parentElement
-    while (box && !(/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight)) box = box.parentElement
-    if (!box) return
-    const z = (typeof ctx.getZoom === 'function' && ctx.getZoom()) || 1
-    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    box.scrollTo({ top: box.scrollTop + (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / z - 12, behavior: calm ? 'auto' : 'smooth' })
-  }, [islandId]) // eslint-disable-line react-hooks/exhaustive-deps
+    const box = scrollBoxOf(rootRef.current)
+    if (!box || !scrollMemo) return undefined
+    const keep = () => { scrollMemo.current = box.scrollTop }
+    box.addEventListener('scroll', keep, { passive: true })
+    return () => box.removeEventListener('scroll', keep)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const placed = useRef(false)
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    const box = scrollBoxOf(root)
+    if (!root || !box) return
+    const mine = focus?.on === 'overview'
+    if (mine && focus.island) {
+      box.scrollTop = scrollMemo?.current || 0
+      const row = root.querySelector(`[data-island-row="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(focus.island) : focus.island}"]`)
+      if (row) {
+        if (!inBox(row, box)) centerIn(row, box, ctx)
+        row.focus({ preventScroll: true })
+        onFocusDone?.()
+      }
+    } else if (mine && focus.final) {
+      const card = root.querySelector('[data-final-raid]')
+      if (card) {
+        centerIn(card, box, ctx, { smooth: !!focus.smooth })
+        card.querySelector('button')?.focus({ preventScroll: true })
+        onFocusDone?.()
+      }
+    } else if (!placed.current) box.scrollTop = 0 // the overview opens at its top
+    placed.current = true
+  }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
   const islands = map.areas.filter((a) => !isFinalArea(a))
-  const area = islands.find((a) => a.id === islandId) || islands[0]
-  const byRegion = !!area?.regions?.length // a course built with regions (older courses: objectives + checkpoints)
-  const openFor = (a) => (a?.regions?.length ? currentRegion(a) : currentSection(a))
-  const [openId, setOpenId] = useState(() => openFor(area))
-  // A new island shows its region (or objective) in progress (never the last island's open card).
-  // (Also when the island's layout changes under it: an older course rebuilt into regions had no region open.)
-  useEffect(() => { setOpenId(openFor(area)) }, [area?.id, byRegion]) // eslint-disable-line react-hooks/exhaustive-deps
-  if (!area) return null
-  const colors = paletteColors(area.palette)
-  const sections = careerSections(area)
-  const p = islandProgress(area)
-  const legendary = (a) => onLegendary?.(a, { id: `${a.id}-legendary`, kind: 'legendary', title: '', itemIds: (a.items || []).map((x) => x.id) })
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '12px 0 24px' }}>
-      <ContinueCard t={t} map={map} onOpen={onOpen} onShow={(id) => setIslandId(id)} />
+    <div ref={rootRef} data-course-overview="" style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '12px 0 4px' }}>
       <LibraryNote t={t} map={map} deck={ctx.subject?.modeDeck} />
       <div>
-        <div style={{ fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase', marginBottom: 8 }}>🏝️ {t('lg_careerIslands', { course: map.career?.title || '' })}</div>
-        <div ref={gridRef} role="group" aria-label={t('lg_careerIslandsAria')} style={{ display: 'grid', gridTemplateColumns: narrowGrid ? 'minmax(0, 1fr)' : 'repeat(auto-fill, minmax(150px, 1fr))', gap: narrowGrid ? 6 : 10 }}>
-          {map.areas.filter((a) => !isFinalArea(a)).map((a) => <IslandCard key={a.id} t={t} map={map} area={a} compact={narrowGrid} selected={a.id === area.id} onPick={() => { picked.current = true; setIslandId(a.id) }} />)}
-        </div>
-        <div style={{ marginTop: 10 }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></div>
+        <h2 id="lg-course-islands" style={{ ...sectionHead, marginBottom: 8 }}><span aria-hidden="true">🏝️ </span>{t('lg_careerIslands', { course: map.career?.title || '' })}</h2>
+        <ul ref={gridRef} role="list" aria-labelledby="lg-course-islands" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: narrowGrid ? 'minmax(0, 1fr)' : 'repeat(auto-fill, minmax(150px, 1fr))', gap: narrowGrid ? 6 : 10 }}>
+          {islands.map((a) => <li key={a.id} style={{ minWidth: 0, display: 'flex' }}><IslandCard t={t} map={map} area={a} compact={narrowGrid} onOpen={() => onIsland(a.id)} /></li>)}
+          {/* Wide: the final raid takes the grid's free cell (five islands leave one); its own row made the overview
+              longer than a screen and a half. */}
+          {!narrowGrid && <li style={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></li>}
+        </ul>
+        {narrowGrid && <div style={{ marginTop: 10 }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></div>}
         {careerFor(map.career?.id)?.noticeKey && <div style={{ fontSize: 11.5, color: C.inkFaint, marginTop: 8 }}>{t(careerFor(map.career.id).noticeKey)}</div>}
       </div>
-
-      <section ref={pageRef} aria-label={area.title} style={{ scrollMarginTop: 12, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div style={{ position: 'relative' }}>
-          <CareerBanner map={map} area={area} height={careerTopicArt(map, area) ? 140 : 120} />
-          <div style={{ position: 'relative', margin: careerTopicArt(map, area) ? '10px 0 0' : '-30px 14px 0', padding: '10px 14px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(colors.deep, { bottomColor: shade(colors.deep) }) }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.05em', textTransform: 'uppercase', color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}{area.weight ? ` · ${t('lg_careerWeight', { p: area.weight })}` : ''}</span>
-              {area.status === 'done' && <span style={{ fontSize: 11.5, fontWeight: 800, color: C.warning }}>👑 {t('lg_areaDone')}</span>}
-              {area.legendary && <span style={{ fontSize: 11.5, fontWeight: 800, color: C.purple }}>🏅 {t('lg_legendaryDone')}</span>}
-              <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 800, color: C.inkDim }}>{t('lg_stepsDone', { i: p.done, n: p.total })}</span>
-            </div>
-            <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 21, color: C.ink, lineHeight: 1.2 }}>{area.title}</div>
-            {area.theme && <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.4 }}>{area.theme}</div>}
-            {/* Keyed per island: the story box's "open on a first visit" belongs to each island, not the first one shown. */}
-            <AreaExtras key={area.id} ctx={ctx} modeId={ctx.subject.modeId} area={area} />
-          </div>
-        </div>
-        {/* Closed by default: open, it was a wall of text between the island and its lessons. */}
-        {area.brief && <Briefing key={area.id} t={t} colors={colors} label={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} />}
-        {byRegion ? (<>
-          <div style={{ fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase' }}>{t('lg_careerRegions', { n: area.regions.length })}</div>
-          {/* How regions work: for a first visit; once a step of the island is done the learner knows. */}
-          {!(area.nodes || []).some((n) => n.status === 'done') && <div style={{ fontSize: 13, color: C.inkDim, marginTop: -6 }}>{t('lg_careerRegionsHow')}</div>}
-          {careerRegions(area).map((r, _i, regions) => (
-            <RegionCard key={r.id} t={t} area={area} region={r} regions={regions} colors={colors} cheat={cheat} open={openId === r.id}
-              onToggle={() => setOpenId((cur) => (cur === r.id ? null : r.id))} onOpen={onOpen} />
-          ))}
-        </>) : (<>
-          <div style={{ fontSize: 12.5, fontWeight: 900, color: C.inkDim, letterSpacing: '.05em', textTransform: 'uppercase' }}>{t('lg_careerObjectives', { n: sections.length })}</div>
-          {sections.map((s) => (
-            <ObjectiveCard key={s.id} t={t} area={area} section={s} colors={colors} cheat={cheat} open={openId === s.id}
-              onToggle={() => setOpenId((cur) => (cur === s.id ? null : s.id))} onOpen={onOpen} />
-          ))}
-        </>)}
-        <AcronymCard t={t} area={area} colors={colors} cheat={cheat} onOpen={onOpen} />
-        <BossCard t={t} ctx={ctx} area={area} colors={colors} cheat={cheat} onOpen={onOpen} onLegendary={legendary} />
-      </section>
     </div>
+  )
+}
+
+// "‹ All islands": at the top of the island page and again at its end, where a phone's thumb is after scrolling.
+function AllIslandsButton({ t, onBack }) {
+  return (
+    <ChunkyButton variant="ghost" color={C.inkDim} data-islands-back="" aria-label={t('lg_islandsBackAria')} onClick={onBack} style={{ fontSize: 12, padding: '7px 12px', minHeight: 44 }}>
+      <span aria-hidden="true">‹</span> {t('lg_islandsBack')}
+    </ChunkyButton>
+  )
+}
+
+// AN ISLAND'S OWN PAGE (MapView draws no header above it): the back row, the banner (topic picture + the island's raid
+// boss), the title card (the island's h1, story, codex, the domain briefing as one row), "Up next here", its regions
+// (one open), acronyms and the raid card. `focus` (LegendsScreen): { on: 'island', island, mode } with mode 'top' (a
+// fresh open: the page at its top, focus on its heading), 'show' (Show on Domain N: that step centred and focused) or
+// 'return' (back from a step: the step just played, else the island's next step, else the heading).
+export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpen, onLegendary, onUpNext, onBack, regionMemo = null, onRegionMemo, focus = null, onFocusDone }) {
+  const { t } = ctx
+  const rootRef = useRef(null)
+  const headRef = useRef(null)
+  const narrow = useNarrow(rootRef, ISLAND_COMPACT_BELOW)
+  const mine = focus?.on === 'island' && focus.island === area.id ? focus : null
+  // Which region is open: the one in progress, unless the learner opened another on this island in this page life
+  // (courseNav islandOpenRegion: progress beats that memory). Show on Domain N opens the step's region.
+  const [memo, setMemo] = useState(() => {
+    const step = mine?.mode === 'show' ? (area.nodes || []).find((n) => n.id === mine.step) : null
+    const at = step?.region || step?.section
+    return at ? { chosen: at, atCurrent: islandCurrent(area) } : regionMemo
+  })
+  const openId = islandOpenRegion(area, memo)
+  // A toggle keeps the tapped header where it was (opening region 3 closed region 2 above it, and the header jumped up
+  // off a phone screen): its position before, the box moved by the difference after layout. Instant, never animated.
+  const anchor = useRef(null)
+  const toggle = (id, el) => {
+    anchor.current = el ? { el, top: el.getBoundingClientRect().top } : null
+    const next = { chosen: openId === id ? null : id, atCurrent: islandCurrent(area) }
+    setMemo(next)
+    onRegionMemo?.(area.id, next)
+  }
+  useLayoutEffect(() => {
+    const a = anchor.current
+    anchor.current = null
+    const box = scrollBoxOf(rootRef.current)
+    if (!a || !box || !a.el.isConnected) return
+    box.scrollTop += (a.el.getBoundingClientRect().top - a.top) / zoomOf(ctx)
+  }, [openId]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Placing the page: a layout effect (before the first paint), run again only for a new request.
+  const placed = useRef(false)
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    const box = scrollBoxOf(root)
+    if (!root) return
+    const top = () => { if (box) box.scrollTop = 0; headRef.current?.focus({ preventScroll: true }) }
+    if (mine) {
+      if (mine.mode === 'top') top()
+      else {
+        const id = mine.mode === 'show' ? mine.step : returnFocusStep(map, area, mine.step, (s) => !!stepButton(root, s))
+        const btn = id ? stepButton(root, id) : null
+        if (btn) { centerIn(btn, box, ctx); btn.focus({ preventScroll: true }) } else top()
+      }
+      onFocusDone?.()
+    } else if (!placed.current && box) box.scrollTop = 0 // an island page always opens at its own top
+    placed.current = true
+  }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const colors = paletteColors(area.palette)
+  const byRegion = !!area.regions?.length // a course built with regions (older courses: objectives + checkpoints)
+  const sections = careerSections(area)
+  const p = islandProgress(area)
+  const intro = introShown(area)
+  const here = nextOnIsland(map, area.id)
+  const art = careerTopicArt(map, area)
+  const headId = `lg-island-${area.id}`.replace(/[^\w-]/g, '_')
+  const legendary = (a) => onLegendary?.(a, { id: `${a.id}-legendary`, kind: 'legendary', title: '', itemIds: (a.items || []).map((x) => x.id) })
+  const howLine = <div data-regions-how="" style={{ fontSize: 13, color: C.inkDim, marginTop: narrow ? 0 : -6 }}>{t('lg_careerRegionsHow')}</div>
+  return (
+    <section ref={rootRef} data-island-page={area.id} aria-labelledby={headId} style={{ display: 'flex', flexDirection: 'column', gap: narrow ? 10 : 12, padding: '8px 0 24px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <AllIslandsButton t={t} onBack={onBack} />
+        {/* Where this page is, without the overview's header: the domain and the course (not a heading), one line. */}
+        {/* On a phone the course name cannot fit beside the button: the steps done there (the title card names the domain). */}
+        <span title={narrow ? undefined : map.career?.title || undefined} style={{ flex: '1 1 0', minWidth: 0, fontSize: 12, fontWeight: 800, color: C.inkDim, textAlign: 'right', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{narrow ? t('lg_stepsDone', { i: p.done, n: p.total }) : <><span style={{ color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}</span> · {map.career?.title || t('lg_title')}</>}</span>
+      </div>
+      {busy && <div style={{ fontSize: 13, fontWeight: 700, color: C.info }}>⏳ {busy}</div>}
+      {error && <div role="alert" style={{ fontSize: 13, color: C.danger }}>{error}</div>}
+      <div style={{ position: 'relative' }}>
+        {/* The domain's picture with its raid boss (the owner's rule); lower on a phone, never below 110 (the boss slot). */}
+        <CareerBanner map={map} area={area} height={art ? (narrow ? 110 : 140) : 120} />
+        <div style={{ position: 'relative', margin: art ? '10px 0 0' : '-30px 14px 0', padding: '10px 14px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(colors.deep, { bottomColor: shade(colors.deep) }) }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.05em', textTransform: 'uppercase', color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}{area.weight ? ` · ${t('lg_careerWeight', { p: area.weight })}` : ''}</span>
+            {area.status === 'done' && <span style={{ fontSize: 11.5, fontWeight: 800, color: C.warning }}>👑 {t('lg_areaDone')}</span>}
+            {area.legendary && <span style={{ fontSize: 11.5, fontWeight: 800, color: C.purple }}>🏅 {t('lg_legendaryDone')}</span>}
+            {!narrow && <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 800, color: C.inkDim }}>{t('lg_stepsDone', { i: p.done, n: p.total })}</span>}
+          </div>
+          <h1 ref={headRef} id={headId} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 21, color: C.ink, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</h1>
+          {/* The island's one-line theme: always on a wide screen; on a phone with the intro (a returning learner knows it). */}
+          {area.theme && (!narrow || intro) && <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.4 }}>{area.theme}</div>}
+          {/* The story opens for a first visit (until 2 steps are done: a learner who only pressed Continue first lands
+              here after lesson 1); on a phone it starts as one tap (it pushed the lessons down). */}
+          {/* Keyed on the width class: it is measured before the first paint, and the story's first state follows it. */}
+          {/* The domain briefing, closed (open, it was a wall of text before the lessons): one quiet row, on a phone a
+              pill beside Story and Codex. */}
+          <AreaExtras key={narrow ? 'narrow' : 'wide'} ctx={ctx} modeId={ctx.subject.modeId} area={area} storyOpen={!narrow && intro && !area.storySeen}
+            extra={narrow && area.brief ? <BriefingPill t={t} colors={colors} label={t('lg_briefing')} name={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} /> : null} />
+          {!narrow && area.brief && <Briefing row t={t} colors={colors} label={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} />}
+        </div>
+      </div>
+      {/* The course's next step when it is on this island: the page's one solid button (full width on a phone). */}
+      {here && (
+        <ChunkyButton color={C.success} data-up-next-here="" aria-label={t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })} onClick={() => onUpNext(here)}
+          style={{ width: narrow ? '100%' : undefined, alignSelf: narrow ? 'stretch' : 'flex-start', textTransform: 'none', letterSpacing: 0, fontSize: narrow ? 14 : 15, padding: narrow ? '9px 14px' : undefined, lineHeight: 1.3, overflowWrap: 'break-word', whiteSpace: 'normal', textAlign: 'left' }}>
+          <span aria-hidden="true">▶</span> {t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })}
+        </ChunkyButton>
+      )}
+      {byRegion ? (<>
+        <h2 style={sectionHead}>{t('lg_careerRegions', { n: area.regions.length })}</h2>
+        {/* How regions work: for a first visit (until 2 steps are done). On a phone it follows the open region (above it,
+            three lines pushed the first lesson off the first one and a half screens). */}
+        {intro && !narrow && howLine}
+        {careerRegions(area).map((r, _i, regions) => (<Fragment key={r.id}>
+          <RegionCard t={t} area={area} region={r} regions={regions} colors={colors} cheat={cheat} open={openId === r.id} narrow={narrow}
+            onToggle={(e) => toggle(r.id, e?.currentTarget)} onOpen={onOpen} />
+          {intro && narrow && r.id === (openId || regions[0]?.id) && howLine}
+        </Fragment>))}
+      </>) : (<>
+        <h2 style={sectionHead}>{t('lg_careerObjectives', { n: sections.length })}</h2>
+        {sections.map((s) => (
+          <ObjectiveCard key={s.id} t={t} area={area} section={s} colors={colors} cheat={cheat} open={openId === s.id} narrow={narrow}
+            onToggle={(e) => toggle(s.id, e?.currentTarget)} onOpen={onOpen} />
+        ))}
+      </>)}
+      <AcronymCard t={t} area={area} colors={colors} cheat={cheat} onOpen={onOpen} />
+      <BossCard t={t} ctx={ctx} area={area} colors={colors} cheat={cheat} onOpen={onOpen} onLegendary={legendary} />
+      <div><AllIslandsButton t={t} onBack={onBack} /></div>
+    </section>
   )
 }

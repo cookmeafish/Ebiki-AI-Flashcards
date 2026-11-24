@@ -39,11 +39,11 @@ const zoomOf = (ctx) => (typeof ctx.getZoom === 'function' && ctx.getZoom()) || 
 const pill = (color) => ({ fontFamily: FONT.body, fontWeight: 900, fontSize: 12.5, color, background: 'transparent', border: `2px solid color-mix(in srgb, ${color} 45%, transparent)`, borderRadius: RADIUS.pill, padding: '3px 11px', cursor: 'pointer' })
 
 // ── Story ──────────────────────────────────────────────────────────────────────────────────────────────────────
-function StoryCard({ ctx, modeId, area }) {
+function StoryCard({ ctx, modeId, area, startOpen }) {
   const { t } = ctx
   // Open on a first visit only: once a step of the area is done it stays a one-tap pill (a returning learner scrolled
-  // past it on every visit).
-  const [open, setOpen] = useState(!area.storySeen && !(area.nodes || []).some((n) => n.status === 'done'))
+  // past it on every visit). A course's island page decides itself (`startOpen`: until 2 steps, folded on a phone).
+  const [open, setOpen] = useState(typeof startOpen === 'boolean' ? startOpen : !area.storySeen && !(area.nodes || []).some((n) => n.status === 'done'))
   if (!area.story?.length) return null
   const sid = `lg-story-${area.id}`
   const seen = () => { setOpen(false); if (!area.storySeen) updateMap(modeId, (m) => (m ? patchArea(m, area.id, { storySeen: true }) : m)) }
@@ -316,7 +316,8 @@ export function Journey({ t, days = {} }) {
 }
 
 // ── The row under an area's title ──────────────────────────────────────────────────────────────────────────────
-export function AreaExtras({ ctx, modeId, area }) {
+// `extra`: one more control in the same row (a course island's briefing pill on a phone).
+export function AreaExtras({ ctx, modeId, area, storyOpen, extra = null }) {
   const { t } = ctx
   const [modal, setModal] = useState('') // codex | chest
   if (area.status === 'locked' || !area.detailed) return null
@@ -324,12 +325,13 @@ export function AreaExtras({ ctx, modeId, area }) {
   const done = area.status === 'done'
   return (
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 8 }}>
-      <StoryCard ctx={ctx} modeId={modeId} area={area} />
+      <StoryCard ctx={ctx} modeId={modeId} area={area} startOpen={storyOpen} />
       {/* Counts every item learned (bronze and up), gold apart: counting gold alone read "0/181" beside a codex full of
           bronze, and progress looked lost. */}
       <button type="button" onClick={() => setModal('codex')} className="tip" data-tip={t('lg_codexPillTip', { learned: codex.total - codex.new, total: codex.total, gold: codex.gold })} aria-label={`${t('lg_codex')}: ${t('lg_codexPillTip', { learned: codex.total - codex.new, total: codex.total, gold: codex.gold })}`} style={pill(C.purple)}>📔 {t('lg_codex')} {codex.total - codex.new}/{codex.total}{codex.gold > 0 && !codex.complete ? ` · 🥇 ${codex.gold}` : ''}{codex.complete ? ' 🏆' : ''}</button>
       {done && area.bonus && <button type="button" onClick={() => setModal('chest')} style={pill(C.warning)}>{area.chestOpened ? '🎁' : '🔒🎁'} {t('lg_chest')}</button>}
       {done && area.canDo?.length > 0 && <span style={{ fontSize: 12, fontWeight: 900, color: C.success }}>🛂 {t('lg_stamped')}</span>}
+      {extra}
       {modal === 'codex' && <CodexModal ctx={ctx} modeId={modeId} area={area} onClose={() => setModal('')} />}
       {modal === 'chest' && <ChestModal ctx={ctx} modeId={modeId} area={area} onClose={() => setModal('')} />}
     </div>

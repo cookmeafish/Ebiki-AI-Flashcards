@@ -12,7 +12,7 @@ import { LevelChip } from './LevelChip'
 export { LevelChip }
 import { CheatButton, CheatRow, useCheatToggle } from './CheatUI'
 import { AreaExtras, Journey, PassportModal } from './Extras'
-import CareerMap from './CareerMap'
+import { CourseOverview, IslandPage, ContinueCard, useNarrow } from './CareerMap'
 import { isCareerMap } from './career'
 
 export const KIND_ICON = { learn: '📘', practice: '✏️', scene: '📖', rule: '📐', talk: '💬', adventure: '🧭', checkpoint: '🚩', weak: '🎯', boss: '👑' }
@@ -166,11 +166,21 @@ function UpNextCard({ t, map, onOpen, onShow, preparing }) {
 }
 
 // `cheat`: cheat mode's actions (LegendsScreen), or null when it is off.
-export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpen, onLegendary, onEdit, onRestart, onRaid, kindSwitch = null, cheat = null }) {
+// `course` (a course map only, from LegendsScreen; docs/plans/2026-11-24-course-island-page.md): { island (the island
+// whose page is shown, or null for the overview), onIsland(id|null), onContinue(next), onShow(next), onUpNext(next),
+// focus, onFocusDone, scrollMemo, regionMemo(id), onRegionMemo(id, memo) }. An island page draws no header.
+export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpen, onLegendary, onEdit, onRestart, onRaid, kindSwitch = null, cheat = null, course = null }) {
   const { t, subject } = ctx
+  const career = isCareerMap(map) // a course (./career.js): an overview of islands, each with its own page; never re-planned
+  const islandPage = career && course?.island ? course.island : null
   const [passport, setPassport] = useState(false)
   const [more, setMore] = useState(false) // the "More" row (Change my map, Start over)
   const titleClick = useCheatToggle(ctx)
+  // A course on a phone keeps the switch and More on one row (Passport moves into More): three buttons took two rows
+  // and pushed the islands down.
+  const outerRef = useRef(null)
+  const narrow = useNarrow(outerRef, undefined, !!islandPage)
+  const passportInMore = career && narrow
   const currentRef = useRef(null)
   const stepRef = useRef(null)
   // The header starts at the very top of the screen's scroll box: it is pulled up by that box's padding.
@@ -180,13 +190,15 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
   // under it); the Up next card in it is the way back to the path.
   // The map always opens at its top: coming back from a long result screen kept that screen's scroll and landed
   // mid-path.
+  // A course places itself (CareerMap.jsx: the overview at its top or its old place, an island page at a step): child
+  // layout effects run first, and a reset here undid that.
   useLayoutEffect(() => {
     let p = headRef.current?.parentElement
     while (p && !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p = p.parentElement
     if (!p) return
     setHeadTop(-(parseFloat(getComputedStyle(p).paddingTop) || 0))
-    p.scrollTop = 0
-  }, [])
+    if (!career) p.scrollTop = 0
+  }, [!!islandPage]) // eslint-disable-line react-hooks/exhaustive-deps
   const current = map.areas.findIndex((a) => a.status === 'open')
   // The map opens at its top (title + Up next). "Show on map" centers the next step inside the SCREEN's own scroll
   // box (scrollIntoView also scrolled the page root). The old automatic scroll on open landed a phone mid-path with
@@ -205,17 +217,25 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
     if (stepRef.current) stepRef.current.querySelector('button')?.focus({ preventScroll: true })
   }
   const p = mapProgress(map)
-  const career = isCareerMap(map) // a course (./career.js): island strip + objectives, never re-planned
   const reversed = map.areas.map((a, i) => ({ a, i })).reverse()
+  if (islandPage) {
+    return (
+      <div ref={outerRef} style={{ maxWidth: MAX_W, margin: '0 auto' }}>
+        <IslandPage key={`${map.modeId}:${islandPage.id}`} ctx={ctx} map={map} area={islandPage} cheat={cheat} error={error} busy={busy}
+          onOpen={onOpen} onLegendary={onLegendary} onUpNext={course.onUpNext} onBack={() => course.onIsland(null)}
+          regionMemo={course.regionMemo?.(islandPage.id) || null} onRegionMemo={course.onRegionMemo} focus={course.focus} onFocusDone={course.onFocusDone} />
+      </div>
+    )
+  }
   return (
-    <div style={{ maxWidth: MAX_W, margin: '0 auto' }}>
+    <div ref={outerRef} style={{ maxWidth: MAX_W, margin: '0 auto' }}>
       <style>{'@keyframes lgPulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } } @media (prefers-reduced-motion: reduce) { [style*="lgPulse"] { animation: none !important } }'}</style>
       <div ref={headRef} style={{ padding: `${8 - headTop}px 12px 10px`, margin: `${headTop}px -12px 0` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 200px', minWidth: 0 }}>
             {career ? (<>
               <div style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.07em', textTransform: 'uppercase', color: C.success }}>🏝️ {t('lg_pickCareer')}</div>
-              <div onClick={titleClick} style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 24, color: C.ink, lineHeight: 1.15, userSelect: 'none' }}>{map.career?.title || t('lg_title')}{cheat ? ' ⚡' : ''}</div>
+              <h1 onClick={titleClick} style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 24, color: C.ink, lineHeight: 1.15, userSelect: 'none' }}>{map.career?.title || t('lg_title')}{cheat ? ' ⚡' : ''}</h1>
               <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{t('lg_careerIslandsDone', { a: map.areas.filter((x) => !x.final && x.status === 'done').length, n: map.areas.filter((x) => !x.final).length })}</div>
             </>) : (<>
               <div onClick={titleClick} style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 26, color: C.ink, lineHeight: 1.1, userSelect: 'none' }}>🗺️ {t('lg_title')}{cheat ? ' ⚡' : ''}</div>
@@ -225,6 +245,8 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
           {!career && <div style={{ flex: '0 1 220px' }}><LevelChip t={t} learner={learner} isLanguage={subject.isLanguage} /></div>}
         </div>
         {!career && <UpNextCard t={t} map={map} onOpen={onOpen} onShow={showStep} preparing={!!busy} />}
+        {/* A course's Up next sits here too, before the buttons: the first Tab stop, and on the first phone screen. */}
+        {career && course && <ContinueCard t={t} map={map} onContinue={course.onContinue} onShow={course.onShow} />}
         <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           {!career && <Journey t={t} days={map.days} />}
           {(map.helpers?.scroll > 0 || map.helpers?.shield > 0) && (
@@ -235,14 +257,16 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
           {kindSwitch && <ChunkyButton variant="ghost" color={C.info} data-kind-switch onClick={kindSwitch.run} style={{ fontSize: 12, padding: '7px 12px' }}>{kindSwitch.label}</ChunkyButton>}
-          <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>
+          {!passportInMore && <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>}
           {onRaid && !career && <ChunkyButton variant="ghost" color={C.warning} onClick={onRaid} style={{ fontSize: 12, padding: '7px 12px' }}>⚔️ {t('lg_raid')}</ChunkyButton>}
           {/* Rare or risky actions behind "More" (Start over sat one tap from Continue in the same size and red). */}
-          <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: '7px 12px' }}><span aria-hidden="true">⋯</span> {t('lg_more')}</ChunkyButton>
+          {/* A course on a phone: "⋯" alone (named "More"), so it fits on the switch's row. */}
+          <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} aria-label={passportInMore ? t('lg_more') : undefined} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: passportInMore ? '7px 14px' : '7px 12px', minWidth: 44 }}><span aria-hidden="true">⋯</span>{passportInMore ? '' : ` ${t('lg_more')}`}</ChunkyButton>
         </div>
         {more && (
           <div data-map-more-menu="" style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
             {!career && <ChunkyButton variant="ghost" color={C.purple} onClick={onEdit} disabled={!ctx.ai.hasKey} style={{ fontSize: 12, padding: '7px 12px' }}>✏️ {t('lg_changeMap')}</ChunkyButton>}
+            {passportInMore && <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>}
             <ChunkyButton variant="ghost" color={C.danger} onClick={onRestart} style={{ fontSize: 12, padding: '7px 12px' }}>↺ {t('lg_restart')}</ChunkyButton>
           </div>
         )}
@@ -263,7 +287,8 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
       {p.finished && (
         <div style={{ textAlign: 'center', padding: 16, fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.warning }}>🏆 {t('lg_mapFinished')}</div>
       )}
-      {career && <CareerMap key={`${map.modeId}:${map.career.id}`} ctx={ctx} map={map} cheat={cheat} onOpen={onOpen} onLegendary={onLegendary} />}
+      {career && course && <CourseOverview key={`${map.modeId}:${map.career.id}`} ctx={ctx} map={map} cheat={cheat} onOpen={onOpen}
+        onIsland={course.onIsland} focus={course.focus} onFocusDone={course.onFocusDone} scrollMemo={course.scrollMemo} />}
       {!career && reversed.map(({ a, i }) => (
         <AreaSection key={a.id} ctx={ctx} cheat={cheat} t={t} area={a} index={i} onOpen={onOpen} onLegendary={(area) => onLegendary?.(area, { id: `${area.id}-legendary`, kind: 'legendary', title: '', itemIds: (area.items || []).map((x) => x.id) })} preparing={!!busy}
           refFor={i === current ? currentRef : undefined} stepRef={i === current ? stepRef : undefined} />

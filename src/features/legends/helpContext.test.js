@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildLegendsHelpText } from './helpContext'
+import { buildLegendsHelpText, legendsWhere } from './helpContext'
 
 const map = {
   start: { reason: 'moving to Texas', goal: 'talk with my uncle' },
@@ -76,5 +76,20 @@ describe('a long map when the map is not shown', () => {
     const t = buildLegendsHelpText({ map: done, learner: null, onLegends: false })
     expect(t).toMatch(/^20\. "Area 19"/m)
     expect(t).toMatch(/Earlier areas \(17, 17 cleared\)/)
+  })
+})
+
+// A course is two screens: Help names which (docs/plans/2026-11-24-course-island-page.md).
+describe('a course: the overview or an island page', () => {
+  it('names the overview and the island page, in the where line and the On screen line', () => {
+    expect(legendsWhere({ view: 'map', course: true, island: null })).toMatch(/course overview/)
+    expect(legendsWhere({ view: 'map', course: true, island: { id: 'x', number: '3.0', title: 'Invented Island' } })).toMatch(/island page of Domain 3\.0 "Invented Island"/)
+    expect(legendsWhere({ view: 'map' })).toBe('the Legends map') // an adventure map is unchanged
+    const t = buildLegendsHelpText({ map, learner, live: { view: 'map', course: true, island: { id: 'x', number: '2.0', title: 'Another Island' } } })
+    expect(t).toMatch(/On screen: the island page of Domain 2\.0 "Another Island"/)
+    expect(buildLegendsHelpText({ map, learner, live: { view: 'map', course: true, island: null } })).toMatch(/On screen: the course overview/)
+  })
+  it('a running step still names the step, never the page under it', () => {
+    expect(legendsWhere({ view: 'node', course: true, island: { id: 'x', number: '1.0' }, node: { kind: 'learn', title: 'Lesson' } })).toMatch(/step running/)
   })
 })

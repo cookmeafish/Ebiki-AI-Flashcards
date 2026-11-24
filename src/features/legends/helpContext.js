@@ -157,16 +157,25 @@ export function buildLegendsHelpText({ map: rawMap, learner, raid, live: lv = { 
     const misses = (res.misses || []).slice(0, 10)
     if (misses.length) out.push(`Missed there: ${misses.map((m) => `"${short(m.asked, 80)}" expected "${short(m.expected, 60)}"${m.answered ? `, they wrote "${short(m.answered, 40)}"` : ''}`).join('; ')}.`)
   } else {
-    out.push(`On screen: ${where[lv.view] || 'the map'}.`)
+    out.push(`On screen: ${(lv.view || 'map') === 'map' && lv.course ? coursePage(lv) : where[lv.view] || 'the map'}.`)
   }
   const text = out.join('\n')
   return text.length > HELP_MAX ? text.slice(0, HELP_MAX - 1) + '…' : text
+}
+
+// A course map is two screens (docs/plans/2026-11-24-course-island-page.md): the overview of its islands, or one
+// island's own page (its regions, lessons and bosses).
+function coursePage(lv) {
+  const i = lv?.island
+  if (!i?.id) return 'the course overview (the list of islands with Up next)'
+  return `the island page of Domain ${short(i.number, 12)}${i.title ? ` "${short(i.title, 60)}"` : ''} in the course (its regions, lessons and bosses)`
 }
 
 // What part of the Legends screen is shown (Help names it next to the screen: kit/useHelp.js `where`, depth 1; a raid
 // or the bestiary opened inside Legends report themselves deeper). Plain words, never an answer.
 export function legendsWhere(lv = { view: 'map' }) {
   const v = lv?.view || 'map'
+  if (v === 'map' && lv?.course) return coursePage(lv)
   if (v === 'node' && lv.node) return `a Legends step running: ${KIND[lv.node.kind] || lv.node.kind}${lv.node.title ? ` "${short(lv.node.title, 60)}"` : ''}${lv.area?.title ? ` in area "${short(lv.area.title, 60)}"` : ''}`
   if (v === 'result') return `the result screen of a Legends step${lv.result?.node?.title ? ` ("${short(lv.result.node.title, 60)}")` : ''}`
   return {

@@ -5,7 +5,8 @@ import { ctxErrorText } from '../kit/aiError'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { poseFile, shrimpUrl } from '../../config/shrimp'
-import { useFeatureCtx, useIntent, featureCfg, useNavEntry, activityBusyNow } from '../registry'
+import { useFeatureCtx, useIntent, featureCfg, useNavEntry, navPushUnder, activityBusyNow } from '../registry'
+import { islandFor, stepIsland, resultBack } from './courseNav'
 import { setLegendsLive, legendsLive, onLegendsLive, legendsSecretHeld } from './helpContext'
 import { EVENTS } from '../events'
 import { ChunkyButton, EbiSays, Card } from '../ui'
@@ -112,7 +113,7 @@ function AllAnswers({ ctx: rawCtx, modeId, area, answers, fight }) {
   )
 }
 
-function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = null }) {
+function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = null, backLabel = '' }) {
   const { t } = ctx
   const { node, area, res, passed, stars, areaDone, nextTitle, earnedLife, firstLegend, helper, flawless, nudgeIds = [] } = result
   const fight = node.kind === 'boss' || node.kind === 'legendary'
@@ -122,7 +123,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
       {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
       {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
       {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="" aria-label={next.text}><span aria-hidden="true">▶</span> {next.text}</ChunkyButton>}
-      <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'}>{t('lg_toMap')}</ChunkyButton>
+      <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'} data-result-back="">{backLabel || t('lg_toMap')}</ChunkyButton>
     </div>
   )
   // A pass with a next step: the buttons sit right under the score, on the first phone screen (they were about two
@@ -299,13 +300,35 @@ export default function LegendsScreen() {
     if (resetModeRef.current === modeId) return
     resetModeRef.current = modeId
     setView('map'); setOpenStep(null); setResult(null); setError(''); setBusy(''); setPendingEdit(null)
+    setIsland(null); setFocusReq(null); regionMemoRef.current = {}; overviewScrollRef.current = 0; lastStepRef.current = null
   }, [modeId])
+  // A COURSE: the overview, or one island's own page (docs/plans/2026-11-24-course-island-page.md). In memory only (no
+  // saved state); a Back/Forward slice below. Validated on every render: an id this map no longer holds (Start over,
+  // the adventure switched in, a rebuild) shows the overview.
+  const [island, setIsland] = useState(null)
+  const islandArea = islandFor(map, island)
+  const islandId = islandArea?.id || null
+  useEffect(() => { if (island && !islandArea) setIsland(null) }, [island, islandArea])
+  // Where focus and scroll land next (CareerMap.jsx consumes it, then clears it): { on: 'island', island, mode, step }
+  // or { on: 'overview', island | final }.
+  const [focusReq, setFocusReq] = useState(null)
+  const regionMemoRef = useRef({})      // { [islandId]: { chosen, atCurrent } }: the learner's own region toggle
+  const overviewScrollRef = useRef(0)   // the overview's scroll place, for Back from an island page
+  const lastStepRef = useRef(null)      // { areaId, nodeId }: the step last opened (focus on return)
+  // Change the island page (null = the overview) with the focus that goes with it.
+  const goIsland = (id, how = {}) => {
+    if (id) setFocusReq({ on: 'island', island: id, mode: how.mode || 'top', step: how.step || null })
+    else if (islandId) setFocusReq({ on: 'overview', island: islandId })
+    setIsland(id || null)
+  }
   // Help's "change my map" waits until there IS a map (on a first visit it was dropped) and until no step, exam or
   // fight is running (it used to throw a boss fight away without asking).
   const [pendingEdit, setPendingEdit] = useState(null)
   // What is on screen, for Ebi's Help (helpContext.js keeps answers out while a step runs). Back to the map when the
   // screen closes (a step left by navigation is gone).
-  useEffect(() => { setLegendsLive({ view, area: openStep?.area ? { id: openStep.area.id, title: openStep.area.title } : null, node: openStep?.node ? { kind: openStep.node.kind, title: openStep.node.title } : null, result }) }, [view, openStep, result])
+  // A course also says which page of it is shown (the overview, or an island page), so Help names the right place.
+  const courseOn = isCareerMap(map)
+  useEffect(() => { setLegendsLive({ view, area: openStep?.area ? { id: openStep.area.id, title: openStep.area.title } : null, node: openStep?.node ? { kind: openStep.node.kind, title: openStep.node.title } : null, result, course: courseOn, island: islandArea ? { id: islandArea.id, title: islandArea.title, number: islandArea.number } : null }) }, [view, openStep, result, courseOn, islandArea?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => setLegendsLive(null), [])
   useIntent(LEGENDS_INTENT, (p) => { if (p?.edit) setPendingEdit(String(p.edit)) })
   const liveSnap = useSyncExternalStore(onLegendsLive, legendsLive) // re-checks the edit gate when a modal closes
@@ -364,6 +387,8 @@ export default function LegendsScreen() {
   // buttons steps back instead of adding an entry.
   useNavEntry('legends.view', navPage(view), (to) => {
     if (to === 'assets') { setView('assets'); return }
+    // Back from a step onto a course's island page: the step just played is centred and focused there.
+    if (navPage(view) === 'activity' && islandId && lastStepRef.current?.areaId === islandId) setFocusReq({ on: 'island', island: islandId, mode: 'return', step: lastStepRef.current.nodeId })
     setOpenStep(null); setResult(null); setView('map')
   }, {
     enabled: !!ctx, rest: 'map',
@@ -376,6 +401,13 @@ export default function LegendsScreen() {
       return true
     },
   })
+  // A course's island page is its own entry: Back from it shows the overview, Forward opens it again. Live in EVERY view
+  // while a course is loaded (a step opened from the island page keeps it in its entry, so the way back finds it).
+  // Region toggles are not entries. The id is checked again here: an entry can outlive a Start over or a switch.
+  useNavEntry('legends.island', islandId, (v) => {
+    const a = islandFor(map, v)
+    if (a) { setFocusReq({ on: 'island', island: a.id, mode: 'top', step: null }); setIsland(a.id) } else goIsland(null)
+  }, { enabled: !!ctx && isCareerMap(map), rest: null })
 
   if (!ctx) return null
   const { t, ai, subject } = ctx
@@ -619,6 +651,33 @@ export default function LegendsScreen() {
     }
 
     // ── A step ──
+    // Open a step (remembered for the focus when the learner comes back to the island page).
+    const openStepNow = (area, node) => {
+      if (!ai.hasKey) { setError(t('lg_needKey')); return false }
+      lastStepRef.current = { areaId: area.id, nodeId: node.id }
+      setOpenStep({ area, node }); setView('node')
+      return true
+    }
+    // A course step opened from somewhere else than its island page (the overview's Continue, the result's Next onto
+    // another island): its island page goes UNDER the step's history entry (src/nav pushUnder), so every way back from
+    // the step (Quit, the result's Back, device Back) lands on that page; then the overview.
+    const openOnIsland = (step) => {
+      if (!ai.hasKey) { setError(t('lg_needKey')); return }
+      const to = stepIsland(step)
+      if (isCareerMap(map) && to !== islandId) navPushUnder({ 'legends.view': 'map' })
+      if (isCareerMap(map)) setIsland(to)
+      openStepNow(step.area, step.node)
+    }
+    // Back to the map from a step (Quit, the result's Back): a course returns to the island page it belongs to (or the
+    // overview for the final raid), the step just played centred and focused.
+    const backToMap = (toIsland = islandId) => {
+      setOpenStep(null); setResult(null); setView('map')
+      if (!isCareerMap(map)) return
+      const last = lastStepRef.current
+      if (toIsland) setFocusReq({ on: 'island', island: toIsland, mode: 'return', step: last?.areaId === toIsland ? last.nodeId : null })
+      else if (last?.areaId && !islandFor(map, last.areaId)) setFocusReq({ on: 'overview', final: true })
+      setIsland(toIsland || null)
+    }
     const finishStep = async (res) => {
       if (finishingRef.current) return
       finishingRef.current = true
@@ -727,7 +786,7 @@ export default function LegendsScreen() {
       const run = isCareerMap(map) ? careerFight(openStep.area, openStep.node, map.areas, { regionName: regionBossName(t, openStep.area, openStep.node), finalName: t('lg_finalRaidName') }) : openStep
       return (
         <NodeRun key={`${openStep.area.id}:${openStep.node.id}:${openStep.try || 0}`} cheat={cheatsOn(ctx)} ctx={ctx} modeId={modeId} area={run.area} node={run.node} misses={openStep.misses || []}
-          onFinish={finishStep} onQuit={() => { setOpenStep(null); setView('map') }}
+          onFinish={finishStep} onQuit={() => backToMap()}
           onNewQuestions={() => newQuestions(openStep.area, openStep.node)} />
       )
     }
@@ -740,11 +799,14 @@ export default function LegendsScreen() {
       const next = step?.node && step.node.id !== result.node.id ? {
         text: replay ? `${t('lg_continue')}: ${isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false })}`
           : t('lg_nextStep', { title: isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false }) }),
-        run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); setResult(null); setOpenStep(null); setView('map'); return } setResult(null); setOpenStep({ area: step.area, node: step.node }); setView('node') },
+        run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); backToMap(); return } setResult(null); openOnIsland(step) },
       } : null
+      // A course: Back goes to the island page of the step ("Back to Domain N"), the final raid's to the overview.
+      const rb = isCareerMap(map) ? resultBack(map, result) : null
       return (
         <Result ctx={ctx} modeId={modeId} result={result} next={next} onNewQuestions={() => newQuestions(result.area, result.node)}
-          onBack={() => { setResult(null); setOpenStep(null); setView('map') }}
+          backLabel={rb ? t(rb.labelKey, { n: rb.n }) : t('lg_toMap')}
+          onBack={() => { if (rb) backToMap(rb.island); else { setResult(null); setOpenStep(null); setView('map') } }}
           onRetry={() => { const area = map.areas.find((a) => a.id === result.area.id) || result.area; const node = area.nodes.find((n) => n.id === result.node.id) || result.node; setOpenStep({ area, node, misses: (result.res.misses || []).map((m) => m.expected || m.asked).filter(Boolean), try: (openStep?.try || 0) + 1 }); setResult(null); setView('node') }} />
       )
     }
@@ -840,8 +902,21 @@ export default function LegendsScreen() {
       <MapView ctx={ctx} map={map} learner={learner} busy={busy} error={error} cheat={cheat} onRaid={() => setView('raid')}
         kindSwitch={kindSwitch && { label: kindSwitch.label, run: async () => { if (!(await switchMapKind(modeId, kindSwitch.to))) setError(t('lg_errSave')) } }}
         onRetry={() => { setError(''); updateMap(modeId, (m) => (m ? { ...m, updatedAt: Date.now() } : m)) }}
-        onOpen={(area, node) => { if (!ai.hasKey) { setError(t('lg_needKey')); return } setOpenStep({ area, node }); setView('node') }}
-        onLegendary={(area, node) => { if (!ai.hasKey) { setError(t('lg_needKey')); return } setOpenStep({ area, node }); setView('node') }}
+        onOpen={openStepNow}
+        onLegendary={openStepNow}
+        course={isCareerMap(map) ? {
+          island: islandArea,
+          onIsland: (id) => goIsland(id),
+          onContinue: openOnIsland,
+          // "Show on Domain N": that island's page at the step; the final raid is on the overview.
+          onShow: (step) => { const to = stepIsland(step); if (to) goIsland(to, { mode: 'show', step: step.node.id }); else setFocusReq({ on: 'overview', final: true, smooth: true }) },
+          onUpNext: (step) => openStepNow(step.area, step.node),
+          focus: focusReq,
+          onFocusDone: () => setFocusReq(null),
+          scrollMemo: overviewScrollRef,
+          regionMemo: (id) => regionMemoRef.current[id] || null,
+          onRegionMemo: (id, memo) => { regionMemoRef.current = { ...regionMemoRef.current, [id]: memo } },
+        } : null}
         onEdit={() => { setEdit({ text: '', auto: false }); setView('edit') }}
         onRestart={restart} />
     )
