@@ -96,7 +96,7 @@ How a typical criminal operation earns money:
 
 **Why it matters:** Ransomware stops hospitals, cities and factories, and US government guidance notes rising incidents against local governments and critical infrastructure. The business impact is downtime, recovery cost, possible ransom, legal exposure and lost trust.
 
-**Common confusions:** Skill and funding do not separate organized crime from a nation-state; the money motive does. Blackmail by a criminal group is still financially motivated at heart. A lone fraudster after money is not "organized"; a professional, profit-driven group with roles and a budget is what the term describes.
+**Common confusions:** Skill and funding do not separate organized crime from a nation-state. Profit with no sign of state links points to organized crime, but some states also steal money, so who is behind the attack decides. Blackmail by a criminal group is still financially motivated at heart. A lone fraudster after money is not "organized"; a professional, profit-driven group with roles and a budget is what the term describes.
 
 **Scenario:** Clue: a city's servers are encrypted overnight and a note demands cryptocurrency, adding that stolen records will be posted if the city does not pay. Answer: organized crime with a financial gain motive, using blackmail as leverage. The closest wrong answer, hacktivist, fails because the demand is payment, not a political change.
 

@@ -413,6 +413,7 @@ describe('the shipped Security+ course', () => {
     expect(guide).not.toContain('prevention alone will fail at some point')
     expect(guide).not.toContain('Money-driven attackers choose victims')
     expect(guide).toContain('so prevention alone may not keep it out')
+    expect(guide).not.toContain('from a nation-state; the money motive does')
   })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()
