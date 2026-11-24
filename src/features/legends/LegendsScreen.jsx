@@ -407,7 +407,9 @@ export default function LegendsScreen() {
   useNavEntry('legends.island', islandId, (v) => {
     const a = islandFor(map, v)
     if (a) { setFocusReq({ on: 'island', island: a.id, mode: 'top', step: null }); setIsland(a.id) } else goIsland(null)
-  }, { enabled: !!ctx && isCareerMap(map), rest: null })
+  // Registered on every map (null off a course): unregistered for a while (a mode switch to a non-course mode), it came
+  // back restoring the island page from the old entry instead of the overview.
+  }, { enabled: !!ctx, rest: null })
 
   if (!ctx) return null
   const { t, ai, subject } = ctx
@@ -786,7 +788,7 @@ export default function LegendsScreen() {
       const run = isCareerMap(map) ? careerFight(openStep.area, openStep.node, map.areas, { regionName: regionBossName(t, openStep.area, openStep.node), finalName: t('lg_finalRaidName') }) : openStep
       return (
         <NodeRun key={`${openStep.area.id}:${openStep.node.id}:${openStep.try || 0}`} cheat={cheatsOn(ctx)} ctx={ctx} modeId={modeId} area={run.area} node={run.node} misses={openStep.misses || []}
-          onFinish={finishStep} onQuit={() => backToMap()}
+          onFinish={finishStep} onQuit={() => backToMap()} backLabel={islandArea ? t('lg_toIsland', { n: islandArea.number }) : ''}
           onNewQuestions={() => newQuestions(openStep.area, openStep.node)} />
       )
     }

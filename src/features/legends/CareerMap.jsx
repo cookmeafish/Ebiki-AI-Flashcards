@@ -139,7 +139,7 @@ const islandStateText = (t, f) => (f.state === 'cleared' ? t('lg_islandCleared')
 function IslandBadge({ t, facts, color }) {
   const text = islandStateText(t, facts)
   if (!text || facts.state === 'cleared') return null // cleared: the crown says it
-  return <span aria-hidden="true" data-island-state={facts.state} style={{ display: 'inline-block', fontSize: 11, fontWeight: 900, color, background: `color-mix(in srgb, ${color} 14%, transparent)`, borderRadius: RADIUS.pill, padding: '2px 8px', whiteSpace: 'nowrap' }}>{text}</span>
+  return <span aria-hidden="true" data-island-state={facts.state} style={{ display: 'inline-block', fontSize: 11, fontWeight: 900, color, background: `color-mix(in srgb, ${color} 14%, transparent)`, borderRadius: RADIUS.pill, padding: '2px 8px', maxWidth: '100%', boxSizing: 'border-box' }}>{text}</span>
 }
 
 // One island of the overview: it OPENS the island's page (it used to select the island drawn below the list). The whole
@@ -154,25 +154,28 @@ function IslandCard({ t, map, area, onOpen, compact = false }) {
     const topic = careerTopicArt(map, area)
     return (
       <button type="button" onClick={onOpen} data-island-row={area.id} aria-label={aria} className="btn-press" style={{
-        display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 5, padding: '8px 8px 8px 12px', minHeight: 64, width: '100%', boxSizing: 'border-box', textAlign: 'left', cursor: 'pointer', minWidth: 0,
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 8px 8px 12px', minHeight: 64, width: '100%', boxSizing: 'border-box', textAlign: 'left', cursor: 'pointer', minWidth: 0,
         borderRadius: RADIUS.md, background: C.surface, color: C.ink, fontFamily: FONT.body,
         ...depthBorder(C.border, { width: 2, bottomColor: C.border }),
       }}>
         {/* Each domain keeps its topic picture (the owner asked for one per domain), small. */}
-        {/* The topic pictures are 2:1, so the box is too (a square drew them at half height). */}
-        {topic ? <img src={topic} alt="" width={56} height={28} style={{ width: 56, height: 28, objectFit: 'contain', borderRadius: RADIUS.sm, gridColumn: 1, gridRow: '1 / 3' }} /> : <span aria-hidden="true" style={{ gridColumn: 1, gridRow: '1 / 3' }} />}
-        <span aria-hidden="true" style={{ minWidth: 0, gridColumn: 2, gridRow: 1 }}>
-          <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
-            <IslandBadge t={t} facts={f} color={C.success} />
+        {/* The topic pictures are 2:1, so the box is too (a square drew them at half height). A very narrow row (a high
+            zoom) puts the text under the picture instead of squeezing words apart. */}
+        {topic ? <img src={topic} alt="" width={56} height={28} style={{ flex: 'none', width: 56, height: 28, objectFit: 'contain', borderRadius: RADIUS.sm }} /> : null}
+        <span aria-hidden="true" style={{ flex: '1 1 150px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <span style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <span style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
+              <IslandBadge t={t} facts={f} color={C.success} />
+            </span>
+            <span style={{ fontSize: 22, lineHeight: 0.8, color: C.inkDim, fontWeight: 700, padding: '0 2px' }}>›</span>
           </span>
           <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</span>
-        </span>
-        <span aria-hidden="true" style={{ gridColumn: 3, gridRow: '1 / 3', fontSize: 22, lineHeight: 1, color: C.inkDim, fontWeight: 700, padding: '0 2px' }}>›</span>
-        {/* The bar with its count under the title (beside it, the count squeezed a long title to four lines). */}
-        <span aria-hidden="true" style={{ gridColumn: 2, gridRow: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ flex: 1, minWidth: 0 }}><ProgressBar value={f.done} max={f.total} color={colors.deep} height={5} /></span>
-          <span style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{f.done}/{f.total}</span>
+          {/* The bar with its count under the title (beside it, the count squeezed a long title to four lines). */}
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ flex: 1, minWidth: 0 }}><ProgressBar value={f.done} max={f.total} color={colors.deep} height={5} /></span>
+            <span style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{f.done}/{f.total}</span>
+          </span>
         </span>
       </button>
     )
@@ -282,6 +285,8 @@ export function ContinueCard({ t, map, onContinue, onShow }) {
   const final = isFinalArea(area)
   return (
     <div data-continue="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 12, padding: '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
+      {/* First in the page's Tab order (a keyboard learner reaches Continue in one Tab), drawn after the text (order). */}
+      <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${careerStepLabel(t, next, { icon: false })}`} onClick={() => onContinue(next)} style={{ order: 2 }}>▶ {t('lg_continue')}</ChunkyButton>
       <div style={{ flex: '1 1 220px', minWidth: 0 }}>
         <div style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.success }}>{t('lg_continueNext')}</div>
         <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink, lineHeight: 1.25, overflowWrap: 'break-word' }}>{label}</div>
@@ -292,12 +297,13 @@ export function ContinueCard({ t, map, onContinue, onShow }) {
           {' · '}<button type="button" data-show-step="" onClick={() => onShow(next)} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>{final ? t('lg_showOnMap') : t('lg_showOnIsland', { n: area.number })}</button>
         </div>
       </div>
-      <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${careerStepLabel(t, next, { icon: false })}`} onClick={() => onContinue(next)}>▶ {t('lg_continue')}</ChunkyButton>
     </div>
   )
 }
 
-function StepChip({ t, node, onOpen, colors, cheat, area }) {
+// `tight` (a phone): less padding around the label, so a long word ("Confidentiality") keeps a line of its own at a
+// high zoom instead of breaking mid-word.
+function StepChip({ t, node, onOpen, colors, cheat, area, tight = false }) {
   const locked = node.status === 'locked'
   const done = node.status === 'done'
   const check = node.kind === 'checkpoint'
@@ -309,12 +315,12 @@ function StepChip({ t, node, onOpen, colors, cheat, area }) {
       <button type="button" disabled={locked && !cheat} onClick={() => onOpen(node)} className={locked && !cheat ? undefined : 'btn-press'}
         aria-label={`${label}${locked ? ` (${t('lg_locked')})` : done ? ` (${t('lg_done')})` : ''}`}
         style={{
-          display: 'flex', alignItems: 'center', gap: 10, padding: check ? '12px 14px' : '10px 12px', borderRadius: RADIUS.md, textAlign: 'left', minWidth: 0,
+          display: 'flex', alignItems: 'center', gap: tight ? 6 : 10, padding: tight ? '9px 8px' : check ? '12px 14px' : '10px 12px', borderRadius: RADIUS.md, textAlign: 'left', minWidth: 0,
           background: locked ? C.surfaceSunken : check ? `color-mix(in srgb, ${colors.deep} 14%, ${C.surface})` : C.surface, color: locked ? C.inkFaint : C.ink,
           ...depthBorder(locked ? C.border : done ? C.warning : colors.deep, { width: 2, depth: 4, bottomColor: locked ? C.border : shade(done ? C.warning : colors.deep, 30) }),
           cursor: locked && !cheat ? 'default' : 'pointer', fontFamily: FONT.body,
         }}>
-        <span aria-hidden="true" style={{ fontSize: check ? 22 : 18, filter: locked ? 'grayscale(1)' : 'none' }}>{icon}</span>
+        <span aria-hidden="true" style={{ fontSize: check ? 22 : tight ? 15 : 18, filter: locked ? 'grayscale(1)' : 'none' }}>{icon}</span>
         <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 }}>
           {/* break-word, not anywhere: "anywhere" let the label shrink below its longest word, so a phone at 150% broke
               "Categ/ories" mid-word (a judge); now a word moves whole to the next line. */}
@@ -343,7 +349,7 @@ function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat
   const bodyId = `lg-obj-${area.id}-${section.id}`.replace(/[^\w-]/g, '_')
   return (
     <div data-region={section.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(section.done ? C.warning : open ? colors.deep : C.border, { bottomColor: section.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
-      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={bodyId} className="card-head" style={{
+      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={open ? bodyId : undefined} className="card-head" style={{
         display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', width: '100%', padding: '12px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink,
       }}>
         {!narrow && <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 14, textAlign: 'center' }}>{section.id}</span>}
@@ -361,9 +367,9 @@ function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat
         <span aria-hidden="true" style={{ fontSize: 14, color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
       </button></h3>
       {open && (
-        <div id={bodyId} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '0 14px 14px' }}>
+        <div id={bodyId} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: narrow ? '0 8px 10px' : '0 14px 14px' }}>
           {section.brief && <div style={{ flex: '1 1 100%' }}><Briefing t={t} colors={colors} label={t('lg_briefingObjective', { id: section.id })} item={(area.items || []).find((it) => it.id === section.brief)} /></div>}
-          {section.nodes.map((n) => <StepChip key={n.id} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
+          {section.nodes.map((n) => <StepChip key={n.id} tight={narrow} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
         </div>
       )}
     </div>
@@ -388,17 +394,17 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
   const [showDone, setShowDone] = useState(false)
   return (
     <div data-region={region.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(region.done ? C.warning : open ? colors.deep : C.border, { bottomColor: region.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
-      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={bodyId} className="card-head" style={{
+      <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={open ? bodyId : undefined} className="card-head" style={{
         display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', width: '100%', padding: '12px 14px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: FONT.body, color: C.ink,
       }}>
         {!narrow && <span style={{ flex: 'none', minWidth: 44, padding: '6px 8px', borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontWeight: 900, fontSize: 13, textAlign: 'center', lineHeight: 1.15 }}>{t('lg_regionShort', { n: region.n })}</span>}
         <span style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: '1 1 150px', overflowWrap: 'break-word' }}>
-          {/* A phone: a CLOSED region is one line, its name cut short (the whole name stays in its button's name) and
-              its state beside it; the summary is left out (the bar and "Lessons: i/n" say it). Three closed four-line
+          {/* A phone: a CLOSED region is at most two lines, its name cut short (the whole name stays in its button's
+              name) and its state beside it; the summary is left out (the bar and "Lessons: i/n" say it). Three closed four-line
               headers pushed the lessons in progress a screen down. */}
           {narrow && !open ? (
-            <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
-              <span style={{ flex: '1 1 0', minWidth: 0, fontWeight: 900, fontSize: 15, lineHeight: 1.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <span style={{ flex: '1 1 0', minWidth: 0, fontWeight: 900, fontSize: 14.5, lineHeight: 1.25, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden' }}>
                 <span style={{ display: 'inline-block', padding: '1px 6px', marginRight: 6, borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontSize: 12.5, lineHeight: 1.3 }}>{t('lg_regionShort', { n: region.n })}</span>
                 {region.sections.map((s) => partLabel(t, s, region, regions)).join(' · ')}
               </span>
@@ -419,7 +425,7 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
         <span aria-hidden="true" style={{ fontSize: 14, color: C.inkDim, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
       </button></h3>
       {open && (
-        <div id={bodyId} style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '0 14px 14px' }}>
+        <div id={bodyId} style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: narrow ? '0 8px 10px' : '0 14px 14px' }}>
           {region.sections.map((s) => {
             const own = region.nodes.filter((n) => n.section === s.id && n.kind !== 'boss')
             const startsHere = own.some((n) => /-l1$/.test(n.id))
@@ -430,15 +436,17 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
             const fold = doneLead >= 2 && !showDone
             return (
               <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ fontSize: 12, fontWeight: 900, color: colors.deep, letterSpacing: '.03em' }}>{s.id} · {s.short}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: 12, fontWeight: 900, color: colors.deep, letterSpacing: '.03em', minWidth: 0 }}>{s.id} · {s.short}</span>
+                  {doneLead >= 2 && (
+                    <button type="button" data-done-fold="" aria-expanded={!fold} aria-label={t('lg_doneFold', { n: doneLead })} onClick={() => setShowDone((v) => !v)} style={{ flex: 'none', minHeight: 36, minWidth: 44, padding: '4px 10px', borderRadius: RADIUS.pill, border: `2px solid color-mix(in srgb, ${C.warning} 45%, transparent)`, background: 'transparent', color: C.ink, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+                      <span aria-hidden="true">✅ {doneLead} <span style={{ color: C.inkDim }}>{fold ? '▸' : '▾'}</span></span>
+                    </button>
+                  )}
+                </div>
                 {startsHere && s.brief && <Briefing short={narrow} t={t} colors={colors} label={t('lg_briefingObjective', { id: s.id })} item={(area.items || []).find((it) => it.id === s.brief)} />}
-                {doneLead >= 2 && (
-                  <button type="button" data-done-fold="" aria-expanded={!fold} onClick={() => setShowDone((v) => !v)} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 10px', borderRadius: RADIUS.pill, border: `2px solid color-mix(in srgb, ${C.warning} 45%, transparent)`, background: 'transparent', color: C.ink, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
-                    <span aria-hidden="true">✅ </span>{t('lg_doneFold', { n: doneLead })} <span aria-hidden="true" style={{ color: C.inkDim }}>{fold ? '▸' : '▾'}</span>
-                  </button>
-                )}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  {(fold ? own.slice(doneLead) : own).map((n) => <StepChip key={n.id} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
+                  {(fold ? own.slice(doneLead) : own).map((n) => <StepChip key={n.id} tight={narrow} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
                 </div>
               </div>
             )
@@ -665,6 +673,8 @@ export function CourseOverview({ ctx, map, cheat, onOpen, onIsland, focus = null
     const root = rootRef.current
     const box = scrollBoxOf(root)
     if (!root || !box) return
+    const gw = gridRef.current?.clientWidth || 0 // wait for the final width class (see IslandPage)
+    if (gw > 0 && (gw < ISLAND_COMPACT_BELOW) !== narrowGrid) return
     const mine = focus?.on === 'overview'
     if (mine && focus.island) {
       box.scrollTop = scrollMemo?.current || 0
@@ -683,7 +693,7 @@ export function CourseOverview({ ctx, map, cheat, onOpen, onIsland, focus = null
       }
     } else if (!placed.current) box.scrollTop = 0 // the overview opens at its top
     placed.current = true
-  }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [focus, narrowGrid]) // eslint-disable-line react-hooks/exhaustive-deps
   const islands = map.areas.filter((a) => !isFinalArea(a))
   return (
     <div ref={rootRef} data-course-overview="" style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '12px 0 4px' }}>
@@ -753,6 +763,10 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
     const root = rootRef.current
     const box = scrollBoxOf(root)
     if (!root) return
+    // The phone layout is measured in the same commit (useNarrow): place the page once it is drawn in its final width
+    // class, else the tile moved after it was centred (a phone landed with the played tile off screen).
+    const w = root.clientWidth
+    if (w > 0 && (w < ISLAND_COMPACT_BELOW) !== narrow) return
     const top = () => { if (box) box.scrollTop = 0; headRef.current?.focus({ preventScroll: true }) }
     if (mine) {
       if (mine.mode === 'top') top()
@@ -764,7 +778,7 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
       onFocusDone?.()
     } else if (!placed.current && box) box.scrollTop = 0 // an island page always opens at its own top
     placed.current = true
-  }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [focus, narrow]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const colors = paletteColors(area.palette)
   const byRegion = !!area.regions?.length // a course built with regions (older courses: objectives + checkpoints)
@@ -777,7 +791,7 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
   const legendary = (a) => onLegendary?.(a, { id: `${a.id}-legendary`, kind: 'legendary', title: '', itemIds: (a.items || []).map((x) => x.id) })
   const howLine = <div data-regions-how="" style={{ fontSize: 13, color: C.inkDim, marginTop: narrow ? 0 : -6 }}>{t('lg_careerRegionsHow')}</div>
   return (
-    <section ref={rootRef} data-island-page={area.id} aria-labelledby={headId} style={{ display: 'flex', flexDirection: 'column', gap: narrow ? 10 : 12, padding: '8px 0 24px' }}>
+    <section ref={rootRef} data-island-page={area.id} aria-labelledby={headId} style={{ display: 'flex', flexDirection: 'column', gap: narrow ? 10 : 12, padding: '8px 0 24px', overflowAnchor: 'none' /* the toggle anchors itself; the browser's own anchoring moved it twice */ }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <AllIslandsButton t={t} onBack={onBack} />
         {/* Where this page is, without the overview's header: the domain and the course (not a heading), one line. */}
@@ -812,7 +826,7 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
       {/* The course's next step when it is on this island: the page's one solid button (full width on a phone). */}
       {here && (
         <ChunkyButton color={C.success} data-up-next-here="" aria-label={t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })} onClick={() => onUpNext(here)}
-          style={{ width: narrow ? '100%' : undefined, alignSelf: narrow ? 'stretch' : 'flex-start', textTransform: 'none', letterSpacing: 0, fontSize: narrow ? 14 : 15, padding: narrow ? '9px 14px' : undefined, lineHeight: 1.3, overflowWrap: 'break-word', whiteSpace: 'normal', textAlign: 'left' }}>
+          style={{ width: narrow ? '100%' : undefined, alignSelf: narrow ? 'stretch' : 'flex-start', textTransform: 'none', letterSpacing: 0, fontSize: narrow ? 14 : 15, ...(narrow ? { padding: '9px 14px' } : {}), lineHeight: 1.3, overflowWrap: 'break-word', whiteSpace: 'normal', textAlign: 'left' }}>
           <span aria-hidden="true">▶</span> {t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })}
         </ChunkyButton>
       )}

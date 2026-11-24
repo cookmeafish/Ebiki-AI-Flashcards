@@ -335,7 +335,8 @@ export default function NodeRun(props) {
 // The scroll's hint is the raid Hint's (powers.js): half of each word, since the cue already gives the first letter.
 const scrollHint = powerHint
 
-function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, onQuit, onNewQuestions }) {
+// `backLabel`: the leave button's words (a course step goes back to its island page: "Back to Domain N").
+function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, onQuit, onNewQuestions, backLabel = '' }) {
   // A boss or Legendary fight speaks the mode's fight language (FightSettings, the same study settings as Study): its
   // questions, graders, taunts and Learn it all read `ctx.subject` from here. Other steps are unchanged.
   const isFight = node.kind === 'boss' || node.kind === 'legendary'
@@ -512,7 +513,7 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
   if (phase === 'teach') {
     return (
       <div style={{ maxWidth: 680, margin: '0 auto', display: 'grid', gap: 14 }}>
-        <button onClick={onQuit} style={{ fontFamily: FONT.body, justifySelf: 'start', border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', fontSize: 13 }}>← {t('lg_toMap')}</button>
+        <button onClick={onQuit} style={{ fontFamily: FONT.body, justifySelf: 'start', border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', fontSize: 13 }}>← {backLabel || t('lg_toMap')}</button>
         {/* Which lesson this is (the screen said only "Here are 3 new things"). */}
         {node.title && (
           <div>
@@ -538,7 +539,7 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
       <div style={{ maxWidth: 560, margin: '40px auto', display: 'grid', gap: 14 }}>
         <EbiSays pose={poseFile('confused')}>{error}</EbiSays>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-          <ChunkyButton variant="ghost" color={C.inkDim} onClick={onQuit}>{t('lg_toMap')}</ChunkyButton>
+          <ChunkyButton variant="ghost" color={C.inkDim} onClick={onQuit}>{backLabel || t('lg_toMap')}</ChunkyButton>
           <ChunkyButton onClick={load} color={C.success}>{t('lg_retry')}</ChunkyButton>
         </div>
       </div>
