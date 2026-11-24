@@ -3,5 +3,6 @@
   "i1-4-4aba3000": "Which key verifies a signature is already tested by this card and by the public key card; a tenth question would repeat it.",
   "i1-4-0222463a": "Every self-signed certificate fact in the card and its chapter section is already tested once; the artifact keeps the identification.",
   "i1-4-126fb5a6": "The remaining third-party certificate facts are each tested once by the other nine questions; a tenth would repeat one.",
-  "i1-4-0efce9eb": "Each SAN certificate fact in the card and its chapter section is already tested once by the other nine questions."
+  "i1-4-0efce9eb": "Each SAN certificate fact in the card and its chapter section is already tested once by the other nine questions.",
+  "i1-4-f0f88c9f": "Every asymmetric encryption fact in the card and its chapter section is already tested once by the other nine questions or by the key length and symmetric cards; a tenth would repeat the bulk-speed decision."
 }
