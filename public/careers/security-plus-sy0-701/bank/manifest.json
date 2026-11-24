@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 5,
+ "rev": 6,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -295,6 +295,206 @@
     "i1-3-f9c862ac": {
      "sig": "11iqxcz",
      "slots": "d1d1s1s1S1S1S1S1A1S2"
+    }
+   }
+  },
+  "1.4": {
+   "file": "q-1-4.json",
+   "rev": 1,
+   "cards": {
+    "i1-4-0208d295": {
+     "sig": "gp2cje",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-0222463a": {
+     "sig": "ybtmre",
+     "slots": "d1d1--s1s1S1S1S1A1S2",
+     "short": "Every self-signed certificate fact in the card and its chapter section is already tested once; the artifact keeps the identification."
+    },
+    "i1-4-08dbfa2e": {
+     "sig": "1blqfq9",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-0efce9eb": {
+     "sig": "1sb6spm",
+     "slots": "d1d1s1s1s1--S1S1A1S2",
+     "short": "Each SAN certificate fact in the card and its chapter section is already tested once by the other nine questions."
+    },
+    "i1-4-126fb5a6": {
+     "sig": "1u9gn9m",
+     "slots": "d1d1s1s1s1--S1S1A1S2",
+     "short": "The remaining third-party certificate facts are each tested once by the other nine questions; a tenth would repeat one."
+    },
+    "i1-4-17771215": {
+     "sig": "spi29u",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-1cd176a8": {
+     "sig": "1rrpxhm",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-27320b93": {
+     "sig": "1v8abeo",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-2c8a9b3f": {
+     "sig": "od1g6",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-34d63450": {
+     "sig": "16vfsz5",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-415b3a42": {
+     "sig": "yeb1ny",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-4487277e": {
+     "sig": "rgqn9m",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-4aba3000": {
+     "sig": "1y129b3",
+     "slots": "d1d1s1s1--S1S1S1A1S2",
+     "short": "Which key verifies a signature is already tested by this card and by the public key card; a tenth question would repeat it."
+    },
+    "i1-4-4b849629": {
+     "sig": "11jpve0",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-6739a71b": {
+     "sig": "1u2x2e",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-6b4f11cb": {
+     "sig": "l17gy6",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-6f2d42bd": {
+     "sig": "o7hu5q",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-6f84eadd": {
+     "sig": "1fychmo",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-75941be9": {
+     "sig": "m64zj6",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-75cb4b03": {
+     "sig": "1mh8kfb",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-75d0df84": {
+     "sig": "nazlhu",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-78a01b95": {
+     "sig": "3fpmw0",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-78ec4275": {
+     "sig": "ijwuc",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-79529e36": {
+     "sig": "1gd5xq8",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-79e80afb": {
+     "sig": "3pag1o",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-7f91bf9e": {
+     "sig": "b0au09",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-82dc7dfc": {
+     "sig": "1gm8iwm",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-84899d00": {
+     "sig": "x8943k",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-87d6f423": {
+     "sig": "pi96b9",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-956c9c37": {
+     "sig": "1dp0bat",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-959d0133": {
+     "sig": "omsbsx",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-95a8f79d": {
+     "sig": "8c3ejp",
+     "slots": "d1d1--s1s1S1S1S1A1S2",
+     "short": "Every data masking fact in the card and its chapter section is already tested once by the other nine questions."
+    },
+    "i1-4-9c84aaa9": {
+     "sig": "1u4l1uo",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-a0b65131": {
+     "sig": "16d1azh",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-a5317701": {
+     "sig": "f4ly4a",
+     "slots": "d1d1s1s1s1s1S1S1A1S2"
+    },
+    "i1-4-a61cad69": {
+     "sig": "118qlog",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-ad6185df": {
+     "sig": "1by6bv3",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-b7ab40d7": {
+     "sig": "k2gq1g",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-bc32a6d5": {
+     "sig": "zxjcq9",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-bcc5302a": {
+     "sig": "13zw4ev",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-c5a77381": {
+     "sig": "lz36ah",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-ca308a3c": {
+     "sig": "depa5j",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-e020c49f": {
+     "sig": "1jq0f49",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
+    },
+    "i1-4-e6e8fe7f": {
+     "sig": "k59tul",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-ebd23241": {
+     "sig": "77471e",
+     "slots": "d1d1s1s1S1S1S1S1A1S2"
+    },
+    "i1-4-f0f88c9f": {
+     "sig": "19kesoy",
+     "slots": "d1d1s1s1S1S1--S1A1S2",
+     "short": "Every asymmetric encryption fact in the card and its chapter section is already tested once by the other nine questions or by the key length and symmetric cards; a tenth would repeat the bulk-speed decision."
+    },
+    "i1-4-f292beae": {
+     "sig": "1sjau1i",
+     "slots": "d1d1s1s1s1S1S1S1A1S2"
     }
    }
   }
