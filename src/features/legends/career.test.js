@@ -418,6 +418,8 @@ describe('the shipped Security+ course', () => {
     // multifactor also helps against BEC takeover, built-in accounts are not "published" passwords, one MSP breach
     // is not always every client.
     expect(text).not.toContain('tell apart from nation-state by the money motive')
+    expect(text).not.toContain('They are well funded, organized like businesses')
+    expect(text).not.toContain('a well funded criminal gang after money is organized crime')
     expect(guide).not.toContain('most often by current or former insiders')
     expect(text).not.toContain('so new vulnerabilities stay open forever')
     expect(guide).not.toContain('stays open permanently')
