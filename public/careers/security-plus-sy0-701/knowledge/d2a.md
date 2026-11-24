@@ -339,9 +339,9 @@ How removable media attacks work:
 3. The malware copies itself to other drives inserted later, spreading between systems, which is how some worms reached isolated industrial networks.
 4. A related hardware vector uses devices that act like something else, such as a USB gadget that types commands like a keyboard (keystroke injection) or adds a network adapter.
 
-**Why it matters:** An air gap protects only until someone carries a drive across it. Disabling autorun, blocking or restricting removable storage by policy, endpoint rules that stop untrusted executables running from USB, and training staff not to plug in found devices close this vector.
+**Why it matters:** An air gap does not stop malware that a person carries across it on a drive. Disabling autorun, blocking or restricting removable storage by policy, endpoint rules that stop untrusted executables running from USB, and training staff not to plug in found devices close this vector.
 
-**Common confusions:** Removable device is a vector; a USB keystroke injector is a malicious hardware device, not storage, so blocking storage alone does not stop it (device control and port controls do). Data walking out on a USB drive is data exfiltration through this same vector.
+**Common confusions:** Removable device is a vector; a USB keystroke injector is a malicious hardware device that acts as a keyboard, not storage, so blocking storage alone does not stop it. Device control rules for keyboards and other device types, disabled or locked ports, and watching for odd typing help, though a device that copies an approved keyboard's identity can still slip past simple allow lists. Data walking out on a USB drive is data exfiltration through this same vector.
 
 **Scenario:** Clue: drives labeled "Salary review" are found in a parking lot; one employee plugs one in and a hidden program runs. Answer: the removable device vector, with baiting as the social engineering trick. The closest wrong answer, file-based email attachment, fails because the payload arrived physically, not through a message.
 
