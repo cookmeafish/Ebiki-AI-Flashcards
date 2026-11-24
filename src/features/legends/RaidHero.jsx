@@ -161,8 +161,9 @@ export default function RaidHero({ onOpen }) {
             <div style={{ fontSize: 15, fontWeight: 800, color: C.white }}>{status.icon} {status.text}</div>
             {status.sub && <div style={{ fontSize: 13, fontWeight: 700, color: `color-mix(in srgb, ${C.white} 70%, transparent)` }}>{status.sub}</div>}
           </div>
-          {!beaten && s.kind !== 'none' && s.kind !== 'few' && (
-            <button type="button" className="duo-cta btn-press" disabled={!ready} onClick={() => ready && onOpen?.()}
+          {/* Only when the raid can start: a disabled bright red Fight looked ready to play; the status line says why not. */}
+          {!beaten && ready && (
+            <button type="button" className="duo-cta btn-press" onClick={() => onOpen?.()}
               style={{ marginTop: 4, fontSize: 17, padding: narrow ? '12px 18px' : '12px 34px', minWidth: 'min(190px, 100%)', maxWidth: '100%', overflowWrap: 'anywhere' }}>
               ⚔️ {t('lg_bossFight')}
             </button>

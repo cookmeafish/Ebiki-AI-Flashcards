@@ -675,9 +675,10 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
         {!setup && <EbiSays pose={poseFile(phase === 'beaten' ? 'party' : 'confused')}>{text}</EbiSays>}
         <Trophies ctx={ctx} raid={phase === 'newer' ? storedRef.current : raid} />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'flex-end' }}>
-          <ChunkyButton variant="ghost" color={C.inkDim} onClick={onExit}>{t('lg_back')}</ChunkyButton>
+          {/* Not set up: Back is the main way out and Try again a quiet one (it fails again until Anki answers). */}
+          <ChunkyButton variant={setup ? 'solid' : 'ghost'} color={setup ? C.success : C.inkDim} onClick={onExit}>{t('lg_back')}</ChunkyButton>
           {phase === 'error' && studyBlocked && ctx.study?.open && <ChunkyButton variant="ghost" color={C.brand} onClick={() => ctx.study.open()}>{t('call_openStudy')}</ChunkyButton>}
-          {phase === 'error' && <ChunkyButton color={C.success} onClick={load}>{t('lg_retry')}</ChunkyButton>}
+          {phase === 'error' && <ChunkyButton variant={setup ? 'ghost' : 'solid'} color={setup ? C.inkDim : C.success} onClick={load}>{t('lg_retry')}</ChunkyButton>}
         </div>
       </div>
     )
