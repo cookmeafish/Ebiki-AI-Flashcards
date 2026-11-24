@@ -200,7 +200,7 @@ How to tell them apart:
 **Scenario:** Clue: during an armed conflict, malware shuts down parts of one country's power grid, and officials link it to the other side's military. Answer: war, carried out by a nation-state. The closest wrong answer, disruption and chaos, fails because the attack serves a military strategy rather than mischief.
 
 ### Philosophical or political beliefs, revenge and ethical hacking (belief and grievance motivations)
-Philosophical or political beliefs drive attacks that advance a cause or ideology instead of earning money; this is the defining motive of hacktivists. Revenge drives attacks meant to get back at a person or organization for a perceived wrong, most often by current or former insiders. Ethical hacking is security testing done with good intent and permission, to find weaknesses so they get fixed.
+Philosophical or political beliefs drive attacks that advance a cause or ideology instead of earning money; this is the defining motive of hacktivists. Revenge drives attacks meant to get back at a person or organization for a perceived wrong, often by current or former insiders. Ethical hacking is security testing done with good intent and permission, to find weaknesses so they get fixed.
 
 How ethical hacking stays ethical:
 1. Get authorization first, through a contract, a penetration test scope or a published vulnerability disclosure policy.

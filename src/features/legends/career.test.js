@@ -417,6 +417,8 @@ describe('the shipped Security+ course', () => {
     // The 2.2 sweep: unsupported systems can still get a rare emergency fix, DMARC does not stop lookalike domains,
     // multifactor also helps against BEC takeover, built-in accounts are not "published" passwords, one MSP breach
     // is not always every client.
+    expect(text).not.toContain('tell apart from nation-state by the money motive')
+    expect(guide).not.toContain('most often by current or former insiders')
     expect(text).not.toContain('so new vulnerabilities stay open forever')
     expect(guide).not.toContain('stays open permanently')
     expect(guide).not.toContain('those records stop spoofing but not account takeover')
