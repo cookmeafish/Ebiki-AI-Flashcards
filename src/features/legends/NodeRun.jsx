@@ -164,7 +164,9 @@ function useLinkExisting(ctx, modeId, areaId, itemIds) {
 // A lesson's item cards, with the in-deck check.
 function LessonItems({ ctx, t, modeId, area, ids }) {
   useLinkExisting(ctx, modeId, area.id, ids)
-  return <div style={{ display: 'grid', gap: 10 }}>{liveItems(modeId, area.id, ids).map((it) => <ItemCard key={it.id} it={it} t={t} ctx={ctx} modeId={modeId} areaId={area.id} related={learnNeighbours(area, it)} />)}</div>
+  // The first card opens by itself: its Learn it and Memory hook buttons are in view without opening anything (they
+  // were hidden in collapsed cards and a returning learner could not find them).
+  return <div style={{ display: 'grid', gap: 10 }}>{liveItems(modeId, area.id, ids).map((it, i) => <ItemCard key={it.id} it={it} t={t} ctx={ctx} modeId={modeId} areaId={area.id} startOpen={i === 0} related={learnNeighbours(area, it)} />)}</div>
 }
 
 // Every item of a list, each with its own add, then "Add all" for the rest (the boss result's area cards).
@@ -504,6 +506,13 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
     return (
       <div style={{ maxWidth: 680, margin: '0 auto', display: 'grid', gap: 14 }}>
         <button onClick={onQuit} style={{ fontFamily: FONT.body, justifySelf: 'start', border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', fontSize: 13 }}>← {t('lg_toMap')}</button>
+        {/* Which lesson this is (the screen said only "Here are 3 new things"). */}
+        {node.title && (
+          <div>
+            <h2 style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 22, color: C.ink, lineHeight: 1.2 }}>📘 {t('lg_continueLesson', { title: node.title })}</h2>
+            <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{area.title}</div>
+          </div>
+        )}
         <EbiSays pose={poseFile(node.kind === 'rule' ? 'science' : 'book')}>{node.kind === 'rule' ? t('lg_teachRule') : tCount(t, 'lg_teachLearn', teachItems.length)}</EbiSays>
         <LessonItems ctx={ctx} t={t} modeId={modeId} area={area} ids={teachItems.map((it) => it.id)} />
         <details style={{ fontSize: 13, color: C.inkDim }}>
