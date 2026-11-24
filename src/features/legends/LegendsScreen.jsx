@@ -117,6 +117,17 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
   const { node, area, res, passed, stars, areaDone, nextTitle, earnedLife, firstLegend, helper, flawless, nudgeIds = [] } = result
   const fight = node.kind === 'boss' || node.kind === 'legendary'
   const pose = areaDone ? 'party' : passed ? 'happy' : 'confused'
+  const actions = (
+    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+      {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
+      {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
+      {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="" aria-label={next.text}><span aria-hidden="true">▶</span> {next.text}</ChunkyButton>}
+      <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'}>{t('lg_toMap')}</ChunkyButton>
+    </div>
+  )
+  // A pass with a next step: the buttons sit right under the score, on the first phone screen (they were about two
+  // screens down, under the add-missed box and every answer). Otherwise they stay at the end, after the review.
+  const actionsUp = passed && !!next
   return (
     <div style={{ maxWidth: 600, margin: '24px auto', display: 'grid', gap: 16, justifyItems: 'center', textAlign: 'center' }}>
       {node.kind === 'boss' ? (
@@ -138,6 +149,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
           {fight && passed && res.power && <span style={{ fontWeight: 900, color: C.danger, fontSize: 14 }}>💥 {t('lg_badgePower')}</span>}
         </div>
       )}
+      {actionsUp && actions}
       {helper && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', borderRadius: RADIUS.lg, border: `2px solid ${C.purple}`, background: `color-mix(in srgb, ${C.purple} 10%, ${C.surface})` }}>
           <span style={{ fontSize: 30 }}>{helper === 'shield' ? '🛡' : '📜'}</span>
@@ -186,12 +198,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
           </div>
         </Card>
       )}
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-        {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
-        {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
-        {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="" aria-label={next.text}><span aria-hidden="true">▶</span> {next.text}</ChunkyButton>}
-        <ChunkyButton onClick={onBack} color={C.success} variant={passed && next ? 'ghost' : 'solid'}>{t('lg_toMap')}</ChunkyButton>
-      </div>
+      {!actionsUp && actions}
       {node.kind !== 'talk' && node.kind !== 'adventure' && <NewQuestionsButton t={t} onClick={onNewQuestions} />}
     </div>
   )
