@@ -105,6 +105,12 @@ Next step: run both walks again from the start.
   provider row's source link and its "not verified" label (model plan card, `docs/plans/2026-11-15-model-plan-
   settings.md`); 3 imprecise course cards (see `docs/plans/2026-11-15-card-full-check.md` and
   `docs/reviews/2026-11-15-full-check-*.md`).
+- App shell at a high zoom on a phone (found by the course island page judges, 2026-11-24): at app zoom 2.0 on a
+  390 px phone the header (three rows: mode/deck switch stacked) and the bottom bar take 48% of the screen and the bar
+  shows only 4 of its 6 tabs, so every screen's first action sits below the first screen (Legends' Continue at 2.1
+  screens). Never cap the zoom (a low-vision learner chose it). Next step: a design for a ONE-ROW header at phone
+  widths at high zoom (mode and deck as one compact control) with all 6 bottom tabs kept visible, then build and judge
+  it. Plan note: `docs/plans/2026-11-24-course-island-page.md` "Open items".
 - Earlier leftovers: card correction pass for cards flagged in the full checks; the Spanish label of the ChatGPT
   provider; the study guide's Restore gap (a deleted chapter is only restored by "Restore"); a toast covering
   Continue on phones (minor).

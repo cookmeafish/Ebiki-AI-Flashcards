@@ -26,9 +26,13 @@ export function useCheatToggle(ctx) {
   }
 }
 
+// A touch screen keeps :hover on the last tapped element, so a hover tooltip stayed up after a tap: there the tip is
+// only the button's name (screen readers still hear it).
+const canHover = () => typeof matchMedia !== 'function' || matchMedia('(hover: hover)').matches
 export function CheatButton({ onClick, children, tip, disabled }) {
+  const hover = !!tip && canHover()
   return (
-    <button type="button" onClick={(e) => { e.stopPropagation(); onClick() }} disabled={disabled} className={tip ? 'tip' : undefined} data-tip={tip}
+    <button type="button" onClick={(e) => { e.stopPropagation(); onClick() }} disabled={disabled} className={hover ? 'tip' : undefined} data-tip={hover ? tip : undefined} aria-label={tip && typeof children === 'string' ? `${children} ${tip}` : undefined}
       style={{
         fontFamily: FONT.body, fontSize: 11, fontWeight: 800, padding: '3px 8px', borderRadius: RADIUS.pill, whiteSpace: 'nowrap',
         border: `1px dashed color-mix(in srgb, ${C.purple} 55%, transparent)`, background: `color-mix(in srgb, ${C.purple} 10%, transparent)`,

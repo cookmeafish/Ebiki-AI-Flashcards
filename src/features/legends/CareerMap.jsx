@@ -166,16 +166,16 @@ function IslandCard({ t, map, area, onOpen, compact = false }) {
         {topic ? <img src={topic} alt="" width={48} height={40} style={{ flex: 'none', width: 48, minHeight: 32, height: 'auto', objectFit: 'contain', borderRadius: RADIUS.sm, background: BANNER_BG }} /> : null}
         <span aria-hidden="true" style={{ flex: '1 1 140px', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
           <span style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
-            <span style={{ flex: 1, minWidth: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 13.5, lineHeight: 1.22 }}>
+            <span style={{ flex: 1, minWidth: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 13, lineHeight: 1.22 }}>
               <span style={{ display: 'inline-block', padding: '0 5px', marginRight: 6, borderRadius: RADIUS.sm, background: colors.deep, color: '#fff', fontFamily: FONT.body, fontSize: 11.5, lineHeight: 1.45 }}>{area.number}</span>
               {area.title}{area.status === 'done' ? ' 👑' : ''}
             </span>
-            <span style={{ fontSize: 22, lineHeight: 0.8, color: C.inkDim, fontWeight: 700, padding: '0 2px' }}>›</span>
           </span>
-          <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 8px' }}>
+          {/* The chevron ends line 2 (beside the title it took the width a title needs to stay on one line). */}
+          <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 6px' }}>
             <IslandBadge short t={t} facts={f} color={C.success} />
-            <span style={{ flex: '1 1 40px', minWidth: 30 }}><ProgressBar value={f.done} max={f.total} color={colors.deep} height={5} /></span>
-            <span style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{f.done}/{f.total}</span>
+            <span style={{ flex: '1 1 16px', minWidth: 16 }}><ProgressBar value={f.done} max={f.total} color={colors.deep} height={5} /></span>
+            <span style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 800, whiteSpace: 'nowrap' }}>{f.done}/{f.total} <span style={{ fontSize: 18, lineHeight: 0.8, fontWeight: 700, marginLeft: 4 }}>›</span></span>
           </span>
         </span>
       </button>
@@ -278,6 +278,10 @@ export function careerStepLabel(t, { area, node, section }, { icon = true } = {}
 // it stays on the first screen). Continue opens the step (`onContinue(next)`: LegendsScreen puts the island page
 // under it, so Back from the step lands there); the link opens the step's island page at the step (`onShow(next)`).
 export function ContinueCard({ t, map, onContinue, onShow }) {
+  // A phone: the meta line is the domain and region with the link on the same line (the objective name made it three
+  // lines and left a dangling " ·" when the link wrapped).
+  const cardRef = useRef(null)
+  const narrow = useNarrow(cardRef)
   const next = nextCareerStep(map.areas)
   if (!next) return null
   const { area, section, region } = next
@@ -285,17 +289,19 @@ export function ContinueCard({ t, map, onContinue, onShow }) {
   const label = careerStepLabel(t, next)
   const final = isFinalArea(area)
   return (
-    <div data-continue="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 12, padding: '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
+    <div ref={cardRef} data-continue="" role="region" aria-label={t('lg_continueNext')} style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', rowGap: narrow ? 8 : 14, marginTop: 12, padding: narrow ? '10px 14px 12px' : '14px 16px', borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(C.success, { bottomColor: shade(C.success, 30) }) }}>
       {/* First in the page's Tab order (a keyboard learner reaches Continue in one Tab), drawn after the text (order). */}
       <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${careerStepLabel(t, next, { icon: false })}`} onClick={() => onContinue(next)} style={{ order: 2 }}>▶ {t('lg_continue')}</ChunkyButton>
       <div style={{ flex: '1 1 220px', minWidth: 0 }}>
         <div style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.success }}>{t('lg_continueNext')}</div>
         <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink, lineHeight: 1.25, overflowWrap: 'break-word' }}>{label}</div>
         <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 700 }}>
-          {final ? <span style={{ color: colors.deep }}>{t('lg_finalRaidAll')}</span> : <span style={{ color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}</span>}{region ? ` · ${t('lg_region', { n: region.n })}` : ''}{section ? ` · ${section.id} ${section.short}` : ''}
+          {/* A phone: the region and the link only (the link names the domain), one line. */}
+          {final ? <span style={{ color: colors.deep }}>{t('lg_finalRaidAll')}</span> : narrow && region ? <span style={{ color: colors.deep }}>{t('lg_region', { n: region.n })}</span> : <span style={{ color: colors.deep }}>{t('lg_careerDomain', { n: area.number })}</span>}{region && !narrow ? ` · ${t('lg_region', { n: region.n })}` : ''}{section && !narrow ? ` · ${section.id} ${section.short}` : ''}
           {/* A real tap target (28 px tall): as bare text it was a thin word on a phone. On a course it opens the island
-              page, so it names the island ("Show on map" sounded like the adventure map). */}
-          {' · '}<button type="button" data-show-step="" onClick={() => onShow(next)} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>{final ? t('lg_showOnMap') : t('lg_showOnIsland', { n: area.number })}</button>
+              page, so it names the island ("Show on map" sounded like the adventure map). The separator and the link
+              stay together, and "Domain 1.0" never splits. */}
+          {' '}<span style={{ whiteSpace: 'nowrap' }}>· <button type="button" data-show-step="" onClick={() => onShow(next)} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', whiteSpace: 'nowrap' }}>{final ? t('lg_showOnMap') : t('lg_showOnIsland', { n: area.number })}</button></span>
         </div>
       </div>
     </div>
@@ -383,7 +389,10 @@ function ObjectiveCard({ t, area, section, open, onToggle, onOpen, colors, cheat
 // An objective's name in a region, with "(part 2 of 3)" when regions share it (a big objective is split evenly).
 const partLabel = (t, sec, region, regions) => {
   const holders = regions.filter((r) => r.sections.some((s) => s.id === sec.id))
-  return holders.length > 1 ? `${sec.short} ${t('lg_regionPart', { i: holders.indexOf(region) + 1, n: holders.length })}` : sec.short
+  // The part count never splits over two lines ("(2 / of 3)", ja "（2 / 部中 1）"): spaces non-breaking, and a word
+  // joiner between CJK characters (which may break anywhere).
+  const part = t('lg_regionPart', { i: holders.indexOf(region) + 1, n: holders.length }).replace(/ /g, ' ').replace(/(?<=[　-鿿＀-￯])(?=\S)|(?<=\S)(?=[　-鿿＀-￯])/g, '⁠')
+  return holders.length > 1 ? `${sec.short} ${part}` : sec.short
 }
 
 // `narrow` (a phone): the region badge sits inline before the title (as its own column it squeezed the title to four
@@ -481,7 +490,7 @@ function RegionBossRow({ t, area, region, node, colors, cheat, onOpen }) {
 }
 
 // The FINAL RAID (every island in one fight): locked until every island's raid is beaten, then the course's last step.
-export function FinalRaidCard({ t, map, onOpen, cheat }) {
+export function FinalRaidCard({ t, map, onOpen, cheat, tight = false }) {
   const area = (map.areas || []).find(isFinalArea)
   const node = area?.nodes?.[0]
   if (!area || !node) return null
@@ -489,6 +498,20 @@ export function FinalRaidCard({ t, map, onOpen, cheat }) {
   const cleared = islands.filter((a) => a.status === 'done').length
   const locked = node.status === 'locked'
   const done = node.status === 'done'
+  if (locked && tight) {
+    // A phone: ONE line (the two-line row with its picture took a third of a screen); the full lock sentence is read
+    // out, the picture comes with the full card once it opens.
+    return (
+      <div data-final-raid="" data-locked="" style={{ position: 'relative', display: 'flex', gap: 8, alignItems: 'center', padding: '8px 12px', borderRadius: RADIUS.md, background: C.surfaceSunken, border: `2px solid ${C.border}`, fontSize: 13, color: C.inkDim, fontWeight: 700 }}>
+        <span style={{ flex: '1 1 0', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ color: C.ink, fontWeight: 900 }}>👑 {t('lg_finalRaid')}: {t('lg_finalRaidName')}</span>
+          <span style={visuallyHidden}>. {t('lg_finalRaidLocked', { i: cleared, n: islands.length })}</span>
+        </span>
+        <span aria-hidden="true" style={{ flex: 'none', whiteSpace: 'nowrap' }}>🔒 {cleared}/{islands.length}</span>
+        {cheat && <CheatButton tip={t('lg_careerBossFight')} onClick={() => onOpen(area, node)}>⚡ 👑</CheatButton>}
+      </div>
+    )
+  }
   if (locked) {
     // Locked: one short row (a full card with a fight button looked ready to play and filled a phone screen). Cheat
     // mode adds only a small ⚡ bypass in the locked grey look.
@@ -721,8 +744,8 @@ export function CourseOverview({ ctx, map, cheat, onOpen, onIsland, focus = null
               over 400 px. */}
           {!narrowGrid && <li style={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', ...(finalCompact ? {} : { gridColumn: '1 / -1' }) }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></li>}
         </ul>
-        {narrowGrid && <div style={{ marginTop: 10 }}><FinalRaidCard t={t} map={map} onOpen={onOpen} cheat={cheat} /></div>}
-        {careerFor(map.career?.id)?.noticeKey && <div style={{ fontSize: 11.5, color: C.inkFaint, marginTop: 8 }}>{t(careerFor(map.career.id).noticeKey)}</div>}
+        {narrowGrid && <div style={{ marginTop: 10 }}><FinalRaidCard tight t={t} map={map} onOpen={onOpen} cheat={cheat} /></div>}
+        {careerFor(map.career?.id)?.noticeKey && <div style={{ fontSize: narrowGrid ? 10.5 : 11.5, lineHeight: 1.35, color: C.inkFaint, marginTop: 8 }}>{t(careerFor(map.career.id).noticeKey)}</div>}
       </div>
     </div>
   )
@@ -815,7 +838,10 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
   const legendary = (a) => onLegendary?.(a, { id: `${a.id}-legendary`, kind: 'legendary', title: '', itemIds: (a.items || []).map((x) => x.id) })
   const howLine = <div data-regions-how="" style={{ fontSize: 13, color: C.inkDim, marginTop: narrow ? 0 : -6 }}>{t('lg_careerRegionsHow')}</div>
   return (
-    <section ref={rootRef} data-island-page={area.id} aria-labelledby={headId} style={{ display: 'flex', flexDirection: 'column', gap: narrow ? 10 : 12, padding: '8px 0 24px', overflowAnchor: 'none' /* the toggle anchors itself; the browser's own anchoring moved it twice */ }}>
+    <section ref={rootRef} data-island-page={area.id} data-island-tiny={tiny ? '' : undefined} aria-labelledby={headId} style={{ display: 'flex', flexDirection: 'column', gap: narrow ? 10 : 12, padding: '8px 0 24px', overflowAnchor: 'none' /* the toggle anchors itself; the browser's own anchoring moved it twice */ }}>
+      {/* A phone at a high zoom (under 300 px): region and lesson names a size smaller, so a long word
+          ("infrastructure", "responsibilities") keeps a line of its own instead of splitting mid-word. */}
+      {tiny && <style>{'[data-island-tiny] [data-region] h3 button span, [data-island-tiny] [data-step] > button span, [data-island-tiny] [data-region] > div span { font-size: 12px !important; letter-spacing: 0 !important }'}</style>}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <AllIslandsButton t={t} onBack={onBack} />
         {/* Where this page is, without the overview's header: the domain and the course (not a heading), one line. */}
@@ -834,7 +860,7 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
             {area.legendary && <span style={{ fontSize: 11.5, fontWeight: 800, color: C.purple }}>🏅 {t('lg_legendaryDone')}</span>}
             {!narrow && <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 800, color: C.inkDim }}>{t('lg_stepsDone', { i: p.done, n: p.total })}</span>}
           </div>
-          <h1 ref={headRef} id={headId} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 21, color: C.ink, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</h1>
+          <h1 ref={headRef} id={headId} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: tiny ? 17 : 21 /* a long word ("Architecture") split mid-word at a high zoom */, color: C.ink, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</h1>
           {/* The island's one-line theme: always on a wide screen; on a phone with the intro (a returning learner knows it). */}
           {area.theme && (!narrow || intro) && <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.4 }}>{area.theme}</div>}
           {/* The story opens for a first visit (until 2 steps are done: a learner who only pressed Continue first lands

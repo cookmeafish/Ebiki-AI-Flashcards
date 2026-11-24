@@ -416,6 +416,17 @@ The independent judge's table: [../reviews/2026-11-24-island-page-judge.md](../r
 | 7 Stray "📜 1" | on a course, the helpers sit in the button row, labelled "Helpers:" (`lg_helpers`, four locales) | |
 | 8 es/ja phone returning first lesson | (compact headers above) | 1.51 → 1.45 |
 | Row 32 (was not run) | seeded: a lesson won on Domain 3 from its page, Next opens Domain 1's next lesson | device Back → Domain 1's page (tile focused), Back → Domain 3's page, Back → overview: PASS |
+Second judge ([../reviews/2026-11-24-island-page-rejudge.md](../reviews/2026-11-24-island-page-rejudge.md)): fails 3
+to 8 pass, no regressions; its recommendation for 1 and 2 was done in 1.78.4, measured with its own scripts
+(`judge-isl2/matrix.mjs`, `z148.mjs`, `flows.mjs`; output `w-final.txt`, `w-z148.txt`, `w-flows.txt`):
+| Item | Fix | Before (judge 2) → after |
+|---|---|---|
+| Fail 1, phone overview (cheats off) | Up next on a phone: region and "Show on Domain N" on one line (no dangling " ·"), tighter card; locked final raid as one line on a phone (lock sentence read out, "🔒 0/5" shown); row chevron moved to line 2 so titles keep their width; smaller notice and row title | returning 2.32 → 1.98, newcomer 2.71 → 2.37 (cheats on: returning 2.16); first island row starts on the first screen; es 2.06, ja 2.07, zh 2.04 (measured before the last 0.05 trim) |
+| Fail 2, island titles split at 148% | island h1 17 px under 300 px; region, objective and lesson names 12 px there | "Architectur / e", "Manageme / nt", "infrastruc / ture": no split words on Domains 1, 3, 5; focus in view; back row "‹ ALL ISLANDS". Continue at 2.1 screens is the app shell's (open item below) |
+| "Show on Domain / 1.0" wrap | separator and link kept on one line, nowrap | whole at 148% |
+| ja "（2 / 部中 1）" | part count: non-breaking spaces and word joiners | kept together (shot `w-ja-isl-security-d1-1.png`) |
+| Cheat tooltip stuck after a tap on a phone | cheat buttons show the hover tip only where the device can hover; elsewhere it is their name | |
+| Regressions | judge 2's flows, desktop and phone | every focus in view on return and Back, no console errors (the phone's sidebar line has focus on the bottom bar's Legends button, as before) |
 The builder's first table above is kept as written. Screens and scripts:
 `/tmp/claude-1000/-data-projects-Ebiki-AI-Flashcards/2d7bf460-8086-4e63-a8c3-d3b69b98ae0f/scratchpad/isl/` (`final-matrix.txt`,
 `final-flows.txt`, `final-flows-phone.txt`, `shots/`).
@@ -423,6 +434,13 @@ Additions made while measuring (not in the reviews): on a phone, the lessons alr
 fold into one "✅ 3" pill (expand to see them), closed region headers are at most two lines with their state beside the
 name, the region summary line shows only on wide screens, the island theme only during the intro, and the back row shows
 steps instead of the course name.
+
+## Open items
+- **App shell at a high zoom on a phone (a separate task, not this page).** At app zoom 2.0 on a 390 px phone the
+  header and bottom bar take 48% of the screen and the bar shows 4 of its 6 tabs, so Continue sits 2.1 screens down
+  on the overview whatever this page does. Do not cap the zoom. Next step: design a one-row header at phone widths at
+  high zoom (mode and deck as one compact control), all 6 bottom tabs kept visible; build; judge. Also in
+  `docs/RESUME.md` item 4.
 
 ## 4. Decisions that may need the owner
 1. **Desktop island list: keep the picture cards or use rows like the phone?** Recommendation: keep the picture cards on
