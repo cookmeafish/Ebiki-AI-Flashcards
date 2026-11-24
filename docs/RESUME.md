@@ -1,9 +1,9 @@
 # Update 2026-11-24 (latest; read this first)
 - Bank 1.4: 464 questions, EVERY review pass done (p1, p2, p2b, p3, p4); sent to oversight 2026-11-24 (af79e25).
-  Also waiting on oversight: the 20 rebound SHIPPED questions i1-2-b6050128.* and i1-3-1ff9c96c.* (their cards were
-  corrected). Until oversight stamps them, `dev/careers/bank-package.test.js` FAILS (C18) by design. NEXT after the
-  stamps: `node dev/careers/build-bank.mjs security-plus-sy0-701 --allow-short` (ships 1.1 to 1.4), commit the bank +
-  `docs/reviews/bank-d1.jsonl`, minor version bump, tests green again.
+  Oversight is fact-checking all 464 with 3 agents; do not reword 1.4 until its results. The 20 rebound shipped
+  questions were re-stamped and the shipped bank (1.1 to 1.3) rebuilt: all tests green (51e796d). NEXT after 1.4's
+  oversight stamps: `node dev/careers/build-bank.mjs security-plus-sy0-701 --allow-short` (ships 1.1 to 1.4), commit
+  the bank + `docs/reviews/bank-d1.jsonl`, minor version bump.
 - Course sources corrected (cards d1-cards.r7, chapter d1-knowledge.r13) after pass 4 found absolutes; old wording is
   kept out by `src/features/legends/career.test.js`. Log: `docs/reviews/2026-11-24-source-reread-and-final-p4.md`.
 - Bank 2.1 started: two writers on halves (actor types / motivations) in the session scratchpad `b21/` (lost on a new
