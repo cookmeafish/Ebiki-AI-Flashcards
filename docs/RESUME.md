@@ -1,3 +1,19 @@
+# Update 2026-11-24 (latest; read this first)
+- Bank 1.4: 464 questions, EVERY review pass done (p1, p2, p2b, p3, p4); sent to oversight 2026-11-24 (af79e25).
+  Also waiting on oversight: the 20 rebound SHIPPED questions i1-2-b6050128.* and i1-3-1ff9c96c.* (their cards were
+  corrected). Until oversight stamps them, `dev/careers/bank-package.test.js` FAILS (C18) by design. NEXT after the
+  stamps: `node dev/careers/build-bank.mjs security-plus-sy0-701 --allow-short` (ships 1.1 to 1.4), commit the bank +
+  `docs/reviews/bank-d1.jsonl`, minor version bump, tests green again.
+- Course sources corrected (cards d1-cards.r7, chapter d1-knowledge.r13) after pass 4 found absolutes; old wording is
+  kept out by `src/features/legends/career.test.js`. Log: `docs/reviews/2026-11-24-source-reread-and-final-p4.md`.
+- Bank 2.1 started: two writers on halves (actor types / motivations) in the session scratchpad `b21/` (lost on a new
+  session: rewrite the brief from `b14`'s pattern, which is summed up in this file and `docs/reviews/bank-1-4-*`).
+- Legends: fixes 1.74.1 to 1.74.16, see `docs/reviews/2026-11-23-legends-walk/fix-1..4-*.md` and the judge's ranking
+  `judge-2026-11-24.md`. Open (judge's list): a separate island page, hiding features until unlocked, adventure map in
+  play order, boss fight on phone, codex layout. Owner rule kept: lesson cards start collapsed.
+- Process tools in the scratchpad (rebuild them if lost): rebind.mjs (sets cardSig after a card change), bumprev.mjs,
+  lacks-all.mjs (per pass, which ids lack a stamp), needblind.mjs (key-free copies), score.mjs (blind solve vs keys).
+
 # Update 2026-11-23 (first Linux session; stopped at the usage limit)
 - Linux: node_modules reinstalled (`npm ci`), all tests green, Playwright Chromium in `~/.ebiki-drive`,
   `git config core.autocrlf input`. Engine selfcheck: 7 engine tests fail on Linux (`.anzuelo/local/docs/starter-feedback.md`).
