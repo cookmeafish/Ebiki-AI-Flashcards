@@ -4,5 +4,16 @@
   "i1-4-0222463a": "Every self-signed certificate fact in the card and its chapter section is already tested once; the artifact keeps the identification.",
   "i1-4-126fb5a6": "The remaining third-party certificate facts are each tested once by the other nine questions; a tenth would repeat one.",
   "i1-4-0efce9eb": "Each SAN certificate fact in the card and its chapter section is already tested once by the other nine questions.",
-  "i1-4-f0f88c9f": "Every asymmetric encryption fact in the card and its chapter section is already tested once by the other nine questions or by the key length and symmetric cards; a tenth would repeat the bulk-speed decision."
+  "i1-4-f0f88c9f": "Every asymmetric encryption fact in the card and its chapter section is already tested once by the other nine questions or by the key length and symmetric cards; a tenth would repeat the bulk-speed decision.",
+  "i2-1-67047160": "Each motivation in the overview card is tested again in its own card, so more overview questions would repeat them.",
+  "i2-1-be91575f": "Most further scenes would also fit espionage, blackmail or financial gain; the kept questions stay on moving data out and its signs and defenses.",
+  "i2-1-7441fae3": "Further scenes repeat the hidden, no-demand decision, and data exfiltration is partly true in any spying scene.",
+  "i2-1-33ce6508": "The course treats disruption as an effect serving another goal, so most further motive questions would also fit money or beliefs.",
+  "i2-1-aacde5b1": "Further scenes repeat the threat-for-payment decision.",
+  "i2-1-fe8ab197": "Further scenes repeat the fraud or sale decision.",
+  "i2-1-32e687a4": "Leaks and floods for a cause belong to the hacktivist card; further belief scenes would repeat them.",
+  "i2-1-7bd60b6b": "Good intent without permission is contested, so only permission-based scenes are used.",
+  "i2-1-a602bca1": "The offboarding control is already tested by the insider card; further grudge scenes repeat the decision.",
+  "i2-1-cc44e0ba": "Further scenes repeat the no-demand, no-cause, no-grudge decision.",
+  "i2-1-065ea13c": "More scenes would need hacktivists in wartime or pre-positioning, both contested."
 }
