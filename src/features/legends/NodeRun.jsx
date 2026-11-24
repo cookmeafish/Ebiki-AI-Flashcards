@@ -71,7 +71,7 @@ function AddOne({ ctx, modeId, areaId, it }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
       {note && <span style={{ fontSize: 11.5, color: C.warning }}>{note}</span>}
-      <button type="button" onClick={add} disabled={busy || noDeck} className={noDeck ? 'tip' : undefined} data-tip={noDeck ? t(offline ? 'lg_noDeck' : 'lg_pickDeckFirst') : undefined}
+      <button type="button" onClick={add} disabled={busy || noDeck} className={noDeck ? 'tip' : undefined} data-tip={noDeck ? t(offline ? (ctx.subject.modeDeck ? 'lg_noAnki' : 'lg_noDeck') : 'lg_pickDeckFirst') : undefined}
         style={{ fontFamily: FONT.body, fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: RADIUS.pill, border: `1px solid color-mix(in srgb, ${C.success} 35%, transparent)`,
           background: 'transparent', color: C.success, whiteSpace: 'nowrap', cursor: busy || noDeck ? 'default' : 'pointer', opacity: busy || noDeck ? 0.5 : 1 }}>
         {busy ? t('lg_adding') : `+ ${t('lg_addItem')}`}
@@ -193,7 +193,8 @@ export function DeckPicker({ ctx }) {
   const { t, subject, cards } = ctx
   const decks = cards.decks || []
   const deck = subject.modeDeck || ''
-  if (ctx.ankiConnected === false || !decks.length) return <span style={{ fontSize: 12.5, color: C.warning }}>{t('lg_noDeck')}</span>
+  // The mode already has a deck and only Anki is unreachable: never "pick a deck".
+  if (ctx.ankiConnected === false || !decks.length) return <span style={{ fontSize: 12.5, color: C.warning }}>{t(deck && ctx.ankiConnected === false ? 'lg_noAnki' : 'lg_noDeck')}</span>
   return (
     <label style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12.5, fontWeight: 700, color: deck ? C.inkDim : C.warning }}>
       {deck ? t('lg_deckFor') : t('lg_pickDeckFirst')}

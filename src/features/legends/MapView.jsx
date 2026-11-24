@@ -138,7 +138,10 @@ function AreaSection({ ctx, t, area, index, onOpen, onLegendary, preparing, refF
 // map opened mid-path with its title off screen): one card, one Continue button, and a link that shows the step on the
 // path. Same look as the course map's card.
 // The name of an adventure's next step (nextAdventureStep's node), shared by the Up next card and the result's Next.
-export const adventureStepLabel = (t, area, node) => `${KIND_ICON[node.kind] || '⭐'} ${node.kind === 'boss' ? (area.bossName || t('lg_boss')) : (node.title || t(`lg_kind_${node.kind}`))}`
+export const adventureStepLabel = (t, area, node, { icon = true } = {}) => {
+  const text = node.kind === 'boss' ? (area.bossName || t('lg_boss')) : (node.title || t(`lg_kind_${node.kind}`))
+  return icon ? `${KIND_ICON[node.kind] || '⭐'} ${text}` : text
+}
 
 function UpNextCard({ t, map, onOpen, onShow, preparing }) {
   const next = nextAdventureStep(map)
@@ -157,7 +160,7 @@ function UpNextCard({ t, map, onOpen, onShow, preparing }) {
           {node && <> · <button type="button" onClick={onShow} style={{ display: 'inline-block', minHeight: 28, lineHeight: '28px', padding: '0 6px', margin: '0 -6px', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.brandText, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>{t('lg_showOnMap')}</button></>}
         </div>
       </div>
-      {node && <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${label}`} onClick={() => onOpen(area, node)}>▶ {t('lg_continue')}</ChunkyButton>}
+      {node && <ChunkyButton color={C.success} aria-label={`${t('lg_continue')}: ${adventureStepLabel(t, area, node, { icon: false })}`} onClick={() => onOpen(area, node)}>▶ {t('lg_continue')}</ChunkyButton>}
     </div>
   )
 }

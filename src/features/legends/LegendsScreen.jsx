@@ -731,8 +731,8 @@ export default function LegendsScreen() {
       // button says Continue, never Next.
       const replay = result.node.status === 'done' || result.node.status === 'locked'
       const next = step?.node && step.node.id !== result.node.id ? {
-        text: replay ? `${t('lg_continue')}: ${isCareerMap(map) ? careerStepLabel(t, step) : adventureStepLabel(t, step.area, step.node)}`
-          : t('lg_nextStep', { title: isCareerMap(map) ? careerStepLabel(t, step) : adventureStepLabel(t, step.area, step.node) }),
+        text: replay ? `${t('lg_continue')}: ${isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false })}`
+          : t('lg_nextStep', { title: isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false }) }),
         run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); setResult(null); setOpenStep(null); setView('map'); return } setResult(null); setOpenStep({ area: step.area, node: step.node }); setView('node') },
       } : null
       return (

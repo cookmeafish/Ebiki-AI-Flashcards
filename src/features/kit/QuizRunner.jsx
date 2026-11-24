@@ -133,11 +133,19 @@ export default function QuizRunner({ questions: given, t, ai, subject, onAnswer,
       if (below <= 1) return
       box.scrollTo({ top: box.scrollTop + below / (z || 1), behavior: calm ? 'auto' : 'smooth' })
     }
-    const onUser = (e) => { if (e.type !== 'keydown' || ['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) gaveUp = true }
+    const onUser = (e) => {
+      if (e.type === 'keydown' && !['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(e.key)) return
+      if (e.type === 'pointerdown' && e.target !== box) return // a press on the scroll box itself: its scrollbar
+      gaveUp = true
+    }
     bring()
+    // Growth ABOVE the box moves it down without resizing it (a taunt landing in the pinned arena, extras under it):
+    // the arena pins and the scroll box's content are watched too.
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => bring()) : null
     ro?.observe(el)
-    const evs = ['wheel', 'touchmove', 'keydown']
+    for (const pin of box.querySelectorAll('[data-arena-pin], [data-raid-arena-pin]')) ro?.observe(pin)
+    if (box.firstElementChild) ro?.observe(box.firstElementChild)
+    const evs = ['wheel', 'touchmove', 'keydown', 'pointerdown']
     for (const ev of evs) box.addEventListener(ev, onUser, { passive: true })
     return () => { ro?.disconnect(); for (const ev of evs) box.removeEventListener(ev, onUser) }
   }, [phase, idx])

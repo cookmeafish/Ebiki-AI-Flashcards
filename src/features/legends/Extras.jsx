@@ -184,7 +184,7 @@ function CodexModal({ ctx, modeId, area, onClose }) {
             <ChunkyButton color={C.warning} disabled={goldRecall < BLITZ.minGold} onClick={() => setBlitz('run')}>⚡ {t('lg_blitzStart', { n: Math.min(BLITZ.max, goldRecall) })}</ChunkyButton>
             {goldRecall < BLITZ.minGold && <span style={{ fontSize: 12.5, color: C.inkDim }}>{t('lg_blitzNone', { n: BLITZ.minGold })}</span>}
             {unadded.length > 0 && <ChunkyButton variant="ghost" color={C.success} disabled={addingAll || !canAdd} onClick={async () => { if (addingAllRef.current) return; addingAllRef.current = true; setAddingAll(true); try { const r = await addItemsToDeck(ctx, modeId, area.id, unadded); const msg = r.added ? [t('lg_codexAdded', { n: r.added }), r.already ? t('lg_alreadyInDeck', { n: r.already }) : ''].filter(Boolean).join(' ') : r.already ? t('lg_alreadyInDeck', { n: r.already }) : r.failed ? (r.message || t('lg_noDeck')) : ''; if (msg) ctx.notify?.(msg) } finally { addingAllRef.current = false; setAddingAll(false) } }}>＋ {t('lg_codexAddAll', { n: unadded.length })}</ChunkyButton>}
-            {unadded.length > 0 && !canAdd && <span style={{ fontSize: 12.5, color: C.warning }}>{t('lg_noDeck')}</span>}
+            {unadded.length > 0 && !canAdd && <span style={{ fontSize: 12.5, color: C.warning }}>{t(ctx.subject.modeDeck ? 'lg_noAnki' : 'lg_noDeck')}</span>}
           </div>
           {levels.length > 0 && (
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -264,7 +264,7 @@ function ChestModal({ ctx, modeId, area, onClose }) {
                 : <ChunkyButton color={C.success} disabled={adding || !ctx.subject.modeDeck || ctx.ankiConnected === false} onClick={add}>＋ {t('lg_chestAdd')}</ChunkyButton>}
               <ChunkyButton variant="ghost" color={C.inkDim} onClick={onClose}>{t('lg_back')}</ChunkyButton>
             </div>
-            {!(area.bonus.added || addedNow) && (!ctx.subject.modeDeck || ctx.ankiConnected === false) && <div style={{ fontSize: 12.5, color: C.inkDim, textAlign: 'center' }}>{t('lg_noDeck')}</div>}
+            {!(area.bonus.added || addedNow) && (!ctx.subject.modeDeck || ctx.ankiConnected === false) && <div style={{ fontSize: 12.5, color: C.inkDim, textAlign: 'center' }}>{t(ctx.subject.modeDeck ? 'lg_noAnki' : 'lg_noDeck')}</div>}
           </>
         )}
       </div>
