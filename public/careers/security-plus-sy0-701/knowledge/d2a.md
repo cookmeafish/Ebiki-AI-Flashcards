@@ -22,7 +22,7 @@ This objective covers six actor types: two internal ones (insider threat and sha
 **Scenario:** Clue: a security team finds that a breach used phishing, then months of quiet data theft with custom tools that antivirus never flagged. Answer: classify the actor as a well resourced, highly sophisticated external group, most likely a nation-state running an advanced persistent threat. The closest wrong answer, an unskilled attacker, fails because custom, undetected tooling and months of patience require skill and funding that group lacks.
 
 ### Nation-state actor and advanced persistent threat (APT)
-A nation-state actor is a government, or a group working for one, that attacks other countries, companies or people to serve national goals. It sits at the top of every attribute scale: external, the most resources and the most sophistication. Its long, stealthy campaigns are called advanced persistent threats (APTs).
+A nation-state actor is a government, or a group working for one, that attacks other countries, companies or people to serve national goals. On the attributes it is usually external and typically has the most resources and sophistication of any actor type, although some state-backed groups are far less capable. Its long, stealthy campaigns are called advanced persistent threats (APTs).
 
 How an APT campaign typically unfolds:
 1. Gain a foothold through any route that works, including cyber, physical and deception methods.
@@ -32,7 +32,7 @@ How an APT campaign typically unfolds:
 
 US government guidance names several states as elevated cyber threats and describes goals that include espionage, theft of intellectual property, disruption and infiltration of critical infrastructure networks. It also notes that one state uses cyber operations to raise revenue, which is why motive alone cannot identify the actor.
 
-**Why it matters:** A nation-state can afford zero-day exploits and custom implants, so prevention alone will fail at some point. Organizations that hold defense, government, energy or research data need detection, logging and response plans that assume an intruder may already be inside.
+**Why it matters:** A nation-state can afford zero-day exploits and custom implants, so prevention alone may not keep it out, and plans should not depend on it. Organizations that hold defense, government, energy or research data need detection, logging and response plans that assume an intruder may already be inside.
 
 **Common confusions:** A rich, skilled criminal gang after money is organized crime, not a nation-state, even if its tools look similar. A state unit that steals money is still a nation-state actor, so decide by who is behind the attack. APT describes the style of campaign (advanced, persistent, adaptive), not a separate actor type, although in practice the label is most often applied to state-backed groups.
 
@@ -79,14 +79,14 @@ Types of insider threat:
 4. Collusive: works with an outsider, often a criminal, to commit fraud, theft or espionage.
 5. Third-party: a contractor or vendor granted access without being staff.
 
-**Why it matters:** Insiders already pass the perimeter and know where valuable data lives, so firewalls do not stop them. Controls must work inside: least privilege, separation of duties, activity monitoring, data loss prevention and prompt removal of access when someone leaves.
+**Why it matters:** Current insiders already pass the perimeter and know where valuable data lives, so firewalls alone do little against them. Controls must work inside: least privilege, separation of duties, activity monitoring, data loss prevention and prompt removal of access when someone leaves.
 
 **Common confusions:** An outsider who steals an employee's password is still an external actor using a stolen credential. A careless insider is still an insider threat even with no bad intent. Shadow IT is also internal, but it describes unapproved technology use, not misuse of granted access to cause harm.
 
 **Scenario:** Clue: a database administrator who was passed over for promotion exports the customer table to a personal drive the week before resigning. Answer: a malicious insider threat motivated by revenge or financial gain. The closest wrong answer, shadow IT, fails because the personal drive is only the tool; the defining fact is deliberate misuse of legitimate access.
 
 ### Organized crime (cybercriminal groups)
-Organized crime groups attack for profit and run like businesses, with specialist roles, budgets and customer support for their victims' payments. On the attributes they are external, well funded and highly skilled. Their defining motive is financial gain.
+Organized crime groups attack for profit and run like businesses, with specialist roles, budgets and customer support for their victims' payments. On the attributes they are external and often well funded; the biggest groups are highly skilled, while smaller ones rent or buy their tools. Their defining motive is financial gain.
 
 How a typical criminal operation earns money:
 1. Get in cheaply and at scale: phishing, stolen credentials or exploiting known flaws.
@@ -163,7 +163,7 @@ How the two connect in a typical extortion:
 3. The attacker threatens to publish or sell the data unless paid, which is blackmail.
 4. Payment, if made, is the financial gain behind the blackmail.
 
-**Why it matters:** Money-driven attackers choose victims who can pay and cannot tolerate downtime, such as hospitals and manufacturers. Defenses that remove leverage, such as tested offline backups and encryption of stored data, reduce the payoff.
+**Why it matters:** Money-driven attackers often take whatever victims they can reach, and press hardest on those that can pay and cannot tolerate downtime, such as hospitals and manufacturers. Defenses that remove leverage, such as tested offline backups and encryption of stored data, reduce the payoff.
 
 **Common confusions:** Blackmail is the method of pressure; financial gain is usually the end goal. Blackmail can also demand an action rather than money, such as leaking more information. Data exfiltration is the act of moving data out; it becomes blackmail only when the stolen data is used as a threat.
 

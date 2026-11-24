@@ -396,6 +396,24 @@ describe('the shipped Security+ course', () => {
     expect(text).not.toContain('can verify that only that signer could have created the signature')
     expect(text).not.toContain('Tracking every change to code, configurations or documents')
   })
+  // The 2.1 sweep (threat actors): nation-states and organized crime are typically, not always, the most capable;
+  // perimeter controls alone do not stop insiders; prevention may not keep an APT out; most criminal access is
+  // opportunistic. The corrected wording must stay corrected.
+  it('keeps the fact-checked wording of the corrected 2.1 cards and chapter', () => {
+    const text = JSON.stringify(raw)
+    expect(text).not.toContain('It has the most resources and sophistication and often runs')
+    expect(text).not.toContain('high resources and sophistication;')
+    expect(text).not.toContain('so perimeter controls do not stop them')
+    expect(text).toContain('so perimeter controls alone do not stop them')
+    const dir = path.resolve(__dirname, '../../../public/careers/security-plus-sy0-701/knowledge')
+    const guide = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n')
+    expect(guide).not.toContain('It sits at the top of every attribute scale')
+    expect(guide).not.toContain('well funded and highly skilled.')
+    expect(guide).not.toContain('so firewalls do not stop them')
+    expect(guide).not.toContain('prevention alone will fail at some point')
+    expect(guide).not.toContain('Money-driven attackers choose victims')
+    expect(guide).toContain('so prevention alone may not keep it out')
+  })
   it('shapes whole: five domains with their exam weights and every objective', () => {
     expect(pkg).not.toBeNull()
     expect(pkg.areas.map((a) => a.number)).toEqual(Object.keys(OBJECTIVES))
