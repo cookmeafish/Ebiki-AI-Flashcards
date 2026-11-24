@@ -238,7 +238,7 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
           <ChunkyButton variant="ghost" color={C.success} onClick={() => setPassport(true)} style={{ fontSize: 12, padding: '7px 12px' }}>🛂 {t('lg_passport')}</ChunkyButton>
           {onRaid && !career && <ChunkyButton variant="ghost" color={C.warning} onClick={onRaid} style={{ fontSize: 12, padding: '7px 12px' }}>⚔️ {t('lg_raid')}</ChunkyButton>}
           {/* Rare or risky actions behind "More" (Start over sat one tap from Continue in the same size and red). */}
-          <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: '7px 12px' }}>⋯ {t('lg_more')}</ChunkyButton>
+          <ChunkyButton variant="ghost" color={C.inkDim} data-map-more="" aria-expanded={more} onClick={() => setMore((v) => !v)} style={{ fontSize: 12, padding: '7px 12px' }}><span aria-hidden="true">⋯</span> {t('lg_more')}</ChunkyButton>
         </div>
         {more && (
           <div data-map-more-menu="" style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>

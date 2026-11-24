@@ -1474,7 +1474,7 @@ export default {
   lg_qReason: 'なぜ {subject} を学んでいますか？',
   lg_qKnow: '{subject} をどのくらい知っていますか？',
   lg_qGoal: '1日の目標を選んでください。',
-  lg_qStart: 'Ebiはどうやってスタート地点を決めましょうか？',
+  lg_qStart: 'スタート地点はどう決めましょうか？',
   lg_reason_work: '仕事のため',
   lg_reason_school: '学校や試験のため',
   lg_reason_travel: '旅行のため',

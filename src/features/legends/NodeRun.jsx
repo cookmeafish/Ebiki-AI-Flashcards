@@ -112,6 +112,14 @@ export function ItemCard({ it, t, ctx, modeId, areaId, startOpen = false, relate
           {it.kind === 'rule' && <div style={{ fontSize: 11, fontWeight: 800, color: C.purple, textTransform: 'uppercase', letterSpacing: '.05em' }}>📐 {t('lg_itemRule')}</div>}
           {it.kind === 'skill' && <div style={{ fontSize: 11, fontWeight: 800, color: C.info, textTransform: 'uppercase', letterSpacing: '.05em' }}>🛠 {t('lg_itemSkill')}</div>}
           <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 18.5, color: C.ink, lineHeight: 1.25 }}>{it.front}</div>
+          {/* Collapsed (the owner's rule), the card still offers Learn it and Memory hook right here: hidden inside the
+              card, a returning learner could not find them. Inner controls stop the click from toggling the card. */}
+          {!open && ctx && (
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+              <button type="button" onClick={() => setLearnOpen(true)} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.brandText, border: `1.5px solid color-mix(in srgb, ${C.brand} 45%, transparent)` }}>📖 {t('lg_learnIt')}</button>
+              {ctx.learn?.makeHook && <button type="button" onClick={() => { setOpen(true); makeHook() }} disabled={hookBusy || !ctx.ai?.hasKey} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.purple, border: `1.5px solid color-mix(in srgb, ${C.purple} 45%, transparent)`, opacity: hookBusy || !ctx.ai?.hasKey ? 0.5 : 1, cursor: hookBusy || !ctx.ai?.hasKey ? 'default' : 'pointer' }}>🧠 {hookBusy ? t('lg_hookMaking') : hooks.length ? t('lg_hookAnother') : t('lg_hookMake')}</button>}
+            </div>
+          )}
           {open && category && <span style={{ display: 'inline-block', marginTop: 4, fontSize: 11.5, fontWeight: 700, color: C.inkDim, padding: '2px 8px', borderRadius: RADIUS.pill, border: `1px solid ${C.border}` }}>🏷️ {category.text}</span>}
         </div>
       </div>
@@ -164,9 +172,8 @@ function useLinkExisting(ctx, modeId, areaId, itemIds) {
 // A lesson's item cards, with the in-deck check.
 function LessonItems({ ctx, t, modeId, area, ids }) {
   useLinkExisting(ctx, modeId, area.id, ids)
-  // The first card opens by itself: its Learn it and Memory hook buttons are in view without opening anything (they
-  // were hidden in collapsed cards and a returning learner could not find them).
-  return <div style={{ display: 'grid', gap: 10 }}>{liveItems(modeId, area.id, ids).map((it, i) => <ItemCard key={it.id} it={it} t={t} ctx={ctx} modeId={modeId} areaId={area.id} startOpen={i === 0} related={learnNeighbours(area, it)} />)}</div>
+  // Cards stay collapsed (the owner's rule); each collapsed card shows its Learn it and Memory hook buttons in its header.
+  return <div style={{ display: 'grid', gap: 10 }}>{liveItems(modeId, area.id, ids).map((it) => <ItemCard key={it.id} it={it} t={t} ctx={ctx} modeId={modeId} areaId={area.id} related={learnNeighbours(area, it)} />)}</div>
 }
 
 // Every item of a list, each with its own add, then "Add all" for the rest (the boss result's area cards).

@@ -94,7 +94,8 @@ function IslandCard({ t, map, area, selected, onPick, compact = false }) {
   const colors = paletteColors(area.palette)
   const p = islandProgress(area)
   if (compact) {
-    // One short row per island on a phone: the domain, its title, steps done and a thin bar.
+    // One short row per island on a phone: a small topic picture, the domain, its title, steps done and a thin bar.
+    const topic = careerTopicArt(map, area)
     return (
       <button type="button" onClick={onPick} aria-pressed={selected} aria-label={`${t('lg_careerDomain', { n: area.number })}: ${area.title}, ${t('lg_stepsDone', { i: p.done, n: p.total })}`} className="btn-press" style={{
         display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', columnGap: 10, rowGap: 6, padding: '8px 12px', textAlign: 'left', cursor: 'pointer', minWidth: 0,
@@ -102,7 +103,8 @@ function IslandCard({ t, map, area, selected, onPick, compact = false }) {
         ...depthBorder(selected ? colors.deep : C.border, { width: selected ? 3 : 2, bottomColor: selected ? shade(colors.deep, 30) : C.border }),
       }}>
         {/* Each domain keeps its topic picture (the owner asked for one per domain), small. */}
-        {careerTopicArt(map, area) ? <img src={careerTopicArt(map, area)} alt="" width={40} height={40} style={{ width: 40, height: 40, objectFit: 'contain', borderRadius: RADIUS.sm }} /> : <span aria-hidden="true" />}
+        {/* The topic pictures are 2:1, so the box is too (a square drew them at half height). */}
+        {topic ? <img src={topic} alt="" width={56} height={28} style={{ width: 56, height: 28, objectFit: 'contain', borderRadius: RADIUS.sm }} /> : <span aria-hidden="true" />}
         <span style={{ minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: 11, fontWeight: 900, letterSpacing: '.04em', color: colors.deep, textTransform: 'uppercase' }}>{t('lg_careerDomain', { n: area.number })}{area.status === 'done' ? ' 👑' : ''}</span>
           <span style={{ display: 'block', fontFamily: FONT.display, fontWeight: 900, fontSize: 14, lineHeight: 1.2 }}>{area.title}</span>
@@ -493,7 +495,7 @@ function LibraryNote({ t, map, deck }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <button type="button" data-library-toggle="" aria-expanded={open} onClick={() => setOpen((v) => !v)} style={{ alignSelf: 'flex-start', textAlign: 'left', fontFamily: FONT.body, fontSize: 12.5, fontWeight: 800, color: C.inkDim, background: 'none', border: 'none', padding: '4px 0', cursor: 'pointer', minHeight: 28 }}>
-        {open ? '▾' : '▸'} 📚 {t('lg_libraryTitle', { n: items.length })} · 🃏 {deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone')}
+        <span aria-hidden="true">{open ? '▾' : '▸'} 📚</span> {t('lg_libraryTitle', { n: items.length })} · <span aria-hidden="true">🃏</span> {deck ? t('lg_yourDeckTitle', { deck }) : t('lg_yourDeckNone')}
       </button>
       {open && tiles}
     </div>
@@ -506,7 +508,7 @@ export default function CareerMap({ ctx, map, onOpen, onLegendary, cheat }) {
   // A picked island scrolls into view (on a phone the five cards stack, and the page changed out of sight).
   const pageRef = useRef(null)
   const picked = useRef(false)
-  // On a narrow screen the island cards drop their pictures (five stacked pictures pushed the lessons about 8 phone
+  // On a narrow screen the island cards become short rows with a small topic picture (five stacked full cards pushed the lessons about 8 phone
   // screens down); the chosen island's banner below keeps its picture.
   const gridRef = useRef(null)
   const [narrowGrid, setNarrowGrid] = useState(false)
