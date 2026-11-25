@@ -185,3 +185,38 @@ For 7ed0784b.2 only option 2 changes (above); stem, ask, other options, detail a
 - The rewrites have not been blind solved; option lengths were checked by the build (no C11 tell).
 - No outside source was opened this session; every fact in the new text rests on the r17 chapter and the cards.
 - Same-decision checks covered all of 2-2.json and the picture questions of 1-1 to 2-1; other banks were not re-scanned.
+
+## After round 2
+Two changes after the blind solves of round 2 (2026-11-25). Not stamped, not committed.
+
+#### i2-2-7ed0784b.2 (rev 3)
+- options[2] was "Supplier" (i2-2-65e2fa17). A blind solver chose it: a company that sells and repairs machines is a
+  supplier in common usage, so the option was defensible. Now t "Open service ports", ok false, item "i2-2-0ea4ef17",
+  why "The way in was a stolen service login, not a listening service reached without one." (job B item 5).
+- The vendor key's why and the explain name no supplier and still read right; nothing else changed.
+
+#### i2-2-691ab9ea.3 (rev 2, replaced; kind scenario, level 2, pick 1, word "", neg false)
+- Why: four blind solvers kept finding "File-based" as defensible as "Image-based" for a scripted SVG attachment,
+  even after a rewrite asking for the most specific vector. The question no longer asks which vector an image belongs
+  to. It now tests a decision no other question of the card tests (.0 to .9: definition, why SVG carries script, an
+  alert, steganography for delivery and theft, the log sign, the filter change, the filter risk, the two forms): how
+  SVG smuggling gets a payload past a gateway that blocks it, by assembling it in the browser (chapter, "How each
+  works" 1: "assembles and downloads a payload").
+- stem: "A security analyst at a bicycle courier firm traces a ZIP archive that appeared in a laptop's Downloads folder seconds after its user opened a mailed 'route_map.svg' in a browser. The user opened nothing else and plugged in no drive, and the mail gateway, which blocks archives, logged only the SVG in that message."
+- ask: "Which of the following explains how the archive reached the laptop?"
+- options:
+  0. t "A macro in a mailed document downloaded it", ok false, item "i2-2-05a2b6bb", why "The user opened nothing else, so no document ran a macro."
+  1. t "Script inside the picture built and saved it", ok true, item "i2-2-691ab9ea", why "An SVG is XML that can carry script; opened in a browser, that script can assemble a file and save it, so the archive never passed the gateway."
+  2. t "Someone copied it from a flash drive", ok false, item "i2-2-5e6ce1db", why "The stem says the user plugged in no drive."
+  3. t "It was attached to the message beside the picture", ok false, item null, why "The gateway blocks archives and logged only the SVG in that message."
+- detail: "seconds after its user opened a mailed 'route_map.svg' in a browser"
+- runner: null; edge: null (no option is partly true: each wrong one fails a stated detail)
+- explain: "An SVG is XML that can carry script, and opened in a browser that script can assemble a file and save it to disk. The archive never crossed the gateway as an attachment, so the block on archives never saw it."
+- source: keyPoints, "Image-based threat vector (SVG smuggling and steganography)".
+- Key at index 1 (the card's other keys sit at 0 twice, 1 once, 2 three times, 3 three times; the old .3 key was at
+  3), so the spread is now 2/2/3/3. The key is not the longest option (option 3 is).
+- Build: `build-bank.mjs --preview --allow-short` says "no problems"; C10 warns only on wrong options ("mailed",
+  "drive", "message"), which are the details each fails on, by design.
+
+### Not verified
+- Neither change has been blind solved yet.
