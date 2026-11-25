@@ -428,6 +428,7 @@ describe('the shipped Security+ course', () => {
     expect(guide).not.toContain('shrinks the surface for good')
     expect(guide).not.toContain('not a software flaw; patching does not fix them')
     expect(guide).not.toContain('recovery depends on reporting within hours')
+    expect(guide).not.toContain('the word smishing is reserved for SMS text messages')
     expect(guide).not.toContain('even though its own systems were never touched')
     expect(guide).not.toContain('shrinks the attack surface for good')
     expect(guide).not.toContain('An air gap protects only until')

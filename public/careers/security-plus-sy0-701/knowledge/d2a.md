@@ -280,7 +280,7 @@ How these channels are abused:
 
 **Why it matters:** Organizations that invested heavily in email security can still be breached through a text or a chat message, especially on personal phones that also hold work accounts.
 
-**Common confusions:** Smishing is the attack name; SMS is the channel. A message from a known contact on chat is not automatically safe, because the contact's account may be compromised. Phishing over IM is still phishing in the broad sense, while the word smishing is reserved for SMS text messages.
+**Common confusions:** Smishing is the attack name; SMS is the channel. A message from a known contact on chat is not automatically safe, because the contact's account may be compromised. Phishing over IM is still phishing in the broad sense, while in Security+ usage the word smishing names SMS text messages (some sources also use it for chat apps).
 
 **Scenario:** Clue: an employee gets a chat message from a coworker's account with a "shared budget file" link; the coworker later says they never sent it. Answer: an instant messaging vector using a compromised account. The closest wrong answer, smishing, fails because the message came through a chat platform, not an SMS text.
 
@@ -355,7 +355,7 @@ How each fails and gets fixed:
 
 **Why it matters:** Client-based fleets need reliable patch distribution to thousands of devices; one missed laptop is enough. Agentless designs concentrate risk, so the central server deserves the strongest protection and monitoring.
 
-**Common confusions:** Agentless does not mean "no attack surface"; it moves the surface to the server. Client-based does not mean the software is only on clients; it means a local install exists. The terms here describe software delivery, not vulnerability scanners, which also come in agent and agentless forms (objective 4.4).
+**Common confusions:** Agentless does not mean "no attack surface"; it moves the surface to the server. Client-based does not mean the software is only on clients; it means a local install exists. The terms here describe software delivery, not vulnerability scanning; agents and agentless tools appear again as their own item among the security tools of objective 4.4.
 
 **Scenario:** Clue: a flaw is announced in a chat program installed on 3,000 laptops, and the patch must be pushed to each one. Answer: a client-based vulnerable software vector. The closest wrong answer, agentless, fails because the flawed code runs locally on every device instead of on one central server.
 
