@@ -593,7 +593,7 @@ How a BEC fraud runs:
 
 The US Federal Bureau of Investigation reported about 55.5 billion dollars in exposed losses from BEC worldwide between October 2013 and December 2023. Its advice: verify any change to payment or account details through a second channel, use multifactor authentication, check sender addresses for misspellings and act fast with the bank if money was sent.
 
-**Why it matters:** A single fraudulent transfer can cost a company millions, and recovery depends on reporting within hours.
+**Why it matters:** A single fraudulent transfer can cost a company millions, and the chance of getting money back is best when it is reported at once, ideally within 72 hours.
 
 **Common confusions:** BEC often uses phishing first, but it is defined by the fraud request from a business mailbox. When the message comes from the real hacked account, sender authentication checks pass, so process controls (out-of-band verification, dual approval) are what stop the payment; multifactor authentication helps prevent the takeover in the first place.
 
@@ -625,7 +625,7 @@ How a brand impersonation attack works:
 3. Ask the victim to sign in, pay, claim a prize or download "support software."
 4. Capture credentials or payment details, or install malware.
 
-**Why it matters:** For the impersonated company, the damage is lost customer trust, support costs and reputational harm even though its own systems were never touched. Defenses include monitoring for fake domains, accounts and apps, takedown requests, sender authentication for the company's own domains, and teaching customers how the real company contacts them.
+**Why it matters:** For the impersonated company, the damage is lost customer trust, support costs and reputational harm even when its own systems were not breached. Defenses include monitoring for fake domains, accounts and apps, takedown requests, sender authentication for the company's own domains, and teaching customers how the real company contacts them.
 
 **Common confusions:** Brand impersonation copies a company; impersonation copies a person or role. Typosquatting depends on a misspelled domain; brand impersonation depends on the look, and may use any domain. Disinformation spreads false claims; brand impersonation pretends to be the brand.
 
