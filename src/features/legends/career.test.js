@@ -426,6 +426,7 @@ describe('the shipped Security+ course', () => {
     expect(text).not.toContain('access to every client it manages')
     expect(text).not.toContain('Leaving them unchanged lets anyone log in.')
     expect(guide).not.toContain('shrinks the surface for good')
+    expect(guide).not.toContain('not a software flaw; patching does not fix them')
     expect(guide).not.toContain('shrinks the attack surface for good')
     expect(guide).not.toContain('An air gap protects only until')
     expect(guide).not.toContain('(device control and port controls do)')

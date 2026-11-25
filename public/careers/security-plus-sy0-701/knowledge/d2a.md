@@ -463,7 +463,7 @@ The Mirai botnet in 2016 tried a list of 62 common default username and password
 
 **Why it matters:** One unchanged password can hand over a device that sits inside the network. Change every default credential at installation and before production use, add multifactor authentication where possible, and prefer products that ship with a unique password per device or force a new one at setup, which government secure-by-design guidance asks vendors to do.
 
-**Common confusions:** Default credentials are a configuration weakness, not a software flaw; patching does not fix them. A hard-coded password that cannot be changed is worse, because changing defaults is impossible.
+**Common confusions:** Default credentials are a configuration weakness, not a software flaw; a patch on its own usually leaves them in place, though a maker sometimes ships an update that forces a change. A hard-coded password that cannot be changed is worse, because changing defaults is impossible.
 
 **Scenario:** Clue: hundreds of a company's lobby cameras start sending traffic to an unknown network after a technician installed them with factory settings. Answer: the default credentials vector. The closest wrong answer, an unsupported system, fails because the cameras are current models; the problem is the unchanged password.
 
