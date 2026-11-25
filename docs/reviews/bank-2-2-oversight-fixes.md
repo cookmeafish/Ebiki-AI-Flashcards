@@ -49,5 +49,18 @@ Sources: [fact check A](2026-11-25-oversight-2-2-factcheck-A.md), [B](2026-11-25
 - i2-2-27f7e27b.6 | wrong options ruled out by "no patch yet"; key a term | wrong options as written; key text "Isolating the browser in a sandbox" (review: "Running the browser in a sandbox or isolated session", which was the longest option by 11 characters; why unchanged). Key moved to B.
 - Preview build: no problems; no C24 on these ids. C10 warnings on 7ed0784b.3 ("address"), 65e2fa17.3 ("hospital") and 3508513c.7 ("misspelled") are real decoys (least privilege, a standard model, a certificate) that fail a stated stem detail.
 
+## Recheck C ([recheck C](bank-2-2-oversight-recheck-c.md): test-wise tells a reader with no security knowledge could use)
+- i2-2-d05d1d80.4 | key restated the stem; "worse" ruled out two options | stem (second sentence dropped), key, three wrong options, whys and detail as written. Rev 4.
+- i2-2-7ed0784b.3 | key paraphrased the stem's concern | stem, ask, key, three wrong options, whys and detail as written. Rev 4.
+- i2-2-65e2fa17.3 | key the only option about genuine parts | warranty and one-model options replaced as written (seller declaration, marketplace ratings). Rev 4.
+- i2-2-65e2fa17.7 | key the only after-installation item | key now the warranty, inspection option reworded, explain as written; all four items set at purchase or receipt. Rev 4.
+- i2-2-ae80dcbc.5 | ask defined the key | ask shortened; Typosquatting replaced by "Caller ID spoofing" (item i2-2-ae80dcbc; caller ID spoofing is on the vishing card and in d2a.md 2.2). Rev 4.
+- i2-2-ae80dcbc.8 | keys and wrong options split by shape | two warning-sign options replaced as written (codes, screen). Rev 4.
+- i2-2-95ceb31a.6 | stem ruled out brand impersonation in plain words | stem, brand impersonation why, detail and explain as written; Watering hole replaced in its slot by "Malinformation" (item i2-2-95ceb31a; defined on the card and in d2a.md 2.2). Rev 4.
+- i2-2-127e20b6.5 | misspelled domains ruled out by "the real site" | replaced by "Blocking pop-up windows in browsers" as written. Rev 4.
+- i2-2-3508513c.7 | key echoed the stem's "registering misspelled" | key D text "Buying likely variants of the portal domain" as written. Rev 4.
+- i2-2-27f7e27b.5 | lookalike option ruled out by "never leave trusted sites" | replaced by "Extensions from the browser's official store" as written. Beyond the review: the keys were the only options carrying a word of harm ("Compromised", "Malicious"), so the two "on real sites" decoys read "Fake download buttons on real sites" and "Fake support pop-ups on real sites" (that why now says "A fake support pop-up"). Rev 4.
+- Preview build: no problems; no C24 on these ids. C10 warnings on 7ed0784b.3 ("school"), 65e2fa17.3 ("parts"), ae80dcbc.5 ("email"), 95ceb31a.6 ("brand") and 3508513c.7 ("misspelled") are decoys that share a stem word on purpose and fail a stated detail.
+
 ## Left open
 - The chapter `d2a.md` still says BEC "recovery depends on reporting within hours" and brand impersonation's systems are "never touched": same imprecision as the two questions, not changed here (chapter edits were out of scope).
