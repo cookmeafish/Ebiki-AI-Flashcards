@@ -73,3 +73,57 @@ above; a bank-wide decision is better than fixing it question by question.
 ## Not verified
 - The three fixes were not run through `checkQuestion`/`checkSet`, the build preview or a blind solve; the writer
   runs them before stamping.
+
+## Round 6: passes 1, 3 and 4 on the three round 5 fixes
+
+Reviewer: an agent that did not write these questions or the round 5 fixes. Date: 2026-11-25. No question, stamp or
+bank file was edited; bank-stamp.mjs was not run.
+
+### Scope and method
+i2-2-de32c64f.2, i2-2-65e2fa17.6, i2-2-27f7e27b.9, CURRENT text, whole question (stem, ask, options, why lines,
+detail, explain). Each was compared for same decision and near scene against every question of cards 5e68d194,
+de32c64f, 7ed0784b, 65e2fa17, 27f7e27b and every 2.2 question naming an MSP, tampered hardware or ad blocking, plus a
+grep of `bank/2-2.json` for the scene words (accounting office, remote access tool, IT support firm, backups,
+conveyor, paper mill, altered chip, ads, banner) and of all bank files for "conveyor" and "accounting offices".
+
+### Hashes
+`questionHash(shapeExamQuestion(q).q)` (first 16 hex), at start and at end: identical.
+
+| id | rev | hash |
+|---|---|---|
+| de32c64f.2 | 5 | 74c896d7225d10b2 |
+| 65e2fa17.6 | 5 | 39bd5c9efe1125af |
+| 27f7e27b.9 | 4 | 644ce10253c301c2 |
+
+The round 5 fixes are in exactly as written (ask "Which threat vector did the attack use?"; paper mill conveyor
+controllers stem, option and detail; ask "Which control fits this need?").
+
+### Sources read this session
+- MITRE ATT&CK T1189: M1021 "Adblockers can help prevent malicious code served through ads from executing in the
+  first place", "Script blocking extensions can also help to prevent the execution of JavaScript"; malvertising
+  ("Malicious ads are paid for and served through legitimate ad providers") and compromised legitimate sites as
+  delivery routes.
+- CISA AA22-131A: "threat actors can use a vulnerable MSP as an initial access vector to multiple victim networks";
+  MSP services "usually require both trusted network connectivity and privileged access".
+- CSRC glossary "supplier" (SP 800-160v1r1, SP 800-53r5, SP 800-161r1-upd1, NISTIR 7622, CSF 1.1).
+- Shipped cards i2-2-de32c64f, i2-2-65e2fa17, i2-2-27f7e27b (`public/careers/security-plus-sy0-701.json`); d2a.md 2.2
+  Drive-by (line 371) and Supply chain (lines 474 to 484).
+
+### Totals
+| Pass | Judged | PASS | FAIL |
+|---|---|---|---|
+| p1 | 3 | 3 | 0 |
+| p3 | 3 | 3 | 0 |
+| p4 | 3 | 3 | 0 |
+
+CONTESTED: 0.
+
+### Per question
+| id | p1 | p3 | p4 | notes | fix |
+|---|---|---|---|---|---|
+| de32c64f.2 | PASS | PASS | PASS | Ask now names no set; the four options are four separate vectors, so the ask no longer picks the key. One defensible answer: the stem names a firm that manages every office remotely through the tool that ran the script (card definition, AA22-131A "initial access vector to multiple victim networks"). Default credentials and open ports have nothing in the stem; removable device is ruled out by the why. With no Supplier, Vendor or Supply chain option, NIST's wider "supplier" contests nothing. Explain matches the card and d2a.md 474. Near scenes: 5e68d194.2 (vendor update, "category" ask, key Supply chain), 5e68d194.6 (payroll login), 7ed0784b.2 (vending vendor), de32c64f.7 (why one breach hits many, select two) are other decisions. The scene mirrors the chapter's own example (d2a.md 484, forty businesses, one IT support company); that is the chapter, not another bank question. "accounting office" appears once more in 2.2 (a rogue router), an unrelated scene. | none |
+| 65e2fa17.6 | PASS | PASS | PASS | Conveyor controllers at a paper mill: no "conveyor" in any bank, no "paper mill" in 2.2, and no other 2.2 question puts factory passwords beside a tampered batch about to be installed, so the near scene with d05d1d80.6 is gone. Decision (a batch known to be tampered: keep it out of use and replace it) differs from .2 (verify on arrival, before anything is known), .4 (why passing switches are still a risk), .9 (reply that patching does not fix a tampered part). No "verify integrity" option, so no second fair answer. Facts: card "tampered ... part can introduce a hidden weakness before the product even arrives", "buy from trusted, authorized sources"; d2a.md 476. Options are alike in length and form. | none |
+| 27f7e27b.9 | PASS | PASS | PASS | Ask names no card. One defensible answer: the proxy block fails the stated need (site must stay readable); USB removal and macro scanning address other vectors. No sandboxing or isolation option, so no second fair control. Key why "can keep" and explain "can keep" match M1021 "can help prevent"; "often arrives through malicious ads" is hedged and T1189 names malvertising as a route. Distinct from 27f7e27b.6 (no patch yet; key sandboxing, ad blocking not offered) and .3 (update browsers). | none. Optional, not required: the two other-vector options are weak at level 1; a stronger runner must not be browser isolation or sandboxing, which would also fit. |
+
+### Not verified
+- Not run through `checkQuestion`/`checkSet`, the build preview or a blind solve in this round.
