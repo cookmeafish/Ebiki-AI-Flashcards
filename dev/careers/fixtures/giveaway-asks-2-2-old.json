@@ -1,0 +1,107 @@
+{
+ "note": "Two objective 2.2 questions in their OLD form (git b27e3d4^), kept only as test input for C24: each ask names the answer card or group.",
+ "questions": [
+  {
+   "id": "i2-2-de32c64f.2",
+   "item": "i2-2-de32c64f",
+   "obj": "2.2",
+   "slot": 2,
+   "rev": 4,
+   "cardSig": "49buc0",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "An incident responder at one of thirty accounting offices finds that the same remote access tool launched a script that deleted every office's backups on one night. Each office pays the same IT support firm, which manages their computers remotely through that tool.",
+   "bullets": [],
+   "ask": "Which supply chain path did the attack use?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Removable device",
+     "ok": false,
+     "item": "i2-2-5e6ce1db",
+     "why": "Nothing was carried in on media; the script came through the support firm's remote tool at every office on the same night."
+    },
+    {
+     "t": "MSP",
+     "ok": true,
+     "item": "i2-2-de32c64f",
+     "why": "A firm that manages the offices' computers remotely is an MSP, and its tool reached all thirty offices."
+    },
+    {
+     "t": "Default credentials",
+     "ok": false,
+     "item": "i2-2-d05d1d80",
+     "why": "Nothing in the stem mentions a factory login; the shared management tool ran the script."
+    },
+    {
+     "t": "Open service ports",
+     "ok": false,
+     "item": "i2-2-0ea4ef17",
+     "why": "The script came through the support firm's own tool, not an exposed service on each office."
+    }
+   ],
+   "detail": "which manages their computers remotely through that tool",
+   "runner": null,
+   "edge": null,
+   "explain": "An MSP's remote management tool can reach many or all of the clients it manages. Abusing it lets one breach hit many customers at once, the classic MSP supply chain attack.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+   }
+  },
+  {
+   "id": "i2-2-27f7e27b.9",
+   "item": "i2-2-27f7e27b",
+   "obj": "2.2",
+   "slot": 9,
+   "rev": 3,
+   "cardSig": "r1q7r2",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "A security engineer at a law firm learns that drive-by code is reaching staff through ads on a trade news site they must keep reading. She wants a control that keeps those banners from running in staff browsers while the site stays open to them.",
+   "bullets": [],
+   "ask": "Which control from the drive-by card fits this need?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Removing USB storage from staff laptops",
+     "ok": false,
+     "item": null,
+     "why": "Removable media is a different vector; the code arrives in ads on a web page."
+    },
+    {
+     "t": "Scanning email attachments for macros",
+     "ok": false,
+     "item": null,
+     "why": "No file or email is involved; the page delivers the code as staff read it."
+    },
+    {
+     "t": "Script and ad blocking in the browser",
+     "ok": true,
+     "item": "i2-2-27f7e27b",
+     "why": "The card lists script and ad blocking, which can keep the malicious banners from loading while the site itself stays readable."
+    },
+    {
+     "t": "Blocking the news site at the proxy",
+     "ok": false,
+     "item": null,
+     "why": "The stem says staff must keep reading the site, so blocking it does not meet the need."
+    }
+   ],
+   "detail": "keeps those banners from running in staff browsers while the site stays open to them",
+   "runner": null,
+   "edge": null,
+   "explain": "Drive-by code often arrives through malicious ads on real sites. Script and ad blocking can keep that code from loading; patching and sandboxing help if it still loads.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Drive-by download (drive-by compromise)"
+   }
+  }
+ ]
+}

@@ -688,6 +688,7 @@ space, spaces collapsed. A "content word" = a token of `fold` with 5 or more let
 | C21 stamps | the shipping gate above |
 | C22 mix | per card: at least 2 `d` and 2 `s` at level 1; at most 2 artifact and at most 2 select-N |
 | C23 article | when `ask` matches `/\b(a\|an)\?/` or `/\b(a\|an) _+/`, the options' first letters are all vowels or all consonants |
+| C24 giveaway ask (WARN, added 2026-11-25) | the ask names a card ("the X card") or a group the package defines (a front's word note such as "(supply chain vector)", a Category segment, a lesson title over 2+ cards; parents inherited) and the options that belong to it are exactly the keys, with 2+ options outside it. Membership: a card's own id only for "the X card"; for a group, an option whose words come from its card's front or that is a card's name (a description carrying a card id is not visible to the reader). The question's own card as the group is skipped. Review: docs/reviews/2026-11-25-giveaway-asks.md |
 
 Checks that code cannot do are NOT pretended. They are named lines of the reviewer passes (plan B4), and a pass
 stamp says they were done:

@@ -1,5 +1,5 @@
 // THE DETERMINISTIC CHECKS of an exam question (pure, tested; docs/plans/2026-11-16-exam-format-questions.md D3.2):
-// C1 to C23 as written there, shared by the bank build (dev/careers/build-bank.mjs) and, later, the live writer, so
+// C1 to C24 as written there (C24 warns only), shared by the bank build (dev/careers/build-bank.mjs) and, later, the live writer, so
 // the two can never disagree. Checks code cannot do (grammar parallelism, one family of terms, renamed copies, the
 // partly flags being right, a plain deciding detail) are the reviewer's pass 3 checklist, never pretended here.
 //
@@ -82,7 +82,136 @@ export function courseIndex(pkg) {
       for (const e of all) expansionOf.set(fold(e), x.acronym)
     }
   }
-  return { items, acronyms, expansionOf, frontTokens, cardByName }
+  const { familyOf, familyKeys } = courseFamilies(pkg, acronyms)
+  return { items, acronyms, expansionOf, frontTokens, cardByName, familyOf, familyKeys }
+}
+
+// ── C24 families: the groups a card belongs to, read from the PACKAGE (never a hand list) ──
+// A card's family labels: its front's "(...)" notes that are words, not acronyms ("(supply chain vector)",
+// "(social engineering)"); its Category path below the objective ("... > Supply chain", "... > Motivations"); the title
+// of a lesson that teaches 2+ cards ("Human vectors/social engineering (1/3)"). Each label gives match keys (folded,
+// singular): the label, each "/" part, and the label without a trailing generic word ("supply chain vector" →
+// "supply chain"). A key of one word must be FAMILY_MIN_WORD letters or more and not a broad word.
+export const FAMILY_TAIL = new Set(['vector', 'attack', 'technique', 'type', 'method', 'term', 'category', 'path', 'kind'])
+export const FAMILY_BROAD = new Set(['threat', 'attack', 'vector', 'security', 'control', 'system', 'network', 'extra', 'tool', 'data', 'type', 'other', 'application', 'indicator', 'resilience', 'vulnerability', 'technique'])
+export const FAMILY_MIN_WORD = 6
+const sing = (w) => (w.length > 4 && /ies$/.test(w) ? `${w.slice(0, -3)}y` : w.length > 3 && /[^su]s$/.test(w) ? w.slice(0, -1) : w)
+const singFold = (x) => fold(x).split(' ').filter(Boolean).map(sing).join(' ')
+export function familyKeysOf(label) {
+  const out = new Set()
+  const add = (k) => {
+    const words = k.split(' ').filter(Boolean)
+    if (!words.length) return
+    if (words.length === 1 && (words[0].length < FAMILY_MIN_WORD || FAMILY_BROAD.has(words[0]) || STOP_WORDS.has(words[0]))) return
+    out.add(words.join(' '))
+  }
+  for (const part of [label, ...String(label).split('/')]) {
+    const k = singFold(part)
+    add(k)
+    const w = k.split(' ')
+    if (w.length >= 2 && FAMILY_TAIL.has(w[w.length - 1])) add(w.slice(0, -1).join(' '))
+  }
+  return out
+}
+function courseFamilies(pkg, acronyms) {
+  const familyOf = new Map() // card id → Set of keys
+  const familyKeys = new Map() // key → Set of card ids
+  const give = (id, label) => {
+    for (const k of familyKeysOf(label)) {
+      if (!familyOf.has(id)) familyOf.set(id, new Set())
+      familyOf.get(id).add(k)
+      if (!familyKeys.has(k)) familyKeys.set(k, new Set())
+      familyKeys.get(k).add(id)
+    }
+  }
+  const isAcronymNote = (p) => /\d/.test(p) || acronyms.has(p.trim()) || /^[A-Z][A-Za-z0-9&/-]*$/.test(p.trim()) && /[A-Z].*[A-Z]/.test(p)
+  for (const a of pkg?.areas || []) {
+    const quizzable = new Set((a.items || []).filter((it) => it.kind !== 'brief').map((it) => it.id))
+    for (const it of a.items || []) {
+      if (it.kind === 'brief') continue
+      for (const m of String(it.front || '').matchAll(/\(([^)]*)\)/g)) if (!isAcronymNote(m[1])) give(it.id, m[1])
+      const cat = String(it.back || '').match(/^Category:\s*(.*)$/m)?.[1] || ''
+      for (const seg of cat.split('>').slice(1)) give(it.id, seg.trim())
+    }
+    for (const l of a.lessons || []) {
+      const ids = (l.itemIds || []).filter((id) => quizzable.has(id))
+      if (ids.length < 2) continue
+      const title = String(l.title || '').replace(/\(\d+\/\d+\)\s*$/, '').replace(/\([^)]*\)/g, ' ').trim()
+      for (const id of ids) give(id, title)
+    }
+  }
+  // A family that is itself a card inherits that card's families: "Bluetooth (unsecure network vector)" is in
+  // "unsecure network", which is the card "Unsecure networks (threat vector)", so Bluetooth is a threat vector too.
+  const byName = new Map()
+  for (const a of pkg?.areas || []) for (const it of a.items || []) if (it.kind !== 'brief') for (const n of cardNames(it.front).map(singFold)) if (!byName.has(n)) byName.set(n, it.id)
+  for (let round = 0, grew = true; grew && round < 4; round++) {
+    grew = false
+    for (const [id, keys] of familyOf) for (const k of [...keys]) {
+      const parent = byName.get(k)
+      if (!parent || parent === id) continue
+      for (const pk of familyOf.get(parent) || []) if (!keys.has(pk)) { keys.add(pk); familyKeys.get(pk).add(id); grew = true }
+    }
+  }
+  return { familyOf, familyKeys }
+}
+// The cards a "the X card" phrase names: cards whose name (front without notes, singular) holds X as whole words,
+// those of the question's own objective first.
+function cardsNamed(x, ctx, obj) {
+  const want = singFold(x)
+  if (!want) return []
+  const hits = []
+  for (const [id, it] of ctx.items) {
+    if (it.kind === 'brief') continue
+    if (hasPhrase(singFold(String(it.front || '').replace(/\([^)]*\)/g, ' ')), want)) hits.push(id)
+  }
+  const own = hits.filter((id) => ctx.items.get(id).section === obj)
+  return own.length ? own : hits
+}
+// C24: the card an option IS, as a careful reader sees it: the option's words all come from its card's front ("MSP" on
+// "Managed service providers (MSPs)"), or the option is a card's name. A description ("What goal the control serves")
+// that merely carries a card id belongs to no family: the reader cannot see the link.
+const frontWords = (front) => new Set(singFold(front).split(' '))
+const LINK_WORDS = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'by', 'with'])
+export function optionCard(o, ctx) {
+  const words = singFold(o.t).split(' ').filter((w) => w && !LINK_WORDS.has(w))
+  const own = o.item && ctx.items.get(o.item)
+  if (own && words.length && words.every((w) => frontWords(own.front).has(w))) return o.item
+  return namedCard(o.t, ctx.cardByName)
+}
+export function askGiveaway(q, ctx) {
+  if (!ctx.familyKeys) return []
+  const ask = q.ask.replace(/\(Select (TWO|THREE)\)$/, '')
+  const askF = ` ${singFold(ask)} `
+  const keys = new Set(q.options.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0))
+  const onlyKeys = (members) => members.size > 0 && members.size === keys.size && [...members].every((i) => keys.has(i)) && q.options.length - members.size >= 2
+  const hits = []
+  // (a) "the X card": only the answer comes from that card.
+  for (const m of ask.matchAll(/\bthe ((?:[\p{L}\p{N}][\p{L}\p{N}'/-]* ){1,4})card\b/giu)) {
+    const x = m[1].trim()
+    const cards = new Set(cardsNamed(x, ctx, q.obj))
+    if (!cards.size) continue
+    const xf = singFold(x)
+    // Here the option's card id counts too: the ask sends the reader to that card's content.
+    const members = new Set(q.options.map((o, i) => (cards.has(o.item) || cards.has(optionCard(o, ctx)) || hasPhrase(singFold(o.t), xf) ? i : -1)).filter((i) => i >= 0))
+    if (onlyKeys(members)) hits.push(`the ask names the "${x}" card and only the answer comes from it`)
+  }
+  // (b) a family the course defines ("supply chain path", "social engineering technique"): only the answer is in it.
+  // The longest key the ask holds wins (a shorter key inside it is the same mention).
+  // The question's own card as the group is the content being tested ("Which of these belong to the control plane?"
+  // on the control plane card), never a giveaway.
+  const ownNames = new Set(cardNames(ctx.items.get(q.item)?.front).map(singFold))
+  const named = [...ctx.familyKeys.keys()].filter((k) => askF.includes(` ${k} `)).sort((a, b) => b.length - a.length)
+  const used = [...ownNames].filter((n) => askF.includes(` ${n} `))
+  for (const k of named) {
+    if (used.some((u) => ` ${u} `.includes(` ${k} `))) continue
+    used.push(k)
+    const members = new Set(q.options.map((o, i) => {
+      const c = optionCard(o, ctx)
+      return (c && ctx.familyOf.get(c)?.has(k)) || hasPhrase(singFold(o.t), k) ? i : -1
+    }).filter((i) => i >= 0))
+    if (onlyKeys(members)) hits.push(`the ask names the group "${k}" and only the answer belongs to it`)
+  }
+  return hits
 }
 // "File integrity monitoring (FIM)" and "file integrity monitoring" are one card name.
 export const cardName = (front) => fold(String(front || '').replace(/\([^)]*\)/g, ' ')).replace(/\s+/g, ' ').trim()
@@ -265,6 +394,10 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
   }
   const heads = ctx.headingsFor ? ctx.headingsFor(q.obj) : null
   if (!heads || !heads.has(q.source.chapter.trim())) out.push(F('C20', id, `source.chapter "${q.source.chapter}" is not a heading of the chapters for ${q.obj}`))
+
+  // C24 the ask names the answer's card or group (warn for now; judged in pass 3): "Which control from the X card"
+  // or "Which <family> did it use" where only the answer belongs to X or to that family gives the answer away.
+  for (const why of askGiveaway(q, ctx)) out.push(F('C24', id, `${why} (the ask gives the answer away)`, 'warn'))
 
   // C23 article
   if (/\b(a|an)\?/.test(q.ask) || /\b(a|an) _+/.test(q.ask)) {

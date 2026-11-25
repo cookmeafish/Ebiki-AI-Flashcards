@@ -342,6 +342,52 @@ describe('C23 article', () => {
   it('all consonants pass', () => expect(fails(art([o('Crazing', true), o('Pinholing'), o('Shivering'), o('Crawling')]), 'C23')).toBe(false))
 })
 
+describe('C24 the ask names the answer\'s card or group (warn)', () => {
+  const warns = (q) => found(q).filter((f) => f.check === 'C24')
+  const C = POTTERY_CARDS
+  const o = (t, ok, item = null) => ({ t, ok, item, why: 'x' })
+  const base = (patch) => ex({ word: '', runner: null, edge: null, ...patch })
+  it('the groups come from the package: Category path and lessons of 2+ cards', () => {
+    expect([...ctx.familyOf.get(C.crawling.id)]).toEqual(['during firing'])
+    expect(ctx.familyKeys.get('after firing')).toEqual(new Set([C.crazing.id, C.shivering.id]))
+  })
+  it('a group only the answer belongs to is a giveaway (warn, never fail)', () => {
+    const q = base({ ask: 'Which fault seen during firing does this show?', options: [o('Crazing', false, C.crazing.id), o('Shivering', false, C.shivering.id), o('Crawling', true, C.crawling.id), o('Pinholing', false)] })
+    const r = warns(q)
+    expect(r).toHaveLength(1)
+    expect(r[0]).toMatchObject({ level: 'warn' })
+    expect(r[0].msg).toMatch(/"during firing"/)
+  })
+  it('near miss: two options belong to the group named', () => {
+    expect(warns(base({ ask: 'Which fault seen after firing does this show?' }))).toEqual([])
+  })
+  it('near miss: the answer is not the group\'s only member (or not in it)', () => {
+    const q = base({ ask: 'Which fault seen during firing does this show?', options: [o('Crazing', true, C.crazing.id), o('Shivering', false, C.shivering.id), o('Crawling', false, C.crawling.id), o('Pinholing', false)] })
+    expect(warns(q)).toEqual([])
+  })
+  it('a description that merely carries a card id is no member: the reader cannot see the link', () => {
+    const q = base({ ask: 'Which fault seen during firing does this show?', options: [o('Cracks only', false), o('Flakes lift off', false), o('Bare patches of clay', true, C.crawling.id), o('Small round holes', false)] })
+    expect(warns(q)).toEqual([])
+  })
+  it('"the X card": only the answer comes from that card', () => {
+    const q = base({ ask: 'Which cause does the crawling card give?', options: [o('Dust or oil on the clay', true, C.crawling.id), o('A fast cool', false), o('A coating that shrank more', false), o('Gas escaping the clay', false)] })
+    expect(warns(q).map((f) => f.msg).join()).toMatch(/"crawling" card/)
+  })
+  it('near miss: two options come from the named card', () => {
+    const q = base({ ask: 'Which cause does the crawling card give?', options: [o('Dust or oil on the clay', true, C.crawling.id), o('Bare patches', false, C.crawling.id), o('A fast cool', false), o('Gas escaping the clay', false)] })
+    expect(warns(q)).toEqual([])
+  })
+  it('the question\'s own card as the group is the content tested, not a giveaway', () => {
+    const pkg = potteryPackage()
+    pkg.areas[0].items.find((i) => i.id === C.crawling.id).front = 'Crawling (during firing)'
+    const c = ctxFor(pkg)
+    pkg.areas[0].items.push({ id: 'i9-2-0000aaaa', kind: 'term', front: 'During firing', section: '9.2', back: 'Definition: x\nCategory: 9.2 Faults' })
+    const q = { ...base({ ask: 'Which fault happens during firing?', options: [o('Crazing', false, C.crazing.id), o('Shivering', false, C.shivering.id), o('Crawling', true, C.crawling.id), o('Pinholing', false)] }), item: 'i9-2-0000aaaa', id: 'i9-2-0000aaaa.7' }
+    expect(checkQuestion(q, ctxFor(pkg)).filter((f) => f.check === 'C24')).toEqual([])
+    expect(checkQuestion({ ...q, item: C.crazing.id, id: `${C.crazing.id}.7` }, c).filter((f) => f.check === 'C24')).toHaveLength(1)
+  })
+})
+
 describe('forbidden phrases (invented phrases only)', () => {
   const PHRASE = 'the kiln sighed softly before the dawn firing began'
   it('the whole phrase, any case and punctuation', () => expect(phraseHit('The KILN, sighed softly before the dawn-firing began!', PHRASE)).toBe('the whole phrase'))
