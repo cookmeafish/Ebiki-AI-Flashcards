@@ -36,5 +36,18 @@ Sources: [fact check A](2026-11-25-oversight-2-2-factcheck-A.md), [B](2026-11-25
 - i2-2-fb0ca70e.9 | "within hours" | why and explain: contact the bank at once, recovery most likely when reported within 72 hours.
 - i2-2-7c218a79.3 | "never touched" | explain: "In this case the real brand's own systems are not touched."
 
+## Recheck A ([recheck A](bank-2-2-oversight-recheck-a.md): wrong options were bad practices, absolutes or ruled out by the stem)
+- i2-2-5e68d194.7 | wrong options were bad practices | three wrong options replaced as written (notice clause, MFA, session monitoring). Keys moved to A, C.
+- i2-2-7ed0784b.3 | the ask's timing picked the key | stem, ask, detail and wrong options as written; key text "Assess the vendor's own security controls" (review: "Assess the vendor's security"; lengthened so the key is not far the shortest beside 53 to 56 character options). Key moved to C.
+- i2-2-7ed0784b.5 | wrong options were anti-patterns | the three replacements reworded to the keys' "X of vendor Y" form (assessment of each vendor before onboarding, breach notice clauses in vendor contracts, encryption of vendor remote connections; whys as written), so the two keys are not the only "vendor" noun phrases. Keys moved to C, E.
+- i2-2-65e2fa17.3 | "any seller", "lowest bid" | wrong options replaced; "Buy only the newest model" written "Buy the newest model available" (no absolute in a wrong option). Key moved to D.
+- i2-2-65e2fa17.7 | same decision as .3 and .2 | NOT question as written: neg true, word "NOT", pick 1, level raised 1 to 2 (C8/C15), options, explain and detail as written. Key A.
+- i2-2-ae80dcbc.8 | absolutes picked the keys | ask and wrong options as written; key texts reworded to the warning signs' "A ..." form ("A cloned voice can sound like a real colleague", "A spoofed caller ID can show a trusted number"; whys unchanged), so the keys are not the only short general facts. Keys A, D.
+- i2-2-127e20b6.5 | one-word keys | key texts and whys as written except "Filtering web traffic for malware" (review: "...for malicious content", which made a key the longest option). Keys B, E.
+- i2-2-3508513c.7 | DNS filtering did not reach customers | stem, keys, detail and options as written except "Signing the portal domain's DNS records" without "(DNSSEC)" and its why "Signed records protect the grocer's own DNS answers from forgery; the lookalikes are separate domains." (C14 refused DNSSEC as not a known acronym or card term). Keys A, D.
+- i2-2-27f7e27b.5 | only keys named real sites; absolute why | the two replacements shortened to the keys' noun-phrase form: "Download buttons on real sites", "Support pop-ups on real sites" (whys as written), so "on real sites" is no longer only in the keys. Keys B, D.
+- i2-2-27f7e27b.6 | wrong options ruled out by "no patch yet"; key a term | wrong options as written; key text "Isolating the browser in a sandbox" (review: "Running the browser in a sandbox or isolated session", which was the longest option by 11 characters; why unchanged). Key moved to B.
+- Preview build: no problems; no C24 on these ids. C10 warnings on 7ed0784b.3 ("address"), 65e2fa17.3 ("hospital") and 3508513c.7 ("misspelled") are real decoys (least privilege, a standard model, a certificate) that fail a stated stem detail.
+
 ## Left open
 - The chapter `d2a.md` still says BEC "recovery depends on reporting within hours" and brand impersonation's systems are "never touched": same imprecision as the two questions, not changed here (chapter edits were out of scope).

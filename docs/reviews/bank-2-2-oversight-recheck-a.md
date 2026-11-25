@@ -51,7 +51,7 @@ No question and no stamp was edited; the stamp script was not run.
   cards (scene and decision overlap scan).
 
 ## Totals
-- 13 checked. p1: 13 PASS, 0 FAIL. p3: 4 PASS, 9 FAIL. p4: 10 PASS, 3 FAIL. PASS on all three: 4.
+- 13 checked. p1: 13 PASS, 0 FAIL. p3: 3 PASS, 10 FAIL. p4: 10 PASS, 3 FAIL. PASS on all three: 3 (corrected from 4 PASS, 9 FAIL and 4: the table has 3 p3 PASS).
 - Pattern: the asks no longer name a card, but in 8 questions the wrong options are not from the key's family in a way
   that matters: they are obvious bad practices ("one shared account", "any reseller", "lowest bid"), absolutes
   ("every", "only", "proves") or options the stem's own words rule out ("no patch yet", "once it is live"), so a reader
