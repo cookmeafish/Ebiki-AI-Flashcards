@@ -1,3 +1,30 @@
+# Update 2026-11-25 (latest; read this first)
+- Bank SHIPPED through 2.1: 1341 questions (1.1 120, 1.2 360, 1.3 210, 1.4 464, 2.1 187), every pass + oversight,
+  manifest rev 7 (f1e457f, 1.78.0). The build's C21 check proves every stamp matches current text.
+- Bank 2.2 (33 cards, 330 questions in `dev/careers/sources/security-plus-sy0-701/bank/2-2.json`), state at e608300:
+  p1+p3 pass on 298 (logs `docs/reviews/bank-2-2-review-a.md`, `-review-b.md`), fixes applied (`-fixes-a.md`), p4 on
+  294 + 4 fixed (`-pass4.md` sets A and B), p2b on 7 of 8 BEST. OPEN: (1) the round 2 reviewer
+  (`docs/reviews/bank-2-2-round2.md`, may be partial) was cut off by the usage limit: it re-checks the 33 rewritten
+  questions on p1+p3, decides i2-2-57f77aca.5 (keep the null item at level 1 or raise to level 2), and REWRITES the 5
+  questions independent solvers flagged as having a second defensible answer (i2-2-691ab9ea.3 SVG image vs file,
+  95ceb31a.5 disinformation order, 27f7e27b.9 drive-by grouping, 7ed0784b.4 and 7ed0784b.2 vendor vs supplier; do not
+  ask a question that turns on the vendor/supplier boundary). (2) Then blind solve the changed, p4 on all changed
+  (27f7e27b.6, d05d1d80.6, d05d1d80.8 were just fixed from pass 4 set B), p2b on 691ab9ea.3 and any changed BEST,
+  then send to oversight. Check what is missing with the scratchpad `lacks-all.mjs 2-2` or the build's C21 lines.
+- Sources swept BEFORE writing 2.2 (the lesson from 2.1, where overstated card lines leaked into questions): cards
+  now `d2-cards.r12.json`, chapter `d2a-knowledge.r17.md`; `career.test.js` keeps every corrected line out. Logs:
+  `docs/reviews/2026-11-24-sweep-2-1-sources.md`, `-sweep-2-2-sources.md`, `-sweep-2-2-sources-b.md`. Recurring fault
+  to hunt in every objective: "a state/attacker would never", money as PROOF of an actor, controls that "stop" a
+  vector, "for good", "every client", "anyone".
+- Course island page DONE (1.77.0 to 1.78.4; plan `docs/plans/2026-11-24-course-island-page.md`, judge
+  `docs/reviews/2026-11-24-island-page-judge.md`, re-judge `-rejudge.md`): phone overview 1.98 / 2.37 screens,
+  Continue on the first screen, Back from a step lands on its island (nav `pushUnder`). Open: an app-shell task, a
+  one-row header at phone widths at high zoom (item 4 below).
+- Writer brief for the next objective: copy the 2.2 one (it was in the session scratchpad `b22/WRITER-BRIEF.md`; if
+  lost, rebuild it from this file and the 2.1/2.2 review logs). Order per objective: source sweep, fix sources, two
+  writers, merge, rebind, blind solve halves, p1+p3 reviewers on halves, one fixer, p4 on passing, re-pass changed,
+  p2b on BEST, oversight, ship.
+
 # Update 2026-11-24 (latest; read this first)
 - Bank 1.4: 464 questions, EVERY review pass done (p1, p2, p2b, p3, p4); sent to oversight 2026-11-24 (af79e25).
   Oversight is fact-checking all 464 with 3 agents; do not reword 1.4 until its results. The 20 rebound shipped
