@@ -31,6 +31,8 @@ tested (a definition question; an actor or motive named in plain English).
 - Wrong options: real, plausible, same family as the key, each failing a stated stem detail; parallel in form and length;
   no absolutes in wrong options beside a hedged key; nothing everyday sense alone rules out.
 - An artifact must not print the answer (a status field that says the key): show the evidence, not the verdict.
+- An artifact's `mark` must highlight evidence a knowing reader interprets, never only the line that IS the answer in a
+  "which line" question (found 2026-11-26: a mark on the key's line gave it away to any reader).
 - Exactly one defensible answer (or exactly the select count). No new absolute a source would contradict.
 - Raise `rev` by 1 on each changed question; touch nothing else; keep the file layout
   `'[\n' + qs.map(x => ' ' + JSON.stringify(x)).join(',\n') + '\n]\n'`.

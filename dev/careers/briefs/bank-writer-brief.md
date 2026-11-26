@@ -26,7 +26,9 @@ docs/reviews/2026-11-26-giveaway-calibration.md, the two sweep reports and docs/
 The three strong patterns to avoid: (1) the stem rules out every wrong option (do not confirm each other step or name
 each other actor away); (2) the key restates the stem, or an artifact prints the verdict instead of the evidence;
 (3) only the key is hedged among absolute or absurd decoys. Also: the key alone sharing a distinctive word with the ask
-or stem, or alone differing in form, length or timing. Before handing back, re-read every question as a non-knower.
+or stem, or alone differing in form, length or timing. An artifact shows evidence, never the verdict ("Status:
+revoked"), and its `mark` never highlights only the line that is the answer. Before handing back, re-read every
+question as a non-knower.
 
 ## The rules that matter most
 1. Exactly one defensible answer (exactly N for select-N). Every wrong option fails something stated in the stem.

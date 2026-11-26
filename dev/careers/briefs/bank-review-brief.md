@@ -3,7 +3,8 @@
 **FIRST CHECK ON PASS 3 (oversight, 2026-11-26):** could a reader who knows NO security pick the key from wording or
 option shapes? If yes, FAIL pass 3 with an exact fix. Patterns: the stem rules out every wrong option; the key restates
 the stem (or an artifact prints the verdict); only the key is hedged among absolute or absurd decoys; the key alone
-shares a distinctive word with the ask or stem, or differs in form, length or timing. NOT a tell: a stem detail only a
+shares a distinctive word with the ask or stem, or differs in form, length or timing; an artifact prints the verdict,
+or its `mark` highlights only the answer's line. NOT a tell: a stem detail only a
 knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
 docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
 
