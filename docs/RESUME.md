@@ -1,3 +1,19 @@
+# Update 2026-11-26 (latest; read this first)
+- Bank SHIPPED through 2.2: 1671 questions, manifest rev 8 (c452be7, 1.79.0), every pass + oversight.
+- GIVEAWAY SWEEP (oversight's order): a reader who knows no security must not land on the key. Standard, patterns and
+  calibration: `docs/reviews/2026-11-26-giveaway-calibration.md`; rule B3 "No test-wise tells" in
+  `docs/plans/2026-11-16-exam-format-questions.md`; briefs in `dev/careers/briefs/`. Code checks C24/C25 warn only
+  (they find about 1 in 9 of the hand-found tells; reading is the guard). Process per objective: a SEPARATE reader
+  re-judges each flag on the shipped text (STRONG / WEAK / INHERENT / CLEAN, recorded), writers get only STRONG ids,
+  then every pass, then oversight re-reads and stamps.
+  - 1.3: DONE to oversight. 74 STRONG rewrites pass p1 to p4 (e7b138d); 11 non-strong reverted byte for byte. WAITING:
+    oversight's re-read and stamp of the 74 (the message could not be delivered: the oversight session's socket was
+    gone after a restart; give it these ids via lacks-all 1-3, which lists exactly the 74 missing oversight).
+  - 1.4: re-judge done (97 STRONG of 115, `docs/reviews/2026-11-26-giveaway-rejudge-1-4.md`); two writers rewriting.
+  - Next: 1.1/1.2 (63 flagged) and 2.1 (66 flagged) re-judge; 2.2's 25 code hits (C25 REAL in
+    `docs/reviews/2026-11-26-giveaway-sweep-code.md`); then make C24/C25 fail.
+- Owner paused once (2026-11-26); resumed on the owner's word.
+
 # Update 2026-11-25 (latest; read this first)
 - Bank SHIPPED through 2.1: 1341 questions (1.1 120, 1.2 360, 1.3 210, 1.4 464, 2.1 187), every pass + oversight,
   manifest rev 7 (f1e457f, 1.78.0). The build's C21 check proves every stamp matches current text.
