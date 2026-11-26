@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 7,
+ "rev": 8,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -600,6 +600,144 @@
      "sig": "ldrho4",
      "slots": "d1d1s1s1S1A1S2s1----",
      "short": "Further scenes repeat the fraud or sale decision."
+    }
+   }
+  },
+  "2.2": {
+   "file": "q-2-2.json",
+   "rev": 1,
+   "cards": {
+    "i2-2-04f1fe75": {
+     "sig": "v6vukv",
+     "slots": "d1d1s1s1S1S1s2S1A1S1"
+    },
+    "i2-2-05a2b6bb": {
+     "sig": "k9pfgv",
+     "slots": "d1d1s1s1S1A1S1S1S2s1"
+    },
+    "i2-2-0ea4ef17": {
+     "sig": "5bxqhw",
+     "slots": "d1d1s1A1S1S1s1S1S2S1"
+    },
+    "i2-2-127e20b6": {
+     "sig": "jtv0xg",
+     "slots": "d1d1s1s1S1s2S1A1S1s1"
+    },
+    "i2-2-14b90d03": {
+     "sig": "1n7yuc7",
+     "slots": "d1d1s1s1S1s1S1A1S2s1"
+    },
+    "i2-2-1c5ae044": {
+     "sig": "1mv5cng",
+     "slots": "d1d1s1a1S1S1S2s1S1S1"
+    },
+    "i2-2-27f7e27b": {
+     "sig": "r1q7r2",
+     "slots": "d1d1s1s1s1s2s1A1s1s1"
+    },
+    "i2-2-307fa1c4": {
+     "sig": "3zt44h",
+     "slots": "d1d1s2s1S1S1s1A1S1S1"
+    },
+    "i2-2-3508513c": {
+     "sig": "1cf3kzz",
+     "slots": "d1d1s1S1S1a1S1s2S1s1"
+    },
+    "i2-2-3daafe07": {
+     "sig": "16snb9y",
+     "slots": "d1d1s1s1S1S1S1A1S2S1"
+    },
+    "i2-2-4037b670": {
+     "sig": "zestuf",
+     "slots": "d1d1s1s1S1S1A1S2S1S1"
+    },
+    "i2-2-52b7c44c": {
+     "sig": "1fce2k",
+     "slots": "d1d1S1s1S1S1S1s1A1S2"
+    },
+    "i2-2-56057007": {
+     "sig": "10fnqr6",
+     "slots": "d1d1s1s1S1S1S1A1s2S1"
+    },
+    "i2-2-57f77aca": {
+     "sig": "199ozjl",
+     "slots": "d1d1s1S1a1s2S1S1s2S1"
+    },
+    "i2-2-5e68d194": {
+     "sig": "k40lhw",
+     "slots": "d1d1s1S1s1A1S1s2s1S1"
+    },
+    "i2-2-5e6ce1db": {
+     "sig": "18pke2f",
+     "slots": "d1d1s1S1S1s1S1S1S2s1"
+    },
+    "i2-2-65e2fa17": {
+     "sig": "1tzfyye",
+     "slots": "d1d1s1s1s1A1S1SnS1s1"
+    },
+    "i2-2-691ab9ea": {
+     "sig": "2kk5fu",
+     "slots": "d1d1s1S1S1S1A1s1s1S2"
+    },
+    "i2-2-7c218a79": {
+     "sig": "1cvcvk7",
+     "slots": "d1d1s1s1s1S1S2a1S1S1"
+    },
+    "i2-2-7ed0784b": {
+     "sig": "1sh31z5",
+     "slots": "d1d1s1s1s1s2S1A1s1Sn"
+    },
+    "i2-2-867735a5": {
+     "sig": "7vbfnh",
+     "slots": "d1d1s2s1s1S1s1a1S1S1"
+    },
+    "i2-2-8b31aa6a": {
+     "sig": "98hyku",
+     "slots": "d1d1s1s1S1S1S1A1S2S1"
+    },
+    "i2-2-8b495cdb": {
+     "sig": "1dvhdga",
+     "slots": "d1d1s1s1S1s1a1S2S1s1"
+    },
+    "i2-2-9587385b": {
+     "sig": "16iytzd",
+     "slots": "d1d1S1s1a1s2S1S1S1S1"
+    },
+    "i2-2-95ceb31a": {
+     "sig": "10mqn42",
+     "slots": "d1d1s1s1S1s1S1S1A1s2"
+    },
+    "i2-2-a91a6faa": {
+     "sig": "1lo09v2",
+     "slots": "d1d1s1S1S2A1S1s1s1s1"
+    },
+    "i2-2-ae80dcbc": {
+     "sig": "13aq3zv",
+     "slots": "d1d1s1s1S1S1S1A1s2s1"
+    },
+    "i2-2-c4741f77": {
+     "sig": "14n4274",
+     "slots": "d1d1S2s1s1S1A1S1S1s1"
+    },
+    "i2-2-ca2f801f": {
+     "sig": "z0ka7r",
+     "slots": "d1d1s1S1S1s1A1s1S2s1"
+    },
+    "i2-2-d05d1d80": {
+     "sig": "nl7a2l",
+     "slots": "d1d1s1S1S1a1S2s1S1s1"
+    },
+    "i2-2-de32c64f": {
+     "sig": "49buc0",
+     "slots": "d1d1s1s1S1S1A1s2S1s1"
+    },
+    "i2-2-e2b7ce9e": {
+     "sig": "12cp5sm",
+     "slots": "d1d1s1S1S1s1a1S2s1S1"
+    },
+    "i2-2-fb0ca70e": {
+     "sig": "hosfwi",
+     "slots": "d1d1s1s1S1s1S1A1S2S1"
     }
    }
   }
