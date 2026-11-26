@@ -63,3 +63,69 @@ and the facts the bank-1-4 logs already checked (OWASP, NIST SP 800-132, RFC 528
 Still weak (a reader may narrow to two, not to the key): e020c49f.3 (the dates can still be read), 0efce9eb.6
 (anyone who knows an IP address picks the IP entry), 6739a71b.2 ("open public ledger" names itself), 34d63450.4
 (slower logins follow from "very high"). No second reader has looked at these rewrites yet.
+
+## Writer A half
+
+49 ids, all STRONG in the [re-judge](2026-11-26-giveaway-rejudge-1-4.md); all 49 rewritten, none kept. Each rev raised
+by 1. Edited in a copy, merged into the real file by one script that asserted every old rev and that each id was still
+byte-identical to the start copy. Preview build on the real file: no problems, no C25, C14 or C16 on these ids (C10
+warnings only on deliberate decoys). Facts only from the cards, d1.md 1.4 and what the bank-1-4 logs already checked;
+no absolute those logs removed was put back.
+
+| id | result | tell | what changed |
+|---|---|---|---|
+| i1-4-a61cad69.9 | rewritten | two keys alone shared "Certificate"; off-topic decoys | Decoys certificate of destruction (disposal), token vault, salt values |
+| i1-4-6f2d42bd.9 | rewritten | plainly bad-practice decoys | Stem says why escrow is risky; decoys help desk release after an identity check, longer keys, a second escrow copy |
+| i1-4-e6e8fe7f.6 | rewritten | "both places" restated as at rest and in transit | Every option a pair of measures; key BitLocker plus TLS; decoys FDE plus HTTP, masking plus TLS, salted hashes plus HTTPS |
+| i1-4-e6e8fe7f.8 | rewritten | report printed "none" | Each line names an algorithm (AES-128, 3DES, TLS 1.3, AES-256); ask which should be replaced (3DES) |
+| i1-4-415b3a42.2 | rewritten | "only the field" restated as smallest scope; absolute decoys | Stem gives the threat (querying staff); decoys broadest level, what the server supports, longest key |
+| i1-4-415b3a42.7 | rewritten | "a key belonging only to that reporter" restated | Key "Access to notes can follow who owns them"; decoys real-sounding folder benefits (emailed, swap, file names) |
+| i1-4-75d0df84.2 | rewritten | "every file, the OS included" restated as FDE | Stem: case files in user folders, copies in swap and temp files; decoys partition, user folders, escrow |
+| i1-4-75d0df84.5 | rewritten | "encrypt every sector inside the drive" restated | Need is keys never in memory; options software FDE, OS volume encryption, hardware FDE, an HSM |
+| i1-4-c5a77381.9 | rewritten | shared password and USB stick read as absurd | Decoys one shared EFS certificate, backup copies on a non-NTFS drive |
+| i1-4-6b4f11cb.8 | rewritten | report printed "encryption: on" for the only answer | Running server, intruder signed in as admin; E: "on, mounted"; key: all three drives readable |
+| i1-4-b7ab40d7.3 | rewritten | parenthetical glosses gave the key | Glosses removed from all four options |
+| i1-4-b7ab40d7.5 | rewritten | "range searches no longer work" restated | Symptom: a salary range report stops working; decoys TDE, masking, escrow; key "hard to sort or index" |
+| i1-4-b7ab40d7.7 | rewritten | key the only "key" store; insecure decoys | Every option a key location; decoys a key table, a key file on the server, an HSM the engine decrypts with |
+| i1-4-bc32a6d5.8 | rewritten | capture showed TLS on the other site | TLS line removed; decoys SSL 3.0 and Base64 |
+| i1-4-ebd23241.3 | rewritten | "how to get the key to the other office" restated | Stem: plans to email the key, a colleague objects; key "Distribution of the shared key" |
+| i1-4-ebd23241.4 | rewritten | "every pair" restated | Key "The number of shared keys grows quickly"; decoy a stolen radio exposes everyone |
+| i1-4-ebd23241.6 | rewritten | limiting absolutes vs the only unrestricted key | Options read or forge, one sensor or all, no "only" or "nothing" |
+| i1-4-1cd176a8.2 | rewritten | decoys were more secret methods | Decoys DES as a published standard, the secret method with a longer key, an internally reviewed method |
+| i1-4-1cd176a8.3 | rewritten | "legacy ... still" set up replacement | Stem plain; decoy "Replace DES with RC4" |
+| i1-4-1cd176a8.6 | rewritten | only option that replaced | Decoys move to the vendor's secret algorithm, double the key length |
+| i1-4-17771215.3 | rewritten | "computers keep getting faster" restated; bad-practice decoys | Stem gives only 30 years; decoys a short key rotated monthly, RSA-2048 for AES-256 |
+| i1-4-17771215.6 | rewritten | absurd "only" decoys | Decoys slower servers, a new certificate first, AES-256 weaker than RSA-2048 |
+| i1-4-17771215.7 | rewritten | decoys contradicted common sense | Decoys rotation, escrow, certificate lifetime |
+| i1-4-9c84aaa9.1 | rewritten | only hedged, all-encompassing key | Key "A TPM serves one device, an HSM many"; plain, parallel decoys |
+| i1-4-9c84aaa9.2 | rewritten | "single tool" decoy excluded by the stem | Ask which tools the design combines; options mix KMS, escrow, PKI, HSM and TPM placements |
+| i1-4-2c8a9b3f.9 | rewritten | "random numbers" and "that laptop" echoed | Stem "source of entropy"; decoys are real TPM functions that do not meet the needs (boot measurement, PIN lockout) |
+| i1-4-ca308a3c.8 | rewritten | "generated on device", "exportable: false" printed | Log shows cluster, key class, callers, sign count; ask what the servers receive |
+| i1-4-ca308a3c.9 | rewritten | stem restated both keys | "US government's security certification for such devices"; decoy encrypted traffic to the device |
+| i1-4-bcc5302a.4 | rewritten | decoys were what the service already does | Decoys from other tools (measured boot, certificates, hardware RNG) |
+| i1-4-bcc5302a.6 | rewritten | absurd decoys | Decoys faster encryption, working while the KMS is down, apps rotating keys |
+| i1-4-bcc5302a.8 | rewritten | line 3 printed what it controls | Ask which tool keeps such a record; options TPM, enclave, KMS, CA |
+| i1-4-bcc5302a.9 | rewritten | off-topic decoys | KMS-style decoys: escrow copy, later expiry, fewer services |
+| i1-4-75cb4b03.6 | rewritten | key negated "plain pictures" | Two picture options and two template options |
+| i1-4-75cb4b03.8 | rewritten | "result = match" printed | Line now "reply sent" |
+| i1-4-a5317701.5 | rewritten | decoy "turns the list into ciphertext" | Ask names the exposure; decoys import, file size, code list needed |
+| i1-4-a5317701.6 | rewritten | "hides" echoed; absurd decoys | Stem "embeds it in the pixels"; decoys an integrity check, a second layer of encryption |
+| i1-4-a5317701.7 | rewritten | plan two "with a key" restated | Plan two "runs each number through AES"; key "Decryption cannot turn its values back" |
+| i1-4-7f91bf9e.5 | rewritten | only two-step option | Decoys hash then hide, hide then encrypt the cover file; runner kept |
+| i1-4-27320b93.2 | rewritten | "keeps no digits" restated; masked decoy excluded | That clause removed from the stem |
+| i1-4-27320b93.7 | rewritten | only hedged key | Decoys "duties shift to the provider", "scope stays, audits may ease" |
+| i1-4-27320b93.8 | rewritten | ok and denied read straight into the key | Decoys read the log as decryption (refunds had a key, reports lacked one) |
+| i1-4-27320b93.9 | rewritten | "keeps no part of the original" restated | Clause removed; decoy B is now masking (hides part of a real value) |
+| i1-4-95a8f79d.6 | rewritten | "filtered queries" echoed | "write their own queries"; decoy exports show real salaries |
+| i1-4-95a8f79d.8 | rewritten | "no UNMASK" line printed the verdict | Grants shown as SQL (SELECT to both roles, UNMASK to billing); decoy "full address, as they may query it" |
+| i1-4-6f84eadd.6 | rewritten | "could edit both" restated; key alone differed in form | Stem: write access to the whole drive; decoy "Little, since SHA-256 is outdated" and "unchanged since saved" |
+| i1-4-78ec4275.8 | rewritten | visible repeat read as the key | Decoy "salts stored in plain text" (also visible, not a weakness); salts 8 hex characters |
+| i1-4-4aba3000.2 | rewritten | only two-step option; "only" decoys | Decoys encrypt then hash, encrypt with own private key, sign with the auditor's public key |
+| i1-4-4aba3000.3 | rewritten | everyday "nothing changed" | Ask what would have let the bank reject the copy; key timestamp or nonce |
+| i1-4-4aba3000.7 | rewritten | "key compromise" restated; decoy excluded by the stem | Key "the proof of origin is gone"; decoys trust variants and "the CA itself is compromised" |
+
+Still weak (narrows to two, not to the key): 75d0df84.2 ("full-disk" is the plain word for everything), 17771215.3,
+17771215.6 and 17771215.7 (the key is everyday logic about key length; decoys are now plausible), a5317701.5 (values
+staying readable follows from renaming columns), 415b3a42.2 (broadest vs narrowest). New decisions on the same card:
+e6e8fe7f.8 now tests a legacy algorithm (3DES), 6b4f11cb.8 a mounted volume, ca308a3c.8 what callers receive,
+bcc5302a.8 which tool keeps the record, 4aba3000.3 what stops a replay. No second reader has looked at these rewrites.
