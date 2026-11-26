@@ -11,6 +11,13 @@ examples). You rewrite questions that a reader who knows NO security can answer 
   to `-d.md` (four rounds on 2.2 giveaways).
 - Shape and style: `docs/plans/2026-11-16-exam-format-questions.md` D2.1, B3, B4 and the style guide.
 
+## Step 0 (added 2026-11-26 after the 1.3 batch): you only get STRONG ids
+The re-judge is a SEPARATE step by a separate reader who sees only the shipped text, recorded per id as STRONG, WEAK,
+INHERENT or CLEAN with a reason (`docs/reviews/2026-11-26-giveaway-rejudge-<obj>.md`). Writers receive only the STRONG
+ids. In the 1.3 batch both writers rewrote all 85 flags, including ones they themselves judged narrowable to two;
+rewriting a non-giveaway adds churn and the risk of a new error for no gain. If you still think one of your ids is not
+a strong tell, say so and leave it unchanged.
+
 ## Step 1: re-judge each id (do not skip)
 Rewrite ONLY if a non-knower would land on the key alone: the stem excludes or names away every wrong option; the stem
 or artifact prints or paraphrases the key; the decoys are all absolutes, plainly absurd or plainly bad practice; the key
