@@ -1,0 +1,51 @@
+# Review brief: bank 1.4, passes 1 and 3 (no edits)
+
+**FIRST CHECK ON PASS 3 (oversight, 2026-11-26):** could a reader who knows NO security pick the key from wording or
+option shapes? If yes, FAIL pass 3 with an exact fix. Patterns: the stem rules out every wrong option; the key restates
+the stem (or an artifact prints the verdict); only the key is hedged among absolute or absurd decoys; the key alone
+shares a distinctive word with the ask or stem, or differs in form, length or timing. NOT a tell: a stem detail only a
+knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
+docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
+
+You review pre-made Security+ exam questions in `dev/careers/sources/security-plus-sy0-701/bank/1-4.json`
+(repo /data/projects/Ebiki-AI-Flashcards, rules in CLAUDE.md). You did not write them. Do NOT edit the bank or the
+stamps and do not run bank-stamp.mjs: you list verdicts and exact fixes; one writer applies them later.
+
+## Read first
+- `docs/plans/2026-11-16-exam-format-questions.md`: D2.1 (shape), Phase B B3 and B4 (from about line 1537), the style
+  guide (from about line 1609).
+- The writer brief the questions were made from: `/tmp/claude-1000/-data-projects-Ebiki-AI-Flashcards/2d7bf460-8086-4e63-a8c3-d3b69b98ae0f/scratchpad/b14/WRITER-BRIEF.md`.
+- How earlier reviews were done and what they caught: `docs/reviews/bank-1-2-pass1-a.md`, `bank-1-2-pass3-a.md`,
+  `bank-1-3-review-a.md`, `bank-1-3-round4.md`, `bank-1-3-round5.md`.
+- Facts: the course cards (`public/careers/security-plus-sy0-701.json`, items `i1-4-*` and any item an option names),
+  the chapter `public/careers/security-plus-sy0-701/knowledge/d1.md` section 1.4, and primary sources you actually
+  read this session (NIST SP 800-57, 800-111, 800-175B, 800-38A/D, 800-63B, FIPS 140-3, RFC 5280, 6960, 8446, CSRC
+  glossary, CA/Browser Forum Baseline Requirements, OWASP cheat sheets, vendor docs for TPM/EFS/TDE/enclaves).
+
+## Pass 1 (accuracy, CONTESTED)
+Every fact in the key, every why line, the explain and the edge. CONTESTED = any reputable source places the concept
+differently from the key (a distractor that ALSO fairly describes the scene) = FAIL. An absolute ("always", "never",
+"only") a source contradicts = FAIL. Name the source and section for each FAIL.
+
+## Pass 3 (clarity, objectivity, format)
+Exactly one defensible answer (N for select-N); every scenario names a role and the stem says the same role/organization
+throughout; wrong options are real neighboring terms with the right card id in `item`; a partly true option's why names
+what it misses; BEST only with a partly true option, a runner and an edge; no scene or decision reused from another
+question in bank/1-1.json, 1-2.json, 1-3.json or elsewhere in 1-4.json; no length or form tell; at most 2 plain
+definitions per card; no dashes; plain words. (Stored option ORDER does not matter: the app deals positions per quiz.)
+
+## Flags from the blind solvers (must get a verdict and, if failing, a fix)
+- i1-4-79e80afb.6 (BEST): a second solver picked Full-disk encryption over the key Database encryption ("backups are
+  shipped", "all of the data"). Recorded as a miss: it MUST be rewritten (stem detail that settles it).
+- i1-4-6739a71b.5 (BEST): Blockchain vs Open public ledger, "two could fit". Rewrite or replace the runner.
+- i1-4-a5317701.7: tokenization plan comparison; option A true of both plans, the word "only" ambiguous.
+- i1-4-82dc7dfc.7: rests on the 2024 CA/Browser Forum change (CRLs required, OCSP optional for public TLS). Verify
+  against the Baseline Requirements and make the stem not depend on recall of a date if it can.
+- i1-4-f292beae.7: what a client does when the OCSP responder is unreachable (CRL fallback vs soft-fail). Must have
+  one defensible answer.
+- i1-4-9c84aaa9.6: the stem names "a parking payment company" then asks what "the processor" should do.
+
+## Output
+A log `docs/reviews/bank-1-4-review-<your letter>.md`: totals, then one row per question: id | p1 | p3 | problem |
+exact fix text (new stem/ask/option/why/explain/edge words). Return: the PASS-both ids (exact list), and every FAIL with
+its fix. No em dashes.

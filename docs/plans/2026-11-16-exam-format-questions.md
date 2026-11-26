@@ -1568,6 +1568,14 @@ at development time by agents (no owner API credits, works offline). Expect seve
 - No "usually / often" judgment call as the deciding point.
 - Answerable from the card plus its chapter, nothing outside the course.
 - The deciding detail is plain enough that a learner who knows the card answers comfortably. No tricks.
+- **No test-wise tells (oversight, 2026-11-26): a reader who knows NO security must not land on the key.** The three
+  strong patterns, found in about a fifth of the first 1341 shipped questions and confirmed by a blind second reader
+  (`docs/reviews/2026-11-26-giveaway-calibration.md`): (1) the stem rules out every wrong option (it confirms each
+  other step, or names each other actor or motive away); (2) the key restates the stem, or an artifact prints the
+  verdict instead of the evidence ("Status: revoked"); (3) only the key is hedged among absolute or absurd decoys.
+  Also a tell: the key alone shares a distinctive word with the ask or stem, or alone differs in form, length or
+  timing. NOT a tell: a stem detail only a knowing reader maps to the key (required by the line above), or a key that
+  is simply the plain meaning of the term or everyday object being tested. The build's C24 warns on what code can see.
 
 ### B4. Four passes, each by an agent that did not write (or earlier review) the question
 1. Accuracy: every fact against the card, the chapter and a primary source. Fix or drop, reason logged.
@@ -1575,6 +1583,8 @@ at development time by agents (no owner API credits, works offline). Expect seve
    questions get TWO separate solvers; both must pick the key for the same deciding detail. Agreement rate recorded
    (MOST/BEST separately).
 3. Clarity, objectivity and format against the style guide and B3, plus the length and position tells across the 10.
+   First question for every item: could a reader who knows no security pick the key from wording or option shapes?
+   If yes, it fails pass 3 (B3, "No test-wise tells"), whatever else is right.
 4. Fact check of every key and every why line against a primary source (every question, not a sample).
 CONTESTED (oversight, 2026-11-17; passes 1 and 4): if any reputable source (the exam objectives, NIST, a major vendor
 or course text) places the concept differently from the key, the question is rewritten to an uncontested example or
@@ -1653,6 +1663,11 @@ Never copy one, never paraphrase one, never put the reference text into a prompt
   why the acronym section matters).
 - **"BEST" questions** may have more than one partly true option; the explanation says why the chosen one is better
   for this exact scenario.
+- **The wording never gives the key away** (added 2026-11-26; B3 "No test-wise tells"). A reader who knows no security
+  must not land on the key: the stem does not tick off every other option, the key does not reword the stem, an
+  artifact shows evidence rather than the verdict, the decoys are plausible good practice or real neighboring terms
+  (never absolutes or absurd beside a hedged key), and the key matches the others in form, length, hedging and time
+  frame.
 
 ## 4. Task items (performance style), for bosses and the mock exam
 Kinds seen (build only the ones the app can show well; the rest go to a later step):
