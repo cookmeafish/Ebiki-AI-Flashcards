@@ -1,5 +1,5 @@
 // THE DETERMINISTIC CHECKS of an exam question (pure, tested; docs/plans/2026-11-16-exam-format-questions.md D3.2):
-// C1 to C24 as written there (C24 warns only), shared by the bank build (dev/careers/build-bank.mjs) and, later, the live writer, so
+// C1 to C25 as written there (C24 and C25 warn only), shared by the bank build (dev/careers/build-bank.mjs) and, later, the live writer, so
 // the two can never disagree. Checks code cannot do (grammar parallelism, one family of terms, renamed copies, the
 // partly flags being right, a plain deciding detail) are the reviewer's pass 3 checklist, never pretended here.
 //
@@ -83,7 +83,7 @@ export function courseIndex(pkg) {
     }
   }
   const { familyOf, familyKeys } = courseFamilies(pkg, acronyms)
-  return { items, acronyms, expansionOf, frontTokens, cardByName, familyOf, familyKeys }
+  return { items, acronyms, expansionOf, frontTokens, cardByName, familyOf, familyKeys, listGroups: courseListGroups(pkg), acronymGloss: courseAcronymGloss(pkg, acronyms) }
 }
 
 // ── C24 families: the groups a card belongs to, read from the PACKAGE (never a hand list) ──
@@ -154,6 +154,44 @@ function courseFamilies(pkg, acronyms) {
   }
   return { familyOf, familyKeys }
 }
+// C24 list groups: a card back that counts out a group, "Six actor types: nation-state, unskilled attacker, ...", gives
+// the group (a label of 2 or 3 plain words, "actor type") and its members (each list entry, folded and singular).
+const NUMBER_WORDS = 'two|three|four|five|six|seven|eight|nine|ten|eleven|twelve'
+const LIST_LABEL_SKIP = new Set(['listed', 'lists', 'list', 'common'])
+function courseListGroups(pkg) {
+  const out = []
+  const re = new RegExp(`\\b(?:${NUMBER_WORDS}|\\d+) ([A-Za-z][A-Za-z -]{2,40}?): ([^.;\\n]+)`, 'gi')
+  for (const a of pkg?.areas || []) for (const it of a.items || []) { // briefings count: they name an objective's groups
+    for (const m of String(it.back || '').matchAll(re)) {
+      const words = singFold(m[1]).split(' ').filter((w) => !LIST_LABEL_SKIP.has(w))
+      if (words.length < 2 || words.length > 3 || words.some((w) => LINK_WORDS.has(w) || STOP_WORDS.has(w) || SMALL_STOP.has(w))) continue
+      const members = m[2].split(/,|\band\b|\bor\b/).map((x) => singFold(x)).filter((x) => x && x.split(' ').length <= 4)
+      if (members.length >= 3) out.push({ key: words.join(' '), members, card: it.id })
+    }
+  }
+  return out
+}
+// C24 acronym glosses: the plain words the package uses for an acronym. Its expansions, and the first sentence of the
+// Definition of every card whose front holds the acronym ("URL scanning checks the web address a user requests ...").
+function courseAcronymGloss(pkg, acronyms) {
+  const gloss = new Map()
+  const add = (acr, text) => gloss.set(acr, `${gloss.get(acr) || ' '}${stemFold(text)} `)
+  for (const [acr, exps] of acronyms) for (const e of exps) add(acr, e)
+  for (const a of pkg?.areas || []) for (const it of a.items || []) {
+    if (it.kind === 'brief') continue
+    const def = String(it.back || '').match(/^Definition:\s*([^\n]*)$/m)?.[1] || ''
+    const first = sentences(def)[0] || ''
+    for (const tok of String(it.front || '').match(/\b[A-Z][A-Z0-9]{1,5}\b/g) || []) if (acronyms.has(tok)) add(tok, first)
+  }
+  return gloss
+}
+// Short words (under 5 letters) that never count as distinctive (C24 glosses, C25 shared words).
+export const SMALL_STOP = new Set(`a an the and or of to in on for by with at as is are was were be been has had have its it this that
+than then them they she her his him who why how what when one all any can may not but use used uses each only more most also
+into onto over upon just some very much many such our out off own per via set get new old two four five ten yes from like
+does did done make made take sees seen same must will well good real true sure once
+`.split(/\s+/).filter(Boolean))
+
 // The cards a "the X card" phrase names: cards whose name (front without notes, singular) holds X as whole words,
 // those of the question's own objective first.
 function cardsNamed(x, ctx, obj) {
@@ -163,6 +201,11 @@ function cardsNamed(x, ctx, obj) {
   for (const [id, it] of ctx.items) {
     if (it.kind === 'brief') continue
     if (hasPhrase(singFold(String(it.front || '').replace(/\([^)]*\)/g, ' ')), want)) hits.push(id)
+  }
+  // An acronym names the card it abbreviates ("the MSP card" is "Managed service providers (MSPs)").
+  if (!hits.length && /^[A-Z][A-Z0-9]{1,5}s?$/.test(x.trim())) {
+    const acr = x.trim().replace(/s$/, '')
+    for (const [id, it] of ctx.items) if (it.kind !== 'brief' && new RegExp(`\\(${escRe(acr)}s?\\)`).test(String(it.front || ''))) hits.push(id)
   }
   const own = hits.filter((id) => ctx.items.get(id).section === obj)
   return own.length ? own : hits
@@ -185,15 +228,19 @@ export function askGiveaway(q, ctx) {
   const keys = new Set(q.options.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0))
   const onlyKeys = (members) => members.size > 0 && members.size === keys.size && [...members].every((i) => keys.has(i)) && q.options.length - members.size >= 2
   const hits = []
-  // (a) "the X card": only the answer comes from that card.
-  for (const m of ask.matchAll(/\bthe ((?:[\p{L}\p{N}][\p{L}\p{N}'/-]* ){1,4})card\b/giu)) {
+  // (a) "the X card" in the ask or the stem ("She must follow the supplier card"): only the answer comes from that card.
+  const seenCards = new Set()
+  // A lookahead, so "the control the MSP card" also tries "the MSP card".
+  for (const m of `${ask}\n${shownText(q)}`.matchAll(/\bthe (?=((?:[\p{L}\p{N}][\p{L}\p{N}'/-]* ){1,4})card\b)/giu)) {
     const x = m[1].trim()
+    if (seenCards.has(singFold(x))) continue
+    seenCards.add(singFold(x))
     const cards = new Set(cardsNamed(x, ctx, q.obj))
     if (!cards.size) continue
     const xf = singFold(x)
     // Here the option's card id counts too: the ask sends the reader to that card's content.
     const members = new Set(q.options.map((o, i) => (cards.has(o.item) || cards.has(optionCard(o, ctx)) || hasPhrase(singFold(o.t), xf) ? i : -1)).filter((i) => i >= 0))
-    if (onlyKeys(members)) hits.push(`the ask names the "${x}" card and only the answer comes from it`)
+    if (onlyKeys(members)) hits.push(`the ${m.index < ask.length ? 'ask' : 'stem'} names the "${x}" card and only the answer comes from it`)
   }
   // (b) a family the course defines ("supply chain path", "social engineering technique"): only the answer is in it.
   // The longest key the ask holds wins (a shorter key inside it is the same mention).
@@ -211,8 +258,181 @@ export function askGiveaway(q, ctx) {
     }).filter((i) => i >= 0))
     if (onlyKeys(members)) hits.push(`the ask names the group "${k}" and only the answer belongs to it`)
   }
+  // (c) a group a card back counts out ("Six actor types: nation-state, ..."), named in the ask.
+  for (const g of ctx.listGroups || []) {
+    if (!askF.includes(` ${g.key} `) || used.some((u) => ` ${u} `.includes(` ${g.key} `))) continue
+    const members = new Set(q.options.map((o, i) => (g.members.some((m) => hasPhrase(singFold(o.t), m)) ? i : -1)).filter((i) => i >= 0))
+    if (onlyKeys(members)) hits.push(`the ask names the group "${g.key}" (a card's list) and only the answer belongs to it`)
+  }
+  // (d) the ask describes the answer in the plain words the package uses for an acronym in it ("one tied to web
+  // addresses" when only the answer holds URL, glossed "the web address" on its card): two content words in a row
+  // that no option's own text holds, found only in the answers' glosses.
+  if (ctx.acronymGloss) {
+    const glossOf = (o) => (o.t.match(/\b[A-Z][A-Z0-9]{1,5}\b/g) || []).map((a) => ctx.acronymGloss.get(a) || '').join(' ')
+    const glosses = q.options.map(glossOf)
+    const optF = q.options.map((o) => ` ${stemFold(o.t)} `)
+    const w = stemFold(ask).split(' ').filter(Boolean)
+    // Words the tested card itself uses are its content (a definition question restates the definition), never a tell.
+    const ownCard = ctx.items.get(q.item)
+    const keyCards = q.options.filter((o) => o.ok && o.item).map((o) => ctx.items.get(o.item))
+    const ownText = ` ${[ownCard, ...keyCards].filter(Boolean).map((c) => stemFold(`${c.front}\n${c.back}`)).join(' ')} `
+    const seen = new Set()
+    for (let i = 0; i + 1 < w.length; i++) {
+      const pair = [w[i], w[i + 1]]
+      if (pair.some((x) => x.length < 3 || LINK_WORDS.has(x) || SMALL_STOP.has(x) || STOP_WORDS.has(x))) continue
+      const b = pair.join(' ')
+      if (seen.has(b) || optF.some((t) => t.includes(` ${b} `)) || ownText.includes(` ${b} `)) continue
+      seen.add(b)
+      const members = new Set(glosses.map((g, j) => (g.includes(` ${b} `) ? j : -1)).filter((j) => j >= 0))
+      if (onlyKeys(members)) hits.push(`the ask's "${b}" is how the package glosses an acronym only the answer holds`)
+    }
+  }
   return hits
 }
+// ── C25 test-wise tells (WARN; docs/reviews/2026-11-26-giveaway-sweep-code.md) ──
+// A reader who knows NO security can pick the key from how the options are written. A stem detail only a knowing reader
+// maps to the key is the required deciding detail, never a tell; these look only at plain wording and form.
+export const C25 = {
+  shortShare: 0.6, // every key under this share of the shortest wrong option ...
+  shortGap: 10, // ... and at least this many characters shorter
+  longShare: 1.5, // pick 2+: every key over this share of the longest wrong option (pick 1 is C11)
+  longGap: 15,
+  sharedMin: 3, // a lead word or ending shared by at least this many options
+  overlapMin: 1, // (b2) the answer echoes at least this many stem/ask words, more than any wrong option ...
+  overlapShare: 0.25, // ... at least this share of its own distinctive words ...
+  overlapWrongShare: 0.34, // ... while no wrong option echoes more than this share of its own (tuned on the 1.1 to 2.1 hand sweeps)
+  absMin: 2, // (d) wrong options with an absolute beside a hedged answer
+}
+// "can" and "could" mostly state what something is able to do ("users can reach data"), so they count as a hedge only
+// beside absolutes (d), never for "the only hedged option".
+export const HEDGE_WORDS = new Set(['may', 'might', 'usually', 'often', 'typically', 'sometimes', 'generally', 'likely', 'mostly', 'some', 'most', 'partly', 'rarely', 'seldom', 'tends'])
+const SOFT_HEDGES = new Set([...HEDGE_WORDS, 'can', 'could'])
+export const ABSOLUTE_WORDS = new Set(['always', 'never', 'only', 'every', 'any', 'all', 'none', 'must', 'entirely', 'completely', 'guarantees', 'guaranteed'])
+const KEY_ABSOLUTES = new Set([...ABSOLUTE_WORDS, 'no', 'nothing', 'nobody', 'nowhere', 'cannot', 'anyone', 'everyone', 'anything', 'everything'])
+// Words so common in this course's stems that sharing one tells nothing (C25 b).
+export const C25_GENERIC = new Set(['security', 'system', 'change', 'control', 'company', 'staff', 'service', 'firm'])
+const TIME_EARLY = /\b(before|first|prior|beforehand|upfront|in advance|on (arrival|receipt|delivery)|at (receipt|purchase|setup|arrival|delivery|onboarding)|onboarding)\b/
+const TIME_LATE = /\b(after|afterward|afterwards|once|later|then|at renewal|at the end|from then on)\b/
+// A word's stem for near forms ("signs in" / "sign-in", "servers" / "server", "patched" / "patching").
+export const stemWord = (w) => {
+  if (/(ss|x|ch|sh|z)es$/.test(w) && w.length >= 6) return w.slice(0, -2) // "addresses" / "address"
+  for (const [suf, rep] of [['ies', 'y'], ['ings', ''], ['ing', ''], ['ed', ''], ['s', '']]) {
+    if (suf === 's' && /(ss|us|is)$/.test(w)) break
+    if (w.length - suf.length >= 4 && w.endsWith(suf)) return w.slice(0, -suf.length) + rep
+  }
+  return w
+}
+const stemFold = (x) => tokens(x).map(stemWord).join(' ')
+// Near forms: the same stem, or a negating prefix ("unsupported" / "support"). Other compounds are different words
+// ("recover" / "cover", "workplace" / "place", "breach" / "reach").
+const nearWord = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && [a, b].some((x, i) => /^(un|non|in)/.test(x) && x.replace(/^(un|non|in)/, '') === [a, b][1 - i]))
+// The distinctive words of a text, as stems: acronyms (2+ capitals) and words of 4+ letters that are not stop words.
+function distinctive(text) {
+  const out = new Set()
+  for (const a of String(text).match(/\b[A-Z][A-Z0-9]{1,5}(?=s?\b)/g) || []) if (!PLAIN_CAPS.has(a)) out.add(a.toLowerCase())
+  for (const w of tokens(text)) if (w.length >= 4 && /^\p{L}+$/u.test(w) && !STOP_WORDS.has(w) && !SMALL_STOP.has(w) && !LINK_WORDS.has(w) && !/^(card|cards)$/.test(w)) out.add(stemWord(w))
+  return out
+}
+const hits = (set, other) => [...set].filter((s) => [...other].some((t) => nearWord(s, t)))
+// The stem, artifact and ask words each option echoes (distinctive stems, near forms), as sets per option. The words
+// of the tested card's own name are left out: "Which describes security lighting?" answered by "Light that ..." is
+// the plain meaning of the term under test, never a slip (the 1.1 to 2.1 hand sweeps rejected every such case).
+export function echoProfile(q, ctx = null) {
+  const own = distinctive(String(ctx?.items?.get(q.item)?.front || '').replace(/\([^)]*\)/g, ' '))
+  const shown = new Set([...distinctive(`${shownText(q)}\n${q.ask}`)].filter((s) => !C25_GENERIC.has(s) && ![...own].some((w) => nearWord(w, s))))
+  return { shown, matched: q.options.map((o) => new Set(hits(shown, distinctive(o.t)))) }
+}
+export function formTells(q, ctx = null) {
+  const out = []
+  const opts = q.options
+  const keys = opts.filter((o) => o.ok)
+  const wrong = opts.filter((o) => !o.ok)
+  if (!keys.length || wrong.length < 2) return out
+  const isKey = (i) => opts[i].ok
+  const quote = (xs) => xs.map((o) => `"${o.t}"`).join(' and ')
+
+  // (b) the key alone shares a distinctive word (near forms and acronyms too) with the stem or ask.
+  // A shared 4-letter word ("data", "list", "step") is too plain to point anywhere alone; it counts only beside another.
+  const shownRaw = `${shownText(q)}\n${q.ask}`
+  const acrs = new Set((shownRaw.match(/\b[A-Z][A-Z0-9]{1,5}(?=s?\b)/g) || []).map((a) => a.toLowerCase()))
+  const strong = (s) => s.length >= 5 || acrs.has(s)
+  const { shown, matched } = echoProfile(q, ctx)
+  const uniq = matched.map((m, i) => [...m].filter((s) => !matched.some((n, j) => j !== i && n.has(s))))
+  if (keys.length === 1) {
+    const k = opts.indexOf(keys[0])
+    const kU = uniq[k]
+    const wMax = Math.max(...uniq.map((u, i) => (i === k ? 0 : u.length)))
+    // A word C10 already reports (an exact 5+ letter stem word in the key alone) is not repeated here.
+    const c10 = new Set([...contentWords(`${shownText(q)}\n${q.ask}`)].filter((w) => tokens(keys[0].t).includes(w) && !opts.some((o) => !o.ok && tokens(o.t).includes(w))).map(stemWord))
+    const fresh = kU.filter((s) => !c10.has(s))
+    if (fresh.length && (kU.length >= 2 ? kU.length > wMax : wMax === 0 && strong(kU[0]))) out.push(`the answer alone shares ${kU.map((s) => `"${s}"`).join(', ')} with the stem or ask`)
+  } else {
+    const common = [...matched[opts.indexOf(keys[0])]].filter((s) => keys.every((o) => matched[opts.indexOf(o)].has(s)) && !wrong.some((o) => matched[opts.indexOf(o)].has(s)))
+    if (common.some(strong)) out.push(`only the answers share ${common.map((s) => `"${s}"`).join(', ')} with the stem or ask`)
+  }
+  // (b2) overlap ratio: the answer echoes the stem, artifact and ask far more than any wrong option does (a stem that
+  // restates the key in its own words), even when no single word is the answer's alone.
+  // Measured as a SHARE of each option's own distinctive words, so a long wrong option is not favoured.
+  if (!out.length) {
+    const share = (o) => { const i = opts.indexOf(o); return matched[i].size / Math.max(distinctive(o.t).size, 1) }
+    const wMaxO = Math.max(...wrong.map((o) => matched[opts.indexOf(o)].size))
+    const wShare = Math.max(...wrong.map(share))
+    const kO = keys.map((o) => matched[opts.indexOf(o)].size)
+    if (keys.every((o, j) => kO[j] >= C25.overlapMin && kO[j] > wMaxO && share(o) >= C25.overlapShare) && wShare <= C25.overlapWrongShare) {
+      out.push(`${quote(keys)} echo${keys.length === 1 ? 'es' : ''} the stem or ask (${keys.map((o) => `${Math.round(share(o) * 100)}%`).join(', ')} of its words), no wrong option over ${Math.round(wShare * 100)}%`)
+    }
+  }
+
+  // (c) form. Length: every key far shorter than every wrong option (or, select 2+, far longer).
+  const len = (o) => o.t.trim().length
+  const wMin = Math.min(...wrong.map(len))
+  const wMaxL = Math.max(...wrong.map(len))
+  // Not for an acronym or code answer ("OCSP", "802.1X": short by nature) or a list of terms (every option 3 words or
+  // fewer): a guesser does not pick a term for being short.
+  const codeLike = (o) => /^[A-Z0-9][A-Z0-9.\-/]*s?$/.test(o.t.trim())
+  const termList = opts.every((o) => tokens(o.t).length <= 3)
+  // Select 2+ only: one short term among phrases is the bare-term rule below; on its own, a single short answer
+  // ("Key escrow" among longer names) was a false alarm every time in the 1.1 to 2.2 sweep.
+  if (keys.length > 1 && !termList && keys.every((o) => !codeLike(o) && len(o) < C25.shortShare * wMin && wMin - len(o) >= C25.shortGap)) out.push(`${quote(keys)} far shorter than every wrong option (${keys.map(len).join(', ')} characters, wrong ${wMin} to ${wMaxL})`)
+  if (keys.length > 1 && keys.every((o) => len(o) > C25.longShare * wMaxL && len(o) - wMaxL >= C25.longGap)) out.push(`${quote(keys)} far longer than every wrong option (${keys.map(len).join(', ')} characters, wrong ${wMin} to ${wMaxL})`)
+  // A bare term (1 or 2 words) among phrases of 5+ words, or a phrase among bare terms.
+  const nw = (o) => tokens(o.t).length
+  if (keys.every((o) => nw(o) <= 2 && !codeLike(o)) && wrong.every((o) => nw(o) >= 5)) out.push(`${quote(keys)} a bare term among longer phrases`)
+  if (keys.every((o) => nw(o) >= 5) && wrong.every((o) => nw(o) <= 2)) out.push(`${quote(keys)} a phrase among bare terms`)
+  // A lead word or an ending all the others share and only the answers lack ("... on real sites"). Select 2+: every
+  // answer lacks it (one odd answer of two gives nothing away). A shared WORD anywhere was tried and dropped: about
+  // half its hits in the sweep were false alarms (three options naming "certificate" or "decoy" is how a family of
+  // decoys reads, not a pointer to the fourth).
+  // An ENDING is the exception: one answer of two alone without the ending every other option carries still stands out
+  // (a reviewer's "... on real sites" case).
+  const lacking = (has, partial = false) => {
+    const holders = opts.map((o, i) => (has(o) ? i : -1)).filter((i) => i >= 0)
+    const miss = opts.map((_, i) => i).filter((i) => !holders.includes(i))
+    return holders.length >= C25.sharedMin && miss.length && (partial || miss.length === keys.length) && miss.every(isKey) ? miss : null
+  }
+  const folded = opts.map((o) => tokens(o.t))
+  const report = new Set()
+  const tell = (what, miss) => { const k = miss.join(); if (!report.has(k)) { report.add(k); out.push(`${quote(miss.map((i) => opts[i]))} alone lack${miss.length === 1 ? 's' : ''} ${what} that the others share`) } }
+  const ends = new Set(folded.filter((t) => t.length >= 3).map((t) => t.slice(-2).join(' ')))
+  for (const e of ends) { const miss = lacking((o) => tokens(o.t).slice(-2).join(' ') === e, true); if (miss)tell(`the ending "${e}"`, miss) }
+  const leads = new Set(folded.map((t) => t[0]).filter((w) => w && w.length >= 3 && !LINK_WORDS.has(w) && (ABSOLUTE_WORDS.has(w) || !(STOP_WORDS.has(w) || SMALL_STOP.has(w)))))
+  for (const l of leads) { const miss = lacking((o) => tokens(o.t)[0] === l); if (miss) tell(`the lead word "${l}"`, miss) }
+  // Hedges and absolutes.
+  const has = (o, set) => tokens(o.t).some((w) => set.has(w))
+  if (keys.every((o) => has(o, HEDGE_WORDS)) && !wrong.some((o) => has(o, HEDGE_WORDS))) out.push(`${quote(keys)} the only hedged option${keys.length > 1 ? 's' : ''}`)
+  // Timing: the answers alone in one time frame, two or more wrong options all in the other.
+  const frame = (o) => { const f = fold(o.t); const e = TIME_EARLY.test(f); const l = TIME_LATE.test(f); return e === l ? null : e ? 'early' : 'late' }
+  const kf = keys.map(frame)
+  const wf = wrong.map(frame).filter(Boolean)
+  if (kf[0] && kf.every((f) => f === kf[0]) && wf.length >= 2 && wf.every((f) => f !== kf[0])) out.push(`${quote(keys)} alone ${kf[0] === 'early' ? 'set before or on receipt' : 'set afterwards'}, every timed wrong option the other way`)
+
+  // (d) absolutes among the wrong options beside a hedged or plain answer.
+  const abs = wrong.filter((o) => has(o, ABSOLUTE_WORDS))
+  // An answer that is itself absolute ("No key can turn it back", "Nothing, since ...") is no hedged answer.
+  if (abs.length >= C25.absMin && !keys.some((o) => has(o, KEY_ABSOLUTES)) && keys.some((o) => has(o, SOFT_HEDGES))) out.push(`wrong options ${quote(abs)} are absolutes beside a hedged answer`)
+  return out
+}
+
 // "File integrity monitoring (FIM)" and "file integrity monitoring" are one card name.
 export const cardName = (front) => fold(String(front || '').replace(/\([^)]*\)/g, ' ')).replace(/\s+/g, ' ').trim()
 // Every name a card goes by: the whole front, and each "/" part ("Allow lists/deny lists" is also "deny list"), singular.
@@ -398,6 +618,8 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
   // C24 the ask names the answer's card or group (warn for now; judged in pass 3): "Which control from the X card"
   // or "Which <family> did it use" where only the answer belongs to X or to that family gives the answer away.
   for (const why of askGiveaway(q, ctx)) out.push(F('C24', id, `${why} (the ask gives the answer away)`, 'warn'))
+  // C25 test-wise tells: the answer picked from plain wording or form, no security knowledge needed (warn; pass 3 judges).
+  for (const why of formTells(q, ctx)) out.push(F('C25', id, `${why} (a test-wise tell)`, 'warn'))
 
   // C23 article
   if (/\b(a|an)\?/.test(q.ask) || /\b(a|an) _+/.test(q.ask)) {

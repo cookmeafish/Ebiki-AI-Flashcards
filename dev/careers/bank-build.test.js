@@ -102,7 +102,15 @@ describe('the shipping gate (C21)', () => {
   it('a preview lists every question, clean ones too, with their stamps', () => {
     const r = buildBank({ ...fixture(), preview: true })
     expect(r.preview.questions).toHaveLength(12)
-    expect(r.preview.questions.every((x) => x.findings.length === 0 && Object.values(x.stamps).every((s) => s === 'ok'))).toBe(true)
+    // Two invented questions carry real test-wise tells that C25 (added later) warns about: the log says the grid is
+    // "bent" and so does the key; two wrong options say "all season" and "only" beside the key's "can". Warnings only.
+    const KNOWN_C25 = ['i7-1-a1c3e5f7.5', 'i7-1-b2d4f6a8.4']
+    expect(r.preview.questions.every((x) => Object.values(x.stamps).every((s) => s === 'ok'))).toBe(true)
+    for (const x of r.preview.questions) {
+      const f = x.findings.map((y) => (typeof y === 'string' ? y : `${y.check} ${y.level}`))
+      if (KNOWN_C25.includes(x.q.id)) expect(f.length && f.every((s) => /C25/.test(s))).toBeTruthy()
+      else expect(f).toEqual([])
+    }
     expect(r.preview.questions[0].front).toBe('Queen excluder')
   })
   it('a preview needs no stamps and reports each pass', () => {

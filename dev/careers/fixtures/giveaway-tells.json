@@ -1,0 +1,1504 @@
+{
+ "note": "Objective 2.2 questions in OLD forms from git (each with the tell reviewers found) and their CURRENT fixed forms, kept only as test input for C24 and C25 (dev/careers/bank-giveaway.test.js). \"missed\" are old forms the code cannot see (documented limits). \"sweep\": real tells from the 1.1 to 2.1 hand sweeps as committed in c452be7, for the overlap and hedge detectors.",
+ "old": [
+  {
+   "from": "9b70302",
+   "check": "C24",
+   "tell": "the ask names the answer through the plain words the package uses for URL (\"web addresses\")",
+   "q": {
+    "id": "i2-2-3508513c.1",
+    "item": "i2-2-3508513c",
+    "obj": "2.2",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1cf3kzz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which alternative name for typosquatting, one tied to web addresses, appears on its card?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "URL hijacking",
+      "ok": true,
+      "item": "i2-2-3508513c",
+      "why": "The card says typosquatting is also called URL hijacking."
+     },
+     {
+      "t": "Domain hijacking",
+      "ok": false,
+      "item": null,
+      "why": "Domain hijacking takes control of the real domain's registration, a different attack."
+     },
+     {
+      "t": "Brand impersonation",
+      "ok": false,
+      "item": "i2-2-7c218a79",
+      "why": "Brand impersonation copies a company's look; it is a separate technique."
+     },
+     {
+      "t": "Watering hole",
+      "ok": false,
+      "item": "i2-2-127e20b6",
+      "why": "A watering hole infects a real site; it is a separate technique."
+     }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Typosquatting is also known as URL hijacking. Domain hijacking, taking over the real domain's registration, is a different attack.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Typosquatting (URL hijacking and lookalike domains)"
+    }
+   }
+  },
+  {
+   "from": "9b70302",
+   "check": "C25",
+   "tell": "the answer alone shares \"MSP\" and \"sign in\" with the stem",
+   "q": {
+    "id": "i2-2-de32c64f.3",
+    "item": "i2-2-de32c64f",
+    "obj": "2.2",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "49buc0",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security lead at a law firm learns that the firm's MSP signs in to every server with a password alone. She wants the control the card names for MSP access.",
+    "bullets": [],
+    "ask": "Which control should she require?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Multifactor sign-in for the MSP",
+      "ok": true,
+      "item": "i2-2-de32c64f",
+      "why": "The card says to require MFA on MSP access, and the stem says a password alone is used."
+     },
+     {
+      "t": "Registered misspellings of the firm's domain",
+      "ok": false,
+      "item": null,
+      "why": "This defends against lookalike domains, not against misuse of the MSP's access."
+     },
+     {
+      "t": "Disabled USB storage on the servers",
+      "ok": false,
+      "item": null,
+      "why": "This addresses removable media, not how the MSP signs in."
+     },
+     {
+      "t": "Bluetooth discovery turned off",
+      "ok": false,
+      "item": null,
+      "why": "This addresses Bluetooth exposure, not the MSP's remote sign-in."
+     }
+    ],
+    "detail": "signs in to every server with a password alone",
+    "runner": null,
+    "edge": null,
+    "explain": "For MSPs the card says to limit and monitor their access and require MFA. A password alone on privileged remote access is the gap MFA closes.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "d3544f0",
+   "check": "C24",
+   "tell": "the stem sends the reader to \"the MSP card\"",
+   "q": {
+    "id": "i2-2-de32c64f.3",
+    "item": "i2-2-de32c64f",
+    "obj": "2.2",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "49buc0",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security lead at a law firm learns that the firm's MSP technicians sign in with multifactor authentication and reach only the servers they manage, but nothing records what they do once signed in. She wants the control the MSP card names for this gap.",
+    "bullets": [],
+    "ask": "Which control should she require?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Monitoring of the MSP's sessions",
+      "ok": true,
+      "item": "i2-2-de32c64f",
+      "why": "The card says to monitor MSP access, and today nothing records what the technicians do."
+     },
+     {
+      "t": "Registered misspellings of the firm's domain",
+      "ok": false,
+      "item": null,
+      "why": "This defends against lookalike domains, not against misuse of the MSP's access."
+     },
+     {
+      "t": "Disabled USB storage on the servers",
+      "ok": false,
+      "item": null,
+      "why": "This addresses removable media, not how the MSP signs in."
+     },
+     {
+      "t": "Bluetooth discovery turned off",
+      "ok": false,
+      "item": null,
+      "why": "This addresses Bluetooth exposure, not the MSP's remote sign-in."
+     }
+    ],
+    "detail": "nothing records what they do once signed in",
+    "runner": null,
+    "edge": null,
+    "explain": "For MSPs the card says to limit and monitor their access and require MFA. Here access is limited and MFA is on, so monitoring is the missing control.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "fe37575",
+   "check": "C25",
+   "tell": "the only option set before connecting, the others after (timing)",
+   "q": {
+    "id": "i2-2-7ed0784b.3",
+    "item": "i2-2-7ed0784b",
+    "obj": "2.2",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "1sh31z5",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A school district's new bus routing vendor will receive a login to student address data next month. The district's IT lead wants one step done before the vendor is connected.",
+    "bullets": [],
+    "ask": "Which step should come before the vendor is connected?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Watch the vendor's logins once it is live",
+      "ok": false,
+      "item": null,
+      "why": "Monitoring vendor accounts is a card control, but it runs after the vendor is connected, not before."
+     },
+     {
+      "t": "Assess the vendor's security first",
+      "ok": true,
+      "item": "i2-2-7ed0784b",
+      "why": "The card says to assess vendor security before onboarding."
+     },
+     {
+      "t": "Give the vendor a shared staff account",
+      "ok": false,
+      "item": null,
+      "why": "A shared account breaks least privilege and hides who did what."
+     },
+     {
+      "t": "Review the vendor's access at renewal",
+      "ok": false,
+      "item": null,
+      "why": "A renewal review comes long after the vendor goes live, not before the vendor is connected."
+     }
+    ],
+    "detail": "before the vendor is connected",
+    "runner": null,
+    "edge": null,
+    "explain": "Before a vendor gets access, its security is assessed. After onboarding, its access follows least privilege, is segmented and is monitored.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "d3544f0",
+   "check": "C24",
+   "tell": "the stem sends the reader to \"the supplier card\"",
+   "q": {
+    "id": "i2-2-65e2fa17.2",
+    "item": "i2-2-65e2fa17",
+    "obj": "2.2",
+    "slot": 2,
+    "rev": 2,
+    "cardSig": "1tzfyye",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A receiving technician at a city transit authority unpacks network cards for the fare gates. They came from the maker's authorized distributor, and she must follow the supplier card before they are installed.",
+    "bullets": [],
+    "ask": "Which step should she take before installing the cards?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Turn off Bluetooth discovery on the gates",
+      "ok": false,
+      "item": null,
+      "why": "Bluetooth settings do not show whether the cards are genuine."
+     },
+     {
+      "t": "Register misspellings of the maker's domain",
+      "ok": false,
+      "item": null,
+      "why": "This defends against typosquatting, not altered hardware."
+     },
+     {
+      "t": "Scan staff email for macro attachments",
+      "ok": false,
+      "item": null,
+      "why": "Attachment scanning targets file-based lures, not the cards."
+     },
+     {
+      "t": "Verify each part's integrity on arrival",
+      "ok": true,
+      "item": "i2-2-65e2fa17",
+      "why": "The card says to verify integrity on receipt, which can catch a part altered on its way."
+     }
+    ],
+    "detail": "she must follow the supplier card before they are installed",
+    "runner": null,
+    "edge": null,
+    "explain": "The supplier card names two controls: buy from trusted, authorized sources and verify integrity on receipt. The authorized distributor covers the first; checking the cards when they arrive is the second.",
+    "source": {
+     "card": "example",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "9b70302",
+   "check": "C24",
+   "tell": "the ask names \"the supplier card\"",
+   "q": {
+    "id": "i2-2-65e2fa17.7",
+    "item": "i2-2-65e2fa17",
+    "obj": "2.2",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "1tzfyye",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A purchasing director at a power company writes a buying policy for grid control hardware.",
+    "bullets": [],
+    "ask": "Which controls does the supplier card name? (Select TWO)",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Buy from trusted, authorized sources",
+      "ok": true,
+      "item": "i2-2-65e2fa17",
+      "why": "Buying from authorized sources is one of the card's supplier controls."
+     },
+     {
+      "t": "Verify integrity on receipt",
+      "ok": true,
+      "item": "i2-2-65e2fa17",
+      "why": "Checking parts when they arrive is the card's other supplier control."
+     },
+     {
+      "t": "Register lookalike company domains",
+      "ok": false,
+      "item": null,
+      "why": "This addresses typosquatting, not hardware integrity."
+     },
+     {
+      "t": "Change default passwords at setup",
+      "ok": false,
+      "item": null,
+      "why": "This addresses factory logins, not counterfeit parts."
+     },
+     {
+      "t": "Require multifactor for provider accounts",
+      "ok": false,
+      "item": null,
+      "why": "Multifactor sign-in protects provider accounts, not the hardware itself."
+     }
+    ],
+    "detail": "a buying policy for grid control hardware",
+    "runner": null,
+    "edge": null,
+    "explain": "For suppliers the card names two controls: buy from trusted, authorized sources, and verify integrity when the goods arrive.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "a735ba5",
+   "check": "C25",
+   "tell": "the NOT answer is the only item set after installation (timing)",
+   "q": {
+    "id": "i2-2-65e2fa17.7",
+    "item": "i2-2-65e2fa17",
+    "obj": "2.2",
+    "slot": 7,
+    "rev": 3,
+    "cardSig": "1tzfyye",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "NOT",
+    "neg": true,
+    "stem": "A purchasing director at a power company writes a buying policy for grid control hardware. The goal is to keep counterfeit or tampered parts out of the grid.",
+    "bullets": [],
+    "ask": "Which item in the draft policy does NOT help keep counterfeit or tampered parts out?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Patch firmware after the parts are installed",
+      "ok": true,
+      "item": "i2-2-65e2fa17",
+      "why": "Patching fixes known flaws after the part is in use; it neither keeps a counterfeit out nor reveals tampering."
+     },
+     {
+      "t": "Buy from the maker or its authorized distributors",
+      "ok": false,
+      "item": null,
+      "why": "NIST SP 800-161 names authorized sources against counterfeits."
+     },
+     {
+      "t": "Inspect parts for tampering before use",
+      "ok": false,
+      "item": null,
+      "why": "Inspection before use can find tampering."
+     },
+     {
+      "t": "Confirm serial numbers with the maker on receipt",
+      "ok": false,
+      "item": null,
+      "why": "Checking with the maker tests a part's authenticity."
+     }
+    ],
+    "detail": "keep counterfeit or tampered parts out",
+    "runner": null,
+    "edge": null,
+    "explain": "Authorized sources and checks on receipt keep counterfeit or tampered parts out; a patch comes after a part is installed and does not check whether it is genuine.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "fe37575",
+   "check": "C25",
+   "tell": "both answers far shorter than every wrong option (key length)",
+   "q": {
+    "id": "i2-2-127e20b6.5",
+    "item": "i2-2-127e20b6",
+    "obj": "2.2",
+    "slot": 5,
+    "rev": 2,
+    "cardSig": "jtv0xg",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A security lead at a chemical engineering firm worries that attackers could plant code on the real trade association site her engineers visit, turning it into a watering hole.",
+    "bullets": [],
+    "ask": "Which defenses should she put in place? (Select TWO)",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Training staff to spot phishing emails",
+      "ok": false,
+      "item": null,
+      "why": "A watering hole sends no message; the attacker plants code on a site the engineers already visit."
+     },
+     {
+      "t": "Patching",
+      "ok": true,
+      "item": "i2-2-127e20b6",
+      "why": "The card lists patching, so browsers and plugins lack the flaws the planted code needs."
+     },
+     {
+      "t": "Registering misspelled domains",
+      "ok": false,
+      "item": null,
+      "why": "This defends against typosquatting; a watering hole uses the real site."
+     },
+     {
+      "t": "Checking the site's certificate first",
+      "ok": false,
+      "item": null,
+      "why": "The real site keeps its valid certificate after code is planted on it, so the check passes."
+     },
+     {
+      "t": "Web filtering",
+      "ok": true,
+      "item": "i2-2-127e20b6",
+      "why": "The card lists web filtering among the defenses."
+     }
+    ],
+    "detail": "plant code on the real trade association site",
+    "runner": null,
+    "edge": null,
+    "explain": "The card names patching, web filtering and layered endpoint protection against watering holes.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Watering hole attack"
+    }
+   }
+  },
+  {
+   "from": "9b70302",
+   "check": "C24",
+   "tell": "the ask names \"the drive-by card\"",
+   "q": {
+    "id": "i2-2-27f7e27b.5",
+    "item": "i2-2-27f7e27b",
+    "obj": "2.2",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "r1q7r2",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A trainer at a hotel chain explains how drive-by code reaches people who never leave trusted, everyday websites.",
+    "bullets": [],
+    "ask": "Which delivery routes does the drive-by card list? (Select TWO)",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Voice calls from fake IT staff",
+      "ok": false,
+      "item": null,
+      "why": "Fake IT calls are vishing."
+     },
+     {
+      "t": "Malicious ads on real sites",
+      "ok": true,
+      "item": "i2-2-27f7e27b",
+      "why": "The card lists malicious ads, also called malvertising."
+     },
+     {
+      "t": "Links sent in SMS texts",
+      "ok": false,
+      "item": null,
+      "why": "Text links are smishing, which needs a tap on a lure."
+     },
+     {
+      "t": "Compromised legitimate sites",
+      "ok": true,
+      "item": "i2-2-27f7e27b",
+      "why": "The card lists compromised legitimate sites."
+     },
+     {
+      "t": "USB drives left in lobbies",
+      "ok": false,
+      "item": null,
+      "why": "Dropped drives are the removable device vector."
+     }
+    ],
+    "detail": "drive-by code reaches people who never leave trusted, everyday websites",
+    "runner": null,
+    "edge": null,
+    "explain": "Drive-by downloads are delivered through compromised legitimate sites, malicious ads (malvertising) or injected scripts.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Drive-by download (drive-by compromise)"
+    }
+   }
+  }
+ ],
+ "missed": [
+  {
+   "from": "a735ba5",
+   "why": "paraphrase: the stem's \"how well the vendor protects the data\" restated by the key in other words; only meaning can see it",
+   "q": {
+    "id": "i2-2-7ed0784b.3",
+    "item": "i2-2-7ed0784b",
+    "obj": "2.2",
+    "slot": 3,
+    "rev": 3,
+    "cardSig": "1sh31z5",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A school district's new bus routing vendor will receive a login to student address data next month. The district's IT lead does not yet know how well the vendor protects the data it holds.",
+    "bullets": [],
+    "ask": "Which step addresses her concern before the vendor is connected?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Set the vendor's login to expire when the contract ends",
+      "ok": false,
+      "item": null,
+      "why": "An end date limits how long the login works; it shows nothing about how the vendor protects the data."
+     },
+     {
+      "t": "Require multifactor authentication on the vendor's login",
+      "ok": false,
+      "item": null,
+      "why": "MFA protects the login; it says nothing about the vendor's own security."
+     },
+     {
+      "t": "Assess the vendor's own security controls",
+      "ok": true,
+      "item": "i2-2-7ed0784b",
+      "why": "The card says to assess vendor security before onboarding."
+     },
+     {
+      "t": "Limit the login to the address fields the routes need",
+      "ok": false,
+      "item": null,
+      "why": "Least privilege narrows what the vendor sees; it does not show how well the vendor protects what it receives."
+     }
+    ],
+    "detail": "does not yet know how well the vendor protects the data",
+    "runner": null,
+    "edge": null,
+    "explain": "Before a vendor gets access, its security is assessed. After onboarding, its access follows least privilege, is segmented and is monitored.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  },
+  {
+   "from": "9b70302",
+   "why": "the wrong options are other cards' controls under a bare \"the card\" ask; no group or word ties them",
+   "q": {
+    "id": "i2-2-7ed0784b.3",
+    "item": "i2-2-7ed0784b",
+    "obj": "2.2",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1sh31z5",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A school district's new bus routing vendor will receive a login to student address data next month. The district's IT lead wants to follow the card before the vendor is connected.",
+    "bullets": [],
+    "ask": "Which step does the card list for this point?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Disable macros in the vendor's documents",
+      "ok": false,
+      "item": null,
+      "why": "Disabling macros defends against file-based lures, not a vendor login."
+     },
+     {
+      "t": "Register misspellings of the vendor's domain",
+      "ok": false,
+      "item": null,
+      "why": "Registering misspellings defends against typosquatting, not vendor access."
+     },
+     {
+      "t": "Assess the vendor's security first",
+      "ok": true,
+      "item": "i2-2-7ed0784b",
+      "why": "The card says to assess vendor security before onboarding."
+     },
+     {
+      "t": "Turn off Bluetooth on the district's buses",
+      "ok": false,
+      "item": null,
+      "why": "Bluetooth settings do not address a vendor login to student data."
+     }
+    ],
+    "detail": "before the vendor is connected",
+    "runner": null,
+    "edge": null,
+    "explain": "Before a vendor gets access, its security is assessed. After onboarding, its access follows least privilege, is segmented and is monitored.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+    }
+   }
+  }
+ ],
+ "fixed": [
+  {
+   "id": "i2-2-3508513c.1",
+   "item": "i2-2-3508513c",
+   "obj": "2.2",
+   "slot": 1,
+   "rev": 2,
+   "cardSig": "1cf3kzz",
+   "kind": "definition",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "",
+   "bullets": [],
+   "ask": "Which alternative name for typosquatting appears on its card?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "URL hijacking",
+     "ok": true,
+     "item": "i2-2-3508513c",
+     "why": "The card says typosquatting is also called URL hijacking."
+    },
+    {
+     "t": "Domain hijacking",
+     "ok": false,
+     "item": null,
+     "why": "Domain hijacking takes control of the real domain's registration, a different attack."
+    },
+    {
+     "t": "Brand impersonation",
+     "ok": false,
+     "item": "i2-2-7c218a79",
+     "why": "Brand impersonation copies a company's look; it is a separate technique."
+    },
+    {
+     "t": "Watering hole",
+     "ok": false,
+     "item": "i2-2-127e20b6",
+     "why": "A watering hole infects a real site; it is a separate technique."
+    }
+   ],
+   "detail": "",
+   "runner": null,
+   "edge": null,
+   "explain": "Typosquatting is also known as URL hijacking. Domain hijacking, taking over the real domain's registration, is a different attack.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Typosquatting (URL hijacking and lookalike domains)"
+   }
+  },
+  {
+   "id": "i2-2-de32c64f.3",
+   "item": "i2-2-de32c64f",
+   "obj": "2.2",
+   "slot": 3,
+   "rev": 3,
+   "cardSig": "49buc0",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "A security lead at a law firm learns that the firm's MSP technicians sign in with multifactor authentication and reach only the servers they manage, but nothing records what they do once signed in. She wants to close that gap.",
+   "bullets": [],
+   "ask": "Which control should she require?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Stronger multifactor prompts for technicians",
+     "ok": false,
+     "item": null,
+     "why": "Multifactor authentication is already on; it controls who signs in, not what the technicians do afterward."
+    },
+    {
+     "t": "Access narrowed to fewer servers",
+     "ok": false,
+     "item": null,
+     "why": "Access is already limited to the servers they manage; the gap is that nothing records their actions."
+    },
+    {
+     "t": "A contract clause on breach notice",
+     "ok": false,
+     "item": null,
+     "why": "A notice clause covers what the MSP reports after an incident; it records nothing the technicians do."
+    },
+    {
+     "t": "Monitoring of the MSP's sessions",
+     "ok": true,
+     "item": "i2-2-de32c64f",
+     "why": "The card says to monitor MSP access, and today nothing records what the technicians do."
+    }
+   ],
+   "detail": "nothing records what they do once signed in",
+   "runner": null,
+   "edge": null,
+   "explain": "For MSPs the card says to limit and monitor their access and require MFA. Here access is limited and MFA is on, so monitoring is the missing control.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+   }
+  },
+  {
+   "id": "i2-2-7ed0784b.3",
+   "item": "i2-2-7ed0784b",
+   "obj": "2.2",
+   "slot": 3,
+   "rev": 4,
+   "cardSig": "1sh31z5",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "A school district will give its new bus routing vendor a login to student address data next month. The vendor has filled in no security questionnaire and shared no audit report, and the district's IT lead has no other view of its practices.",
+   "bullets": [],
+   "ask": "Which step should she take before the vendor is connected?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Check references from other school districts",
+     "ok": false,
+     "item": null,
+     "why": "References speak to service quality; they do not show how the vendor protects student data."
+    },
+    {
+     "t": "Add a breach notice clause to the contract",
+     "ok": false,
+     "item": null,
+     "why": "A notice clause covers what the vendor reports after an incident; it shows nothing about its practices now."
+    },
+    {
+     "t": "Run a risk assessment of the new vendor",
+     "ok": true,
+     "item": "i2-2-7ed0784b",
+     "why": "The card says to assess vendor security before onboarding; an assessment answers how the vendor protects the data."
+    },
+    {
+     "t": "Encrypt the connection the vendor will use",
+     "ok": false,
+     "item": null,
+     "why": "Encryption protects data in transit; it says nothing about how the vendor protects the data it holds."
+    }
+   ],
+   "detail": "filled in no security questionnaire and shared no audit report",
+   "runner": null,
+   "edge": null,
+   "explain": "Before a vendor gets access, its security is assessed. After onboarding, its access follows least privilege, is segmented and is monitored.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+   }
+  },
+  {
+   "id": "i2-2-65e2fa17.2",
+   "item": "i2-2-65e2fa17",
+   "obj": "2.2",
+   "slot": 2,
+   "rev": 3,
+   "cardSig": "1tzfyye",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 1,
+   "word": "",
+   "neg": false,
+   "stem": "A receiving technician at a city transit authority unpacks network cards for the fare gates. They came from the maker's authorized distributor, but her manager worries a part could be altered in transit.",
+   "bullets": [],
+   "ask": "Which step should she take before installing the cards?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Change each card's factory password",
+     "ok": false,
+     "item": null,
+     "why": "Changing defaults guards against default credentials; it does not show whether a card was altered in transit."
+    },
+    {
+     "t": "Install them, then apply the latest firmware",
+     "ok": false,
+     "item": null,
+     "why": "An update after installing does not show whether a part was altered in transit, and the check belongs before installing."
+    },
+    {
+     "t": "Verify each part's integrity on arrival",
+     "ok": true,
+     "item": "i2-2-65e2fa17",
+     "why": "The card says to verify integrity on receipt, which can catch a part altered on its way."
+    },
+    {
+     "t": "Accept them, since the distributor is authorized",
+     "ok": false,
+     "item": null,
+     "why": "An authorized source lowers the risk but does not catch a part altered in transit; the card adds a check on arrival."
+    }
+   ],
+   "detail": "a part could be altered in transit",
+   "runner": null,
+   "edge": null,
+   "explain": "The supplier card names two controls: buy from trusted, authorized sources and verify integrity on receipt. The authorized distributor covers the first; checking the cards when they arrive is the second.",
+   "source": {
+    "card": "example",
+    "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+   }
+  },
+  {
+   "id": "i2-2-65e2fa17.7",
+   "item": "i2-2-65e2fa17",
+   "obj": "2.2",
+   "slot": 7,
+   "rev": 4,
+   "cardSig": "1tzfyye",
+   "kind": "scenario",
+   "level": 2,
+   "pick": 1,
+   "word": "NOT",
+   "neg": true,
+   "stem": "A purchasing director at a power company writes a buying policy for grid control hardware. The goal is to keep counterfeit or tampered parts out of the grid.",
+   "bullets": [],
+   "ask": "Which item in the draft policy does NOT help keep counterfeit or tampered parts out?",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Require a two-year warranty on each part",
+     "ok": true,
+     "item": "i2-2-65e2fa17",
+     "why": "A warranty covers repairs; it neither shows a part is genuine nor reveals tampering."
+    },
+    {
+     "t": "Buy from the maker or its authorized distributors",
+     "ok": false,
+     "item": null,
+     "why": "NIST SP 800-161 names authorized sources against counterfeits."
+    },
+    {
+     "t": "Inspect each part on arrival, before use",
+     "ok": false,
+     "item": null,
+     "why": "Inspection before use can find tampering, as NIST SP 800-161r1 SR-10 asks."
+    },
+    {
+     "t": "Confirm serial numbers with the maker on receipt",
+     "ok": false,
+     "item": null,
+     "why": "Checking with the maker tests a part's authenticity."
+    }
+   ],
+   "detail": "keep counterfeit or tampered parts out",
+   "runner": null,
+   "edge": null,
+   "explain": "Authorized sources and checks on receipt keep counterfeit or tampered parts out; a warranty covers repairs and does not check whether a part is genuine.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Supply chain as a threat vector: managed service providers (MSPs), vendors and suppliers"
+   }
+  },
+  {
+   "id": "i2-2-127e20b6.5",
+   "item": "i2-2-127e20b6",
+   "obj": "2.2",
+   "slot": 5,
+   "rev": 4,
+   "cardSig": "jtv0xg",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 2,
+   "word": "",
+   "neg": false,
+   "stem": "A security lead at a chemical engineering firm worries that attackers could plant code on the real trade association site her engineers visit, turning it into a watering hole.",
+   "bullets": [],
+   "ask": "Which defenses should she put in place? (Select TWO)",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Training staff to spot phishing emails",
+     "ok": false,
+     "item": null,
+     "why": "A watering hole sends no message; the attacker plants code on a site the engineers already visit."
+    },
+    {
+     "t": "Keeping browsers and plugins patched",
+     "ok": true,
+     "item": "i2-2-127e20b6",
+     "why": "The card lists patching, so browsers and plugins lack the known flaws the planted code needs."
+    },
+    {
+     "t": "Blocking pop-up windows in browsers",
+     "ok": false,
+     "item": null,
+     "why": "Planted code runs in the page itself and needs no pop-up; a pop-up blocker does not stop it."
+    },
+    {
+     "t": "Checking the site's certificate first",
+     "ok": false,
+     "item": null,
+     "why": "The real site keeps its valid certificate after code is planted on it, so the check passes."
+    },
+    {
+     "t": "Filtering web traffic for malware",
+     "ok": true,
+     "item": "i2-2-127e20b6",
+     "why": "The card lists web filtering, which can block the planted code or the server it calls."
+    }
+   ],
+   "detail": "plant code on the real trade association site",
+   "runner": null,
+   "edge": null,
+   "explain": "The card names patching, web filtering and layered endpoint protection against watering holes.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Watering hole attack"
+   }
+  },
+  {
+   "id": "i2-2-27f7e27b.5",
+   "item": "i2-2-27f7e27b",
+   "obj": "2.2",
+   "slot": 5,
+   "rev": 5,
+   "cardSig": "r1q7r2",
+   "kind": "scenario",
+   "level": 1,
+   "pick": 2,
+   "word": "",
+   "neg": false,
+   "stem": "A trainer at a hotel chain explains how drive-by code reaches people who never leave trusted, everyday websites.",
+   "bullets": [],
+   "ask": "Which delivery routes should the trainer describe? (Select TWO)",
+   "artifact": null,
+   "options": [
+    {
+     "t": "Tracking cookies on real sites",
+     "ok": false,
+     "item": null,
+     "why": "A cookie is stored data, not code; it cannot probe or exploit the browser."
+    },
+    {
+     "t": "Injected scripts on real sites",
+     "ok": true,
+     "item": "i2-2-27f7e27b",
+     "why": "The card lists injected scripts: code planted in a real page runs when it loads."
+    },
+    {
+     "t": "Fake support pop-ups on real sites",
+     "ok": false,
+     "item": null,
+     "why": "A fake support pop-up lures a phone call; it installs no code by itself."
+    },
+    {
+     "t": "Malicious ads on real sites",
+     "ok": true,
+     "item": "i2-2-27f7e27b",
+     "why": "The card lists malicious ads, also called malvertising."
+    },
+    {
+     "t": "Expired certificates on real sites",
+     "ok": false,
+     "item": null,
+     "why": "An expired certificate is a warning about the site's identity; it delivers no code to the visitor."
+    }
+   ],
+   "detail": "drive-by code reaches people who never leave trusted, everyday websites",
+   "runner": null,
+   "edge": null,
+   "explain": "Drive-by downloads are delivered through compromised legitimate sites, malicious ads (malvertising) or injected scripts.",
+   "source": {
+    "card": "keyPoints",
+    "chapter": "Drive-by download (drive-by compromise)"
+   }
+  }
+ ],
+ "sweep": [
+  {
+   "detector": "overlap",
+   "q": {
+    "id": "i1-2-1227072e.6",
+    "item": "i1-2-1227072e",
+    "obj": "1.2",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "h92jzk",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a test at a gold refinery, a penetration tester steps over the floor mat at the vault door. The mat shows as a raised bump in the carpet.",
+    "bullets": [],
+    "ask": "Which of the following would fix the weakness the tester found?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Raise the weight needed to trigger it",
+      "ok": false,
+      "item": null,
+      "why": "A higher threshold makes the mat less sensitive, and the tester still sees and avoids it."
+     },
+     {
+      "t": "Move the mat into plain view",
+      "ok": false,
+      "item": null,
+      "why": "A mat in plain view is even easier to step over."
+     },
+     {
+      "t": "Turn the mat off during the day",
+      "ok": false,
+      "item": null,
+      "why": "Daytime settings do not change how easily it is seen and avoided."
+     },
+     {
+      "t": "Conceal the mat so no bump shows",
+      "ok": true,
+      "item": "i1-2-1227072e",
+      "why": "A mat works only if intruders do not know where it is; hidden, it cannot be stepped over on purpose."
+     }
+    ],
+    "detail": "The mat shows as a raised bump in the carpet",
+    "runner": null,
+    "edge": null,
+    "explain": "A pressure mat must be well hidden: an intruder who knows where it is can step over it.",
+    "source": {
+     "card": "definition",
+     "chapter": "Pressure sensors (pressure mats)"
+    }
+   }
+  },
+  {
+   "detector": "overlap",
+   "q": {
+    "id": "i1-3-49f9d06c.1",
+    "item": "i1-3-49f9d06c",
+    "obj": "1.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "isj8vj",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "When should records such as network maps and written steps be brought up to date for a change?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Once a year during the audit",
+      "ok": false,
+      "item": null,
+      "why": "Changes happen often, so a yearly update leaves records wrong for months."
+     },
+     {
+      "t": "Only after an incident exposes a gap",
+      "ok": false,
+      "item": null,
+      "why": "By then outdated records have already misled the people responding."
+     },
+     {
+      "t": "Whenever there is spare time",
+      "ok": false,
+      "item": null,
+      "why": "Updates left for spare time are easily forgotten."
+     },
+     {
+      "t": "As a step of the change itself",
+      "ok": true,
+      "item": "i1-3-49f9d06c",
+      "why": "Documentation updates belong in the change process itself, so records never fall behind."
+     }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Because changes happen often, documentation updates are built into each change instead of being left for later.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Updating diagrams (change documentation)"
+    }
+   }
+  },
+  {
+   "detector": "overlap",
+   "q": {
+    "id": "i1-4-82dc7dfc.3",
+    "item": "i1-4-82dc7dfc",
+    "obj": "1.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1gm8iwm",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security analyst at a shipping line sees that a laptop accepted a certificate an hour after it was revoked. The laptop downloaded the list the night before and caches it until the list's next update time.",
+    "bullets": [],
+    "ask": "Which explains this?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "The CA never signs its revocation list",
+      "ok": false,
+      "item": null,
+      "why": "CRLs are signed by the CA; the issue is timing, not the signature."
+     },
+     {
+      "t": "The laptop's cached CRL was out of date",
+      "ok": true,
+      "item": "i1-4-82dc7dfc",
+      "why": "A CRL is periodic: a certificate revoked after the download is accepted until the next refresh."
+     },
+     {
+      "t": "Revoked certificates stay valid until expiry",
+      "ok": false,
+      "item": null,
+      "why": "Revoked certificates must no longer be trusted; the laptop simply had not learned of it."
+     },
+     {
+      "t": "The laptop's trusted root has expired",
+      "ok": false,
+      "item": null,
+      "why": "An expired root would cause errors, not acceptance of a revoked certificate."
+     }
+    ],
+    "detail": "caches it until the list's next update time",
+    "runner": null,
+    "edge": null,
+    "explain": "A CRL is not real time. A client that downloaded the list before a revocation keeps accepting the certificate until it refreshes the list.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Certificate revocation list (CRL)"
+    }
+   }
+  },
+  {
+   "detector": "overlap",
+   "q": {
+    "id": "i1-4-0efce9eb.7",
+    "item": "i1-4-0efce9eb",
+    "obj": "1.4",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "1sb6spm",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A risk officer at a hotel group compares two certificates: a SAN certificate listing six hotel sites and a wildcard for *.stays.test.",
+    "bullets": [],
+    "ask": "Which statement about a stolen key is accurate?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Both keys expose every subdomain",
+      "ok": false,
+      "item": null,
+      "why": "Only the wildcard covers every subdomain."
+     },
+     {
+      "t": "The SAN key exposes only the six listed names",
+      "ok": true,
+      "item": "i1-4-0efce9eb",
+      "why": "A SAN certificate covers exactly its listed names, so those are all a stolen key can impersonate."
+     },
+     {
+      "t": "The SAN key exposes every company domain",
+      "ok": false,
+      "item": null,
+      "why": "Names not listed are not covered."
+     },
+     {
+      "t": "The wildcard key exposes only one host",
+      "ok": false,
+      "item": null,
+      "why": "The wildcard covers every single-level subdomain of its domain."
+     }
+    ],
+    "detail": "a SAN certificate listing six hotel sites",
+    "runner": null,
+    "edge": null,
+    "explain": "If a key is stolen, a SAN certificate exposes its listed names, while a wildcard exposes every subdomain.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Subject Alternative Name (SAN) certificates"
+    }
+   }
+  },
+  {
+   "detector": "hedge",
+   "q": {
+    "id": "i1-1-e28fd41b.9",
+    "item": "i1-1-e28fd41b",
+    "obj": "1.1",
+    "slot": 9,
+    "rev": 2,
+    "cardSig": "e4zd51",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A risk analyst at a logistics firm reviews a colleague's summary of compensating controls.",
+    "bullets": [],
+    "ask": "Which of the following statements in the summary are accurate? (Select TWO)",
+    "artifact": null,
+    "options": [
+     {
+      "t": "It is applied after an incident to restore systems",
+      "ok": false,
+      "item": null,
+      "why": "Restoring after an incident is corrective."
+     },
+     {
+      "t": "It addresses the same risk as the missing control",
+      "ok": true,
+      "item": null,
+      "why": "A compensating control must give similar protection against the same risk."
+     },
+     {
+      "t": "It is any cheaper control chosen to save money",
+      "ok": false,
+      "item": null,
+      "why": "It must address the same risk to a comparable degree; cost alone does not make one."
+     },
+     {
+      "t": "It is often temporary until the ideal control is possible",
+      "ok": true,
+      "item": null,
+      "why": "It is often a stand-in until the system can take the ideal control."
+     },
+     {
+      "t": "It only tells staff what they should do",
+      "ok": false,
+      "item": null,
+      "why": "Telling staff what to do is directive."
+     }
+    ],
+    "detail": "reviews a colleague's summary of compensating controls",
+    "runner": null,
+    "edge": null,
+    "explain": "A compensating control substitutes for one that cannot be used, gives similar protection, and is often temporary. It is not the same as corrective.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Compensating controls (control type)"
+    }
+   }
+  },
+  {
+   "detector": "hedge",
+   "q": {
+    "id": "i1-3-d1b328e1.1",
+    "item": "i1-3-d1b328e1",
+    "obj": "1.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "gafrie",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following statements about stakeholders in change management is accurate?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Only the owner counts as a stakeholder",
+      "ok": false,
+      "item": null,
+      "why": "Stakeholders are anyone the change impacts, a much wider group than the owner."
+     },
+     {
+      "t": "They are told only after the change",
+      "ok": false,
+      "item": null,
+      "why": "Stakeholders are involved in planning and communication, before the change too."
+     },
+     {
+      "t": "Even small changes can affect many departments",
+      "ok": true,
+      "item": "i1-3-d1b328e1",
+      "why": "Even a small change can reach many departments, so all of them are stakeholders."
+     },
+     {
+      "t": "They must all hold technical roles",
+      "ok": false,
+      "item": null,
+      "why": "Anyone impacted is a stakeholder, whatever their job."
+     }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A change that looks small to IT can reach many departments. Everyone impacted is a stakeholder and is involved in planning and communication.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Stakeholders (change management)"
+    }
+   }
+  },
+  {
+   "detector": "hedge",
+   "q": {
+    "id": "i1-3-ba3703a5.1",
+    "item": "i1-3-ba3703a5",
+    "obj": "1.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "436qlz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following statements about the technical implications of a change is accurate?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Only hardware changes have side effects",
+      "ok": false,
+      "item": null,
+      "why": "Any change, software or hardware, can have side effects."
+     },
+     {
+      "t": "Even a small change can hide side effects",
+      "ok": true,
+      "item": "i1-3-ba3703a5",
+      "why": "Every change can have hidden effects, so they are looked for before approval."
+     },
+     {
+      "t": "They are checked only after the change is live",
+      "ok": false,
+      "item": null,
+      "why": "They are planned and checked before approval; checking only afterward finds them too late."
+     },
+     {
+      "t": "Restarts never interrupt anyone",
+      "ok": false,
+      "item": null,
+      "why": "Restarts are planned because they can interrupt users and services."
+     }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Every change can have hidden effects. Restarts and downtime are planned, and dependencies and legacy systems are checked before the change is approved.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Technical implications of a change compared (allow lists, scope, downtime, restarts, legacy, dependencies)"
+    }
+   }
+  },
+  {
+   "detector": "hedge",
+   "q": {
+    "id": "i1-4-27320b93.7",
+    "item": "i1-4-27320b93",
+    "obj": "1.4",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "1v8abeo",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A chief financial officer at an e-commerce startup says that tokenizing card numbers means the company no longer has any card security compliance duties.",
+    "bullets": [],
+    "ask": "Which response is accurate?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Scope can shrink, but compliance duties remain",
+      "ok": true,
+      "item": "i1-4-27320b93",
+      "why": "PCI guidance says tokenization can reduce the components in scope but does not remove the need to stay compliant."
+     },
+     {
+      "t": "Correct, tokens end all compliance duties",
+      "ok": false,
+      "item": null,
+      "why": "The guidance keeps compliance duties in place, and the vault itself needs the strongest protection."
+     },
+     {
+      "t": "Tokens are encrypted, so scope is unchanged",
+      "ok": false,
+      "item": null,
+      "why": "Vault tokens are not encrypted card numbers, and fewer systems holding card data can shrink scope."
+     },
+     {
+      "t": "Only masking can reduce compliance scope",
+      "ok": false,
+      "item": null,
+      "why": "Masking leaves full numbers stored. Tokenization is the technique the guidance says can reduce scope."
+     }
+    ],
+    "detail": "no longer has any card security compliance duties",
+    "runner": null,
+    "edge": null,
+    "explain": "Tokenization reduces how many systems hold card numbers, which can reduce PCI DSS scope. The duties to maintain and validate compliance stay.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Tokenization (token vault, data obfuscation)"
+    }
+   }
+  },
+  {
+   "detector": "list",
+   "q": {
+    "id": "i2-1-595d0ac6.4",
+    "item": "i2-1-595d0ac6",
+    "obj": "2.1",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "vtld10",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A risk analyst at a seed bank builds a threat register with one row for each of the six threat actor types SY0-701 lists. So far it has rows for nation-state, unskilled attacker, hacktivist, insider threat and organized crime.",
+    "bullets": [],
+    "ask": "Which actor type completes the register?",
+    "artifact": null,
+    "options": [
+     {
+      "t": "Shadow IT",
+      "ok": true,
+      "item": "i2-1-2cf358a6",
+      "why": "Shadow IT is the sixth type on the list, the internal use of unapproved technology."
+     },
+     {
+      "t": "Phishing",
+      "ok": false,
+      "item": "i2-2-9587385b",
+      "why": "Phishing is a social engineering method, a way actors attack, not an actor type."
+     },
+     {
+      "t": "Ransomware",
+      "ok": false,
+      "item": "i2-4-cf13f8ad",
+      "why": "Ransomware is malware that actors use, not an actor type."
+     },
+     {
+      "t": "Zero-day",
+      "ok": false,
+      "item": "i2-3-0a880ba1",
+      "why": "A zero-day is a vulnerability with no fix yet, not an actor type."
+     }
+    ],
+    "detail": "one row for each of the six threat actor types SY0-701 lists",
+    "runner": null,
+    "edge": null,
+    "explain": "SY0-701 lists six actor types: nation-state, unskilled attacker, hacktivist, insider threat, organized crime and shadow IT. Phishing, ransomware and zero-days are methods, tools and weaknesses.",
+    "source": {
+     "card": "definition",
+     "chapter": "Threat actor (threat source, adversary)"
+    }
+   }
+  }
+ ]
+}

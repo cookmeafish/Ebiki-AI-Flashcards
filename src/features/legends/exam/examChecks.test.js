@@ -1,7 +1,7 @@
 // Checks C1 to C23 (examChecks.js): an invented passing and failing case for each. Pottery only (testFixtures.js);
 // the forbidden-phrase cases use invented phrases, never the private list.
 import { describe, it, expect } from 'vitest'
-import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames } from './examChecks.js'
+import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames, formTells } from './examChecks.js'
 import { cardSig } from './examQuestion.js'
 import { potteryPackage, potteryExample, potteryLevel1, POTTERY_CARDS, POTTERY_HEADINGS } from './testFixtures.js'
 import { outlineGrams, verbatimProblems } from '../../../../dev/careers/verbatim.mjs'
@@ -385,6 +385,56 @@ describe('C24 the ask names the answer\'s card or group (warn)', () => {
     const q = { ...base({ ask: 'Which fault happens during firing?', options: [o('Crazing', false, C.crazing.id), o('Shivering', false, C.shivering.id), o('Crawling', true, C.crawling.id), o('Pinholing', false)] }), item: 'i9-2-0000aaaa', id: 'i9-2-0000aaaa.7' }
     expect(checkQuestion(q, ctxFor(pkg)).filter((f) => f.check === 'C24')).toEqual([])
     expect(checkQuestion({ ...q, item: C.crazing.id, id: `${C.crazing.id}.7` }, c).filter((f) => f.check === 'C24')).toHaveLength(1)
+  })
+})
+
+describe('C25 test-wise tells (warn)', () => {
+  const o = (t, ok = false) => ({ t, ok, item: null, why: 'x' })
+  const q = (stem, ask, options, pick = options.filter((x) => x.ok).length) => ({ ...ex({ word: '', runner: null, edge: null }), stem, ask, options, pick })
+  const tellOf = (x) => formTells(x, ctx).join(' | ')
+  it('the base example has none', () => expect(formTells(ex(), ctx)).toEqual([]))
+  it('a C25 finding is a warning', () => {
+    const x = q('A potter keeps every glaze in sealed jars.', 'Which of the following is accurate about glaze jars?', [o('Jars must always stay open'), o('Jars never need labels'), o('Jars can usually be reused', true), o('Jars only hold dry powder')])
+    const f = checkQuestion(x, ctx).filter((f) => f.check === 'C25')
+    expect(f.length).toBeGreaterThan(0)
+    expect(f.every((x) => x.level === 'warn')).toBe(true)
+  })
+  it('(b) the answer alone shares two stem words in near forms', () => {
+    expect(tellOf(q('A studio manager finds that the glazes crawl after firing because the bisque pieces were dusty.', 'Which step should the manager add?', [o('Wipe each bisque piece before glazing', true), o('Fire the kiln more slowly'), o('Use a thicker coating'), o('Store the clay in a cool room')]))).toMatch(/alone shares .*"bisque", "piece"/)
+  })
+  it('(b) near miss: a wrong option shares as many stem words', () => {
+    expect(tellOf(q('A studio manager finds that the glazes crawl after firing because the bisque pieces were dusty.', 'Which step should the manager add?', [o('Wipe each bisque piece before glazing', true), o('Fire the bisque pieces more slowly'), o('Use a thicker coating'), o('Store the clay in a cool room')]))).not.toMatch(/alone shares/)
+  })
+  it('(b2) the answer echoes the stem far more than any wrong option (a share of its own words)', () => {
+    expect(tellOf(q('A potter sees that her mugs crack where the handle joins the wall after drying too fast.', 'Which change fixes this?', [o('Slow the drying of the handle joins', true), o('Add more glaze to the rims'), o('Fire the kiln one cone hotter'), o('Use a coarser sponge on the base')]))).toMatch(/echoes the stem/)
+  })
+  it('(c) both answers far shorter than every wrong option (select 2)', () => {
+    expect(tellOf(q('A teacher lists ways to stop crawling.', 'Which of the following help? (Select TWO)', [o('Cleaning', true), o('Thin coats', true), o('Raising the kiln shelf by two full inches'), o('Painting the studio walls a lighter shade'), o('Buying a second potter wheel for students')]))).toMatch(/far shorter/)
+  })
+  it('(c) near miss: a single short answer among terms of three words or fewer', () => {
+    expect(tellOf(q('A mug shows fine cracks.', 'Which fault is it?', [o('Crazing', true), o('Bare patch crawling'), o('Glaze shivering flakes'), o('Gas hole pinholing')]))).not.toMatch(/far shorter/)
+  })
+  it('(c) a bare term among phrases of five or more words', () => {
+    expect(tellOf(q('A mug shows fine cracks.', 'Which fault is it?', [o('Crazing', true), o('Flakes of coating that lift off the rim'), o('Bare patches where the glaze pulled back'), o('Small round holes left by escaping gas')]))).toMatch(/bare term/)
+  })
+  it('(c) the only answer without the ending every other option shares', () => {
+    expect(tellOf(q('A potter lists where coatings fail.', 'Which places fail first? (Select TWO)', [o('Rims near the glaze line', true), o('Feet on the bowl'), o('Handles on the bowl'), o('Inside walls on the bowl', true), o('Lids on the bowl')]))).toMatch(/lacks the ending "the bowl"/)
+  })
+  it('(c) the only answer without the lead word the others share', () => {
+    expect(tellOf(q('A potter must stop coating flakes.', 'Which change helps?', [o('Thicker coats on every pot'), o('Thicker clay on every pot'), o('Match the shrink of coating and clay', true), o('Thicker shelves in the kiln')]))).toMatch(/lead word "thicker"/)
+  })
+  it('(c) the only hedged option ("can" alone is not a hedge)', () => {
+    expect(tellOf(q('', 'Which statement about crazing is accurate?', [o('It forms on the clay body'), o('It usually shows after cooling', true), o('It comes from dust on bisque'), o('It leaves round holes')]))).toMatch(/only hedged/)
+    expect(tellOf(q('', 'Which statement about crazing is accurate?', [o('It forms on the clay body'), o('It can show after cooling', true), o('It comes from dust on bisque'), o('It leaves round holes')]))).not.toMatch(/only hedged/)
+  })
+  it('(c) the answer alone in one time frame, the timed wrong options in the other', () => {
+    expect(tellOf(q('A studio buys clay from a new seller.', 'Which check keeps bad clay out?', [o('Test a sample on arrival', true), o('Fire the pots, then inspect them'), o('Glaze the pots, then sort the cracked ones'), o('Ask the seller for a catalog')]))).toMatch(/alone set before or on receipt/)
+    expect(tellOf(q('A studio buys clay from a new seller.', 'Which check keeps bad clay out?', [o('Test a sample on arrival', true), o('Fire the pots, then inspect them'), o('Weigh each bag'), o('Ask the seller for a catalog')]))).not.toMatch(/time|before or on receipt/)
+  })
+  it('(d) wrong absolutes beside a hedged answer; not beside an answer that is itself absolute', () => {
+    const opts = (k) => [o('Crazing always ruins the pot'), o(k, true), o('Only stoneware can craze'), o('Every glaze crazes in time')]
+    expect(tellOf(q('', 'Which statement about crazing is accurate?', opts('It can be fixed by a slower cool')))).toMatch(/absolutes beside a hedged answer/)
+    expect(tellOf(q('', 'Which statement about crazing is accurate?', opts('No glaze can be fixed once crazed')))).not.toMatch(/absolutes/)
   })
 })
 
