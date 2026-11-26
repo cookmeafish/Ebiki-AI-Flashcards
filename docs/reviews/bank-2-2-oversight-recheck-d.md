@@ -114,3 +114,25 @@ primary sources below; CONTESTED = a reputable source places a wrong option insi
   this session.
 - The FCC page does not state outright that a spoofed call still appears in the call log; that rests on the FCC
   definition (only the displayed information is falsified).
+
+## Last two (after the recheck D fixes)
+Reviewer: a pass 1, 3 and 4 agent that did not write these questions or the fixes. Date: 2026-11-26. No bank or stamp
+edited. Hash (`questionHash(shapeExamQuestion(q).q)`), identical at start and end:
+- i2-2-ae80dcbc.8 `03af99119adad0d41362b8a71098c3982fad0d786665f858d15dd32043cf7688`
+- i2-2-27f7e27b.5 `e88aecae5d2475ca0b559fa3b2d3b62ab048dc3327bd76333c7150e76285456e`
+
+Sources read this session: MITRE ATT&CK T1189 (attack.mitre.org/techniques/T1189, curl): delivery routes are a
+compromised legitimate site with injected code, modified script files from a publicly writable cloud bucket, malicious
+ads through legitimate ad providers (malvertising), scripts or iFrames inserted through user-controllable content, and
+abused browser push notifications; mitigations M1021 (ad and script blocking), M1051 (update browsers and plugins).
+FCC "Caller ID Spoofing" guide (fcc.gov/consumers/guides/spoofing, curl): "Spoofing is when a caller deliberately
+falsifies the information transmitted to your caller ID display to disguise their identity"; scammers spoof "a number
+from a company or a government agency that you may already know and trust"; "hang up and call the phone number on your
+account statement, in the phone book, or on the company's or government agency's website to verify". Cards: course
+package and `cards/d2-cards.r12.json` (vishing) / `cards/d2-extras.r5.json` (drive-by), same key points; d2a.md 2.2
+Vishing and Drive-by sections.
+
+| id | p1 | p3 | p4 | notes | fix |
+|---|---|---|---|---|---|
+| i2-2-ae80dcbc.8 | PASS | PASS | PASS | Exactly two defensible: the keys are the card's two key points (voice cloning, spoofed caller ID), and FCC backs a spoofed trusted number. New decoys are not fair reasons: a callback to a known number reaches the real person (card defense; FCC "call the phone number ... to verify"), so a cloned voice cannot answer it short of the real line being taken over, which the option does not say; spoofing falsifies only the caller ID display (FCC), so it does not hide the call. The refusal decoy is a warning sign. No form tell: options pair up (two cloned voice, two spoofed caller ID), lengths 46 to 55 characters, and both new decoys claim a disguise, so plain sense does not sort them. Heads-up: the call log why ("the call still appears ... under the fake number") follows from the FCC definition; no page read says it outright. Near: 8b495cdb.7 (why chat lures succeed) and ca2f801f.9 (why a self-placed call is trusted) ask the same kind of "why it works" for other channels or a different reason; ae80dcbc.3 stays the only callback defense decision. | none |
+| i2-2-27f7e27b.5 | PASS | PASS | PASS | Exactly two defensible: injected scripts and malicious ads are on the card and in MITRE T1189's list. None of the decoys is a route MITRE or d2a.md names: cookies are stored data, an expired certificate delivers no code, and a fake support pop-up lures a call ("by itself" keeps the why true for pop-ups that are themselves served by a bad ad or script, whose route is the ad or script). The pop-up is not MITRE's push notification route, which needs the user to grant notification permission. The Wikipedia "user authorized download" reading that failed rev 4 no longer applies: no option is a user-started download. No form tell: all five end "on real sites", 27 to 34 characters. Heads-up, not a fail: the stem's "drive-by code" lets a reader who knows scripts are code pick one key; the second still needs knowing that an ad, not a support pop-up, carries the code. Optional hardening: stem and detail "drive-by code reaches" to "drive-by attacks reach". Near: 27f7e27b.2 names the attack in an ad scene, 27f7e27b.9 is the ad blocking control, 127e20b6.5 the watering hole defense; no other route decision. | none required |
