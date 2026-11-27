@@ -275,6 +275,10 @@ onboarding.
   on `<a>` or as `#id`. `renderTappableBack` strips `[sound:]`. `SANITIZE_NAMED_PROPS` is ON for every caller (a
   shared-deck `id="ebikiWindow"` clobbered `window`); only the Legends art loader turns it off (its `url(#id)` refs).
 - **Refuse `Sec-Fetch-Site: cross-site|same-site`** (`apiRequestAllowed`): an `<img>` on another site sends no Origin.
+- **A private reverse proxy is opt-in by exact name** (`EBIKI_EXTRA_HOSTS`, `src/server/hostGuard.js`, empty by default):
+  `host:port` entries (e.g. a tailnet-only `tailscale serve` HTTPS port) count as this server beside loopback, for the
+  /api guard and Vite's `allowedHosts`; the Origin rule is unchanged. Never proxy by rewriting Host/Origin to localhost
+  (that erases the cross-site guard). Tests: `hostGuard.test.js`, `api-guard.test.js`.
 
 ### NEVER WRITE BACK WHAT YOU FAILED TO READ (the clobber family)
 An autosave posting WHOLE state must not run on a failed read; a handler treating "absent" as "delete" must refuse

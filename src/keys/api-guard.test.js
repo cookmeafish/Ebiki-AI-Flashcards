@@ -9,7 +9,27 @@ import path from 'path'
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ebiki-guard-'))
 process.env.EBIKI_DATA_DIR = DIR
 process.env.EBIKI_ENV_DIR = DIR
+// One private proxy name (an invented tailnet host), as `tailscale serve` would forward it.
+const PROXY = 'box.tailnet-example.ts.net:8444'
+process.env.EBIKI_EXTRA_HOSTS = PROXY
 const { apiRequestAllowed } = await import('../../vite.config.js')
+
+describe('EBIKI_EXTRA_HOSTS (a private reverse proxy)', () => {
+  it('the named host and port is this server, with the same Origin rule', () => {
+    expect(apiRequestAllowed({ host: PROXY, origin: `https://${PROXY}` })).toBe(true)
+    expect(apiRequestAllowed({ host: PROXY })).toBe(true)
+    expect(apiRequestAllowed({ host: PROXY, origin: 'https://evil.example' })).toBe(false)
+    expect(apiRequestAllowed({ host: PROXY, 'sec-fetch-site': 'cross-site' })).toBe(false)
+    expect(apiRequestAllowed({ host: PROXY, origin: `http://${PROXY}` })).toBe(false) // the proxy is HTTPS
+    expect(apiRequestAllowed({ host: 'localhost:3001', origin: 'http://localhost:3001' })).toBe(true) // loopback unchanged
+  })
+  it('only that exact host and port: another port, another name or a lookalike is refused', () => {
+    expect(apiRequestAllowed({ host: 'box.tailnet-example.ts.net:9000', origin: 'https://box.tailnet-example.ts.net:9000' })).toBe(false)
+    expect(apiRequestAllowed({ host: 'box.tailnet-example.ts.net' })).toBe(false)
+    expect(apiRequestAllowed({ host: 'evil-box.tailnet-example.ts.net:8444' })).toBe(false)
+    expect(apiRequestAllowed({ host: `evil@${PROXY}` })).toBe(false)
+  })
+})
 
 describe('apiRequestAllowed', () => {
   it('lets every real caller through', () => {

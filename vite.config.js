@@ -27,7 +27,7 @@ import { createChatsRoute, createChatLoadRoute } from './src/server/chatsRoute.j
 import { createKnowledgeRoutes } from './src/server/knowledgeRoute.js'
 import { createAliveSocket } from './src/server/aliveSocket.js'
 import { sourceFingerprint, builtFileFor, builtRequestAllowed, contentTypeOf, carryOldAssets, BUILD_DIR, BUILD_TMP, BUILD_ASSETS, STAMP_FILE } from './src/server/builtApp.js'
-import { parseHost, crossSiteFetch } from './src/server/hostGuard.js'
+import { parseHost, crossSiteFetch, extraHostNames } from './src/server/hostGuard.js'
 import { parseKeysQuery } from './src/server/keysQuery.js'
 import { mergePlayers } from './src/features/game/engine.js'
 
@@ -1766,7 +1766,9 @@ function apiRequestAllowed(headers = {}) {
   if (origin === undefined) return true
   try {
     const o = new URL(String(origin))
-    return (o.protocol === 'http:' || o.protocol === 'https:') && !!hostKey && o.host === hostKey
+    // A proxy name (EBIKI_EXTRA_HOSTS) is an HTTPS proxy: its page's Origin is https.
+    const okProto = h.extra ? o.protocol === 'https:' : (o.protocol === 'http:' || o.protocol === 'https:')
+    return okProto && !!hostKey && o.host === hostKey
   } catch { return false }
 }
 
@@ -3420,6 +3422,9 @@ export default defineConfig({
     // Other local sites (any http://localhost:<port>) could READ this server's files with Vite's default
     // CORS: the last screen capture, chats, config. The app only ever fetches its own origin.
     cors: false,
+    // Loopback only, plus the names in EBIKI_EXTRA_HOSTS (a private reverse proxy such as `tailscale serve`; empty by
+    // default). The /api guard checks the exact host and port (src/server/hostGuard.js).
+    allowedHosts: extraHostNames(),
     // Nobody frames Ebiki (the app window and the overlay load it top-level): a site that framed it
     // invisibly could steer clicks on a fully working app.
     headers: { 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "frame-ancestors 'none'" },
