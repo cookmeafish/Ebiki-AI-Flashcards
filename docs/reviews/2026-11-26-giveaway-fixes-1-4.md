@@ -129,3 +129,47 @@ Still weak (narrows to two, not to the key): 75d0df84.2 ("full-disk" is the plai
 staying readable follows from renaming columns), 415b3a42.2 (broadest vs narrowest). New decisions on the same card:
 e6e8fe7f.8 now tests a legacy algorithm (3DES), 6b4f11cb.8 a mounted volume, ca308a3c.8 what callers receive,
 bcc5302a.8 which tool keeps the record, 4aba3000.3 what stops a replay. No second reader has looked at these rewrites.
+
+## Review fixes
+
+The FAILs of [review A](2026-11-26-giveaway-review-1-4-a.md) (14) and [review B](2026-11-26-giveaway-review-1-4-b.md)
+(13), applied as written except where noted, plus three shipped questions review A saw outside its half whose mark
+pointed at the answer. Each rev raised by 1. Preview build: no problems, no C24 or C25 on these ids. Not committed,
+stamps untouched; no second reader has looked at these changes yet.
+
+| id | source | what changed |
+|---|---|---|
+| i1-4-e6e8fe7f.8 | A | New decision (stored vs sent): artifact, ask, whys, detail, explain as given, mark []. Also source moved to keyPoints / "Transport encryption" to match the new decision (not in the review). |
+| i1-4-415b3a42.7 | A | Stem, option A and key why as given. Adapted: detail follows the stem; option A "Each notes folder can use a shorter key" (C10: "notes" only in the key); stem "a separate key" instead of "its own key" (re-read: "own" echoed the key's "owns"). |
+| i1-4-ebd23241.3 | A | Options A and B now about the emailing, as given. |
+| i1-4-17771215.6 | A | Options A and C replaced, D why without "the flaw is the theft", as given. |
+| i1-4-bcc5302a.6 | A | Options B and C replaced, as given. |
+| i1-4-bcc5302a.8 | A | New decision (grant a new service in the KMS), as given. Adapted: the scene sentence moved to the stem (C5: an ask starts with What/Which); key "Grant the service use of this key" (C10: "allowed" only in the key). |
+| i1-4-75cb4b03.6 | A | Options as a 2x2 grid (pictures/template, enclave/OS), as given. |
+| i1-4-75cb4b03.8 | A | Option C "A score of how close the match was"; mark [1, 2], as given. |
+| i1-4-a5317701.5 | A | Fixed rearranging pattern scene, options, detail, explain as given. Adapted: ask "What is the weakness of relying on this alone?" (the old ask still ruled out B and C); key "...reveals all addresses" (C10). |
+| i1-4-7f91bf9e.5 | A | Edge no longer says only encrypt-then-hide keeps content secret, as given. |
+| i1-4-27320b93.2 | A | Stem shows a 20-character random token (keeps no card digits), restoring what round 3 settled, as given. |
+| i1-4-27320b93.9 | A | Stem shows a random token, option B why, as given (restores the round 6 clause's meaning). |
+| i1-4-78ec4275.8 | A | Mark [], ask "What weakness does this output show?", two more rows, key why names the rows, as given. |
+| i1-4-4aba3000.7 | A | Stem says no trusted timestamp; C why and explain hedge timestamped signatures, as given. |
+| i1-4-ad6185df.8 | B | Artifact shows sender, balance and signer instead of `verify = false`; options B, C why, D as given. Beyond the review: option C now "A validator signed the block with a bad key" (re-read: with A and B ruled out by comparing values, D was the only signing option). |
+| i1-4-6739a71b.6 | B | Options B, C, D as given. |
+| i1-4-6739a71b.8 | B | Line 3 shows block heights, mark [1, 3], option B "still pending", key why, detail, as given. |
+| i1-4-e020c49f.2 | B | Stem lists two names, chain and dates; whys, key "The host name match", detail, explain, as given. |
+| i1-4-f292beae.7 | B | Stem names responder and CRL point; four new options, as given. Adapted: key "Download the CA's CRL instead" (C10: "distribution" only in the key). |
+| i1-4-f292beae.8 | B | Option C why no longer an absolute (unknown or unauthorized), as given. |
+| i1-4-0222463a.5 | B | Ask adds "with the least setup"; C why corrected, as given. |
+| i1-4-0222463a.6 | B | Key "The root was put in the trust store on purpose", as given. |
+| i1-4-84899d00.5 | B | Stem gives the malicious update threat; A, B why, edge, detail, as given. |
+| i1-4-84899d00.8 | B | Stem names the company kernel key; B why, as given. |
+| i1-4-a0b65131.4 | B | Ask "What should the admin do?"; A and B start "Use it", as given. |
+| i1-4-0efce9eb.7 | B | Option C a restricted false claim. Adapted: "The SAN key exposes only the first of its sites" (C10: "sites" only in the key). |
+| i1-4-0efce9eb.8 | B | Subject line added, mark [0, 2, 3], key why, explain, as given. Adapted: the subject is CN=*.pinecrest.test, not the key's name (C9: printing booking.pinecrest.test gave the answer away); the key fits only that wildcard CN, so the lesson (clients ignore the CN) holds. |
+| i1-4-17771215.8 | A (outside) | Mark [1, 2] (RSA-2048 and ECC 384-bit, the pair a knowing reader compares), not the key's line alone. |
+| i1-4-1cd176a8.8 | A (outside) | Mark [0, 1] (both proposals to compare), not the line the key replaces alone. |
+| i1-4-4aba3000.8 | A (outside) | The verdict line "signature invalid (digest mismatch)" replaced by two digest lines, "Digest (computed)" and "Digest (expected)", that differ; mark [3, 4]; detail, key why and C why follow. Neutral labels because C25 found "File digest" and "Signed digest" echoed the key. |
+
+Still weak after the re-read (narrows to two or is the concept tested): 4aba3000.8 (two differing digests read as
+"changed"), 84899d00.5 ("hardware" against a firmware update), 6739a71b.6 (B restates "admit" as permissioned),
+ad6185df.8 (sender and signer differ on screen; the signature concept is what is tested).
