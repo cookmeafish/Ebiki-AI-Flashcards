@@ -12,10 +12,17 @@
   - 1.1, 1.2, 1.4: DONE to oversight (2026-11-27). Rewrites of the STRONG ids (1.1/1.2: 52 of 64 flags, 1 kept with a
     reason; 1.4: 97 of 115) pass p1, p2, p2b, p3, p4 (e.g. e6f9a0b and the p2b commit after it). WAITING with 1.3: oversight's
     re-read and stamp; `lacks-all.mjs 1-1,1-2,1-3,1-4` lists exactly the 226 ids missing only oversight.
-  - 2.1: re-judge done (60 STRONG of 70, `docs/reviews/2026-11-27-giveaway-rejudge-2-1.md`); one writer rewriting.
-  - Next: 1.1/1.2 (63 flagged) and 2.1 (66 flagged) re-judge; 2.2's 25 code hits (C25 REAL in
-    `docs/reviews/2026-11-26-giveaway-sweep-code.md`); then make C24/C25 fail.
-- C25 mark tells to fold into each objective's next fix round (docs/reviews/2026-11-27-mark-tells.md): 1.2 ffabbe55.8 b7e50561.8 7daeebda.7; 1.4 f0f88c9f.8 9c84aaa9.8 87d6f423.8; 2.1 5d300acf.8 2cf358a6.8 f924dd16.8 8023de74.8 67047160.4; 2.2 691ab9ea.6 14b90d03.7 5e68d194.5 7ed0784b.7 04f1fe75.8 56057007.7.
+  - 2.1: DONE to oversight (2026-11-27): 59 rewrites (1 kept with a reason) pass p1, p2, p2b, p3, p4; `lacks-all 2-1`.
+  - 2.2: 29 rewrites of the re-judged STRONG ids (`docs/reviews/2026-11-27-giveaway-rejudge-2-2.md`): 20 pass every
+    pass; 9 got review fixes (blind solve + final review running at this note).
+  - The C24/C25 flags left after those rounds: one reader judged all 29 (`docs/reviews/2026-11-27-giveaway-rejudge-remaining.md`):
+    13 not a giveaway, recorded with their hash in `bank/tells-judged.json` (the build silences them until an edit);
+    16 STRONG (1.2, 1.3, 1.4) with a writer. When none is left, set `TELLS_FAIL = true` in dev/careers/bankBuild.mjs.
+- OPEN (found in the 2.2 review, 2026-11-27): SMS sender names CAN be verified where a sender ID register exists
+  (Australia from 1 July 2026; Ireland reported, page not opened). Source check the 2.2 card and chapter wording ("not
+  proven to the person receiving it") and every SMS question (e.g. i2-2-1c5ae044.2, .7, .9): add "in most places" where a
+  claim reads as universal. Never "never verified".
+- C25 mark tells: all folded into the rounds above (2026-11-27).
 - Owner paused once (2026-11-26); resumed on the owner's word.
 
 # Update 2026-11-25 (latest; read this first)
