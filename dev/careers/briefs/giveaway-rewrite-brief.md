@@ -26,6 +26,10 @@ one-line reason) when the tell only narrows to two, or the key is simply the pla
 tested (a definition question; an actor or motive named in plain English).
 
 ## Step 2: rewrite, keeping what is tested
+- **Never drop a clause an earlier fact check added** (found 2026-11-26: two 1.4 rewrites removed a stem clause that
+  pass 4 and oversight had added to settle a contested option, and the question became contested again). Before
+  rewriting a stem, read that question's history in `docs/reviews/bank-<obj>-*.md` (grep its id); keep the meaning of
+  every clause added there, rewording it only if it also carries the tell.
 - Keep the card, the decision tested, the key's meaning, slot, kind, level and pick unless the fix needs otherwise.
 - The stem keeps the deciding detail a KNOWING reader needs (B3), but must not name away the other options or reword the key.
 - Wrong options: real, plausible, same family as the key, each failing a stated stem detail; parallel in form and length;
