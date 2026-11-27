@@ -74,3 +74,36 @@ warnings left on these ids are stem words in wrong options (deliberate lures). E
 - 4810105c.2: with place words removed, everyday sense still puts a guard at a door.
 - 1d27ddab.2 "Higher-resolution cameras" and 4464ac34.5 "A chain across the plaza entry" rest on plain resolution and a
   plain chain; a low-light camera or a crash-rated barrier would be another matter, so the wording keeps them plain.
+
+## Review fixes
+Date: 2026-11-27. The 17 FAILs of [the review](2026-11-26-giveaway-review-1-1-and-1-2.md), applied with its exact text
+in `1-2.json` (rev +1 each, nothing else touched). Each id's history in `bank-1-2-*.md` and `bank-final-*.md` was read
+first; no clause an earlier fix added was dropped (1d27ddab.2 keeps "same model" on B; 84be52e0.6 keeps the facilities
+manager; b241c9e1.4 stays one user on two devices, clear of b7e50561.7 and 11f54fd8.8). Build preview: no problems, no
+C24 or C25 on these ids; the C10 warnings left on them are stem words in wrong options (lures).
+
+| id | what changed |
+|---|---|
+| i1-2-218c54fb.5 | Key text "Grant rights to job roles" (no longer restates "one by one"); why unchanged |
+| i1-2-11f54fd8.7 | Wrongs now all start "They stay," like the key: inside traffic trusted, stay only until identity checks replace them, stand in for identity checks |
+| i1-2-b7e50561.7 | Stem: employee at home 10:00 on a managed laptop, contractor in the newsroom 10:05 on a managed workstation; wrongs location, time, kind of device; explain and detail per review |
+| i1-2-479731d1.7 | Wrongs VPN (why kept), shared password, approved-staff list kept inside the app; key stays second |
+| i1-2-d12236b3.1 | Backup schedules and uptime replaced by "Commands the administrator sends to each PEP" and "Approvals from the change advisory board" |
+| i1-2-b241c9e1.4 | Stem: the same quote opened on both devices (closes the per-resource reading of C); C now "Which of the two requests came first" |
+| i1-2-bbe3e8cc.5 | B now "Cameras recording to a server at head office" (off site, but no one reviews it) |
+| i1-2-84be52e0.6 | New scene: alarms reach a monitoring center at once, police take about 40 minutes, intruders gone within 10; wrongs backup center, cameras, sirens; explain and detail per review |
+| i1-2-1d27ddab.2 | C now "Higher recording resolution on the same cameras" (closes the new-camera second answer) |
+| i1-2-1227072e.6 | Stem: the rug over the mat was the only rug in the corridor; key "Hide it so nothing gives away its position"; detail per review |
+| i1-2-3fd5834e.6 | B "Arm the system later in the night", D "Add a camera to check each alarm" |
+| i1-2-16c4c6d2.7 | Artifact mark emptied (lines unchanged) |
+| i1-2-f7da1d02.2 | Stem: made the easiest target an outside scan would find; ask, key "Drawing attacks away from the real gateway", explain, detail per review |
+| i1-2-f7da1d02.5 | New decision (legal review of an internet-facing honeypot that collected names and emails); adapted: ask "Which of the following should be done before the honeypot is deployed?" (the review's ask hit the forbidden phrase list), key "It is reviewed by legal counsel first" (same meaning, worded like the three "It is" wrongs so it is not the odd one out); key kept fourth |
+| i1-2-2b388cf0.6 | C now "A warning shown to whoever opens it" (also acts at the moment of opening) |
+| i1-2-1d176e79.4 | Stem adds "No system inside the issuer raised any alert."; ask how the issuer still learned; key "The planted data is watched for wherever it turns up" (kept first); wrongs encrypted, decoy server logged, card system blocked; explain and detail per review |
+| i1-2-1d176e79.8 | D now "A log entry for each attempt" (parallel to the key) |
+
+Still weak (non-knower reread): 1227072e.6 (the key is the only placement option beside weight and arming settings),
+1d176e79.4 (the new stem sentence rules out both system wrongs, so the forum sighting points to the key), 84be52e0.6
+and f7da1d02.5 (on-site guard, legal review of personal data read plainly) lean on the concept itself; b7e50561.7 and
+b241c9e1.4 still lean on their deciding detail. All want a fresh blind solve. The 1d176e79.8 D why says the try was
+found in the logs, which the stem implies (an incident review found it) but does not state.
