@@ -9,7 +9,10 @@
   - 1.3: DONE to oversight. 74 STRONG rewrites pass p1 to p4 (e7b138d); 11 non-strong reverted byte for byte. WAITING:
     oversight's re-read and stamp of the 74 (the message could not be delivered: the oversight session's socket was
     gone after a restart; give it these ids via lacks-all 1-3, which lists exactly the 74 missing oversight).
-  - 1.4: re-judge done (97 STRONG of 115, `docs/reviews/2026-11-26-giveaway-rejudge-1-4.md`); two writers rewriting.
+  - 1.1, 1.2, 1.4: DONE to oversight (2026-11-27). Rewrites of the STRONG ids (1.1/1.2: 52 of 64 flags, 1 kept with a
+    reason; 1.4: 97 of 115) pass p1, p2, p2b, p3, p4 (e.g. e6f9a0b and the p2b commit after it). WAITING with 1.3: oversight's
+    re-read and stamp; `lacks-all.mjs 1-1,1-2,1-3,1-4` lists exactly the 226 ids missing only oversight.
+  - 2.1: re-judge done (60 STRONG of 70, `docs/reviews/2026-11-27-giveaway-rejudge-2-1.md`); one writer rewriting.
   - Next: 1.1/1.2 (63 flagged) and 2.1 (66 flagged) re-judge; 2.2's 25 code hits (C25 REAL in
     `docs/reviews/2026-11-26-giveaway-sweep-code.md`); then make C24/C25 fail.
 - C25 mark tells to fold into each objective's next fix round (docs/reviews/2026-11-27-mark-tells.md): 1.2 ffabbe55.8 b7e50561.8 7daeebda.7; 1.4 f0f88c9f.8 9c84aaa9.8 87d6f423.8; 2.1 5d300acf.8 2cf358a6.8 f924dd16.8 8023de74.8 67047160.4; 2.2 691ab9ea.6 14b90d03.7 5e68d194.5 7ed0784b.7 04f1fe75.8 56057007.7.
