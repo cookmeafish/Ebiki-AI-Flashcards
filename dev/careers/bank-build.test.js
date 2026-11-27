@@ -9,7 +9,7 @@ import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { buildBank, questionHash, validateShipped, headingsByDomain } from './bankBuild.mjs'
 import { outlineGrams, verbatimProblems } from './verbatim.mjs'
-import { cardSig } from '../../src/features/legends/exam/examQuestion.js'
+import { cardSig, shapeExamQuestion } from '../../src/features/legends/exam/examQuestion.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const FIX = path.join(HERE, 'fixtures', 'beekeeping-fixture')
@@ -260,4 +260,38 @@ describe('build-bank.mjs and bank-stamp.mjs from the command line', () => {
     for (const p of ['p1', 'p2', 'p3', 'p4', 'oversight']) expect(run('bank-stamp.mjs', [p, '7.1', id, ...src]).code).toBe(0)
     expect(run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')])).code).toBe(0)
   }, 90000)
+})
+
+// C24/C25 are judged by a reader: a flag judged not a giveaway is silenced while the text is unchanged, an edit reopens
+// it, and TELLS_FAIL (switched on once the bank is clean) makes every unjudged flag a failure.
+describe('judged test-wise tells (tells-judged.json)', () => {
+  const ID = `${EXCLUDER}.0`
+  const hedged = () => edit(fixture(), ID, { options: read('bank/7-1.json').find((q) => q.id === ID).options.map((o) => (o.ok ? { ...o, t: 'Usually lets workers pass but stops the queen' } : o)) })
+  const tells = (r) => [...r.problems, ...r.warnings].filter((p) => /^C2[45] /.test(p) && p.includes(ID))
+  const hashNow = (f) => questionHash(shapeExamQuestion(f.sources['7-1.json'].find((q) => q.id === ID)).q)
+  it('an unjudged flag warns', () => {
+    const r = buildBank(hedged())
+    expect(tells(r)).toHaveLength(1)
+    expect(r.warnings.some((w) => w.includes('the only hedged option'))).toBe(true)
+  })
+  it('a flag judged WEAK, INHERENT or CLEAN on the same text is silenced', () => {
+    const f = hedged()
+    for (const verdict of ['WEAK', 'INHERENT', 'CLEAN']) expect(tells(buildBank({ ...f, tellsJudged: { [ID]: { hash: hashNow(f), verdict } } }))).toEqual([])
+  })
+  it('a STRONG verdict is never silenced', () => {
+    const f = hedged()
+    expect(tells(buildBank({ ...f, tellsJudged: { [ID]: { hash: hashNow(f), verdict: 'STRONG' } } }))).not.toEqual([])
+  })
+  it('an edit after the verdict reopens it, and says the entry is stale', () => {
+    const judged = { [ID]: { hash: hashNow(hedged()), verdict: 'WEAK' } }
+    const g = edit(hedged(), ID, { ask: 'Which of the following describes what a queen excluder is for?' })
+    const out = tells(buildBank({ ...g, tellsJudged: judged }))
+    expect(out.some((p) => p.includes('no longer matches'))).toBe(true)
+    expect(out.some((p) => p.includes('the only hedged option'))).toBe(true)
+  })
+  it('with tellsFail an unjudged flag is a problem, a judged one still passes', () => {
+    const f = hedged()
+    expect(buildBank({ ...f, tellsFail: true }).problems.some((p) => p.startsWith('C25') && p.includes(ID))).toBe(true)
+    expect(tells(buildBank({ ...f, tellsFail: true, tellsJudged: { [ID]: { hash: hashNow(f), verdict: 'INHERENT' } } }))).toEqual([])
+  })
 })

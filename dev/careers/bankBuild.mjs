@@ -10,6 +10,14 @@ import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, check
 
 export const PASSES = ['p1', 'p2', 'p2b', 'p3', 'p4', 'oversight']
 // SHA-256 of the question's JSON with its keys in the frozen order, `rev` left out.
+// C24/C25 (test-wise tells) are judged by a reader, not by the code: a flag a separate reader judged WEAK, INHERENT or
+// CLEAN is recorded in <src>/bank/tells-judged.json { qid: { hash, verdict, reason, record } } and silenced while the
+// question's text is unchanged (an edit reopens it). TELLS_FAIL turns every unjudged flag into a failure; it is switched
+// on once the whole bank is clean (oversight, 2026-11-26: "make C24 fail only when the bank is clean").
+export const TELLS_FAIL = false
+export const TELL_KEEP = new Set(['WEAK', 'INHERENT', 'CLEAN'])
+export const tellJudged = (q, judged, hashOf) => { const j = judged?.[q.id]; return !!j && TELL_KEEP.has(j.verdict) && j.hash === hashOf(q) }
+
 export const questionHash = (q) => crypto.createHash('sha256').update(JSON.stringify(canonicalQuestion(q, { withRev: false }))).digest('hex')
 export const objFile = (obj) => `q-${obj.replace('.', '-')}.json`
 export const sourceFile = (obj) => `${obj.replace('.', '-')}.json`
@@ -42,7 +50,7 @@ const fmt = (f) => `${f.check} ${f.id}: ${f.msg}`
 // `phrases` = the private forbidden phrase list, or null (skipped; the caller prints the warning).
 // `shortReasons` = { cardId: reason } from bank/short.json: a card may ship with 6 to 9 questions only with --allow-short
 // AND its reason, which the manifest records (validateShipped then needs it, so a hand edit down to 6 fails).
-export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, preview = false, previous = null }) {
+export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL }) {
   const problems = []
   const warnings = []
   const ctx = { ...courseIndex(pkg), headingsFor: headingsByDomain(chapters) }
@@ -56,8 +64,16 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
     const fileObj = name.replace(/\.json$/, '').replace('-', '.')
     for (const raw of list) {
       const s = shapeExamQuestion(raw)
-      const fs = s.ok ? checkQuestion(s.q, ctx) : s.problems.map((msg) => ({ check: 'C1', level: 'fail', id: raw?.id ?? '?', msg }))
+      let fs = s.ok ? checkQuestion(s.q, ctx) : s.problems.map((msg) => ({ check: 'C1', level: 'fail', id: raw?.id ?? '?', msg }))
       const q = s.ok ? s.q : raw
+      if (s.ok) {
+        const tell = (x) => x.check === 'C24' || x.check === 'C25'
+        if (tellJudged(q, tellsJudged, questionHash)) fs = fs.filter((x) => !tell(x))
+        else {
+          if (tellsJudged[q.id]) fs.push({ check: 'C25', level: 'warn', id: q.id, msg: 'its tells-judged entry no longer matches the text (judge it again)' })
+          if (tellsFail) for (const x of fs) if (tell(x)) x.level = 'fail'
+        }
+      }
       if (s.ok && q.obj !== fileObj) fs.push({ check: 'C3', level: 'fail', id: q.id, msg: `in ${name}, but obj is ${q.obj}` })
       if (s.ok && findCopies) fs.push(...checkOwnWords(q, findCopies))
       if (s.ok && phrases) fs.push(...checkForbidden(q, phrases))

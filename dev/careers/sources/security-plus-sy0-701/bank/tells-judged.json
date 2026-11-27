@@ -1,0 +1,80 @@
+{
+ "i1-2-b1e0e898.6": {
+  "hash": "d7105605bd8cea7b0d36d69e84499d25f1092553e256731a215036d5a865c16b",
+  "verdict": "WEAK",
+  "reason": "'Walking straight toward it' hints at crossing the view and the lights-off decoy is silly, but the glass-door and signal-strength decoys still need PIR knowledge.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-3-734d6e30.0": {
+  "hash": "96d6ff6eb6b1973272ed7ca633de9d441a221f99a5be5e36c86172126bcc2b7d",
+  "verdict": "INHERENT",
+  "reason": "'Old, fragile, often unsupported' is the plain everyday meaning of 'legacy'.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-3-734d6e30.8": {
+  "hash": "8ca3d2d71a5ab7bd9f95dc2d189efe4ea9c395ed5665e6e14caf32e94e52d437",
+  "verdict": "WEAK",
+  "reason": "The 'No risk' and 'Not rated' decoys are absurd, but 'lower risk, since the old program is not changed' stays a fair choice against the key.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-0208d295.5": {
+  "hash": "6078fda78610b1a8d873b14cbf721f7e7e834d32c56cc3a01c9c91753b64209a",
+  "verdict": "CLEAN",
+  "reason": "Keeping the key secret or making it longer look plausible to a non-knower; choosing the CA-signed certificate takes PKI knowledge.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-0efce9eb.9": {
+  "hash": "6605b62519e74590d67d03e85457fcd317cc7bbd7334ecd58f5d5fd8b6d140e1",
+  "verdict": "WEAK",
+  "reason": "The decoys lean on absolutes ('automatically', 'only', 'by default'), but key E is not hedged and telling SAN from wildcard still takes knowledge.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-1cd176a8.1": {
+  "hash": "a9497c7165f248aaab1e053c28e1197a61fe2c41addcab4ded408f5be682f9e8",
+  "verdict": "INHERENT",
+  "reason": "'The key' is the everyday meaning of what stays secret; the algorithm-design decoy still tempts someone who doesn't know Kerckhoffs.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-2c8a9b3f.8": {
+  "hash": "a9e995111919bc85e1cb5e8c22d603db91f3586c9a64e57c8070528c727b1c04",
+  "verdict": "WEAK",
+  "reason": "The artifact excludes C ('export blocked') and D is absurd, but 'opens with the usual startup code' stays fair unless you understand sealing to boot measurements.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-6b4f11cb.0": {
+  "hash": "087b65bf78df0ad26ccbbda5f8ff02db551a4d3aa912e818d86da995567ec326",
+  "verdict": "WEAK",
+  "reason": "The key is the only hedged option ('may span'), but the decoys are fair scope descriptions rather than absolutes, and volume versus partition needs knowledge.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-82dc7dfc.2": {
+  "hash": "e05457785bde7be1ceb912b545f733b462018a2c36c38d8f18fba995c1cdc84a",
+  "verdict": "WEAK",
+  "reason": "The planted not-after date and the lone hedge point toward C, but decoy D also leans on expiry, so it only narrows to two.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i1-4-959d0133.9": {
+  "hash": "3d4c48d09d8c1f20c48dd1f15cd41883e5067ede4df503ac2b86380378d97d11",
+  "verdict": "WEAK",
+  "reason": "Only C shares 'data section' with the stem and E is an absolute ('alone'), but picking the container over partition or volume encryption for the bundle still takes knowledge.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i2-1-065ea13c.5": {
+  "hash": "7c686313f1dabbd2e4e6e6d09d1317a782f75f8f4ebd0be94b0b3b68574e5cae",
+  "verdict": "INHERENT",
+  "reason": "War is between nations by its plain meaning, so the two options naming nations are the everyday reading of the term.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i2-2-7ed0784b.4": {
+  "hash": "2560145cef0778871d25e58d044aa2f830bfdaea72f84ffbd5def4d1ef5a023e",
+  "verdict": "WEAK",
+  "reason": "'Same flat network' leans toward segmenting, but replacing factory passwords is a fair, real hardening choice that tempts a non-knower.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ },
+ "i2-2-9587385b.0": {
+  "hash": "d0f0b91de5a52832dc07bd0588bef5ce830466d2bc996a87e08a502e41f909f7",
+  "verdict": "INHERENT",
+  "reason": "'Fake messages, usually email' is the commonly known meaning of phishing; the vishing and smishing decoys need knowledge to rule out.",
+  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
+ }
+}
