@@ -12,6 +12,7 @@
   - 1.4: re-judge done (97 STRONG of 115, `docs/reviews/2026-11-26-giveaway-rejudge-1-4.md`); two writers rewriting.
   - Next: 1.1/1.2 (63 flagged) and 2.1 (66 flagged) re-judge; 2.2's 25 code hits (C25 REAL in
     `docs/reviews/2026-11-26-giveaway-sweep-code.md`); then make C24/C25 fail.
+- C25 mark tells to fold into each objective's next fix round (docs/reviews/2026-11-27-mark-tells.md): 1.2 ffabbe55.8 b7e50561.8 7daeebda.7; 1.4 f0f88c9f.8 9c84aaa9.8 87d6f423.8; 2.1 5d300acf.8 2cf358a6.8 f924dd16.8 8023de74.8 67047160.4; 2.2 691ab9ea.6 14b90d03.7 5e68d194.5 7ed0784b.7 04f1fe75.8 56057007.7.
 - Owner paused once (2026-11-26); resumed on the owner's word.
 
 # Update 2026-11-25 (latest; read this first)
