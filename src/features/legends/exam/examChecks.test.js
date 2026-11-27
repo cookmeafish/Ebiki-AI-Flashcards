@@ -1,7 +1,7 @@
 // Checks C1 to C23 (examChecks.js): an invented passing and failing case for each. Pottery only (testFixtures.js);
 // the forbidden-phrase cases use invented phrases, never the private list.
 import { describe, it, expect } from 'vitest'
-import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames, formTells } from './examChecks.js'
+import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames, formTells, markTells } from './examChecks.js'
 import { cardSig } from './examQuestion.js'
 import { potteryPackage, potteryExample, potteryLevel1, POTTERY_CARDS, POTTERY_HEADINGS } from './testFixtures.js'
 import { outlineGrams, verbatimProblems } from '../../../../dev/careers/verbatim.mjs'
@@ -435,6 +435,72 @@ describe('C25 test-wise tells (warn)', () => {
     const opts = (k) => [o('Crazing always ruins the pot'), o(k, true), o('Only stoneware can craze'), o('Every glaze crazes in time')]
     expect(tellOf(q('', 'Which statement about crazing is accurate?', opts('It can be fixed by a slower cool')))).toMatch(/absolutes beside a hedged answer/)
     expect(tellOf(q('', 'Which statement about crazing is accurate?', opts('No glaze can be fixed once crazed')))).not.toMatch(/absolutes/)
+  })
+})
+
+describe('C25 (m) mark tells: the highlighted lines point at the answer alone (warn)', () => {
+  const o = (t, ok = false) => ({ t, ok, item: null, why: 'x' })
+  const q = (lines, mark, ask, options) => ({ ...ex({ word: '', runner: null, edge: null }), kind: 'artifact', stem: 'A studio lead reviews the kiln log below.', ask, artifact: { type: 'log', lines, mark }, options, pick: options.filter((x) => x.ok).length })
+  const tell = (x) => markTells(x).join(' | ')
+  const KILN = ['1  kiln A  cone 6  cooled 12 h  ok', '2  kiln B  cone 10  cooled 2 h  cracked', '3  kiln C  cone 6  cooled 10 h  ok', '4  kiln D  cone 04  cooled 8 h  ok']
+  const lineOpts = (k) => [1, 2, 3, 4].map((n) => o(`Line ${n}`, n === k))
+  it('which line: the mark is exactly the answer\'s line (by number, ordinal or the line\'s own words)', () => {
+    expect(tell(q(KILN, [1], 'Which line shows a cool that was too fast?', lineOpts(2)))).toMatch(/marks only the answer's line 2/)
+    expect(tell(q(KILN, [1], 'Which line shows a cool that was too fast?', [o('The first line'), o('The second line', true), o('The third line'), o('The last line')]))).toMatch(/marks only the answer's line 2/)
+    expect(tell(q(KILN, [1], 'Which kiln cooled too fast?', [o('Kiln A'), o('Kiln B', true), o('Kiln C'), o('Kiln D')]))).toMatch(/marks only the answer's line 2/)
+    const f = checkQuestion(q(KILN, [1], 'Which line shows a cool that was too fast?', lineOpts(2)), ctx).filter((x) => /marks only/.test(x.msg))
+    expect(f.map((x) => [x.check, x.level])).toEqual([['C25', 'warn']])
+  })
+  it('which line near misses: the mark covers evidence beyond the answer\'s line, or another line, or nothing', () => {
+    expect(tell(q(KILN, [0, 1], 'Which line shows a cool that was too fast?', lineOpts(2)))).toBe('')
+    expect(tell(q(KILN, [1, 2, 3], 'Which line shows a cool that was too fast?', lineOpts(2)))).toBe('')
+    expect(tell(q(KILN, [2], 'Which line shows a cool that was too fast?', lineOpts(2)))).toBe('')
+    expect(tell(q(KILN, [], 'Which line shows a cool that was too fast?', lineOpts(2)))).toBe('')
+  })
+  const NAMES = ['Approved glazes:', '  satin-white.glz, celadon.glz,', '  tenmoku.glz, ash-green.glz']
+  const nameOpts = (k) => [o('satin-white.glz'), o('celadon.glz'), o('tenmoku.glz'), o(k, true)]
+  it('which line, inverse: the mark holds exactly the wrong options and the answer is printed nowhere', () => {
+    expect(tell(q(NAMES, [1, 2], 'Which glaze is not approved?', nameOpts('shino-red.glz')))).toMatch(/exactly the wrong options' lines 2, 3/)
+  })
+  it('inverse near misses: a wrong option also printed nowhere, or the answer printed', () => {
+    const x = q(NAMES, [1, 2], 'Which glaze is not approved?', nameOpts('shino-red.glz'))
+    x.options[0] = o('oribe.glz')
+    expect(tell(x)).toBe('')
+    expect(tell(q(NAMES, [1, 2], 'Which glaze is approved?', [o('shino-red.glz'), o('oribe.glz'), o('kaki.glz'), o('ash-green.glz', true)]))).toBe('')
+  })
+  const LOG = ['ALERT  wheel-3  stalled  operator=jo', 'NOTE   wheel-3  belt worn through', 'INFO   wheel-4  running']
+  const beltOpts = () => [o('The belt on the wheel wore out', true), o('The operator pressed too hard'), o('The power to the studio failed'), o('The clay was too wet')]
+  it('restated: every marked line holds a word only the answer has, and none backs a wrong option', () => {
+    expect(tell(q(LOG, [1], 'Which explains why wheel-3 stalled?', beltOpts()))).toMatch(/every marked line restates the answer \("belt"/)
+  })
+  it('restated near misses: a marked line also backs a wrong option, or a marked line restates nothing', () => {
+    expect(tell(q(LOG, [0, 1], 'Which explains why wheel-3 stalled?', beltOpts()))).toBe('') // line 1 backs the operator option
+    const LOG2 = [LOG[0], LOG[1], 'INFO   studio power steady all day']
+    expect(tell(q(LOG2, [1, 2], 'Which explains why wheel-3 stalled?', beltOpts()))).toBe('') // line 3 restates no answer word
+  })
+  const BATCH = ['batch  recipe  result', 'B-11   r7731   crawled', 'B-12   r2240   clean', 'B-13   r7731   crawled']
+  const batchOpts = (w = 'The kiln was fired too hot') => [o('One recipe was reused for both batches', true), o(w), o('The clay came from two sellers'), o('The pots were glazed too thin')]
+  it('repeated value: the marked lines share a value no other line has, only the answer speaks of reuse', () => {
+    expect(tell(q(BATCH, [1, 3], 'What do the marked lines show?', batchOpts()))).toMatch(/share "r7731" and only the answer speaks of reuse/)
+  })
+  it('repeated value near misses: a wrong option speaks of reuse too, the value is not repeated, or only a label repeats', () => {
+    expect(tell(q(BATCH, [1, 3], 'What do the marked lines show?', batchOpts('The same kiln fired both batches')))).toBe('')
+    expect(tell(q(BATCH, [1, 2], 'What do the marked lines show?', batchOpts()))).toBe('')
+    expect(tell(q(['batch B-11 kiln note', 'batch B-12 clean', 'batch B-13 kiln note'], [0, 2], 'What do the marked lines show?', batchOpts()))).toBe('')
+  })
+  const CERT = ['Seller certificate check: glaze-supply.example', 'Issuer   : Example Trade CA', 'Status   : revoked by issuer', 'Chain    : complete']
+  const certOpts = (k = 'The seller\'s certificate was revoked') => [o('The chain is missing a link'), o(k, true), o('The issuer is unknown'), o('The name does not match')]
+  it('verdict: a marked line prints the verdict only the answer names', () => {
+    expect(tell(q(CERT, [2], 'What does the check show?', certOpts()))).toMatch(/marked line 3 prints the verdict "revoked"/)
+    const SIG = ['Glaze recipe file: tenmoku.glz', 'Signature: invalid (digest mismatch)', 'Signer: studio lead']
+    expect(tell(q(SIG, [1], 'What does the check show?', [o('The signer is not trusted'), o('The file is encrypted'), o('The file changed after it was signed', true), o('The recipe is too old')]))).toMatch(/verdict "invalid"/)
+  })
+  it('verdict near misses: the verdict line is not marked, a wrong option names it too, or the answer denies it', () => {
+    expect(tell(q(CERT, [1], 'What does the check show?', certOpts()))).toBe('')
+    const x = q(CERT, [2], 'What does the check show?', certOpts())
+    x.options[0] = o('The issuer\'s own certificate was revoked')
+    expect(tell(x)).toBe('')
+    expect(tell(q(CERT, [2], 'What does the check show?', certOpts('The certificate was not revoked')))).not.toMatch(/verdict/)
   })
 })
 

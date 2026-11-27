@@ -1,5 +1,5 @@
 {
- "note": "Objective 2.2 questions in OLD forms from git (each with the tell reviewers found) and their CURRENT fixed forms, kept only as test input for C24 and C25 (dev/careers/bank-giveaway.test.js). \"missed\" are old forms the code cannot see (documented limits). \"sweep\": real tells from the 1.1 to 2.1 hand sweeps as committed in c452be7, for the overlap and hedge detectors.",
+ "note": "Objective 2.2 questions in OLD forms from git (each with the tell reviewers found) and their CURRENT fixed forms, kept only as test input for C24 and C25 (dev/careers/bank-giveaway.test.js). \"missed\" are old forms the code cannot see (documented limits). \"sweep\": real tells from the 1.1 to 2.1 hand sweeps as committed in c452be7, for the overlap and hedge detectors. \"marks\" and \"markMissed\": shipped 1.2 and 1.4 artifact questions (eecaa66) whose mark highlights only the answer, for the C25 mark tells (docs/reviews/2026-11-27-mark-tells.md).",
  "old": [
   {
    "from": "9b70302",
@@ -1497,6 +1497,544 @@
     "source": {
      "card": "definition",
      "chapter": "Threat actor (threat source, adversary)"
+    }
+   }
+  }
+ ],
+ "marks": [
+  {
+   "from": "eecaa66",
+   "shape": "line",
+   "tell": "options \"Line 1\" to \"Line 4\"; the mark is only line 2, the answer",
+   "q": {
+    "id": "i1-4-e6e8fe7f.8",
+    "item": "i1-4-e6e8fe7f",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "k59tul",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security analyst at a home care agency reviews this report on where client data is stored and sent.",
+    "bullets": [],
+    "ask": "Which line of the report shows client data left without encryption?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "1  nurse laptops       at rest     AES-256 (on)",
+      "2  office file share   at rest     none",
+      "3  scheduling portal   in transit  TLS 1.3 (on)",
+      "4  nightly backups     at rest     AES-256 (on)"
+     ],
+     "mark": [
+      1
+     ]
+    },
+    "options": [
+     {
+      "t": "Line 1",
+      "ok": false,
+      "item": null,
+      "why": "Line 1 shows the laptops encrypted at rest with AES-256."
+     },
+     {
+      "t": "Line 2",
+      "ok": true,
+      "item": null,
+      "why": "Line 2 shows the file share with no encryption, so its data is plaintext at rest."
+     },
+     {
+      "t": "Line 3",
+      "ok": false,
+      "item": null,
+      "why": "Line 3 shows portal traffic encrypted in transit with TLS."
+     },
+     {
+      "t": "Line 4",
+      "ok": false,
+      "item": null,
+      "why": "Line 4 shows the backups encrypted at rest with AES-256."
+     }
+    ],
+    "detail": "2  office file share   at rest     none",
+    "runner": null,
+    "edge": null,
+    "explain": "Stored data needs encryption at rest and moving data needs encryption in transit. The file share is the one location with no encryption at all.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Transport encryption (communication encryption, data in transit)"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "line",
+   "tell": "options name entries by their algorithm; the mark is only the ECC 384-bit entry, the answer",
+   "q": {
+    "id": "i1-4-17771215.8",
+    "item": "i1-4-17771215",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "spi29u",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security engineer at a stock exchange reviews this key inventory.",
+    "bullets": [],
+    "ask": "Which entry offers the highest security strength?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "market-data feed   AES-128",
+      "member portal      RSA-2048",
+      "order signing      ECC 384-bit",
+      "old batch link     3DES"
+     ],
+     "mark": [
+      2
+     ]
+    },
+    "options": [
+     {
+      "t": "The AES-128 entry",
+      "ok": false,
+      "item": null,
+      "why": "AES-128 gives about 128 bits of strength."
+     },
+     {
+      "t": "The RSA-2048 entry",
+      "ok": false,
+      "item": null,
+      "why": "RSA-2048 gives about 112 bits."
+     },
+     {
+      "t": "The legacy 3DES entry",
+      "ok": false,
+      "item": null,
+      "why": "3DES gives about 112 bits and is a legacy cipher."
+     },
+     {
+      "t": "The ECC 384-bit entry",
+      "ok": true,
+      "item": "i1-4-17771215",
+      "why": "A 384-bit ECC key gives about 192 bits of strength, the most here."
+     }
+    ],
+    "detail": "order signing      ECC 384-bit",
+    "runner": null,
+    "edge": null,
+    "explain": "Under NIST's comparable strengths, ECC 384-bit is about 192 bits, AES-128 about 128, and RSA-2048 and 3DES about 112.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Key length (key size and strength)"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "restated",
+   "tell": "the one marked line is the 3DES/MD5 proposal the answer says to replace; nothing marked backs a wrong option",
+   "q": {
+    "id": "i1-4-1cd176a8.8",
+    "item": "i1-4-1cd176a8",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 3,
+    "cardSig": "1rrpxhm",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A network engineer at a county water district reviews this VPN configuration.",
+    "bullets": [],
+    "ask": "Which change should the engineer request?",
+    "artifact": {
+     "type": "config",
+     "lines": [
+      "vpn proposal 1: encryption=3des  integrity=md5     group=14",
+      "vpn proposal 2: encryption=aes256 integrity=sha256 group=19",
+      "peer branch-07.water.example: proposals 1,2"
+     ],
+     "mark": [
+      0
+     ]
+    },
+    "options": [
+     {
+      "t": "Replace AES-256 with 3DES for compatibility",
+      "ok": false,
+      "item": null,
+      "why": "3DES is the outdated choice here; moving to it weakens the tunnel."
+     },
+     {
+      "t": "Remove the hash setting from both lines",
+      "ok": false,
+      "item": null,
+      "why": "Removing integrity checks makes the tunnel weaker."
+     },
+     {
+      "t": "Replace 3DES and MD5 with AES and SHA-256",
+      "ok": true,
+      "item": "i1-4-1cd176a8",
+      "why": "The first proposal uses 3DES, which NIST no longer allows for new encryption, and MD5, which current IPsec standards forbid; current choices are AES and SHA-256."
+     },
+     {
+      "t": "Leave both proposals as they are",
+      "ok": false,
+      "item": null,
+      "why": "Leaving outdated algorithms in place keeps the weakness."
+     }
+    ],
+    "detail": "vpn proposal 1: encryption=3des  integrity=md5     group=14",
+    "runner": null,
+    "edge": null,
+    "explain": "Outdated algorithms such as 3DES and MD5 should be replaced with current ones such as AES and SHA-256.",
+    "source": {
+     "card": "example",
+     "chapter": "Encryption algorithms (ciphers)"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "verdict",
+   "tell": "the marked line prints \"signature invalid (digest mismatch)\" and only the answer says the file or signature changed",
+   "q": {
+    "id": "i1-4-4aba3000.8",
+    "item": "i1-4-4aba3000",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "1y129b3",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A desktop administrator at an accounting firm checks an installer before deploying it.",
+    "bullets": [],
+    "ask": "What does the result show?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "Signature check: invoice-tool-3.2.msi",
+      "Algorithm : sha256WithRSAEncryption",
+      "Signer    : CN=Example Accounting Tools",
+      "Status    : signature invalid (digest mismatch)",
+      "Chain     : certificate chains to a trusted root"
+     ],
+     "mark": [
+      3
+     ]
+    },
+    "options": [
+     {
+      "t": "The signer's certificate is not trusted",
+      "ok": false,
+      "item": null,
+      "why": "The chain line says the certificate chains to a trusted root."
+     },
+     {
+      "t": "The installer is encrypted and cannot be read by the tool",
+      "ok": false,
+      "item": null,
+      "why": "A signature check says nothing about encryption."
+     },
+     {
+      "t": "The signature was made with a public key",
+      "ok": false,
+      "item": null,
+      "why": "Signing always uses a private key; the result shows a digest mismatch, not a key mix-up."
+     },
+     {
+      "t": "The file or its signature changed after signing",
+      "ok": true,
+      "item": "i1-4-4aba3000",
+      "why": "A digest mismatch means the hash of what arrived does not match what was signed."
+     }
+    ],
+    "detail": "Status    : signature invalid (digest mismatch)",
+    "runner": null,
+    "edge": null,
+    "explain": "The verifier hashes what it received and compares it with what the signature covers. A mismatch means alteration, so the installer should not be deployed.",
+    "source": {
+     "card": "definition",
+     "chapter": "Digital signatures"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "inverse",
+   "tell": "the marked SAN lines print every wrong host name; the answer is the only host printed nowhere",
+   "q": {
+    "id": "i1-4-0efce9eb.8",
+    "item": "i1-4-0efce9eb",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "1sb6spm",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A web administrator at a travel agency checks the names on a certificate before installing it on a load balancer.",
+    "bullets": [],
+    "ask": "Which host name will fail the name check with this certificate?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "X509v3 Subject Alternative Name:",
+      "  DNS:pinecrest.test, DNS:www.pinecrest.test,",
+      "  DNS:pinecrest-booking.test, IP Address:198.51.100.22"
+     ],
+     "mark": [
+      1,
+      2
+     ]
+    },
+    "options": [
+     {
+      "t": "www.pinecrest.test",
+      "ok": false,
+      "item": null,
+      "why": "It is listed, so it passes."
+     },
+     {
+      "t": "pinecrest-booking.test",
+      "ok": false,
+      "item": null,
+      "why": "It is listed, so it passes, even though it is another domain."
+     },
+     {
+      "t": "pinecrest.test",
+      "ok": false,
+      "item": null,
+      "why": "The bare domain is listed, so it passes."
+     },
+     {
+      "t": "shop.pinecrest.test",
+      "ok": true,
+      "item": "i1-4-0efce9eb",
+      "why": "It is not listed in the SAN extension, so the name check fails."
+     }
+    ],
+    "detail": "  DNS:pinecrest-booking.test, IP Address:198.51.100.22",
+    "runner": null,
+    "edge": null,
+    "explain": "A client passes the name check when the name it connected to matches any SAN entry. Names not listed fail.",
+    "source": {
+     "card": "example",
+     "chapter": "Subject Alternative Name (SAN) certificates"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "repeat",
+   "tell": "the two marked rows share one salt value; only the answer speaks of reuse",
+   "q": {
+    "id": "i1-4-78ec4275.8",
+    "item": "i1-4-78ec4275",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "ijwuc",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A penetration tester at a manufacturing firm dumps part of a password table during an approved test.",
+    "bullets": [],
+    "ask": "What weakness do the marked lines show?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "user     salt     hash",
+      "mbaker   3c9e1f   7a0d...e41c",
+      "tlin     a52b70   c19f...8b02",
+      "rosei    3c9e1f   7a0d...e41c"
+     ],
+     "mark": [
+      1,
+      3
+     ]
+    },
+    "options": [
+     {
+      "t": "The hashes were encrypted with a single key",
+      "ok": false,
+      "item": null,
+      "why": "Nothing shows encryption; equal salt and password give equal hashes."
+     },
+     {
+      "t": "The salts are secret values that were exposed",
+      "ok": false,
+      "item": null,
+      "why": "Salts are not secret, so being visible is not the weakness."
+     },
+     {
+      "t": "The hashing function used is reversible",
+      "ok": false,
+      "item": null,
+      "why": "The output does not show reversibility; it shows two identical hashes."
+     },
+     {
+      "t": "One salt value was reused across accounts",
+      "ok": true,
+      "item": "i1-4-78ec4275",
+      "why": "Both rows share salt 3c9e1f and produce the same hash, so equal passwords are visible as equal."
+     }
+    ],
+    "detail": "rosei    3c9e1f   7a0d...e41c",
+    "runner": null,
+    "edge": null,
+    "explain": "A salt must be unique per password. Reusing one lets equal passwords give equal hashes, so cracking one cracks the other.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Salting (password hashing with a salt)"
+    }
+   }
+  },
+  {
+   "from": "eecaa66",
+   "shape": "restated",
+   "tell": "the one marked line says the decoy serves no business users; only the answer speaks of users",
+   "q": {
+    "id": "i1-2-16c4c6d2.7",
+    "item": "i1-2-16c4c6d2",
+    "obj": "1.2",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "1ny6t6i",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security analyst at a university reviews the alert below from the deception platform.",
+    "bullets": [],
+    "ask": "Which of the following explains why the team should investigate 192.0.2.44 at once?",
+    "artifact": {
+     "type": "message",
+     "lines": [
+      "ALERT  decoy-hr-db  login attempt user=admin from 192.0.2.44",
+      "NOTE   decoy-hr-db serves no business users"
+     ],
+     "mark": [
+      1
+     ]
+    },
+    "options": [
+     {
+      "t": "No legitimate user ever contacts the decoy",
+      "ok": true,
+      "item": "i1-2-16c4c6d2",
+      "why": "The decoy has no business users, so any login attempt on it comes from an intruder."
+     },
+     {
+      "t": "The decoy holds the HR team's real records",
+      "ok": false,
+      "item": null,
+      "why": "A decoy holds fake data, not real records."
+     },
+     {
+      "t": "The login attempt on the decoy succeeded",
+      "ok": false,
+      "item": null,
+      "why": "The alert reports an attempt, not a success; the attempt alone is enough."
+     },
+     {
+      "t": "The decoy blocked the host from the network",
+      "ok": false,
+      "item": null,
+      "why": "Decoys do not block; this one only raised an alert."
+     }
+    ],
+    "detail": "decoy-hr-db serves no business users",
+    "runner": null,
+    "edge": null,
+    "explain": "Any interaction with a decoy is suspicious by definition. A single login attempt is a high-confidence sign of an intruder.",
+    "source": {
+     "card": "keyPoints",
+     "chapter": "Honeypot (decoy system)"
+    }
+   }
+  }
+ ],
+ "markMissed": [
+  {
+   "from": "eecaa66",
+   "why": "the marked line (\"included in block ..., confirmations\") and the answer (\"recorded in the shared record\") share no word: a paraphrase only meaning sees",
+   "q": {
+    "id": "i1-4-6739a71b.8",
+    "item": "i1-4-6739a71b",
+    "obj": "1.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "1u2x2e",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An investigator at a financial regulator checks a disputed transfer using a public block explorer.",
+    "bullets": [],
+    "ask": "What does the output let the investigator confirm?",
+    "artifact": {
+     "type": "output",
+     "lines": [
+      "explorer lookup: tx 4c91...e07b",
+      "from: addr_7Qe...   to: addr_2Lm...",
+      "amount: 1.25",
+      "included in block 912,440, confirmations: 14"
+     ],
+     "mark": [
+      3
+     ]
+    },
+    "options": [
+     {
+      "t": "The real legal names of both parties to the transfer",
+      "ok": false,
+      "item": null,
+      "why": "The record shows addresses, not names."
+     },
+     {
+      "t": "That the transfer was encrypted",
+      "ok": false,
+      "item": null,
+      "why": "Nothing is encrypted; the details are openly visible."
+     },
+     {
+      "t": "That a bank approved the transfer",
+      "ok": false,
+      "item": null,
+      "why": "No bank appears; the network included the transaction in a block."
+     },
+     {
+      "t": "The transfer is recorded in the shared record",
+      "ok": true,
+      "item": "i1-4-6739a71b",
+      "why": "The lookup shows the transaction, its amount and the block that includes it, visible to anyone."
+     }
+    ],
+    "detail": "included in block 912,440, confirmations: 14",
+    "runner": null,
+    "edge": null,
+    "explain": "An open public ledger lets anyone verify a transaction independently. It shows addresses and amounts, not real names.",
+    "source": {
+     "card": "example",
+     "chapter": "Open public ledger"
     }
    }
   }

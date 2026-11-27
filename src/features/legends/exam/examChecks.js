@@ -430,6 +430,125 @@ export function formTells(q, ctx = null) {
   const abs = wrong.filter((o) => has(o, ABSOLUTE_WORDS))
   // An answer that is itself absolute ("No key can turn it back", "Nothing, since ...") is no hedged answer.
   if (abs.length >= C25.absMin && !keys.some((o) => has(o, KEY_ABSOLUTES)) && keys.some((o) => has(o, SOFT_HEDGES))) out.push(`wrong options ${quote(abs)} are absolutes beside a hedged answer`)
+  out.push(...markTells(q))
+  return out
+}
+
+// (m) mark tells: the artifact's highlighted lines point at the answer and nothing else, so the reader picks it without
+// reading the artifact. A mark over evidence that includes the answer's line beside other lines is fine (never fires).
+// Shapes: which-line (options name lines; the mark is exactly the answer's line, or exactly the wrong options' lines
+// with the answer printed nowhere), restated (every marked line holds a word only the answer has, no marked line backs a
+// wrong option), repeated value (marked lines share a value no other line has, only the answer speaks of reuse), and
+// verdict (a marked line prints the verdict the answer names, no wrong option names it).
+const ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 }
+const LINE_REF = /^(?:the )?(?:(?:line|row|entry|record) (\d+)|(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last) (?:line|row|entry|record))$/
+// Tokens of an artifact line or option: fold words, their stems, and the compact form of a joined chunk ("AES-128" is
+// also "aes128", "384-bit" also "384bit").
+function refTokens(text) {
+  const out = new Set(tokens(text))
+  for (const w of [...out]) out.add(stemWord(w))
+  for (const c of String(text).toLowerCase().split(/[\s,;=()[\]"']+/)) {
+    const k = c.replace(/[^\p{L}\p{N}]/gu, '')
+    if (k.length >= 3 && k !== c.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')) out.add(k)
+  }
+  return out
+}
+// A whole option printed inside a line ("www.example.test" in "DNS:www.example.test,"), on name boundaries.
+const printedIn = (opt, line) => {
+  const o = opt.toLowerCase().trim().replace(/^the /, '')
+  if (o.length < 3) return false
+  return new RegExp(`(^|[^a-z0-9.\\-])${escRe(o)}($|[^a-z0-9\\-]|\\.(?![a-z0-9]))`).test(line.toLowerCase())
+}
+// The one artifact line an option names, or null (none or several), or -1 (the option is printed in no line and holds
+// no word only one line has).
+export function optionLine(o, lines) {
+  const t = fold(o.t)
+  const ref = t.match(LINE_REF)
+  if (ref) {
+    const n = ref[1] ? Number(ref[1]) : ref[2] === 'last' ? lines.length : ORDINALS[ref[2]]
+    // Lines that print their own numbers ("2  office file share ...") are named by them.
+    const own = lines.findIndex((l) => new RegExp(`^\\s*${n}\\b`).test(l))
+    const i = lines.every((l) => /^\s*\d+\b/.test(l)) && own >= 0 ? own : n - 1
+    return i >= 0 && i < lines.length ? i : null
+  }
+  const printed = lines.map((l, i) => (printedIn(o.t, l) ? i : -1)).filter((i) => i >= 0)
+  if (printed.length) return printed.length === 1 ? printed[0] : null
+  const lt = lines.map(refTokens)
+  const at = new Set()
+  for (const w of refTokens(o.t)) {
+    if (SMALL_STOP.has(w) || LINK_WORDS.has(w) || /^(entry|line|row|record)$/.test(w)) continue
+    const where = lt.map((s, i) => (s.has(w) ? i : -1)).filter((i) => i >= 0)
+    if (where.length === 1) at.add(where[0])
+  }
+  return at.size === 1 ? [...at][0] : at.size ? null : -1
+}
+// Words for the restated shape: distinctive words plus codes with letters and digits ("md5", "3des", "sha256").
+const markWords = (text) => { const s = distinctive(text); for (const w of refTokens(text)) if (/\d/.test(w) && /\p{L}/u.test(w) && w.length >= 3) s.add(w); return s }
+const meets = (a, b) => [...a].filter((x) => [...b].some((y) => nearWord(x, y)))
+const REPEAT_WORDS = new Set(['reused', 'reuse', 'reuses', 'reusing', 'same', 'repeated', 'repeats', 'repeat', 'duplicate', 'duplicated', 'duplicates', 'identical'])
+// A verdict a line prints, and how an answer names it.
+const VERDICTS = [
+  { line: ['invalid', 'mismatch'], key: ['invalid', 'mismatch', 'changed', 'altered', 'modified', 'tampered', 'broken'] },
+  { line: ['failed', 'fail', 'failure'], key: ['failed', 'fail', 'fails', 'failure', 'failing'] },
+  { line: ['revoked'], key: ['revoked', 'revocation'] },
+  { line: ['expired'], key: ['expired', 'expiry', 'lapsed'] },
+]
+const namesVerdict = (text, words) => { const t = tokens(text); return t.some((w, i) => words.includes(w) && !/^(not|never|no)$/.test(t[i - 1] || '')) }
+export function markTells(q) {
+  const art = q.artifact
+  const out = []
+  if (!art || !art.lines?.length || !art.mark?.length) return out
+  const lines = art.lines
+  const marked = [...new Set(art.mark)].filter((m) => m >= 0 && m < lines.length).sort((a, b) => a - b)
+  if (!marked.length || marked.length >= lines.length) return out
+  const opts = q.options
+  const keys = opts.filter((o) => o.ok)
+  const wrong = opts.filter((o) => !o.ok)
+  if (!keys.length || wrong.length < 2) return out
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i])
+  const at = (m) => `line${m.length > 1 ? 's' : ''} ${m.map((i) => i + 1).join(', ')}`
+  // (1) which line.
+  const ol = opts.map((o) => optionLine(o, lines))
+  const kl = keys.map((o) => ol[opts.indexOf(o)])
+  const wl = wrong.map((o) => ol[opts.indexOf(o)])
+  const distinct = (xs) => new Set(xs).size === xs.length
+  if ([...kl, ...wl].every((i) => i !== null && i >= 0) && distinct([...kl, ...wl]) && same([...kl].sort((a, b) => a - b), marked)) {
+    out.push(`the artifact marks only the answer's ${at(marked)}`)
+    return out
+  }
+  if (kl.every((i) => i === -1) && wl.every((i) => i !== null && i >= 0) && same([...new Set(wl)].sort((a, b) => a - b), marked)) {
+    out.push(`the artifact marks exactly the wrong options' ${at(marked)}, and the answer is printed nowhere`)
+    return out
+  }
+  if (keys.length !== 1) return out
+  const key = keys[0]
+  // (3) verdict printed in a marked line and named by the answer alone (checked first: the plainer message).
+  for (const v of VERDICTS) {
+    const printed = marked.find((i) => tokens(lines[i]).some((w) => v.line.includes(w)))
+    if (printed === undefined) continue
+    if (namesVerdict(key.t, v.key) && !wrong.some((o) => namesVerdict(o.t, v.key))) { out.push(`marked line ${printed + 1} prints the verdict "${tokens(lines[printed]).find((w) => v.line.includes(w))}" that only the answer names`); return out }
+  }
+  // (2) restated: every marked line holds a word only the answer has; no marked line backs a wrong option with a word
+  // only it and that line have (words every line prints, like a column label, back nothing).
+  const unmarkedW = lines.filter((_, i) => !marked.includes(i)).map(markWords)
+  const kw = markWords(key.t)
+  const ww = wrong.map((o) => markWords(o.t))
+  const keyOnly = new Set([...kw].filter((w) => !ww.some((s) => [...s].some((x) => nearWord(w, x)))))
+  const mw = marked.map((i) => markWords(lines[i]))
+  const restated = mw.map((s) => meets(keyOnly, s))
+  const backsWrong = ww.some((s) => mw.some((m) => meets([...s].filter((w) => ![...kw].some((x) => nearWord(w, x))), [...m].filter((w) => !unmarkedW.some((u) => [...u].some((x) => nearWord(w, x))))).length))
+  if (restated.every((r) => r.length) && !backsWrong) {
+    out.push(`every marked line restates the answer (${[...new Set(restated.flat())].map((s) => `"${s}"`).join(', ')}) and none backs a wrong option`)
+    return out
+  }
+  // (2b) repeated value: the marked lines share a value no other line prints; only the answer speaks of reuse.
+  if (marked.length >= 2) {
+    const lt = lines.map(refTokens)
+    // A value (it holds a digit: "3c9e1f", "10.0.0.7"), never a label word every row of a kind repeats ("key").
+    const shared = [...lt[marked[0]]].filter((w) => w.length >= 3 && /\d/.test(w) && marked.every((i) => lt[i].has(w)) && lines.every((_, i) => marked.includes(i) || !lt[i].has(w)))
+    const rep = (o) => tokens(o.t).some((w) => REPEAT_WORDS.has(w))
+    if (shared.length && rep(key) && !wrong.some(rep)) { out.push(`the marked lines share "${shared[0]}" and only the answer speaks of reuse`); return out }
+  }
   return out
 }
 

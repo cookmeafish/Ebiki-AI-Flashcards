@@ -109,3 +109,45 @@ describe('C25 form tells that were only described (aligned options)', () => {
     expect(warnsOf(tells.fixed.find((x) => x.id === 'i2-2-27f7e27b.5'))).toEqual([])
   })
 })
+
+// C25 mark tells on shipped questions (eecaa66) whose artifact mark highlights only the answer
+// (docs/reviews/2026-11-27-mark-tells.md), and near misses built from them.
+describe('C25 mark tells on shipped 1.2 and 1.4 questions', () => {
+  const pattern = { line: /marks only the answer's line/, inverse: /exactly the wrong options' lines/, restated: /every marked line restates the answer/, repeat: /share ".+" and only the answer speaks of reuse/, verdict: /prints the verdict/ }
+  const mark = (id) => structuredClone(tells.marks.find((m) => m.q.id === id).q)
+  const markWarn = (q) => warnsOf(q).filter((f) => f.check === 'C25' && /mark/.test(f.msg))
+  for (const m of tells.marks) {
+    it(`${m.shape}: ${m.q.id}: ${m.tell}`, () => {
+      const w = markWarn(m.q)
+      expect(w.some((f) => pattern[m.shape].test(f.msg))).toBe(true)
+      expect(w.every((f) => f.level === 'warn')).toBe(true)
+    })
+  }
+  for (const m of tells.markMissed) it(`${m.q.id} is not caught: ${m.why}`, () => expect(markWarn(m.q)).toEqual([]))
+  it('line near miss: the mark also covers a wrong option\'s line (evidence, not the answer alone)', () => {
+    const q = mark('i1-4-e6e8fe7f.8')
+    q.artifact.mark = [0, 1]
+    expect(markWarn(q)).toEqual([])
+  })
+  it('inverse near miss: one wrong host name printed nowhere either', () => {
+    const q = mark('i1-4-0efce9eb.8')
+    const w = q.options.findIndex((o) => !o.ok)
+    q.options[w] = { ...q.options[w], t: 'api.pinecrest.test' }
+    expect(markWarn(q)).toEqual([])
+  })
+  it('restated near miss: a second marked line that restates nothing of the answer', () => {
+    const q = mark('i1-2-16c4c6d2.7')
+    q.artifact.mark = [0, 1]
+    expect(markWarn(q)).toEqual([])
+  })
+  it('repeat near miss: the marked rows hold different salts', () => {
+    const q = mark('i1-4-78ec4275.8')
+    q.artifact.mark = [1, 2]
+    expect(markWarn(q)).toEqual([])
+  })
+  it('verdict near miss: the verdict line is not marked', () => {
+    const q = mark('i1-4-4aba3000.8')
+    q.artifact.mark = [2]
+    expect(markWarn(q)).toEqual([])
+  })
+})
