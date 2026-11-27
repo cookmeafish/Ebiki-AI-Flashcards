@@ -14,10 +14,12 @@
     re-read and stamp; `lacks-all.mjs 1-1,1-2,1-3,1-4` lists exactly the 226 ids missing only oversight.
   - 2.1: DONE to oversight (2026-11-27): 59 rewrites (1 kept with a reason) pass p1, p2, p2b, p3, p4; `lacks-all 2-1`.
   - 2.2: 29 rewrites of the re-judged STRONG ids (`docs/reviews/2026-11-27-giveaway-rejudge-2-2.md`): 20 pass every
-    pass; 9 got review fixes (blind solve + final review running at this note).
+    pass; 9 got review fixes and passed the blind solve (all confident; mild tell on 56057007.9, B alone speaks of
+    channels). NEXT: final p1/p3/p4 review of those 9 (the reviewer was stopped at a usage limit, no log).
   - The C24/C25 flags left after those rounds: one reader judged all 29 (`docs/reviews/2026-11-27-giveaway-rejudge-remaining.md`):
     13 not a giveaway, recorded with their hash in `bank/tells-judged.json` (the build silences them until an edit);
-    16 STRONG (1.2, 1.3, 1.4) with a writer. When none is left, set `TELLS_FAIL = true` in dev/careers/bankBuild.mjs.
+    16 STRONG (1.2, 1.3, 1.4): the writer was STOPPED at a usage limit mid-way. Its unreviewed partial edits are in
+    `git stash` ("UNREVIEWED partial giveaway rewrites..."): check them whole (interrupted work rule) or drop them and rerun. When none is left, set `TELLS_FAIL = true` in dev/careers/bankBuild.mjs.
 - OPEN (found in the 2.2 review, 2026-11-27): SMS sender names CAN be verified where a sender ID register exists
   (Australia from 1 July 2026; Ireland reported, page not opened). Source check the 2.2 card and chapter wording ("not
   proven to the person receiving it") and every SMS question (e.g. i2-2-1c5ae044.2, .7, .9): add "in most places" where a
