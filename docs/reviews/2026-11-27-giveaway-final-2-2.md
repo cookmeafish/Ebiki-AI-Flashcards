@@ -82,3 +82,39 @@ Reviewer: a review agent that did not write or earlier review these questions. D
 - 8b495cdb.5 and 5e68d194.5 stay scene-reading questions by nature; a non-knower does well on them. Ruled INHERENT,
   not fixed.
 - The card key point for `i2-2-1c5ae044` still says "so it is easy to fake" without "in most places"; out of scope here.
+
+## Round 2 (2 ids)
+
+Reviewer: a separate review agent, which did not write these questions. Date: 2026-11-29. Scope: i2-2-1c5ae044.1
+(option D now "Its lures only work if they carry a link") and i2-2-57f77aca.3 (key now "Company accounts reached from
+the device are exposed"). Passes 1, 3 and 4.
+
+### Method
+- Blind solve first, from the answer-hidden file only: 1c5ae044.1 C (confident), 57f77aca.3 B (confident). Both match
+  the keys.
+- Hash check (sha256 of the whole files): `bank/2-2.json` 12f2ac3d...5199 and the course package 360ecf9c...722d,
+  the same at the start and the end. Nothing edited; the stamp script was not run.
+- Both edits landed word for word: D text and why on 1c5ae044.1, the key text on 57f77aca.3.
+- Facts checked against the cards `i2-2-1c5ae044` and `i2-2-57f77aca`, `d2a.md` 2.2 (SMS and IM section, the Smishing
+  section with "A text that only says "call this number" is still smishing" and "Personal phones often hold work email
+  and authenticator apps, so a smishing victim can expose company accounts"), and the FTC page on spam texts,
+  https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages : scam texts may "ask you to give some
+  personal information" or "tell you to contact them", and the advice is to use contact details you know, "Not the
+  information in the text message". So a lure without a link is real.
+- SMS sender ID rule respected: no line says a sender name is never verified (57f77aca.3 option A why says names "can
+  be faked", true where no register applies). No line says a control fully stops a vector (57f77aca.3 explain:
+  "reduce it").
+
+### Totals
+- Pass 1: 2 PASS. Pass 3: 2 PASS. Pass 4: 2 PASS.
+
+### Per question
+| id | p1 | p3 | p4 | note | exact fix |
+|---|---|---|---|---|---|
+| i2-2-1c5ae044.1 | PASS | PASS | PASS | D "only work if they carry a link" is now plainly false (d2a.md Smishing: a "call this number" text is still smishing; FTC: texts ask for personal information or to contact the sender), so C is the one defensible answer; the earlier "usually" reading is gone. Hedge check: A "usually", B "usually", key C "often", D "only". The one absolute sits on a decoy, so it removes one wrong option and leaves three hedged ones: no key tell, and no new hedge tell (the key is not the only hedged option). C is INHERENT (texts are not email). Soft: D's why says "many smishing texts give a phone number or email address"; no figure was found for "many". | optional: options[3].why "A text can work with no link at all: it can give a phone number or email address to contact, or ask for a reply with personal details." |
+| i2-2-57f77aca.3 | PASS | PASS | PASS | "the device" now has a clear referent (the driver's own phone in the stem) and no longer shares "phone" or "work" with the stem. Role and company stay the same throughout. The stem's second sentence is the scene the key depends on; ruled INHERENT as in round 1 (the decoys are lay beliefs, not absurd, and the key is the plain meaning of d2a.md's risk line). D's why holds with "by itself". | none |
+
+### Still weak
+- 1c5ae044.1 D: "many" in the why rests on the chapter and the FTC page's examples, not on a measured share. The
+  optional fix removes the count.
+- Neither fix has been built or previewed in the app here; that step is the writer's.
