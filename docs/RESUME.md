@@ -23,7 +23,11 @@
     flag (`bank/policy.json`); judged non-giveaways live in `bank/tells-judged.json`.
   - ALL of 1.1 to 2.2: every rewrite has p1, p2, p2b, p3, p4. WAITING only on oversight: `lacks-all.mjs
     1-1,1-2,1-3,1-4,2-1,2-2` lists the ids (337 on 2026-11-29). Then ship the bank + rebuild the course (SMS note below).
-    After that: objective 2.3.
+  - 2.3 (2026-11-29): sources swept and fixed twice (cards r14 to r16, chapter r20 to r22, verified), 247 written by two
+    writers (brief dev/careers/briefs/bank-writer-brief-2-3.md), 6 deleted as repeats: 241 questions, ALL pass p1, p2,
+    p2b, p3, p4 after three review rounds. Waiting on oversight like 1.1 to 2.2. The writers and reviewers used the
+    CORRECTED course built into dev/careers/out/next/ (gitignored): `--package dev/careers/out/next/security-plus-sy0-701.json`.
+    The real course is rebuilt with the next bank ship (as noted for SMS below). Next objective: 2.4.
   - 2.2: DONE to oversight (2026-11-29): all 29 rewrites pass p1 to p4.
 - SMS sender names (2026-11-29, `docs/reviews/2026-11-29-sms-sender-id-check.md`): some countries check them against a
   national register (Australia, Ireland, Singapore, India; Spain partly; UK voluntary; US none). Fixed at the SOURCE with

@@ -45,3 +45,16 @@ Related: [round 2 A](bank-2-3-round2-a.md), [fixes round 2 A](bank-2-3-fixes-rou
 ## Blind solve summary
 - 10 of 10 correct, all confident.
 - Tells flagged: ffadd305.8 (convergence shape, failed above); 1e85c350.5 (weak, passed); 61f4ddd4.4 (inherent plain meaning, passed).
+
+## Round 4 (ffadd305.8)
+
+Reviewer: an agent that did not write, review or fix this question. Date: 2026-11-29. Read only, no bank or stamp edited, bank-stamp.mjs not run.
+
+- Blind solve first (blind file only, no web search): A, "confident", no tell flagged.
+- Option B now reads "SQLi: input validation; XSS: input validation" (item null) with the round 3 why, word for word. A, C, D, stem, ask, detail and explain unchanged.
+- Sources read this session: OWASP SQL Injection Prevention Cheat Sheet (preferred pattern: parameterized queries; "Input validation complements parameter binding; it does not replace it."; allow-list validation is listed under Primary Defenses but scoped to parts that cannot be bound, such as table or sort names); OWASP XSS Prevention Cheat Sheet (framework protections, output encoding and sanitization are the main defenses; input validation "does not replace these protections"; CSP "should not be your primary defense mechanism"). Course: card i2-3-974dbcd5 (fix: parameterized queries, input validation, least privilege), i2-3-5aa8abf4 (main fixes: framework protections and output encoding; validation helps), d2a.md "Comparing web vulnerabilities" table and "Input validation helps both but is the primary fix for neither."
+- Reuse: other questions naming both fixes (703cc06a.3, 1e85c350.1, 974dbcd5.6, 974dbcd5.7) ask different decisions.
+
+| id | p1 | p3 | p4 | problem / note | exact fix |
+|---|---|---|---|---|---|
+| i2-3-ffadd305.8 | PASS | PASS | PASS | Options now form the full 2x2 grid: SQLi parameterized queries in A and D, SQLi input validation in B and C, XSS output encoding in A and C, XSS input validation in B and D, so the convergence tell is gone. Residual shape: A is the only option without "input validation", but that pulls a non-knower either way (validation also reads as the safe generic fix, as in B), so it does not settle the key under the calibration line. One defensible answer: the ask anchors to the course, which names parameterized queries and output encoding as primary and validation primary for neither. Note on p1: OWASP lists allow-list validation under SQLi "Primary Defenses" only for parts that cannot be parameterized and says it does not replace binding, so B's and C's whys stand. | none |
