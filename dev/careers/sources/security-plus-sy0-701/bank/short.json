@@ -30,7 +30,7 @@
   "i2-3-4153d393": "Both child cards (side loading, jailbreaking) carry the detail; the work-accounts-on-the-phone decision is already asked in 2.2.",
   "i2-3-7e2a523e": "Each side loading fact in the card and chapter is tested once.",
   "i2-3-602a2706": "Each jailbreaking fact in the card and chapter is tested once; the AI meaning of jailbreak is noted only as an unrelated sense, and a question on it needs no security knowledge.",
-  "i2-3-0a880ba1": "Each zero-day fact is tested once; the EOL boundary is asked on the EOL card (820fe2b5.4), the unpatched boundary in 0a880ba1.1 and on the EOL card (820fe2b5.3), and a bug bounty question would be trivia.",
+  "i2-3-0a880ba1": "Each zero-day fact is tested once; the EOL boundary is asked on the EOL card (820fe2b5.7), the unpatched boundary in 0a880ba1.1 and on the EOL card (820fe2b5.3), and a bug bounty question would be trivia.",
   "i2-3-61f4ddd4": "The card's own facts are the three listed items and isolating what cannot be patched; isolation is asked in 2.2 (52b7c44c.4, .9) and identification on the firmware, end-of-life, legacy and hardware provider cards.",
-  "i2-3-820fe2b5": "Support-end consequences are asked in .3, .4, .6 and .7 and in 2.2 unsupported systems (52b7c44c.2, .3, .7); a tenth question would repeat them."
+  "i2-3-820fe2b5": "Support-end consequences are asked in .3, .6 and .7 and in 2.2 unsupported systems (52b7c44c.2, .3, .7); a ninth question would repeat them."
 }
