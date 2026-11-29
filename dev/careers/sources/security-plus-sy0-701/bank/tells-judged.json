@@ -41,12 +41,6 @@
   "reason": "The artifact excludes C ('export blocked') and D is absurd, but 'opens with the usual startup code' stays fair unless you understand sealing to boot measurements.",
   "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
  },
- "i1-4-6b4f11cb.0": {
-  "hash": "087b65bf78df0ad26ccbbda5f8ff02db551a4d3aa912e818d86da995567ec326",
-  "verdict": "WEAK",
-  "reason": "The key is the only hedged option ('may span'), but the decoys are fair scope descriptions rather than absolutes, and volume versus partition needs knowledge.",
-  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
- },
  "i1-4-82dc7dfc.2": {
   "hash": "e05457785bde7be1ceb912b545f733b462018a2c36c38d8f18fba995c1cdc84a",
   "verdict": "WEAK",
