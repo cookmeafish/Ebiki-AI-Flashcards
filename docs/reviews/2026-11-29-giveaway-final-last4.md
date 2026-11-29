@@ -47,3 +47,22 @@ the course cards, and `cards/d2-cards.r13.json` for i2-2-1c5ae044. No bank file 
   business.gov.au). None of the fixed text adds a claim beyond those.
 - i1-2-ffabbe55.8: "biggest gap first" is read from d1.md "the worst gaps come first"; a risk-weighted ranking could
   differ in real life, but the artifact gives only maturity scores, so the biggest gap is the one defensible answer.
+
+## Round 2 (6739a71b.0)
+
+Reviewer: an agent that did not write the question or the fix. Change checked: option D "Certificate revocation list"
+(item null) replaced by "Key management system" (item i1-4-bcc5302a), why "A key management system creates, stores and
+rotates keys; it keeps no record of transactions." No bank file or stamp was edited.
+
+- Blind solve first (answer-hidden file only, no web, no repo): C, confident. Matches the key.
+- C16: i1-4-bcc5302a is taught in 1.4 lesson 31 (areas[0].lessons[30]); the key card i1-4-6739a71b in lesson 38
+  (lessons[37]). An earlier lesson of the same objective, so the decoy is allowed at level 1. The CRL card it replaced
+  was taught later, which is why it failed.
+- Earlier settled points kept: the ask is unchanged ("downloaded and checked by every full node", the pass 4 pruned
+  node clause); the key why keeps "every full node among them"; options A to C, their items and whys unchanged.
+
+| id | p1 | p3 | p4 | notes / problem | exact fix |
+|---|---|---|---|---|---|
+| i1-4-6739a71b.0 | PASS | PASS | PASS | One defensible answer: a KMS manages the key lifecycle (card i1-4-bcc5302a: creation, storage, distribution, rotation), it is not a transaction ledger. The why's three verbs are on the card. "Keeps no record of transactions" reads, in a question about cryptocurrency transactions, as no ledger, the same wording as key escrow's passed why; a KMS does log key use (the card says "often with logging"), which is not a record of transactions in this sense, so no contradicted absolute. No tell: options are 2, 2, 3 and 3 words, two start with "Key" (that groups a decoy with a decoy, not with the key); "record of every transaction" to "ledger" stays INHERENT as settled. Item points at the KMS card, the term the option names. Card has 2 definition questions (.0 and one other), within the limit. | none. Optional, not blocking: if a later reviewer reads "no record" against the card's logging, use "A key management system creates, stores and rotates keys; it is not a transaction ledger." |
+
+Not verified: no primary source re-read this session (pass 1 and 4 rest on the KMS and ledger cards and d1.md 1.4).
