@@ -18,12 +18,17 @@
     channels). NEXT: final p1/p3/p4 review of those 9 (the reviewer was stopped at a usage limit, no log).
   - The C24/C25 flags left after those rounds: one reader judged all 29 (`docs/reviews/2026-11-27-giveaway-rejudge-remaining.md`):
     13 not a giveaway, recorded with their hash in `bank/tells-judged.json` (the build silences them until an edit);
-    16 STRONG (1.2, 1.3, 1.4): the writer was STOPPED at a usage limit mid-way. Its unreviewed partial edits are in
-    `git stash` ("UNREVIEWED partial giveaway rewrites..."): check them whole (interrupted work rule) or drop them and rerun. When none is left, set `TELLS_FAIL = true` in dev/careers/bankBuild.mjs.
-- OPEN (found in the 2.2 review, 2026-11-27): SMS sender names CAN be verified where a sender ID register exists
-  (Australia from 1 July 2026; Ireland reported, page not opened). Source check the 2.2 card and chapter wording ("not
-  proven to the person receiving it") and every SMS question (e.g. i2-2-1c5ae044.2, .7, .9): add "in most places" where a
-  claim reads as universal. Never "never verified".
+    16 STRONG (1.2, 1.3, 1.4) + 6b4f11cb.0: rewritten (finished by a second writer after the stop, fdd1a58), blind
+    solve 17/17; review running (2026-11-29). The bank now raises no C24/C25 at all: once these pass, set
+    `TELLS_FAIL = true` in dev/careers/bankBuild.mjs.
+  - 2.2: DONE to oversight (2026-11-29): all 29 rewrites pass p1 to p4.
+- SMS sender names (2026-11-29, `docs/reviews/2026-11-29-sms-sender-id-check.md`): some countries check them against a
+  national register (Australia, Ireland, Singapore, India; Spain partly; UK voluntary; US none). Fixed at the SOURCE with
+  "In most places ...": card `cards/d2-cards.r13.json` and 7 strings in bank/2-2.json (i2-2-1c5ae044.2, .3, .7, .9),
+  cardSig of all 10 i2-2-1c5ae044.* questions updated (their stamps are unbound: re-pass them). The COURSE IS NOT
+  REBUILT yet on purpose: `build-career` changes the shipped card, and the shipped bank (still the pre-rewrite rev 8)
+  would no longer match it (bank-package.test.js fails). Run `node dev/careers/build-career.mjs security-plus-sy0-701`
+  together with the next bank ship. Until then the bank preview shows C18 on those 10 ids; that is expected.
 - C25 mark tells: all folded into the rounds above (2026-11-27).
 - Owner paused once (2026-11-26); resumed on the owner's word.
 
