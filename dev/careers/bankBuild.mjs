@@ -12,8 +12,10 @@ export const PASSES = ['p1', 'p2', 'p2b', 'p3', 'p4', 'oversight']
 // SHA-256 of the question's JSON with its keys in the frozen order, `rev` left out.
 // C24/C25 (test-wise tells) are judged by a reader, not by the code: a flag a separate reader judged WEAK, INHERENT or
 // CLEAN is recorded in <src>/bank/tells-judged.json { qid: { hash, verdict, reason, record } } and silenced while the
-// question's text is unchanged (an edit reopens it). TELLS_FAIL turns every unjudged flag into a failure; it is switched
-// on once the whole bank is clean (oversight, 2026-11-26: "make C24 fail only when the bank is clean").
+// question's text is unchanged (an edit reopens it). `tellsFail` turns every unjudged flag into a failure; it is a PER
+// COURSE switch (<src>/bank/policy.json { "tellsFail": true }, read by build-bank.mjs), turned on once that course's
+// bank is clean (oversight, 2026-11-26: "make C24 fail only when the bank is clean"). Security+ is on since 2026-11-29:
+// every flag in 1.1 to 2.2 is rewritten or judged (docs/reviews/2026-11-27-giveaway-rejudge-remaining.md).
 export const TELLS_FAIL = false
 export const TELL_KEEP = new Set(['WEAK', 'INHERENT', 'CLEAN'])
 export const tellJudged = (q, judged, hashOf) => { const j = judged?.[q.id]; return !!j && TELL_KEEP.has(j.verdict) && j.hash === hashOf(q) }

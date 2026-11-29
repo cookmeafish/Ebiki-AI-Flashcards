@@ -7,7 +7,7 @@ import os from 'os'
 import path from 'path'
 import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
-import { buildBank, questionHash, validateShipped, headingsByDomain } from './bankBuild.mjs'
+import { buildBank, questionHash, validateShipped, headingsByDomain, TELLS_FAIL } from './bankBuild.mjs'
 import { outlineGrams, verbatimProblems } from './verbatim.mjs'
 import { cardSig, shapeExamQuestion } from '../../src/features/legends/exam/examQuestion.js'
 
@@ -269,8 +269,8 @@ describe('judged test-wise tells (tells-judged.json)', () => {
   const hedged = () => edit(fixture(), ID, { options: read('bank/7-1.json').find((q) => q.id === ID).options.map((o) => (o.ok ? { ...o, t: 'Usually lets workers pass but stops the queen' } : o)) })
   const tells = (r) => [...r.problems, ...r.warnings].filter((p) => /^C2[45] /.test(p) && p.includes(ID))
   const hashNow = (f) => questionHash(shapeExamQuestion(f.sources['7-1.json'].find((q) => q.id === ID)).q)
-  it('an unjudged flag warns', () => {
-    const r = buildBank(hedged())
+  it('with the switch off, an unjudged flag only warns', () => {
+    const r = buildBank({ ...hedged(), tellsFail: false })
     expect(tells(r)).toHaveLength(1)
     expect(r.warnings.some((w) => w.includes('the only hedged option'))).toBe(true)
   })
@@ -288,6 +288,10 @@ describe('judged test-wise tells (tells-judged.json)', () => {
     const out = tells(buildBank({ ...g, tellsJudged: judged }))
     expect(out.some((p) => p.includes('no longer matches'))).toBe(true)
     expect(out.some((p) => p.includes('the only hedged option'))).toBe(true)
+  })
+  it('off by default; ON for the Security+ bank through its policy file (that bank is clean)', () => {
+    expect(TELLS_FAIL).toBe(false)
+    expect(JSON.parse(fs.readFileSync(path.join(HERE, 'sources', 'security-plus-sy0-701', 'bank', 'policy.json'), 'utf8')).tellsFail).toBe(true)
   })
   it('with tellsFail an unjudged flag is a problem, a judged one still passes', () => {
     const f = hedged()
