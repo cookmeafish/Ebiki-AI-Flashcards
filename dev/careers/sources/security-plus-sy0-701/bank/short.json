@@ -15,5 +15,20 @@
   "i2-1-7bd60b6b": "Good intent without permission is contested, so only permission-based scenes are used.",
   "i2-1-a602bca1": "The offboarding control is already tested by the insider card; further grudge scenes repeat the decision.",
   "i2-1-cc44e0ba": "Further scenes repeat the no-demand, no-cause, no-grudge decision.",
-  "i2-1-065ea13c": "More scenes would need hacktivists in wartime or pre-positioning, both contested."
+  "i2-1-065ea13c": "More scenes would need hacktivists in wartime or pre-positioning, both contested.",
+  "i2-3-5fd5cff8": "Every time-of-check fact in the card and chapter is tested once; a tenth question would repeat the check versus use decision.",
+  "i2-3-e5f1bb9c": "The card holds only the definition and the atomic or locking fix, and the fixes are tested on the race condition and time-of-check cards; more would give the answer away in the stem.",
+  "i2-3-e7fa81f3": "Each legacy fact is tested once; the segment-it decision is already asked twice in 2.2 under unsupported systems.",
+  "i2-3-d7ef2ed9": "The overview facts are tested once; more would repeat the VM escape and resource reuse identifications their own cards ask.",
+  "i2-3-751d05b0": "Every VM escape fact in the card and chapter (definition, defenses, setting-error start, separate hosts, step order, a log reading) is tested once.",
+  "i2-3-f980ec9a": "Every resource reuse fact is tested once; an artifact version only repeated the identification or the wipe decision.",
+  "i2-3-1e399052": "The three provider types are tested on their own cards; a category question would repeat their identification scenes.",
+  "i2-3-72607afc": "Contract terms, assessments and least privilege for providers are already asked several times in 2.2; more would repeat those decisions.",
+  "i2-3-37a7857a": "Buying from authorized sources and checking on arrival are already asked in 2.2; what is left is tested once.",
+  "i2-3-9e632540": "SBOM, signatures, the zero-day boundary and an SBOM reading are each tested once; a malicious update question would be contested with its own card.",
+  "i2-3-ad6a05c1": "Each misconfiguration fact is tested once; a drift scene would repeat the cloud baseline question.",
+  "i2-3-4153d393": "Both child cards (side loading, jailbreaking) carry the detail; the work-accounts-on-the-phone decision is already asked in 2.2.",
+  "i2-3-7e2a523e": "Each side loading fact in the card and chapter is tested once.",
+  "i2-3-602a2706": "Each jailbreaking fact in the card and chapter is tested once.",
+  "i2-3-0a880ba1": "Each zero-day fact is tested once; a bug bounty question would be trivia."
 }
