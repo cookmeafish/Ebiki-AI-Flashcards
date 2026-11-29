@@ -18,7 +18,7 @@
   "i2-1-065ea13c": "More scenes would need hacktivists in wartime or pre-positioning, both contested.",
   "i2-3-5fd5cff8": "Every time-of-check fact in the card and chapter is tested once; a tenth question would repeat the check versus use decision.",
   "i2-3-e5f1bb9c": "The card holds only the definition and the atomic or locking fix, and the fixes are tested on the race condition and time-of-check cards; more would give the answer away in the stem.",
-  "i2-3-e7fa81f3": "Each legacy fact is tested once; legacy that is still supported is asked on the hardware card (61f4ddd4.4), legacy that is also past end of support on the EOL card (820fe2b5.9), and the segment-it decision twice in 2.2 under unsupported systems.",
+  "i2-3-e7fa81f3": "Each legacy fact is tested once; legacy is also a wrong option on the hardware and EOL cards (61f4ddd4.4, 820fe2b5.9), and the segment-it decision is asked twice in 2.2 under unsupported systems.",
   "i2-3-d7ef2ed9": "The overview facts are tested once; more would repeat the VM escape and resource reuse identifications their own cards ask.",
   "i2-3-751d05b0": "Every VM escape fact in the card and chapter (definition, defenses, setting-error start, separate hosts, step order, a log reading) is tested once.",
   "i2-3-f980ec9a": "Every resource reuse fact is tested once; an artifact version only repeated the identification or the wipe decision.",
@@ -30,5 +30,7 @@
   "i2-3-4153d393": "Both child cards (side loading, jailbreaking) carry the detail; the work-accounts-on-the-phone decision is already asked in 2.2.",
   "i2-3-7e2a523e": "Each side loading fact in the card and chapter is tested once.",
   "i2-3-602a2706": "Each jailbreaking fact in the card and chapter is tested once; the AI meaning of jailbreak is noted only as an unrelated sense, and a question on it needs no security knowledge.",
-  "i2-3-0a880ba1": "Each zero-day fact is tested once; the EOL boundary is asked on the EOL card (820fe2b5.4), the unpatched boundary on the OS card (1e85c350.5), and a bug bounty question would be trivia."
+  "i2-3-0a880ba1": "Each zero-day fact is tested once; the EOL boundary is asked on the EOL card (820fe2b5.4), the unpatched boundary in 0a880ba1.1 and on the EOL card (820fe2b5.3), and a bug bounty question would be trivia.",
+  "i2-3-61f4ddd4": "The card's own facts are the three listed items and isolating what cannot be patched; isolation is asked in 2.2 (52b7c44c.4, .9) and identification on the firmware, end-of-life, legacy and hardware provider cards.",
+  "i2-3-820fe2b5": "Support-end consequences are asked in .3, .4, .6 and .7 and in 2.2 unsupported systems (52b7c44c.2, .3, .7); a tenth question would repeat them."
 }
