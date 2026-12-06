@@ -1,0 +1,21 @@
+[
+{"id":"i2-3-61f00942.5","answer":"B","confident":true,"note":"Signed file on disk is clean but running process holds foreign code placed by another process: memory injection. Not malicious update (disk file matches release)."},
+{"id":"i2-3-703cc06a.2","answer":"B","confident":true,"note":"Fixed 32-char space, unchecked copy: missing bounds/length check."},
+{"id":"i2-3-703cc06a.5","answer":"B","confident":true,"note":"900 bytes into a 128-byte field overwriting the saved return address: buffer overflow."},
+{"id":"i2-3-a57c6062.6","answer":"B","confident":true,"note":"Both checks pass before either reserve (TOCTOU race); locking from check through booking fixes it. Ranking: B removes the race; C only cleans up afterward; D narrows but does not close it; A changes nothing."},
+{"id":"i2-3-5fd5cff8.4","answer":"A","confident":true,"note":"Balance changed between check and charge: time-of-check/time-of-use gap from separate steps. B is wrong: the check read the correct balance at the time."},
+{"id":"i2-3-e5f1bb9c.3","answer":"D","confident":true,"note":"Use (barrier lift 14:02:14) relied on a check made before the cancellation: stale check."},
+{"id":"i2-3-5e42802a.5","answer":"C","confident":true,"note":"Behavior appears only with the vendor-signed automatic update 8.2: malicious update (supply chain)."},
+{"id":"i2-3-1e85c350.6","answer":"A","confident":true,"note":"Flaw in the OS font rendering regardless of program, fix in the OS update: OS-based, patch after testing."},
+{"id":"i2-3-ffadd305.9","answer":"B","confident":true,"note":"Line 3 stores a script stealing cookies: XSS aimed at other users' browsers; lines 2 and 4 are SQL injection against the server."},
+{"id":"i2-3-974dbcd5.4","answer":"C","confident":true,"note":"' OR '1'='1 returning 4,812 rows: SQL injection changing the query."},
+{"id":"i2-3-974dbcd5.9","answer":"D","confident":true,"note":"The -- comments out the rest of the query including AND published = 1."},
+{"id":"i2-3-5aa8abf4.3","answer":"C","confident":true,"note":"Input from the link reflected straight back in the response, not stored: reflected XSS. Tell: B (SQL injection) is off-topic among XSS types."},
+{"id":"i2-3-5aa8abf4.5","answer":"D","confident":true,"note":"Tags rendered unchanged in source: output not encoded, XSS-prone. Decoys are unrelated vulnerability types."},
+{"id":"i2-3-8784cc77.2","answer":"D","confident":true,"note":"Survives drive replacement and fresh OS, loads before the OS: firmware-level persistence."},
+{"id":"i2-3-01cada93.3","answer":"A","confident":false,"note":"Hosted (serverless) cloud function left without authentication: cloud-specific. B web-based could also be argued since it is an exposed request handler with broken access control; 'hosted function' tilts to cloud."},
+{"id":"i2-3-9e632540.3","answer":"A","confident":true,"note":"Inventory of every third-party library component: SBOM. B and D are near-miss decoys but don't list components."},
+{"id":"i2-3-75b00eaa.6","answer":"A","confident":false,"note":"RC4 and 512-bit RSA are weak/broken crypto: cryptographic vulnerability. C misconfiguration also fits because both were chosen in the settings file; 'MOST precisely' about the weakness itself tilts to A. Ranking: A the weakness; C how it was set; B not unknown; D no third-party source."},
+{"id":"i2-3-7e2a523e.6","answer":"B","confident":true,"note":"App installed from a third-party store on a non-rooted device: side loading. Root check line rules out jailbreaking."},
+{"id":"i2-3-602a2706.2","answer":"A","confident":true,"note":"Tweak installer and access to hidden iOS system files, banking app refusing: jailbroken iPhone."}
+]

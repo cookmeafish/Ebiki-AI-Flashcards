@@ -1,0 +1,21 @@
+[
+{"id":"i2-1-765d31b4.8","answer":"C","confident":true,"note":"Long hidden dwell, dormant destructive capability, shell-company infrastructure, no demands: nation-state prepositioning."},
+{"id":"i2-1-75573ecf.8","answer":"C","confident":true,"note":"Wrong-platform public PoC, unedited CHANGE_ME placeholder, blind retries, home IP: unskilled attacker."},
+{"id":"i2-1-b0dd9537.8","answer":"D","confident":true,"note":"Paid roles, price list, profit split: organized crime. Minor stem/ask mismatch: ask says 'wrote this note' but artifact is seized server records."},
+{"id":"i2-1-2cf358a6.2","answer":"D","confident":true,"note":"Unapproved device added by staff for convenience, unknown to IT: shadow IT."},
+{"id":"i2-1-34d297c4.3","answer":"D","confident":true,"note":"He used his own login from inside; perimeter tools watch external traffic: internal position."},
+{"id":"i2-1-34d297c4.8","answer":"B","confident":true,"note":"Staff-bought unsanctioned service holding data outside IT: shadow IT, not malicious insider."},
+{"id":"i2-1-f924dd16.8","answer":"A","confident":true,"note":"Unskilled attackers lack funding for worldwide multi-year relay infrastructure; other lines are typical."},
+{"id":"i2-1-be91575f.2","answer":"B","confident":true,"note":"Only the data leaving is established; motive unknown so espionage not shown. Tell: D (routine backup) is an absurd decoy."},
+{"id":"i2-1-7441fae3.2","answer":"D","confident":true,"note":"Covert long-term recording of a government official, no demands: espionage/intelligence gathering."},
+{"id":"i2-1-aacde5b1.2","answer":"D","confident":true,"note":"Threat to release unless paid: blackmail. Minor stem/ask mismatch: stem says letter, ask says email."},
+{"id":"i2-1-aacde5b1.4","answer":"A","confident":true,"note":"Marked lines are the publication timer and pay-to-remove contact: blackmail (exfiltration is the act, not the marked pressure)."},
+{"id":"i2-1-aacde5b1.5","answer":"A","confident":true,"note":"Demand for payment to delete is the extortion step. Tell: answer echoes the stem's 'offer to delete the copies for a fee'; other options are mechanics of the theft."},
+{"id":"i2-1-aacde5b1.6","answer":"CE","confident":true,"note":"Threat to publish unless paid (blackmail) for money (financial gain). Not ethical hacking: outside program with a payment demand."},
+{"id":"i2-1-32e687a4.4","answer":"B","confident":true,"note":"No money asked, demand is a policy change about live exports: political/ideological. Ranking: B fits the demand; A chaos has no demand; C blackmail implies payment/gain; D revenge has no personal grievance."},
+{"id":"i2-1-a602bca1.2","answer":"B","confident":true,"note":"Cancelled contractor, personal accusation, no demand: revenge."},
+{"id":"i2-1-a602bca1.4","answer":"D","confident":true,"note":"Former employee let go, leaking payroll to hurt management: revenge."},
+{"id":"i2-1-065ea13c.2","answer":"C","confident":true,"note":"Military command claims the outage as part of an armed conflict: war. Ranking: C motive; B is the effect not the motive; A chaos lacks the state/military aim; D no money."},
+{"id":"i2-1-065ea13c.3","answer":"D","confident":true,"note":"War as a motivation needs a state actor in a conflict; students acting for fun are not. Other options are irrelevant to the definition."},
+{"id":"i2-1-065ea13c.4","answer":"D","confident":true,"note":"Destructive attack on defender's army comms at the start of fighting, linked to attacking state's military unit: war. Minor stem/ask mismatch: ask says 'advisory', artifact is a timeline."}
+]
