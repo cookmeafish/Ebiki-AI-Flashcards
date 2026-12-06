@@ -1,0 +1,284 @@
+[
+ {
+  "id": "i2-4-0e97f8b5.5",
+  "answer": "D",
+  "confident": true,
+  "note": "Line 4: condition (account disabled) triggers deletion. Other lines are textbook ransomware/worm/rootkit decoys."
+ },
+ {
+  "id": "i2-4-0e97f8b5.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Course: blended malware, a strain can be several types. B/C/D are absolutes plain reasoning rules out."
+ },
+ {
+  "id": "i2-4-0e97f8b5.9",
+  "answer": "AE",
+  "confident": true,
+  "note": "Comparison section: virus and worm defined by spreading."
+ },
+ {
+  "id": "i2-4-cf13f8ad.1",
+  "answer": "B",
+  "confident": true,
+  "note": "Confidentiality (D) is a reasonable trap for double extortion, but 'first' points to availability. Accountability is an off-triad filler decoy."
+ },
+ {
+  "id": "i2-4-cf13f8ad.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Deleting shadow copies removes recovery. Line 2 (encryption) is the strongest distractor but the ask specifies 'no way back'."
+ },
+ {
+  "id": "i2-4-cf13f8ad.7",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: B/C/D all contradict the stem (restored from tested offline backups), so plain reasoning wins without knowing the topic."
+ },
+ {
+  "id": "i2-4-cf13f8ad.8",
+  "answer": "DE",
+  "confident": true,
+  "note": "Secure Boot (C) is a rootkit/boot defense and arguably blocks some ransomware; mild ambiguity, but EDR + patching match 'get in and spread'."
+ },
+ {
+  "id": "i2-4-96a9b23a.5",
+  "answer": "CE",
+  "confident": true,
+  "note": "Course indicators: outbound connections it should not make, a new listening port. Line 5 (one update at install) is a benign decoy; line 1 neutral."
+ },
+ {
+  "id": "i2-4-96a9b23a.7",
+  "answer": "B",
+  "confident": true,
+  "note": "Stem stresses 'approved its prompt to run as administrator' so the answer echoes the stem; guessable."
+ },
+ {
+  "id": "i2-4-96a9b23a.9",
+  "answer": "C",
+  "confident": true,
+  "note": "Stem says staff use admin accounts every day; the answer is the direct inverse, guessable from the stem."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.4",
+  "answer": "B",
+  "confident": true,
+  "note": "1,980 internal hosts on 445 in 5 min matches the course's mini-example almost word for word."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.5",
+  "answer": "C",
+  "confident": true,
+  "note": "Stem rules out the payload (only adds an account), leaving traffic; guessable."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.7",
+  "answer": "CE",
+  "confident": true,
+  "note": "Course: network-reachable vulnerability or weak passwords. A and D describe virus/Trojan (need a user), B logic bomb; decoys ruled out by 'worm needs no user'."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.9",
+  "answer": "B",
+  "confident": true,
+  "note": "srv-07 infected with no user logon in 11 days. Line 2 shows scanning (worm-like) but not an infection; mild trap."
+ },
+ {
+  "id": "i2-4-dae45351.3",
+  "answer": "A",
+  "confident": true,
+  "note": "Drive-by download is in the course list. D (preinstalled by maker) is bloatware but some spyware is preinstalled; minor. Option A paraphrases 'drive-by' without naming it, which is fair."
+ },
+ {
+  "id": "i2-4-dae45351.6",
+  "answer": "C",
+  "confident": false,
+  "note": "Hourly POSTs to one external IP also fit botnet beaconing (A). Only the urls=/forms= fields (browsing and form data being reported) tip it to spyware; a candidate who misses those fields picks A. Consider making the collected data clearer or dropping botnet beaconing."
+ },
+ {
+  "id": "i2-4-2110785a.0",
+  "answer": "C",
+  "confident": true,
+  "note": "Answer is the only one containing 'preinstalled'; definitional, guessable by word association."
+ },
+ {
+  "id": "i2-4-2110785a.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Uninstall/remove unneeded software. D (patch) is a reasonable alternative for an unused but kept program but stem says nobody uses them."
+ },
+ {
+  "id": "i2-4-2110785a.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Stem says vendor released a fix, ruling out C; A/B are other malware types. Guessable."
+ },
+ {
+  "id": "i2-4-2110785a.8",
+  "answer": "D",
+  "confident": true,
+  "note": "Bundled unwanted programs. Trojan (C) is the near decoy but nothing hidden or hostile."
+ },
+ {
+  "id": "i2-4-2110785a.9",
+  "answer": "D",
+  "confident": true,
+  "note": "Preinstalled, never used, flaw exploited = bloatware per course scenario. A candidate might hesitate since the tool was exploited, but it was not itself malicious."
+ },
+ {
+  "id": "i2-4-c096651a.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Macro attaching to other files when opened = virus. Detection name 'Macro.Kelp' hints macro virus. Worm ruled out (user-opened)."
+ },
+ {
+  "id": "i2-4-c096651a.8",
+  "answer": "AC",
+  "confident": true,
+  "note": "Course list: current-signature anti-malware, autorun blocking (also trusted macro locations)."
+ },
+ {
+  "id": "i2-4-bfab7689.5",
+  "answer": "B",
+  "confident": true,
+  "note": "Reimage did not help + 'wired' PC points to hardware keylogger. Stem word 'wired' and reimage are strong tells. A (extensions) would be removed by reimage."
+ },
+ {
+  "id": "i2-4-bfab7689.6",
+  "answer": "B",
+  "confident": true,
+  "note": "WH_KEYBOARD_LL hook is the giveaway; requires knowing the API name, but k.dat/upload also hints."
+ },
+ {
+  "id": "i2-4-bfab7689.7",
+  "answer": "AC",
+  "confident": true,
+  "note": "B (fake sign-in page storing entries) is phishing/credential harvesting, could tempt; E camera is shoulder surfing."
+ },
+ {
+  "id": "i2-4-65272121.4",
+  "answer": "B",
+  "confident": true,
+  "note": "Course: custom code usually has no AV signature. A (fileless) is a plausible alternative reason in general but stem says a scheduled script, nothing about memory-only."
+ },
+ {
+  "id": "i2-4-65272121.5",
+  "answer": "C",
+  "confident": true,
+  "note": "Trojan (B) also fits the tool overall (wanted program hiding a function); the ask narrows to 'the deleting routine' and 'BEST', and the course says answer with the feature stressed (set date = logic bomb). Slight contest."
+ },
+ {
+  "id": "i2-4-65272121.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Condition on staff count triggers rm -rf; clear."
+ },
+ {
+  "id": "i2-4-65272121.7",
+  "answer": "B",
+  "confident": true,
+  "note": "Answer is the longest and only two-part option (tell). D (back up then disable) is partially sensible but still fires the bomb."
+ },
+ {
+  "id": "i2-4-65272121.8",
+  "answer": "AD",
+  "confident": true,
+  "note": "Date checks and account-disabled checks. Others are worm/rootkit/virus indicators."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.3",
+  "answer": "C",
+  "confident": true,
+  "note": "Boot from trusted media; A and D rely on the compromised OS, which plain reasoning rules out."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.4",
+  "answer": "A",
+  "confident": true,
+  "note": "Stem says firmware not disk, ruling out B; guessable."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.8",
+  "answer": "BC",
+  "confident": true,
+  "note": "Not checked against exact course list text but standard rootkit indicators; decoys are virus/ransomware/spraying."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.9",
+  "answer": "D",
+  "confident": true,
+  "note": "Tell: the answer is the only one listing OS/boot layers; others are DNS/macro/web lists, clearly other topics."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.1",
+  "answer": "C",
+  "confident": true,
+  "note": "B/D are absolutes/minimizing; A 'mostly need insider' unlikely. Guessable."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Requires knowing the three (brute force, RFID cloning, environmental). Each other set covers only one or two."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.3",
+  "answer": "C",
+  "confident": true,
+  "note": "A and D are overgeneralizations; B is an org-chart reason. Guessable."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.5",
+  "answer": "CD",
+  "confident": false,
+  "note": "E (tailgating) is widely called a physical attack in general Security+ prep; only the 'as the course lists them' qualifier plus the course's note that tailgating is social engineering excludes it. A candidate studying other materials could pick E over C or D. Contested."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.8",
+  "answer": "AC",
+  "confident": true,
+  "note": "Badge granted + camera shows a different person. Line 3 alone is a normal grant; it only counts together with line 4, so picking it relies on pairing."
+ },
+ {
+  "id": "i2-4-7f6b3bb0.9",
+  "answer": "C",
+  "confident": false,
+  "note": "This is tailgating; the course labels tailgating social engineering. A candidate might see none of the options as 'tailgating' and lean to physical brute force (A) as the nearest physical category. Answer only defensible via the course's specific classification, but no other option fits better."
+ },
+ {
+  "id": "i2-4-cd6298dd.3",
+  "answer": "B",
+  "confident": true,
+  "note": "Only option acting at the rack; others act at the door/curb/badge. Guessable."
+ },
+ {
+  "id": "i2-4-cd6298dd.5",
+  "answer": "B",
+  "confident": true,
+  "note": "Glass break + rack opened with no badge = forced entry. No badge clone or tailgate evidence."
+ },
+ {
+  "id": "i2-4-cd6298dd.6",
+  "answer": "C",
+  "confident": true,
+  "note": "Nothing missing implies something added. A is plausible but forced entry means no badge was used."
+ },
+ {
+  "id": "i2-4-e8724fb2.3",
+  "answer": "D",
+  "confident": true,
+  "note": "Only option that blocks reading at range; others act after the fact."
+ },
+ {
+  "id": "i2-4-e8724fb2.4",
+  "answer": "C",
+  "confident": true,
+  "note": "Answer C is the plain correct comparison. D ('resist because of their frequency') is a half-truth trap: the resistance comes from cryptography and replaced keys, not frequency."
+ },
+ {
+  "id": "i2-4-e8724fb2.7",
+  "answer": "CD",
+  "confident": true,
+  "note": "MFA at the door and encrypted smart badges. A forced-door alarm does nothing against a cloned badge."
+ }
+]
