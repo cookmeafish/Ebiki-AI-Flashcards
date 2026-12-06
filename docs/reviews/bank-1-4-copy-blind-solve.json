@@ -1,0 +1,338 @@
+[
+ {
+  "id": "i1-4-a61cad69.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-0208d295.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-6f2d42bd.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-6f2d42bd.4",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-6f2d42bd.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-e6e8fe7f.7",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-415b3a42.9",
+  "answer": "BC",
+  "confident": false,
+  "note": "Database encryption (TDE) protects data/log files copied off a running server, where full-disk encryption (E) does not; record encryption stops the query-based theft. E would tempt only if files were taken from a powered-off disk."
+ },
+ {
+  "id": "i1-4-75d0df84.4",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-75d0df84.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-959d0133.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-c5a77381.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-6b4f11cb.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-79e80afb.6",
+  "answer": "C",
+  "confident": true,
+  "note": "Database encryption covers every table and log backups without app change; D transport encryption protects only in transit, hosting staff could still read files at rest."
+ },
+ {
+  "id": "i1-4-79e80afb.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-b7ab40d7.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-b7ab40d7.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-bc32a6d5.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-f0f88c9f.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-ebd23241.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-ebd23241.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-75941be9.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-75941be9.8",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-1cd176a8.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-1cd176a8.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-17771215.4",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-9c84aaa9.6",
+  "answer": "B",
+  "confident": true,
+  "note": "HSM is a central shared device; per-laptop disk keys belong in each laptop's TPM. D is false (HSM prevents export)."
+ },
+ {
+  "id": "i1-4-2c8a9b3f.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-ca308a3c.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-ca308a3c.5",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-bcc5302a.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-75cb4b03.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-75cb4b03.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-7f91bf9e.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-27320b93.5",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-95a8f79d.5",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-95a8f79d.6",
+  "answer": "C",
+  "confident": false,
+  "note": "Inference over many masked queries; restricting her ad hoc access (C) is the remedy. B stronger masking does not stop query predicates, but the intended answer is less certain."
+ },
+ {
+  "id": "i1-4-6f84eadd.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-78ec4275.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-34d63450.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-ad6185df.5",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-6739a71b.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-4b849629.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-f292beae.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-126fb5a6.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-84899d00.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-84899d00.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-a0b65131.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-a0b65131.4",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-956c9c37.5",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-78a01b95.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-78a01b95.8",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-79529e36.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-0efce9eb.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-4487277e.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-4487277e.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-4-87d6f423.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ }
+]

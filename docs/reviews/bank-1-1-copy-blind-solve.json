@@ -1,0 +1,128 @@
+[
+ {
+  "id": "i1-1-7215172d.5",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-172e8ab8.5",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-172e8ab8.7",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-172e8ab8.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-867b6c50.2",
+  "answer": "C",
+  "confident": false,
+  "note": "Operational (people-run review). Managerial could be argued since access review ties to governance, but performed by people = operational."
+ },
+ {
+  "id": "i1-1-867b6c50.4",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-17eb1a96.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-e1ccd45a.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-e1ccd45a.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-88dabb74.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-88dabb74.5",
+  "answer": "B",
+  "confident": false,
+  "note": "B deterrent (threat of losing bonus) vs C directive (states a rule); BEST wording, consequence-focused so deterrent."
+ },
+ {
+  "id": "i1-1-88dabb74.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-3ded6b7b.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-02a955cb.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-02a955cb.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-e28fd41b.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Compensating over D preventive: allowlisting also prevents, but stem frames it as stand-in for missing updates."
+ },
+ {
+  "id": "i1-1-e28fd41b.3",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-e28fd41b.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-55fcb3b6.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-55fcb3b6.4",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i1-1-55fcb3b6.5",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ }
+]
