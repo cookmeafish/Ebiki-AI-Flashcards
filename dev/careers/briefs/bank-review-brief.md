@@ -36,7 +36,7 @@ question in bank/1-1.json, 1-2.json, 1-3.json or elsewhere in 1-4.json; no lengt
 definitions per card; no dashes; plain words. (Stored option ORDER does not matter: the app deals positions per quiz.)
 No question retells one of the chapter's own worked scenarios or examples (its **Scenario:** paragraphs, decision
 paths, common confusions) with only names, numbers or places changed: compare every question with them; a retelling
-tests memory of the chapter, not understanding, and is a STRONG tell = FAIL (2.4 blind solves, 2026-12-06).
+tests memory of the chapter, not understanding, and is a STRONG tell = FAIL (2.4 blind solves, 2026-12-06). A REWRITTEN question is read whole: its `ask` and every option must still name what the new stem and artifact show (a rewrite of 2.1 to 2.3 kept old asks naming an email, a note or sensors the new scene no longer had; 2026-12-06).
 
 ## Flags from the blind solvers (must get a verdict and, if failing, a fix)
 - i1-4-79e80afb.6 (BEST): a second solver picked Full-disk encryption over the key Database encryption ("backups are
