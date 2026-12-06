@@ -24,6 +24,11 @@ Each item below names its angle: [player], [art], [risk].
 - Assumed: no apex takes the last decision (button) slot for now (`DECISION_MAX` 5, 4 used) [risk].
 - Assumed: order of making = order of the trees' tops in `RAID_ORDER` [player], so an approved batch can go live in the
   order players meet them.
+- Decided (2026-12-06): the Death's-Head Moth is REDESIGNED as a bust after four rounds. Two independent reviews (r3,
+  r4) found the full-insect-on-a-plinth framing and the script-assembled rod legs the cause (small face, mechanical
+  look), not fixable by patches. No version was chosen by the owner, so a redesign is allowed. Lesson for every apex:
+  plan the framing like the kitsune (a bust, the face about a third of the frame) in the concept sheet, and hand-draw
+  organic parts; never build limbs from scripted primitives. Cost if wrong: the earlier rounds are in git history.
 
 ## What every apex must be [art]
 - ONE new creature that carries the tree's main idea, nameable in three words; never a collage, never the top boss
