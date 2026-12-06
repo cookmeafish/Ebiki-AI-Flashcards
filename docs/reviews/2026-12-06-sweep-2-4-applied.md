@@ -54,3 +54,22 @@ Result: 27 places changed (the 10 OVERSTATED rows; 2 siblings; doubtful items 1,
 - `build-career` was not run (the course rebuild waits for the next bank ship). Bank strings and card signatures quoting the changed cards and extras still hold r16 and r5 text and need that ship.
 - Extras sources lists were left as they are (shape kept), so extras index 1 does not list S3 or S4.
 - Nothing committed.
+
+## Round 2 (verifier wording)
+
+Wording from [2026-12-06-sweep-2-4-verify.md](2026-12-06-sweep-2-4-verify.md), applied word for word into new versions `d2-cards.r18.json` (from r17), `d2-extras.r7.json` (from r6) and `d2b-knowledge.r11.md` (from r10). A script asserted each old text appears exactly once in its field or line; card count, keys and key order, chapter line count (1459) and line endings (cards and chapter LF, extras CRLF) kept; no em or en dash.
+
+- R2-6. chapter line 914. Old: "Published data proves a breach happened but not how; investigation still needs internal evidence." New: "Published data strongly suggests a breach but not how, and leaked passwords may come from another site where users reused them; investigation still needs internal evidence." Source: verifier P14.
+- R2-7a. chapter line 317. Old: "Most large floods do both at once." New: "Many large floods do both at once." Source: verifier P19.
+- R2-7b. d2-cards index 105 keyPoints. Old: "most real attacks are both (\"reflected amplification\")" New: "many real attacks are both (\"reflected amplification\")" Source: verifier P19.
+- R2-8. chapter line 17. Old: "it is the last, which is why" New: "it usually comes last, if it comes at all, which is why" Source: verifier P18.
+- R2-9. chapter line 514. Old: "**Why it matters:** Hijacked sessions bypass passwords and MFA, giving full access to the account until the session ends." New: "**Why it matters:** Hijacked sessions bypass passwords and MFA, giving the attacker the user's access until the session ends, except where a sensitive action asks for a fresh login." Source: verifier P20.
+- R2-10. chapter line 1013. Old: "Traversal reads files without running code; injection runs code." New: "Traversal reaches files through paths and does not run code by itself; injection runs code." Source: verifier P21.
+- R2-11. chapter line 366. Old: "so one change redirects every user." New: "so one record change can redirect the domain's users as old cached answers expire." Source: verifier P22.
+- R2-M1. d2-cards index 124 keyPoints. Old: "offline: no lockout, limited only by computing power" New: "offline: no lockout, slowed by computing limits, slow salted hashing and long passwords" Source: verifier P12, P13.
+- R2-M2. d2-cards index 117 definition. Old: "to read files outside the folder the application is supposed to serve." New: "to read, or sometimes write, files outside the folder the application is supposed to serve." Source: verifier P21.
+- R2-M3. d2-cards index 110 example. Old: "an airline's payment page" New: "an online shop's payment page" (the whole example is now the verifier's sentence). Consistency with chapter line 449.
+- R2-M4. d2-extras index 1 sources. Appended "https://attack.mitre.org/techniques/T1008/" and "https://attack.mitre.org/techniques/T1568/002/" (3 to 5 entries; no other array changed).
+- R2-23. d2-cards index 96 keyPoints. Old: "; reports of a timed trigger are why it is often called a logic bomb" New: "; one variant waited for a set date and time before wiping, which is why it is often called a logic bomb" Source: verifier P4.
+- R2-24. chapter line 152. Old: "reports that it went off at a set time are why the case is commonly described as a logic bomb." New: "one variant was written to wait for a set date and time before wiping, which is why the case is commonly described as a logic bomb." Source: verifier P4.
+- Not done: build-career not run; bank strings quoting these cards still hold older text. Card 124 now names long passwords and salted slow hashes twice (offline clause and defenses), as the verifier's wording gives it. Nothing committed.
