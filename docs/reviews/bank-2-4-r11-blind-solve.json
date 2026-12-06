@@ -1,0 +1,7 @@
+[
+ {"id":"i2-4-2b3c7b1d.2","answer":"A","confident":true,"note":"Self-spreading device to device through one service flaw, no user action, traffic spike = worm. Tell: stem rules out every decoy (no user run, no host file, no encryption)."},
+ {"id":"i2-4-cb64fc0e.3","answer":"C","confident":true,"note":"Cut cooling power causes the overheating; A is elsewhere, B approved, D unrelated door. Tell: only record that explains the outage."},
+ {"id":"i2-4-845c48e2.2","answer":"D","confident":true,"note":"Registration record changed (owner contact, name servers) = domain hijacking; affects all countries, so not one resolver's cache or one hosts file. Tell: stem's registration detail echoes the answer."},
+ {"id":"i2-4-f97f4f0b.6","answer":"B","confident":true,"note":"Birthday bound about 2^(n/2): 96-bit gives 2^48. A would be 2^24, C 2^96, D is the full-search figure for A. No strong tell; D is a deliberate 2^48 lure."},
+ {"id":"i2-4-ceb40b27.4","answer":"C","confident":true,"note":"Blocked AV updates plus large outbound transfer to a new host = malware exfiltrating. Tell: only option explaining both signs; A explains only one, B/D fit neither."}
+]
