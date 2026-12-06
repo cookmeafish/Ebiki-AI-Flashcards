@@ -236,15 +236,16 @@ describe('map art comes from the shipped drawings', () => {
 
 describe('raid boss abilities', () => {
   it('every raid motif has an ability, an entrance of its own, and every ability has its texts', async () => {
-    const { RAID_MOTIFS, RAID_ABILITY } = await import('./raid')
+    // RAID_ART: drafts (raidDrafts.js) are held to the same rules as the game's bosses.
+    const { RAID_ART, RAID_ABILITY } = await import('./raid')
     const { ENTRANCES } = await import('./BossArena')
     const { MOTIFS } = await import('./map')
     const en = (await import('../../i18n/locales/en.js')).default
-    for (const m of RAID_MOTIFS) {
+    for (const m of RAID_ART) {
       expect(ABILITIES).toContain(RAID_ABILITY[m])
       expect(ENTRANCES[m], m).toBeTruthy()
     }
-    const names = [...MOTIFS, ...RAID_MOTIFS].map((m) => ENTRANCES[m].name)
+    const names = [...MOTIFS, ...RAID_ART].map((m) => ENTRANCES[m].name)
     expect(new Set(names).size).toBe(names.length)
     for (const a of ABILITIES) for (const k of [`lg_ability_${a}`, `lg_abilityDesc_${a}`]) expect(en[k], k).toBeTruthy()
   })

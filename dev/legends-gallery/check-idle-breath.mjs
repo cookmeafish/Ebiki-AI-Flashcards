@@ -73,7 +73,8 @@ if (process.env.BREATH_SVG_DIR) for (const f of fs.readdirSync(process.env.BREAT
 const NOEASE = !!process.env.BREATH_NOEASE // prove the judder rule: measure the files as they played before easeMotion.js
 const ready = async () => { await page.goto(URL, { waitUntil: 'networkidle' }); await page.evaluate(async (NOEASE) => {
   for (const e of document.body.children) e.style.display = 'none' // the gallery animates every drawing: off the page
-  const { RAID_MOTIFS } = await import('/src/features/legends/raid.js')
+  // RAID_ART: the game's raid bosses and the drafts (raidDrafts.js), checked alike.
+  const { RAID_ART: RAID_MOTIFS } = await import('/src/features/legends/raid.js')
   const { sanitizeHtml } = await import('/src/components/Markdown.jsx')
   const { withMotion } = await import('/src/features/legends/art.jsx')
   const { easeTurns } = await import('/src/features/legends/easeMotion.js')

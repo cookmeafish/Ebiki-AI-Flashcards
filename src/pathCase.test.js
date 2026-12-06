@@ -10,7 +10,7 @@ import { builtinModules } from 'module'
 import { SHRIMP } from './config/shrimp'
 import { CORE_NAV } from './shell/layout'
 import { MOTIFS } from './features/legends/map'
-import { RAID_MOTIFS } from './features/legends/raid'
+import { RAID_ART } from './features/legends/raid'
 import { POWER_IDS } from './features/legends/powers'
 import { PHOTO_SPRITES, artUrl } from './features/legends/art'
 import { REJECTED_DIR } from './features/legends/raidHistory'
@@ -162,7 +162,7 @@ describe('paths match the disk with exact case (Linux is case-sensitive)', () =>
       ...SHRIMP.map((s) => `/assets/shrimp/${s.file}`),
       ...CORE_NAV.filter((n) => n.art).map((n) => `/assets/nav/${n.art}.svg`),
       ...MOTIFS.flatMap((m) => [artUrl('areas', m), artUrl('bosses', m)]),
-      ...RAID_MOTIFS.map((m) => artUrl('raids', m)),
+      ...RAID_ART.map((m) => artUrl('raids', m)),
       ...POWER_IDS.map((id) => `/assets/legends/powers/${id}.svg`),
       ...Object.values(PHOTO_SPRITES).map((s) => s.url),
     ]

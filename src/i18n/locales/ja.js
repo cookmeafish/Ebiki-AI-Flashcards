@@ -2032,6 +2032,7 @@ export default {
   lg_assetsPickerTitle: "すべてのボス（{n}）",
   lg_assetsSearch: "ボスを探す：名前か番号",
   lg_assetsNoMatch: "一致するボスはいません。",
+  lg_assetsDraft: "下書き",
   lg_assetsLoreFold: "伝承と声",
   lg_assetsPhaseCopies: "各フェーズの絵",
   lg_assetsVersionNow: "現在（使用中のファイル）",

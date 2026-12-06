@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import { LANGUAGES } from './languages'
-import { RAID_ORDER, RAID_ABILITY } from '../features/legends/raid'
+import { RAID_ART, RAID_ABILITY } from '../features/legends/raid'
 import { POWER_IDS, POWERS } from '../features/legends/powers'
 import { POWER_FX, POWER_PROC } from '../features/legends/impact/PowerFx'
 import { NODE_KINDS, CODEX_TIERS } from '../features/legends/map'
@@ -52,7 +52,7 @@ const FAMILIES = {
     ...['unknown', 'current', 'freshened'].map((s) => `mp_state_${s}`),
     ...['busy', 'noKey', 'fixed', 'listFailed', 'decideFailed', 'superseded', 'rateLimited', 'noCredit'].map((r) => `mp_fail_${r}`),
   ],
-  'raid boss names and lore': RAID_ORDER.flatMap((m) => [`lg_raidBoss_${m}`, `lg_raidLore_${m}`]),
+  'raid boss names and lore': RAID_ART.flatMap((m) => [`lg_raidBoss_${m}`, `lg_raidLore_${m}`]),
   'raid abilities': abilities.flatMap((a) => [`lg_ability_${a}`, `lg_abilityDesc_${a}`, `lg_abilityLine_${a}`]),
   'power names and tips': POWER_IDS.flatMap((id) => [`lg_pow_${id}`, `lg_powDesc_${id}`]),
   // Shield, Sharpen and Ward are the powers that stay armed as `true` (RaidRun's armed line shows lg_powUp_<id>).

@@ -5,7 +5,7 @@
 //
 // No card, question or answer is ever in here: a raid's questions are the deck's cards (QuizRunner reports the one on
 // screen, without its key). Published by HelpBridge.jsx (the catalog, every screen) and AssetView.jsx (the bestiary).
-import { RAID, RAID_ORDER, RAID_ABILITY, raidBossNumber, shapeRaid, raidMotif, isRaidMotif, SIEGE_RULE, raidToday, siegeOf, isNewerRaidBoss } from './raid'
+import { RAID, RAID_ORDER, RAID_DRAFTS, RAID_ABILITY, raidBossNumber, shapeRaid, raidMotif, isRaidMotif, isRaidArt, isRaidDraft, SIEGE_RULE, raidToday, siegeOf, isNewerRaidBoss } from './raid'
 import { raidProfile } from './raidProfiles'
 import { POWER_IDS, LOADOUT_MAX, powerProgress, unlockedPowers, nextUnlock, shapeLoadout } from './powers'
 import { MOTIFS } from './map'
@@ -38,17 +38,19 @@ const tx = (t, key, vars) => {
 export const raidBossName = (t, motif) => tx(t, `lg_raidBoss_${motif}`) || motif
 
 // The family trees a boss is drawn in (the asset view's "Boss families"): its tree's name, and what it is made from.
-export function familyOf(motif) {
-  const trees = FAMILY_TREES.filter((tr) => familyMotifs(tr).includes(motif))
+// A tree holding a DRAFT (raidDrafts.js) is left out unless `drafts` (only the asset view's bestiary asks): else a game
+// boss in a draft's tree would name that tree, and the draft through "made from", in Help's roster.
+export function familyOf(motif, opts = {}) {
+  const trees = FAMILY_TREES.filter((tr) => (opts.drafts || !familyMotifs(tr).some(isRaidDraft)) && familyMotifs(tr).includes(motif))
   const misfit = FAMILY_MISFITS.motifs.includes(motif)
   return { trees, misfit, madeFrom: trees.flatMap((tr) => tr.links[motif] || []) }
 }
-function familyLine(t, motif, withFrom = true) {
-  const f = familyOf(motif)
+function familyLine(t, motif, withFrom = true, drafts = false) {
+  const f = familyOf(motif, { drafts })
   const names = f.trees.map((tr) => tx(t, `lg_famTree_${tr.id}`) || tr.id)
   if (f.misfit) names.push(tx(t, 'lg_famTree_misfits') || 'misfits')
   if (!names.length) return ''
-  const from = !withFrom ? [] : f.madeFrom.map((m) => (isRaidMotif(m) ? raidBossName(t, m) : m))
+  const from = !withFrom ? [] : f.madeFrom.map((m) => (isRaidArt(m) ? raidBossName(t, m) : m))
   return `family: ${names.join(', ')}${from.length ? ` (made from ${from.join(' + ')})` : ''}`
 }
 
@@ -58,12 +60,13 @@ export const RAID_RULES = `Raid rules (every raid boss): the DUE cards become th
 export const RAID_RULES_SHORT = `Raid rules in brief: the DUE cards become the questions (each card's first answer is a real Anki review); ${RAID.phases} phases. A clean typed answer deals 2, a glancing one 1, a choice 1; every 3rd clean answer in a row is a critical. A miss costs a heart and comes back as the boss's attack. A SIEGE: wounds stay until the boss is beaten; losing every heart in a run makes the boss rally (heals half that run's damage, hearts full again); each new day the hearts refill and the boss heals a little. Powers unlock for good by beating DIFFERENT bosses; up to ${LOADOUT_MAX} are brought into a fight, each works once. A win gives a trophy, XP and a streak freeze.`
 
 // One raid boss as facts. `full`: also every effect (what the player does, what happens) and the lore.
-export function raidBossFacts(t, motif, { full = false, lore = full, ids = true, madeFrom = true, fxName } = {}) {
+export function raidBossFacts(t, motif, { full = false, lore = full, ids = true, madeFrom = true, fxName, drafts = false } = {}) {
   const ability = RAID_ABILITY[motif] || ''
   const num = raidBossNumber(motif)
-  const head = `#${num || '?'} ${raidBossName(t, motif)}${ids ? ` (${motif})` : ''}`
+  // A DRAFT (raid.js RAID_DRAFTS) is only in the asset view: not in the game yet, so no number.
+  const head = `${num ? `#${num}` : isRaidDraft(motif) ? 'DRAFT (not in the game yet)' : '#?'} ${raidBossName(t, motif)}${ids ? ` (${motif})` : ''}`
   const ab = ability ? `ability "${tx(t, `lg_ability_${ability}`) || ability}": ${tx(t, `lg_abilityDesc_${ability}`)}` : 'no ability'
-  const fam = familyLine(t, motif, madeFrom)
+  const fam = familyLine(t, motif, madeFrom, drafts)
   const out = [`${head}: ${ab}${fam ? ` · ${fam}` : ''}`]
   if (!full) return out[0]
   const rows = ability ? bestiaryRows(motif, ability) : []
@@ -163,17 +166,17 @@ export const BESTIARY_TABS = { legends: 'Legends bosses', raids: 'Raid bosses', 
 // THE BESTIARY ON SCREEN: which tab, which boss, the phase shown, a test fight. `map`: the player's Legends map (to name
 // the areas a Legends boss guards). `ebiPick`: the Ebi draft on screen. `phase`: the raid phase the demo arena shows.
 export function bestiaryHelpText({ t, tab = 'legends', motif = '', phase = 1, shot = '', testFight = '', map = null, ebiPick = '', fxName } = {}) {
-  const out = [`The BESTIARY (asset view, cheat mode) is open on the "${BESTIARY_TABS[tab] || tab}" tab. Tabs: Legends bosses (${MOTIFS.length}), Raid bosses (${RAID_ORDER.length}), Boss families (${FAMILY_TREES.length}), Ebi drafts. The arrow keys step through the list.`]
+  const out = [`The BESTIARY (asset view, cheat mode) is open on the "${BESTIARY_TABS[tab] || tab}" tab. Tabs: Legends bosses (${MOTIFS.length}), Raid bosses (${RAID_ORDER.length}${RAID_DRAFTS.length ? ` + ${RAID_DRAFTS.length} draft(s)` : ''}), Boss families (${FAMILY_TREES.length}), Ebi drafts. The arrow keys step through the list.`]
   if (testFight) {
-    out.push(`A TEST FIGHT against raid boss #${raidBossNumber(testFight)} ${raidBossName(t, testFight)} is running (started with "Fight this boss"): a real raid on today's due cards whose answers are real Anki reviews, but the stored raid (wounds, trophies, which boss is next) does not change and it pays no boss reward. Never give the answer of the question on screen unless asked.`)
-    out.push(raidBossFacts(t, testFight, { full: true, fxName }))
+    out.push(`A TEST FIGHT against raid boss ${isRaidDraft(testFight) ? 'DRAFT' : `#${raidBossNumber(testFight)}`} ${raidBossName(t, testFight)} is running (started with "Fight this boss"): a real raid on today's due cards whose answers are real Anki reviews, but the stored raid (wounds, trophies, which boss is next) does not change and it pays no boss reward. Never give the answer of the question on screen unless asked.`)
+    out.push(raidBossFacts(t, testFight, { full: true, fxName, drafts: true }))
   } else if (tab === 'raids' && motif) {
-    out.push(`On screen: raid boss ${raidBossFacts(t, motif, { full: true, fxName })}`)
+    out.push(`On screen: raid boss ${raidBossFacts(t, motif, { full: true, fxName, drafts: true })}`)
     out.push(`The phase demo arena shows phase ${phase} of ${RAID.phases}${shot ? `; the effect "${(typeof fxName === 'function' && fxName(RAID_ABILITY[motif], shot)) || shot}" was just played with "Try it"` : ''}. The page also shows its entrance, its phases 1 to ${RAID.phases}, its fight sizes, its palettes, its lore and its voice (the line it taunts with), and "Fight this boss" (a test fight).`)
   } else if (tab === 'legends' && motif) {
     const i = MOTIFS.indexOf(motif)
     const areas = (Array.isArray(map?.areas) ? map.areas : []).filter((a) => a && a.motif === motif)
-    const fam = familyLine(t, motif)
+    const fam = familyLine(t, motif, true, true)
     out.push(`On screen: Legends stage #${i + 1} "${motif}" (a Legends area boss and its banner, the lair it lives in; Legends bosses get a name from what their area teaches).${fam ? ` Its ${fam}.` : ''}`)
     out.push(areas.length
       ? `On the player's map it guards: ${areas.map((a) => `"${clip(a.title, 60)}"${a.bossName ? ` (boss "${clip(a.bossName, 40)}")` : ''}${a.status ? `, ${a.status}` : ''}`).join('; ')}.`
@@ -184,7 +187,7 @@ export function bestiaryHelpText({ t, tab = 'legends', motif = '', phase = 1, sh
     for (const tr of FAMILY_TREES) {
       const name = tx(t, `lg_famTree_${tr.id}`) || tr.id
       const why = tx(t, `lg_famWhy_${tr.id}`)
-      const from = Object.entries(tr.links).map(([c, ps]) => `${isRaidMotif(c) ? raidBossName(t, c) : c} <- ${ps.map((p) => (isRaidMotif(p) ? raidBossName(t, p) : p)).join(' + ')}`).join('; ')
+      const from = Object.entries(tr.links).map(([c, ps]) => `${isRaidArt(c) ? raidBossName(t, c) : c} <- ${ps.map((p) => (isRaidArt(p) ? raidBossName(t, p) : p)).join(' + ')}`).join('; ')
       out.push(`- ${name}: ${from}${why ? `. ${why}` : ''}`)
     }
     out.push(`- ${tx(t, 'lg_famTree_misfits') || 'Misfits'}: ${FAMILY_MISFITS.motifs.join(', ')}. ${tx(t, 'lg_famWhy_misfits')}`)

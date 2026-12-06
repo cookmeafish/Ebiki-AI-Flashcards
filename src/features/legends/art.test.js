@@ -5,7 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { MOTIFS } from './map'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid'
 import { artUrl, artVars, ORIGINAL_PALETTE, REALISTIC_ART, idTemplate, withIds, withPhotoEye, PHOTO_EYE_URL, PHOTO_SPRITES, PHOTO_CELL_URLS, photoCellUrl } from './art'
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../public')
@@ -82,7 +82,7 @@ describe('Legends art files', () => {
       for (const k of ['boss', 'idea', 'entrance', 'lair', 'palette']) expect(c[k], `${c.motif}.${k}`).toBeTruthy()
     })
   })
-  for (const motif of RAID_MOTIFS) {
+  for (const motif of RAID_ART) {
     it(`raids/${motif}.svg keeps its own colors and tints one part`, () => {
       const svg = read(artUrl('raids', motif))
       expect(svg).not.toMatch(PAINT_VARS)
@@ -172,7 +172,7 @@ describe('raid ability face layers', () => {
     expect(fxLayersOutsidePhases('<svg><g class="body"><g class="lg-fx-sever" style="display:none"><path/></g></g></svg>')).toEqual(['lg-fx-sever'])
     expect(fxLayersOutsidePhases('<svg><g class="lg-p2"></g><path class="lg-fxh-eye"/></svg>')).toEqual(['lg-fxh-eye'])
   })
-  for (const motif of RAID_MOTIFS) {
+  for (const motif of RAID_ART) {
     it(`raids/${motif}.svg keeps every lg-fx face layer inside a phase group`, () => {
       expect(fxLayersOutsidePhases(read(artUrl('raids', motif)))).toEqual([])
     })

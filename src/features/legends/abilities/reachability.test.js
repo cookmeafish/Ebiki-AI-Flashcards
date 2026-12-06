@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest'
 import { ABILITY_BY_MOTIF } from './index'
 import { simulateRaid } from './_sim'
-import { RAID_MOTIFS } from '../raid'
+import { RAID_ART } from '../raid'
 
 // A typical raid: 10 due cards, 75% right, some choices in phase 1, some glancing answers, any button habit.
 export const TYPICAL = { n: [8, 10, 12], acc: 0.75, choice: 0.3, glance: 0.15 }
@@ -89,7 +89,7 @@ export function reach(motif, { n, acc, choice = 0.3, glance = 0.15, policy = 'mi
 }
 
 describe('reachability: every raid ability effect happens in a typical raid', () => {
-  for (const motif of RAID_MOTIFS) {
+  for (const motif of RAID_ART) {
     const a = ABILITY_BY_MOTIF[motif]
     it(`${motif} (${a.id}): every fx key fires in at least ${MIN_SHARE * 100}% of typical raids`, () => {
       const { share } = reach(motif, TYPICAL)
@@ -108,7 +108,7 @@ describe('reachability: every raid ability effect happens in a typical raid', ()
     conds.push({ label: 'n10 75% choicy', n: 10, acc: 0.75, choice: 0.7 })
     conds.push({ label: 'n10 75% wounded', n: 10, acc: 0.75, wound: 0.5 })
     const rows = []
-    for (const motif of RAID_MOTIFS) {
+    for (const motif of RAID_ART) {
       const a = ABILITY_BY_MOTIF[motif]
       const typ = reach(motif, TYPICAL)
       const results = conds.map((c) => reach(motif, { ...c, runs: 120 }))

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { RAID_ORDER } from './raid'
+import { RAID_ART } from './raid'
 import { RAID_IMPACT, DEFAULT_IMPACT, BODY, MOMENT_KEYS, impactFor, koTiming, KO_MS_MIN, KO_MS_MAX } from './impact/styles'
 import { BOSS_GLYPHS, GLYPH_NAMES } from './impact/glyphs'
 import { PARTS, PART_NAMES, shiftAnimation, withDelay } from './impact/parts'
@@ -18,17 +18,17 @@ const sig = (parts) => JSON.stringify(parts.map(([p, o]) => [p, o?.glyph || '', 
 
 describe('raid impact styles', () => {
   it('every raid boss has its own style', () => {
-    for (const m of RAID_ORDER) expect(RAID_IMPACT[m], m).toBeTruthy()
+    for (const m of RAID_ART) expect(RAID_IMPACT[m], m).toBeTruthy()
     expect(impactFor('nobody')).toBe(DEFAULT_IMPACT)
   })
   it('each boss has its own glyph', () => {
-    const glyphs = RAID_ORDER.map((m) => RAID_IMPACT[m].glyph)
+    const glyphs = RAID_ART.map((m) => RAID_IMPACT[m].glyph)
     for (const g of glyphs) expect(BOSS_GLYPHS).toContain(g)
     expect(new Set(glyphs).size).toBe(glyphs.length)
   })
   it('no two bosses share a strike or a knockout', () => {
-    const strikes = RAID_ORDER.map((m) => sig(RAID_IMPACT[m].strike))
-    const kos = RAID_ORDER.map((m) => sig(RAID_IMPACT[m].ko))
+    const strikes = RAID_ART.map((m) => sig(RAID_IMPACT[m].strike))
+    const kos = RAID_ART.map((m) => sig(RAID_IMPACT[m].ko))
     expect(new Set(strikes).size).toBe(strikes.length)
     expect(new Set(kos).size).toBe(kos.length)
   })
@@ -59,7 +59,7 @@ describe('raid impact styles', () => {
   // share a part list (names and params) or a body move; across bosses no two play one moment the same way.
   it('within each boss every moment is its own animation (parts and body move)', () => {
     const full = (parts) => JSON.stringify(parts)
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) {
       const st = RAID_IMPACT[m]
       const parts = MOMENTS.map((mo) => full(momentParts(mo, st).parts))
       expect(new Set(parts).size, `${m}: two moments play the same parts`).toBe(MOMENTS.length)
@@ -76,7 +76,7 @@ describe('raid impact styles', () => {
   })
   it("a heavy blow is a different move, never the boss's plain strike or its knockout made bigger", () => {
     const SHARED = new Set(['vignette', 'quake', 'crack', 'dust', 'drops', 'rise', 'sparks', 'burst', 'ring', 'shards', 'splat', 'rays'])
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) {
       const st = RAID_IMPACT[m]
       const own = (parts) => new Set(parts.map(([p]) => p).filter((p) => !SHARED.has(p)))
       const heavy = own(st.heavy)
@@ -87,7 +87,7 @@ describe('raid impact styles', () => {
   })
   it('across bosses no two play the same moment the same way', () => {
     for (const mo of MOMENTS) {
-      const all = RAID_ORDER.map((m) => JSON.stringify([RAID_IMPACT[m].glyph, momentParts(mo, RAID_IMPACT[m]).parts]))
+      const all = RAID_ART.map((m) => JSON.stringify([RAID_IMPACT[m].glyph, momentParts(mo, RAID_IMPACT[m]).parts]))
       expect(new Set(all).size, mo).toBe(all.length)
     }
   })
@@ -101,7 +101,7 @@ describe('raid impact styles', () => {
       expect(renderToStaticMarkup(createElement('div', null, out)), name).not.toMatch(/NaN|undefined/)
     }
     const t = (k) => k
-    for (const m of RAID_ORDER) for (const mo of MOMENTS) {
+    for (const m of RAID_ART) for (const mo of MOMENTS) {
       expect(momentParts(mo, RAID_IMPACT[m]).parts.length, `${m} ${mo}`).toBeGreaterThan(0)
       const html = renderToStaticMarkup(createElement(StrikeFxLayer, { t, moment: mo, motif: m, n: 1 }))
       expect(html, `${m} ${mo}`).not.toMatch(/NaN|undefined/)
@@ -120,7 +120,7 @@ describe('raid impact styles', () => {
   describe('the knockout cinematic', () => {
     const own = (parts) => parts.map(([p]) => p).filter((p) => !['speedlines', 'flash', 'ring', 'burst', 'dust', 'sparks', 'shards', 'rise', 'drops', 'rays', 'crack', 'splat'].includes(p))
     it('plays for a fixed, bounded time with its climax well before the end (room for the stamp)', () => {
-      for (const m of RAID_ORDER) {
+      for (const m of RAID_ART) {
         const s = RAID_IMPACT[m]
         expect(s.koMs, m).toBeGreaterThanOrEqual(KO_MS_MIN)
         expect(s.koMs, m).toBeLessThanOrEqual(KO_MS_MAX)
@@ -132,7 +132,7 @@ describe('raid impact styles', () => {
       }
     })
     it('is staged: the killing blow at once, then at least three stages, everything begun by the climax', () => {
-      for (const m of RAID_ORDER) {
+      for (const m of RAID_ART) {
         const s = RAID_IMPACT[m]
         expect(s.ko.length, `${m}: parts`).toBeGreaterThanOrEqual(6)
         const ats = s.ko.map(([, o = {}]) => o.at || 0)
@@ -144,11 +144,11 @@ describe('raid impact styles', () => {
       }
     })
     it('tells each boss its own story: a part of its own no other boss dies with, and no two deaths alike', () => {
-      const signature = RAID_ORDER.map((m) => own(RAID_IMPACT[m].ko).join(','))
-      expect(new Set(signature).size, 'two bosses die with the same story parts').toBe(RAID_ORDER.length)
-      for (const m of RAID_ORDER) {
+      const signature = RAID_ART.map((m) => own(RAID_IMPACT[m].ko).join(','))
+      expect(new Set(signature).size, 'two bosses die with the same story parts').toBe(RAID_ART.length)
+      for (const m of RAID_ART) {
         const mine = new Set(own(RAID_IMPACT[m].ko))
-        const others = new Set(RAID_ORDER.filter((x) => x !== m).flatMap((x) => own(RAID_IMPACT[x].ko)))
+        const others = new Set(RAID_ART.filter((x) => x !== m).flatMap((x) => own(RAID_IMPACT[x].ko)))
         expect([...mine].some((p) => !others.has(p)), `${m}: no part of its own`).toBe(true)
       }
     })
@@ -166,7 +166,7 @@ describe('raid impact styles', () => {
         }
         return latest
       }
-      for (const m of RAID_ORDER) {
+      for (const m of RAID_ART) {
         const html = renderToStaticMarkup(createElement(StrikeFxLayer, { t: (k) => k, moment: 'ko', motif: m, n: 1 }))
         // The <style> block holds EVERY boss's own CSS (impact/bosses/*.parts.jsx): checked per boss below, never
         // against another boss's knockout length.
@@ -182,7 +182,7 @@ describe('raid impact styles', () => {
       }
     })
     it('every boss falls its own way (a knockout body move of its own)', () => {
-      const names = RAID_ORDER.map((m) => RAID_IMPACT[m].body.ko)
+      const names = RAID_ART.map((m) => RAID_IMPACT[m].body.ko)
       expect(new Set(names).size).toBe(names.length)
       for (const name of names) expect(KO_FRAMES[name], name).toBeTruthy()
     })
@@ -217,7 +217,7 @@ describe('raid impact styles', () => {
       }
     })
     it('plays over its whole cinematic, after the layer appears', () => {
-      for (const m of RAID_ORDER) {
+      for (const m of RAID_ART) {
         const a = bodyAnimation(RAID_IMPACT[m].body, 'ko', RAID_IMPACT[m].koMs, 100)
         expect(a, m).toBe(`lgBodyKO_${RAID_IMPACT[m].body.ko} ${RAID_IMPACT[m].koMs}ms ${KO_EASE} 100ms both`)
       }
@@ -257,7 +257,7 @@ describe('the shared hit flash position (style.flash)', () => {
   const flashOf = (moment, style) => momentParts(moment, style).parts.find(([p]) => p === 'flash')[1]
   const topOf = (params) => renderToStaticMarkup(createElement('div', null, PARTS.flash(params, { scale: 1, speed: 1 }))).match(/top:([^;"]+)/)[1]
   it('a boss without the option keeps the default flash at 46% of the box', () => {
-    for (const m of RAID_ORDER.filter((x) => !RAID_IMPACT[x].flash)) {
+    for (const m of RAID_ART.filter((x) => !RAID_IMPACT[x].flash)) {
       expect(flashOf('hit', RAID_IMPACT[m]), m).toEqual({})
       expect(flashOf('crit', RAID_IMPACT[m]), m).toEqual({ big: true })
     }

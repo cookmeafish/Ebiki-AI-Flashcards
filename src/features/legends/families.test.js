@@ -2,14 +2,14 @@
 import { describe, it, expect } from 'vitest'
 import { FAMILY_TREES, FAMILY_MISFITS, MAX_PARENTS, familyKind, familyNode, familyMotifs } from './families'
 import { MOTIFS } from './map'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid'
 import { LANGUAGES } from '../../i18n/languages'
 
-const allMotifs = [...MOTIFS, ...RAID_MOTIFS]
+const allMotifs = [...MOTIFS, ...RAID_ART]
 
 describe('boss families', () => {
   it('Legends and raid motifs never share a name (a motif decides its kind)', () => {
-    expect(MOTIFS.filter((m) => RAID_MOTIFS.includes(m))).toEqual([])
+    expect(MOTIFS.filter((m) => RAID_ART.includes(m))).toEqual([])
   })
 
   it('every Legends and raid motif appears exactly once across all trees (misfits included)', () => {
@@ -52,7 +52,7 @@ describe('boss families', () => {
 
   it('every raid boss has parents (only Misfits are parentless, and they are all Legends bosses)', () => {
     const children = new Set(FAMILY_TREES.flatMap((t) => Object.keys(t.links)))
-    expect(RAID_MOTIFS.filter((m) => !children.has(m))).toEqual([])
+    expect(RAID_ART.filter((m) => !children.has(m))).toEqual([])
     for (const m of FAMILY_MISFITS.motifs) expect(familyKind(m), m).toBe('bosses')
   })
 
@@ -69,7 +69,7 @@ describe('boss families', () => {
     expect(new Set(ids).size).toBe(ids.length)
     const keys = ['lg_famTab', 'lg_famIntro', 'lg_famRaid', 'lg_famLegend', 'lg_famOpen',
       ...ids.flatMap((id) => [`lg_famTree_${id}`, `lg_famWhy_${id}`]),
-      ...RAID_MOTIFS.map((m) => `lg_raidBoss_${m}`)]
+      ...RAID_ART.map((m) => `lg_raidBoss_${m}`)]
     for (const lang of LANGUAGES) {
       const missing = keys.filter((k) => typeof lang.strings[k] !== 'string' || !lang.strings[k].trim())
       expect(missing, lang.code).toEqual([])

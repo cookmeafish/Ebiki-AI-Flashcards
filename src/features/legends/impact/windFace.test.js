@@ -5,11 +5,11 @@ import { describe, it, expect } from 'vitest'
 import { PART_TOP } from './parts'
 import { RAID_IMPACT } from './styles'
 import { momentParts } from '../StrikeFxLayer'
-import { RAID_ORDER } from '../raid'
+import { RAID_ART } from '../raid'
 
 describe('Second wind', () => {
   it('every boss plays it under the face', () => {
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) {
       for (const [name, p] of momentParts('wind', RAID_IMPACT[m]).parts) {
         const top = PART_TOP[name]
         expect(top, `${m}: no face line for its wind part ${name}`).toBeTypeOf('function')

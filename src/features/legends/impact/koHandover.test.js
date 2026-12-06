@@ -7,13 +7,13 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import StrikeFxLayer, { KoTag, KO_TAG_LEAD } from '../StrikeFxLayer'
 import { koTiming } from './styles'
-import { RAID_ORDER } from '../raid'
+import { RAID_ART } from '../raid'
 
 const t = (k) => k
 
 describe('knockout handover', () => {
   it('every boss: the layer pops the tag in as its stamp ends, and hides the real tag meanwhile', () => {
-    for (const motif of RAID_ORDER) {
+    for (const motif of RAID_ART) {
       const kt = koTiming(motif)
       const html = renderToStaticMarkup(createElement(StrikeFxLayer, { t, moment: 'ko', motif, n: 1 }))
       // the stamp ends at kt.ms; the tag's pop starts KO_TAG_LEAD before (the stamp under 3% opaque by then)

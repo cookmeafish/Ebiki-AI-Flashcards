@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest'
 import { newFight, strike, act, settleFight } from '../fight'
 import { ABILITY_BY_MOTIF } from './index'
-import { RAID_MOTIFS } from '../raid'
+import { RAID_ART } from '../raid'
 import { TRIGGERS, triggerOf, bestiaryRows } from './_triggers'
 import { facetAt } from './kaleido'
 import en from '../../../i18n/locales/en.js'
@@ -231,7 +231,7 @@ function scenarios(motif, K) {
 const LOCALES = { en, es, zh, ja }
 
 describe('every raid ability effect fires when its bestiary line says, and not one step before', () => {
-  for (const motif of RAID_MOTIFS) {
+  for (const motif of RAID_ART) {
     const mod = ABILITY_BY_MOTIF[motif]
     describe(`${motif} (${mod.id})`, () => {
       const rows = scenarios(motif, mod.K || {})
@@ -270,7 +270,7 @@ describe('every raid ability effect fires when its bestiary line says, and not o
 
 describe('bestiaryRows (the asset view ability card)', () => {
   it('one row per effect of the module, in its order, each with its texts', () => {
-    for (const motif of RAID_MOTIFS) {
+    for (const motif of RAID_ART) {
       const mod = ABILITY_BY_MOTIF[motif]
       if (!mod) continue
       const rows = bestiaryRows(motif, mod.id)

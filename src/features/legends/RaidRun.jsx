@@ -32,7 +32,7 @@ import { learnerLevelLine } from '../kit/learnerStore'
 import { BossIntro, BossArena, BossEnd } from './BossArena'
 import { LegendsArt } from './art'
 import { act, settleFight, phaseOf, raidRating, attackLivesFor, abilityState, refundRunningFight, strikeCost, fightOutcome, newFight, tuneFight, rulesOf, abilityK } from './fight'
-import { RAID, RAID_MOTIFS, RAID_ABILITY, isNewerRaidBoss, todayKey, raidToday, raidStep, raidMotif, isRaidMotif, testRaidState, raidAttemptOutcome, raidHelpText, raidWhere, raidReviews, shapeRaid, siegeOf, raidAsked, raidMarkAsked, nextRaidCards, raidMinCards, raidOutOfQuestions, raidRunChoices, raidRunSize, applyBandage, siegeProfile } from './raid'
+import { RAID, RAID_MOTIFS, RAID_ABILITY, isNewerRaidBoss, todayKey, raidToday, raidStep, raidMotif, isRaidMotif, isRaidArt, testRaidState, raidAttemptOutcome, raidHelpText, raidWhere, raidReviews, shapeRaid, siegeOf, raidAsked, raidMarkAsked, nextRaidCards, raidMinCards, raidOutOfQuestions, raidRunChoices, raidRunSize, applyBandage, siegeProfile } from './raid'
 import { raidProfile } from './raidProfiles'
 import { POWERS, POWER_IDS, POWER_DEFAULTS, powerVars, procVars, powerProgress, beatenOf, unlockedPowers, shapeLoadout, toggleLoadout, isFightPower, nextUnlock, powerUsable, powerAfterAnswer, powersHelpLine, fiftyFifty, powerHint, powerClue } from './powers'
 import { abilityById } from './abilities'
@@ -64,7 +64,8 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
   ctxRef.current = ctx
   const { t, ai, subject } = ctx
   const fightRulesNow = ctx.fight?.rules || {}
-  const testMotif = test && isRaidMotif(test.motif) ? test.motif : ''
+  // A draft (raid.js RAID_DRAFTS) may be test fought too: the test fight never reads or writes the stored raid.
+  const testMotif = test && isRaidArt(test.motif) ? test.motif : ''
   // Pinned at mount: a screen that re-renders this raid under another mode before closing it still files it here.
   const modeId = useRef(subject.modeId).current
   const deck = subject.modeDeck || subject.deck
@@ -111,7 +112,8 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
   const storedRef = useRef(null) // the stored raid read by load
   const day = raid?.day
   const need = day ? Math.max(1, day.hp - day.damage) : 1 // what is left of the boss's health
-  const motif = raid ? raidMotif(raid) : testMotif || RAID_MOTIFS[0]
+  // A test fight is its own boss (a draft's test state has no roster index for raidMotif to read).
+  const motif = testMotif || (raid ? raidMotif(raid) : RAID_MOTIFS[0])
   // The boss's own fight (raidProfiles.js, the one resolver): its hearts and heal, in the siege's variant (absent = normal).
   const profile = raidProfile(motif, raid?.siege?.variant)
   // The fight's rules (damage, phases...): the profile's, carried on the fight (tuneFight at load).

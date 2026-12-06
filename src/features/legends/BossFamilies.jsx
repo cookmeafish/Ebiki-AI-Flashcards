@@ -7,7 +7,9 @@ import { C, FONT, RADIUS } from '../../config/tokens'
 import { Card } from '../ui'
 import { ArtLabels, ArtMotion, LegendsArt } from './art'
 import { FAMILY_TREES, FAMILY_MISFITS, familyNode } from './families'
-import { raidBossNumber } from './raid'
+import { raidBossNumber, isRaidDraft } from './raid'
+// A tree whose top is a DRAFT (raid.js RAID_DRAFTS, number 0) sorts after the game's trees.
+const treeOrder = (motif) => raidBossNumber(motif) || 1e6
 
 const FAM = { top: 110, raid: 90, legend: 80, line: 16, gap: 10, misfit: 80 }
 
@@ -47,7 +49,7 @@ function Portrait({ t, motif, kind, size, name, onOpen }) {
       </div>
       <div style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 12, color: C.ink, textAlign: 'center', lineHeight: 1.2 }}>{name}</div>
       <span style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 10, color: tagColor, border: `1.5px solid color-mix(in srgb, ${tagColor} 40%, transparent)`, borderRadius: 999, padding: '0 7px' }}>
-        {num ? t('lg_famRaidNum', { n: num }) : t(raid ? 'lg_famRaid' : 'lg_famLegend')}
+        {num ? t('lg_famRaidNum', { n: num }) : t(raid && isRaidDraft(motif) ? 'lg_assetsDraft' : raid ? 'lg_famRaid' : 'lg_famLegend')}
       </span>
     </div>
   )
@@ -95,7 +97,7 @@ export default function BossFamilies({ t, onOpen }) {
     <div data-boss-families style={{ display: 'grid', gap: 14 }}>
       <div style={{ fontSize: 13, fontWeight: 700, color: C.inkDim }}>{t('lg_famIntro')}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-        {[...FAMILY_TREES].sort((a, b) => raidBossNumber(a.top) - raidBossNumber(b.top)).map((tree) => (
+        {[...FAMILY_TREES].sort((a, b) => treeOrder(a.top) - treeOrder(b.top)).map((tree) => (
           <Card key={tree.id} style={{ flex: '1 1 380px', minWidth: 0, display: 'grid', gap: 12, alignContent: 'start' }}>
             <Heading t={t} id={tree.id} />
             <div style={{ display: 'flex', justifyContent: 'center', overflowX: 'auto' }}>

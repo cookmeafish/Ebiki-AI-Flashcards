@@ -1,5 +1,5 @@
 // RAID ABILITY REGISTRY. One pure module per raid boss: abilities/<motif>.js (the motif = the raid boss, raid.js
-// RAID_MOTIFS), default-exporting its descriptor. Nobody edits this file to add or change an ability: every
+// RAID_ART: a game boss or a draft), default-exporting its descriptor. Nobody edits this file to add or change an ability: every
 // abilities/*.js file is picked up by the glob below (files starting with "_", tests and this index are skipped).
 // The hook interface is documented in abilities/_contract.js.
 const files = import.meta.glob(['./*.js', '!./_*.js', '!./*.test.js', '!./index.js'], { eager: true })

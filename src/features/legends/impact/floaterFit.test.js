@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest'
 import { floaterFit, floaterLines, floaterBreaks, floaterEm, floaterShorter, FLOATER, FLOATER_POP_CSS } from './labelFit'
 import { BOSS } from '../BossArena'
 import { headroomPx } from '../art'
-import { RAID_ABILITY, RAID_ORDER } from '../raid'
+import { RAID_ABILITY, RAID_ART } from '../raid'
 import { abilityById } from '../abilities'
 import { floaterKeyFor, fxDemoFor, juiceFor } from '../fx'
 import { floaterPxFor } from '../fx/_juice'
@@ -16,7 +16,7 @@ function allFloaters() {
   const out = []
   for (const lang of I18N_LANGS) {
     const t = makeT(lang)
-    for (const motif of RAID_ORDER) {
+    for (const motif of RAID_ART) {
       const ability = RAID_ABILITY[motif]
       for (const fx of abilityById(ability)?.fxKeys || []) {
         const key = floaterKeyFor(ability, fx)

@@ -27,6 +27,7 @@
 import { FIGHT_RULES } from './abilities/_rules'
 import { abilityForMotif } from './abilities'
 import { POWER_DEFAULTS, shapePowers } from './powers'
+import { RAID_DRAFTS } from './raidDrafts'
 
 export const RAID_PROFILES = {
   chronos: { hp: 30, hearts: 4, heal: 3 },
@@ -60,7 +61,10 @@ export const RAID_PROFILES = {
 // A boss without a profile (a newer build's boss read by this one): a middling fight.
 export const DEFAULT_PROFILE = { hp: 50, hearts: 5, heal: 4 }
 // The most hearts any (normal) profile gives (stored hearts are clamped to it, or the variant's own number if higher).
-export const MAX_HEARTS = Math.max(...Object.values(RAID_PROFILES).map((p) => p.hearts))
+// A DRAFT's profile (raidDrafts.js) never counts: no stored state holds a draft, so it never moves the clamp.
+// Pure (unit-tested in raidDrafts.test.js): the most hearts in `profiles`, leaving out the `drafts`.
+export const maxHearts = (profiles, drafts = []) => Math.max(...Object.entries(profiles).filter(([m]) => !drafts.includes(m)).map(([, p]) => p.hearts))
+export const MAX_HEARTS = maxHearts(RAID_PROFILES, RAID_DRAFTS)
 
 // VARIANTS: a global modifier applied to every boss (then the boss's own `variants` entry). 'normal' is the identity.
 // None is wired into the UI or stored state yet: a siege may carry `variant` (absent = normal), and raidProfile reads

@@ -2091,6 +2091,7 @@ export default {
   lg_assetsPickerTitle: "All bosses ({n})",
   lg_assetsSearch: "Find a boss: name or number",
   lg_assetsNoMatch: "No boss matches.",
+  lg_assetsDraft: "Draft",
   lg_assetsLoreFold: "Lore and voice",
   lg_assetsPhaseCopies: "Phase drawings",
   lg_assetsVersionNow: "Now (live file)",

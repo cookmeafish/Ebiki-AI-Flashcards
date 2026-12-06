@@ -10,7 +10,7 @@ import { BossIntro, BossArena, BossStyle, BOSS, ABILITY_ICON } from './BossArena
 import { newFight } from './fight'
 import { demoHearts, demoBlow, demoGain, demoHeartsFull, demoSteadfast, demoHeartsLeft } from './heartTargets'
 import { MOTIFS, PALETTES } from './map'
-import { RAID, RAID_MOTIFS, RAID_ABILITY, raidBossNumber } from './raid'
+import { RAID, RAID_ART, RAID_ABILITY, raidBossNumber, isRaidDraft } from './raid'
 import { raidProfile } from './raidProfiles'
 import { POWERS, POWER_IDS, WIND_HEARTS, STEADFAST_HEARTS } from './powers'
 const STEADFAST_DEMO = STEADFAST_HEARTS // the gold hearts the demo's Steadfast brings
@@ -40,7 +40,7 @@ const ASSET_RAID_ANIMATE_COPIES = 'hover'
 const VIEW = { mapW: 620, mapH: 132, thumb: 56, paletteBoss: 72, paletteBannerW: 260, phase: 180 }
 const TABS = [
   { id: 'legends', icon: '🗺️', labelKey: 'lg_assetsTabLegends', list: MOTIFS },
-  { id: 'raids', icon: '⚔️', labelKey: 'lg_assetsTabRaids', list: RAID_MOTIFS }, // progression order (RAID_ORDER)
+  { id: 'raids', icon: '⚔️', labelKey: 'lg_assetsTabRaids', list: RAID_ART }, // progression order (RAID_ORDER), then the drafts (RAID_DRAFTS, tagged Draft)
   { id: 'ebi', icon: '🎨', labelKey: 'lg_assetsTabEbi', get list() { return EBI_DRAFTS.candidates.map((c) => c.id) } },
   { id: 'families', icon: '🌳', labelKey: 'lg_famTab', list: FAMILY_TREES.map((f) => f.id) }, // EXPERIMENTAL (families.js)
 ]
@@ -227,6 +227,19 @@ const Cell = ({ label, children }) => <div style={{ display: 'grid', gridTemplat
 // A FOLDABLE SECTION (the owner: fold away what is not being reviewed so the demo rows sit closer): a header button
 // with a chevron, the open state remembered per device and per section (`ebiki-assets-fold-<id>`).
 const FOLD_H = { fontFamily: FONT.display, fontWeight: 900, fontSize: 18, color: C.ink }
+
+// A DRAFT raid boss's tag (raid.js RAID_DRAFTS: not in the game yet, so it has no number): on its picker tile (small)
+// and in place of the "#N" heading (`big`).
+function DraftTag({ t, big = false }) {
+  return (
+    <span data-raid-draft="" style={{ display: 'inline-block', verticalAlign: 'middle', fontFamily: big ? FONT.display : FONT.body, fontSize: big ? 15 : 9, fontWeight: 900,
+      letterSpacing: '.04em', textTransform: 'uppercase', color: C.purple, border: `1.5px solid color-mix(in srgb, ${C.purple} 50%, transparent)`,
+      background: `color-mix(in srgb, ${C.purple} 10%, ${C.surface})`, borderRadius: RADIUS.pill, padding: big ? '2px 10px' : '0 5px', lineHeight: 1.4 }}>
+      {t('lg_assetsDraft')}
+    </span>
+  )
+}
+
 function Fold({ id, title, defaultOpen = true, extra = null, children }) {
   const key = `ebiki-assets-fold-${id}`
   const [open, setOpenState] = useState(() => { try { const v = platform.kv.get(key); return v == null ? defaultOpen : v === '1' } catch { return defaultOpen } })
@@ -578,7 +591,9 @@ export default function AssetView({ ctx, onBack }) {
     const m = list[i]
     const name = raids ? t(`lg_raidBoss_${m}`) : ''
     const num = String(raids ? raidBossNumber(m) : i + 1)
-    return m.toLowerCase().includes(q) || name.toLowerCase().includes(q) || num === q.replace(/^#/, '')
+    // A draft has no number (0): it is found by its name or by searching "Draft".
+    const draft = raids && isRaidDraft(m)
+    return m.toLowerCase().includes(q) || name.toLowerCase().includes(q) || (draft ? t('lg_assetsDraft').toLowerCase().includes(q) : num === q.replace(/^#/, ''))
   })
   // One width for every picker tile = the widest label + padding and border (12), measured after layout and again
   // once the web font has loaded (it changes the widths). scrollWidth is the label's full width even when clipped.
@@ -621,7 +636,7 @@ export default function AssetView({ ctx, onBack }) {
       shot: shot && shot.motif === motif ? shot.fx : '', testFight: testFight || '', map: helpMap, ebiPick: ebiPickName, fxName: (ab, fx) => fxLabel(t, ab, fx) })
   } catch { helpText = '' }
   useHelpEntry(ctx, 'bestiary', helpText, ctx.activeTab || 'assets',
-    testFight ? 'the bestiary, a test fight running' : `the bestiary (asset view), ${tabName} tab${tab === 'raids' ? `: #${raidBossNumber(motif)} ${raidBossName(t, motif)}` : tab === 'legends' ? `: stage #${MOTIFS.indexOf(motif) + 1} ${motif}` : ''}`, 2)
+    testFight ? 'the bestiary, a test fight running' : `the bestiary (asset view), ${tabName} tab${tab === 'raids' ? `: ${isRaidDraft(motif) ? 'DRAFT' : `#${raidBossNumber(motif)}`} ${raidBossName(t, motif)}` : tab === 'legends' ? `: stage #${MOTIFS.indexOf(motif) + 1} ${motif}` : ''}`, 2)
   const go = (d) => tab === 'ebi' ? ebiStepRef.current?.(d) : setIdx((i) => (i + d + list.length) % list.length)
   // Opens at the top: the screen's scroll box still held the map's position.
   const rootRef = useRef(null)
@@ -737,7 +752,7 @@ export default function AssetView({ ctx, onBack }) {
               border: `2px solid ${i === idx ? C.brand : C.border}`, background: i === idx ? `color-mix(in srgb, ${C.brand} 12%, ${C.surface})` : C.surface,
               fontFamily: FONT.body, fontSize: 10, fontWeight: 800, color: i === idx ? C.brandText : C.inkDim }}>
             {thumb(m)}
-            <span data-tile-label="" style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{raids ? raidBossNumber(m) : i + 1}. {m}{raids && RAID_ABILITY[m] ? ` ${ABILITY_ICON[RAID_ABILITY[m]]}` : ''}</span>
+            <span data-tile-label="" style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{raids && isRaidDraft(m) ? <DraftTag t={t} /> : `${raids ? raidBossNumber(m) : i + 1}.`} {m}{raids && RAID_ABILITY[m] ? ` ${ABILITY_ICON[RAID_ABILITY[m]]}` : ''}</span>
           </button>
         ))}
       </div>
@@ -746,7 +761,8 @@ export default function AssetView({ ctx, onBack }) {
       <Card style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', minWidth: 0 }}>
           <ChunkyButton variant="ghost" color={C.inkDim} onClick={() => go(-1)} style={{ fontSize: 12, padding: '6px 10px' }}>◀</ChunkyButton>
-          <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 26, color: C.brand }}>#{raids ? raidBossNumber(motif) : idx + 1}</div>
+          {raids && isRaidDraft(motif) ? <DraftTag t={t} big />
+            : <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 26, color: C.brand }}>#{raids ? raidBossNumber(motif) : idx + 1}</div>}
           <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 24, color: C.ink, minWidth: 0, overflowWrap: 'anywhere' }}>{motif}</div>
           <ChunkyButton variant="ghost" color={C.inkDim} onClick={() => go(1)} style={{ fontSize: 12, padding: '6px 10px' }}>▶</ChunkyButton>
           <div style={{ marginLeft: 'auto', minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', fontSize: 12, color: C.inkFaint, fontFamily: 'monospace', display: 'grid', textAlign: 'right' }}>

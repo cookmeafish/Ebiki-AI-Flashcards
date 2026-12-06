@@ -28,12 +28,13 @@ import { useFeatureCtx, featureCfg } from '../registry'
 import { LEGENDS_ID } from './store'
 import { RADIUS } from '../../config/tokens'
 import { MOTIFS } from './map'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid'
 
 export const ART_BASE = '/assets/legends'
 export const BANNER = { w: 400, h: 140 }
-// Raid bosses have their own list (raid.js); areas and bosses share the map's motifs.
-export const artUrl = (kind, motif) => { const list = kind === 'raids' ? RAID_MOTIFS : MOTIFS; return `${ART_BASE}/${kind}/${list.includes(motif) ? motif : list[0]}.svg` }
+// Raid bosses have their own list (raid.js RAID_ART: the game's and the drafts, which the asset view draws); areas
+// and bosses share the map's motifs.
+export const artUrl = (kind, motif) => { const list = kind === 'raids' ? RAID_ART : MOTIFS; return `${ART_BASE}/${kind}/${list.includes(motif) ? motif : list[0]}.svg` }
 
 const mix = (token, pct, base = 'var(--c-surface)') => `color-mix(in srgb, ${token} ${pct}%, ${base})`
 

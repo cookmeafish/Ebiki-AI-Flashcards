@@ -9,7 +9,7 @@
 //   5. in src/features/legends/bestiaryHelp.js: the `./families` import, familyOf/familyLine and the 'families' branch
 // Pure data + helpers (no React, no browser), tested by families.test.js.
 import { MOTIFS } from './map'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid' // drafts included: a draft apex may sit in a tree (shown only in the asset view)
 
 // `top` = the raid boss at the top of the tree; `links[child]` = the bosses it is made from (1 to 3), drawn below it.
 // A child that is itself a parent in `links` (puppeteer <- showman <- stage + carnival) makes a deeper tree.
@@ -47,7 +47,7 @@ export const FAMILY_MISFITS = { id: 'misfits', motifs: ['ice', 'swamp', 'lab', '
 export const MAX_PARENTS = 3
 
 // 'raids' or 'bosses' (the LegendsArt kind and the asset view tab it opens in: 'raids' / 'legends').
-export const familyKind = (motif) => (RAID_MOTIFS.includes(motif) ? 'raids' : MOTIFS.includes(motif) ? 'bosses' : null)
+export const familyKind = (motif) => (RAID_ART.includes(motif) ? 'raids' : MOTIFS.includes(motif) ? 'bosses' : null)
 
 // The tree as nested nodes: { motif, kind, parents: [node] }. `seen` stops a (tested-impossible) cycle.
 export function familyNode(tree, motif = tree.top, seen = new Set()) {

@@ -1716,6 +1716,12 @@ Works for ANY subject (a CompTIA map teaches CompTIA). Sidebar screen `legends` 
     turns the Horseman into the Hydra that way), the state is kept exactly as stored by every writer (boss,
     day, siege), `raidMotif` is '', no fight starts: RaidRun phase `newer`, the hero's `kind: 'newer'` and Help say
     to update Ebiki (`lg_raidNewerBoss`). Tests: `raidNewerBoss.test.js`.
+  - **A new raid boss is built as a DRAFT** (`RAID_DRAFTS`, `raidDrafts.js`): never in `RAID_ROSTER`/`RAID_ORDER`, so no
+    siege, hero, trophy, unlock count or Help roster meets it; only the cheat-mode asset view ("Draft" tag) and its test
+    fight (stores nothing). CONTENT code and tests read `RAID_ART` (= `RAID_ORDER` + drafts: art, ability, profile,
+    lore, voice, impact, entrance, check scripts), progression keeps `RAID_ORDER`. It goes live only after the owner
+    approves it, in ONE commit: remove it from `RAID_DRAFTS`, append it to the END of `RAID_ROSTER` (append only) and
+    place it in `RAID_ORDER`. Tests: `raidDrafts.test.js`, `raidDrafts.fixture.test.js`.
   - **Raid art**: `public/assets/legends/raids/<motif>.svg`, phase layers `lg-p2`/`lg-p3` (start
     `style="display:none"`), `lg-p1` (phase 1 only), `lg-p12` (gone in phase 3), switched by the arena's `data-phase`.
     Art rules: the guide's RAID BOSSES section (no clutter: a simple fitting background or none, the character

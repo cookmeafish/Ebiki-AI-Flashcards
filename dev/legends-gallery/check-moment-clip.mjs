@@ -76,7 +76,8 @@ for (const pair of (process.env.CLIP_OVERRIDE || '').split(';').filter(Boolean))
 const ready = async () => { await page.goto(URL, { waitUntil: 'networkidle' }); await page.evaluate(async () => {
   // the gallery itself animates every drawing: take it off the page so it costs nothing
   for (const e of document.body.children) e.style.display = 'none'
-  const { RAID_MOTIFS, RAID_ABILITY } = await import('/src/features/legends/raid.js')
+  // RAID_ART: the game's raid bosses and the drafts (raidDrafts.js), checked alike.
+  const { RAID_ART: RAID_MOTIFS, RAID_ABILITY } = await import('/src/features/legends/raid.js')
   const { sanitizeHtml: sanitizeRaw } = await import('/src/components/Markdown.jsx'); const { easeTurns } = await import('/src/features/legends/easeMotion.js'); const sanitizeHtml = (t, o) => easeTurns(sanitizeRaw(t, o)) // as the app plays it (art.jsx loadArt)
   const { withMotion, withPhotoEye } = await import('/src/features/legends/art.jsx')
   const { PARTS_CSS } = await import('/src/features/legends/impact/parts.jsx')

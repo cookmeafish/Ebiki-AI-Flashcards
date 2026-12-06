@@ -19,6 +19,7 @@
 // only `day`) sees the boss as it is; an older build writes no `siege`, and siegeOf() then starts it from `day`.
 import { abilityForMotif, abilityById } from './abilities'
 import { raidProfile, MAX_HEARTS } from './raidProfiles'
+import { RAID_DRAFTS } from './raidDrafts'
 import { POWERS, POWER_IDS, POWER_DEFAULTS, powersOf, shapePowers, powerProgress, unlockedPowers, bossesBeaten, keptPowers } from './powers'
 import { strike, barPhase, canAttack, attackSlot, attackGapFor, raidRating, rulesOf, abilityK, FIGHT_RULES } from './fight'
 
@@ -32,10 +33,17 @@ export const RAID_RETIRED = ['glutton']
 // (wrapping); a new raid starts at RAID_ORDER[0]. Storage stays the roster INDEX (raidBossIndex), so an existing
 // player keeps their boss and just continues from its place here. Every active boss once, no retired one (tested).
 export const RAID_ORDER = ['chronos', 'banshee', 'seraph', 'titan', 'vampire', 'gorgon', 'chimera', 'ratking', 'showman', 'reaper', 'leviathan', 'lich', 'horseman', 'cerberus', 'tempest', 'dreamer', 'berserker', 'inferno', 'swarmqueen', 'moonmaw', 'hydra', 'kaleido', 'puppeteer', 'sugarqueen', 'kitsune', 'ophanim', 'void']
-// The bosses that exist (art, ability, lore, voice), in progression order (= RAID_ORDER).
+// The bosses in the game, in progression order (= RAID_ORDER). PROGRESSION code reads this (or RAID_ORDER).
 export const RAID_MOTIFS = RAID_ORDER
 export const isRaidMotif = (m) => RAID_MOTIFS.includes(m)
-// A raid boss's number in the progression (1-based), 0 for anything else (a Legends boss, a retired one).
+// DRAFTS (raidDrafts.js): staged raid bosses, never in RAID_ROSTER or RAID_ORDER; asset view and test fight only.
+export { RAID_DRAFTS }
+export const isRaidDraft = (m) => RAID_DRAFTS.includes(m)
+// Every raid boss that has CONTENT (art, ability, profile, lore, voice, impact, entrance): the game's, then the drafts.
+// CONTENT code and content tests read this (so a draft is held to every rule); progression never does.
+export const RAID_ART = [...RAID_ORDER, ...RAID_DRAFTS.filter((m) => !RAID_ORDER.includes(m))]
+export const isRaidArt = (m) => RAID_ART.includes(m)
+// A raid boss's number in the progression (1-based), 0 for anything else (a Legends boss, a retired one, a draft).
 export const raidBossNumber = (motif) => RAID_ORDER.indexOf(motif) + 1
 // The roster index a motif is stored as.
 export const raidBossIndex = (motif) => RAID_ROSTER.indexOf(motif)
@@ -54,7 +62,8 @@ export function nextBossIndex(i) {
   return raidBossIndex(RAID_ORDER[(pos + 1) % RAID_ORDER.length])
 }
 // Each raid boss fights its own way: its ability module abilities/<motif>.js (id -> the texts lg_ability_<id>...).
-export const RAID_ABILITY = Object.fromEntries(RAID_MOTIFS.map((m) => [m, abilityForMotif(m)?.id || '']))
+// Content: drafts included (the asset view and a draft's test fight read it).
+export const RAID_ABILITY = Object.fromEntries(RAID_ART.map((m) => [m, abilityForMotif(m)?.id || '']))
 // THE RAID NUMBERS (one place; each boss's own fight is its profile in raidProfiles.js): runSize = questions per run
 // (the default of the player's setting; runSizes = its choices), maxCards = the default run, minCards = cards a run
 // needs, minHp/maxHp/hpPerCard = raidHp (the per-run health the ability tests' simulator uses), lives = that
@@ -82,7 +91,9 @@ export const bossHp = (boss, variant) => bossProfile(boss, variant).hp
 export const bossHearts = (boss, variant) => bossProfile(boss, variant).hearts
 export const bossHeal = (boss, variant) => bossProfile(boss, variant).heal
 // The tunables of a siege's fight (its boss and variant): what RaidRun puts on the fight (fight.js tuneFight).
-export const siegeProfile = (siege) => (siege ? bossProfile(siege.boss, siege.variant) : null)
+// A draft's TEST siege (testRaidState) names its motif in `draft`: it has no roster index. Only test states carry it;
+// shapeRaid rebuilds every stored siege without it, so a stored state never resolves to a draft.
+export const siegeProfile = (siege) => (!siege ? null : typeof siege.draft === 'string' && isRaidDraft(siege.draft) ? raidProfile(siege.draft, siege.variant) : bossProfile(siege.boss, siege.variant))
 const variantOf = (g) => (g && typeof g.variant === 'string' && /^[a-z][a-z0-9-]{0,23}$/.test(g.variant) ? g.variant : '')
 
 // Whole days from date `a` to date `b` (todayKey strings, 'YYYY-MM-DD'): negative when `b` is earlier. Other strings
@@ -121,6 +132,8 @@ export function shapeRaid(raw) {
   const asked = d ? idList(d.asked) : []
   const day = d ? { date: d.date, hp: Math.max(1, Number(d.hp) || RAID.minHp), damage: Math.max(0, Number(d.damage) || 0), attempts: Math.max(0, Number(d.attempts) || 0), won: !!d.won, ...(!moved && d.ab && typeof d.ab === 'object' && !Array.isArray(d.ab) ? { ab: d.ab } : {}), ...(asked.length ? { asked } : {}) } : null
   // The siege belongs to ONE boss: a siege of another (a retired boss that moved on) is dropped.
+  // A draft's TEST state (testRaidState, `siege.draft`) is never stored: its boss index is only a placeholder, so shaped
+  // here it reads as that placeholder boss and the draft marker is dropped (no stored state ever holds a draft).
   const g = !moved && s.siege && typeof s.siege === 'object' && typeof s.siege.date === 'string' && s.siege.boss === stored ? s.siege : null
   const variant = variantOf(g)
   const hp = g ? clampInt(g.hp, 0, Math.max(RAID.maxHp * 4, bossHp(boss, variant)), 0) : 0
@@ -368,12 +381,17 @@ export function raidStep(before, q, info, { ability = '', need, lives, dayHp, da
 // count like any review), but the raid's progress (wounds, hearts, trophies, the rotation, the boss-win reward) stays
 // as it is (raidAttemptOutcome with `test`).
 // `variant` (optional, raidProfiles.js RAID_VARIANTS): try the boss in a variant.
+// A DRAFT (raidDrafts.js) has no roster index: its siege carries `draft: motif` (siegeProfile reads its profile from
+// it) and `boss` is only a placeholder (the first boss's index), never stored and never read for a draft.
 export function testRaidState(motif, date, due, variant = '') {
+  const draft = isRaidDraft(motif) && !RAID_ROSTER.includes(motif)
   const i = RAID_ROSTER.indexOf(motif)
   const boss = i >= 0 ? activeBossIndex(i) : raidBossIndex(RAID_ORDER[0])
   const v = variantOf({ variant })
-  const hp = bossHp(boss, v)
-  return { boss, day: { date, hp, damage: 0, attempts: 0, won: false }, trophies: [], siege: { boss, hp, damage: 0, hearts: bossHearts(boss, v), date, ...(v ? { variant: v } : {}) } }
+  const prof = draft ? raidProfile(motif, v) : null
+  const hp = prof ? prof.hp : bossHp(boss, v)
+  const hearts = prof ? prof.hearts : bossHearts(boss, v)
+  return { boss, day: { date, hp, damage: 0, attempts: 0, won: false }, trophies: [], siege: { boss, hp, damage: 0, hearts, date, ...(v ? { variant: v } : {}), ...(draft ? { draft: motif } : {}) } }
 }
 
 // What an ended run does to the stored raid (RaidRun's save): `state` = what to write (null = write nothing, a test
@@ -384,6 +402,16 @@ export function testRaidState(motif, date, due, variant = '') {
 //   test: the test fight's motif or ''.
 export function raidAttemptOutcome(stored, { date, damage, livesLost = 0, asked = [], dayAb, due, motif = '', test = '' } = {}) {
   if (test) {
+    // A DRAFT's test siege has no roster index (shapeRaid would read it as the placeholder boss): applyRaidAttempt's
+    // math on a fresh siege, from the draft's own profile. Nothing is stored either way (state null).
+    const t0 = testRaidState(test, date, due)
+    if (t0.siege.draft) {
+      const prof = siegeProfile(t0.siege)
+      const dealt = Math.max(0, Number(damage) || 0)
+      const won = dealt >= t0.siege.hp
+      const fell = !won && t0.siege.hearts - Math.max(0, Number(livesLost) || 0) <= 0
+      return { state: null, won, firstWin: false, rallied: fell ? Math.floor(dealt * prof.rules.rallyShare) : 0, fell }
+    }
     const r = applyRaidAttempt(testRaidState(test, date, due), date, damage, dayAb, { livesLost })
     return { state: null, won: r.won, firstWin: false, rallied: r.rallied || 0, fell: !!r.fell }
   }

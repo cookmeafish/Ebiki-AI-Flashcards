@@ -4,7 +4,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { RAID_HISTORY_DIR, REJECTED_ID, REJECTED_DIR, NOW_ID, historyUrl, shapeHistory, versionList, restorePlan, restoreArgs, unsafeSvg, bossFiles } from './raidHistory'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const DIR = path.join(ROOT, RAID_HISTORY_DIR)
@@ -54,7 +54,7 @@ describe.skipIf(!generated)('raid version picker files', () => {
   const manifest = generated ? JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8')) : {}
   it('the manifest names exactly the files on disk, for raid bosses only', () => {
     expect(shapeHistory(manifest)).toEqual(manifest)
-    for (const m of Object.keys(manifest)) expect(RAID_MOTIFS, m).toContain(m)
+    for (const m of Object.keys(manifest)) expect(RAID_ART, m).toContain(m)
     const onDisk = fs.readdirSync(DIR, { withFileTypes: true }).filter((e) => e.isDirectory())
       .flatMap((e) => fs.readdirSync(path.join(DIR, e.name)).map((f) => `${e.name}/${f}`)).sort()
     expect(Object.entries(manifest).flatMap(([m, l]) => l.map((v) => `${m}/${v.id}.svg`)).sort()).toEqual(onDisk)

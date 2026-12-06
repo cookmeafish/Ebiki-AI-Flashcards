@@ -48,7 +48,8 @@ const CLIP_REVIEWED = [
 const ONLY = (process.env.EBIKI_ONLY || '').split(',').filter(Boolean)
 const res = await page.evaluate(async ({ HEADROOM, DRIFT, CLIP_REVIEWED, ONLY }) => {
   const { MOTIFS } = await import('/src/features/legends/map.js')
-  const { RAID_MOTIFS } = await import('/src/features/legends/raid.js')
+  // RAID_ART: the game's raid bosses and the drafts (raidDrafts.js), checked alike.
+  const { RAID_ART: RAID_MOTIFS } = await import('/src/features/legends/raid.js')
   const { sanitizeHtml: sanitizeRaw } = await import('/src/components/Markdown.jsx'); const { easeTurns } = await import('/src/features/legends/easeMotion.js'); const sanitizeHtml = (t, o) => easeTurns(sanitizeRaw(t, o)) // as the app plays it (art.jsx loadArt)
   const { withMotion } = await import('/src/features/legends/art.jsx')
   const fails = [], warns = []
@@ -229,7 +230,8 @@ const REVIEWED = new Set([
 // pose; one path's separate strokes ("M0 50 H30 M0 70 H70") are judged one by one; the picture's border is a fair end.
 const over = await page.evaluate(async (ONLY) => {
   const { MOTIFS } = await import('/src/features/legends/map.js')
-  const { RAID_MOTIFS } = await import('/src/features/legends/raid.js')
+  // RAID_ART: the game's raid bosses and the drafts (raidDrafts.js), checked alike.
+  const { RAID_ART: RAID_MOTIFS } = await import('/src/features/legends/raid.js')
   const { sanitizeHtml: sanitizeRaw } = await import('/src/components/Markdown.jsx'); const { easeTurns } = await import('/src/features/legends/easeMotion.js'); const sanitizeHtml = (t, o) => easeTurns(sanitizeRaw(t, o)) // as the app plays it (art.jsx loadArt)
   const { withMotion } = await import('/src/features/legends/art.jsx')
   const out = []

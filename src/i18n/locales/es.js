@@ -2032,6 +2032,7 @@ export default {
   lg_assetsPickerTitle: "Todos los jefes ({n})",
   lg_assetsSearch: "Busca un jefe: nombre o número",
   lg_assetsNoMatch: "Ningún jefe coincide.",
+  lg_assetsDraft: "Borrador",
   lg_assetsLoreFold: "Historia y voz",
   lg_assetsPhaseCopies: "Dibujos de las fases",
   lg_assetsVersionNow: "Ahora (archivo actual)",

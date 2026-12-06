@@ -10,7 +10,7 @@ import { ABILITY_FX_KEYS } from './AbilityFx'
 import { ABILITIES, newFight } from './fight'
 import { BossArena } from './BossArena'
 import { simulateRaid, mixed } from './abilities/_sim'
-import { RAID_MOTIFS, RAID_ABILITY } from './raid'
+import { RAID_ART, RAID_ABILITY } from './raid'
 import { AbilityHud, BarMarks, trackBumps } from './fx/_Hud'
 import { juiceFor } from './fx'
 import { JUICE, JUICE_SIZES, JUICE_CSS, juiceOf, floaterPxFor, FLOATER_LONG } from './fx/_juice'
@@ -24,7 +24,7 @@ const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8')
 
 describe('raid ability registry and effects', () => {
   it('every raid motif has its own ability module and effects file, with unique ids', () => {
-    for (const m of RAID_MOTIFS) {
+    for (const m of RAID_ART) {
       expect(ABILITY_BY_MOTIF[m], `abilities/${m}.js`).toBeTruthy()
       expect(FX_BY_MOTIF[m], `fx/${m}.jsx`).toBeTruthy()
       expect(RAID_ABILITY[m]).toBe(ABILITY_BY_MOTIF[m].id)

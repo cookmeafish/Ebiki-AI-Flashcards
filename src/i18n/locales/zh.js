@@ -2032,6 +2032,7 @@ export default {
   lg_assetsPickerTitle: "全部首领（{n}）",
   lg_assetsSearch: "查找首领：名字或编号",
   lg_assetsNoMatch: "没有匹配的首领。",
+  lg_assetsDraft: "草稿",
   lg_assetsLoreFold: "传说与声音",
   lg_assetsPhaseCopies: "各阶段图",
   lg_assetsVersionNow: "现在（当前文件）",

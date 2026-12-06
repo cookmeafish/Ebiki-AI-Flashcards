@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { raidHeroState, raidUses, RAID_TINT } from './heroState'
-import { RAID, RAID_ORDER, RAID_ABILITY, raidBossIndex } from './raid'
+import { RAID, RAID_ORDER, RAID_ART, RAID_ABILITY, raidBossIndex } from './raid'
 import { raidProfile } from './raidProfiles'
 import { makeT } from '../../i18n'
 
@@ -76,13 +76,14 @@ describe('raid hero state', () => {
 })
 
 describe('raid hero art data and text', () => {
+  // RAID_ART: a draft (raidDrafts.js) needs its tint and ability line before it can go live.
   it('has a tint for every raid boss', () => {
-    for (const m of RAID_ORDER) expect(RAID_TINT[m], m).toMatch(/^#[0-9a-f]{6}$/)
+    for (const m of RAID_ART) expect(RAID_TINT[m], m).toMatch(/^#[0-9a-f]{6}$/)
   })
   it('has a one-line rule for every raid ability in every language', () => {
     for (const lang of ['en', 'es', 'zh', 'ja']) {
       const t = makeT(lang)
-      for (const m of RAID_ORDER) {
+      for (const m of RAID_ART) {
         const key = `lg_abilityLine_${RAID_ABILITY[m]}`
         expect(t(key), `${lang} ${key}`).not.toBe(key)
         expect(t(key).length, `${lang} ${key} is one line`).toBeLessThan(90)

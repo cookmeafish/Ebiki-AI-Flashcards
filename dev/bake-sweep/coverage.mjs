@@ -11,7 +11,8 @@ await page.goto('http://localhost:3001/', { waitUntil: 'domcontentloaded' })
 await page.waitForFunction(() => [...document.querySelectorAll('style')].some((s) => s.textContent.includes('--c-brand')), null, { timeout: 90000 })
 const list = await page.evaluate(async () => {
   const { MOTIFS } = await import('/src/features/legends/map.js')
-  const { RAID_MOTIFS } = await import('/src/features/legends/raid.js')
+  // RAID_ART: the game's raid bosses and the drafts (raidDrafts.js), checked alike.
+  const { RAID_ART: RAID_MOTIFS } = await import('/src/features/legends/raid.js')
   const style = [...document.querySelectorAll('style')].map((s) => s.outerHTML).join('')
   document.body.innerHTML = `${style}<div id="host"></div>`
   document.body.style.zoom = '1'

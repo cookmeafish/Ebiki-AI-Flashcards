@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { RAID_ASSAULT, TRAVELS, IMPACTS, assaultFor, landAt, assaultMs, ASSAULT } from './assault'
-import { RAID_ORDER } from '../raid'
+import { RAID_ART } from '../raid'
 import { TRAVEL_DRAW, IMPACT_DRAW } from './AssaultFx'
 
 describe('every raid boss attacks the player its own way', () => {
   it('every boss in the progression has an attack', () => {
-    for (const m of RAID_ORDER) expect(RAID_ASSAULT[m], m).toBeTruthy()
+    for (const m of RAID_ART) expect(RAID_ASSAULT[m], m).toBeTruthy()
   })
   it('only known travels and impacts, each one drawn', () => {
     for (const [m, a] of Object.entries(RAID_ASSAULT)) {

@@ -4,7 +4,7 @@
 // structure, while the line's OTHER wording is still checked.
 import { describe, it, expect } from 'vitest'
 import { RAID_VOICES } from './raidVoices'
-import { RAID_ORDER } from './raid'
+import { RAID_ART } from './raid'
 import { tauntRepeats, tauntTranslated, mandatedPhrases, sharesPhrase } from '../kit/taunt'
 
 // A line in the persona's structure: its opener, fresh words of its own, its signature, its nickname.
@@ -15,7 +15,7 @@ const SECOND = 'a parade marched backwards through the muddy orchard'
 describe('raid taunts in each persona structure', () => {
   const motifs = Object.keys(RAID_VOICES)
   it('covers every raid boss', () => {
-    for (const m of RAID_ORDER) expect(RAID_VOICES[m], m).toBeTruthy()
+    for (const m of RAID_ART) expect(RAID_VOICES[m], m).toBeTruthy()
   })
   it('before the fix, the mandated words alone made almost every persona repeat itself (the bug)', () => {
     const vsSample = motifs.filter((m) => tauntRepeats(built(RAID_VOICES[m], FIRST), [], RAID_VOICES[m].sample))

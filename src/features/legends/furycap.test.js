@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { POWER_WINDOW, FURY_MULT } from './powers'
-import { raidStep, RAID_ABILITY, RAID_ORDER, applyRaidAttempt, raidToday, raidBossIndex, raidCardIndex, SIEGE_RULE, raidWhere } from './raid'
+import { raidStep, RAID_ABILITY, RAID_ART, applyRaidAttempt, raidToday, raidBossIndex, raidCardIndex, SIEGE_RULE, raidWhere } from './raid'
 import { POWERS, POWER_IDS, STEADFAST_HEARTS } from './powers'
 import { newFight, strike, refundFor } from './fight'
 
@@ -20,7 +20,7 @@ const run = (ability, furyAt) => {
 describe('Fury with every raid boss ability', () => {
   it('a Fury window adds at most 8 damage over plain play, whatever the boss and wherever the window falls', () => {
     const worst = {}
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) { // drafts too (raidDrafts.js)
       const ab = RAID_ABILITY[m]
       const plain = run(ab, -1)
       let max = 0

@@ -1,6 +1,6 @@
 // THE RAID ABILITY CONTRACT (documentation; nothing imports this file).
 //
-// Every raid boss has ONE pure module, abilities/<motif>.js (motif = raid.js RAID_MOTIFS entry), picked up by
+// Every raid boss has ONE pure module, abilities/<motif>.js (motif = raid.js RAID_ART entry: a game boss or a draft), picked up by
 // abilities/index.js. Its default export is a descriptor. EVERY field is optional except `id` and `icon`:
 //
 //   id        'regrowth'   unique ability id. The texts: lg_ability_<id> (name), lg_abilityDesc_<id> (rule),

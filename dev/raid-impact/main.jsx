@@ -1,5 +1,5 @@
 // Dev-only contact sheet of the raid impact moments, frozen at any time with window.freeze(ms):
-//   ?moment=<m>            every raid boss (RAID_ORDER) playing one moment at once, its body move included
+//   ?moment=<m>            every raid boss (RAID_ART: RAID_ORDER, then the drafts) playing one moment at once, its body move included
 //   ?boss=<a,b,...>        those bosses, one row each, playing ALL nine moments side by side (are they all different?)
 //   ?arena=<a,b,...>         the REAL fight arena (BossArena) knocked out, one row per boss: effects on, then calm
 //                          (focus mode: the boss greyed with the defeated tag, nothing plays); ?replay to restart
@@ -15,7 +15,7 @@ import { createRoot } from 'react-dom/client'
 import { PALETTE_CSS } from '../../src/config/palette'
 import { makeT } from '../../src/i18n'
 import { LegendsArt } from '../../src/features/legends/art'
-import { RAID_ORDER } from '../../src/features/legends/raid'
+import { RAID_ART } from '../../src/features/legends/raid'
 import StrikeFxLayer, { KoTag } from '../../src/features/legends/StrikeFxLayer'
 import { impactFor, koTiming } from '../../src/features/legends/impact/styles'
 import { BODY_CSS, bodyAnimation } from '../../src/features/legends/impact/body'
@@ -95,7 +95,7 @@ function Sheet() {
   const [run, setRun] = useState(0)
   window.replay = () => setRun((r) => r + 1)
   window.freeze = (ms) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms })
-  const list = ONLY.length ? ONLY : RAID_ORDER
+  const list = ONLY.length ? ONLY : RAID_ART
   if (FXQ) {
     const bosses = FXQ === 'all' ? list : FXQ.split(',').filter(Boolean)
     return (

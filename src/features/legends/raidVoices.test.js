@@ -1,7 +1,7 @@
 // Every raid boss has its OWN voice (the owner: "make sure that all raid bosses have its own personality and not
 // generic", "don't all sound like the same cheesy thing", "no reused words or phrases or templates").
 import { describe, it, expect } from 'vitest'
-import { RAID_MOTIFS } from './raid'
+import { RAID_ART } from './raid'
 import { RAID_VOICES, PERSONAS, STOCK_WORDS } from './raidVoices'
 
 // Function words two lines may share.
@@ -26,7 +26,7 @@ const fieldPairs = (m) => [PERSONAS[m].sample, PERSONAS[m].signature, PERSONAS[m
 function clashes(itemsOf) {
   const owner = {}
   const out = []
-  for (const m of RAID_MOTIFS) {
+  for (const m of RAID_ART) {
     for (const it of new Set(itemsOf(m))) {
       if (owner[it] && owner[it] !== m) out.push(`${it} (${owner[it]}, ${m})`)
       else owner[it] = m
@@ -37,7 +37,7 @@ function clashes(itemsOf) {
 
 describe('raid boss voices are distinct', () => {
   it('every boss has the structured fields', () => {
-    for (const m of RAID_MOTIFS) {
+    for (const m of RAID_ART) {
       const p = PERSONAS[m]
       for (const k of ['persona', 'sample', 'register', 'opener', 'mistakeNoun', 'signature', 'structure', 'never']) {
         expect(typeof p[k] === 'string' && p[k].length > 0, `${m}: ${k}`).toBe(true)
@@ -62,17 +62,17 @@ describe('raid boss voices are distinct', () => {
   })
   it('no register is used by more than three bosses', () => {
     const count = {}
-    for (const m of RAID_MOTIFS) count[PERSONAS[m].register] = (count[PERSONAS[m].register] || 0) + 1
+    for (const m of RAID_ART) count[PERSONAS[m].register] = (count[PERSONAS[m].register] || 0) + 1
     for (const [r, n] of Object.entries(count)) expect(n, `register "${r}"`).toBeLessThanOrEqual(3)
   })
   it('no sample or signature uses a stock cartoon-villain phrase', () => {
-    for (const m of RAID_MOTIFS) {
+    for (const m of RAID_ART) {
       const s = fieldText(m).toLowerCase()
       for (const w of STOCK_WORDS) expect(s.includes(w), `${m} uses "${w}"`).toBe(false)
     }
   })
   it('the voice names the nickname and the mistake noun', () => {
-    for (const m of RAID_MOTIFS) {
+    for (const m of RAID_ART) {
       const { voice, nickname, mistakeNoun } = RAID_VOICES[m]
       if (nickname) expect(voice.includes(`"${nickname}"`), m).toBe(true)
       expect(voice.includes(`"${mistakeNoun}"`), m).toBe(true)

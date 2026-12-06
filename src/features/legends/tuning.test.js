@@ -6,7 +6,7 @@ import path from 'node:path'
 import { RAID_PROFILES, RAID_VARIANTS, DEFAULT_PROFILE, raidProfile, raidVariant, applyLayer } from './raidProfiles'
 import { FIGHT_RULES, rulesOf, abilityK } from './abilities/_rules'
 import { newFight, strike, tuneFight, canAttack, attackGapFor, refundFor } from './fight'
-import { RAID_ORDER, RAID_ROSTER, raidBossIndex, bossHp, bossHearts, bossHeal, shapeRaid, regenSiege, applyRaidAttempt, raidToday, testRaidState } from './raid'
+import { RAID_ART, RAID_ROSTER, raidBossIndex, bossHp, bossHearts, bossHeal, shapeRaid, regenSiege, applyRaidAttempt, raidToday, testRaidState } from './raid'
 import { abilityForMotif } from './abilities'
 import { simulateRaid, ALL_CLEAN } from './abilities/_sim'
 import { POWER_DEFAULTS, LOADOUT_MAX, POWER_WINDOW, SHARPEN_BONUS, FURY_MULT, MOMENTUM_CRIT_MULT, SIPHON_HEARTS, WIND_HEARTS, STEADFAST_HEARTS, SHIELD_HEARTS, BANDAGE_NIGHTS, powersOf, powerVars, procVars, shapeLoadout } from './powers'
@@ -17,7 +17,7 @@ const MISS = { verdict: 'miss', mode: 'typed' }
 
 describe('raidProfile layers', () => {
   it('normal = the base profile, the default rules and the ability K, unchanged', () => {
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) { // drafts too (raidDrafts.js)
       const p = raidProfile(m)
       const base = RAID_PROFILES[m]
       expect(p).toMatchObject({ motif: m, variant: 'normal', hp: base.hp, hearts: base.hearts, heal: base.heal })
@@ -152,7 +152,7 @@ describe("the player's power numbers resolve like the boss numbers", () => {
     expect(POWER_DEFAULTS).toEqual({ loadoutMax: LOADOUT_MAX, window: POWER_WINDOW, sharpen: SHARPEN_BONUS, fury: FURY_MULT,
       momentumCrit: MOMENTUM_CRIT_MULT, siphon: SIPHON_HEARTS, wind: WIND_HEARTS, steadfast: STEADFAST_HEARTS, shield: SHIELD_HEARTS, bandage: BANDAGE_NIGHTS })
     expect(POWER_DEFAULTS).toMatchObject({ loadoutMax: 3, window: 3, sharpen: 2, fury: 2, momentumCrit: 2, siphon: 1, wind: 1, steadfast: 2, shield: 1, bandage: 1 })
-    for (const m of RAID_ORDER) {
+    for (const m of RAID_ART) {
       expect(raidProfile(m).powers).toEqual(POWER_DEFAULTS)
       expect(raidProfile(m, 'no-such-variant').powers).toEqual(POWER_DEFAULTS)
     }
