@@ -47,5 +47,12 @@
   "i2-4-e1e9db1e": "What slows offline cracking is asked by .1 here, by the password attacks overview and by key stretching in objective 1.4; a select-two on storage would repeat it.",
   "i2-4-eb10f97f": "Windows event IDs are asked once, on the account lockout card; a second ID question with the same options would repeat it.",
   "i2-4-f3225132": "The deliberate lockout aim is asked by .7 and .8 and the one-account brute force pattern by the brute force card; a mass lockout at the limit fits guessing as well as denial of service, so it cannot carry one answer.",
-  "i2-4-f97f4f0b": "Half-the-output arithmetic is asked by .4 and .6, and method versus result by the collision card's .7 and line A of .7 here; further questions repeat them."
+  "i2-4-f97f4f0b": "Half-the-output arithmetic is asked by .4 and .6, and method versus result by the collision card's .7 and line A of .7 here; further questions repeat them.",
+  "i2-4-f6d365d2": "Blocked content's two patterns are asked by .0, .3 and .4 and policy blocks by .8; a select-two over the same findings would repeat them.",
+  "i2-4-648d087a": "The listed causes of inaccessibility are asked by .1 and applied by .3, .4, .5 and .8; a select-two over the same causes would repeat them.",
+  "i2-4-e44962e3": "Out-of-cycle logging versus missing logs is asked by .8 and .9 and naming the indicator by .2 and .4; another identification would repeat them.",
+  "i2-4-00db4edb": "Tampering versus a benign gap is asked by .5 and missing logs versus out-of-cycle logging by .2 and the out-of-cycle card; the remaining scene copied the chapter's own scenario.",
+  "i2-4-ef4f3aca": "Capturing a cookie on a shared network and using it later is asked by the on-path card; this card's delivery versus use decision is .2.",
+  "i2-4-c52ec2d9": "Identifying a twin after deauthentication, a staff router as a rogue AP, and a shared password not stopping a twin are asked by the wireless card i2-4-fc7c77b6 (.2, .7, .8) and the 2.2 wireless card; repeats were dropped.",
+  "i2-4-dde8a1a9": "Stuffing versus spraying is asked by .2 and by the spraying card (.4, .6); banning common passwords by the spraying card (.2); salt against precomputed tables by the 1.4 salting card."
 }
