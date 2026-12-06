@@ -139,6 +139,9 @@ the concrete case behind each rule, one line each.
 - Self-checks passed what the owner rejected at a glance: the coordinator takes its own owner-view screenshot and checks
   EVERY rule, never just the latest complaint (a Showman then passed "same character" and failed on powers).
 - A resumed artist drifts toward finishing, not toward the vision: hence the interrupted-work check.
+- An artist reported check-art "0 failures" while the live file had 43 (clips past the headroom, a crashed ko check):
+  every reported check quotes its exact command and last output line, run on the live file, and the coordinator runs
+  check-art for the boss again itself before relaying anything.
 - Retired: the Glutton ("i dont even like the concept of glutton"). Never draw, recreate or propose it again.
 
 ## Legends bosses and banners (rejected designs)
