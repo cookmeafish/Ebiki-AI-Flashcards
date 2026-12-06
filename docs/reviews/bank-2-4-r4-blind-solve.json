@@ -1,0 +1,320 @@
+[
+ {
+  "id": "i2-4-0e97f8b5.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: stem says the form asks only how it reached the PCs; A echoes 'how it arrived' and C mislabels rootkit as delivery."
+ },
+ {
+  "id": "i2-4-96a9b23a.9",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-7f6b3bb0.1",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-cd6298dd.6",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-cb64fc0e.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-cb64fc0e.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-182a478a.1",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-182a478a.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-182a478a.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0690524d.3",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0690524d.5",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: stem rules out C and D (packets dropped, no new sources), B off-topic, leaving A."
+ },
+ {
+  "id": "i2-4-91be0d0b.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-91be0d0b.6",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-2bbd7772.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-845c48e2.7",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-845c48e2.8",
+  "answer": "CE",
+  "confident": true,
+  "note": "A is DNS tunneling, B/D are DDoS/reflection; C,E are domain-specific."
+ },
+ {
+  "id": "i2-4-fc7c77b6.4",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fc7c77b6.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f9828ba1.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f9828ba1.7",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-347bdabe.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Shared local admin password (line 3) is what unique local passwords fix; lines 1-2 are the lateral logons themselves."
+ },
+ {
+  "id": "i2-4-018cc75e.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Macro virus (A) also describes the event; only the ask's 'network attack' wording leaves C."
+ },
+ {
+  "id": "i2-4-018cc75e.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-018cc75e.6",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-b842e26b.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-b842e26b.6",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-3a55667f.5",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-3a55667f.7",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.4",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-82e4104a.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Driver is signed, so A would not stop it; stem's 'on a vendor warning list' points straight to D."
+ },
+ {
+  "id": "i2-4-290bfb08.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-290bfb08.7",
+  "answer": "AD",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-290bfb08.9",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0f55604e.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0f55604e.9",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ee21df5e.6",
+  "answer": "A",
+  "confident": true,
+  "note": "D (downgrade) names the wrong attack; A fits."
+ },
+ {
+  "id": "i2-4-f4fdf530.5",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f97f4f0b.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.0",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.6",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.7",
+  "answer": "CD",
+  "confident": false,
+  "note": "C sure; D (strong password policy) is the best second only by elimination: lockout (A) and per-account failure alerts (B) help online brute force but not spraying, E is for offline cracking. Course spraying defense says 'blocking common and breached passwords', not 'strong password policy'."
+ },
+ {
+  "id": "i2-4-e1e9db1e.9",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ceb40b27.4",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ceb40b27.5",
+  "answer": "BC",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f3225132.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f3225132.3",
+  "answer": "D",
+  "confident": true,
+  "note": "Spraying (A) avoids lockouts per course, so D."
+ },
+ {
+  "id": "i2-4-f3225132.6",
+  "answer": "C",
+  "confident": false,
+  "note": "C chosen; A (lockout limit too low) and B also arguable as first checks. FIRST ordering is a judgement call."
+ }
+]
