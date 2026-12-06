@@ -34,6 +34,9 @@ throughout; wrong options are real neighboring terms with the right card id in `
 what it misses; BEST only with a partly true option, a runner and an edge; no scene or decision reused from another
 question in bank/1-1.json, 1-2.json, 1-3.json or elsewhere in 1-4.json; no length or form tell; at most 2 plain
 definitions per card; no dashes; plain words. (Stored option ORDER does not matter: the app deals positions per quiz.)
+No question retells one of the chapter's own worked scenarios or examples (its **Scenario:** paragraphs, decision
+paths, common confusions) with only names, numbers or places changed: compare every question with them; a retelling
+tests memory of the chapter, not understanding, and is a STRONG tell = FAIL (2.4 blind solves, 2026-12-06).
 
 ## Flags from the blind solvers (must get a verdict and, if failing, a fix)
 - i1-4-79e80afb.6 (BEST): a second solver picked Full-disk encryption over the key Database encryption ("backups are
