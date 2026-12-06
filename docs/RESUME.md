@@ -105,6 +105,18 @@
 A fresh session on the new computer reads this first, then CLAUDE.md. Nothing below is a secret; local files that hold
 secrets or private data are named in "Linux notes", never quoted.
 
+## PAUSED 2026-12-06 (owner asked to pause; resume only when the owner says so)
+- Course-copy fix: all 269 retold-scenario questions in 1.1 to 2.4 are rewritten and committed (1.x: 707e456, 0556c3c,
+  4f02bde; 2.1 to 2.3: d81a877 + ask/tell round 2e 2eb6a48). Blind solves done and p2 stamped (9c0d163, 2b61644, a17569a).
+- NEXT: independent p1/p3/p4 reviews of the rewrites, one objective group per agent (rewrites are read whole: ask and
+  options must match the new scene): 1.1+1.3 (ids: lacks.mjs 1-1/1-3 p1; a stopped review left a PARTIAL uncommitted
+  docs/reviews/bank-1-1-1-3-copy-review.md: restart it), 1.2, 1.4, 2.1 to 2.3 (mild tell to look at: i2-3-5aa8abf4.3,
+  CSRF decoy among XSS types), then p2b for BEST/MOST rewrites, then oversight and the next ship.
+- Apex deathmoth: round 4 redraw (head and thorax by hand) is in the working tree, UNCOMMITTED (deathmoth.svg,
+  raidDrafts.js, art logs, docs/reviews/apex-deathmoth-art-r4.md). check-ko-hold FAILS (compact arena, needs a
+  [data-down] hold in fx/deathmoth.jsx). Independent review r7 was stopped before it finished: rerun it, including the
+  call between one more edit pass and a new concept. Then fight content, then commit as a draft, then the next apexes.
+
 ## Where things stand
 - Branch `app-expansion` (never commit to `master`; push only `app-expansion`, and only with the owner's OK).
 - App version 1.73.1. Last pushed commit before this file: `b6467a1` ("Question bank 1.3: blind solve of 91 changed").
