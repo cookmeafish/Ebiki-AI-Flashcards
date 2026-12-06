@@ -1,0 +1,332 @@
+[
+ {
+  "id": "i2-4-0e97f8b5.4",
+  "answer": "BC",
+  "confident": true,
+  "note": "Useful plug-in hiding a payload = Trojan; lock screen + crypto demand = ransomware. Mirrors course line 236 (Trojan delivery + ransomware payload)."
+ },
+ {
+  "id": "i2-4-0e97f8b5.5",
+  "answer": "A",
+  "confident": true,
+  "note": "Date-triggered table drop = logic bomb. Others: ransomware, worm, rootkit."
+ },
+ {
+  "id": "i2-4-cf13f8ad.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Mass renames + ransom wallpaper. Trojan is a delivery guess only. Retells course ransomware scenario (mass rename + note)."
+ },
+ {
+  "id": "i2-4-96a9b23a.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Wanted program works but hides remote control = Trojan/RAT. Option B paraphrases the course Trojan definition ('hidden harmful function'); decoys A/C/D ruled out by stem (download, no docs, single machine)."
+ },
+ {
+  "id": "i2-4-96a9b23a.5",
+  "answer": "BC",
+  "confident": true,
+  "note": "Course Trojan indicators: antivirus flag on a downloaded installer (line 1) and a new listening port (line 4). Lines 2,3,5 are normal. Ask 'indicators the course lists' points straight at the course list."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Fast spread with no users via a network service flaw = worm. Stem rules out virus/Trojan explicitly (no users, no files)."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.4",
+  "answer": "D",
+  "confident": true,
+  "note": "Line 2: each infected host repeats the spread on 445 within 60 s = worm. Line 3 is beaconing, line 4 exfil, line 1 normal file share use."
+ },
+ {
+  "id": "i2-4-dae45351.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Covert copying of contacts/texts to outside server = spyware."
+ },
+ {
+  "id": "i2-4-dae45351.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Screenshots + form data read + periodic uploads = spyware. Uploads are MBs, not beacon-sized, so C is out."
+ },
+ {
+  "id": "i2-4-2110785a.5",
+  "answer": "CD",
+  "confident": true,
+  "note": "Line 2 expired trial suite and line 3 unused preinstalled console = bloatware. Line 4 PerfBoost uploads host list to unknown site = spyware (course: covert sending makes it spyware). Lines 1,5 IT-managed."
+ },
+ {
+  "id": "i2-4-2110785a.9",
+  "answer": "B",
+  "confident": true,
+  "note": "Factory-installed, never used, no hidden purpose = bloatware. FLAW: ask says 'support tool' but the stem describes a shopping app; 'support tool' leaks from the course bloatware scenario (vendor support tool). Stem phrase 'no hidden purpose' rules out spyware/Trojan/rootkit."
+ },
+ {
+  "id": "i2-4-c096651a.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Code attaches to other scripts when run = virus. Wording close to course macro-virus scenario (same code added to every saved file)."
+ },
+ {
+  "id": "i2-4-c096651a.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Executables grow by 8 KB each after being run = file-infecting virus. Trojan fits only the first line (email attachment)."
+ },
+ {
+  "id": "i2-4-bfab7689.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Inline USB between keyboard and dock = hardware keylogger. Decoys are clearly off (logic bomb, kernel rootkit, bloatware). Retells course hotel adapter scenario."
+ },
+ {
+  "id": "i2-4-bfab7689.9",
+  "answer": "B",
+  "confident": true,
+  "note": "Only users of one terminal compromised, right password first try = keylogger on that terminal. Stuffing/spraying would not track one terminal and would show failures."
+ },
+ {
+  "id": "i2-4-65272121.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Planted condition-triggered deletion = logic bomb; mirrors course payroll/fired-admin scenario."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Disk space hidden from file listing and from AV = rootkit. Spyware fits the leak but not the hiding from the OS. Option 'MOST likely' ranking: D rootkit (OS lies), B spyware (leak only), A bloatware (no), C logic bomb (no)."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.6",
+  "answer": "B",
+  "confident": true,
+  "note": "Unsigned kernel driver hidden from driver/process lists, EDR killed = rootkit."
+ },
+ {
+  "id": "i2-4-cd6298dd.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Pry marks, drilled lock, no credential = physical brute force. Retells course loading-dock scenario."
+ },
+ {
+  "id": "i2-4-e8724fb2.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Valid badge read while holder at home, no damage = RFID cloning. Retells course 'engineer on a flight' scenario."
+ },
+ {
+  "id": "i2-4-0690524d.2",
+  "answer": "D",
+  "confident": false,
+  "note": "Many sources sending connection requests straight to the game port = direct DDoS. C (amplified) could tempt because of 40 Gbps, but nothing shows reflectors or larger replies. Slightly unclear whether 'amplified' is ruled out strongly enough."
+ },
+ {
+  "id": "i2-4-91be0d0b.9",
+  "answer": "C",
+  "confident": true,
+  "note": "UDP source port 123 = NTP."
+ },
+ {
+  "id": "i2-4-2bbd7772.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Others' servers see requests 'from' the museum it never sent = spoofed source (reflection). B is the tempting decoy but they are legitimate reflectors."
+ },
+ {
+  "id": "i2-4-2bbd7772.4",
+  "answer": "B",
+  "confident": true,
+  "note": "Forged sender + 52 B to 3,000 B = reflected and amplified, from many servers (distributed). Ranking: B full name; A wrong because senders are reflectors not bots; C misses amplification; D wrong, many sources. Closely retells course line 352 scenario."
+ },
+ {
+  "id": "i2-4-845c48e2.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Registrar owner contact changed + unrequested cert = domain hijacking. B is the course's stated closest wrong answer."
+ },
+ {
+  "id": "i2-4-fc7c77b6.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Deauth then same SSID = evil twin. Option A copies course wording ('evil twin, preceded by deauthentication'); it is also the only option naming two stages (longest/most complete)."
+ },
+ {
+  "id": "i2-4-f9828ba1.5",
+  "answer": "C",
+  "confident": true,
+  "note": "Unsolicited ARP replies claiming gateway IP from port 14 + cert warnings = ARP poisoning, on-path."
+ },
+ {
+  "id": "i2-4-347bdabe.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Leaked token reused with no password or fresh sign-in = credential replay. B on-path does not fit (no interception)."
+ },
+ {
+  "id": "i2-4-018cc75e.5",
+  "answer": "B",
+  "confident": true,
+  "note": "Injected script in the page running in visitors' browsers (cryptojacking) = malicious code. Stem phrase 'nothing was installed' rules out A and C; D off-topic. Echoes course web-skimming scenario structure (spyware as closest wrong)."
+ },
+ {
+  "id": "i2-4-b842e26b.7",
+  "answer": "A",
+  "confident": true,
+  "note": "30,000-digit input then crash/restart = buffer overflow. Other two alerts map to B and D, so a guesser can map each decoy to the other alerts."
+ },
+ {
+  "id": "i2-4-3a55667f.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Oversized field crashes viewer then code runs = buffer overflow."
+ },
+ {
+  "id": "i2-4-a3fe1e40.4",
+  "answer": "B",
+  "confident": true,
+  "note": "Byte-for-byte resend of a valid request = application replay. C/D do not fit (her own session, no hash)."
+ },
+ {
+  "id": "i2-4-290bfb08.3",
+  "answer": "A",
+  "confident": true,
+  "note": "Server fetches internal-only address on attacker's behalf = SSRF; mirrors course 'import image from URL' scenario."
+ },
+ {
+  "id": "i2-4-0f55604e.2",
+  "answer": "B",
+  "confident": true,
+  "note": "..\\..\\ in filename escapes upload folder = directory traversal."
+ },
+ {
+  "id": "i2-4-3bd9a87b.5",
+  "answer": "C",
+  "confident": true,
+  "note": "HTTP shown where HTTPS expected, attacker relays to real site over HTTPS = SSL stripping. D on-path also true but less precise ('MOST precisely' points to C); B evil twin not shown (guest network is real); A collision unrelated. Ranking: C, D, B, A."
+ },
+ {
+  "id": "i2-4-f97f4f0b.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Any-pair collision found at ~sqrt(2^32)=65k tries = birthday attack."
+ },
+ {
+  "id": "i2-4-f97f4f0b.3",
+  "answer": "A",
+  "confident": true,
+  "note": "Birthday paradox: a pair appears far sooner than expected (~1,000 items for 1M codes). Other options are false statements."
+ },
+ {
+  "id": "i2-4-f97f4f0b.4",
+  "answer": "D",
+  "confident": true,
+  "note": "Collision resistance is half the output length: 256 bits -> 2^128. Shortest meeting it is 256."
+ },
+ {
+  "id": "i2-4-f97f4f0b.6",
+  "answer": "B",
+  "confident": true,
+  "note": "Birthday bound is 2^(n/2): Code B 96-bit -> 2^48. D wrong (48-bit -> 2^24), A forgets halving, C wrong (192 -> 2^96). Decoys share the number 48 to trap half-knowledge."
+ },
+ {
+  "id": "i2-4-d1d7e5a4.8",
+  "answer": "B",
+  "confident": true,
+  "note": "Every code tried against one lock = brute force; one guess across 1,200 accounts = spraying."
+ },
+ {
+  "id": "i2-4-eb10f97f.3",
+  "answer": "D",
+  "confident": true,
+  "note": "One failure per account across many accounts below lockout = password spraying."
+ },
+ {
+  "id": "i2-4-eb10f97f.4",
+  "answer": "C",
+  "confident": true,
+  "note": "Two common passwords, one try per account per round, long wait = spraying. Stuffing would use per-account leaked passwords."
+ },
+ {
+  "id": "i2-4-e1e9db1e.2",
+  "answer": "A",
+  "confident": true,
+  "note": "200 tries against one account = online brute force."
+ },
+ {
+  "id": "i2-4-ceb40b27.4",
+  "answer": "D",
+  "confident": true,
+  "note": "Blocking its own AV updates + 30 GB to unknown host = malware hiding and exfiltrating. Only option that explains both clues; others are innocent or off (DoS)."
+ },
+ {
+  "id": "i2-4-bfcdba56.3",
+  "answer": "D",
+  "confident": false,
+  "note": "Same account active at control desk and signing in elsewhere = concurrent session usage. A (online brute force) also partly fits: three failed tries before success could be guessing; but three failures is weak for brute force and the stressed clue is the overlapping session."
+ },
+ {
+  "id": "i2-4-bfcdba56.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Two active sessions at once, badge shows user in office = concurrent session usage. Impossible travel is the closest wrong answer (no distance clue)."
+ },
+ {
+  "id": "i2-4-f6d365d2.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Regular blocked downloads from a threat-intel site with no user present = malware calling out. Mirrors course blocked-content scenario."
+ },
+ {
+  "id": "i2-4-734702c2.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Constant full CPU with nobody using it = cryptomining. Decoys clearly weaker."
+ },
+ {
+  "id": "i2-4-734702c2.9",
+  "answer": "C",
+  "confident": true,
+  "note": "High outbound volume, normal CPU = exfiltration, not mining. Retells course 2 GB vs 60 GB exfil scenario; option C echoes the stem's 'upload' framing."
+ },
+ {
+  "id": "i2-4-648d087a.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Service cannot be reached = resource inaccessibility. Stem 'server not found' echoes 'inaccessibility'."
+ },
+ {
+  "id": "i2-4-648d087a.5",
+  "answer": "B",
+  "confident": true,
+  "note": "Files listed but unreadable, all modified in 10 min, ransom-style note = ransomware encryption. Retells course .crypt9 scenario; D DoS ruled out because share answers."
+ },
+ {
+  "id": "i2-4-e44962e3.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Job ran outside its normal schedule, nobody started it = out-of-cycle logging."
+ },
+ {
+  "id": "i2-4-00db4edb.4",
+  "answer": "C",
+  "confident": true,
+  "note": "Log feed stops and auth.log zeroed without restart = missing logs. A rotation would not zero without a new file and the central feed stop; marked lines 1 and 3 point to it."
+ },
+ {
+  "id": "i2-4-51bdc35c.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Small regular exchanges to one address then a burst of requests at a site = bot beaconing to C2 (and taking part in an attack). Option D copies course wording 'bot beaconing to C2'."
+ },
+ {
+  "id": "i2-4-c52ec2d9.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Same SSID, no AP there, no cert check, asks for password = evil twin. Retells course Expo-WiFi scenario."
+ }
+]
