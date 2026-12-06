@@ -33,8 +33,10 @@
     (logs docs/reviews/bank-2-4-*.md; blind extract + scorer are scratch scripts: rebuild from bank JSON if lost). What still
     lacks a pass: `node .scratch/bank-2-4/lacks.mjs 2-4 p1 p2 p2b p3 p4` (gitignored scratch tools there: blind.mjs,
     score.mjs, apply-fixes.mjs; rebuild from the bank JSON if lost). Chapter fixes from the reviews are DONE in
-    d2b-knowledge.r12.md, built into out/next (53858fc). Pending small fact fixes for the next round (from
-    docs/reviews/bank-2-4-p4-check.md): bfab7689.7 option E why ("on-path" tap) and 3a55667f.4 artifact line 2. Apex raid bosses: docs/plans/2026-12-06-apex-raid-bosses.md (drafts only; deathmoth in progress).
+    d2b-knowledge.r12.md, built into out/next (53858fc). The two source-check wording fixes are applied.
+    NEW CHECK (2026-12-06, review brief): a question retelling a chapter **Scenario:** is a FAIL. 2.4 is being swept
+    (docs/reviews/bank-2-4-scenario-copy-sweep.md); objectives 1.1 to 2.3 were reviewed before this check and need the
+    same sweep before oversight. Apex raid bosses: docs/plans/2026-12-06-apex-raid-bosses.md (drafts only; deathmoth in progress).
 - SMS sender names (2026-11-29, `docs/reviews/2026-11-29-sms-sender-id-check.md`): some countries check them against a
   national register (Australia, Ireland, Singapore, India; Spain partly; UK voluntary; US none). Fixed at the SOURCE with
   "In most places ...": card `cards/d2-cards.r13.json` and 7 strings in bank/2-2.json (i2-2-1c5ae044.2, .3, .7, .9),
