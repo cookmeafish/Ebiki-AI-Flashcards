@@ -1,0 +1,254 @@
+[
+ {
+  "id": "i2-4-0e97f8b5.4",
+  "answer": "BC",
+  "confident": true,
+  "note": "Spread PC to PC with no user (worm) + waits for a date then deletes (logic bomb)."
+ },
+ {
+  "id": "i2-4-cf13f8ad.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Mass renamed extension + payment wallpaper = ransomware."
+ },
+ {
+  "id": "i2-4-96a9b23a.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Wanted download that works plus remote control later = Trojan/RAT; D is phrased generically but correct."
+ },
+ {
+  "id": "i2-4-96a9b23a.5",
+  "answer": "BC",
+  "confident": true,
+  "note": "Course Trojan indicators: AV flag on downloaded installer (line 1) and a new listening port (line 4). CPU and temp files fit the tool's job; admin prompt not listed."
+ },
+ {
+  "id": "i2-4-2b3c7b1d.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Spread device to device via a service flaw, no user = worm."
+ },
+ {
+  "id": "i2-4-dae45351.6",
+  "answer": "C",
+  "confident": true,
+  "note": "Screenshots, form data, periodic upload = spyware. Botnet beaconing weaker: data payload, not commands."
+ },
+ {
+  "id": "i2-4-2110785a.9",
+  "answer": "B",
+  "confident": true,
+  "note": "Factory-installed unused app = bloatware; the flaw is its risk."
+ },
+ {
+  "id": "i2-4-bfab7689.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Inline USB device between keyboard and dock = hardware keylogger."
+ },
+ {
+  "id": "i2-4-65272121.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Planted routine fires on a condition (100,000th order) = logic bomb."
+ },
+ {
+  "id": "i2-4-1cc7ed5a.6",
+  "answer": "B",
+  "confident": true,
+  "note": "Unsigned kernel driver, EDR killed, driver hidden from lists = rootkit."
+ },
+ {
+  "id": "i2-4-cd6298dd.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Pry marks and drilled lock = physical brute force."
+ },
+ {
+  "id": "i2-4-e8724fb2.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Reader held near badges, later valid read with holder absent = RFID cloning."
+ },
+ {
+  "id": "i2-4-cb64fc0e.3",
+  "answer": "C",
+  "confident": true,
+  "note": "Humidity set point changed from a login = environmental attack. A is approved; B/D are physical access, not environment."
+ },
+ {
+  "id": "i2-4-0690524d.2",
+  "answer": "D",
+  "confident": true,
+  "note": "25,000 sources in 90 countries flooding = DDoS; nothing shows reflection/amplification, one source would be DoS."
+ },
+ {
+  "id": "i2-4-2bbd7772.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Spoofed requests in the museum's name to many servers, replies swamp the museum, none actually left = reflected DDoS."
+ },
+ {
+  "id": "i2-4-845c48e2.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Registration record changed owner and name servers = domain hijacking."
+ },
+ {
+  "id": "i2-4-fc7c77b6.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Disconnect frames then same-SSID AP = deauth then evil twin. Jamming would be RF noise, not disconnect messages."
+ },
+ {
+  "id": "i2-4-f9828ba1.5",
+  "answer": "A",
+  "confident": true,
+  "note": "Unsolicited ARP replies claiming gateway IP from another port = ARP poisoning, local host posing as router (on-path)."
+ },
+ {
+  "id": "i2-4-347bdabe.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Leaked access token reused without sign-in = credential (token) replay."
+ },
+ {
+  "id": "i2-4-018cc75e.5",
+  "answer": "D",
+  "confident": true,
+  "note": "Injected script in page running in visitors' browsers = malicious code (cryptojacking script)."
+ },
+ {
+  "id": "i2-4-b842e26b.7",
+  "answer": "B",
+  "confident": true,
+  "note": "Oversized input crashes service = buffer overflow."
+ },
+ {
+  "id": "i2-4-3a55667f.2",
+  "answer": "C",
+  "confident": true,
+  "note": "20,000 bytes in a 64-byte field, crash then code runs = buffer overflow."
+ },
+ {
+  "id": "i2-4-a3fe1e40.4",
+  "answer": "D",
+  "confident": true,
+  "note": "Same token and signature resent, service up = application replay. Minor echo of stem ('her own valid vote')."
+ },
+ {
+  "id": "i2-4-a3fe1e40.8",
+  "answer": "B",
+  "confident": true,
+  "note": "BEST ranking: B single-use token stops the second use outright; D 24h expiry would not stop a reuse 2h later; C session timeout irrelevant (link, not session); A HTTPS irrelevant (taken from history)."
+ },
+ {
+  "id": "i2-4-290bfb08.3",
+  "answer": "B",
+  "confident": true,
+  "note": "Server fetches attacker-supplied URL to internal host = SSRF."
+ },
+ {
+  "id": "i2-4-3bd9a87b.5",
+  "answer": "A",
+  "confident": true,
+  "note": "MOST precise: SSL stripping (rewriting https to http) > on-path (true but general) > evil twin/DNS (not shown)."
+ },
+ {
+  "id": "i2-4-f97f4f0b.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Any matching pair after ~2^16 tries = birthday attack."
+ },
+ {
+  "id": "i2-4-f97f4f0b.3",
+  "answer": "B",
+  "confident": true,
+  "note": "sqrt(1,000,000)=1,000, so a pair in 5,000 is expected; A (half) is wrong, C/D wrong."
+ },
+ {
+  "id": "i2-4-f97f4f0b.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Birthday bound 2^(n/2): 96-bit -> 2^48. Code A would be 2^24, Code C 2^96."
+ },
+ {
+  "id": "i2-4-d1d7e5a4.8",
+  "answer": "C",
+  "confident": true,
+  "note": "Many PINs one account = brute force; one password many accounts = spraying."
+ },
+ {
+  "id": "i2-4-e1e9db1e.2",
+  "answer": "B",
+  "confident": true,
+  "note": "200 wrong tries on one account, lockout = online brute force."
+ },
+ {
+  "id": "i2-4-ceb40b27.4",
+  "answer": "C",
+  "confident": true,
+  "note": "MOST supported: C explains both clues (blocked AV updates + large exfil to new host); D explains only updates; A/B nothing in evidence."
+ },
+ {
+  "id": "i2-4-bfcdba56.3",
+  "answer": "D",
+  "confident": true,
+  "note": "Same account active in two places at once = concurrent session usage."
+ },
+ {
+  "id": "i2-4-f6d365d2.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Regular round-the-clock blocked fetches from a threat-listed site = malware beaconing (blocked content indicator)."
+ },
+ {
+  "id": "i2-4-fb7f69a2.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Madrid sign-in while still in the air = impossible travel."
+ },
+ {
+  "id": "i2-4-734702c2.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Sustained CPU, normal network = cryptomining."
+ },
+ {
+  "id": "i2-4-734702c2.9",
+  "answer": "B",
+  "confident": true,
+  "note": "Big jump over baseline to cloud upload = exfiltration; trusted destination does not clear it. B echoes 'baseline' but is the correct principle."
+ },
+ {
+  "id": "i2-4-29c672b8.2",
+  "answer": "B",
+  "confident": true,
+  "note": "Found in a vendor's public write-up = published/documented."
+ },
+ {
+  "id": "i2-4-00db4edb.3",
+  "answer": "A",
+  "confident": true,
+  "note": "Event 1102 = log cleared; course defense: alert on log clearing."
+ },
+ {
+  "id": "i2-4-00db4edb.4",
+  "answer": "C",
+  "confident": true,
+  "note": "Forwarding stopped and auth.log emptied at same time with no restart = missing logs (cleared). Rotation would not zero and stop forwarding."
+ },
+ {
+  "id": "i2-4-51bdc35c.2",
+  "answer": "C",
+  "confident": true,
+  "note": "2,000 devices start/stop together toward one site = bot taking C2 orders (part of a DDoS); D wrong target."
+ },
+ {
+  "id": "i2-4-dde8a1a9.2",
+  "answer": "A",
+  "confident": true,
+  "note": "Higher than normal success rate distinguishes stuffing (real pairs); B/C/D fit both or spraying."
+ }
+]
