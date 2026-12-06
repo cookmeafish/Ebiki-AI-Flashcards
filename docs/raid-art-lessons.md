@@ -139,9 +139,10 @@ the concrete case behind each rule, one line each.
 - Self-checks passed what the owner rejected at a glance: the coordinator takes its own owner-view screenshot and checks
   EVERY rule, never just the latest complaint (a Showman then passed "same character" and failed on powers).
 - A resumed artist drifts toward finishing, not toward the vision: hence the interrupted-work check.
-- An artist reported check-art "0 failures" while the live file had 43 (clips past the headroom, a crashed ko check):
-  every reported check quotes its exact command and last output line, run on the live file, and the coordinator runs
-  check-art for the boss again itself before relaying anything.
+- Two check-art runs on the same file disagreed (0 vs 43 failures): the second set `EBIKI_URL` to the app root, whose
+  1.35 body zoom inflates every clip reach and where check-ko-hold never finds its arena. Run check-art with NO
+  `EBIKI_URL` (it defaults to the 3001 gallery page). Every reported check quotes its exact command and last output
+  line, and the coordinator reruns check-art for the boss itself, the same way, before relaying anything.
 - Retired: the Glutton ("i dont even like the concept of glutton"). Never draw, recreate or propose it again.
 
 ## Legends bosses and banners (rejected designs)
