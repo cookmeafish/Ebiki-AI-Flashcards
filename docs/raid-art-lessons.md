@@ -133,6 +133,11 @@ the concrete case behind each rule, one line each.
 - The rex's twitchy idle arm was rejected: idle is slow and small.
 
 ## Process
+- The deathmoth P3 became a grey pointed hood with two eyes in a dark opening, the exact shape the owner rejected on the
+  Seraph, because the coordinator's own redraw brief said "like a hooded executioner". A brief never asks for a hood,
+  cowl or executioner look; before sending any brief, check its words against every rejected look listed here. An
+  artist's self-report also described poses the drawing did not have (head "thrown back", legs "striking"): the
+  coordinator and the reviewer judge the render, never the artist's description of it.
 - Regenerating bosses from simple primitives by script drifted into flat, rounded cartoon shapes: edit the chosen
   version instead.
 - Parallel art waves produced a day of rejected redesigns: one boss at a time, shown to the owner before commit.
