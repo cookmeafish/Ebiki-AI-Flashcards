@@ -1,0 +1,680 @@
+[
+ {
+  "id": "i2-4-0e97f8b5.6",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-7f6b3bb0.1",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-cb64fc0e.3",
+  "answer": "D",
+  "confident": true,
+  "note": "Tell: stem stresses the BMS is compromised, ruling out A, B (both from that system); C is too late."
+ },
+ {
+  "id": "i2-4-cb64fc0e.5",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: only line without a change ticket/automatic label."
+ },
+ {
+  "id": "i2-4-182a478a.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0690524d.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-91be0d0b.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-91be0d0b.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: only line saying 'any address'."
+ },
+ {
+  "id": "i2-4-2bbd7772.2",
+  "answer": "A",
+  "confident": false,
+  "note": "B (amplification) also fits a reflected flood generally, but the stem stresses 'sent no requests' and says nothing about size, so spoofed source."
+ },
+ {
+  "id": "i2-4-845c48e2.8",
+  "answer": "AB",
+  "confident": true,
+  "note": "Tell: C and E carry explicit tickets/routine wording that clears them."
+ },
+ {
+  "id": "i2-4-fc7c77b6.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f9828ba1.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Evil twin is a Wi-Fi decoy; page relaying is on-path."
+ },
+ {
+  "id": "i2-4-018cc75e.6",
+  "answer": "D",
+  "confident": true,
+  "note": "Tell: only line with encoded data to an unrelated 'collect' endpoint."
+ },
+ {
+  "id": "i2-4-b842e26b.6",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.4",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-a3fe1e40.8",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-82e4104a.6",
+  "answer": "C",
+  "confident": true,
+  "note": "Driver is signed, so B is ruled out by the artifact; BYOVD needs a vulnerable driver blocklist."
+ },
+ {
+  "id": "i2-4-290bfb08.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-290bfb08.7",
+  "answer": "BD",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-0f55604e.9",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ee21df5e.6",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f4fdf530.7",
+  "answer": "C",
+  "confident": false,
+  "note": "B (birthday attack) also fits since millions of variants were generated to find a pair; 'MOST precisely' and 'forged certificate passing' point to collision."
+ },
+ {
+  "id": "i2-4-f97f4f0b.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.6",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-d1d7e5a4.7",
+  "answer": "CE",
+  "confident": true,
+  "note": "Lockout (A) stops brute force but spraying stays under it."
+ },
+ {
+  "id": "i2-4-ceb40b27.5",
+  "answer": "DE",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ceb40b27.7",
+  "answer": "D",
+  "confident": true,
+  "note": "C is step 3 in the course order; baseline first."
+ },
+ {
+  "id": "i2-4-f3225132.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Stem copies the course's own scenario wording (twelve finance users, 08:05)."
+ },
+ {
+  "id": "i2-4-f3225132.7",
+  "answer": "BE",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-bfcdba56.1",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-bfcdba56.3",
+  "answer": "C",
+  "confident": true,
+  "note": "Decoys A, B, D are attacks/other indicators with no fit; easy by elimination."
+ },
+ {
+  "id": "i2-4-bfcdba56.4",
+  "answer": "D",
+  "confident": false,
+  "note": "C (review what the second session changed) is also part of the course response, but containment (end sessions, reset) comes first; A is weaker."
+ },
+ {
+  "id": "i2-4-bfcdba56.5",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-bfcdba56.7",
+  "answer": "BE",
+  "confident": false,
+  "note": "Course step lists device, IP and start time; start time (B) vs any other is the least sure pick, though A, C, D are clearly off-topic."
+ },
+ {
+  "id": "i2-4-f6d365d2.0",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f6d365d2.1",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f6d365d2.4",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f6d365d2.5",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-f6d365d2.7",
+  "answer": "A",
+  "confident": true,
+  "note": "Tell: A is the longest, most complete option."
+ },
+ {
+  "id": "i2-4-f6d365d2.9",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fb7f69a2.1",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fb7f69a2.2",
+  "answer": "C",
+  "confident": true,
+  "note": "Decoys are off-topic."
+ },
+ {
+  "id": "i2-4-fb7f69a2.3",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fb7f69a2.4",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fb7f69a2.8",
+  "answer": "AB",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-fb7f69a2.9",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-734702c2.0",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-734702c2.1",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-734702c2.4",
+  "answer": "B",
+  "confident": true,
+  "note": "C (buffer overflow) is tempting from 'long string', but memory climbing over hours is exhaustion."
+ },
+ {
+  "id": "i2-4-734702c2.7",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-734702c2.8",
+  "answer": "A",
+  "confident": true,
+  "note": "D (forgotten load test) partly fits; 'no project owns' and GPU point to cryptomining."
+ },
+ {
+  "id": "i2-4-734702c2.9",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.0",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.1",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.2",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.4",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.5",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.7",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-648d087a.8",
+  "answer": "D",
+  "confident": true,
+  "note": "Tell: stem's 'no new endings' and 'open for administrators' rule out every other decoy."
+ },
+ {
+  "id": "i2-4-648d087a.9",
+  "answer": "B",
+  "confident": true,
+  "note": "Tell: B is the only option without an absolute ('only', 'the same')."
+ },
+ {
+  "id": "i2-4-e44962e3.0",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-e44962e3.1",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-e44962e3.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-e44962e3.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-e44962e3.4",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-e44962e3.6",
+  "answer": "BE",
+  "confident": true,
+  "note": "Tell: C and D are not about the company's normal cycle."
+ },
+ {
+  "id": "i2-4-e44962e3.7",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.1",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.2",
+  "answer": "D",
+  "confident": true,
+  "note": "Tell: options are bare indicator names; only D fits an outside report."
+ },
+ {
+  "id": "i2-4-29c672b8.3",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.4",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.6",
+  "answer": "CD",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.7",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.8",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-29c672b8.9",
+  "answer": "A",
+  "confident": true,
+  "note": "Course response list starts 'verify the data'."
+ },
+ {
+  "id": "i2-4-00db4edb.1",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-00db4edb.3",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-00db4edb.6",
+  "answer": "BE",
+  "confident": true,
+  "note": "C is out-of-cycle, a near decoy."
+ },
+ {
+  "id": "i2-4-00db4edb.7",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-51bdc35c.2",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-51bdc35c.3",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-51bdc35c.4",
+  "answer": "DE",
+  "confident": true,
+  "note": "A, B, C are off-topic decoys."
+ },
+ {
+  "id": "i2-4-51bdc35c.5",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-51bdc35c.6",
+  "answer": "A",
+  "confident": true,
+  "note": "Random labels at fixed intervals also echo DGA; B/D don't fit one host's lookups."
+ },
+ {
+  "id": "i2-4-51bdc35c.7",
+  "answer": "D",
+  "confident": false,
+  "note": "A (exfiltration to cloud storage) also fits a camera talking to an unused cloud service; small regular requests tip it to beaconing."
+ },
+ {
+  "id": "i2-4-51bdc35c.8",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-51bdc35c.9",
+  "answer": "AE",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ef4f3aca.1",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ef4f3aca.2",
+  "answer": "A",
+  "confident": true,
+  "note": "C (XSS) is how the cookie was stolen; the ask isolates the use of the cookie."
+ },
+ {
+  "id": "i2-4-ef4f3aca.4",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ef4f3aca.6",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ef4f3aca.7",
+  "answer": "AB",
+  "confident": false,
+  "note": "B (new session ID at login) mainly defeats fixation, not a token stolen after login; A is sure. C (nonce) is per-form replay protection."
+ },
+ {
+  "id": "i2-4-ef4f3aca.8",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-ef4f3aca.9",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c52ec2d9.1",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c52ec2d9.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c52ec2d9.3",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c52ec2d9.6",
+  "answer": "C",
+  "confident": true,
+  "note": "Tell: C is the only hedged option ('those that verify')."
+ },
+ {
+  "id": "i2-4-c52ec2d9.8",
+  "answer": "BC",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c52ec2d9.9",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.1",
+  "answer": "C",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.2",
+  "answer": "D",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.3",
+  "answer": "A",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.4",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.7",
+  "answer": "AB",
+  "confident": true,
+  "note": "Tell: A and B are the only options naming PowerShell controls with substance; C is absurd."
+ },
+ {
+  "id": "i2-4-c38bb400.8",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-c38bb400.9",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-dde8a1a9.2",
+  "answer": "B",
+  "confident": true,
+  "note": ""
+ },
+ {
+  "id": "i2-4-dde8a1a9.6",
+  "answer": "CE",
+  "confident": true,
+  "note": ""
+ }
+]
