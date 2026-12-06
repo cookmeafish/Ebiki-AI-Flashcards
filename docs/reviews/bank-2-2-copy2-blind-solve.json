@@ -1,0 +1,11 @@
+[
+{"id":"i2-2-8b495cdb.6","answer":"A","confident":true,"note":"Password changed from new device, then link from the same real coworker account = compromised account."},
+{"id":"i2-2-5e6ce1db.7","answer":"A","confident":true,"note":"Air-gapped machine, malware dated to memory-card load = removable device."},
+{"id":"i2-2-d05d1d80.2","answer":"B","confident":true,"note":"Vendor-documented service/0000 login unchanged = default credentials."},
+{"id":"i2-2-ae80dcbc.7","answer":"A","confident":true,"note":"Automated voice call harvesting card = vishing."},
+{"id":"i2-2-57f77aca.4","answer":"D","confident":true,"note":"Shortened link hides destination. Mild tell: D is the only option about the link's address hiding anything; B and C aren't details of the link itself."},
+{"id":"i2-2-95ceb31a.2","answer":"D","confident":true,"note":"Invented data, posted deliberately by a rival = disinformation (false + intent). Misinformation lacks intent; malinformation is true info."},
+{"id":"i2-2-127e20b6.4","answer":"D","confident":true,"note":"Rank: D watering hole = chose a site the target group visits (best); B drive-by = how infection happened, not where chosen; A, C no. Ask carefully steers away from B."},
+{"id":"i2-2-7c218a79.2","answer":"D","confident":true,"note":"Fake logo/colors of a real app = brand impersonation. No mistyped domain, so not typosquatting."},
+{"id":"i2-2-3508513c.8","answer":"D","confident":true,"note":"Rank: D typosquatting = reached by typo of the address (best, ask points to how they reached it); B brand impersonation also present (logo) but less precise; C, A no."}
+]

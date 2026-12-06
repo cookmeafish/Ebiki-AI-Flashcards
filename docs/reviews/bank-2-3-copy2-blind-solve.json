@@ -1,0 +1,8 @@
+[
+{"id":"i2-3-703cc06a.5","answer":"D","confident":true,"note":"900 bytes into 128-byte field overwriting return address = buffer overflow."},
+{"id":"i2-3-5aa8abf4.3","answer":"A","confident":true,"note":"Input echoed back from a crafted link = reflected. Mild tell: D (CSRF) is not an XSS type, off-topic decoy for the ask."},
+{"id":"i2-3-5aa8abf4.5","answer":"B","confident":true,"note":"Tags in source unchanged and rendered = no output encoding."},
+{"id":"i2-3-01cada93.3","answer":"A","confident":true,"note":"Over-permissive hosting access key (cloud IAM misconfiguration) = cloud-specific."},
+{"id":"i2-3-75b00eaa.6","answer":"B","confident":true,"note":"Rank: B cryptographic = weak RC4/512-bit RSA decrypted (best, what was demonstrated); A misconfiguration = defaults left unchanged, plausible but less precise; D supply chain weak; C zero-day no (known weaknesses)."},
+{"id":"i2-3-7e2a523e.6","answer":"C","confident":true,"note":"App from third-party store with install permission = side loading. 'Not rooted' rules out jailbreaking."}
+]
