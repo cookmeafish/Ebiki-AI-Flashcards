@@ -133,6 +133,10 @@ the concrete case behind each rule, one line each.
 - The rex's twitchy idle arm was rejected: idle is slow and small.
 
 ## Process
+- Asking for "728+ paths" got one fur tuft stamped 53 times (734 paths, about 266 distinct shapes) and still flat brown
+  fills. A path target is met by copying, never by detail: briefs and reports give the count of DISTINCT shapes, and the
+  reviewer judges detail on the render. Two rounds of edits around a wrong core (owl-mask head, barrel body) cannot
+  reach the bar: when a reviewer says the build is the problem, redraw that core instead of editing around it.
 - The deathmoth P3 became a grey pointed hood with two eyes in a dark opening, the exact shape the owner rejected on the
   Seraph, because the coordinator's own redraw brief said "like a hooded executioner". A brief never asks for a hood,
   cowl or executioner look; before sending any brief, check its words against every rejected look listed here. An
