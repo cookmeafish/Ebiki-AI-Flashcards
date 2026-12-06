@@ -54,5 +54,7 @@
   "i2-4-00db4edb": "Tampering versus a benign gap is asked by .5 and missing logs versus out-of-cycle logging by .2 and the out-of-cycle card; the remaining scene copied the chapter's own scenario.",
   "i2-4-ef4f3aca": "Capturing a cookie on a shared network and using it later is asked by the on-path card; this card's delivery versus use decision is .2.",
   "i2-4-c52ec2d9": "Identifying a twin after deauthentication, a staff router as a rogue AP, and a shared password not stopping a twin are asked by the wireless card i2-4-fc7c77b6 (.2, .7, .8) and the 2.2 wireless card; repeats were dropped.",
-  "i2-4-dde8a1a9": "Stuffing versus spraying is asked by .2 and by the spraying card (.4, .6); banning common passwords by the spraying card (.2); salt against precomputed tables by the 1.4 salting card."
+  "i2-4-dde8a1a9": "Stuffing versus spraying is asked by .2 and by the spraying card (.4, .6); banning common passwords by the spraying card (.2); salt against precomputed tables by the 1.4 salting card.",
+  "i2-4-f4fdf530": "The collision versus birthday naming of a forged certificate is already tested by .6 and .8 and by the birthday card; two blind solves were unsure, so a ninth question is kept instead of a tenth.",
+  "i2-4-51bdc35c": "Identifying beaconing from small regular calls is already tested by .2 and the course scenario; the cloud service variant left two blind solves unsure against exfiltration."
 }
