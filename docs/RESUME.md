@@ -30,13 +30,11 @@
     The real course is rebuilt with the next bank ship (as noted for SMS below). Next objective: 2.4.
   - 2.2: DONE to oversight (2026-11-29): all 29 rewrites pass p1 to p4.
   - 2.4 (2026-12-06): 26 + 26 cards written (writers A and B), reviews A1, A2, B1, B2 done, fix rounds r2 to r4 running
-    (logs docs/reviews/bank-2-4-*.md; blind extract + scorer are scratch scripts: rebuild from bank JSON if lost). To find
-    what still lacks a pass: stamps/2-4.json vs bank/2-4.json. CHAPTER FIXES NEEDED (new d2b-knowledge version, then
-    rebuild out/next; never edit the shipped file): IoC scenario "the log gap has no benign explanation" (too absolute);
-    wireless "802.1X with server certificate checks does [stop a twin]" -> "lets clients reject it"; decision path step 2
-    "one session used in two places means session hijacking" -> "one session ID used in two places with no new login";
-    "rainbow tables leave no trace" -> "the lookup leaves no trace". Also 2.4 BEST questions still need the p2b second
-    solver. Apex raid bosses: docs/plans/2026-12-06-apex-raid-bosses.md (drafts only; deathmoth in progress).
+    (logs docs/reviews/bank-2-4-*.md; blind extract + scorer are scratch scripts: rebuild from bank JSON if lost). What still
+    lacks a pass: `node .scratch/bank-2-4/lacks.mjs 2-4 p1 p2 p2b p3 p4` (gitignored scratch tools there: blind.mjs,
+    score.mjs, apply-fixes.mjs; rebuild from the bank JSON if lost). Chapter fixes from the reviews are DONE in
+    d2b-knowledge.r12.md, built into out/next (53858fc). Pending small fact fixes for the next round (from
+    docs/reviews/bank-2-4-p4-check.md): bfab7689.7 option E why ("on-path" tap) and 3a55667f.4 artifact line 2. Apex raid bosses: docs/plans/2026-12-06-apex-raid-bosses.md (drafts only; deathmoth in progress).
 - SMS sender names (2026-11-29, `docs/reviews/2026-11-29-sms-sender-id-check.md`): some countries check them against a
   national register (Australia, Ireland, Singapore, India; Spain partly; UK voluntary; US none). Fixed at the SOURCE with
   "In most places ...": card `cards/d2-cards.r13.json` and 7 strings in bank/2-2.json (i2-2-1c5ae044.2, .3, .7, .9),
