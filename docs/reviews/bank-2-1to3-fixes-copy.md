@@ -124,3 +124,38 @@ withdrawals unchanged) and i2-3-e5f1bb9c.3 (the card's and chapter's link to the
   but it changed more than the minimum.
 - i2-3-61f00942.6 and i2-3-5fd5cff8.5 are kept as CLOSE but are close to the line. If a reviewer disagrees, they
   are the next to rewrite.
+
+## Round 2
+
+A blind solve found that 54 of the 63 rewrites kept their old `ask`, and it reported some tells. Every one of the 54
+asks was checked against its new stem and artifact. The other 38 asks still fit and are unchanged. Fix modules:
+`<scratchpad>/cw4/fix2-2-1.mjs`, `fix2-2-2.mjs`, `fix2-2-3.mjs` (7, 9 and 6 ids).
+
+| id | change | why |
+|---|---|---|
+| i2-1-b0dd9537.8 | ask | It asked who "wrote this note"; the artifact is a police summary. |
+| i2-1-34d297c4.8 | ask | It said "profile"; the artifact is a register entry. |
+| i2-1-aacde5b1.2 | ask | It said "email"; the stem is a letter. |
+| i2-1-a602bca1.4 | ask | It said "these entries"; the artifact is one forum post. |
+| i2-1-065ea13c.4 | ask | It said "advisory"; the artifact is a timeline. |
+| i2-1-be91575f.2 | option D | "A routine backup job" was absurd. It is now "Files locked for ransom" (an act that did not happen). |
+| i2-1-aacde5b1.5 | stem, options, detail | The key echoed the stem's demand while the decoys were steps of the theft. The stem is now a four-day timeline, and each option names one event. |
+| i2-2-8b495cdb.6 | ask | It said "log"; the artifact is a chat thread. |
+| i2-2-d05d1d80.2 | ask | It said "sensors"; the stem is about payment kiosks. |
+| i2-2-ae80dcbc.7 | ask | It said "this entry"; the artifact is a multi-line record. |
+| i2-2-95ceb31a.2 | ask | It said "posts from these accounts"; the stem has one thread from one account. |
+| i2-2-7c218a79.2 | ask | It said "the email"; the lure is stickers on parking meters. |
+| i2-2-3508513c.8 | ask | It said "the staff"; customers reached the page. |
+| i2-2-5e6ce1db.7 | stem, ask, options, detail, explain | The stem ruled out every decoy, and the ask said "network" for a computer with none. Now the clue is timing (the malware is dated the night memory cards were loaded), and the decoys are suppliers, unsupported systems and default credentials. |
+| i2-2-57f77aca.4 | ask, options | The key was the only option about the link. Now every option names a part of the link. |
+| i2-2-127e20b6.4 | ask, options' why, edge | Not confident: watering hole or drive-by. The ask now asks how the attackers chose the site, which only the watering hole answers. The drive-by stays the partly right runner. |
+| i2-3-703cc06a.5 | ask | It said "crash report"; the artifact is a crash record. |
+| i2-3-5aa8abf4.3 | option D | SQL injection was off topic among the XSS types. It is now cross-site request forgery, the chapter's own confusion. |
+| i2-3-5aa8abf4.5 | options | The decoys were unrelated vulnerability types. Now each option is a reading of the same result (encoded, filtered, a browser display choice). |
+| i2-3-7e2a523e.6 | options | Mild: "not rooted" ruled out the only close decoy. Resource reuse was replaced by malicious update, which only the source line rules out. |
+| i2-3-01cada93.3 | stem, options' why, detail, explain | Not confident: cloud-specific or web-based. The scene is now an access key in the hosting account with every permission when the app needs to read one folder, which is a cloud permission setting with no web input. |
+| i2-3-75b00eaa.6 | stem, ask, options, detail, edge | Not confident: cryptographic or misconfiguration. The reviewer now decrypts captured traffic within days, and the ask names the weakness demonstrated. Misconfiguration (defaults left unchanged) stays the partly right runner. |
+
+Proof: a fresh copy of the repo source (with the round 1 rewrites) was patched with the three round 2 modules (7, 9
+and 6 applied), and the preview build printed **no problems**. The preview was then rebuilt from the repo source:
+no problems. No blind solve was rerun on the round 2 changes.
