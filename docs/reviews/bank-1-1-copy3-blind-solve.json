@@ -1,0 +1,7 @@
+[
+ {"id":"i1-1-7215172d.5","answer":"A","confident":true,"note":"Written standard = managerial; enforced software setting = technical. Order matters; C reverses it. No strong tell."},
+ {"id":"i1-1-172e8ab8.7","answer":"B","confident":true,"note":"Filtering is done by technology = technical. Locked rack is a physical lure but the ask is about the filtering. Ask matches stem."},
+ {"id":"i1-1-867b6c50.2","answer":"B","confident":true,"note":"Recurring task done by a person = operational. Technical would be an automated lockout/alert; managerial would be the policy. No strong tell."},
+ {"id":"i1-1-88dabb74.5","answer":"A","confident":true,"note":"BEST ranking: A deterrent (warns of a consequence, lose bonus) best; D directive second (the rule itself lives in the handbook, stem rules it out for the note); B preventive no (nothing blocks passengers); C detective no (detects nothing). Mild tell: stem places the ban in the handbook to rule out directive, close to d1.md's deterrent-vs-directive sign scenario."},
+ {"id":"i1-1-55fcb3b6.4","answer":"A","confident":true,"note":"Sign telling people what to do = physical category, directive type. STRONG-ish tell: near retell of d1.md confusions line ('a sign saying Do not prop this door open is directive... a sign is physical in category and directive in type'), only the setting changed. Decoys pair the two category/type axes evenly, so no length tell."}
+]
