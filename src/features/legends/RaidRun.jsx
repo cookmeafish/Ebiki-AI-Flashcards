@@ -779,7 +779,7 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
     const armedNow = armedRef.current
     if (Object.keys(armedNow).length) setArmed({})
     const pa = powerArmedRef.current
-    const { next, groups, boost } = raidStep(before, q, { verdict, mode, attackQ: info.attackQ, aid, aided }, {
+    const { next, groups, boost } = raidStep(before, q, { verdict, mode, attackQ: info.attackQ, aid, aided, skipped: !!info.skipped }, {
       ability, need, lives, dayHp, dayBefore: day ? day.damage : 0, dayAb: day?.ab || null, pos: pos.current, questions: askableQs(), armed: Object.keys(armedNow).length ? armedNow : null,
       shield: !!pa.shield, sharpen: !!pa.sharpen, ward: !!pa.ward && !!q._attack,
       focus: pa.focus > 0, momentum: pa.momentum > 0, fury: pa.fury > 0, siphon: pa.siphon > 0,
