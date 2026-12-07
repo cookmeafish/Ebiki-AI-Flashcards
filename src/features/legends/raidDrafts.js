@@ -7,4 +7,4 @@
 // GOING LIVE (after the owner approves it by name), in ONE commit: remove it here, append it to the END of
 // RAID_ROSTER (append only, never reorder or reuse an index) and place it in RAID_ORDER (raidDrafts.test.js).
 // Its own module so raidProfiles.js can read it without importing raid.js (a cycle), and so a test can stage a fixture.
-export const RAID_DRAFTS = []
+export const RAID_DRAFTS = ['deathmoth']

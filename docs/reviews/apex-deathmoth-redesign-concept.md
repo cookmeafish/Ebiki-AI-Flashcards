@@ -283,7 +283,13 @@ listed above is small. The easing is left to the app (no `calcMode`). `keyTimes`
 | **Clip, joints, ko** | wing tips or antenna tips past the headroom; a head swinging off its neck | spreads planned inside the box with a margin; the head pivots at the neck seam; check-art for the boss alone, 0 failures, before anyone sees it |
 | **Too like the Swarm Queen** | amber and black, red compound eyes, a striped abdomen | sepia, oxblood and bone; dark ember eyes; no visible stripes; no comb |
 
-## Not decided here (for the coordinator)
-- The entrance. The ledger's `lgFlutterLand` assumed a perched full insect. For a bust I propose a flutter-in that
-  ends with the wings folding into the P1 cape. Decided with the fight files, not in this sheet.
+## Coordinator notes on approval (2026-12-06)
+Approved as written, with the hooked hawkmoth antennae, the long proboscis and the entrance below. Two notes:
+1. P3 is serene in MOOD but must read as the MOST threatening phase (like the kitsune's serene, divine, dangerous P3):
+   the talking bone jaw and blue sockets are a deadly thing speaking, never calm or cute.
+2. P2's WTF (the wing eyes open and look at the player) must read in one second at panel size and in greyscale.
+
+## Left for the fight step
+- The entrance (approved by the coordinator, 2026-12-06): a flutter-in on short erratic wingbeats that ends with the
+  wings folding into the P1 cape. The entrance code is written in the fight step, not with the art.
 - The `bookworm` ability idea is unchanged. The P1 drunk page is its visual tie.
