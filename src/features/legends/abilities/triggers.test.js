@@ -21,7 +21,7 @@ import ja from '../../../i18n/locales/ja.js'
 const rep = (n, x) => Array.from({ length: n }, () => x)
 const HIT = {
   C: { verdict: 'clean', mode: 'typed' }, G: { verdict: 'glancing', mode: 'typed' }, H: { verdict: 'clean', mode: 'choice' },
-  M: { verdict: 'miss', mode: 'typed' }, 'A+': { verdict: 'clean', mode: 'typed', attack: true }, 'A-': { verdict: 'miss', mode: 'typed', attack: true },
+  M: { verdict: 'miss', mode: 'typed' }, K: { verdict: 'miss', mode: 'typed', skipped: true }, 'A+': { verdict: 'clean', mode: 'typed', attack: true }, 'A-': { verdict: 'miss', mode: 'typed', attack: true },
 }
 
 // Play `steps` against `motif`; returns the fx of every step, in order.
@@ -223,6 +223,10 @@ function scenarios(motif, K) {
       close: { fire: rep(K.lead - 1, 'M'), near: ['C', 'H'] },
       caught: { fire: rep(K.lead, 'M'), near: ['M', 'C', ...rep(K.lead - 1, 'M')] }, // full recall between the misses escapes
       cross: { fire: rep(K.bridge, 'H'), near: [...rep(K.bridge - 1, 'H'), 'M'] },
+    }
+    case 'deathmoth': return {
+      // K = a skipped question ("I don't know"): the first one of a phase is eaten; a plain miss never is.
+      eat: { fire: ['C', 'K'], near: ['C', 'M'] },
     }
     default: return {}
   }
