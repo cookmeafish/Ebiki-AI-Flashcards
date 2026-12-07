@@ -33,8 +33,11 @@ function rng(seed) {
 
 // One learner: `acc` right; a right answer is a choice with probability `choice` where offered (the sim forces typed
 // elsewhere), else glancing with probability `glance`, else clean typed.
+// About 3 misses in 10 are an honest "I don't know" (skipped), read from the same draw so the random stream is unchanged.
+const SKIP_SHARE = 0.3
 const learner = (rand, { acc, choice, glance }) => () => {
-  if (rand() >= acc) return { verdict: 'miss', mode: 'typed' }
+  const r = rand()
+  if (r >= acc) return { verdict: 'miss', mode: 'typed', ...(r >= acc + (1 - acc) * (1 - SKIP_SHARE) ? { skipped: true } : {}) }
   if (rand() < choice) return { verdict: 'clean', mode: 'choice' }
   if (rand() < glance) return { verdict: 'glancing', mode: 'typed', attackQ: { prompt: 'slip?', accepted: ['slip'] } }
   return { verdict: 'clean', mode: 'typed' }
