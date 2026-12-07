@@ -98,3 +98,23 @@ Tells are judged by the [calibration](2026-11-26-giveaway-calibration.md) (inher
 - e75812c9.8 (new): the USB vendor and product numbers are invented; not checked against the public USB ID list.
 - Several kept questions are WEAK because they use the card's defining evidence the chapter also uses (listed above);
   they were judged by the r9 line, not as retellings.
+
+## Round 2 (after the blind solve of the 11 fixes)
+The blind solver got all 11 right and confident but named six tells. Each flagged question was read whole from the
+repo (commit a19f507). Fixes: `fix2-1-1.mjs`, `fix2-1-3.mjs`, drop reasons `short-add2.json` (scratchpad rv13).
+Proof on a fresh copy of the repo source: 2367 questions, no problems; the repo preview rebuilt: 2370, no problems.
+C10 on the changed ids names only wrong options (lures), never the key. New scene words checked against bank 1-1 to 2-4:
+no reuse.
+
+| id | flag | action | why |
+|---|---|---|---|
+| i1-1-55fcb3b6.4 | STRONG retell | dropped | Classifying a door sign is the chapter's directive confusion line with only the setting changed; directive vs preventive and vs deterrent are asked by .2, .3, .6, .8. C22 and C16 hold. |
+| i1-1-88dabb74.5 | mild | dropped | The handbook sentence ruled directive out and matched the chapter's deterrent vs directive sign; a stated penalty as deterrent is .4's decision. |
+| i1-3-e75812c9.8 | STRONG | dropped | The policy line printed the list type; any artifact version retold the chapter's "approved change, then the control tool blocks the new item" scenario. The missed list update is asked by .2 and .7. |
+| i1-3-e75812c9.3 | STRONG | fixed | Key no longer repeats the chapter's wording ("That computer can now send traffic nobody reviewed"); the stem shows the rule `permit 192.0.2.17 any any` (documentation range); B and D replaced by on-topic effects of adding the rule (tool still blocked, other computers lose access, approved change undone). |
+| i1-3-f9c862ac.4 | STRONG | fixed | The stem no longer describes both documents or says the server runs normally; it says only that mail flowed until the new rules were loaded. Disaster recovery stays the partly true runner (it would also restore mail). |
+| i1-3-b51cf78e.3 | moderate | fixed | "left the program open" replaced by a contrast: clerks who start it each morning see the new screens; crew leads whose copies have run since yesterday see the old ones. |
+| i1-3-33e7c006.8 | lure check | kept | The card's key point and .4 say an emergency change may be approved after the fact, so 5531 (emergency, approved after) is correctly wrong and 5527 (normal, done before approval) is the one defensible answer. B is a fair lure for a non-knower, not a second answer. |
+
+Still weak: the three rewrites have had no blind solve; 33e7c006.8 still splits a non-knower between the two late
+entries by design.
