@@ -1,0 +1,23 @@
+[
+ {
+  "id": "i1-2-bcae1bd8.4",
+  "answer": "D",
+  "confident": true,
+  "ranking": "D > C > A > B",
+  "note": "MAC was spoofed, so tighter MAC filtering cannot stop it; device certificates (802.1X/EAP-TLS) bind identity to the device. Tell: the spoofed hardware address rules out C."
+ },
+ {
+  "id": "i1-2-b7e50561.4",
+  "answer": "A",
+  "confident": true,
+  "ranking": "A > B > D > C",
+  "note": "Authentication steps vary with risk context (device, location/impossible travel) = adaptive identity. Runner-up B (policy-driven access) is broader and less precise."
+ },
+ {
+  "id": "i1-2-1d176e79.5",
+  "answer": "D",
+  "confident": true,
+  "ranking": "D > C > A > B",
+  "note": "Unique fake records per partner survive being loaded into partner databases and reveal which partner leaked = honeytoken. Runner-up C: a honeyfile is a whole decoy file, but the records are extracted from the files into databases, so the file marker would not follow them. Tell: 'from which partner' + 'load the records into their own databases'."
+ }
+]

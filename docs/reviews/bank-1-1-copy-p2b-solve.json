@@ -1,0 +1,16 @@
+[
+ {
+  "id": "i1-1-e28fd41b.2",
+  "answer": "B",
+  "confident": false,
+  "ranking": "B > C > D > A",
+  "note": "'Until it is replaced' + system that cannot be patched points to compensating (stands in for the missing patching). Runner-up C: allowlisting is preventive by function, and the ask is about 'the setting', so Preventive is defensible. Tell: 'until it is replaced'."
+ },
+ {
+  "id": "i1-1-e28fd41b.3",
+  "answer": "C",
+  "confident": true,
+  "ranking": "C > B > A > D",
+  "note": "Standard's required control (automatic closure) cannot be met; a manual daily check substitutes until replacement = compensating. Runner-up B: comparing lists does detect leftover accounts (and A, it closes them), but the stem frames it as a substitute. Tell: 'standard requires... cannot... until it is replaced'."
+ }
+]

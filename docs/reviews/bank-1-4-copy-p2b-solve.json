@@ -1,0 +1,37 @@
+[
+ {
+  "id": "i1-4-79e80afb.6",
+  "answer": "D",
+  "confident": true,
+  "ranking": "D > C > A > B",
+  "note": "Database-level (transparent) encryption covers every table and the log/backup files without app changes, so shipped files stay unreadable. A protects only the local disk; B only in transit; C needs app change/per-record. Tells: 'every table', 'cannot be changed', 'shipped files'."
+ },
+ {
+  "id": "i1-4-27320b93.5",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > D > A > C",
+  "note": "Tokens hold no derivable form of the MRN, the company's vault maps back, and stolen tokens cannot be decrypted. A fails 'not in any form'/decryptable; D hashes of low-entropy MRNs can be brute-forced and are a form of the number; C is not reversible for tracing."
+ },
+ {
+  "id": "i1-4-ad6185df.5",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > D > A > C",
+  "note": "Distributed ledger with copies at each airline: no single holder, tamper evident. A has a single holder; D separate logs don't form one shared record; C editable."
+ },
+ {
+  "id": "i1-4-956c9c37.5",
+  "answer": "D",
+  "confident": true,
+  "ranking": "D > B > C > A",
+  "note": "Unknown short-lived subdomains under one level = wildcard. SAN would need reissue; C doesn't cover subdomains; A is per-site and untrusted."
+ },
+ {
+  "id": "i1-4-78a01b95.5",
+  "answer": "C",
+  "confident": true,
+  "ranking": "C > A > B > D",
+  "note": "Shared secret key + integrity check on every request = HMAC. A works but uses asymmetric keys (heavier, no need given one shared secret); plain hash can be recomputed by the shopper. Tell: 'share one secret key'."
+ }
+]

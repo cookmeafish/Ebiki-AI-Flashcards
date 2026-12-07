@@ -1,0 +1,30 @@
+[
+ {
+  "id": "i1-3-d1b328e1.4",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > D > C > A",
+  "note": "People/parties affected by and working with the change = stakeholders."
+ },
+ {
+  "id": "i1-3-f9c862ac.4",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > D > C > A",
+  "note": "Change caused the failure, normal before; revert via backout plan. DR plan overkill; waiting leaves mail held."
+ },
+ {
+  "id": "i1-3-b51cf78e.7",
+  "answer": "C",
+  "confident": true,
+  "ranking": "C > A > D > B",
+  "note": "Update applies only after the program is closed and reopened = application restart. Runner-up A downtime, but the marked lines are about the application needing a restart; D is a service, not a user program."
+ },
+ {
+  "id": "i1-3-ad3cfe62.5",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > D > A > C",
+  "note": "Systems that rely on the database are its dependencies. Runner-up D downtime (they will be down) but the ask is WHY they are listed. Tell: 'unable to work until the database is back'."
+ }
+]

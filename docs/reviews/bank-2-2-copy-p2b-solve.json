@@ -1,0 +1,23 @@
+[
+ {
+  "id": "i2-2-9587385b.8",
+  "answer": "B",
+  "confident": true,
+  "ranking": "B > A > C > D",
+  "note": "Targeted email to a top executive (managing partner) only = whaling, the more precise form of spear phishing. Tell: 'Only the managing partner' + 'MOST precisely'."
+ },
+ {
+  "id": "i2-2-127e20b6.4",
+  "answer": "A",
+  "confident": true,
+  "ranking": "A > B > D > C",
+  "note": "Site the target group routinely visits was compromised = watering hole. B describes the infection method, not the choice of site. Tell: 'how the attackers chose where'."
+ },
+ {
+  "id": "i2-2-3508513c.8",
+  "answer": "A",
+  "confident": true,
+  "ranking": "A > D > C > B",
+  "note": "Mistyped address reaching an unregistered look-alike domain = typosquatting. Runner-up D (logo used), but the ask is how they reached it. Tell: 'given how the customers reached the page'."
+ }
+]
