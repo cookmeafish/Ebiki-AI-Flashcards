@@ -263,3 +263,35 @@ P1 and the abdomen are the biggest step: no longer a cute bee. The P2 lunge is c
 - The neck arc over the skull may read as a handle.
 - The P2 palps may read as tusks.
 - The overall value is still below the kitsune (unchanged this round).
+
+## Round 9 (2026-12-07): new artist, the coordinator's four points
+
+Drawn by hand in the parts (`80-head.part` for points 1 to 3; `10-wings.part`, `20-body.part`, `25-root.part`, `50-collar.part` for point 4), re-assembled. P1 untouched. Backups in `.scratch/apex-deathmoth/v2art/round9/`: start.svg, parts-start, pat-start, parts, pat, svg, owner-view panel, colour/grey/blur beside the kitsune, a 2x crop of the P3 head and a 4x crop of the P2 head, check logs, smooth runs.
+
+| # | Point | What changed | What the owner-view panel shows |
+|---|---|---|---|
+| 1 | P2 palps read as tusks or whiskers, the round mouth as a goofy "ahh" | The long pale palps are gone. In their place two SHORT dark palps (#3a281b), hooked like fangs, hard against the corners of the mouth, with a thin lit outer edge and a pale tip; they still twitch (same speed as before). The round O is replaced by a jagged dark gape, wider than the snout and 1.2x the old mouth, with a torn zigzag rim, short bone-dark teeth (#b89c72, not white) on both lips and a deep red angular throat. The pale upper lip is gone and the snout underside is a step darker so it no longer reads as a lip. The face is foreshortened more (0.8 to 0.7 high) so the head reads tipped back. The proboscis is darker (it read as a tongue) and leaves from the bottom of the gape. The shriek rings are dimmer. Same face as P1 (same wedge, eyes, frons, crown). | A fanged dark maw under the P1 face, readable in colour, greyscale and blurred. Weaker: "thrown back" reads as a squashed face more than a head snapped back; the body does not rise with it. |
+| 2 | P3 neck arc read as a bucket handle | The arch is deleted. The neck is now a thick furred stalk: it leaves the right collar lobe beside the skull's crown (a collar tuft laps over its root), runs DOWN and out at a slant, fatter in its middle where it sags, ragged fur on both edges, the fur under it hanging down. Its highest point is its root; it never rises over the skull. The swing pivot moved to the root (82, 44). | No handle. A furred band running from beside the crown down to the head. At panel size it is short (the head covers its lower half) and could still be read as a furred limb rather than a neck. |
+| 3 | P3 dead head a rounded grey mass | The P1 face, hanging nearly upright off the stalk end (tilt -15 degrees instead of +35), crown toward the neck, snout down, scale 1.1. A step lighter than the wings (wedge #a8957c, frons #e4d4b8, fur tufts lifted), a thicker outline (1.9) to separate it from the hindwing. Eyes are the P1 kidney shapes in a dull dark grey with a milky film, no pupils, the hatch and sheen faint. The palps hang slack and slightly parted. Antennae flopped behind it, the proboscis with the last green bead straight down off the snout. | It reads as the moth's face: wedge, two kidney eyes, frons, snout. In greyscale it is a face, not a ball. Weak: at a glance the grey eyes can still read a little like goggles. |
+| 4 | Overall value darker than the kitsune | Every wing and body fill lifted one step (11% toward white for mid values, 5% for darks, highlights untouched; the violet and gold wing eyes untouched). Rim lights on the lit (left) side made stronger: wing leading edges, thorax shoulder and flank, abdomen left edge (brighter, wider, near full opacity). | Brighter and warmer in every phase; the P2 and P3 wings now read as light tan. Still clearly darker than the kitsune (her white fur and gold corona are a different value scheme); the P1 head was not lifted, as P1 was to be kept. |
+
+Kept: the P3 skull with its open fanged jaw, the P2 wing eyes, the P1 drinking pose and book, every `lg-deathmoth-*` wrapper and phase layer, SMIL rules (only animateTransform; no new animation, every edited one keeps keyTimes matching values and ending at 1).
+
+### Checks (live file, no EBIKI_URL, agent server on 3001)
+- check-art (deathmoth): 0 failures, 0 warnings.
+- check-joints: 0 failures; deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold (KO_VERBOSE): 0 failures; full arena 19.8% of the held boss lost, compact arena 49.9% (limit 55%; the compact figure is the closest to its limit).
+- check-moment-clip ran in 1 s with deathmoth named: it walks only the live roster, so this draft's moment frames were NOT checked by it. check-art's own clip check passed.
+- Silhouettes, full, deathmoth vs kitsune: P1-P2 0.450 / 0.671, P2-P3 0.540 / 0.863, P1-P3 0.493 / 0.699. PASS.
+- Silhouettes, body only: P1-P2 0.446 / 0.626, P2-P3 0.541 / 0.591, P1-P3 0.481 / 0.700. PASS (P1-P3 under 0.700).
+- vitest art + raidDrafts: 153 passed.
+- smooth-owner, 4x CPU throttle, dsf 1 and 2, baked and unbaked: median 16.7 ms, 0 late, 0 dropped frames, 0 parts with held frames in all four runs.
+
+### Honest weak list
+- P2 "head thrown back" is carried by foreshortening only; the shoulders do not rise. The shriek reads from the gape and fangs, not from the pose.
+- P3 neck is short on screen; the head hides its lower half. It reads as a furred stalk, but nothing proves at a glance that it is a neck rather than a limb.
+- P3 dead head eyes can still read faintly as goggles at panel size.
+- Overall value still below the kitsune.
+- The idle was measured (breath, smooth runs), not watched live in the arena this round.
+- No independent review of round 9 yet.
