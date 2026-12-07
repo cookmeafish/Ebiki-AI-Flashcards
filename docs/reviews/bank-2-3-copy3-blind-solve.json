@@ -1,0 +1,8 @@
+[
+{"id":"i2-3-703cc06a.2","answer":"C","confident":true,"note":"Length field trusted and copied into a fixed 48-byte buffer without bounds check. A and B are authentication/integrity, D is XSS: off-topic decoys. Tell: stem leads straight to the bounds check."},
+{"id":"i2-3-5fd5cff8.4","answer":"B","confident":true,"note":"Race condition / TOCTOU: the gap between check and use. A is the check itself (not the flaw), C is the exploit action not the weakness, D off-topic."},
+{"id":"i2-3-974dbcd5.9","answer":"C","confident":true,"note":"'--' comments out the rest of the query including AND published = 1. The quote (D) closes the string, enabling injection, but is not what disables the published check; ask wording 'stops the published check from running' pins C."},
+{"id":"i2-3-9e632540.3","answer":"A","confident":true,"note":"SBOM lists component libraries so new library flaws can be matched at once. C (installed programs) and D (suppliers) are near decoys but not component-level; B off-topic. Tell: stem paraphrases SBOM purpose."},
+{"id":"i2-3-7e2a523e.6","answer":"D","confident":true,"note":"App from a third-party store, not the official one, with install permission granted to that store: side loading. Not rooted rules out A; B and C unsupported. Tell: artifact rules out every decoy."},
+{"id":"i2-3-602a2706.2","answer":"A","confident":true,"note":"An iOS app reaching system files normally hidden by the sandbox implies jailbreaking. Side loading (D) is the near decoy but installing from outside the store does not by itself break the sandbox; B, C do not fit."}
+]
