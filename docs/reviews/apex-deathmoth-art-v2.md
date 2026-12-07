@@ -228,3 +228,38 @@ P2 is now the same character screaming, and P3's dead head is the P1 face. Both 
 - Overall value is below the kitsune.
 - The P2 mouth could be bigger and the head tilted further back.
 - P2 and P3 forewings still lack the wavy band.
+
+## Round 8 (2026-12-07): review v3's 11-point list
+
+Drawn by hand in the parts. Backups in `.scratch/apex-deathmoth/v2art/round8/`: parts-start, pat-start, parts, pat, svg, fx, panel, colour/grey/blur beside the kitsune, check logs, smooth runs, and `live/` frames of the asset view's live arena.
+
+| # | Point | What changed | Verdict |
+|---|---|---|---|
+| 1 | P3 skull in the head's place, no neck root | Skull lowered 9 units, so its crown sits at about y 43. The P3 abdomen and the fur frame under the jaw moved down with it, giving a furred waist. A furred collar on the thorax at the root (60, 36) sits over the crown, with furred shoulder lobes either side of it. The thorax now shows round the crown. The old strap along the skull's right edge is gone. The dead head hangs from the root: a thick furred neck rises from the collar, bends right over the right wing root, then runs down outside the skull to the head beside the cheek. | Construction fixed: there is a neck root above the skull. Risk: at panel size the top of the neck arc reads a little like a handle over the skull. |
+| 2 | P1/P2 head a cute round bug | New face in one source (`pat/face.txt`), used for P1, P2 and the dead head. A wedge narrowing to the palps. Kidney eyes that form the head's upper sides, with facet hatch and a dull sheen. Small black pseudopupils ringed in ember, no catchlights. A narrow frons with a pale parting. Two narrow furred palps closed like a snout. Seven separate crown tufts in three values, each a different size and lean. Longer fringes on the antennae. | P1 reads as a watching predator, not a toy. |
+| 3 | Gold-banded abdomen says bee | New abdomen (`pat/abdomen2.txt`) in all three phases: umber and grey-brown segment plates, hand-drawn tufts at every join with a different rhythm each time, and light tips on a few. No yellow anywhere. | Fixed. |
+| 4 | P2 head not snapped back | The new face, tilted 13 degrees and foreshortened 0.8. The pale underside of the snout shows. The palps are long blades flared up and out past the eyes, up to eye level. The open mouth sits below the face. | Better. Risk: the long pale palps can read as tusks or whiskers. The body under it does not rise. |
+| 5 | P2 centre tangle, no clear lunge | Right foreleg redrawn as one lunge straight out from the shoulder in front of the wing: thick furred femur, a knee, a spined tibia, a tarsus swelling toward the viewer, and two big sickle claws hooking down past the frame edge. A subtle animated thrust. Sheet A is shortened to end on the chest with a ragged hem. The torn flutter end and the hand-like tip are gone. | Clear at panel size: one arm reaching at you. |
+| 6 | Dead head a grey ball or goggles | It is the new face with dull colours: dark dull eyes with a faint film, no pseudopupils, frons lighter. Scaled 1.18, up from 1.05. It hangs tilted beside the skull's cheek. | Partly fixed. At panel size it is still a rounded mass with the frons stripe. The face reads at 4x zoom more than at panel size. |
+| 7 | P1 casing like shoulder pads | Sheet A redrawn as a broad diagonal band from the left shoulder down to the right hip under the book, with a ragged hem. Sheet B is a second band with the same lean, lower round the waist, its torn end hanging. The right-shoulder pad is gone. | Reads as a diagonal sheet, with no X. |
+| 8 | Stamped fur, a mask-like skull | The thorax and the patagia edge are redrawn as irregular tufts instead of the repeated scallop. Head and abdomen are covered by points 2 and 3. Skull: a ring of short facet ticks and a dotted facet line round each socket, fur tufts parting at the cheekbones, and mandible plates under the fangs. | Done. The cheek fur and mandible plates are partly hidden by the legs. |
+| 9 | P3 wings flatter | Measured, not changed: the P3 forewing tips are already at y 24 to 28, inside the 14 to 30 asked for. P3's top (level wings) already differs from P2's V. | Not changed. |
+| 10 | P3 left sheet a grey slab | Ragged torn hem, a strip hanging loose from it, a hole torn through the silk, and fold shading. | Done. |
+| 11 | Watch the idle live | Captured the asset view's live arena in P1, P2 and P3 (clicking Next phase), 6 frames 0.3 s apart (`round8/live/`). Every phase animates in its figure area. Nothing broken, jumping or cut at the compact size. | Looked at frames, not continuous playback. The arena shows the untranslated keys `lg_ability_bookworm` and `lg_hud_bookworm`: the draft's i18n, outside this brief. |
+
+### Checks (live file, no EBIKI_URL)
+- check-art (deathmoth): 0 failures, 0 warnings. Two clip fails along the way were fixed: the P2 head top (lowered the head a little) and the dead head's swing past the right edge (head moved left 2 units, swing reduced).
+- check-joints: 0 failures, deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold: 0 failures.
+- Silhouettes, full, deathmoth vs kitsune: P1-P2 0.451 / 0.671, P2-P3 0.560 / 0.863, P1-P3 0.472 / 0.699. PASS.
+- Silhouettes, body only, deathmoth vs kitsune: P1-P2 0.447 / 0.626, P2-P3 0.561 / 0.591, P1-P3 0.460 / 0.700. PASS. P1-P3 is under 0.700 as required.
+- vitest art + raidDrafts: 153 passed.
+- smooth-owner, 4x CPU throttle: median 16.7 ms and 0 dropped frames in all four runs. Late frames 1 / 1 / 0 / 1, no held parts.
+
+### Honest verdict
+P1 and the abdomen are the biggest step: no longer a cute bee. The P2 lunge is clear and P3 now has a real neck root. Still weak:
+- The dead head at panel size: rounded, the face only clear when zoomed.
+- The neck arc over the skull may read as a handle.
+- The P2 palps may read as tusks.
+- The overall value is still below the kitsune (unchanged this round).
