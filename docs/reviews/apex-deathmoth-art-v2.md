@@ -1,0 +1,129 @@
+# Death's-Head Moth (draft apex): art v2, artist's report
+
+Drawn by hand from `docs/reviews/apex-deathmoth-concept-v2.md` (2026-12-07). Nothing is committed.
+
+## Files
+- Live drawing: `public/assets/legends/raids/deathmoth.svg`. It is built from hand-written parts in
+  `.scratch/apex-deathmoth/v2art/parts/`, joined by `assemble.sh`, which only concatenates text.
+- Fx: `src/features/legends/fx/deathmoth.jsx`. The 'eat' effect is a placeholder; the knockout hold is real.
+- Backups:
+  - the start: `.scratch/apex-deathmoth/v2art/start.svg`;
+  - rounds: `round1/`, `round2/`, `round3/` (svg plus fx).
+- Renders, all in `.scratch/apex-deathmoth/v2art/`:
+  - owner-view panels: `round2/panel.png`, `round3/panel.png`;
+  - kitsune panel: `round2/kitsune.png`;
+  - greyscale and greyscale-blur, each beside the kitsune: `round3/grey.png`, `round3/blur.png`.
+- Silhouettes: `.scratch/silhouettes/deathmoth/silhouettes[-nobg].png`.
+- Knockout look: `kocheck.mjs` takes a shot of the real arena.
+
+## Rounds
+1. **First assembly.**
+   - Problem: in P3, a fur root and the neck crossed over the skull crown and read as a band or hat.
+   - Fix: the root moved behind the right temple, and the neck now leaves from there.
+   - The dead head was turned 28 degrees so it hangs limp to the right; before, it sat upright.
+2. **Skull and silhouette.**
+   - The skull was scaled 1.06 from its jaw, so the crown fills the dark thorax dome. The dome had framed it like headwear.
+   - The P3 hindwings were turned down and out from their roots, because the body-only P2-P3 pair failed at 0.671.
+   - The knockout wings were reduced from 20 to 9 degrees: at 20 they clipped the top edge in P2 (check-art CUT FAIL).
+3. **Casing and head.**
+   - The P3 split sheets now start at cheekbone height, not at the skull's temples. Before, they hugged the crown like a hood edge.
+   - The knockout head tilt was removed: check-joints reported the head leaving the body by 11.9 units at 22 degrees and 3.8 at 7 degrees.
+
+## Sheet items: what the render shows (`round3/panel.png`, `round3/grey.png`, the 4x crops)
+- **One neck root (60,36):**
+  - P1 and P2: the head sits on a short furred neck over the collar.
+  - P3: the neck leaves from behind the skull's right temple (about 72,44), not exactly from (60,36). This is a deliberate change so it never crosses the skull.
+- **P1 (drinks the book):**
+  - low delta of sepia forewings, with the bite notch on the left and a burnt edge on the right;
+  - head upright, with kidney compound eyes and amber-ringed pseudopupils looking at the player;
+  - the proboscis runs down into the open book, with green beads climbing it;
+  - the top script line fades as it is drunk;
+  - the left claw is on the page and the right claw (foreR1) on the right edge.
+  - The skull is hidden: the grey casing covers the chest.
+- **P2 (shrieks):**
+  - forewings flung up into a V, tips at about (-12,-12) and (132,-12);
+  - oxblood hindwings with the two eyes open, the left one higher;
+  - the head is raised, with the frons underside, an open dark mouth, palps flared up beside it like fangs, and pupils wide;
+  - the casing strains along a taut seam with radiating creases, and a torn end flutters;
+  - the left leg clutches the shut book; the right leg lunges, its claw crossing the right edge.
+  - The skull is hidden.
+- **P3 (the reveal):**
+  - the casing has split and its two sheets peel aside;
+  - the chest is an insect skull: chitin plates, sutures, heavy brow plates, black sockets with blue pinpoints, nasal slits, cheekbones, mandible plates, and uneven fangs with a talking jaw;
+  - the head that drank and shrieked hangs dead off the right shoulder: eyes without pupils, slack palps, trailing antennae, and the last green bead still in the hanging proboscis;
+  - the book falls shut at low left; the right claw tears the right sheet.
+  - The dead head looks like the same head: the same outline, frons and eyes, darker.
+- **Banned words:** grep over the svg and fx finds 0.
+- **Structure:**
+  - lg-p1, lg-p2 inside lg-p12, lg-p3; the lg-in entrance (wings); the tinted part var(--lg-tint, #4dff96).
+  - Every lg-deathmoth-* wrapper from the start file is present, including foreR1, jaw and tufts. casing is added.
+  - SMIL is only animateTransform and animateMotion.
+
+## Checks (on the live file, EBIKI_URL unset, dev server 3001, Playwright's bundled Chromium)
+| Command | Last line |
+|---|---|
+| `EBIKI_ONLY=raids/deathmoth node dev/legends-gallery/check-art.mjs` | `0 failure(s), 0 warning(s)` |
+| `EBIKI_ONLY=raids/deathmoth node dev/legends-gallery/check-joints.mjs` | `0 joint failure(s), 16 boss(es) warned, 3 not checked (no head wrapper)` (it checks every boss; deathmoth is not in the warned list) |
+| `EBIKI_ONLY=raids/deathmoth node dev/legends-gallery/check-idle-breath.mjs` | `0 idle breath failure(s)` |
+| `KO_VERBOSE=1 EBIKI_ONLY=raids/deathmoth node dev/legends-gallery/check-ko-hold.mjs deathmoth` | `0 ko hold failure(s), 12 s` (full arena 17.1% lost; compact 46.0% lost) |
+| `node dev/legends-gallery/silhouettes.mjs deathmoth` | `PASS (every pair within the kitsune's)`: P1-P2 0.473, P2-P3 0.598, P1-P3 0.543 |
+| same with `--hide=.lg-deathmoth-book,.lg-deathmoth-dust,.lg-deathmoth-tufts` | `PASS (every pair within the kitsune's + 0.05, P1-P3 + 0)`: P1-P2 0.473, P2-P3 0.605, P1-P3 0.530 |
+| `npx vitest run src/features/legends/art.test.js src/features/legends/raidDrafts.test.js` | `Tests 153 passed (153)` |
+| `smooth-owner.mjs deathmoth` at 1 and 2, bake and nobake | 185 to 194 frames presented, 0 dropped, 0 parts with held frames, 0 slowBig. The proboscis bead's 29 px step is its loop wrapping while scaled to 0, so it is invisible. |
+
+Dev server note: its `import.meta.glob` for `abilities/index.js` and `fx/index.js` was stale, so the new files were not seen. I touched both files (no content change) before the final checks. Every check above ran after that.
+
+## Checkmarks, judged as the owner would
+1. **Phase feel: PASS.** Each phase is a different moment and holds in greyscale: drinks, shrieks with the eyes opening, cracks open as a skull with the head dead.
+2. **Interesting: PASS, leaning weak.** P2's eyes opening and P3's skull with the dead head are real "what is that" moments. P2's head, though, is raised rather than clearly snapped back 25 to 30 degrees.
+3. **Clarity: PASS.** One figure in every phase, and P3 (the skull) is the clearest read when blurred. P3 is smaller in the frame than P2.
+4. **Better than the chosen version and equal to the kitsune: FAIL (my judgement).**
+   - It is cleaner and more coherent than the start file.
+   - Beside the kitsune it fills less of the frame, has lower value contrast, and fewer small decisions per area.
+5. **Threat: weak PASS.** P2 (V wings, lunging claw) and P3 (skull) read as threats. P1 reads calm and stately rather than dangerous, which fits the concept but is the least threatening.
+6. **Same character, different silhouettes: PASS** on every number. Body-only P2-P3 (0.605) passes only with the tool's 0.05 margin; it is above the kitsune's raw 0.591.
+7. **Nothing broken or stray: PASS** at 4x: no floating parts, and the dead head is joined by its neck.
+8. **Smooth motion: PASS:** no idle drift, check-idle-breath is clean, and the owner-view measurement is clean.
+
+## Weak list (honest)
+- **Clothing read:** in P1 and P2, the grey casing under a pale fur collar can read as a grey garment with a fur collar. That is the riskiest read against the "never headwear or clothing" intent. No hood is visible.
+- **P2 head:** it is raised, not foreshortened back. The long brown throat reads like a pillar.
+- **Size:** the figure is smaller in frame than the kitsune, and P3 is narrower than P2. Its impact comes from the skull, not from scale.
+- **Knockout:** the compact arena loses 46% (the check allows 55%, the sheet's budget is 30%), because the body and casing column runs to y 123. There is no knockout cinematic yet; the hold only lifts the wings, tips the skull and shuts the jaw.
+- **Missing pieces:**
+  - The 'eat' effect is a placeholder.
+  - The i18n keys `lg_fx_eat` and the bookworm floater do not exist yet, so abilityfx.test will fail until they are added. That was out of scope.
+  - There is no impact/bosses style for deathmoth.
+- **Not looked at:** the round 3 owner panel looked identical to round 2 at panel size; it may have been served from the snapshot cache. The round 3 casing change was checked in my own 4x renders instead.
+
+## Round 4 (after the coordinator's NOT-done look)
+
+All of it was drawn by hand in `.scratch/apex-deathmoth/v2art/parts/`. The backup is `.scratch/apex-deathmoth/v2art/round4/`, which holds the svg, the fx, the parts, `panel.png`, `grey.png`, `blur.png`, `grey-final.png`, `color-final.png` and `smooth/*.json`.
+
+| # | Item | Done | Verdict |
+|---|---|---|---|
+| 1 | Insect body, no garment, no collar ring | The thorax is now a furred moth thorax: three fur values, combed tufts, tegulae. A segmented hawkmoth abdomen sits behind it: black rings over ochre side patches, a blue-grey dorsal stripe with segment ticks, fur at each segment edge. The silk is only strands: loose bundles binding the thorax in P1, taut lines in P2 with one snapped and whipping, torn bundles hanging off both shoulders in P3. The slab is gone. The collar is now two separate patagia fur lobes. | PASS. It reads as a moth, not a person in a bag (panel + greyscale). |
+| 2 | Head: dark glossy compound eyes, palps, menace | The P1 eyes are big dark domes. They have facet hatch, a sky glint, and a black pseudopupil with a faint amber halo that drifts toward the player. The frons is a narrow strip of dark fur, the brow tufts slant down to the middle, and the palps are furred. | PARTIAL. It is insect and watching, but at panel size the head is small and dark: the menace reads only up close. |
+| 3 | Wing patterning, fill the frame | Every wing has mottle blobs in four values, a pale wavy band, a black wavy band, and ochre and black hindwing margins. The base values went up one step so they hold in greyscale. The whole figure is scaled 1.05 about (60,62). 1.08 cut the knockout wings at the clip edge, so the knockout wing spread dropped from 9 to 4 degrees and foreR1 from 14 to 9. | PARTIAL. The wings are patterned now, not cardboard, but they are still flatter than real hawkmoth wings. The frame fill is still below the kitsune's: she fills it with tails and aura, the moth is a narrower shape. |
+| 4 | P2 shriek | The head is thrown back and twisted: the underside and throat fur show, the mouth is open with a red gullet, and the palps fling out sideways like fangs and shake. The proboscis uncoils out of the mouth, with pulsing sound arcs. The lunging claw is redrawn larger and foreshortened, with four hooks toward the viewer (x stays at or under 137.6 inside the clip). The wing eyes are kept. | PASS on the action. The head is still small compared with the wings. |
+| 5 | P3 insect skull, dead head, no slab | The skull is faceted chitin plates: a crown plate, temple and cheek plates, the far side a value darker, sutures. It has heavy slanted brow plates, deep slanted sockets with a facet rim and one pulsing blue point each, a keel and breathing slits, and mouthparts made of a lip plate and two hooked mandibles that work. There are no teeth. The dead head is the P1 head itself at 0.95 scale: same eyes, frons, crown and slack palps, lit one value below the skull, with filmed eyes and no pupils. The abdomen now fills the area under the skull. | PASS on the drawing. The dead head reads as a grey moth head, but at panel size its link to the P1 head is weaker than up close. |
+| 6 | Contrast, P3 clearest | The wing and thorax base values went up one step. In greyscale the P3 skull is the clearest element of the three phases. | PARTIAL. Beside the kitsune the moth is still darker overall: she is white figures on dark, the moth is mid-brown on dark. The P3 hindwings almost vanish in greyscale. |
+
+**Checks** (on the live file, no EBIKI_URL set):
+- check-art: 0 failures, 0 warnings. A P1 silk strand ended past the thorax, so I shortened it.
+- check-joints: 0 failures, and the deathmoth is not among the warned bosses.
+- check-idle-breath: 0.
+- check-ko-hold: 0.
+- Silhouettes, full: P1-P2 0.447, P2-P3 0.574, P1-P3 0.514. PASS against the kitsune's 0.671 / 0.863 / 0.699.
+- Silhouettes, body only: 0.446 / 0.579 / 0.501. PASS.
+- vitest (art + raidDrafts): 153 passed.
+- smooth-owner at 1x and 2x, baked and unbaked, 4x throttle: median 16.7 ms, 0 dropped.
+
+**Still weak, honestly:**
+- The P1 head is too small and too dark to carry the menace at panel size.
+- The overall value is darker and muddier than the kitsune.
+- The P3 hindwings are lost in greyscale.
+- The frame fill is below the kitsune's.
+- This is not yet "better than the kitsune". A further round should enlarge the head about 1.2x on its root, lighten the P3 hindwings, and add rim light along the wing and thorax edges.
+
+**i18n**: the fx floater uses `lg_fx_eat`. The locale files are outside this task's files, so I did not add the key. It is still needed in all four locales.
