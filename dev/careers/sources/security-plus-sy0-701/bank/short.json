@@ -1,4 +1,8 @@
 {
+  "i2-2-3daafe07": "Identifying the wired vector from a device on a live port is asked by .2 and its sign by .7; a hidden device found on a network port by its logs retold the chapter's wired scenario.",
+  "i2-3-703cc06a": "Identifying an overflow is asked by .6 and its signs by .7; a crash record with the input's own bytes in the return address retold the chapter's login service scenario and printed the verdict.",
+  "i2-3-5aa8abf4": "Identifying XSS is asked by .2 and output encoding as the fix by .6; a test string coming back as markup retold the chapter's worked example.",
+  "i2-3-75b00eaa": "Naming weak algorithms and keys as cryptographic is asked by .2; the cryptographic versus misconfiguration contrast retold the chapter's audit scenario in every version.",
   "i1-4-415b3a42": "Record encryption against a valid login that can query is asked by .5, and the pairing of database encryption for copied files with record encryption for queries retold the chapter's two-threat scenario.",
   "i1-4-9c84aaa9": "The HSM against a TPM for one laptop's own disk key is asked by .1 and .3; a rewrite of it retold the chapter's TPM scenario and its wording.",
   "i1-4-84899d00": "A hardware chip as the root of trust is asked by .1, .5 and .9; a boot chip scene beside .2 repeated the identify-the-root decision.",
@@ -35,7 +39,7 @@
   "i2-1-cc44e0ba": "Further scenes repeat the no-demand, no-cause, no-grudge decision.",
   "i2-1-065ea13c": "More scenes would need hacktivists in wartime or pre-positioning, both contested.",
   "i2-3-5fd5cff8": "Every time-of-check fact in the card and chapter is tested once; a tenth question would repeat the check versus use decision.",
-  "i2-3-e5f1bb9c": "The card holds only the definition and the atomic or locking fix, and the fixes are tested on the race condition and time-of-check cards; more would give the answer away in the stem.",
+  "i2-3-e5f1bb9c": "The card holds only the definition and the atomic or locking fix, and the fixes are tested on the race condition and time-of-check cards; more would give the answer away in the stem. A use acting on a check made stale in between is asked by .0, .2, .4 and .6; a gate log version gave it away through its timestamps.",
   "i2-3-e7fa81f3": "Each legacy fact is tested once; legacy is also a wrong option on the hardware and EOL cards (61f4ddd4.4, 820fe2b5.9), and the segment-it decision is asked twice in 2.2 under unsupported systems.",
   "i2-3-d7ef2ed9": "The overview facts are tested once; more would repeat the VM escape and resource reuse identifications their own cards ask.",
   "i2-3-751d05b0": "Every VM escape fact in the card and chapter (definition, defenses, setting-error start, separate hosts, step order, a log reading) is tested once.",
