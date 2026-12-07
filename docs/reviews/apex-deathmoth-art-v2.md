@@ -127,3 +127,50 @@ All of it was drawn by hand in `.scratch/apex-deathmoth/v2art/parts/`. The backu
 - This is not yet "better than the kitsune". A further round should enlarge the head about 1.2x on its root, lighten the P3 hindwings, and add rim light along the wing and thorax edges.
 
 **i18n**: the fx floater uses `lg_fx_eat`. The locale files are outside this task's files, so I did not add the key. It is still needed in all four locales.
+
+## Round 5: working through the independent review's fix list (docs/reviews/apex-deathmoth-review-v2.md)
+
+Everything was drawn by hand in `.scratch/apex-deathmoth/v2art/parts/`. The backup is `.scratch/apex-deathmoth/v2art/round5/`, which holds:
+- the live svg, the fx and the parts;
+- `pat/`;
+- `panel.png` (the owner-view Phase drawings panel);
+- `color.png`, `grey.png` and `blur.png` (the moth over the kitsune);
+- `smooth/*.json`.
+
+I kept the silhouettes, the P2 wing eyes, the book with its drop cap, the green bead, and the head-on-top / skull-in-chest construction.
+
+| # | Fix-list item | What was drawn | Verdict on the render |
+|---|---|---|---|
+| 1 | Kill the bee | The striped abdomen and the blue-grey centre plate are gone in every phase. The abdomen is now a tapered umber body, `#3a2a1f`, with sepia fur. Ochre side patches sit half under ragged fur that overhangs each segment edge, so there are no ruled bands. A soft sepia sheen runs down the back. It is posed per phase: P1 tucked, P2 curled forward and foreshortened (rotate -7, squashed), P3 hanging lower. | PASS. In `panel.png` it reads as a furred moth body. The ochre peeks out at the sides as hawkmoth patches. |
+| 2 | Silk, not sticks | Every grey rod is gone. In P1 and P2 two broad, irregular, translucent sheets lie diagonally across the chest only: `#5f5a66` / `#57525f`, folds `#8d8794`, shade `#3e3a45`, ragged hems with fine threads. In P2 the same sheets carry radiating strain creases, a taut stitched seam and one fluttering torn end. | PARTIAL. They now read as cloth or silk, but because the two sheets cross they still form a broad grey X at panel size. |
+| 3 | P3 split for real | Behind the skull, thorax fur now frames the cheekbones and closes under the open jaw, so the skull sits IN the chest. Two torn sheets hang from the shoulders, peeling outward and sagging, with lit zig-zag torn edges and loose threads. They replace the dangling strings. | PASS. |
+| 4 | P3 skull menacing | The jaw is open. There are seven uneven upper fangs (one broken to a stub, one missing) and four lower fangs on a lower lip plate. Two hooked mandibles work at the sides. There is a blue glow deep in the throat and no smile line. The sockets are angular, deep and slope in and down to the middle, with facet hatching round the rims and small blue pinpoints set low. The cranium is cut into sharp sutured plates on a crest. | PASS. It is the most menacing thing in the set, and it holds blurred. |
+| 5 | P2 threat display | The tongue and the white tusks are gone. The head is rotated -18 and shows a pale ridged underside of the frons over a dark mouth gap. The dark furred palps flare round the mouth like hooked fangs and shake. The kidney eyes are narrowed, with wide ember-ringed pupils. The proboscis shoots out straight with one kink and quivers, and sound rings come off the mouth. | PARTIAL. It is no longer cute, and the open mouth and flared palps read. The "snapped back" angle reads more as a tilt than a throw, and the head is still small beside the V of wings. |
+| 6 | P3 dead head = P1 head | It is built from the P1 head itself: the same kidney eyes and facets, frons stripe, brow tufts, crown and palps. The values are dulled one step, there are no pupils, and a pale film covers the eyes. It hangs at 122 degrees from a neck stretched out from behind the skull's right temple, swings slowly, and its antennae trail down. The proboscis hangs straight behind it with the green bead. | PARTIAL. Up close it is clearly the P1 head lolled over (`round5` crop). At panel size it is a busy mid-brown knot beside the wing tip, and the proboscis is mostly hidden behind it. |
+| 7 | P1 head without goggles | The eye masks are gone. The compound eyes are kidney shapes in the head's own outline: brown, with facet hatch and a warm rim band on the inner edge. The pseudopupils are slit-shaped with a thin ember ring. The frons stripe is lighter, the palps are furred with no white tips, and the head is scaled 1.12. | PASS. In `blur.png` the P1 face is the brightest spot, above the book. |
+| 8 | P1 drinking | The page values are one step down. The top right-page line is faded almost away, the lines nearest the tube are darkened, and two green ink trails with droplets run from the letters to the tube tip. The fading-line animation is kept. | PASS. |
+| 9 | P2 lunge leg | The ball is replaced by a real segmented foreleg. The femur leaves the shoulder; the tibia is thick and hairy with three cream sickle spines; three tarsal segments swell toward the viewer; two open sickle claws pass the frame edge (x up to 136). | PARTIAL. It reads as a leg with claws, but at panel size it is a thin dark line over the right wing, not a big foreshortened lunge. |
+| 10 | P3 book and stray shape | The grey shell shape (a page fan) is removed, and the book lies shut low left under the left foreleg's claw. The right foreleg now reaches up and hooks its claws into the right sheet's torn edge, dragging silk threads out. | PASS on the book. PARTIAL on the tearing claw: it is crowded by the dead head. |
+| 11 | Wings | The ruled ledger lines are removed from every forewing in every phase. Each forewing now has dark marbled veining, a pale stigma spot ringed in black, and scattered scale dashes in three values, on top of the earlier mottle, wavy bands and bite and burn edges. The right wings carry them mirrored. | PARTIAL. There are no ledger lines left and the marbling shows, but the wings still look flatter and less rich than real hawkmoth wings. |
+| 12 | Motion | See the checks below. `check-idle-breath` does cover the draft: it loads `RAID_ART`, which includes the drafts. I proved it by serving a copy with a planted whole-figure bob through `BREATH_SVG_DIR`, and it FAILED on deathmoth in all 3 phases; the real file passes. | PASS on the measured checks. I did not watch the real asset view frame by frame myself beyond smooth-owner. |
+
+**Checks** (on the live file, no EBIKI_URL set):
+
+| Check | Result |
+|---|---|
+| check-art | 0 failures, 0 warnings |
+| check-joints | 0 failures; deathmoth is not among the warned bosses |
+| check-idle-breath | 0 failures |
+| check-ko-hold | 0 failures |
+| Silhouettes, full | P1-P2 0.445, P2-P3 0.588, P1-P3 0.478. PASS (kitsune 0.671 / 0.863 / 0.699) |
+| Silhouettes, body only | 0.441 / 0.590 / 0.466. PASS. P2-P3 has the smallest margin: the limit is 0.641 |
+| vitest (art + raidDrafts) | 153 passed |
+| smooth-owner, 1x and 2x, baked and unbaked, 4x throttle | median 16.7 ms, p95 16.7 ms, 0 dropped |
+
+**Beside the kitsune** (`color.png`, `grey.png`, `blur.png`): the moth is still clearly darker and lower in contrast. She is light figures on dark; the moth is mid-brown on dark. Only the P3 skull matches her clarity.
+
+**Honest overall verdict for round 5:** much nearer the brief than round 4. The bee read is gone, and so are the straps, the cute grin and the friendly skull. It is still NOT kitsune level. What is left:
+- the low overall value;
+- the small P2 head and thin lunge leg;
+- the busy dead head at panel size;
+- the crossing sheets still forming an X.
