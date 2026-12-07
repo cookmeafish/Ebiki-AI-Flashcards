@@ -174,3 +174,31 @@ I kept the silhouettes, the P2 wing eyes, the book with its drop cap, the green 
 - the small P2 head and thin lunge leg;
 - the busy dead head at panel size;
 - the crossing sheets still forming an X.
+
+## Round 6 (2026-12-07): the coordinator's six points
+
+All drawn by hand in the parts; backups in `.scratch/apex-deathmoth/v2art/round6/` (parts-start, parts, pat, svg, fx, panel, colour/grey/blur beside the kitsune, check logs, smooth runs).
+
+| # | Point | What changed | Verdict |
+|---|---|---|---|
+| 1 | P2 head small, reads as a mask or a dog's muzzle | P2 head redrawn and scaled 1.3x on its root (60,12), tipped back: we look up at the furred underside with a central ridge, crown fur bristling behind it. The pale frons and muzzle are gone. A big black mouth gap with a pale lip and a dark red throat. Palps flared outward 22 degrees round the mouth as pale-edged fangs. Eyes are hard narrowed ember crescents (stroke 1.6) under brows dragged down. Antennae thrown back further. Shriek rings moved outside the head. | Better: a big dark hole in the face, readable when blurred. Still weak: at panel size the head can read as a hollow helmet or bucket rather than a screaming insect face. The jaw underside is not strongly lit. |
+| 2 | Value: darker and lower contrast than the kitsune | Wing fills lifted two steps (forewing #8a633e to #bb8f62, hindwing #932a37 to #a8323f, P3 wings to match). Thorax #523a28 to #76563c; abdomen base #3a2a1f to #544030. Rim light on the wing leading edges (#f3d8a8, pink on the hindwings) and on the lit shoulder and flank. P1 face lifted: frons #c4a27a, parting #f4e2be, brighter eye rims. | Partial. In greyscale and blur the figure is still clearly darker than the kitsune in every phase. Brightest focal: P3 skull is clear; P2 is the mouth contrast; P1's face is only a small light patch. |
+| 3 | Wings are flat boards | The ruled ledger lines on the P3 forewings are removed. Every phase gets soft lighter scale patches near the leading edge and a darker patch toward the base. The P1 forewing gets a dark wavy band with a pale scale band outside it. Bite notch kept. | Better form, with a hawk-moth band on P1. P2 and P3 do not have the wavy band. |
+| 4 | The silk sheets make an X | Sheet B redrawn higher and shorter: it now runs across the upper right shoulder and ends in a torn, draping tail at about (87–93, 55–64), instead of crossing to the centre. Folds and hem threads redrawn to match. | The X is broken in P1 and P2. |
+| 5 | P2 lunge leg too thin | A furred underlayer about 6 units wide with standing hair under the femur and tibia. The tarsus and claws are scaled 1.22x about the claw tip, so they swell toward the viewer. | Thicker and reads as reaching out. The scale is held about the tip so the knockout still fits the clip. |
+| 6 | P3 dead head reads as a separate blob | The head now hangs upright with its face to the viewer (rotate 28, scale 1.1): frons, dull hatched eyes and palps are visible. A thicker, lighter neck with a lit top edge and a fur collar at the join. Antennae trail down. | Face and neck read in a zoom. At panel size the neck reads partly as a horn off the skull. |
+
+Kept from round 5, as asked: the P3 skull with the open fanged jaw.
+
+### Checks (live file, no EBIKI_URL)
+- check-art (deathmoth): 0 failures, 0 warnings. One knockout cut appeared (the enlarged tarsus) and was fixed by scaling about the claw tip. One overdraw warning (the pale wing band) was fixed by shortening the stroke. The full all-boss run did not finish inside the time limit and was not used.
+- check-joints: 0 failures; deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold: 0 failures.
+- Silhouettes, full, deathmoth vs kitsune: P1-P2 0.448 / 0.671, P2-P3 0.550 / 0.863, P1-P3 0.485 / 0.699. PASS.
+- Silhouettes, body only, deathmoth vs kitsune: P1-P2 0.444 / 0.626, P2-P3 0.551 / 0.591, P1-P3 0.474 / 0.700. PASS. P2-P3 is closest to its limit.
+- vitest art + raidDrafts: 153 passed.
+- smooth-owner, 4x CPU throttle: median 16.7 ms and 0 dropped frames in every run (1x and 2x, baked and unbaked). Late frames: 0 / 1 / 0 / 4. No held parts.
+
+### Honest verdict
+Real progress on points 4 and 5, and on 1 and 6 when zoomed in. Point 2 is the weakest: beside the kitsune the moth is still darker and lower in contrast, and P1 has no strong bright focal. The P2 shriek needs another look at panel size, because the head can read as a hollow helmet. Not ready for the owner without another value pass.
