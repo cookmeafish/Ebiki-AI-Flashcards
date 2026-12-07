@@ -120,3 +120,23 @@ defining evidence in a new scene is WEAK, not a fail. Tells are judged by the
 Sources (p4): [Tuya support](https://support.tuya.com/en/help/_detail/K9hw4enjqq1jx),
 [Leviton sensor placement](https://leviton.com/support/resources/product-support/timers-and-sensors/sensor-light-switches/what-installation-and-placement-considerations-should-be-made-for-sensors),
 [GE Interlogix AP950PI instructions](https://www.homecontrols.com/blogs/product-manuals-documentation/ge-interlogix-ap950pi-pir-detector-installation-instructions).
+
+## Round 2 (after the blind solve of the 13 fixes)
+
+The blind solve (docs/reviews/bank-1-2-copy2-blind-solve.json) got all 13 fixed questions right but flagged
+four as retellings of the chapter. Fix module: `rv12/fix2-1-2.mjs` (2 rewrites, 2 drops); drop reasons merged into
+the card's one short.json reason: `rv12/short-add2.json`. Proof on a fresh copy of the current repo source:
+2358 questions, no problems. Preview rebuilt from the repo source: 2360 questions, no problems.
+
+| id | verdict | change |
+|---|---|---|
+| i1-2-0b9395bf.3 | rewritten | The brewery scene kept the chapter's beat (one gateway, free reach past it). New decision: a trainer shows four gateway placements and the learner picks the one that leaves the largest implicit trust zone. No intrusion, no "fix it" step. Needed for C22 (the card's second level-1 scenario), so not dropped. |
+| i1-2-92e8e207.6 | rewritten | Plywood wall beside a busy lobby retold the infrared and ultrasonic Scenarios. New decision (still Select TWO): whole-floor coverage in a seed bank drying room where fans blow unheated air all night and the walls are steel lined. Infrared and microwave fit; ultrasonic fails on strong drafts (course text); mat and door contact cover one point. A first draft about motion straight toward a stair unit was rejected: it reused b1e0e898.6's decision. |
+| i1-2-36635eb8.2 | dropped | Recording an intruder moving between fake machines is the chapter's honeynet Scenario in other words. The decision is asked by .1 (what a honeynet shows that a honeypot cannot) and .7; .3 and .4 keep C22. New short.json reason for the card. |
+| i1-2-cd158454.7 | dropped | The key restated the chapter's installer example and comparison fix ("range reduced"), and the only textbook alternative (swap for PIR) could not be added without a second right answer. Through-wall sensing is asked by .6 and .9; .2 and .4 keep C22. The card's existing reason was rewritten to stop citing .7 and to name this drop. |
+| i1-2-16c4c6d2.8 | kept (judge only) | The four alerts follow the comparison table's four rows, but each in a new scene; that is the card's defining evidence used freshly, WEAK by the r9 line, not a retelling. |
+| i1-2-b241c9e1.8 | kept (judge only) | The record rules out the credential and the threat feed, but reading the record IS the skill of an artifact question, and the network option stays plausible until the host line is read. WEAK, no change. |
+
+p4 for the rewrites: every fact is in the course text (d1.md: PIR senses body heat and is affected by heat sources;
+microwave does not pass metal; ultrasonic "Strong drafts can disturb motion detectors"; implicit trust zone = what is
+past one enforcement point, kept small). No outside fact added.
