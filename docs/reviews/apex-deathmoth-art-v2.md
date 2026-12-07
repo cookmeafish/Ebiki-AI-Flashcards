@@ -331,3 +331,45 @@ Kept: P1's pose, book and drinking action; the P3 skull and its open fanged jaw;
 - Overall value is still darker than the kitsune.
 - The idle was measured, not watched live in the arena, this round.
 - No independent review of round 10 yet.
+
+## Round 11 (2026-12-07): review v5's fix list
+
+Drawn by hand in the parts (`70-legs.part`, `10-wings.part`, `20-body.part`, `25-root.part`, `50-collar.part`, `60-book.part`, `80-head.part`), re-assembled. Backups in `.scratch/apex-deathmoth/v2art/round11/`: start.svg, parts-start, pat-start, parts, pat, svg, the owner-view panel, colour/grey/blur beside the kitsune, phase crops, zooms of the P2 head and the P3 right side, check logs and smooth runs.
+
+| # | Point | What changed | What the owner-view panel shows |
+|---|---|---|---|
+| 1 | P3 right foreleg a flat stick into the dead head | Redrawn as femur, tibia and tarsus, each tapering and overlapping at the joint, rooted in the cheek fur under the right cheekbone, climbing between the skull and the dead head. Sickle spines on the inner edge like the P1 legs. Two pale sickle claws hooked in the torn edge of the right casing sheet with silk strands dragged out. The dead head (with its antennae, proboscis and bead) moved 3 units right so the knee keeps a gap; it never touches the head. | A spined, jointed leg with a claw in the silk. Thin at panel size: it reads as a leg in the 4x crop, as a dark segmented line at panel size. |
+| 2 | P3 forewings short stubs that read as ears | The forewings were re-fitted by hand (an affine per wing on the drawn wing) into a long, flat, nearly level pinned spread: tips at about x -16 and 136, leading edges at y 30 to 45, the root tucked behind the skull's upper edge so no flat end shows. Veins, scale marks and the oxblood edge are the wing's own. | A winged skull with a level spread across the middle; no points above the crown, in colour and blurred greyscale. |
+| 3 | P3 fur cap on the crown, neck arcing over it | The three collar lumps and the shoulder lobes are gone, and the P1/P2 thorax is now P1/P2 only (in P3 the split chest IS the skull), so nothing sits on the crown. A ragged fur parting frames the temples and cheeks below the crown line (25-root, under the casing). The neck is new: short, furred, leaving the skull's right temple and dropping to the dead head, lit fur along its top, dark hanging fur below, swaying with the head (same loop, same pivot). | A bare skull crown. The neck reads as one short furred piece from the right temple to the dead head. |
+| 4 | P2 head upright | The whole head (face, pale underside, gape, fang palps, antennae) tilts 27 degrees back and to the side about the neck, with the pale underside showing. | The head is cocked back and screaming. |
+| 5 | P3 book a flat block | The P3 book is now the P2 book's drawing (red cover, gilt panel, inset, corner fittings, cream page edges, dark spine), turned onto its side and a value darker, plus scuffs, a rubbed corner and a spine crack. | The same book as P1 and P2, held shut by the left claw. |
+| 6 | P2 lunge claw ends inside | The last tarsal segment and its claws are drawn 1.15x larger and turned down 12 degrees, so the claws cross the frame edge into the headroom. Larger failed check-art in the knockout pose (the leg swings out), so 1.15 is the most that fits. | The claws reach past the frame edge, toward the panel edge. |
+
+Checks on the live file (agent server on 3001):
+- check-art: 0 failures, 0 warnings.
+- check-joints: 0 failures, deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold: 0 failures. Full arena 19.9% lost, compact 49.3% (limit 55%).
+- Silhouettes, full: P1-P2 0.422, P2-P3 0.516, P1-P3 0.452. Body-only: 0.418, 0.517, 0.443 (kitsune 0.626 / 0.591 / 0.700). PASS.
+- vitest (art + raidDrafts): 153 passed.
+- smooth-owner, 4x CPU throttle, dsf 1 and 2, baked and unbaked: median 16.7 ms, 0 late, 0 dropped, 0 parts with held frames in all four runs.
+
+Still weak:
+- The P3 right leg is thin and dark at panel size; it is clearly a leg only from close up.
+- The P2 head tilt is in the picture plane, so it reads as a cocked head more than a head thrown backward.
+- The P3 neck leaves the skull's upper right edge, so at a glance it can still read as a tail or handle.
+- The P3 forewings are a re-fit of the old drawing, so their veins and marks are stretched a little.
+- check-moment-clip does not cover drafts; the fight frames were not checked for cuts.
+
+## Coordinator's checkmarks on round 11 (owner-view panel, 2026-12-07)
+Judged on a fresh owner-view render of the asset view's Phase drawings panel (scratch panel11.png).
+- 0 Every phase interesting: PASS. P1 drinks the book watching you; P2 shrieks, wing markings are eyes; P3 the chest is a fanged skull, the head hangs dead.
+- 1 Phase feel: PASS. Three verbs, three silhouettes; P2 head reads cocked more than thrown back (weak).
+- 2 Interesting, not soft: PASS. Nothing cute left; the P3 reveal is the WTF.
+- 3 Clarity: PASS. One figure per phase; P3 skull the brightest mass. Weak: P3 can read as a winged-skull badge.
+- 4 Detailed and beautiful: PASS, narrowly. Wings and the P3 book plainer than the kitsune's finish; overall value still darker than hers.
+- 5 Threat: PASS. P2 fangs and lunge, P3 open jaw.
+- 6 Same character: PASS. Same wedge head alive in P1/P2, dead in P3; silhouettes well under the kitsune's.
+- 7 Nothing broken: PASS on the panel. P3 right leg thin at panel size.
+- 8 Motion: PASS on measurement (idle-breath, smooth-owner, joints, ko-hold). Fight-moment clip not yet checked (no fx/impact files; check-moment-clip skips drafts).
+Verdict: shown to the owner as a DRAFT. Still open: fight content (impact style, fx, texts), the fight-step checks, and the value lift.
