@@ -295,3 +295,39 @@ Kept: the P3 skull with its open fanged jaw, the P2 wing eyes, the P1 drinking p
 - Overall value still below the kitsune.
 - The idle was measured (breath, smooth runs), not watched live in the arena this round.
 - No independent review of round 9 yet.
+
+## Round 10 (2026-12-07): review v4's fix list
+
+Drawn by hand in the parts (`80-head.part`, `70-legs.part`, `10-wings.part`, `30-skull.part`), re-assembled. Backups in `.scratch/apex-deathmoth/v2art/round10/`: start.svg, parts-start, pat-start, parts, pat, svg, the owner-view panel, colour/grey/blur beside the kitsune, panel crops of each phase head (p1crop, p2crop, p3crop), a skull zoom (sk.png), check logs and smooth runs.
+
+| # | Point | What changed | What the owner-view panel shows |
+|---|---|---|---|
+| 1 | P2 antennae float like eyebrows | Rebuilt inside the head group, rooted in the crown tufts at P1's roots, scaled back to their own length and swept back with the head. | Attached to the head at panel size and in the 4x crop. The left one leaves nearly level because of the head tilt, so the pair is lopsided. |
+| 2 | Shriek under the face, a mouth in the neck | The P2 head was rebuilt as one unit. The P1 face is foreshortened (0.62 high) and tilted, with a pale U-shaped underside plate under it (keel, fur marks, shadowed far side): the head seen from below. The jagged gape sits INSIDE that plate, its top against the snout. The palps are short dark fangs growing from the plate on both sides of the gape and hooking in under it. The red gem is gone (the throat is near black). The proboscis is dropped in P2 to clear the centre. | One head, screaming with its own mouth: face, pale underside, fanged gape. The "thrown back" read comes from the visible underside; an in-plane tilt of 9 degrees adds lean. |
+| 3 | P2 foreleg grows out of the maw | The femur now starts at (80, 55) from a dark furred coxa at the shoulder, under a lip of collar fur. The swing pivot moved with it. | The leg starts at the shoulder, right of and below the fang tip, clearly apart from the mouth. The gap is small (a few units). |
+| 4 | P2 hindwing eyes read as smiling faces | The gold arc under each eye is removed. Each hindwing is redrawn as a lobed moth hindwing: an angled apex and a scalloped outer margin. The ochre and black margin bands follow the scallops and are broken by the veins. The colour is oxblood (#7a2b34, shadow #4a161d). The dark socket now blinks WITH the eyeball, so a blink leaves only a thin gilt line. The P3 hindwings got the same oxblood. | No smile: lobed oxblood wings with a lidded eye. Weak: the margin band still runs as a broad U below each eye. |
+| 5 | P3 dead head upright and frontal, too bright, no antennae, neck reads as a casing strip | The head hangs three-quarter (narrowed 0.8, skewed) and tilted 40 degrees off the neck end, crown to the root and snout to the floor. It is one value under the skull's shadow side (wedge #7e6c56, frons #b6a382, eyes #3e352e). Two hooked antennae trail from the crown behind the head and down past its far side. The neck starts at the collar root (68, 41), runs over the right shoulder, then hangs down outside the temple to the crown. It is drawn as fur (ragged outline, short flicks in two values, fur hanging from its underside), with no long stripes. | The skull is the only light mass at the top. The head reads as a dead moth head hanging on its side, the neck as a fur mantle over the shoulder. Weak: at panel size the hanging head is a darker, busier shape and its face reads less instantly than the round 9 upright one. |
+| 6 | P3 wing tips read as ears or horns | Each P3 forewing is rotated 10 degrees down about its root and scaled 0.92, so the tips sit at about y 35 instead of 24. | Level wings, a pinned look; the top corners are clear. Weak: the forewing tips are still pointed, so a viewer may still see ears. |
+| 7 | Skull and face finish | The thick slanting brow bars are removed. Each socket now sits in a raised chitin rim with a band of fine facet cross-hatch, plus a thin light edge on its top. The stitch-like tick rings and the dotted line round the sockets are gone. P1/P2/dead eyes: the coarse 3x3 window grid became a finer facet hatch (12 lines per eye, thinner). P1 pseudopupils narrowed into slits fixed on the player. | Insect chitin rather than an angry Halloween brow, and still menacing (the angular sockets are kept). The finer eye facets read as texture, not a window. |
+
+Kept: P1's pose, book and drinking action; the P3 skull and its open fanged jaw; the P2 wing eyes (violet slit, gilt lid); every `lg-deathmoth-*` wrapper and phase layer. All motion is animateTransform, with keyTimes matching values and ending at 1. No new loops were added; the antenna, fang and leg loops moved with their parts.
+
+### Checks (live file, no EBIKI_URL, agent server on 3001)
+- check-art (deathmoth): 0 failures, 0 warnings.
+- check-joints: 0 failures; deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold (KO_VERBOSE): 0 failures. Full arena 19.5% of the held boss lost, compact arena 49.4% (limit 55%).
+- Silhouettes, full, deathmoth vs kitsune: P1-P2 0.451 / 0.671, P2-P3 0.508 / 0.863, P1-P3 0.481 / 0.699. PASS.
+- Silhouettes, body only: P1-P2 0.447 / 0.626, P2-P3 0.509 / 0.591, P1-P3 0.469 / 0.700. PASS.
+- vitest art + raidDrafts: 153 passed.
+- smooth-owner, 4x CPU throttle, dsf 1 and 2, baked and unbaked: median 16.7 ms, 0 late, 0 dropped, 0 parts with held frames in all four runs.
+- Not run: check-moment-clip (it skips drafts, see round 9).
+
+### Honest weak list
+- The P3 dead head in three-quarter reads less instantly as a face at panel size than the round 9 upright one did; it now reads as "a hanging head" first.
+- The P2 hindwing margin band still makes a broad U under each eye.
+- The P2 antennae are lopsided (left nearly level).
+- The P3 forewing tips are pointed and may still suggest ears to some viewers.
+- Overall value is still darker than the kitsune.
+- The idle was measured, not watched live in the arena, this round.
+- No independent review of round 10 yet.
