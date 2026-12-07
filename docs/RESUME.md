@@ -212,6 +212,10 @@ Next step: run both walks again from the start.
   rewrite (`miss`); short cards need a recorded reason.
 - The copy rule: never copy, paraphrase or reconstruct any practice question, course text or outline wording; the
   build refuses long overlaps with the outline and bans third-party names.
+- From 2026-12-07 the LOCAL AI (submit_local_task) does most of the testable work; Claude writes the failing tests,
+  reviews and approves every result, and coaches a failed task by resubmitting with the mistake named. Never ask the
+  owner before submitting or approving (he was upset at being asked). Judgment work (bank reviews, blind solves, art
+  judging) stays with Claude helpers.
 - At most 3 helper agents at a time. Agents never touch port 3000 (the owner's app) and use port 3001.
 - Browser automation only with Playwright's bundled Chromium, muted; never the installed Chrome or Edge.
 - Git: no AI attribution anywhere; never push `master`; push `app-expansion` only with the owner's OK.
