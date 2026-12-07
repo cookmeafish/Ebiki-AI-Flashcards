@@ -1,4 +1,7 @@
 {
+  "i1-4-415b3a42": "Record encryption against a valid login that can query is asked by .5, and the pairing of database encryption for copied files with record encryption for queries retold the chapter's two-threat scenario.",
+  "i1-4-9c84aaa9": "The HSM against a TPM for one laptop's own disk key is asked by .1 and .3; a rewrite of it retold the chapter's TPM scenario and its wording.",
+  "i1-4-84899d00": "A hardware chip as the root of trust is asked by .1, .5 and .9; a boot chip scene beside .2 repeated the identify-the-root decision.",
   "i1-2-36635eb8": "What a honeynet shows that a single honeypot cannot (an intruder moving between systems) is asked by .1, and .7 identifies one; a fake network built to record movement retold the chapter's honeynet scenario.",
   "i1-2-0b9395bf": "Shrinking the zone with an enforcement point near each resource is asked by .1 and .9, .3 compares zone sizes and .8 reads which systems still share a zone; an intruder reaching every server behind one gateway, fixed in line with Zero Trust, retold the chapter's implicit trust zone scenario.",
   "i1-2-b241c9e1": "The device weighed along with the account is asked by .5 and .8; a same-account, two-device comparison retold the chapter's subject and system scenario and named the only difference in its stem.",
@@ -14,7 +17,7 @@
   "i1-3-73536b57": "The owner versus stakeholder contrast is asked by .0 and .3 and on the stakeholders card; a person both accountable and affected retold the chapter's ownership scenario.",
   "i1-3-734d6e30": "Naming a legacy program as the implication is asked by .2; every other legacy fact is tested once, and a further old-program-breaks-after-an-upgrade scene retold the chapter's example.",
   "i1-3-a44608df": "A skipped diagram update after a stale drawing misled someone is asked by .3; the diagram versus version control contrast is tested from the other side on the version control card (.4).",
-  "i1-4-95a8f79d": "Every data masking fact in the card and its chapter section is already tested once by the other nine questions.",
+  "i1-4-95a8f79d": "Every data masking fact in the card and its chapter section is already tested once by the other questions; a partial display with storage unchanged and tokenization beside it is asked by .7, and a version of it retold the chapter's call center scenario.",
   "i1-4-4aba3000": "Which key verifies a signature is already tested by this card and by the public key card; a tenth question would repeat it.",
   "i1-4-0222463a": "Every self-signed certificate fact in the card and its chapter section is already tested once; the artifact keeps the identification.",
   "i1-4-126fb5a6": "The remaining third-party certificate facts are each tested once by the other nine questions; a tenth would repeat one.",
