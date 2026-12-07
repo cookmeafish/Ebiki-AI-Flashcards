@@ -119,3 +119,21 @@ and common confusion of `dev/careers/out/next/knowledge/d2a.md` sections 2.1 to 
 - WEAK passes listed above; 34d297c4.3 and 127e20b6.2 are the closest to their chapter scenarios and the next to
   rewrite if a later reader disagrees.
 - Five cards lose one question each; 5aa8abf4 and 703cc06a lose their artifact question.
+
+## Round 2
+
+A blind solve of the 8 fixes ([2.1](bank-2-1-copy3-blind-solve.json), [2.2](bank-2-2-copy3-blind-solve.json),
+[2.3](bank-2-3-copy3-blind-solve.json)) passed 5 cleanly. The other 3 were fixed with the smallest change, from the repo
+files as committed in dd74e0e. Fix modules: `/tmp/claude-1000/s/787807346055/scratchpad/rv2x/fix2-2-2.mjs` (1) and
+`fix2-2-3.mjs` (2); no drops.
+
+| id | problem | change |
+|---|---|---|
+| i2-2-867735a5.2 | p1: "today" and "finish the next delivery order" read as time pressure, so urgency was a defensible third lever (solver not confident) | stem: "...says he is standing in for Dana, the pharmacy rep she has dealt with for years. He says his laptop has crashed and asks whether she would mind reading him the residents' medication list, adding that any time this week is fine." Urgency why: "He sets no deadline and says any time this week is fine." detail: "standing in for Dana, the pharmacy rep she has dealt with for years". The levers keep the course's names: they are the terms tested. |
+| i2-3-703cc06a.2 | p3 STRONG: pairing, signing and XSS were off topic, so the key was the only check about memory | options: KEY "Comparing the stated size with the space reserved"; "Comparing the stated size with the bytes actually sent" (null; "A size that matches the bytes sent can still be more than 48; only a comparison with the reserved space stops the overflow."); "Confirming the ride data holds only digits" (null; "A content check says what the bytes are, not how many; 200 valid digits still overflow a 48-byte area."); "Locking the area while a message is copied" (null; "A lock stops two copies at once, a timing problem; one message that is too big still overflows."). The key no longer alone shares "stated size" with the stem. |
+| i2-3-7e2a523e.6 | p3 STRONG: the report ruled out every decoy | artifact: "Device: TAB-0417 (warehouse scanner, company owned)", "Root check: not rooted", "Security patch level: 14 months old", "App \"QuickScan Pro\" source: a third-party store, not the official store", "Connections to the unknown server: made by QuickScan Pro"; mark lines 2 to 5. Option "Zero-day" replaced by "OS-based vulnerability" (1e85c350; "The tablet is behind on patches, but the connections come from the app installed from a third-party store, not from a flaw in the OS."). Key why: "The connections come from an app installed from a third-party store on a tablet whose OS limits are intact: side loading." The old patch level keeps an OS flaw plausible until the connection line is weighed. |
+
+Proof: a fresh copy of the repo source with both modules applied built with `--preview --allow-short --src <copy>
+--package dev/careers/out/next/security-plus-sy0-701.json`: "2349 questions ... no problems" (C10 warnings on these ids
+fall only on wrong options). The preview was then rebuilt from the repo source: no problems. Not done: no blind solve
+of these 3 changes.
