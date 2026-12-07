@@ -202,3 +202,29 @@ Kept from round 5, as asked: the P3 skull with the open fanged jaw.
 
 ### Honest verdict
 Real progress on points 4 and 5, and on 1 and 6 when zoomed in. Point 2 is the weakest: beside the kitsune the moth is still darker and lower in contrast, and P1 has no strong bright focal. The P2 shriek needs another look at panel size, because the head can read as a hollow helmet. Not ready for the owner without another value pass.
+
+## Round 7 (2026-12-07): the coordinator's three points
+
+Drawn by hand in the parts. Backups are in `.scratch/apex-deathmoth/v2art/round7/`: parts-start, parts, pat, svg, fx, panel, colour/grey/blur beside the kitsune, check logs, smooth runs.
+
+| # | Point | What changed | Verdict |
+|---|---|---|---|
+| 1 | P2 head read as a hollow bucket, helmet or hood | The round 6 P2 head is deleted. P2 now uses the P1 head itself, copied from P1: same wedge, kidney eyes with ember rims and black pseudopupils, frons and parting, crown fur, brow tufts. It is scaled 1.35 on its root, tilted back 9 degrees and foreshortened (scale y .88). The shriek sits BELOW the face: a dark open mouth with a pale lip and a red throat, both palps splayed wide as pale-edged fangs (animated), and the proboscis shot out of the mouth. Shriek rings sit beside the mouth, and the antennae are raised to clear the bigger head. | On the panel it is the same moth, mouth open below its face. The two eyes and the face's fur shape read at panel size. Weak: the tilt back is mild, and the mouth is smaller than the face, so the shriek reads more from the splayed palps than from the gape. |
+| 2 | P3 dead head floated as a ball, top right | It now hangs beside the skull's right cheek: the P1 head turned toward us, tilted 35 degrees. The eyes are the same kidney shapes, clouded milky grey (the dead read). The frons, crown and palps are the P1 ones, dulled. The neck is a sagging fur stalk from the right shoulder, bowing down beside the skull into the head, lit on its outer edge. The proboscis hangs straight down with the last green bead. The antennae trail down. The whole stalk and head swing slightly about the shoulder. | Reads as the P1 face hanging dead beside the cheek, with the stalk visible. The cloudy eyes help most. |
+| 3 | Value | Thorax lifted to #8a6848 and abdomen base to #68503a (both shared by P2 and P3). P1 face: frons #e0c294, wedge and eyes one step lighter, stronger eye highlights, brighter pseudopupil rings and catchlights. | In blur, P1's face is now a clear bright spot and P2's face is the brightest point with the dark mouth under it. Still darker overall than the kitsune in every phase. |
+
+### Checks (live file, no EBIKI_URL)
+- check-art (deathmoth): 0 failures, 0 warnings.
+- check-joints: 0 failures; deathmoth not warned.
+- check-idle-breath: 0 failures.
+- check-ko-hold: 0 failures.
+- Silhouettes, full, deathmoth vs kitsune: P1-P2 0.441 / 0.671, P2-P3 0.568 / 0.863, P1-P3 0.488 / 0.699. PASS.
+- Silhouettes, body only, deathmoth vs kitsune: P1-P2 0.437 / 0.626, P2-P3 0.570 / 0.591, P1-P3 0.476 / 0.700. PASS. P2-P3 is close to its limit.
+- vitest art + raidDrafts: 153 passed.
+- smooth-owner, 4x CPU throttle: median 16.7 ms, 0 dropped frames and 0 late frames in all four runs (1x and 2x, baked and unbaked).
+
+### Honest verdict
+P2 is now the same character screaming, and P3's dead head is the P1 face. Both were the round 6 fails. Still open:
+- Overall value is below the kitsune.
+- The P2 mouth could be bigger and the head tilted further back.
+- P2 and P3 forewings still lack the wavy band.
