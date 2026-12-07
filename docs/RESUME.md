@@ -105,17 +105,15 @@
 A fresh session on the new computer reads this first, then CLAUDE.md. Nothing below is a secret; local files that hold
 secrets or private data are named in "Linux notes", never quoted.
 
-## PAUSED 2026-12-06 (owner asked to pause; resume only when the owner says so)
-- Course-copy fix: all 269 retold-scenario questions in 1.1 to 2.4 are rewritten and committed (1.x: 707e456, 0556c3c,
-  4f02bde; 2.1 to 2.3: d81a877 + ask/tell round 2e 2eb6a48). Blind solves done and p2 stamped (9c0d163, 2b61644, a17569a).
-- NEXT: independent p1/p3/p4 reviews of the rewrites, one objective group per agent (rewrites are read whole: ask and
-  options must match the new scene): 1.1+1.3 (ids: lacks.mjs 1-1/1-3 p1; a stopped review left a PARTIAL uncommitted
-  docs/reviews/bank-1-1-1-3-copy-review.md: restart it), 1.2, 1.4, 2.1 to 2.3 (mild tell to look at: i2-3-5aa8abf4.3,
-  CSRF decoy among XSS types), then p2b for BEST/MOST rewrites, then oversight and the next ship.
-- Apex deathmoth: round 4 redraw (head and thorax by hand) is in the working tree, UNCOMMITTED (deathmoth.svg,
-  raidDrafts.js, art logs, docs/reviews/apex-deathmoth-art-r4.md). check-ko-hold FAILS (compact arena, needs a
-  [data-down] hold in fx/deathmoth.jsx). Independent review r7 was stopped before it finished: rerun it, including the
-  call between one more edit pass and a new concept. Then fight content, then commit as a draft, then the next apexes.
+## Resumed 2026-12-07 (status at the latest commit)
+- Course-copy fix DONE to oversight: every retold-scenario rewrite in 1.1 to 2.4 has had an independent p1/p3/p4 review,
+  fixes blind-solved, and every question carries p1, p2, p3, p4 (`lacks.mjs N-N` prints 0s) and every BEST/MOST p2b
+  (`.scratch/bank-2-4/lacks-p2b.mjs 1-1 ... 2-4` prints 0s). Logs: docs/reviews/bank-*-copy-review.md. 2348 questions,
+  preview builds with no problems. Apply a review with `.scratch/bank-2-4/apply-review.mjs N-N fixes.mjs [short-add.json]`.
+- NEXT for the bank: oversight's re-read and stamp (the oversight session is unreachable), then the ship.
+- Apex deathmoth: concept v2 committed (docs/reviews/apex-deathmoth-concept-v2.md, decoy head); an artist draws it.
+  Ability bookworm + tests committed; local AI tickets T1207-061024-3bf6 (texts, TRIGGERS) and T1207-061131-199c (sim
+  skips + profile) wait for the GPU (ComfyUI mode). Then fight content, independent review, commit as a draft.
 
 ## Where things stand
 - Branch `app-expansion` (never commit to `master`; push only `app-expansion`, and only with the owner's OK).
