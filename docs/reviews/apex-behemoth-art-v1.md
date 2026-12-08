@@ -74,3 +74,25 @@ locally to render the asset view and taken out again), so no fight content exist
   kitsune's detail.
 - **The right shoulder foreshadow** (spear and arrow) sits above the shoulder in P1 and low on the flank in P2: it does
   not stay in one place.
+
+## Round 2 (2026-12-08)
+
+Brief: P3 read as an upright multi-armed figure (must not happen); P1 read as a cute grumpy toy; value order; own weak list; depth.
+
+What changed:
+- **P3 redrawn as a quadruped rearing like a war horse**, three-quarter view: the barrel runs left to right, tilted up at the front; two hind legs planted wide at the back, the far foreleg stamping (dust ring), the near foreleg raised and bent with its sole turned to the viewer: a champion's shield, hide grown over its rim in tongues, toenails round the rim. The four spears now root along the SPINE and shoulders (ridges of muscle and hide folds under each root) and rise up and backward in two uneven pairs; none point sideways. The girth runs diagonally round the barrel with the saffron cloth hanging straight down under the belly (no belt or skirt read). Coat is matted on the rump and belly as shaped clumps (lit crowns, dark undersides), shed off the back where the spears rose.
+- **P3 value order**: the eyes are the brightest thing (near white, hot iris, red veins, deep lids slanted down to the inner corners); the cobra hood is one step darker green; the shield toenails stepped down to a dull bone. The collar is a ruff behind the head, no longer two flaps beside the cheeks.
+- **P1**: scaled 1.15 from the ground (bigger in the box), the head lowered under the shoulder hump (charging), shoulders widened, longer tusk reach, matted coat locks on the shoulders, menacing eyes (sneer creases rising to the outer corners, red rims, small pupils; the tired bags removed), more scars (tusk chip, trunk-root scar), ear folds and rim light. The sand mound "base plate" is gone (every phase now has only a soft shadow on the ground); the pawing foot throws sand spray.
+- **Foreshadow**: P1 now uses P2's exact spear and arrow, placed at the same screen position.
+
+Checks (agent server 3001, behemoth added to RAID_DRAFTS locally and reverted):
+- Panel (asset view, Phase drawings): `.scratch/behemoth/r2/panel.png`; greyscale `grey.png`, blurred `blur.png`, zooms `z3face.png`, `z3shield.png`, `p1.png`, `p3.png` in the same folder. All looked at.
+- Silhouettes full: P1-P2 0.643, P2-P3 0.646, P1-P3 0.669 (kitsune 0.671 / 0.863 / 0.699): PASS. Body only: 0.612 / 0.590 / 0.632 (limits 0.676 / 0.641 / 0.700): PASS.
+- check-art: 0 failures, 0 warnings (one clip failure on the P1 sand spray fixed by a smaller spray peak). check-idle-breath: 0 failures. art.test.js: 153/153 with the draft listed, 151/151 after the revert.
+
+Still weak:
+- P3 is a little smaller in the box than P1 and P2 (the rearing barrel is wide, so the figure shrinks to fit); it may not read as the most impactful phase yet.
+- P3's three legs on the ground (two hind, one stamping) sit in a row under the barrel; the rear reads more as "front up" than a full war-horse rear.
+- The cobra scales on the P3 trunk read a little like leaves at 4x.
+- P1 is still a frontal block; "lower" comes from the lowered head, not a changed body pose.
+- The hide tongues over the shield rim can read as fingers gripping it at panel size.
