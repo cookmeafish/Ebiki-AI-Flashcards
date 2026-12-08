@@ -228,6 +228,12 @@ function scenarios(motif, K) {
       // K = a skipped question ("I don't know"): the first one of a phase is eaten; a plain miss never is.
       eat: { fire: ['C', 'K'], near: ['C', 'M'] },
     }
+    case 'finalcurtain': return {
+      // a 30 bar: the first phase line is 10 damage away. Five clean answers cross it (2+2+3+2+2); a choice on the
+      // first answer (1) still crosses on the fifth answer for a curtain call; two choices pay nothing.
+      ovation: { fire: rep(5, 'C'), near: ['H', 'C', 'C', 'C', 'C'], opts: { total: 30 } },
+      curtaincall: { fire: ['H', 'C', 'C', 'C', 'C'], near: ['H', 'H', 'C', 'C', 'C', 'C'], opts: { total: 30 } },
+    }
     default: return {}
   }
 }

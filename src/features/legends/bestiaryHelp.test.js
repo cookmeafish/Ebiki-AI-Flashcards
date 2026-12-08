@@ -74,7 +74,7 @@ describe('the bestiary on screen', () => {
     expect(bestiaryHelpText({ t: en, tab: 'legends', motif: 'ice', map: null })).toMatch(/No area/)
   })
   it('families, Ebi drafts and a test fight', () => {
-    expect(bestiaryHelpText({ t: en, tab: 'families' })).toMatch(/- The Theater: The Grand Marionettist <- The Infernal Impresario; The Infernal Impresario <- stage \+ carnival/)
+    expect(bestiaryHelpText({ t: en, tab: 'families' })).toMatch(/- The Theater: The Final Curtain <- The Grand Marionettist; The Grand Marionettist <- The Infernal Impresario; The Infernal Impresario <- stage \+ carnival/)
     expect(bestiaryHelpText({ t: en, tab: 'ebi', ebiPick: 'Sleek' })).toMatch(/Showing: Sleek/)
     const fight = bestiaryHelpText({ t: en, tab: 'raids', motif: 'hydra', testFight: 'lich' })
     expect(fight).toMatch(/TEST FIGHT against raid boss #12 The Lich Sovereign/)

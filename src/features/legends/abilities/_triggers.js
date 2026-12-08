@@ -141,6 +141,10 @@ export const TRIGGERS = {
   deathmoth: {
     eat: { vars: (K) => ({ n: K.heal }) },
   },
+  finalcurtain: {
+    ovation: { vars: (K) => ({ n: K.ovation, m: K.minAnswers }) },
+    curtaincall: { vars: (K) => ({ n: K.call, m: K.minAnswers }) },
+  },
   sugarqueen: {
     cube: { vars: none },
     rush: { vars: (K) => ({ n: K.jar, r: K.rush }) },

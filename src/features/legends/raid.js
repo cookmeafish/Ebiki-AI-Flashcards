@@ -303,7 +303,7 @@ export function raidStep(before, q, info, { ability = '', need, lives, dayHp, da
   const verdict = info.verdict
   const inserted = q._inserted || (q._lastStand ? 'lastStand' : '')
   const useArmed = armed && mod?.decision && !q._attack && !inserted ? armed : null
-  const hit = { verdict, ...(info.skipped ? { skipped: true } : {}), mode: info.mode === 'choice' || info.aided ? 'choice' : 'typed', attack: !!q._attack, inserted, lastStand: inserted === 'lastStand', key: q._cardId, ...(useArmed ? { armed: useArmed } : {}) }
+  const hit = { verdict, ...(info.skipped ? { skipped: true } : {}), mode: info.mode === 'choice' || info.aided ? 'choice' : 'typed', attack: !!q._attack, inserted, lastStand: inserted === 'lastStand', key: q._cardId, ...(info.aided ? { aided: true } : {}), ...(useArmed ? { armed: useArmed } : {}) }
   const R = rulesOf(before)
   const P = powersOf(before)
   const bar = { total: dayHp, before: dayBefore, phases: R.phases }

@@ -18,7 +18,7 @@ export const FAMILY_TREES = [
   { id: 'foxfire', top: 'kitsune', links: { kitsune: ['sakura'] } },
   { id: 'candyLand', top: 'sugarqueen', links: { sugarqueen: ['sweets'] } },
   { id: 'sewers', top: 'ratking', links: { ratking: ['sewer'] } },
-  { id: 'theater', top: 'puppeteer', links: { puppeteer: ['showman'], showman: ['stage', 'carnival'] } },
+  { id: 'theater', top: 'finalcurtain', links: { finalcurtain: ['puppeteer'], puppeteer: ['showman'], showman: ['stage', 'carnival'] } },
   { id: 'heavens', top: 'ophanim', links: { ophanim: ['seraph'], seraph: ['celestial'] } },
   { id: 'deepDream', top: 'void', links: { void: ['dreamer'], dreamer: ['ocean', 'dream', 'fungal'] } },
   { id: 'livingIsle', top: 'leviathan', links: { leviathan: ['mountains', 'pirate'] } },

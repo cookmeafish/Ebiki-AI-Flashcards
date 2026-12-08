@@ -58,10 +58,13 @@ describe('boss families', () => {
 
   it('builds nested nodes top-down', () => {
     const theater = familyNode(FAMILY_TREES.find((t) => t.id === 'theater'))
-    expect(theater.motif).toBe('puppeteer')
-    expect(theater.parents.map((n) => n.motif)).toEqual(['showman'])
-    expect(theater.parents[0].parents.map((n) => n.motif)).toEqual(['stage', 'carnival'])
-    expect(theater.parents[0].parents[0].kind).toBe('bosses')
+    // the draft apex (the Final Curtain) tops the Theater above the Puppeteer
+    expect(theater.motif).toBe('finalcurtain')
+    const puppeteer = theater.parents[0]
+    expect(theater.parents.map((n) => n.motif)).toEqual(['puppeteer'])
+    expect(puppeteer.parents.map((n) => n.motif)).toEqual(['showman'])
+    expect(puppeteer.parents[0].parents.map((n) => n.motif)).toEqual(['stage', 'carnival'])
+    expect(puppeteer.parents[0].parents[0].kind).toBe('bosses')
   })
 
   it('tree ids are unique and every lg_fam text exists in all four locales', () => {

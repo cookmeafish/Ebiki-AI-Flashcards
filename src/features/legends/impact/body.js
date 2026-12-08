@@ -450,6 +450,16 @@ export const KO_FRAMES = {
     [70, 'translate(0, 4px) rotate(0deg) scale(1.01, .98)', 1, { g: 0.4, sp: 0.4 }],
     [100, 'translate(0, 4px) rotate(0deg) scale(1.01, .98)', 1, DOWN],
   ]],
+  // The Final Curtain: rocked back, it straightens in a last grand pose, then sinks into one deep, slow bow and holds
+  // it (a tilt and a small squash: no whole-figure translate past a few px, the head stays above the DEFEATED tag).
+  finalBow: ['translate(-3px, -2px) rotate(-4deg) scale(1.03)', [
+    [22, 'translate(-2px, -3px) rotate(-2deg) scale(1.03, 1.05)', 1, { b: 1.3 }],
+    [40, 'translate(0, -3px) rotate(0deg) scale(1.02, 1.06)', 1, { b: 1.5, s: 1.1 }, FALL],
+    [54, 'translate(-3px, 2px) rotate(-6deg) scale(1.02, .94)', 1, { b: 1.7, s: 1.2 }],
+    [62, 'translate(-2px, 1px) rotate(-5deg) scale(1.01, .96)', 1, { b: 1.1 }],
+    [72, 'translate(-3px, 2px) rotate(-6deg) scale(1.01, .95)', 1, { g: 0.4, o: 0.8 }],
+    [100, 'translate(-3px, 2px) rotate(-6deg) scale(1.01, .95)', 1, DOWN],
+  ]],
   // A boss with no style of its own (a newer build's boss): a plain heavy fall.
   fall: ['translateX(-8px) rotate(-6deg)', [
     [20, 'translateX(-4px) rotate(-3deg)', 1, { b: 1.4 }],

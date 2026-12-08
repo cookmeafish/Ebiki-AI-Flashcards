@@ -27,4 +27,5 @@ import ophanim from './ophanim'
 import voidBoss from './void'
 import horseman from './horseman'
 import deathmoth from './deathmoth'
-export const BOSS_DATA = { chronos, banshee, seraph, titan, vampire, gorgon, chimera, ratking, showman, reaper, leviathan, lich, cerberus, tempest, dreamer, berserker, inferno, swarmqueen, moonmaw, hydra, kaleido, puppeteer, sugarqueen, kitsune, ophanim, void: voidBoss, horseman, deathmoth }
+import finalcurtain from './finalcurtain'
+export const BOSS_DATA = { chronos, banshee, seraph, titan, vampire, gorgon, chimera, ratking, showman, reaper, leviathan, lich, cerberus, tempest, dreamer, berserker, inferno, swarmqueen, moonmaw, hydra, kaleido, puppeteer, sugarqueen, kitsune, ophanim, void: voidBoss, horseman, deathmoth, finalcurtain }
