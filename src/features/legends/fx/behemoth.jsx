@@ -98,7 +98,7 @@ ${pivots}
 /* its words stay off its face and the phase 2 hood (the tallest part, at the top centre) and the phase 3 head (top
    left): the slam's floater sits UNDER its feet, in the headroom below the box; so do the shared strike labels
    ("HEAVY BLOW!") in phases 2 and 3 (phase 1's dome of hair keeps them above, where every boss has them) */
-${B} [data-ab-floater] { bottom: auto !important; top: 99% }
+${B} [data-ab-floater] { bottom: auto !important; top: 99%; zoom: .88 } /* smaller under its feet: the fitted size ran to the card's edge */
 ${B}${P(2)} [data-strike-label], ${B}${P(3)} [data-strike-label] { bottom: auto !important; top: 99% }
 /* ...AND ITS PARTS REEL (the drawing itself): the head jars, the ears flap, the eyes squeeze shut, the trunk whips, the
    spears in its hide rattle, then it shakes its head clear */
