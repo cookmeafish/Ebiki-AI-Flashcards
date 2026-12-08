@@ -51,3 +51,21 @@ unique. The weak points are brief clipping and a few small readability issues, l
 ## Not checked
 Light theme; calm modes (focus, Still bosses, reduced motion); power casts over this boss; the check scripts
 (`check-art`, `check-joints`, `check-moment-clip`, `check-ko-hold`; the clipping above is from screenshots only).
+
+## Re-review (round 2)
+Only the six fix items were checked again, in the real arena. Images are in `.scratch/fcfightrev2/` (`k-*.png`).
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | P3 strike lurch and held pose at the left edge | PASS | The P3 wind-up now stays inside the card, and the gilt head is never cut. The held pose sits clear of the left edge in both layouts. (`k-hurt-p3.png`, `k-held.png`) |
+| 2 | "HEAVY BLOW!" label whole | PASS | The label is whole from its first frame in P1 and P3. (`k-hurtBig.png`) |
+| 3 | Knockout curtain drop | PASS | The drop now has velvet folds and a gold fringe. It hides the boss for less time, and the head ends sagging with its jaw dropped. (`k-ko.png`) |
+| 4 | Compact DEFEATED! tag off the face | PASS | The tag sits above the figure in both layouts, and the face shows. (`k-held.png`) |
+| 5 | One-number ovation floater | PASS | It now reads "-5 Standing ovation!". (`k-fx0.png`) |
+| 6 | Sharpen scraps and heart landing | PASS | Big pink velvet tassels now fly off the pelmet. The heart breaks into red shards with a gold spark. (`k-sharpen.png`, `k-hurt-p3.png`) |
+
+**Verdict: ready to show the owner as a draft.**
+
+Weak spots, not blocking:
+- In the compact held pose, the gaping jaw reaches the card's bottom edge.
+- The check scripts were not run; these verdicts come from screenshots only.
