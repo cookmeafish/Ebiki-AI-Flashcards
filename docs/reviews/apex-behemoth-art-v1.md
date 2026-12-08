@@ -211,3 +211,24 @@ Still weak:
 - The warm colour is subtle (thin strokes at partial opacity). The figure is still mostly grey beside the kitsune.
 - 623 paths, below the kitsune's 787. The total fell slightly because fewer, larger folds replaced the tally marks.
 - The P1 lean is still a skew.
+
+## Round 6 (2026-12-08): colour and light as planes, P3 upper left, shield toes, stray bars
+
+Poses, part groups, classes and animation pivots unchanged.
+
+- **Colour and light.** One ramp over every phase (`.scratch/behemoth/r6/recolor.py`): lit planes warm ochre-grey,
+  the middle a neutral warm grey, shadows a cool blue. P3's body is now filled planes (cool base, mid, warm turn,
+  warm light plane) with a filled warm bounce under the belly and chest; the skull has a warm lit plane. P1 and P2
+  get a broad warm plane on the head dome, and the coat on the lit (left) side is a warm dark brown while the right
+  stays cool (`p12planes.py`). Inner ears warm in all phases.
+- **P3 upper left.** The near tusk is shorter (0.76) and turned up 7 degrees about its root, so the raised knee is
+  clear of it. The cobra's six chevrons are three big plates.
+- **Shield sole.** Four big toe pads with one nail cap each replace the ring of six pads and six nails.
+- **Stray dark bars.** The shed strands beside the hind leg and spears are gone; the shed group now holds two short
+  filled locks hanging off the belly.
+- Checks: 616 paths; silhouettes full 0.640 / 0.557 / 0.613, body only 0.611 / 0.526 / 0.578 (PASS); check-art 0
+  failures 0 warnings; check-idle-breath 0; art.test 153 with the draft listed. Panel `.scratch/behemoth/r6/panel.png`,
+  grey and blur `grey.png`, `blur.png`, zooms `zface.png`, `zsp.png`, `c3.png`.
+- Still weak: in blur the shield's four toes still give a slightly toothed edge; P3's body light plane is the
+  biggest light area, so the face leads mainly by contrast (eye, mouth, tusk) rather than by value; P1's warm/cool coat
+  split is a hard line down the middle; the sleeves were not darkened at the root.
