@@ -111,9 +111,19 @@ secrets or private data are named in "Linux notes", never quoted.
   (`.scratch/bank-2-4/lacks-p2b.mjs 1-1 ... 2-4` prints 0s). Logs: docs/reviews/bank-*-copy-review.md. 2348 questions,
   preview builds with no problems. Apply a review with `.scratch/bank-2-4/apply-review.mjs N-N fixes.mjs [short-add.json]`.
 - NEXT for the bank: oversight's re-read and stamp (the oversight session is unreachable), then the ship.
-- Apex deathmoth: concept v2 committed (docs/reviews/apex-deathmoth-concept-v2.md, decoy head); an artist draws it.
-  Ability bookworm + tests committed; local AI tickets T1207-061024-3bf6 (texts, TRIGGERS) and T1207-061131-199c (sim
-  skips + profile) wait for the GPU (ComfyUI mode). Then fight content, independent review, commit as a draft.
+- Apex deathmoth DONE as a draft (2026-12-08, commit 5f43b49, 1.79.10): art r11 (reviews v2 to v5), lore + voice,
+  Bookworm texts, profile hp 84 / 8 hearts / heal 4, Crypt family apex, tint, fight content r1 to r3 (new shared
+  `tube` travel + `sip` impact in impact/assault.js + AssaultFx.jsx), fight review v1 + re-review PASS. All tests and
+  the five checks green. Shown to the owner (assault sheet .scratch/dmfight-r3/). Not reviewed: entrance, light theme,
+  calm modes. Waits for the owner's approval to go live (raidDrafts.js header says how).
+- NEXT apex: The Final Curtain (`finalcurtain`, concept in docs/plans/2026-12-06-apex-raid-bosses-concepts.md §9): write
+  its concept sheet first, then art rounds with independent reviews, then fight content, as for the deathmoth.
+- Local AI (rule 2026-12-08, ~/.claude/CLAUDE.md "local AI first"): test-checkable code goes to submit_local_task,
+  sized 1 to 3 files with node --test built-in tests (the worker has no node_modules, ~65k context); at most 2 Claude
+  helpers. The engine's outward-gate guard still refuses submit_local_task (fix promised in the next engine release);
+  never route around it. Drafted ticket waiting: AssetView.jsx line ~458 `<BossArena key={motif} ... name={motif}>` ->
+  `name={t(`lg_raidBoss_${motif}`)}`, test tests/local/assetview-raid-name.test.mjs (node --test, reads the file text).
+  Check every ticket after attempt 1 and every 15 min.
 
 ## Where things stand
 - Branch `app-expansion` (never commit to `master`; push only `app-expansion`, and only with the owner's OK).
