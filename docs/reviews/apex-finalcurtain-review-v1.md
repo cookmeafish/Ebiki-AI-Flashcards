@@ -47,3 +47,29 @@ rip in P3 would be the first things the owner notices. One more round.
    them; tongue curled and lashing (S-curve toward the viewer, tip lifted), not a flat slipper.
 8. **Depth everywhere:** 2 to 3 value steps per velvet pleat (shadow core, mid, rim highlight), varied pleat widths;
    gilt gets dark recess + bright edge highlights like the kitsune's gold.
+
+## Re-review (round 3)
+Same method: own panel render, greyscale, 4x crops, idle check (0 failures). Images: `.scratch/finalcurtain/review-v2/`.
+
+| Item | Result | Reason |
+|---|---|---|
+| WTF rule | PASS | P3 now clearly bursts OUT of a dark rip with torn, stitched edges; P2 a mouth. |
+| 1 Phase feel | PASS | Peek / throw open / burst out, distinct in greyscale. |
+| 2 Interesting | PASS | The rip sells "skin over a gold skeleton". |
+| 3 Clarity | PASS | One-second read each phase. |
+| 4 Detailed and beautiful vs kitsune | FAIL | Still flat fills and few value steps on velvet and gilt (fix 8 not done). |
+| 5 Threat | FAIL | P3 face is a sly smirk (same mood as P1), not "grand and terrible"; P1 eye and teeth tiny at panel size. |
+| 6 Same character, different silhouettes | PASS | Cornice, keyhole eye, teeth anchor; three distinct shapes. |
+| 7 Nothing broken or stray | FAIL (minor) | Tassel and P1 slit fixed, gloves sourced; but P2 tongue reads as a thin U fishhook, and the P3 jaw reads as a long bar with a pipe-end volute at 1x. Neck S-scroll is acceptable (a scroll, slight seahorse curl). |
+| 8 Smooth motion | PASS (not measured in throttled asset view) | Idle check passes. |
+
+Fixes 1, 2, 3, 5, 6, 7 (panels) done; fix 4 half (jaw broken but bar-shaped); fix 8 not done.
+
+**Verdict: not ready yet; one small round.** Fixes for the fails:
+1. **P3 face:** brows down and in, lid opened to show a pinched pupil, nostril flare, mouth corners pulled back to
+   bare more teeth: triumphant menace, not a smirk.
+2. **P3 jaw:** shorten it about a third, widen it toward the chin, end it in a chin (not a volute), add a few
+   missing-tooth gaps so it reads as a jaw at 1x.
+3. **P2 tongue:** thicker (about 2x), tapering to a forked or pointed tip lifted toward the viewer in one S, not a U.
+4. **P1:** eye and teeth about 1.3x so they read at panel size.
+5. **Depth (old fix 8):** 2 to 3 value steps per pleat, dark recesses and bright edges on the gilt.
