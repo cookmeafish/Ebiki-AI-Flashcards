@@ -182,6 +182,17 @@ describe('balancedOrder (letter dealing)', () => {
 })
 
 describe('toRunnerQuestion', () => {
+  // The highlighted key line of an exhibit is an answer: the screen before answering gets the lines only,
+  // the highlight travels separately for the review after the answer.
+  it('keeps the artifact mark out of what is shown before answering', () => {
+    const q = { ...potteryExample(), kind: 'artifact', artifact: { type: 'log', lines: ['kiln 1 ok', 'kiln 2 glaze crazed', 'kiln 3 ok'], mark: [1] } }
+    const r = toRunnerQuestion(q)
+    expect(r.exam.artifact).toEqual({ type: 'log', lines: ['kiln 1 ok', 'kiln 2 glaze crazed', 'kiln 3 ok'] })
+    expect(JSON.stringify(r.exam.artifact)).not.toContain('mark')
+    expect(r.exam.review.mark).toEqual([1])
+    expect(r.exam.review.detail).toBe(q.detail)
+  })
+
   it('maps to today\'s choice question in display order, why lines travelling with their option', () => {
     const q = potteryExample()
     const r = toRunnerQuestion(q, { order: [3, 0, 2, 1], front: 'Crazing' })
@@ -196,7 +207,8 @@ describe('toRunnerQuestion', () => {
     expect(r.exam.runner).toBe(1)
     expect(r.prompt).toBe(`${q.stem}\n\n${q.ask}`)
     expect(r).toMatchObject({ target: 'Crazing', itemId: q.item, qid: q.id, explanation: q.explain })
-    expect(r.exam).toMatchObject({ pick: 1, word: 'MOST', neg: false, obj: '9.2', level: 2, kind: 'scenario', by: 'bank', detail: q.detail })
+    expect(r.exam).toMatchObject({ pick: 1, word: 'MOST', neg: false, obj: '9.2', level: 2, kind: 'scenario', by: 'bank', review: { mark: [], detail: q.detail } })
+    expect('detail' in r.exam).toBe(false)
   })
   it('a definition question with no stem prompts with the ask alone; select-N lists every right index', () => {
     const q = { ...potteryExample(), stem: '', pick: 2, options: [...potteryExample().options, { t: 'Blistering', ok: true, item: null, why: 'x' }] }

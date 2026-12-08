@@ -164,6 +164,11 @@ saved checkpoint set; phone; keyboard; what can go wrong)
 - B12 A negative stem has NOT in capitals; the explanation restates what was asked.
 - B13 No artifact question in a lesson quiz unless a completed lesson showed that kind of artifact or its concept.
 - B14 An artifact is a few lines, phone-readable, and its deciding part is highlighted in the explanation.
+- B14a The highlight (the artifact's `mark` lines and the `detail`) is shown ONLY on the review after the learner
+  answers, never on the question: a highlighted key line is the answer (oversight, 2026-12-08). Enforced:
+  `toRunnerQuestion` hands the question screen `exam.artifact` = type + lines only and puts the highlight in
+  `exam.review` (`examQuestion.test.js`, "keeps the artifact mark out of what is shown before answering"). A screen
+  that renders `exam.review` before the answer is a bug.
 - B15 The first artifact question carries a one-line cue saying what it is, without the answer.
 - B16 The explanation shows after every answer, right or wrong, and names the deciding detail in quotes.
 - B17 The explanation expands every acronym from the options and stem on first mention.

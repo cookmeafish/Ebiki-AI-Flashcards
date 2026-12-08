@@ -196,9 +196,13 @@ export function toRunnerQuestion(q, { order = null, front = '', by = 'bank' } = 
     exam: {
       pick: q.pick, right, whys: opts.map((o) => o.why), optItems: opts.map((o) => o.item ?? null),
       partly: opts.map((o, i) => (o.partly ? i : -1)).filter((i) => i >= 0),
-      stem: q.stem, ask: q.ask, word: q.word, neg: q.neg, bullets: [...q.bullets], artifact: q.artifact,
-      detail: q.detail, runner: q.runner === null ? null : ord.indexOf(q.runner), edge: q.edge,
+      stem: q.stem, ask: q.ask, word: q.word, neg: q.neg, bullets: [...q.bullets],
+      // Shown BEFORE the answer: the exhibit's lines only. Its highlighted key line (mark) and the deciding
+      // detail are answers, so they live in `review`, for the screen after the learner answers (never before).
+      artifact: q.artifact ? { type: q.artifact.type, lines: [...(q.artifact.lines || [])] } : q.artifact,
+      runner: q.runner === null ? null : ord.indexOf(q.runner), edge: q.edge,
       obj: q.obj, level: q.level, kind: q.kind, by,
+      review: { mark: q.artifact ? [...(q.artifact.mark || [])] : [], detail: q.detail },
     },
   }
 }
