@@ -14,7 +14,10 @@ tell is the term's OWN words or a synonym in the stem or ask ("the weakness" for
 or in the key alone among the options (the key says "OS" or "script" and the ask's term does too). **A requirement is
 not a tell (oversight, 2026-12-08):** a requirement that excludes an option only for a reader who knows that option's
 properties ("must not depend on anything outside the car", "no access to the source code") is fair; a sentence that
-names or negates the distractor itself ("the database files stay unencrypted") is the NEGATION tell. **A definition
+names or negates the distractor itself ("the database files stay unencrypted") is the NEGATION tell. **The false-complete list (oversight, 2026-12-08):** a why or explain
+must never state a list as the whole truth ("malware comes in nine kinds", "X, Y and Z are the virus types"): write
+"kinds include ..." or "common kinds are ...", and never "only" or "not a kind of" where real exceptions exist (a public
+CA can certify an IP address; older exam versions listed competitors as actors). **A definition
 describes its own domain (oversight, 2026-12-08):** in a stemless definition question whose options are all sibling
 definitions, each in its own domain words, the key describing its term's domain (third parties for a supplier term) is
 fair, not a tell; only the term's own word or a synonym in the key alone is. NOT a tell: a stem detail only a
