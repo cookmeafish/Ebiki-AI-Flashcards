@@ -164,3 +164,59 @@ finish. No silhouette or pose change is needed except the raised foreleg.
      grown in" at panel size;
    - the silhouettes;
    - check-art and check-idle-breath.
+
+## Re-review after round 5 (2026-12-08)
+
+Judged on the CURRENT `public/assets/legends/raids/behemoth.svg`. It is byte-identical to `.scratch/behemoth/r5/behemoth.svg`
+(commit 7b3dc8b). Panels and zooms used: `.scratch/behemoth/r5/` (`panel.png`, `blur.png`, `z3face.png`, `z3leg.png`,
+`zsp.png`), set beside `.scratch/behemoth/review2/kitsune-panel.png`. The numbers (623 paths, silhouettes, check-art,
+idle breath) are from the art log; I did not rerun them.
+
+### My five changes from the last round
+| Change | Verdict | Reason |
+|---|---|---|
+| 1. The shield reads as a foot | **PASS** | It is bent at the knee and wrist, with a hide cuff and toe pads round the rim. In colour at panel size it reads as the sole of a lifted foot, not a cannon or a wheel. In blur only, the ring of nails gives it a cog or saw-blade edge. |
+| 2. The sleeves read as grown flesh | **PASS, weak** | There is no seam at the root, the folds are irregular and the torn warm edge sits on the wood: no longer drill bits. At panel size they are pale tapering lumps, so "grown in" still needs a second look. |
+| 3. The head is untangled | **PASS, weak** | The cobra hood now sits on its own patch of background, and the far eye and far tusk are tucked in. The knee still hides behind the near tusk, so the upper-left third stays the busiest part of the picture. |
+| 4. Real folds instead of tally marks | **PASS** | The creases are of different lengths and depths, each with a lit lip and a shadow, and they follow the form. |
+| 5. Warm colour and beauty | **FAIL** | The warm colour is thin strokes at partial opacity and does not register at panel size; the figure is still one grey. |
+
+### Checkmarks
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 0 | Every phase interesting | **PASS** | P1 paws the sand, P2's trunk is a cobra, P3 rears with a shield foot and spears grown from its back. |
+| 1 | Phase feel | **PASS** | Three verbs and three shapes that hold in greyscale. |
+| 2 | Interesting / WTF in P3 | **PASS, weak** | "Its foot is a shield" now lands in about one second in colour. "Spears grown from its body" is a second read. |
+| 3 | Clarity (P3 the clearest) | **FAIL** | P3 is the most impactful phase, but P2 still reads faster. In P3 the cobra, the dome, both tusks, the bent leg and the shield crowd the upper left, and in blur the shield's nail ring reads as a cog. The kitsune's P3 is her simplest phase. |
+| 4 | Detailed and beautiful (vs the kitsune) | **FAIL** | 623 paths against her 787, and further behind on beauty: one grey hue, flat light, and no area as rich as her face and hair. The finish is organised now; the colour and the light are what is missing. |
+| 5 | Threat | **PASS** | P3 is the biggest and loudest phase, with a bellowing jaw and a bloodshot eye. P1 is a heavy, pawing, scarred block, not cute. |
+| 6 | Same character, different silhouettes | **PASS** | The log has body-only 0.611 / 0.525 / 0.576, all under their limits. |
+| 7 | Nothing broken or stray | **PASS, with a note** | The anatomy connects. The two dark curved bars beside the top and bottom spears (`zsp.png`) cannot be named at 4x (motion marks? binding?). Name them or remove them. |
+| 8 | Smooth, sensible motion | **PASS on measurement only** | The log has check-art and check-idle-breath at 0 failures. Not yet seen in the throttled real asset view. |
+
+### Verdict
+**Not ready to show the owner. The poses are locked, so fight content may start.** Checkmarks 3 and 4 still fail.
+Neither needs a new pose or silhouette: what remains is colour, light and simplifying the upper left of P3. So the
+fight content (fx, impact, part wrapper groups) can be built on the current shapes now, as long as the remaining art
+work keeps every part group and its pivots. The boss does not go to the owner until 3 and 4 pass.
+
+### Remaining changes, most important first
+1. **Beauty through colour and light, not marks.**
+   - Give the hide a real second hue in filled planes: warm grey-ochre on the planes the light hits, cooler blue-grey
+     in the shadows.
+   - Add a warm bounce from the sand under the belly as a FILL, not strokes.
+   - Brighten the ivory and bronze highlights, so the tusks and the shield sole read as the jewels.
+   - Judge it at panel size beside the kitsune.
+2. **Make P3 the clearest phase.**
+   - Pull the raised knee clear of the near tusk: move the leg down and forward, or shorten the tusk's sweep.
+   - Simplify the cobra's chevron scales into one darker band.
+   - Keep one clean gap of background between the head and the shield.
+   - Recheck in blur: the order of reads should be the face, then the foot, then the spears.
+3. **The shield in blur:** use fewer, bigger toe pads (four), so the rim reads as toes, not cog teeth.
+4. **Name or remove the dark curved bars beside the spears.**
+5. **The sleeves at panel size:** darken the sleeves one step toward the body's shadow value at the root, so they read
+   as part of the body. Keep the light only on the torn edge at the top.
+6. **Recheck after the round:**
+   - a new panel in colour, greyscale and blur, beside the kitsune;
+   - the silhouettes;
+   - check-art and check-idle-breath.
