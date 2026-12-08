@@ -220,3 +220,58 @@ work keeps every part group and its pivots. The boss does not go to the owner un
    - a new panel in colour, greyscale and blur, beside the kitsune;
    - the silhouettes;
    - check-art and check-idle-breath.
+
+## Re-review after round 6 (2026-12-08)
+
+Judged on the CURRENT `public/assets/legends/raids/behemoth.svg`. It is byte-identical to `.scratch/behemoth/r6/behemoth.svg`
+(commit 3beb808). Renders used: `.scratch/behemoth/r6/` (`panel.png`, `blur.png`, `c3.png`), set beside
+`.scratch/behemoth/review2/kitsune-panel.png`. The numbers (616 paths, silhouettes, check-art) are from the art log;
+I did not rerun them.
+
+### What round 6 fixed
+- **The knee is free:** a shorter near tusk now lets the bent leg read.
+- **The cobra** has three big plates: no knot, and no leaves.
+- **The stray bars** beside the spears are gone.
+- **P2** is the best-looking phase yet: the warm inner ears, the cool shadows and the blue-grey hide sit well together.
+
+### Checkmarks
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 0 | Every phase interesting | **PASS** | Unchanged: paws, a cobra trunk, a rear with a shield foot and spears grown in. |
+| 1 | Phase feel | **PASS** | Three verbs and shapes that hold in greyscale. |
+| 2 | WTF in P3 | **PASS, weak** | The foot is now a raised, bent leg with a sole, and the spear roots are flesh mounds with raw tips. New risk: the four toe pads are big round grey balls around the disc, so at panel size they read as KNUCKLES OF A PAW GRIPPING a shield, the "held" read of round 2 coming back. In blur they still make a cog. |
+| 3 | Clarity (P3 the clearest) | **FAIL** | The face leads only by contrast. The largest light area is now the tan barrel, so the eye goes to the belly before the bellow. The navy dome reads like a cap or helmet on the head. |
+| 4 | Detailed and beautiful | **FAIL** | The coordinator's read is right: P3's body is a muddy tan-grey, a dirty hippo rather than a war mammoth. The colour made P3 LESS beautiful than round 5 while P2 got better. P1's warm/cool split runs straight down the middle like two colours sewn together, not light falling on a form. Still far from the kitsune. |
+| 5 | Threat | **PASS** | P3 is the biggest and loudest phase; P1 is heavy and scarred. |
+| 6 | Same character | **WEAK** | Silhouettes pass (log: body-only 0.611 / 0.526 / 0.578). But P3's hide is now tan where P1 and P2 are blue-grey, so the character's main colour changes in the last phase. Colour is part of the anchor. |
+| 7 | Nothing broken or stray | **PASS** | The parts connect. The toe pads are a reading problem, not a break. |
+| 8 | Motion | **PASS on measurement only** | The log has check-art at 0 failures. Not seen in the throttled real asset view. |
+
+### Verdict
+- **Not ready to show the owner.** Clarity and beauty fail, and P3 drifts off the character's colour.
+- **Fight content may proceed** on the locked poses, as before. The remaining work is colour, value and three small
+  shape edits, which must keep every part group and its pivots.
+
+### Remaining changes, most important first
+1. **P3 hide back to the character's blue-grey, as in P2.**
+   - Warm only the planes the light hits: a narrow ochre edge on the top of the spine, the shoulder and the hip,
+     never the whole barrel.
+   - Make the cool shadows deeper.
+   - This fixes the mud, the colour drift (checkmark 6) and the value order together.
+2. **Value order in P3: face first.**
+   - Take the barrel's light plane down a step.
+   - Make the brightest values the near eye white, the inner mouth's edge and the near tusk.
+   - Test it in blur: the first read is the bellowing face, then the shield foot, then the spears.
+3. **The toe pads must read as toenails, not knuckles.**
+   - Use flat ivory toenail shapes set INTO a hide rim around the disc, in the same colour as the hind feet's nails.
+   - No round grey balls standing off the rim.
+4. **The dome cap:** blend the navy dome into the head with a soft edge and the hide colour, so it reads as a shadowed
+   skull, not a helmet.
+5. **P1 colour:** follow one light direction (top left). Make the warm planes the top and the left of each mass and
+   the cool planes the underside and right, never a split down the middle.
+6. **Darken the spear sleeve roots** one step toward the body's shadow, keeping the raw warm edge at the top.
+7. **Recheck after the round:**
+   - a new panel in colour, greyscale and blur, beside the kitsune, judged first on the face being the first read in
+     P3 and on P3's colour matching P2;
+   - the silhouettes;
+   - check-art.
