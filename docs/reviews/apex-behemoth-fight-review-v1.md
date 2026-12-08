@@ -69,3 +69,32 @@ figure, and its floater covers the head. The knockout's middle is flat. All of t
 - The Still bosses switch as a separate setting, and reduced motion.
 - The check scripts (`check-moment-clip`, `check-ko-hold`, `check-joints`); findings here come from screenshots only.
 - A full test fight, since this server has no Anki.
+
+## Re-review after round 2 (commit 8c11474)
+The six changes were checked again in the real arena, plus what round 1 had not checked. Images are in
+`.scratch/behemoth/fightreview/` (`T-*.png`; the round 1 shots moved to `r1/`). The builder's entrance and light shots
+are in `.scratch/behemoth/fight2/`.
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | Heavy blow: foot over the phase 3 face | PASS | The foot now lands low under the leg. The face is clear in every phase at 150, 350 and 600 ms (`T-heavy.png`, `T-z.png`). The foot is small and the same colour as the hide, so the quake ring and the shake carry the blow. That is acceptable. |
+| 2 | Heavy blow: phase 3 head lifted off the card | PASS | The head stays inside the card at every frame. |
+| 3 | Slam wall over the figure | PASS | The wall stands at the right edge with a white contact burst, a crack, and the flank squashed against it. It now reads as a slam. It still overlaps a spear tip in phase 3, which is minor. |
+| 4 | Slam floater over the head | PASS (weak) | It no longer covers the head or hood. But at 26 px it is very large: it runs across the legs and touches the card's bottom edge, and on the narrow phone layout it spans the whole lower body (`fight2/Z-phone.png`). |
+| 5 | Knockout middle | PASS | Spears tear out with pennants, tumble (500 to 900 ms) and land point first around it. It then crashes to its knees into a lower, heavier hold (`T-koz.png`). For about 100 ms at 500 ms the hide's spears and the loose copies show together (doubled). This is small. |
+| 6 | Labels over the phase 2 hood | PASS | In phases 2 and 3, "HEAVY BLOW!" and the other labels sit at the feet, inside the card. |
+| - | Entrance (`lgArenaTurn`) | PASS | Judged from the builder's frames. It comes out of the dark and plants under its own title in both themes. The turn itself was not seen frame by frame. "GUARDIAN OF {AREA}" is the harness's missing area name, not this boss. |
+| - | Light theme | PASS | Moments, slam and knockout read on the light card (`T-stilllight.png`). |
+| - | Still bosses (own setting, FeatureContext `still: true`) | PASS | Heavy, slam, strike and the knockout play nothing: no SVG animation, no effect and no assault. Only the shared damage number fades, as for every boss ("the numbers stay"). |
+| - | Ability track text on phone | FAIL | At a 300 px arena, "To the wall: 0 of 7" is cut at the card's right edge ("To the wall: 0 o"). The same check on horseman, deathmoth, leviathan and kitsune cut nothing (`T-track.png`). This is new and specific to this boss: 8 circles plus a long label. The builder's phone layout cuts it to "To the w". |
+
+### Verdict
+**Ready for the owner after one last fix.** No moment covers the face, nothing is broken, and the knockout is now
+dramatic and holds.
+
+### Last changes
+1. **Fit the track label on phone.** Use a shorter label (for example "Wall 0/7"), or let the label wrap under the
+   circles as Horseman's does.
+2. **Shrink the slam floater.** Bring it to the normal floater size (22 px), so it stops spanning the legs and touching
+   the card's bottom edge.
+3. Optional: hide the drawn spears one frame before the loose ones appear, so they never show doubled at about 500 ms.
