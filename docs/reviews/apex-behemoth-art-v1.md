@@ -129,3 +129,43 @@ Still weak:
 - The far eye and far tusk sit close together at the face's left edge; at panel size they are a small busy spot.
 - P1 is still a frontal block: the pawing foot fixes "nothing happens", but its body pose is unchanged.
 - The girth reads as a plain diagonal strap.
+
+## Round 4: finish (2026-12-08)
+
+Brief: close the gap to the kitsune in finish (she has 787 paths; round 3 had 392) without changing a pose or a
+silhouette. The one exception asked for: a charging lean in P1.
+
+What changed:
+- **Spears**: the hide now covers only the lower third of each spear. It is a living sleeve, swollen at the root,
+  with seven wrinkle rings (lit lips on every other one), two veins and a thin ragged edge creeping up the wood. The
+  wooden shaft is long and plainly wood: grain, a crack, two or three wrapped bindings each, and a socket ring before
+  the blade.
+- **P3 anatomy**:
+  - knee and ankle bulges on both hind legs, the elbow bulge on the raised leg, joint folds;
+  - wrinkle groups at the shoulder, flank, hip and neck, and folds under the throat;
+  - dark recesses in the armpit and groin, and a bright rim light along the spine;
+  - matted coat clumps on the rump; the belly coat is scalloped instead of spiked.
+- **Girth**: a worn leather strap with a light edge, a dark edge, stitching, scuffs, a bronze buckle with its prong,
+  and a hanging tongue.
+- **P3 ear**: torn notches, veins, rim light.
+- **P3 face**: the far eye is tucked half behind the trunk, smaller and dimmer, and the far tusk is shorter and lower,
+  so the near eye and the open jaw lead.
+- **P1**: a charging lean onto the front leg (the body skewed over the planted feet; the pawing foot kept), and
+  rounded matted clumps with lit crowns round the hump.
+- **P2**: six coat clumps at the shoulders. Pose and silhouette unchanged.
+
+Checks (agent server 3001, behemoth added to RAID_DRAFTS locally and reverted):
+- Panel: `.scratch/behemoth/r4/panel.png`; greyscale `grey.png`, blurred `blur.png`, zooms `z3face.png`, `z3body.png`,
+  `z1top.png` in the same folder. Looked at.
+- Paths: 646 (round 3: 392; kitsune: 787).
+- Silhouettes full: P1-P2 0.640, P2-P3 0.574, P1-P3 0.629: PASS. Body only: 0.611 / 0.540 / 0.597: PASS.
+- check-art: 0 failures, 0 warnings. check-idle-breath: 0 failures. art.test.js: 153/153 with the draft listed,
+  151/151 after the revert.
+
+Still weak:
+- 646 paths, still below the kitsune's 787.
+- The wrinkle groups are cartoon tally marks ("((("). They organise the surface, but at 4x they look stamped rather than drawn.
+- The spear sleeves still taper, so at panel size they can read as cones, though they now clearly sit on wood.
+- P1's lean is a skew of the whole drawing. It reads as a lean, not a redrawn charging pose.
+- The P1 hump clumps read as a ruff of locks; they could be mistaken for a crest.
+- P2 got only a little finish, because its pose and silhouette had to stay unchanged.
