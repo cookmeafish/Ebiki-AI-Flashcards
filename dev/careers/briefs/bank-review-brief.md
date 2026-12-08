@@ -8,7 +8,9 @@ or its `mark` highlights only the answer's line. **Named tell, NEGATION (oversig
 artifact sentence that rules out a wrong option ("no data is exposed", "does not cover the controller", "monitoring saw
 no copy") or restates the key in other words ("decides whether it may go ahead" for Approving) is a FAIL even when a
 blind solver gets it right: elimination still reaches the key, so solvers miss it. Fix: describe what happens and let
-the learner infer; never state what did not happen when that sentence's only job is to rule out an option. NOT a tell: a stem detail only a
+the learner infer; never state what did not happen when that sentence's only job is to rule out an option. **Description
+is not a tell (oversight, 2026-12-08):** describing a mechanism and asking for its name is the skill being tested; a
+tell is the term's OWN words or a synonym in the stem or ask ("the weakness" for vulnerability, "path" for vector). NOT a tell: a stem detail only a
 knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
 docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
 
