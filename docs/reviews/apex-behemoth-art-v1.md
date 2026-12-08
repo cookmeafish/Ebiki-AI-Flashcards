@@ -253,3 +253,16 @@ Poses, part groups, classes and animation pivots unchanged.
   failures 0 warnings; check-idle-breath 0; art.test 153 with the draft listed. Images in `.scratch/behemoth/r7/`.
 - Still weak: the warm top-edge crescents are thin and read only at large size; P1's warm/cool change is subtle at
   panel size; the shield's hide rim reads dark; still behind the kitsune on beauty.
+
+## Round 8 (2026-12-08): colour and value only
+
+Applied to the live file by `.scratch/behemoth/r8/r8colour.py`. No group, class, id or transform changed; a diff of
+every class, id and group transform against round 7 is identical. The only geometry touched: the four hide
+ellipses inside `lg-behemoth-barrel` are 3 units smaller in radius (same centre and rotate), which widens the
+warm top-edge crescent and the cool lower shadow.
+- Warm top edges (spine, shoulder, hip) wider and brighter (`#cfb488`); they read at panel size.
+- The hide rim round the shield is one step lighter (`#87827b`).
+- P1: the lit-side coat strands, coat mass and dome plane are warmer and brighter; the shadow side stays cool.
+- Checks: art.test 151 passed. check-art and check-idle-breath printed 0 failures, but with `behemoth` out of
+  `RAID_DRAFTS` (owned by the fight-content helper) they likely did not find the motif, and phasepanel said "motif
+  not found". The panel is therefore from the preview tool: `.scratch/behemoth/r8/c.png`, `greyblur.png`, `c3.png`.
