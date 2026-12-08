@@ -46,7 +46,8 @@ The new 2.3 and 2.4 questions were written against the corrected course text. Wi
   None is waiting.
 - **Retired** means a question failed its last allowed round of review and was removed rather than shipped. 31 shipped questions leave this way. Each card still has its required mix of question types.
 - **Short cards:** a card normally has 10 questions. Some have 6 to 9 because questions were retired or never written. Each short card has a written reason on file, and the build allows it only with that reason.
-- **Edited questions** carry a raised version number so the app knows they changed. About 170 of them, mostly in 1.1 to 2.2, still need that raise. It is a mechanical step, done as part of shipping.
+- **Edited questions** carry a raised version number so the app knows they changed. All 165 the build asked for are raised.
+- **Ready to ship:** a trial build of all eight sections with the corrected course text passes every check (no failures, no warnings), and oversight has stamped all 2,338 questions.
 
 ## 3. The known test failure
 
@@ -58,10 +59,9 @@ The new 2.3 and 2.4 questions were written against the corrected course text. Wi
 ## What shipping takes (once you say yes)
 
 1. Copy the corrected course text and the two chapters into the shipped course.
-2. Raise the version numbers the build asks for.
-3. Build the practice exam for all eight sections, then run the full test suite and the app build.
-4. Look at a practice exam in the running app (desktop and phone, both themes).
-5. Bump the app version and commit locally. Nothing is pushed.
+2. Build the practice exam for all eight sections, then run the full test suite and the app build.
+3. Look at a practice exam in the running app (desktop and phone, both themes).
+4. Bump the app version and commit locally. Nothing is pushed.
 
 ## Not covered here
 
