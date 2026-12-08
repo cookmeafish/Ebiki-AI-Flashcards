@@ -85,5 +85,6 @@
   "i2-4-bfcdba56": "Which details make two sessions normal or not is asked by .2 (phone plus laptop) and .6 (the session list); a select-two naming the course's own list repeats them. A response question (which left-out step let the attacker back in) rests on the inference .5 asks (a fresh sign-in means the password is known), and each version let the stem rule out its other options.",
   "i2-4-29c672b8": "That published data does not show which system leaked is asked by .5; a question on which leaked field ties data to the victim depends on a detail that repeats the ask.",
   "i2-4-c38bb400": "Defenses against fileless malware are asked by .2 (behavior and memory analysis) and .9; a select-two over the PowerShell controls has only file controls as fair wrong options, which the stem's setting rules out. Naming fileless malware from an encoded PowerShell alert with nothing on disk retells the chapter's own scenario and is asked from evidence by .6 and .9.",
-  "i2-4-fb7f69a2": "Impossible travel versus concurrent sessions after a sign-out is asked by the concurrent card's .9 and retells the chapter's comparison scenario; this card identifies impossible travel in .2."
+  "i2-4-fb7f69a2": "Impossible travel versus concurrent sessions after a sign-out is asked by the concurrent card's .9 and retells the chapter's comparison scenario; this card identifies impossible travel in .2.",
+  "i2-2-8b495cdb": "The chat lure origin question (.9) was retired after failing its last review round; chat-based lures are still asked about by .5 and .6."
 }
