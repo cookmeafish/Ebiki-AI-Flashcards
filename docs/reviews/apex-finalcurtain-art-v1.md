@@ -1,0 +1,65 @@
+# The Final Curtain (draft apex): art v1, artist's report (2026-12-08)
+
+Drawn by hand from [concept v2](apex-finalcurtain-concept-v2.md), including its "Independent review of v2" changes.
+Started from the blockout `.scratch/finalcurtain/blockout-v2.svg`. Nothing is committed.
+
+## Files
+- Drawing: `public/assets/legends/raids/finalcurtain.svg` (212 paths, 16 idle animations; kitsune 787 and 138).
+- Draft registration: `src/features/legends/raidDrafts.js` (`RAID_DRAFTS = ['deathmoth', 'finalcurtain']`).
+- Renders in `.scratch/finalcurtain/r1/`: `panel.png` (owner-view panel, 2x), `panel-grey.png`,
+  `panel-grey-blur.png`, `zoom4x_p1..p3.png`, round backups `finalcurtain-a.svg`, silhouettes in `sil/` and `sil-body/`.
+
+## The three moments
+- **P1, PEEKS:** the left glove pinches the curtain shut round one slit where a narrowed amber eye watches you over a
+  row of six gilt teeth, while the right glove beckons, its index finger curling, gilt claws through the fingertips.
+- **P2, THROWS ITSELF OPEN:** both gloves fling the panels up to the top corners on a red velvet throat, gilt teeth
+  hanging from the cornice and rising from the floor, the eye wild in the roof, a gold-edged tongue lashing out.
+- **P3, BOWS:** a carved gilt head on a thick vertebral neck has ripped out through the left skin and hangs low-left,
+  the living eye heavy-lidded, the cheek cracked and glowing, the broken jaw jutting past the hem; the left glove on a
+  gilt arm hauls the torn flap open, the right glove sweeps its panel wide.
+
+## Render gate (from the v2 review), judged on the panel and the blurred greyscale
+- **Head on a stick / puppet on a rod:** mostly PASS. The neck is about 28 units wide (head about 60), five vertebrae
+  with rosettes and flanges, plus a shoulder scroll, three ribs and the gilt arm in the rip. Weak: the vertebrae still
+  read partly as stacked bars.
+- **Chronos:** PASS. Warm antique gilt, scrolls and leaves, no plates or white gold, no upright bust.
+- **Statue:** PASS, narrowly. The eye is the hottest point, the jaw hangs open, the crack glows. Weak: the head's long
+  snout and hooked jaw read more as a gold dragon or fish than carved theatre ornament.
+
+## Checkmarks (judged on `panel.png` and the greyscale)
+| # | Item | Verdict | Note |
+|---|---|---|---|
+| 0 | Every phase interesting | PASS | peek and beckon / mouth thrown open / skin torn, head bowed out |
+| 1 | Phase feel | PASS | three verbs, three silhouettes, holds in greyscale |
+| 2 | Interesting, WTF in P2 and P3 | PASS | P2 the curtain is a mouth; P3 a gold skeleton under the skin |
+| 3 | Clarity | PASS (P2, P3), WEAK (P1) | P3's gold head is the brightest mass; P1 is a dark narrow column whose eye and teeth read but small |
+| 4 | Detailed and beautiful | WEAK | far plainer than the kitsune (212 paths); pleats are strokes, the head carving is light |
+| 5 | Threat | PASS (P2, P3), WEAK (P1) | P1 is a slim column with a slit; menace from teeth and claws only |
+| 6 | Same character, different silhouettes | PASS | cornice fixed; same eye, gold lid edge and uneven teeth each phase |
+| 7 | Nothing broken or stray | PASS with notes | see still weak; at 4x no floating parts, every cuff in a fold |
+| 8 | Smooth, sensible motion | PASS on measurement | idle only in parts (lid, pupil, finger, tassel, fringe, glove claws, tongue, glow, jaw, crack glow, torn lip, right glove) |
+
+## Checks (live file, agent server 3001, Playwright's bundled Chromium)
+- Silhouettes full: P1-P2 0.599 (kitsune 0.671), P2-P3 0.629 (0.863), P1-P3 0.632 (0.699): PASS.
+- Body-only (`--hide=.lg-finalcurtain-tongue,.lg-finalcurtain-tassels`): P1-P2 0.529 (0.626), P2-P3 0.615 (0.591,
+  inside the +0.05 allowance), **P1-P3 0.631 (0.700)**: PASS. P2-P3 now sits above her pair: the P3 left flap and
+  arm widen the top. Narrow them first if a later round pushes it up.
+- `EBIKI_ONLY=raids/finalcurtain check-art.mjs`: 0 failures, 1 warning (joints not checked in P1 and P2: no head there,
+  as designed).
+- `check-idle-breath.mjs`: 0 failures.
+- `npx vitest run src/features/legends`: **37 failures, all fight content** the brief excluded. Being in RAID_DRAFTS
+  makes every content test demand an ability module and fx, an impact style and assault, a profile, lore, a voice,
+  a family tree entry and a hero tint. `art.test.js` (the art's own test) passes. No stubs were written.
+- Not run: check-moment-clip, check-ko-hold, check-smooth (fight content needed first).
+
+## Still weak (honest)
+- **P3 head species read:** the long snout and hooked jaw lean toward a gold dragon or fish. Shorten the snout, carve
+  the cheek and brow more as theatre scrollwork, and pull the grin corner up toward the ear.
+- **Far eye:** small and up near the nose tip; at panel size it can read as a little horn. It needs to sit lower on
+  the face, bigger, with its carved lid clearer.
+- **Neck:** reads partly as stacked bars or books; give the vertebrae rounder edges and deeper gaps between them.
+- **P1:** the lens-shaped slit with braid reads a little like a framed window; P1 is narrow and less threatening than
+  the kitsune's P1. The beckoning hand is readable but small.
+- **P2 panels:** the right panel is a mirrored copy of the left (a matrix transform); redraw it by hand.
+- **P3 top-left:** the left glove, flap, arm and ribs are small and crowded at panel size.
+- **Detail:** far below the kitsune's finish overall; organise more carving into the cornice, the head and the pleats.
