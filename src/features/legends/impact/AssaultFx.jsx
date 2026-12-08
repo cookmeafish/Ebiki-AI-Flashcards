@@ -33,6 +33,9 @@ export const ASSAULT_CSS = `
 @keyframes lgaDrip { 0% { transform: translateY(-30px) scaleY(.6); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(var(--fall)) scaleY(1.4); opacity: .9 } }
 @keyframes lgaStreak { from { transform: scaleY(0) } to { transform: scaleY(1) } }
 @keyframes lgaHalf { 0% { transform: translate(0, 0) rotate(0); opacity: 1 } 100% { transform: translate(var(--hx), var(--hy)) rotate(var(--hr)); opacity: 0 } }
+@keyframes lgaTubeOut { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes lgaTubeIn { from { stroke-dashoffset: 0 } to { stroke-dashoffset: 1 } }
+@keyframes lgaSip { 0% { offset-distance: 0%; transform: scale(.6); opacity: 0 } 6% { opacity: 1 } 20% { transform: scale(1.15) } 100% { offset-distance: 100%; transform: scale(.7); opacity: .2 } }
 @keyframes lgaVig { 0% { opacity: 0 } 18% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes lgaHitShake1 { 0%, 100% { transform: translate(0, 0) } 15% { transform: translate(-7px, 3px) } 30% { transform: translate(6px, -4px) } 45% { transform: translate(-5px, 2px) } 60% { transform: translate(4px, 1px) } 80% { transform: translate(-2px, -1px) } }
 @keyframes lgaHitShake2 { 0%, 100% { transform: translate(0, 0) } 10% { transform: translate(-12px, 6px) } 22% { transform: translate(11px, -7px) } 34% { transform: translate(-9px, 4px) } 48% { transform: translate(8px, 3px) } 62% { transform: translate(-5px, -3px) } 80% { transform: translate(3px, 1px) } }
@@ -66,6 +69,22 @@ const glyph = (c, rot = 0) => (
     <Glyph name={c.glyph} color={c.color} accent={c.accent} />
   </div>
 )
+// The tube's curve, from the boss's mouth (`c.from` per phase, fractions of the box from its center) to the heart: it
+// bows a little BELOW the straight line (the name and the health bar sit above the hearts). `back` runs the other way.
+function tubePath(c) {
+  const f = (c.from && (c.from[c.phase] || c.from[1])) || [0, 0]
+  const sx = c.bx + f[0] * (c.bh || c.S / 0.3), sy = c.by + f[1] * (c.bh || c.S / 0.3)
+  const dx = c.tx - sx, dy = c.ty - sy, len = Math.hypot(dx, dy) || 1
+  const bow = Math.min(40, len * 0.12) * c.k
+  // it dips UNDER the hearts row and rises into the heart from below (never across the other hearts or the bar)
+  const low = Math.max(sy, c.ty) + c.S * 0.45
+  const c1 = [sx + dx * 0.4, low + bow * 0.25], c2 = [c.tx - dx * 0.12, c.ty + c.S * 0.5]
+  const n = (v) => v.toFixed(1)
+  return {
+    d: `M${n(sx)} ${n(sy)}C${n(c1[0])} ${n(c1[1])} ${n(c2[0])} ${n(c2[1])} ${n(c.tx)} ${n(c.ty)}`,
+    back: `M${n(c.tx)} ${n(c.ty)}C${n(c2[0])} ${n(c2[1])} ${n(c1[0])} ${n(c1[1])} ${n(sx)} ${n(sy)}`,
+  }
+}
 const orbFace = (c) => <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: `radial-gradient(circle, #fff 0 18%, ${c.color} 42%, transparent 70%)`, boxShadow: `0 0 ${Math.round(c.S * 0.5)}px ${c.color}` }} />
 
 export const TRAVEL_DRAW = {
@@ -108,6 +127,31 @@ export const TRAVEL_DRAW = {
         <polyline points={pts} fill="none" stroke={c.color} strokeWidth={6 * c.k} strokeLinejoin="round" strokeLinecap="round" />
         <polyline points={pts} fill="none" stroke="#fff" strokeWidth={2.2 * c.k} strokeLinejoin="round" strokeLinecap="round" />
       </svg>
+    )
+  },
+  // A feeding tube (a proboscis, a tongue) shoots out of the boss's MOUTH to the heart, stays plugged in while the heart's
+  // red runs back along it to the mouth in pulses, then reels back in. The mouth is the assault's `from` (fractions of
+  // the boss box from its center, per phase); colors: an ink outline, the boss's accent core, a thin gold line.
+  tube: (c) => {
+    const p = tubePath(c)
+    const w = 7 * c.k, hold = c.land + ASSAULT.holdMs - 120
+    const draw = (sw, color, extra = {}) => <path d={p.d} pathLength="1" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round"
+      style={{ strokeDasharray: 1, strokeDashoffset: 1, animation: `lgaTubeOut ${ms(c.dur)} cubic-bezier(.2,.7,.3,1) ${ms(c.t0)} both, lgaTubeIn 260ms cubic-bezier(.6,0,.8,.4) ${ms(hold)} forwards`, ...extra }} />
+    return (
+      <>
+        <svg width={c.W} height={c.H} style={{ position: 'absolute', inset: 0, overflow: 'visible', filter: `drop-shadow(0 0 ${Math.round(3 * c.k)}px ${c.color})` }}>
+          {draw(w + 3.5 * c.k, '#1d2230')}
+          {draw(w, c.accent)}
+          {draw(1.6 * c.k, c.color, { opacity: 0.9 })}
+        </svg>
+        {/* the heart's life running back up the tube to the mouth, pulse after pulse */}
+        {Array.from({ length: 7 }, (_, i) => {
+          const s = (w + 2 * c.k) * (i % 3 === 0 ? 1.25 : 1)
+          return <div key={i} style={{ position: 'absolute', left: 0, top: 0, width: s, height: s, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #ffd0d8, #ff2a4a 55%, #8a0f24)', boxShadow: '0 0 8px #ff2a4a',
+            offsetPath: `path('${p.back}')`, offsetRotate: '0deg', offsetAnchor: 'center',
+            animation: `lgaIn 1ms linear ${ms(c.land + 40 + i * 110)} both, lgaSip 520ms cubic-bezier(.5,0,.6,1) ${ms(c.land + 40 + i * 110)} both` }} />
+        })}
+      </>
     )
   },
   // Its glyph lunging straight at the camera, growing as it comes.
@@ -323,6 +367,18 @@ export const IMPACT_DRAW = {
     <div style={{ ...at(c.tx, c.ty, c.S * 2.6 * c.k, c.S * 2.6 * c.k), borderRadius: '50%', border: `${Math.round(4 * c.k)}px solid ${c.color}`, animation: `lgaRing 480ms ease-out ${ms(c.land)} both` }} />
     {burst(c, 10, c.color, c.S * 1.3, 8 * c.k, 75)}
   </>),
+  // The tube's tip PIERCES the heart (a gold puncture ring) and sucks: the heart's red glow is drawn in and shrinks,
+  // drops converge on the tip (the tube carries them away).
+  sip: (c) => W0(c, <>
+    <div style={{ ...at(c.tx, c.ty, c.S * 1.5 * c.k, c.S * 1.5 * c.k), borderRadius: '50%', background: 'radial-gradient(circle, #ff2a4acc 0 30%, #ff2a4a55 55%, transparent 70%)',
+      '--s0': 1.3, '--s1': 0.3, animation: `lgaIn 1ms linear ${ms(c.land)} both, lgaGrow ${ms(ASSAULT.holdMs - 100)} cubic-bezier(.3,0,.6,1) ${ms(c.land)} both` }} />
+    <div style={{ ...at(c.tx, c.ty, c.S * 1.1 * c.k, c.S * 1.1 * c.k), borderRadius: '50%', border: `${Math.round(3 * c.k)}px solid ${c.color}`, animation: `lgaRing 380ms ease-out ${ms(c.land)} both` }} />
+    <div style={{ position: 'absolute', inset: 0, animation: `lgaIn 1ms linear ${ms(c.land + 60)} both` }}>{Array.from({ length: 10 }, (_, i) => {
+      const a = (i / 10) * Math.PI * 2, r = c.S * (0.5 + rnd(i, 61) * 0.3), s = (5 + rnd(i, 62) * 4) * c.k
+      return <div key={i} style={{ ...at(c.tx + Math.cos(a) * r, c.ty + Math.sin(a) * r, s, s), borderRadius: '50%', background: '#ff2a4a', boxShadow: '0 0 6px #ff2a4a',
+        '--hx': `${-Math.cos(a) * r}px`, '--hy': `${-Math.sin(a) * r}px`, animation: `lgaBurst ${ms(360 + rnd(i, 63) * 200)} cubic-bezier(.6,0,.9,.5) ${ms(c.land + 60 + i * 40)} both` }} />
+    })}</div>
+  </>),
   // The heart's life is pulled out of it, back into the boss.
   drain: (c) => W0(c, <>
     <div style={{ position: 'absolute', left: c.bx, top: c.by - 2, width: c.len, height: 4 * c.k, transformOrigin: '0 50%', transform: `rotate(${c.ang}deg)`, background: `linear-gradient(90deg, ${c.color}, #ff3b5c)`, opacity: 0.55, animation: `lgaVig 900ms ease-out ${ms(c.land)} both` }} />
@@ -358,7 +414,7 @@ export default function AssaultFx({ motif, geo, big = false, fading = false, aim
   const rad = Math.atan2(dy, dx)
   const c = {
     ...geo, dx, dy, rad, ang: (rad * 180) / Math.PI, len: Math.max(1, Math.hypot(dx, dy)),
-    color: a.tint || st.color, accent: st.accent, glyph: a.glyph || st.glyph, k: big ? ASSAULT.big : 1,
+    color: a.tint || st.color, accent: st.accent, glyph: a.glyph || st.glyph, k: big ? ASSAULT.big : 1, from: a.from || null,
     t0: ASSAULT.travelAt, dur: ASSAULT.travelMs[a.travel] || 360, land: landAt(a.travel),
   }
   // The second impact of a heavy blow, on the second heart (the same heart when only one was left).

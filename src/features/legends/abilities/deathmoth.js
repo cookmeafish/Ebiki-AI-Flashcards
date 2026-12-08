@@ -21,6 +21,7 @@ export default {
     s.ab.used++
     s.ab.eaten++
     res.fx = 'eat'
+    res.fxVars = { n: k.heal } // the floater shows the heal ("Page eaten! +1"), so the player sees why the bar rose
   },
   // The page this phase: still there (1) or eaten (0).
   hud: (s, ctx) => {

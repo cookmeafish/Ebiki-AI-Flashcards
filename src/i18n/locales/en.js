@@ -2595,7 +2595,7 @@ export default {
   lg_fx_ballVolley: "Volley",
   lg_fx_starfall: "Starfall!",
   lg_fx_ballCaught: "Caught!",
-  lg_fx_eat: "Page eaten!",
+  lg_fx_eat: "Page eaten! +{n}",
   lg_fx_eyeOpen: "Eye opens",
   lg_fx_eyeBlink: "Blink",
   lg_fx_holyBeam: "Holy Beam!",

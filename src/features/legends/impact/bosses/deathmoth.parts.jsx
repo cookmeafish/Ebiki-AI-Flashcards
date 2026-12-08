@@ -57,7 +57,7 @@ ${wings('lgdeathmothJerk', [['0%', 0], ['10%', 13], ['26%', -6], ['46%', 3], ['7
 ${wings('lgdeathmothFlare', [['0%', 0], ['24%', -6], ['44%', 9], ['70%', 2], ['100%', 0]])}
 @keyframes lgdeathmothReachL { 0% { transform: none } 24% { transform: rotate(8deg) } 44% { transform: rotate(-22deg) } 70% { transform: rotate(-6deg) } 100% { transform: none } }
 @keyframes lgdeathmothReachR { 0% { transform: none } 24% { transform: rotate(-8deg) } 44% { transform: rotate(22deg) } 70% { transform: rotate(6deg) } 100% { transform: none } }
-@keyframes lgdeathmothWhip { 0% { transform: none } 22% { transform: rotate(-10deg) scale(1, .92) } 42% { transform: rotate(14deg) scale(1, 1.08) } 66% { transform: rotate(-4deg) } 100% { transform: none } }
+@keyframes lgdeathmothWhip { 0% { transform: none } 22% { transform: rotate(8deg) scale(1, .92) } 42% { transform: rotate(-14deg) scale(1, 1.08) } 66% { transform: rotate(3deg) } 100% { transform: none } }
 @keyframes lgdeathmothSnap { 0% { transform: none } 24% { transform: translateY(4px) } 42% { transform: translateY(-1.5px) } 54% { transform: translateY(3px) } 70% { transform: translateY(-1px) } 100% { transform: none } }
 ${wings('lgdeathmothFling', [['0%', 0], ['18%', -5], ['36%', 15], ['44%', 13], ['52%', 15], ['60%', 13], ['78%', 4], ['100%', 0]])}
 @keyframes lgdeathmothSwell { 0% { transform: none } 18% { transform: scale(.85) } 36% { transform: scale(1.35) } 46% { transform: scale(1.28) } 58% { transform: scale(1.34) } 80% { transform: scale(1.06) } 100% { transform: none } }
@@ -74,12 +74,12 @@ ${wings('lgdeathmothSag', [['0%', 0], ['40%', -6], ['70%', -5], ['100%', 0]])}
 @keyframes lgdeathmothDoze { 0%, 100% { transform: none } 40%, 70% { transform: scaleY(.3) } }
 @keyframes lgdeathmothDim { 0%, 100% { filter: none } 40%, 70% { filter: brightness(.6) } }
 /* THE KNOCKOUT (2500 ms, the pin lands at 56% = 1400 ms) */
-${wings('lgdeathmothKoBeat', [['0%', 0], ['4%, 12%', -4], ['17%', 9], ['21%', -4], ['25%', 10], ['29%', -4], ['33%', 11], ['37%', -3], ['41%', 11], ['45%', -2], ['50%', 9], ['55%', 0], ['58%', 6, 'scale(1.02)'], ['64%', 3], ['72%', 4], ['100%', 4]])}
+${wings('lgdeathmothKoBeat', [['0%', 0], ['4%, 12%', -4], ['17%', 9], ['21%', -4], ['25%', 10], ['29%', -4], ['33%', 11], ['37%', -3], ['41%', 11], ['45%', -2], ['49%', 6], ['53%', -9], ['56%', 12, 'scale(1.03)'], ['59%', 1], ['63%', 6], ['72%', 4], ['100%', 4]])}
 @keyframes lgdeathmothKoClawL { 0% { transform: none } 4%, 12% { transform: rotate(-8deg) } 22% { transform: rotate(10deg) } 32% { transform: rotate(-6deg) } 42% { transform: rotate(12deg) } 54% { transform: rotate(4deg) } 60% { transform: rotate(16deg) } 72% { transform: rotate(13deg) } 100% { transform: rotate(14deg) } }
 @keyframes lgdeathmothKoClawR { 0% { transform: none } 4%, 12% { transform: rotate(8deg) } 22% { transform: rotate(-10deg) } 32% { transform: rotate(6deg) } 42% { transform: rotate(-12deg) } 54% { transform: rotate(-4deg) } 60% { transform: rotate(-11deg) } 72% { transform: rotate(-8deg) } 100% { transform: rotate(-9deg) } }
 @keyframes lgdeathmothKoHead { 0% { transform: none } 4%, 12% { transform: rotate(5deg) } 20% { transform: rotate(-3deg) } 28% { transform: rotate(4deg) } 36% { transform: rotate(-4deg) } 44% { transform: rotate(4deg) } 52% { transform: rotate(-2deg) } 58% { transform: rotate(2deg) } 70%, 100% { transform: none } }
 @keyframes lgdeathmothKoSkull { 0% { transform: none; filter: none } 4%, 12% { transform: rotate(4deg); filter: brightness(1.5) } 24% { filter: brightness(.7) } 30% { filter: brightness(1.4) } 38% { filter: brightness(.6) } 44% { filter: brightness(1.3) } 50% { transform: rotate(2deg); filter: brightness(.55) } 56% { transform: rotate(-6deg); filter: brightness(1.6) } 62% { transform: rotate(-9deg); filter: brightness(.7) } 74%, 100% { transform: rotate(-8deg); filter: brightness(.72) } }
-@keyframes lgdeathmothKoJaw { 0% { transform: none } 4%, 12% { transform: translateY(5px) } 30% { transform: translateY(3px) } 44% { transform: translateY(6px) } 54% { transform: translateY(5px) } 60% { transform: translateY(-2px) } 66%, 100% { transform: translateY(-1.5px) } }
+@keyframes lgdeathmothKoJaw { 0% { transform: none } 4%, 12% { transform: translateY(5px) } 30% { transform: translateY(3px) } 44% { transform: translateY(6px) } 54% { transform: translateY(5px) } 60% { transform: translateY(-11px) } 64% { transform: translateY(-8.5px) } 68%, 100% { transform: translateY(-10px) } }
 @keyframes lgdeathmothKoBook { 0% { transform: none } 4%, 12% { transform: rotate(-6deg) } 30% { transform: rotate(4deg) } 46% { transform: rotate(-3deg) } 56% { transform: none } 66% { transform: translateY(7px) rotate(9deg) } 74% { transform: translateY(5px) rotate(7deg) } 100% { transform: translateY(6px) rotate(8deg) } }
 @keyframes lgdeathmothKoEyes { 0% { transform: none } 4%, 12% { transform: scale(1.25) } 40% { transform: scale(1.1) } 54% { transform: scale(1.2) } 62% { transform: scaleY(.4) } 70%, 100% { transform: scaleY(.15) } }
 @keyframes lgdeathmothKoTufts { 0%, 54% { transform: none; opacity: 1 } 70% { transform: translateY(7px); opacity: .7 } 100% { transform: translateY(6px); opacity: .5 } }
@@ -89,15 +89,15 @@ ${wings('lgdeathmothKoBeat', [['0%', 0], ['4%, 12%', -4], ['17%', 9], ['21%', -4
 @keyframes lgdeathmothDrift { 0% { transform: translate(var(--x0), var(--y0)) rotate(0deg) scale(var(--s0)); opacity: 0 } 14% { opacity: 1 } 100% { transform: translate(var(--x1), var(--y1)) rotate(var(--r)) scale(var(--s1)); opacity: 0 } }
 @keyframes lgdeathmothFlutter { 0% { transform: translate(var(--x0), var(--y0)) rotate(0deg) scale(.6); opacity: 0 } 10% { opacity: 1 } 30% { transform: translate(calc(var(--x0) + var(--sw)), calc(var(--y0) + (var(--y1) - var(--y0)) * .3)) rotate(var(--r)) scale(1) } 55% { transform: translate(calc(var(--x0) - var(--sw)), calc(var(--y0) + (var(--y1) - var(--y0)) * .58)) rotate(calc(var(--r) * -1)) scale(1) } 80% { transform: translate(calc(var(--x0) + var(--sw)), calc(var(--y0) + (var(--y1) - var(--y0)) * .82)) rotate(var(--r)) scale(.95); opacity: 1 } 100% { transform: translate(var(--x1), var(--y1)) rotate(0deg) scale(.9); opacity: 0 } }
 @keyframes lgdeathmothUncoil { 0% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 64% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: .96; opacity: 0 } }
+@keyframes lgdeathmothBarb { 0%, 36% { opacity: 0 } 42%, 64% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes lgdeathmothLashBox { 0% { transform: scale(var(--dm-ls, 1)) } 42% { transform: scale(calc(var(--dm-ls, 1) * 1.08)) } 100% { transform: scale(var(--dm-ls, 1)) } }
 @keyframes lgdeathmothFling { 0% { transform: translate(-50%, -50%) translate(var(--x0), var(--y0)) scale(.3); opacity: 0 } 40% { transform: translate(-50%, -50%) translate(var(--x0), var(--y0)) scale(.3); opacity: 0 } 48% { opacity: 1 } 100% { transform: translate(-50%, -50%) translate(var(--x1), var(--y1)) scale(1.5); opacity: 0 } }
 @keyframes lgdeathmothEyeOpen { 0% { transform: scale(.6, 0); opacity: 0 } 16% { transform: scale(1.1, .08); opacity: 1 } 30% { transform: scale(1.2, 1.25) } 40% { transform: scale(1, .95) } 80% { transform: scale(1.04, 1); opacity: 1 } 100% { transform: scale(1.1, .1); opacity: 0 } }
 @keyframes lgdeathmothSlit { 0%, 30% { transform: scaleX(1.8) } 44%, 100% { transform: scaleX(.45) } }
 @keyframes lgdeathmothBeam { 0%, 30% { transform: rotate(var(--r)) scaleY(0); opacity: 0 } 40% { transform: rotate(var(--r)) scaleY(1); opacity: .95 } 80% { transform: rotate(var(--r)) scaleY(1.15); opacity: .7 } 100% { transform: rotate(var(--r)) scaleY(1.3); opacity: 0 } }
 @keyframes lgdeathmothShriek { 0% { transform: translate(0, 0) scale(.4); opacity: 0 } 15% { opacity: 1 } 100% { transform: translate(var(--x1), 0) scale(1.3); opacity: 0 } }
-@keyframes lgdeathmothCoverL { 0% { transform: rotateY(-150deg); opacity: 0 } 12% { opacity: 1 } 40% { transform: rotateY(0deg) } 48% { transform: rotateY(-8deg) } 56% { transform: rotateY(0deg) } 86% { transform: rotateY(0deg); opacity: 1 } 100% { transform: rotateY(0deg) translateZ(0) scale(1.05); opacity: 0 } }
-@keyframes lgdeathmothCoverR { 0% { transform: rotateY(150deg); opacity: 0 } 12% { opacity: 1 } 40% { transform: rotateY(0deg) } 48% { transform: rotateY(8deg) } 56% { transform: rotateY(0deg) } 86% { transform: rotateY(0deg); opacity: 1 } 100% { transform: rotateY(0deg) scale(1.05); opacity: 0 } }
-@keyframes lgdeathmothTomeBox { 0% { transform: translate(-50%, -50%) scale(.7) } 40% { transform: translate(-50%, -50%) scale(1) } 46% { transform: translate(-50%, -50%) scale(1.12) } 60% { transform: translate(-50%, -50%) scale(1) } 100% { transform: translate(-50%, -50%) scale(1.04) } }
+@keyframes lgdeathmothCoverShut { 0% { transform: rotateY(-160deg); opacity: 0 } 10% { opacity: 1 } 40% { transform: rotateY(0deg) } 46% { transform: rotateY(-10deg) } 54% { transform: rotateY(0deg) } 86% { transform: rotateY(0deg); opacity: 1 } 100% { transform: rotateY(0deg); opacity: 0 } }
+@keyframes lgdeathmothTomeBox { 0% { transform: scale(.7); opacity: 0 } 10% { opacity: 1 } 40% { transform: scale(1) } 46% { transform: scale(1.1) } 60% { transform: scale(1) } 86% { opacity: 1 } 100% { transform: scale(1.04); opacity: 0 } }
 @keyframes lgdeathmothSpine { 0%, 38% { transform: scaleY(0); opacity: 0 } 42% { transform: scaleY(1.2); opacity: 1 } 70% { transform: scaleY(1); opacity: 0 } 100% { opacity: 0 } }
 @keyframes lgdeathmothWhirl { 0% { transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) rotateX(0deg) scale(.3); opacity: 0 } 10% { opacity: 1 } 70% { opacity: 1 } 100% { transform: translate(-50%, -50%) translate(var(--x1), var(--y1)) rotate(var(--r)) rotateX(var(--rx)) scale(1.15); opacity: 0 } }
 @keyframes lgdeathmothDrive { 0% { transform: rotate(var(--a)) translateY(-46cqw); opacity: 0 } 3% { opacity: 1 } 9% { transform: rotate(var(--a)) translateY(1.5cqw) } 13% { transform: rotate(calc(var(--a) + 2deg)) translateY(0) } 18% { transform: rotate(calc(var(--a) - 1.5deg)) translateY(0) } 24% { transform: rotate(calc(var(--a) + .8deg)) translateY(0) } 30% { transform: rotate(var(--a)) translateY(0); opacity: 1 } 90% { transform: rotate(var(--a)) translateY(0); opacity: 1 } 100% { transform: rotate(var(--a)) translateY(0); opacity: 0 } }
@@ -160,20 +160,26 @@ ${rule('ko', 'casing', 'lgdeathmothKoCasing 2500ms linear both')}
 .lg-boss[data-motif="deathmoth"] [data-dm-lash] { --dm-mx: 50%; --dm-my: 28%; --dm-ls: 1 }
 .lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-lash] { --dm-my: 36%; --dm-ls: .95 }
 .lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-lash] { --dm-my: 80%; --dm-ls: .55 }
-/* where the glaring wing eyes open: phase 3's hindwings lie low and wide behind the skull, so the eyes open there,
-   clear of its face */
-.lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-glare] { --dm-gx: 37%; --dm-gy: 80% }
-/* phase 2 holds its book low between the hindwings: the eyes open smaller and further out, and the beams that would
-   cross toward the middle stay dark, so the book stays readable */
-.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-glare] { --dm-gx: 33%; --dm-gw: 28 }
-.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-inner] { display: none }
+/* where the glaring eyes open. Phase 1: ON the folded wings' lower edges (the markings flash under the wing edge).
+   Phase 2: over the hindwings' own drawn eyes, smaller and out past the book. Phase 3: the hindwing eyes are shut and
+   tucked, so no wing eyes: the SKULL glares, the beams leaving its right socket (never a disc on its cheeks). */
+.lg-boss[data-motif="deathmoth"] [data-dm-glare] { --dm-gx: 30%; --dm-gy: 82%; --dm-gw: 26 }
+.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-glare] { --dm-gx: 33%; --dm-gy: 64%; --dm-gw: 28 }
+.lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-glare] { --dm-bx: 12%; --dm-by: 59% }
+.lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-glare]:not([data-dm-beam]) { display: none }
+/* where the book snaps shut: before its chest; phase 3 low at its right, clear of the skull's face */
+.lg-boss[data-motif="deathmoth"] [data-dm-tome] { --dm-tx: 50%; --dm-ty: 66%; --dm-tk: 1 }
+.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-tome] { --dm-ty: 70% }
+.lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-tome] { --dm-tx: 80%; --dm-ty: 80%; --dm-tk: .75 }
 /* where the pin enters (the thorax; phase 3: the skull's crown) */
 .lg-boss[data-motif="deathmoth"] [data-dm-pin] { --dm-px: 52%; --dm-py: 60% }
+/* Second wind's heart (the stock part, the first of its wind parts): phase 3's skull jaw sits where the heart would
+   stop, so there it rises from lower and stops BELOW the jaw */
+.lg-boss[data-motif="deathmoth"][data-phase="3"] [data-strike-fx="wind"] [data-strike-clip] > div:first-child > div { --y0: 60 !important; --y1: 41 !important }
 .lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-pin] { --dm-py: 58% }
 `
 
 const INK = '#1d2230'
-const SEPIA = '#c48a4c'
 const PAPER = '#f6e6c4'
 const BLOOD = '#5b1430'
 const OX = '#9b2a3e'
@@ -257,20 +263,23 @@ export default {
   // barbed sepia tube with an ink line inside, ink drops flung off its tip as it cracks.
   deathmothLash: (p, ctx) => {
     const ms = Math.round(780 * ctx.speed)
-    const d = 'M0 0C-6 8 -14 12 -10 20C-6 28 8 22 10 32C12 42 0 48 8 58C14 66 30 70 44 84'
+    // out of the mouth it coils once, then snaps straight out to the RIGHT, at the player's hearts, the gold barb at its
+    // tip flicking ink; it stays inside the box (never down the card)
+    const d = 'M0 0C3 5 -3 10 3 12C9 14 12 6 19 7C26 8 30 13 38 12C42 11.5 44 10 46 9'
     const stroke = (w, c, extra = {}) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" pathLength="1"
       style={{ strokeDasharray: 1, strokeDashoffset: 1, animation: `lgdeathmothUncoil ${ms}ms cubic-bezier(.3,.8,.3,1) both`, ...extra }} />
     return (
       <div key="dl" data-dm-lash="" style={{ position: 'absolute', left: 'var(--dm-mx, 50%)', top: 'var(--dm-my, 28%)', width: 0, height: 0 }}>
-        <div style={{ position: 'absolute', left: '-14cqw', top: '-2cqw', width: '64cqw', height: '96cqw', transformOrigin: '14cqw 2cqw', animation: `lgdeathmothLashBox ${ms}ms ease-out both`, filter: `drop-shadow(0 0 1.2cqw ${GOLD}aa)` }}>
-          <svg viewBox="-14 -2 64 96" width="100%" height="100%" aria-hidden="true" style={{ overflow: 'visible' }}>
-            {stroke(5.2, INK)}
-            {stroke(3.2, SEPIA)}
-            {stroke(1.1, '#4dff96', { strokeDasharray: '1' })}
+        <div style={{ position: 'absolute', left: '-6cqw', top: '-6cqw', width: '58cqw', height: '26cqw', transformOrigin: '6cqw 6cqw', animation: `lgdeathmothLashBox ${ms}ms ease-out both`, filter: `drop-shadow(0 0 1cqw ${GOLD}99)` }}>
+          <svg viewBox="-6 -6 58 26" width="100%" height="100%" aria-hidden="true" style={{ overflow: 'visible' }}>
+            {stroke(5.4, INK)}
+            {stroke(3.4, OX)}
+            {stroke(0.9, GOLD)}
+            <path d="M44 6.4L50.4 8.6 44.6 11.8Z" fill={GOLD} stroke={INK} strokeWidth=".9" strokeLinejoin="round" style={{ opacity: 0, animation: `lgdeathmothBarb ${ms}ms ease-out both` }} />
           </svg>
           {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} style={{ position: 'absolute', left: '90%', top: '89%', width: `${(9 - i * 1.1).toFixed(1)}cqw`, height: `${(9 - i * 1.1).toFixed(1)}cqw`,
-              '--x0': '0cqw', '--y0': '0cqw', '--x1': `${(-12 + i * 8).toFixed(1)}cqw`, '--y1': `${(2 + (i % 3) * 6).toFixed(1)}cqw`, animation: `lgdeathmothFling ${ms}ms ease-out ${i * 18}ms both` }}>
+            <div key={i} style={{ position: 'absolute', left: '89%', top: '58%', width: `${(7 - i * 0.9).toFixed(1)}cqw`, height: `${(7 - i * 0.9).toFixed(1)}cqw`,
+              '--x0': '0cqw', '--y0': '0cqw', '--x1': `${(4 + i * 2.5).toFixed(1)}cqw`, '--y1': `${(-6 + i * 4).toFixed(1)}cqw`, animation: `lgdeathmothFling ${ms}ms ease-out ${i * 18}ms both` }}>
               <Splat i={i} />
             </div>
           ))}
@@ -289,10 +298,12 @@ export default {
           <WingEye ms={ms} delay={s > 0 ? 60 : 0} />
         </div>
       )),
-      ...[-1, 1].flatMap((s) => [-24, 0, 24].map((r, k) => (
-        <div key={`gb${s}${k}`} data-dm-glare="" data-dm-inner={s * r > 0 ? '' : undefined} style={{ position: 'absolute', left: `calc(50% + ${s} * var(--dm-gx, 30%))`, top: 'var(--dm-gy, 64%)', width: '3.2cqw', height: '44cqw', marginLeft: '-1.6cqw', transformOrigin: '50% 0', borderRadius: '2cqw',
-          background: `linear-gradient(#fffbe8, ${GOLD}cc 40%, ${GOLD}00)`, '--r': `${r + s * 8}deg`, animation: `lgdeathmothBeam ${ms}ms ease-out ${s > 0 ? 60 : 0}ms both` }} />
-      ))),
+      // the glare is AIMED AT THE PLAYER: three beams fan out of the eye on the hearts' side (the card's right), level
+      // to up-and-right (0deg points down; -90deg points right), never across its own face or down at the floor
+      ...[-100, -116, -132].map((r, k) => (
+        <div key={`gb${k}`} data-dm-glare="" data-dm-beam="" style={{ position: 'absolute', left: 'calc(50% + var(--dm-bx, var(--dm-gx, 30%)))', top: 'var(--dm-by, var(--dm-gy, 64%))', width: '6cqw', height: `${k === 1 ? 66 : 54}cqw`, marginLeft: '-3cqw', filter: `drop-shadow(0 0 1.4cqw ${GOLD})`, transformOrigin: '50% 0', borderRadius: '2cqw',
+          background: `linear-gradient(#fffbe8, ${GOLD}cc 40%, ${GOLD}00)`, '--r': `${r}deg`, animation: `lgdeathmothBeam ${ms}ms ease-out 60ms both` }} />
+      )),
       ...[-1, 1].flatMap((s) => [0, 1, 2].map((k) => (
         <div key={`gs${s}${k}`} style={{ position: 'absolute', left: `${50 + s * 16}%`, top: `${24 + k * 7}%`, width: '14cqw', height: '9cqw', marginLeft: '-7cqw', marginTop: '-4.5cqw', '--x1': `${s * 22}cqw`,
           animation: `lgdeathmothShriek ${Math.round(640 * ctx.speed)}ms ease-out ${120 + k * 110}ms both` }}>
@@ -308,21 +319,35 @@ export default {
   // spine), then it fades.
   deathmothTome: (p, ctx) => {
     const ms = Math.round(720 * ctx.speed)
-    const cover = (side) => (
-      <div key={side} style={{ position: 'absolute', top: 0, [side < 0 ? 'right' : 'left']: '50%', width: '50%', height: '100%', transformOrigin: side < 0 ? '100% 50%' : '0 50%', backfaceVisibility: 'hidden',
-        animation: `${side < 0 ? 'lgdeathmothCoverL' : 'lgdeathmothCoverR'} ${ms}ms cubic-bezier(.5,0,.3,1) both` }}>
-        <svg viewBox="0 0 20 28" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none" style={{ display: 'block', transform: side < 0 ? 'scaleX(-1)' : 'none' }}>
-          <path d="M0 0.8h18.4a1 1 0 0 1 1 1v24.4a1 1 0 0 1-1 1H0Z" fill={OX} stroke={INK} strokeWidth="1.2" />
-          <path d="M3 3.4h13.4v21.2H3Z" fill="none" stroke={GOLD} strokeWidth=".8" />
-          <path d="M14.6 0.8l4.8 4.8V1.8a1 1 0 0 0-1-1Z M14.6 27.2l4.8-4.8v3.8a1 1 0 0 1-1 1Z" fill={GOLD} stroke={INK} strokeWidth=".6" />
-          <path d="M9.7 9.6a3 3.4 0 1 1 .01 0Z M8.2 15.8h3l-.6 3h-1.8Z" fill={GOLD} stroke={INK} strokeWidth=".5" />
-        </svg>
-      </div>
-    )
+    // ONE book seen a little from the side: the back cover and the cream page block (its edges striped), the rounded
+    // spine down the left with gold bands, and the front cover swinging shut on its spine and SLAMMING (a gold flash
+    // along the closing edge, a puff of paper dust)
     return (
-      <div key="tm" style={{ position: 'absolute', left: '50%', top: '64%', width: '42cqw', height: '50cqw', perspective: '120cqw', filter: `drop-shadow(0 0 1.6cqw ${GOLD}88) drop-shadow(0 1cqw 0 #0008)`, animation: `lgdeathmothTomeBox ${ms}ms cubic-bezier(.3,.8,.3,1) both` }}>
-        {cover(-1)}{cover(1)}
-        <div style={{ position: 'absolute', left: '50%', top: '-6%', width: '1.4cqw', height: '112%', marginLeft: '-0.7cqw', background: '#ffffff', borderRadius: '1cqw', boxShadow: `0 0 2cqw #fff, 0 0 4cqw ${GOLD}`, animation: `lgdeathmothSpine ${ms}ms ease-out both` }} />
+      <div key="tm" data-dm-tome="" style={{ position: 'absolute', left: 'var(--dm-tx, 50%)', top: 'var(--dm-ty, 64%)', width: 0, height: 0 }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: '34cqw', height: '42cqw', transform: 'translate(-50%, -50%) scale(var(--dm-tk, 1))', filter: `drop-shadow(0 0 1.4cqw ${GOLD}77) drop-shadow(0 1cqw 0 #0009)` }}>
+          <div style={{ position: 'absolute', inset: 0, perspective: '90cqw', animation: `lgdeathmothTomeBox ${ms}ms cubic-bezier(.3,.8,.3,1) both` }}>
+            <svg viewBox="0 0 34 42" width="100%" height="100%" aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+              <path d="M5 2.4h26.4a1.4 1.4 0 0 1 1.4 1.4v34.6a1.4 1.4 0 0 1-1.4 1.4H5Z" fill="#3a0d1d" stroke={INK} strokeWidth="1.2" />
+              <path d="M5.6 3.6h25v33.4h-25Z" fill="#f3e3c0" stroke={INK} strokeWidth=".8" />
+              <path d="M30.6 6v28.6M29.4 6v28.6M28.2 6v28.6M7 36.4h23.6M7 35.2h23.6" fill="none" stroke="#c9b48a" strokeWidth=".45" />
+            </svg>
+            <div style={{ position: 'absolute', left: '15%', top: '3%', width: '76%', height: '92%', transformOrigin: '0 50%', backfaceVisibility: 'hidden', animation: `lgdeathmothCoverShut ${ms}ms cubic-bezier(.55,0,.3,1) both` }}>
+              <svg viewBox="0 0 26 39" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block' }}>
+                <path d="M0 0h24.6a1.4 1.4 0 0 1 1.4 1.4v36.2a1.4 1.4 0 0 1-1.4 1.4H0Z" fill={OX} stroke={INK} strokeWidth="1.2" />
+                <path d="M3.4 3.2h19.4v32.6H3.4Z" fill="none" stroke={GOLD} strokeWidth=".8" />
+                <path d="M21.4 0l4.6 4.6V1.4A1.4 1.4 0 0 0 24.6 0Z M21.4 39l4.6-4.6v3.2a1.4 1.4 0 0 1-1.4 1.4Z" fill={GOLD} stroke={INK} strokeWidth=".55" />
+                <path d="M13.1 11.4c-3.4 0-5.4 2.6-5.4 5.6 0 2 1 3.4 2.2 4.2v2.4h6.4v-2.4c1.2-.8 2.2-2.2 2.2-4.2 0-3-2-5.6-5.4-5.6Z" fill={GOLD} stroke={INK} strokeWidth=".55" />
+                <path d="M10.9 16.6a1.1 1.3 0 1 0 .01 0Z M15.3 16.6a1.1 1.3 0 1 0 .01 0Z" fill={INK} />
+                <path d="M4.6 28.6c2.6-1.6 5.4-1.6 8.5 0s5.9 1.6 8.5 0" fill="none" stroke={GOLD} strokeWidth=".7" />
+              </svg>
+            </div>
+            <svg viewBox="0 0 34 42" width="100%" height="100%" aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+              <path d="M2 2.6C3.6 1.8 5 1.8 6.4 2.4v37.4C5 40.4 3.6 40.4 2 39.6Z" fill="#6e1729" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M2.2 8.4h4M2.2 9.8h4M2.2 32.2h4M2.2 33.6h4" stroke={GOLD} strokeWidth=".8" />
+            </svg>
+            <div style={{ position: 'absolute', right: '6%', top: '4%', width: '1.4cqw', height: '90%', background: '#ffffff', borderRadius: '1cqw', boxShadow: `0 0 2cqw #fff, 0 0 4cqw ${GOLD}`, animation: `lgdeathmothSpine ${ms}ms ease-out both` }} />
+          </div>
+        </div>
       </div>
     )
   },

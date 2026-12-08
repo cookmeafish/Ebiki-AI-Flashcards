@@ -692,7 +692,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
     const r = root.getBoundingClientRect()
     const z = root.offsetWidth ? r.width / root.offsetWidth : 1
     const b = box.getBoundingClientRect()
-    return { root, r, z, W: root.offsetWidth, H: root.offsetHeight, bx: (b.left + b.width / 2 - r.left) / z, by: (b.top + b.height / 2 - r.top) / z, S: Math.max(20, Math.min(64, (b.height / z) * 0.3)) }
+    return { root, r, z, W: root.offsetWidth, H: root.offsetHeight, bx: (b.left + b.width / 2 - r.left) / z, by: (b.top + b.height / 2 - r.top) / z, S: Math.max(20, Math.min(64, (b.height / z) * 0.3)), bh: b.height / z }
   }
   useLayoutEffect(() => {
     if (!last?.n || last.n === assaultSeen.current) return undefined
@@ -704,7 +704,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
     const aim = ch?.aim?.length ? ch.aim : [nextHeart(rowNow)]
     const [tx, ty] = heartAt(m.root, m.r, m.z, aim[0])
     const [tx2, ty2] = aim[1] ? heartAt(m.root, m.r, m.z, aim[1]) : [tx, ty]
-    const geo = { W: m.W, H: m.H, bx: m.bx, by: m.by, tx, ty, tx2, ty2, S: m.S }
+    const geo = { W: m.W, H: m.H, bx: m.bx, by: m.by, tx, ty, tx2, ty2, S: m.S, bh: m.bh, phase }
     const big = last.lives >= 2
     setAssault({ n: last.n, big, geo, aim: aim.map((h) => `${h.gold ? 'g' : 'r'}${h.i}`).join(' ') })
     const id = setTimeout(() => setAssault((x) => (x?.n === last.n ? null : x)), assaultMs(assaultFor(area.motif).travel) + 100)

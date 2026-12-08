@@ -40,6 +40,8 @@ export default {
   },
   floaters: { eat: 'lg_fx_eat' },
   floaterTone: { eat: 'success' },
+  // the asset view's replay: an honest skip deals no damage and costs no heart, the moth heals 1
+  demo: { eat: { kind: 'miss', damage: 0, lives: 0, fxVars: { n: 1 } } },
   juice: {
     eat: { size: 'medium', shake: 1, hitstop: 1, sfx: 'deathmoth.eat' },
   },
@@ -82,7 +84,7 @@ ${B}[data-fx="eat"] .lg-deathmoth-jaw { animation: lgrDeathmothChew 700ms ease-i
 @keyframes lgrDeathmothDartR { 0% { transform: none } 8% { transform: rotate(3.5deg) scale(0.916) } 22% { transform: rotate(-4.5deg) scale(0.892) } 34% { transform: rotate(-2.5deg) scale(0.94) } 46% { transform: rotate(-4deg) scale(0.904) } 58% { transform: rotate(-2.5deg) scale(0.94) } 70% { transform: rotate(-4deg) scale(0.904) } 84% { transform: rotate(-1.5deg) scale(0.964) } 100% { transform: none } }
 @keyframes lgrDeathmothGrabL { 0% { transform: none } 8% { transform: rotate(10deg) } 22% { transform: rotate(-20deg) } 80% { transform: rotate(-14deg) } 100% { transform: none } }
 @keyframes lgrDeathmothGrabR { 0% { transform: none } 8% { transform: rotate(-10deg) } 22% { transform: rotate(20deg) } 80% { transform: rotate(14deg) } 100% { transform: none } }
-@keyframes lgrDeathmothTaut { 0% { transform: none } 8% { transform: rotate(-8deg) scale(1, .9) } 22% { transform: rotate(10deg) scale(1, 1.1) } 80% { transform: rotate(6deg) scale(1, 1.06) } 100% { transform: none } }
+@keyframes lgrDeathmothTaut { 0% { transform: none } 8% { transform: rotate(6deg) scale(1, .9) } 22% { transform: rotate(-12deg) scale(1, 1.1) } 80% { transform: rotate(-8deg) scale(1, 1.06) } 100% { transform: none } }
 @keyframes lgrDeathmothDrink { 0% { transform: none } 10% { transform: translateY(-1px) } 22% { transform: translateY(6px) } 36% { transform: translateY(3px) } 48% { transform: translateY(6px) } 60% { transform: translateY(3px) } 72% { transform: translateY(6px) } 86% { transform: translateY(1px) } 100% { transform: none } }
 @keyframes lgrDeathmothLean { 0% { transform: none } 8% { transform: rotate(-4deg) } 22% { transform: rotate(5deg) } 80% { transform: rotate(3deg) } 100% { transform: none } }
 ${B}[data-assault-on] .lg-deathmoth-wingL { animation: lgrDeathmothDartL 1500ms cubic-bezier(.3,.7,.3,1) both }
@@ -99,7 +101,17 @@ ${B}[data-assault-on] .lg-deathmoth-head, ${B}[data-assault-on] .lg-deathmoth-sk
    stays in frame. */
 ${B}[data-down] .lg-deathmoth-wingL { transform: rotate(2deg) scale(0.952) }
 ${B}[data-down] .lg-deathmoth-wingR { transform: rotate(-2deg) scale(0.952) }${B}[data-down] .lg-deathmoth-skull { transform: rotate(-8deg); filter: brightness(.72) }
-${B}[data-down] .lg-deathmoth-jaw { transform: translateY(-1.5px) }
+${B}[data-down] .lg-deathmoth-jaw { transform: translateY(-10px) }
+/* THE PIN STAYS: the specimen pin the knockout drove in (deathmothPin) is drawn again on the art box itself, the same
+   angle, length and entry point (thorax 52% 60%; phase 3 58%), so the held, greyed pose keeps it. It shows only once
+   the knockout's strike layer is gone (and not in the first 150 ms of the fall, before that layer mounts after
+   JUICE.delay), so there is only ever one pin; a time delay alone restarted whenever the art box re-rendered. */
+${B}[data-down] [data-lg-art] { position: relative; --dm-py: 60% }
+${B}[data-phase="3"][data-down] [data-lg-art] { --dm-py: 58% }
+${B}[data-down]:not(:has([data-strike-fx="ko"])) [data-lg-art]::before, ${B}[data-down]:not(:has([data-strike-fx="ko"])) [data-lg-art]::after { content: ''; position: absolute; pointer-events: none; z-index: 2; transform: rotate(34deg); animation: lgrDeathmothPinHold 150ms steps(1, end) both }
+${B}[data-down] [data-lg-art]::before { left: calc(52% - 1.4%); top: calc(var(--dm-py) - 57%); width: 2.8%; height: 57%; transform-origin: 50% 100%; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: linear-gradient(90deg, #6d7487, #ffffff 40%, #c9d0dc 60%, #7d8598); box-shadow: 0 0 0 .5px #1d2230 }
+${B}[data-down] [data-lg-art]::after { left: calc(52% - 6%); top: calc(var(--dm-py) - 64%); width: 12%; height: 12%; transform-origin: 50% 533.3%; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff 0 7%, #8b8fa0 15%, #2a2a36 40%, #09090d); box-shadow: 0 0 0 1px #1d2230 }
+@keyframes lgrDeathmothPinHold { from { opacity: 0 } to { opacity: 1 } }
 ${B}[data-down] .lg-deathmoth-foreR, ${B}[data-down] .lg-deathmoth-foreR1 { transform: rotate(-9deg) }
 ${B}[data-down] .lg-deathmoth-foreL { transform: rotate(14deg) }
 ${B}[data-down] .lg-deathmoth-book { transform: translateY(6px) rotate(8deg) }

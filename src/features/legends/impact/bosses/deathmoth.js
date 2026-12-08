@@ -18,7 +18,7 @@ export default {
     // a critical blows a whole cloud of dust off both wings and tears pages loose
     crit: [['deathmothDust', { n: 16, big: true }], ['burst', { n: 8, spin: 260, size: 0.75 }], ['starburst', { points: 6, inner: 0.42, spin: 120 }]],
     // a Sharpened blade slices the wing: torn scales and paper fall
-    sharpen: [['blade', { angle: 35, n: 2, color: '#fff1cf', fan: 24 }], ['drops', { n: 7, glyph: 'page', size: 0.45, color: '#e0b46a' }]],
+    sharpen: [['blade', { angle: 35, n: 2, color: '#fff1cf', fan: 24 }], ['drops', { n: 6, glyph: 'page', size: 0.8, color: '#e0b46a' }]],
     // its strike: the proboscis uncoils and lashes at you, flicking ink
     strike: [['deathmothLash', {}], ['vignette', { color: '#5b1430' }]],
     // its heavy blow: it SHRIEKS, and the hindwing eyes snap open and glare at you
@@ -34,7 +34,9 @@ export default {
     body: { hit: 'flicker', crit: 'jolt', sharpen: 'carve', strike: 'deathmothProbe', heavy: 'deathmothShriek', block: 'stumble', shield: 'ricochet', wind: 'shrink', ko: 'pinned' },
   },
   // the proboscis lunges out of the box and DRINKS your heart: its life runs back up the line to the moth
-  assault: { travel: 'lunge', impact: 'drain' },
+  // its proboscis shoots out of its mouth to the heart, pierces it and drinks it back up the tube (phase 3: from the
+  // skull's jaw); `from` = the mouth per phase (fractions of the boss box from its center)
+  assault: { travel: 'tube', impact: 'sip', from: { 1: [0, -0.22], 2: [0.01, -0.13], 3: [0, 0.3] } },
   body: {
     strike: {
       // it draws back, then darts head first at the camera on the uncoiling proboscis and snaps back

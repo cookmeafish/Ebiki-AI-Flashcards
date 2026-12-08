@@ -401,3 +401,38 @@ Built the deathmoth's fight content without touching the art file.
   - The eat effect was proven only in phase 2 (the demo arena sits in phase 2). The phase 1 and 3 book and mouth spots are set but were not shot.
   - In the compact arena the page is small (about 10 px) and the scales read as specks.
   - In the phase 3 heavy blow the eyes sit over the cheeks.
+
+## Fight content round 3 (2026-12-08)
+
+The fixes from the independent fight review (docs/reviews/apex-deathmoth-fight-review-v1.md), in its order. Frames were shot as real-time series in the real arena card (the `?fx=` cell with the strike swapped in, damage 4/14/24 of 30 for the three phases). Sheets are in `.scratch/dmfight-r3/`.
+
+1. The attack is now the proboscis. A new shared travel `tube` and impact `sip` were added to impact/assault.js and AssaultFx.jsx; both are additive, and the pair is unique.
+   - A tube shoots out of the moth's mouth to the heart. The mouth is set per phase in `assault.from`; in phase 3 it is the skull's jaw.
+   - The tube has an ink outline, an oxblood core and a gold thread.
+   - It dips under the hearts row and rises into the heart from below.
+   - The tip pierces the heart (a gold ring and a shrinking red glow). Red pulses then run back along the tube into the mouth, and the tube reels in.
+   - The stock lunge page is gone, so nothing large crosses the HP bar or the name. BossArena passes `bh` and `phase` in the assault geometry.
+2. The strike (hurt): the proboscis coils once out of the mouth and snaps out to the right, toward the hearts, with a gold barb at the tip. It stays inside the box and has no lime green.
+3. Block: the double door is replaced by one book seen from the side.
+   - It has a back cover, a striped cream page block, a rounded spine with gold bands, and an oxblood front cover with a gold skull that swings shut and slams.
+   - In phase 3 it sits low at the right, at 0.75 size, clear of the skull's face.
+4. Heavy blow:
+   - Phase 1: the eyes open on the folded wings' lower edges.
+   - Phase 2: the eyes sit over the drawn hindwing eyes.
+   - Phase 3: there are no eye discs. The beams leave the skull's right socket.
+   - The beams no longer point at the floor. Three beams fan from the eye on the hearts' side, level to up-and-right, toward the player.
+5. Knockout:
+   - The pin stays. The held pose redraws it on the art box (`::before` shaft and `::after` head, same angle and entry point). It shows only once the ko strike layer has gone, so there is never a second pin.
+   - The jaw shuts: the cinematic and the hold both end at translateY(-10px).
+   - The wing beat has a clear slam at 49 to 59% of the cinematic: a raise, then a hard flat sweep and a bounce.
+6. Bookworm: `res.fxVars = { n: heal }` is set. The fx gets `demo: { eat: { damage 0, lives 0, n 1 } }`. The `lg_fx_eat` string is now "Page eaten! +{n}" in en, es, ja and zh, the same pattern as the Lich's escape.
+7. Small fixes:
+   - The sharpen page scraps are larger: 6 at 0.8, up from 7 at 0.45.
+   - In phase 3, the Second wind heart rises from lower and stops under the jaw. This is a CSS override in the boss's own file.
+
+Checks: full vitest is 276 files, 4436 tests, all passed. After the last edits, the legends and i18n tests passed (97 files, 1863 tests). With EBIKI_ONLY=raids/deathmoth, check-art, check-joints (no deathmoth warning), check-ko-hold, check-idle-breath and check-moment-clip all report 0 failures.
+
+Still weak:
+- The heavy blow's beams are hard to see beside the tube, which crosses the same region.
+- The tube brushes the "Phase N" and "Page" chips on its way under the hearts.
+- The block book is small in the compact arena.

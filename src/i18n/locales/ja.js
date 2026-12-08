@@ -2536,7 +2536,7 @@ export default {
   lg_fx_ballVolley: "ラリー",
   lg_fx_starfall: "スターフォール！",
   lg_fx_ballCaught: "受け止められた！",
-  lg_fx_eat: "ページを食べた！",
+  lg_fx_eat: "ページを食べた！ +{n}",
   lg_fx_eyeOpen: "眼が開く",
   lg_fx_eyeBlink: "まばたき",
   lg_fx_holyBeam: "聖なる光線！",

@@ -2536,7 +2536,7 @@ export default {
   lg_fx_ballVolley: "回击",
   lg_fx_starfall: "星落！",
   lg_fx_ballCaught: "被接住了！",
-  lg_fx_eat: "书页被吃掉了！",
+  lg_fx_eat: "书页被吃掉了！ +{n}",
   lg_fx_eyeOpen: "睁眼",
   lg_fx_eyeBlink: "眨眼",
   lg_fx_holyBeam: "圣光！",
