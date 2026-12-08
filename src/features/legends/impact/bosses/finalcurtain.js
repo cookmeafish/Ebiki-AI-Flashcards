@@ -17,7 +17,7 @@ export default {
     // a critical: tassels fly and a gold starburst
     crit: [['burst', { n: 9, spin: 200, size: 0.7 }], ['starburst', { points: 8, inner: 0.4, spin: 90 }], ['glint', {}]],
     // a Sharpened blade slashes the velvet
-    sharpen: [['blade', { angle: -30, n: 2, color: '#fff1c2', fan: 20 }], ['drops', { n: 5, size: 0.7, color: '#7a3a66' }]],
+    sharpen: [['blade', { angle: -30, n: 2, color: '#fff1c2', fan: 20 }], ['drops', { n: 7, size: 1.6, color: '#c8679f' }]],
     // its strike: the reaching glove lashes out and gilt claw rakes tear out of its fingertips at you
     strike: [['finalcurtainClaws', {}], ['vignette', { color: '#4a1d3f' }]],
     // its heavy blow: its own amber eye swells and glares, footlight beams out of it at you, the house shakes
@@ -30,10 +30,17 @@ export default {
       ['ring', { at: 1300, color: '#e6c35c', scale: 2.3, top: 50, width: 4 }], ['dust', { at: 1320, n: 12, color: '#b8892b' }],
       ['drops', { at: 1400, n: 10, size: 0.6, color: '#ffd36b' }]],
     koMs: 2400, koPeak: 1300,
-    body: { hit: 'wobble', crit: 'whiplash', sharpen: 'sever', strike: 'swipe', heavy: 'loom', block: 'jar', shield: 'rebuff', wind: 'sway', ko: 'finalBow' },
+    body: { hit: 'wobble', crit: 'whiplash', sharpen: 'sever', strike: 'finalcurtainLash', heavy: 'loom', block: 'jar', shield: 'rebuff', wind: 'sway', ko: 'finalBow' },
   },
   // its gloved arm reaches out of the velvet on a long plum sleeve, low under the hearts, and the gilt claws close on
   // the heart and pluck it back to the curtain; `from` = the reaching glove per phase (fractions of the boss box from its
   // center)
+  body: {
+    strike: {
+      // the lash: a small gather back, then the whole curtain leans hard TOWARD the hearts (right) with the reaching
+      // glove and swings back; never out past the left edge (phase 3's gilt head sits there)
+      finalcurtainLash: '0% { transform: none } 22% { transform: translateX(-3px) rotate(-2deg) scale(.98) } 46% { transform: translateX(14px) rotate(3deg) scale(1.08) } 60% { transform: translateX(10px) rotate(2deg) scale(1.05) } 80% { transform: translateX(2px) rotate(.5deg) } 100% { transform: none }',
+    },
+  },
   assault: { travel: 'reach', impact: 'pluck', from: { 1: [0.4, 0.12], 2: [0.42, -0.36], 3: [0.42, 0.36] } },
 }

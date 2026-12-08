@@ -121,5 +121,12 @@ ${B}[data-assault-on] .lg-finalcurtain-jaw { animation: lgrFinalcurtainBite 1500
    whole figure: it stays in frame. The same values the knockout's keyframes end on (HOLD). */
 ${holdCss}
 ${B}${P(3)}[data-down] .lg-finalcurtain-headeye { filter: ${HOLD_FILTER.headeye} }
+/* phase 3's face hangs LOW in its box (the gilt head on the long neck), where the defeated tag sits: the tag goes up
+   onto the cornice instead, so the fallen face stays clear (the tag, and its pop inside the knockout, both) */
+${B}${P(3)} [data-ko-tag], ${B}${P(3)} [data-ko-tag-in] { top: -4px !important }
+/* its strike labels ("HEAVY BLOW!") pop in from a smaller size: the box sits at the card's left edge and the shared
+   pop's 2.4x start ran past it */
+${B} [data-strike-label] { animation-name: lgrFinalcurtainLabel !important }
+@keyframes lgrFinalcurtainLabel { 0% { transform: translateX(-50%) scale(1.35) rotate(-4deg); opacity: 0 } 16% { transform: translateX(-50%) scale(.92) rotate(2deg); opacity: 1 } 26% { transform: translateX(-50%) scale(1.05) rotate(-1deg) } 36% { transform: translateX(-50%) scale(1) rotate(0) } 78% { opacity: 1 } 100% { transform: translateX(-50%) translateY(calc(-1 * min(8px, 6cqh))); opacity: 0 } }
 `,
 }

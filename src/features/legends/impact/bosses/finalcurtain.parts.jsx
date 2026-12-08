@@ -131,8 +131,15 @@ const koCss = [1, 2, 3].map((ph) => Object.keys(OWN[ph]).map((part) => {
 const Panel = ({ flip }) => (
   <svg viewBox="0 0 30 80" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', transform: flip ? 'scaleX(-1)' : 'none' }}>
     <path d="M0 0h30v74c-3 4-6 4-8 1-2 4-5 4-7 0-2 4-5 4-7 0-2 4-5 4-8 0Z" fill={PLUM} stroke={INK} strokeWidth="1" />
-    <path d="M6 2v70M13 2v71M20 2v70M26 2v69" fill="none" stroke={CREST} strokeWidth="1.6" />
-    <path d="M0 74c3 4 6 4 8 0 2 4 5 4 7 0 2 4 5 4 7 0 2 3 5 3 8-1" fill="none" stroke={GOLD} strokeWidth="1.4" />
+    {/* deep folds: dark valleys gathered at the rod, widening to the hem, with a lit crest beside each */}
+    <path d="M3.5 3C3 30 2.6 55 3.4 75M10.5 3c-.6 27-1 52-.4 73M17.5 3c.3 27 .6 52 .2 73M24.5 3c.5 27 .9 51 .5 71" fill="none" stroke="#1e0a1b" strokeOpacity=".6" strokeWidth="3.2" />
+    <path d="M6.6 3c.4 26 .7 50 .3 70M13.6 3c-.2 26-.3 51 .2 71M20.8 3c.5 26 .8 50 .5 70M27.4 3c-.2 25 .1 48 .3 69" fill="none" stroke={CREST} strokeWidth="1.2" />
+    {/* the gilt rod it hangs from */}
+    <path d="M0 .8h30" stroke={GOLD} strokeWidth="2.6" />
+    {/* the gilt hem: a broad gold band along the scallops, a dark inner line, and a gold fringe under it */}
+    <path d="M0 71.5c3 4 6 4 8 0 2 4 5 4 7 0 2 4 5 4 7 0 2 3 5 3 8-1" fill="none" stroke={GOLD} strokeWidth="2.6" />
+    <path d="M0 73.6c3 4 6 4 8 0 2 4 5 4 7 0 2 4 5 4 7 0 2 3 5 3 8-1" fill="none" stroke={INK} strokeWidth=".7" />
+    <path d="M2 75.5v3.4M5 76.6v3M8 75v3.6M11 76.6v3M14 75.2v3.6M17 76.6v3M20 75.2v3.6M23 76.6v3M26 75.4v3.4M29 74.6v3.2" fill="none" stroke={GOLD} strokeWidth=".9" strokeLinecap="round" />
   </svg>
 )
 
@@ -197,7 +204,7 @@ export default {
   finalcurtainDrop: (p, ctx) => {
     const ms = Math.round(1500 * ctx.speed)
     return [-1, 1].map((s) => (
-      <div key={`fd${s}`} style={{ position: 'absolute', left: s < 0 ? '4%' : '50%', top: '-4%', width: '46%', height: '100%', transformOrigin: '50% 0', filter: `drop-shadow(0 1cqw 0 #0009)`,
+      <div key={`fd${s}`} data-fc-drop="" style={{ position: 'absolute', left: s < 0 ? '4%' : '50%', top: '-4%', width: '46%', height: 'var(--fc-dh, 100%)', transformOrigin: '50% 0', filter: `drop-shadow(0 1cqw 0 #0009)`,
         animation: `lgfinalcurtainDrop ${ms}ms cubic-bezier(.5,0,.6,1) both` }}>
         <Panel flip={s > 0} />
       </div>
@@ -226,7 +233,10 @@ ${B}${P(3)} [data-fc-teeth] { --fc-tx: 12%; --fc-tw: 26%; --fc-ty: 74% }
 @keyframes lgfinalcurtainBeam { 0% { transform: rotate(var(--r)) scaleY(0); opacity: 0 } 30% { transform: rotate(var(--r)) scaleY(1); opacity: 1 } 100% { transform: rotate(var(--r)) scaleY(1.1); opacity: 0 } }
 @keyframes lgfinalcurtainSwish { 0% { transform: translateX(40cqw) skewX(-14deg); opacity: 0 } 12% { opacity: 1 } 40% { transform: translateX(0) skewX(6deg) } 58% { transform: translateX(-2cqw) skewX(-2deg); opacity: 1 } 100% { transform: translateX(-30cqw) skewX(10deg); opacity: 0 } }
 @keyframes lgfinalcurtainTooth { 0% { transform: none; opacity: 0 } 8% { opacity: 1 } 100% { transform: translate(var(--x1), 52cqw) rotate(var(--r)); opacity: 0 } }
-@keyframes lgfinalcurtainDrop { 0% { transform: scaleY(0); opacity: 0 } 6% { opacity: 1 } 40% { transform: scaleY(1.04) } 46% { transform: scaleY(.98); opacity: 1 } 52% { transform: scaleY(1) } 62% { opacity: .3 } 72%, 100% { transform: scaleY(1); opacity: 0 } }
+/* the drop: phase 3's stops above its gilt head (the head sags and the jaw drops below its hem); it lifts away soon
+   after the climax so the slump is seen */
+${B}${P(3)} [data-fc-drop] { --fc-dh: 66% }
+@keyframes lgfinalcurtainDrop { 0% { transform: scaleY(0) skewX(4deg); opacity: 0 } 6% { opacity: 1 } 30% { transform: scaleY(.8) skewX(-3deg) } 40% { transform: scaleY(1.04) skewX(1deg) } 45% { transform: scaleY(.98) skewX(0); opacity: 1 } 50% { transform: scaleY(1) } 56% { opacity: .25 } 62%, 100% { transform: scaleY(1); opacity: 0 } }
 /* THE DRAWING: hit */
 ${kf('lgfinalcurtainJolt', [['0%'], ['12%', 'translateY(-2px) rotate(-1.5deg)'], ['34%', 'translateY(1px) rotate(1deg)'], ['60%', 'rotate(-.4deg)'], ['100%']])}
 ${kf('lgfinalcurtainRippleL', [['0%'], ['14%', 'skewX(4deg)'], ['34%', 'skewX(-3deg)'], ['56%', 'skewX(1.5deg)'], ['100%']])}

@@ -179,3 +179,18 @@ The drawing's own parts now act in every fight moment, in all three phases (only
 Checks: `npx vitest run` 277 files, 4470 tests passed. `EBIKI_ONLY=raids/finalcurtain check-art` (joints, moment-clip, ko-hold, idle-breath included): 0 failures, 2 warnings (joint warns only for this boss: the P3 knockout head moves 10.5 units off the neck at its drop, which is the intended drop; P1/P2 have no head wrapper). Sheets: `.scratch/fcfight-r1/sheet-<moment>.png` (arena card), `boss-<moment>.png` (boss crop), `ko-timeline-p1..p3.png`, `ko-700-*.png`/`ko-1000-*.png`.
 
 Still weak: the knockout's dropped curtain covers the whole figure for about half a second, so the slump is seen only as it lifts; the P2 assault sleeve rises a long way from the raised glove before it turns under the hearts; the strike rakes are small at panel size; second wind and shield are close to each other.
+
+## Fight look round 2 (2026-12-08)
+
+The fix list from docs/reviews/apex-finalcurtain-fight-review-v1.md, in order:
+
+1. P3 at the left edge: its strike has its own body move (`finalcurtainLash`): a small gather back, then the whole curtain leans toward the hearts and swings back, so the gilt head no longer swings off the card. The held knockout pose (`finalBow`) now settles a few px to the right with a smaller tilt.
+2. "HEAVY BLOW!" and the other strike labels pop in from 1.35x instead of the shared 2.4x for this boss (`lgrFinalcurtainLabel`), so the first frames stay inside the card.
+3. Knockout drop: each falling panel now has deep folds, a gilt rod, a broad gilt hem with a dark line and a gold fringe; it swings as it falls and lifts away sooner (gone by 62% of its play, about 0.55 s fully closed). In P3 it stops above the gilt head (66% height), so the head is seen sagging and the jaw dropping below its hem.
+4. Compact held pose: in P3 the DEFEATED! tag (and its pop in the cinematic) sits up on the cornice, so the fallen face stays clear in both layouts.
+5. Ovation floater: the bonus number left the text in all four locales ("Standing ovation!", "Curtain call!"); the floater now reads "-5 Standing ovation!" with the bonus inside the damage, one number.
+6. Sharpen scraps bigger, lighter rose so they show on the velvet; the heart landing has a white-hot flash, two gold rings and a bigger red burst.
+
+Checks: `npx vitest run` 277 files, 4470 tests passed. `EBIKI_ONLY=raids/finalcurtain check-art` (joints, moment-clip, ko-hold, idle-breath included): 0 failures, 2 warnings (the same as round 1: the P3 knockout head drop off the neck, 10.5 units; no head wrapper in P1/P2). Sheets: `.scratch/fcfight-r2/` (`sheet-<moment>.png` arena card, `boss-<moment>.png` crops, `boss-four.png`, `sheet-early.png` first 320 ms, `sheet-land.png` heart landing, `ko-timeline-p1..p3.png`, `ko-arena-sheet.png` real arena full and compact).
+
+Still weak: the folds on the drop read faintly at panel size (the hem and fringe carry it); no crack is drawn on the P3 head (it sags and the jaw drops instead); the compact tag on the cornice slightly overhangs the box top; the sharpen scraps fall from above the box and are best seen mid-fall; the dev contact page (`?moment=ko`) does not apply the P3 short drop (it is a per-phase rule on the arena root), only the real arena does.

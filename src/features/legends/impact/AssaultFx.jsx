@@ -441,8 +441,11 @@ export const IMPACT_DRAW = {
     const s = Math.max(16, c.S * 0.55)
     return W0(c, <>
       {[-1, 0, 1].map((i) => <div key={i}>{slash(c, { x: c.tx + i * 7 * c.k, y: c.ty + i * 3 * c.k, len: c.S * 1.15 * c.k, w: 5 * c.k, rot: 62, delay: 20 + (i + 1) * 40 })}</div>)}
-      <div style={{ ...at(c.tx, c.ty, c.S * 1.3 * c.k, c.S * 1.3 * c.k), borderRadius: '50%', border: `${Math.round(3 * c.k)}px solid ${c.color}`, animation: `lgaRing 420ms ease-out ${ms(c.land)} both` }} />
-      {burst(c, 10, '#ff2a4a', c.S * 1.2, 7 * c.k, 97)}
+      {/* the landing has weight: a white-hot flash on the heart, two gold rings, a big red burst */}
+      <div style={{ ...at(c.tx, c.ty, c.S * 0.9 * c.k, c.S * 0.9 * c.k), borderRadius: '50%', background: 'radial-gradient(circle, #ffffff 0 35%, #ffd36b 55%, transparent 72%)', animation: `lgaRing 260ms ease-out ${ms(c.land)} both` }} />
+      <div style={{ ...at(c.tx, c.ty, c.S * 1.5 * c.k, c.S * 1.5 * c.k), borderRadius: '50%', border: `${Math.round(4 * c.k)}px solid ${c.color}`, animation: `lgaRing 420ms ease-out ${ms(c.land)} both` }} />
+      <div style={{ ...at(c.tx, c.ty, c.S * 2.1 * c.k, c.S * 2.1 * c.k), borderRadius: '50%', border: `${Math.round(2 * c.k)}px solid ${c.color}`, animation: `lgaRing 520ms ease-out ${ms(c.land + 90)} both` }} />
+      {burst(c, 14, '#ff2a4a', c.S * 1.5, 8 * c.k, 97)}
       <div style={{ position: 'absolute', left: 0, top: 0, width: s, height: s, fontSize: s * 0.9, lineHeight: `${s}px`, textAlign: 'center', offsetPath: `path('${p.back}')`, offsetRotate: '0deg', offsetAnchor: 'center',
         filter: 'drop-shadow(0 0 6px #ff2a4a)', animation: `lgaIn 1ms linear ${ms(c.land + 220)} both, lgaPlucked ${ms(ASSAULT.holdMs - 220)} cubic-bezier(.5,0,.7,1) ${ms(c.land + 220)} both` }}>❤️</div>
     </>)
