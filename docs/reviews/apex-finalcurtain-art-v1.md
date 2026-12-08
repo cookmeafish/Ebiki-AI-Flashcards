@@ -114,3 +114,37 @@ the start backup is `start.svg`, and the splice script for the rewritten blocks 
 - The P2 lower velvet lip ends square at both sides.
 - Body-only P1-P3 is at 0.685 against 0.700: little room left if P1 widens again.
 - Fight content is still missing, so the moment-clip, ko-hold and smooth checks have not run.
+
+## Round 3 (the fix list from review v1)
+
+Images: `.scratch/finalcurtain/r3/` (`panel.png`, `panel-grey.png`, `panel-grey-blur.png`, `zoom_p1..p3.png`, `sil/`, `sil-body/`). The edit script is `splice3.py`, run over `start.svg` (the round 2 file).
+
+What changed, in the review's order:
+1. **P3 rip:** a jagged diagonal tear runs from the cornice at x 46 down to the hem at x 79. Its torn lip is curled back, showing a lighter plum lining with a lit fold line, and loose threads flutter. The left skin is ripped off and peeled out to the left: a narrow flap with a jagged edge, lining along that edge and a curled hem. The head sits in the hole, in front of a dark interior that has three gilt ribs.
+2. **P3 neck:** the bead rings are gone. In their place is one carved gilt S-scroll, about 45 units long and 14 to 17 wide, with dark and lit sides, a carved centre channel, six acanthus leaves along its back, a big volute at the shoulder and a small one at the bend. It is drawn in front of the torn skin and behind the head.
+3. **P3 gloves:** the left glove's cuff comes out of a fold in the peeled flap, with a gilt cuff ring. Its claws hook over the flap's torn edge, where small fresh tears show. The right glove is a long arm out of the hem's fold, its fist dragging the torn panel's corner out wide. Neither sits on a stub.
+4. **P3 jaw:** it has snapped off its hinge. There is a dark gap, a sheared pin stub and jagged break edges on both the skull and the jaw. The jaw is heavier, shorter (scaled 0.86), dropped about 14 degrees, with a bite missing from its lower edge, a glowing crack and a carved scroll knob at the chin. The rest pose is on the outer group and the idle on an inner one.
+5. **P1:** the slit is drawn in narrow by velvet lips over the old opening and pinched shut under the eye by the left glove. The lid rests lower, so only a strip of the eye shows: sly. The tassel now hangs on a gilt cord from the cornice.
+6. **Gloves:** they are about 1.45x bigger in P1 and P2, and the claws scale with them. The P3 gloves are redrawn at the bigger size, with longer forearms. The P1 right fold is wider, so the longer forearm stays tucked in.
+7. **P2:** both panels are flung up and out in billowing swags, with fold lines fanning from each fist and a sag line from the fist to the cornice. The right panel is drawn on its own and hangs lower. The tongue is redrawn as an S lash: it bends right, then left, then sweeps round with the tip lifted, and its underside shows at the turn and the tip.
+8. **Depth:** each velvet pleat has a shadow band, a dark core, the tint, a tint-hi crest and a thin pale rim. The cornice has a bright top edge, dark recesses and a lit bead line, with the shell's right half in shade. The head has a dark recess under the brow and highlights on the brows, nose and cheek. The neck has 4 value steps.
+
+Checks:
+
+| Check | Result |
+|---|---|
+| Silhouettes, full | P1-P2 0.566, P2-P3 0.659, P1-P3 0.625 (kitsune 0.671 / 0.863 / 0.699) |
+| Silhouettes, body-only (tongue and tassel hidden) | P1-P2 0.526, P2-P3 0.631 (limit 0.641), P1-P3 0.616 (limit 0.700). PASS |
+| check-art, `EBIKI_ONLY=raids/finalcurtain` | 0 failures, 1 warning (no head wrapper in P1/P2, by design) |
+| check-idle-breath | 0 failures |
+| art.test.js | 151 of 151 pass |
+
+Colour, greyscale and blur panels and the 4x zooms were looked at. The grey blur still reads three different moments: a shut curtain with a peeking eye, an open throat with a lashing tongue, and a carved head ripping out of a torn curtain.
+
+Still weak:
+- The head covers most of the tear, so the rip mainly reads from the curled lining right of the head, the lining above it and the dark hole below the jaw. The left flap is thin at panel size.
+- The jaw is better but still long and tube-like at panel size. The break shows at 4x more than at 1x.
+- P1: the panel's ink outline along the old, wider gap still shows as a thin seam outside the new lips.
+- P2: the tongue's S reads partly as a hook.
+- The left P3 glove's claws sit close to the neck, so the grip on the flap edge is busy at 1x.
+- Fight content is still missing, so the moment-clip, ko-hold and smooth checks have not run. `raidDrafts.js` stays uncommitted.
