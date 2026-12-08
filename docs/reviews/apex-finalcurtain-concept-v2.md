@@ -271,3 +271,27 @@ Each reviewer fix from v1 first, then my own attack on v2.
   eye's heat and the jaw's dark gap before adding carving.
 - **Body-only P1-P3:** at 0.675 it has the least room; rerun it every round.
 - **The gloves:** judge them beside the Showman on the render (v1 fault 4).
+
+## Independent review of v2 (2026-12-08)
+The same reviewer as v1 (did not write either sheet). Read against the v1 review, the checkmarks, the lessons, the
+family panels and the blockout silhouettes in `.scratch/finalcurtain/sil/`.
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | Something happens; P2 and P3 each a WTF | PASS | P3 is now a real reveal: the curtain was skin, and a gold skeleton's head bows out of it. That is new information, not P2 with more added. |
+| 2 | Distinct from Puppeteer, Showman, Chronos | PASS | Off-centre, three-quarter, gold, on a neck, torn cloth: none of the Puppeteer's centred white skull, eye and grin, and nothing pulled off as with the Showman. Chronos holds only while the gilt stays warm carved ornament (leaves, scrolls), never plates. Section 8 says so. |
+| 3 | Anchor and silhouettes | PASS (tight) | The cornice and the same eye and teeth carry the anchor. The blockout beats the kitsune on every pair, but body-only P1-P3 sits at 0.675 against 0.700: rerun every round. |
+| 4 | Ghost, hat, statue, mask on a stick | PASS on ghost and hat; RISK on stick and statue | No cloth over the gold, and the cornice is the shoulders. But a lone carved head on a long thin neck from a curtain reads as a head on a rod (a puppet: the family). The blank gold eye pushes it toward a statue. |
+| 5 | Threat | PASS | P1 now has teeth and claws. The P3 head is the biggest face in the set, leaning at you. |
+| 6 | Typecast | PASS | The 3-answer minimum and the "powers are not choices" rule close both holes. Still nothing timed, hidden or taken. |
+
+**Verdict: ready for the artist,** with these two changes written into the brief:
+1. **The neck is thick and part of a body:** at least half the head's width, carved like vertebrae or scrolled
+   muscle. Through the rip, show more of the gold skeleton: a collarbone or shoulder scroll under the cornice, two or
+   three rib scrolls, and the gilt arm running to the left glove. It must read as a skeleton under skin, never a head
+   on a pole.
+2. **Keep it alive, not a statue:** the blank eye gets a deep carved lid pulled into the leer. The crack glows. The
+   living eye stays the hottest point.
+
+**First render gate:** the panel and its greyscale version, judged on "head on a stick?", "Chronos?" and "statue?"
+before any detail pass.
