@@ -1,0 +1,76 @@
+# The Arena Mammoth (draft apex): art v1, artist's report (2026-12-08)
+
+Drawn by hand from [concept v2](apex-behemoth-concept-v2.md), including the changes in its "Independent review of v2".
+Started from `.scratch/behemoth/blockout-v2.svg`. Nothing is committed. It is NOT in `RAID_DRAFTS` (it was added
+locally to render the asset view and taken out again), so no fight content exists and none was written.
+
+## Files
+- Drawing: `public/assets/legends/raids/behemoth.svg` (388 paths, 22 idle animations; kitsune 787 and 138).
+- Working parts and renders: `.scratch/behemoth/r1/`
+  - `panel.png` (owner-view Phase drawings panel, 2x), `panel-grey.png`, `panel-grey-blur.png`;
+  - `zoom4x_p1..p3.png` (each phase at 4x), `face3.png`, `shedcrop.png`;
+  - `sil/`, `sil-body/`, `sil-nospears/` (silhouettes);
+  - sources: `p1.svg`, `p2.svg`, `p3.svg`, `head.svg`, `tail.svg`, `build.sh`, `preview.mjs`. The four spears come from
+    a small helper (one spear construction, four parameter sets: root, tip, blade type, binding, idle timing).
+
+## The three moments
+- **P1, PAWS THE SAND:** head low, tusks forward, round bloodshot eyes narrowed under a heavy brow shelf, it drags its
+  right forefoot back through the sand and throws a spray while it measures its charge; a broken spear shaft and an
+  arrow already stick out of its shoulder coat.
+- **P2, THE TRUNK HISSES:** head up, ears flared wide, forelegs braced apart, its trunk rises in an S and ends in a
+  cobra with its hood open (venom green), fangs bared, forked tongue flicking at you.
+- **P3, REARS AND RAISES ITS SPEARS:** it rears bellowing, the left foreleg high with the cracked sole to you and a
+  sword grown out of the knee as a spur; four champions' spears grown into its shoulders, sheathed in hide to half way,
+  fan out from both sides; the right foreleg stamps down at you on a champion's round shield grown in as its sole; the
+  coat is half shed and strands fall away; the serpent arches back over the brow, hissing.
+
+## First render gate (from the concept), judged on the panel and the blurred greyscale
+| Question | Verdict | Note |
+|---|---|---|
+| WTF (grew them in)? | PASS, moderate | The shield sole and the hide cones running onto bare wood read as body parts, not stuck-in sticks. The read is "spears grow out of it", not yet a jaw-drop. |
+| Hedgehog or geode? | PASS | Two uneven side fans of four, plus a sword and a shield; no disc, nothing above the head. |
+| Titan in P1? | PASS | Curved dome and shaggy edge, round bloodshot eyes with amber irises, no slits, no square shoulders. |
+| Tentacles? | PASS, watch | The sleeves are now cones that taper onto straight wood with bindings and blades (round 1 had cuffed sleeves that read as ARMS holding spears; fixed). At panel size the left pair can still read as extra arms for a moment. |
+
+## Checkmarks (judged on `panel.png`, colour and greyscale)
+| # | Item | Verdict | Note |
+|---|---|---|---|
+| 0 | Every phase interesting | PASS | paws and sprays / the trunk is a cobra / weapons as anatomy, shield foot |
+| 1 | Phase feel | PASS | low wedge, cross with an S, tall lopsided shape; three verbs, holds in greyscale |
+| 2 | WTF in P2 and P3 | PASS (P2), WEAK PASS (P3) | P2 lands at once. P3 has a lot to read (raised leg, four spears, sword, shield, serpent) and the "grown in" idea needs a second look |
+| 3 | Clarity | WEAK | One big figure each phase. In P3 the face is not the brightest thing: the tusks and the green hood pull the eye as much; P1 tusks outshine the narrowed eyes |
+| 4 | Detailed and beautiful | WEAK | Two to three value steps on hide, coat, ivory and bronze, dark recesses and lit edges on tusks, blades and shield; still far below the kitsune's finish (388 paths) |
+| 5 | Threat | PASS (P2, P3), WEAK (P1) | P3 roars with crushed brows and bulging eyes; P1 glares but its low pose and small eyes read more grumpy than deadly |
+| 6 | Same character, different silhouettes | PASS | Same dome, fringe, brow, round bloodshot eyes, bronze-capped tusks, rust collar, saffron cloth on the girth |
+| 7 | Nothing broken or stray | PASS with notes | Legs whole (shoulder, knee, ankle, sole); no floating parts at 4x. Notes below |
+| 8 | Smooth, sensible motion | PASS on measurement | Idle only in parts: paw drag and spray, trunk sway, lids blink, ear tremble, hood flare, tongue flicks, iris dart and tremble, spear lift per spear, jaw working, banner rag, falling strands, dust ring. Not measured in the throttled real asset view |
+
+## Checks (live file, agent server 3001, Playwright's bundled Chromium; behemoth was in RAID_DRAFTS for these)
+- **Silhouettes, full:** P1-P2 0.618, P2-P3 0.677, P1-P3 0.650 (kitsune 0.671, 0.863, 0.699). PASS.
+- **Body-only** (`--hide=.lg-behemoth-sand,.lg-behemoth-dust,.lg-behemoth-shed`): P1-P2 0.536, P2-P3 0.601 (kitsune
+  0.591, within +0.05), **P1-P3 0.561** (limit 0.700). PASS.
+- **Body-only with the spears hidden too:** 0.516 / 0.550 / 0.562. The pose carries the change, not the spears.
+- **`EBIKI_ONLY=raids/behemoth check-art.mjs`:** 0 failures, 0 warnings (one clip failure on the P2 hood, 24.5 past
+  the frame at the top of its sway, was fixed by lowering the hood).
+- **`check-idle-breath.mjs behemoth`:** 0 failures; no whole-figure loop.
+- **`npx vitest run src/features/legends/art.test.js`:** 153 of 153 with behemoth in the drafts list (round before the
+  last strand restyle), 151 of 151 after the drafts line was reverted.
+- Not run: check-joints with a real fight, check-moment-clip, check-ko-hold, check-smooth (need fight content).
+
+## Still weak (honest)
+- **Humanoid read in P3:** a rearing elephant seen head-on with one foreleg raised looks like a figure raising a fist,
+  and the belly coat with its zigzag edge plus the girth reads a little like a skirt and belt. Show more of the hind
+  legs' weight, lose the zigzag regularity, and let the coat hang in long matted strands.
+- **Spears as arms:** the left pair, sleeved in grey hide and starting at the shoulder, can read as extra arms for a
+  moment. Shorter, darker cones and more bare wood would push them further toward "quills".
+- **P3 value order:** the face should be the clear first read; the tusks, the bright green hood and the white sole
+  toenails compete. Dim the hood one step and brighten the eye whites and the throat edge.
+- **Mane collar in P3:** the two rust pieces beside the jaw read as cheek flaps or sideburns.
+- **Shield foot:** the hide cap over the rim reads partly as a helmet sitting on the shield; the ankle above it needs
+  a clearer taper into the cap.
+- **P1:** the figure is smaller in its box than the kitsune's, and the sand plate looks a little like a figurine base;
+  the narrowed eyes read grumpy before menacing.
+- **Finish:** pleats of the coat are strokes, not shaped clumps; ears are flat fills with a few veins. Far below the
+  kitsune's detail.
+- **The right shoulder foreshadow** (spear and arrow) sits above the shoulder in P1 and low on the flank in P2: it does
+  not stay in one place.
