@@ -164,3 +164,21 @@ champion left a weapon in it, and it kept them. Now it fights with them."
   - "tentacles?".
 - **Body-only P1-P3:** 0.569; rerun every round.
 - **Depth:** as v1 A9. Hide and coat get 2 to 3 value steps; ivory, bronze and iron get dark recesses and bright edges.
+
+## Independent review of v2 (2026-12-08)
+Same reviewer as v1, same six items, judged against v2, `blockout-v2.svg` and the `sil-v2*` pictures.
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | Moments / WTF | **PASS** | The body itself changes now. "Its foot is a shield" is a one-second WTF and the strongest read; spears in hide sleeves on muscle ridges belong to the creature, not stuck in it. P1 and P2 unchanged and passing. |
+| 2 | Distinct | **PASS** | Two uneven side fans of named weapons are not the geode's radial disc. Nothing is drawn out or held (not the sphinx). The coat is shed by the change, not a curtain reveal (not the Final Curtain). |
+| 3 | Silhouettes | **PASS** | Body-only 0.434 / 0.490 / 0.569 against 0.626 / 0.591 / 0.700; 0.587 with no quills, so the pose carries it. In the 120 px blockout the quills mostly cross the torso and barely break the outline: the artist must let the tips clear the body. |
+| 4 | Drawable | **PASS, with changes** | Titan, cute, horns and floating-sole guards are now in the brief. Two risks are left. (a) Tentacles: four tapering hide tubes plus a flexible serpent-trunk. (b) The word "quills" invites a porcupine and a hedgehog read. |
+| 5 | Threat | **PASS** | A shield foot coming down at you, weapons raised. |
+| 6 | Stampede | **Fair PASS, frequency not yet** | It has texture now (clean 2, block 2, choice 1, a miss holds, nothing taken). But a slam on every 3rd clean answer is likely 3+ slams a run: too frequent. |
+
+**Verdict: ready for the artist**, with these changes in the brief:
+1. The hide sleeve covers only the root HALF of each shaft (not to the last fifth). Shafts are dead straight and rigid, with the wood and the binding visible. A spear never bends, so it can never read as a tentacle.
+2. In the brief, call them "spears" (raised like quills), never "quills" alone.
+3. The spear tips clear the body outline on both sides at 60 px. Rerun the silhouettes once that is done.
+4. Stampede: set the wall at 7 steps (4 clean answers, or 7 with choices; at 5 or 6 it still slams on every 3rd clean answer). Accept it only if reachability shows 1 to 2 slams in a typical run.
