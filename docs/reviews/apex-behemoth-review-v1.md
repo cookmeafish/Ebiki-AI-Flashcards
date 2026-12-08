@@ -88,3 +88,79 @@ removes all three.
    - check-art and check-idle-breath;
    - a new owner-view panel, in colour, greyscale and blurred greyscale, judged first on the four first-render-gate
      questions and the deity check.
+
+## Re-review after rounds 3 and 4 (2026-12-08)
+
+Judged on the CURRENT `public/assets/legends/raids/behemoth.svg`. It is byte-identical to `.scratch/behemoth/r4/behemoth.svg`
+(commit b979f7e). Panels and zooms used: `.scratch/behemoth/r4/` (`panel.png`, `blur.png`, `p3.png`, `z3face.png`,
+`z1top.png`), set beside `.scratch/behemoth/review2/kitsune-panel.png`. The numbers (646 paths, silhouettes,
+check-art, idle breath) are from the art log; I did not rerun them.
+
+### Deity check: PASS
+P3 is now a side-on quadruped:
+- the barrel runs diagonally, with two hind legs planted at the back;
+- the head is three-quarter, turned with the body and thrown up in a bellow;
+- the spears rise from the spine and rump, well away from the head;
+- the shield is on the end of a foreleg, not in a hand.
+
+Nothing reads as an upright figure with arms, in colour or in blur. Change 1 is done.
+
+### Checkmarks
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 0 | Every phase interesting | **PASS** | P1 now visibly paws (the foot in front with a furrow and a spray arc). P2's trunk is a cobra. P3 rears and bellows with weapons in its body. |
+| 1 | Phase feel | **PASS** | Low block, braced cross, diagonal rear: three different verbs and shapes that hold in greyscale. |
+| 2 | Interesting / WTF in P3 | **FAIL, close** | At 2x zoom "its foot is a shield" reads (cuff over the rim, toenails in the rim). At panel size, and in blur, the horizontal foreleg ending in a round wooden disc reads as a cannon barrel or a cart wheel on a log. The spear sleeves, a stack of ring wrinkles on a hard-outlined cone, read as drill bits or shell casings pushed into the back, not hide grown up the shaft. The idea needs a second look, so not a one-second WTF. |
+| 3 | Clarity | **PASS, weak** | One big figure that fills its box, and the blur reads. The head is still a knot: cobra hood, trunk, far eye, both tusks and the mane crest overlap in the top-left; P2's face is the cleaner read. |
+| 4 | Detailed and beautiful (vs the kitsune) | **FAIL** | Much better (646 paths, joint bulges, a leather girth, ear veins, an organised belly coat). But beside her it is still flat and drab: one grey hue for the whole figure, little light colour, and wrinkles drawn as repeated "(((" tally marks that look stamped. She reads crafted, he reads clip-art. |
+| 5 | Threat | **PASS** | P3 is the biggest and loudest phase: the open bellowing jaw and the bloodshot near eye now lead. P1 is a heavy scarred block with its tusks forward and its foot pawing: dangerous, not cute. |
+| 6 | Same character, different silhouettes | **PASS** | Same dome, bloodshot amber eyes, bronze-capped tusks, rust collar and saffron cloth. The log has body-only 0.611 / 0.540 / 0.597, under every limit. |
+| 7 | Nothing broken or stray | **PASS, with notes** | The legs connect; the neck now joins the head. Two notes: the cone sleeves have a hard outline right where they meet the back, so they look set ON the body; the brown wedges beside the hind feet are unnameable at panel size (sand? hooves?). |
+| 8 | Smooth, sensible motion | **PASS on measurement only** | The log has check-art and check-idle-breath at 0 failures. Not yet seen in the throttled real asset view or in a fight. |
+
+### The extra questions
+- **Is P3 the most impactful AND the clearest phase?**
+  - Most impactful: yes, now.
+  - Clearest: not yet. P2 still reads faster, because of P3's head knot and the shield-foot misread.
+- **Does "grew its enemies' weapons into its body / its foot is a shield" read in one second at panel size?** Not
+  yet. It reads at zoom, and the panel gives "spears stuck in a big elephant, a wheel on its leg".
+- **P1 threat:** passes. The lean (a skew) is barely visible, and that is acceptable. The hump clumps read as a row of
+  sausages or fingers along the dome (`z1top.png`), which softens it.
+- **Detail and beauty against the kitsune:** fails, as above. The artist's three flags are all real: the stamped
+  wrinkles, the cone sleeves, and P1's skew (minor).
+
+### Verdict: NOT ready for fight content (close)
+The deity read, the size and the threat are fixed. What is left is the one-second read of the WTF, the head knot, and
+finish. No silhouette or pose change is needed except the raised foreleg.
+
+### Changes, most important first
+1. **Make the shield foot read as a FOOT.**
+   - Bend the raised foreleg at the knee and the wrist, so it is no longer one straight horizontal tube.
+   - Lift it higher, with the sole turned toward the viewer and foreshortened into an ellipse.
+   - Show the toes as a pad around the rim, so the round shape is clearly the bottom of a foot coming down. A
+     straight limb ending in a disc reads as a cannon or a wheel.
+2. **Make the spear sleeves living hide, not ringed cones.**
+   - Drop the stacked rings, and remove the hard outline where each sleeve meets the back.
+   - Let the hide flow out of the back as a swelling of the same body colour and shading, with irregular folds and
+     a torn edge on the wood.
+   - The swelling at the root should be wider than the cone tip is long. The test: blur it, and it must read as
+     "spear coming out of a lump of flesh", not as a drill bit.
+3. **Untangle the head.**
+   - Give the cobra hood a clear gap of background from the dome.
+   - Simplify or lower the jagged mane crest.
+   - Keep the far eye and the far tusk tucked in, so that only the near eye, the jaw and the near tusk read.
+4. **Replace the tally-mark wrinkles.**
+   - Use fewer folds, each a shaped crease with a lit lip and a shadow, all of different lengths and following the
+     form.
+   - None should repeat as "(((".
+5. **Bring in beauty, not more marks.**
+   - Add a second warm hue (a warm rim light or bounce from the sand) on the hide.
+   - Push the value range on the ivory and bronze.
+   - Make the tusks and shield sole the jewels the kitsune's ornaments are. Path count matters less than this.
+6. **P1 hump:** break the even row of rounded locks into uneven matted clumps of different sizes.
+7. **Small fixes:** name or remove the brown wedges at the P3 hind feet.
+8. **Recheck after the round:**
+   - a new panel in colour, greyscale and blur, judged first on the one-second read of "foot is a shield" and "spears
+     grown in" at panel size;
+   - the silhouettes;
+   - check-art and check-idle-breath.
