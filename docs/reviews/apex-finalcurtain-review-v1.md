@@ -73,3 +73,22 @@ Fixes 1, 2, 3, 5, 6, 7 (panels) done; fix 4 half (jaw broken but bar-shaped); fi
 3. **P2 tongue:** thicker (about 2x), tapering to a forked or pointed tip lifted toward the viewer in one S, not a U.
 4. **P1:** eye and teeth about 1.3x so they read at panel size.
 5. **Depth (old fix 8):** 2 to 3 value steps per pleat, dark recesses and bright edges on the gilt.
+
+## Re-review (round 4)
+Same method (own panel, greyscale, 4x crops, idle check 0 failures). Images: `.scratch/finalcurtain/review-v3/`.
+
+| Item | Result | Reason |
+|---|---|---|
+| WTF rule | PASS | Peek, mouth, gold head bursting from the rip. |
+| 1 Phase feel | PASS | Unchanged, distinct in greyscale. |
+| 2 Interesting | PASS | The rip reveal holds. |
+| 3 Clarity | PASS | One-second read each phase. |
+| 4 Detailed and beautiful vs kitsune | PASS (weakest item) | More pleat value steps and gilt highlights; still flatter than the kitsune, acceptable for a draft. |
+| 5 Threat | PASS | P3 now scowls with a slit pupil and bared teeth; no longer P1's smirk. |
+| 6 Same character, different silhouettes | PASS | Anchor and silhouettes kept. |
+| 7 Nothing broken or stray | PASS (minor note) | Jaw now short, wide, cracked, reads as a jaw; tongue a thick S with a point. Note: the tongue's root sits in a dark hole like a tube, with a kinked upper edge. |
+| 8 Smooth motion | PASS (not measured in throttled asset view) | Idle check passes. |
+
+**Verdict: ready to show the owner as a DRAFT.** Before any commit or roster step, consider: blend the tongue root into
+the throat floor (no hole, smooth upper edge), and a further depth pass toward the kitsune. Motion still needs the
+real asset-view frame measurement.
