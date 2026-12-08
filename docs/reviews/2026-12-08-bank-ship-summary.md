@@ -20,7 +20,9 @@ The new 2.3 and 2.4 questions were written against the corrected course text. Wi
   - "Only the manufacturer can fix firmware" becomes "Fixes normally come from the device or component manufacturer".
   - "detected by EDR behavior monitoring" becomes "EDR behavior monitoring can detect it".
 - **Learner progress is safe.** A card a learner already added to their Anki deck keeps the text it was added with. Only the Legends lesson shows the new wording.
-- **Risk to know about:** the corrected text lives in `dev/careers/out/next/`, which git ignores, so it has no saved history. Shipping copies it into the tracked course file. Until then, deleting that folder by accident would lose it.
+- **Where the corrected text lives:** the built copy is in `dev/careers/out/next/`. Git ignores that folder on purpose: since career mode began (commit 3f7936f), `dev/careers/out/` has held build outputs that stay local, and only the finished course ships.
+- **It can be rebuilt.** Its sources are all tracked and committed: `cards/d2-cards.r18.json`, `cards/d2-extras.r7.json`, `knowledge/d2a-knowledge.r21.md` and `knowledge/d2b-knowledge.r11.md` under `dev/careers/sources/security-plus-sy0-701/`.
+- **A dated copy of the build is kept too**, in `dev/careers/private/backups/out-next-2026-12-08/` (also ignored, local to this machine), checked identical to the original. Shipping copies the text into the tracked course file.
 
 ## 2. The practice exam, section by section
 
