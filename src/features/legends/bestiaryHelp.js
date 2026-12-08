@@ -38,12 +38,20 @@ const tx = (t, key, vars) => {
 export const raidBossName = (t, motif) => tx(t, `lg_raidBoss_${motif}`) || motif
 
 // The family trees a boss is drawn in (the asset view's "Boss families"): its tree's name, and what it is made from.
-// A tree holding a DRAFT (raidDrafts.js) is left out unless `drafts` (only the asset view's bestiary asks): else a game
-// boss in a draft's tree would name that tree, and the draft through "made from", in Help's roster.
+// A DRAFT (raidDrafts.js) is left out unless `drafts` (only the asset view's bestiary asks): a draft has no family in
+// Help's roster and is never named through "made from". A tree a draft apex merely TOPS (an existing tree with a game
+// boss under it) is read without the draft, so that game boss keeps its family; a tree made only for a draft is hidden.
+function withoutDraftTop(tr) {
+  if (!isRaidDraft(tr.top)) return tr
+  const under = (tr.links[tr.top] || []).filter((m) => !isRaidDraft(m) && tr.links[m])
+  return under.length === 1 ? { ...tr, top: under[0] } : null
+}
 export function familyOf(motif, opts = {}) {
-  const trees = FAMILY_TREES.filter((tr) => (opts.drafts || !familyMotifs(tr).some(isRaidDraft)) && familyMotifs(tr).includes(motif))
+  const keep = (m) => opts.drafts || !isRaidDraft(m)
+  const pool = opts.drafts ? FAMILY_TREES : FAMILY_TREES.map(withoutDraftTop).filter(Boolean)
+  const trees = keep(motif) ? pool.filter((tr) => familyMotifs(tr).includes(motif)) : []
   const misfit = FAMILY_MISFITS.motifs.includes(motif)
-  return { trees, misfit, madeFrom: trees.flatMap((tr) => tr.links[motif] || []) }
+  return { trees, misfit, madeFrom: trees.flatMap((tr) => (tr.links[motif] || []).filter(keep)) }
 }
 function familyLine(t, motif, withFrom = true, drafts = false) {
   const f = familyOf(motif, { drafts })

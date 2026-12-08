@@ -13,6 +13,7 @@ export const RAID_TINT = {
   cerberus: '#3fe0c0', tempest: '#2f8fd0', dreamer: '#ff3df0', berserker: '#ff4318', inferno: '#ff5a14',
   swarmqueen: '#eb951a', moonmaw: '#b8a8ff', hydra: '#6fb6f0', kaleido: '#ff7a1a', puppeteer: '#ff2b3d',
   sugarqueen: '#ff3d8b', kitsune: '#e0233e', ophanim: '#ffc650', void: '#9a5cff', horseman: '#f08a1c',
+  deathmoth: '#c2457a',
 }
 export const raidTint = (motif, fallback) => RAID_TINT[motif] || fallback
 

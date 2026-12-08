@@ -32,7 +32,7 @@ export const FAMILY_TREES = [
   { id: 'thunderhead', top: 'tempest', links: { tempest: ['sky'] } },
   { id: 'emberThrone', top: 'inferno', links: { inferno: ['volcano'] } },
   { id: 'warlords', top: 'berserker', links: { berserker: ['dojo', 'castle'] } },
-  { id: 'crypt', top: 'lich', links: { lich: ['graveyard', 'library'] } },
+  { id: 'crypt', top: 'deathmoth', links: { deathmoth: ['lich'], lich: ['graveyard', 'library'] } },
   { id: 'haunting', top: 'banshee', links: { banshee: ['manor'] } },
   { id: 'paleRide', top: 'reaper', links: { reaper: ['frontier'] } },
   { id: 'beastPit', top: 'chimera', links: { chimera: ['savanna'] } },
