@@ -36,6 +36,10 @@ export const ASSAULT_CSS = `
 @keyframes lgaTubeOut { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 @keyframes lgaTubeIn { from { stroke-dashoffset: 0 } to { stroke-dashoffset: 1 } }
 @keyframes lgaSip { 0% { offset-distance: 0%; transform: scale(.6); opacity: 0 } 6% { opacity: 1 } 20% { transform: scale(1.15) } 100% { offset-distance: 100%; transform: scale(.7); opacity: .2 } }
+@keyframes lgaReach { from { offset-distance: 0% } to { offset-distance: 100% } }
+@keyframes lgaReachBack { from { offset-distance: 100% } to { offset-distance: 0%; opacity: 0 } }
+@keyframes lgaClench { 0% { transform: none } 30% { transform: scale(1.18, .8) } 60%, 100% { transform: scale(1.05, .72) } }
+@keyframes lgaPlucked { 0% { offset-distance: 0%; transform: scale(1); opacity: 1 } 100% { offset-distance: 100%; transform: scale(.4); opacity: 0 } }
 @keyframes lgaVig { 0% { opacity: 0 } 18% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes lgaHitShake1 { 0%, 100% { transform: translate(0, 0) } 15% { transform: translate(-7px, 3px) } 30% { transform: translate(6px, -4px) } 45% { transform: translate(-5px, 2px) } 60% { transform: translate(4px, 1px) } 80% { transform: translate(-2px, -1px) } }
 @keyframes lgaHitShake2 { 0%, 100% { transform: translate(0, 0) } 10% { transform: translate(-12px, 6px) } 22% { transform: translate(11px, -7px) } 34% { transform: translate(-9px, 4px) } 48% { transform: translate(8px, 3px) } 62% { transform: translate(-5px, -3px) } 80% { transform: translate(3px, 1px) } }
@@ -83,6 +87,28 @@ function tubePath(c) {
   return {
     d: `M${n(sx)} ${n(sy)}C${n(c1[0])} ${n(c1[1])} ${n(c2[0])} ${n(c2[1])} ${n(c.tx)} ${n(c.ty)}`,
     back: `M${n(c.tx)} ${n(c.ty)}C${n(c2[0])} ${n(c2[1])} ${n(c1[0])} ${n(c1[1])} ${n(sx)} ${n(sy)}`,
+  }
+}
+// The reaching arm's curve: out of the boss at `c.from` (per phase), up or down along the boss box's own edge to the
+// height of the hearts, then in the narrow band just UNDER the hearts row to the heart, rising into it from its lower
+// left. So it never crosses the name, the health bar or the chips under the hearts (the tube's deeper dip did).
+// When the hearts are not beside the boss (another layout), it is one gentle curve.
+function reachPath(c) {
+  const f = (c.from && (c.from[c.phase] || c.from[1])) || [0, 0]
+  const bh = c.bh || c.S / 0.3
+  const sx = c.bx + f[0] * bh, sy = c.by + f[1] * bh
+  const n = (v) => v.toFixed(1)
+  const wy = c.ty + c.S * 0.34, edge = c.bx + bh * 0.5
+  const beside = c.tx > edge + c.S
+  if (!beside) {
+    const c1 = [sx + (c.tx - sx) * 0.45, sy], c2 = [c.tx - (c.tx - sx) * 0.3, c.ty + c.S * 0.3]
+    return { d: `M${n(sx)} ${n(sy)}C${n(c1[0])} ${n(c1[1])} ${n(c2[0])} ${n(c2[1])} ${n(c.tx)} ${n(c.ty)}`, back: `M${n(c.tx)} ${n(c.ty)}C${n(c2[0])} ${n(c2[1])} ${n(c1[0])} ${n(c1[1])} ${n(sx)} ${n(sy)}` }
+  }
+  const wx = Math.max(sx, edge - c.S * 0.2)
+  const a1 = [sx, sy + (wy - sy) * 0.75], a2 = [wx - c.S * 0.6, wy], b1 = [wx + (c.tx - wx) * 0.55, wy + 2 * c.k], b2 = [c.tx - c.S * 0.55, c.ty + c.S * 0.3]
+  return {
+    d: `M${n(sx)} ${n(sy)}C${n(a1[0])} ${n(a1[1])} ${n(a2[0])} ${n(a2[1])} ${n(wx)} ${n(wy)}C${n(b1[0])} ${n(b1[1])} ${n(b2[0])} ${n(b2[1])} ${n(c.tx)} ${n(c.ty)}`,
+    back: `M${n(c.tx)} ${n(c.ty)}C${n(b2[0])} ${n(b2[1])} ${n(b1[0])} ${n(b1[1])} ${n(wx)} ${n(wy)}C${n(a2[0])} ${n(a2[1])} ${n(a1[0])} ${n(a1[1])} ${n(sx)} ${n(sy)}`,
   }
 }
 const orbFace = (c) => <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: `radial-gradient(circle, #fff 0 18%, ${c.color} 42%, transparent 70%)`, boxShadow: `0 0 ${Math.round(c.S * 0.5)}px ${c.color}` }} />
@@ -151,6 +177,35 @@ export const TRAVEL_DRAW = {
             offsetPath: `path('${p.back}')`, offsetRotate: '0deg', offsetAnchor: 'center',
             animation: `lgaIn 1ms linear ${ms(c.land + 40 + i * 110)} both, lgaSip 520ms cubic-bezier(.5,0,.6,1) ${ms(c.land + 40 + i * 110)} both` }} />
         })}
+      </>
+    )
+  },
+  // A long sleeve (velvet in the boss's accent, a gold trim line) reaches out of the boss from `from` along the same low
+  // curve as the tube, a gloved hand at its end, gilt claws first; it holds the heart while the impact plays, then the
+  // arm reels back in. The hand clenches when it lands (the `pluck` impact reads it).
+  reach: (c) => {
+    const p = reachPath(c)
+    const w = 8 * c.k, hold = c.land + ASSAULT.holdMs - 160, G = c.S * 1.05 * c.k
+    const sleeve = (sw, color, extra = {}) => <path d={p.d} pathLength="1" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round"
+      style={{ strokeDasharray: 1, strokeDashoffset: 1, animation: `lgaTubeOut ${ms(c.dur)} cubic-bezier(.2,.7,.3,1) ${ms(c.t0)} both, lgaTubeIn 300ms cubic-bezier(.6,0,.8,.4) ${ms(hold)} forwards`, ...extra }} />
+    return (
+      <>
+        <svg width={c.W} height={c.H} style={{ position: 'absolute', inset: 0, overflow: 'visible', filter: `drop-shadow(0 0 ${Math.round(3 * c.k)}px ${c.color})` }}>
+          {sleeve(w + 3.5 * c.k, '#1a0a16')}
+          {sleeve(w, c.accent)}
+          {sleeve(2 * c.k, c.color, { opacity: 0.9 })}
+        </svg>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: G, height: G * 0.6, offsetPath: `path('${p.d}')`, offsetRotate: 'auto', offsetAnchor: '88% 50%',
+          animation: `lgaReach ${ms(c.dur)} cubic-bezier(.2,.7,.3,1) ${ms(c.t0)} both, lgaReachBack 300ms cubic-bezier(.6,0,.8,.4) ${ms(hold)} forwards` }}>
+          <div style={{ width: '100%', height: '100%', transformOrigin: '88% 50%', filter: `drop-shadow(0 0 ${Math.round(4 * c.k)}px ${c.color})`, animation: `lgaClench 300ms ease-out ${ms(c.land)} both` }}>
+            <svg viewBox="0 0 40 24" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+              <path d="M2 9h14l4-3h12c2 0 2 2 0 2.4h-9l11 .6c2 0 2 2.4 0 2.4l-11-.2 10 1c2 .2 2 2.4 0 2.4l-10-.6 8 1.2c2 .4 1.6 2.6-.4 2.4L20 16.4 16 18H2Z" fill="#e9e1d2" stroke="#1a0a16" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M32 6.4l4.6-1.4-2.2 2.6Z M34 9.4l5-.7-3 2.2Z M33 12.2l5 .5-3.4 1.8Z M30 15.4l4.6 1.4-3.6 1Z" fill={c.color} stroke="#1a0a16" strokeWidth=".6" strokeLinejoin="round" />
+              <path d="M2 8.4h6v10H2Z" fill={c.accent} stroke="#1a0a16" strokeWidth=".9" />
+              <path d="M8 8.4v10" stroke={c.color} strokeWidth="1.2" />
+            </svg>
+          </div>
+        </div>
       </>
     )
   },
@@ -379,6 +434,19 @@ export const IMPACT_DRAW = {
         '--hx': `${-Math.cos(a) * r}px`, '--hy': `${-Math.sin(a) * r}px`, animation: `lgaBurst ${ms(360 + rnd(i, 63) * 200)} cubic-bezier(.6,0,.9,.5) ${ms(c.land + 60 + i * 40)} both` }} />
     })}</div>
   </>),
+  // The claws close ON the heart (three short gilt rakes and a gold ring, kept to the heart so nothing covers the bar
+  // or the name), red bursts out, and the heart is PLUCKED: a red heart rides back along the reaching arm to the boss.
+  pluck: (c) => {
+    const p = reachPath(c)
+    const s = Math.max(16, c.S * 0.55)
+    return W0(c, <>
+      {[-1, 0, 1].map((i) => <div key={i}>{slash(c, { x: c.tx + i * 7 * c.k, y: c.ty + i * 3 * c.k, len: c.S * 1.15 * c.k, w: 5 * c.k, rot: 62, delay: 20 + (i + 1) * 40 })}</div>)}
+      <div style={{ ...at(c.tx, c.ty, c.S * 1.3 * c.k, c.S * 1.3 * c.k), borderRadius: '50%', border: `${Math.round(3 * c.k)}px solid ${c.color}`, animation: `lgaRing 420ms ease-out ${ms(c.land)} both` }} />
+      {burst(c, 10, '#ff2a4a', c.S * 1.2, 7 * c.k, 97)}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: s, height: s, fontSize: s * 0.9, lineHeight: `${s}px`, textAlign: 'center', offsetPath: `path('${p.back}')`, offsetRotate: '0deg', offsetAnchor: 'center',
+        filter: 'drop-shadow(0 0 6px #ff2a4a)', animation: `lgaIn 1ms linear ${ms(c.land + 220)} both, lgaPlucked ${ms(ASSAULT.holdMs - 220)} cubic-bezier(.5,0,.7,1) ${ms(c.land + 220)} both` }}>❤️</div>
+    </>)
+  },
   // The heart's life is pulled out of it, back into the boss.
   drain: (c) => W0(c, <>
     <div style={{ position: 'absolute', left: c.bx, top: c.by - 2, width: c.len, height: 4 * c.k, transformOrigin: '0 50%', transform: `rotate(${c.ang}deg)`, background: `linear-gradient(90deg, ${c.color}, #ff3b5c)`, opacity: 0.55, animation: `lgaVig 900ms ease-out ${ms(c.land)} both` }} />

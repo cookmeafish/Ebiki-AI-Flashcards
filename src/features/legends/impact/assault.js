@@ -7,13 +7,13 @@
 //
 // Every boss has its OWN pair (travel, impact): no two bosses share both. Colors and the glyph come from the boss's
 // impact style (impact/styles.js); `tint` overrides the impact's color where the boss's own would read wrong.
-// `from` (the `tube` travel): where the boss's mouth is, per phase, as [x, y] fractions of the boss box from its center.
+// `from` (the `tube` and `reach` travels): where the boss's mouth is, per phase, as [x, y] fractions of the boss box from its center.
 // The geometry gives `bh` (the box's height) and `phase` for it.
 
 import { BOSS_DATA } from './bosses'
 
-export const TRAVELS = ['thrown', 'swarm', 'shards', 'orb', 'beam', 'bolt', 'lunge', 'arc', 'chain', 'wave', 'shadow', 'tube']
-export const IMPACTS = ['claws', 'cut', 'bite', 'crush', 'blast', 'crack', 'burn', 'frost', 'flood', 'curse', 'shock', 'poison', 'drain', 'sip']
+export const TRAVELS = ['thrown', 'swarm', 'shards', 'orb', 'beam', 'bolt', 'lunge', 'arc', 'chain', 'wave', 'shadow', 'tube', 'reach']
+export const IMPACTS = ['claws', 'cut', 'bite', 'crush', 'blast', 'crack', 'burn', 'frost', 'flood', 'curse', 'shock', 'poison', 'drain', 'sip', 'pluck']
 
 export const RAID_ASSAULT = Object.fromEntries(Object.entries(BOSS_DATA).map(([m, d]) => [m, d.assault]))
 
@@ -23,7 +23,7 @@ export const assaultFor = (motif) => RAID_ASSAULT[motif] || DEFAULT_ASSAULT
 // How it plays (ms after the arena's delay): the boss winds up (its own strike body move), the attack travels, lands.
 export const ASSAULT = {
   travelAt: 120, // the attack leaves the boss
-  travelMs: { thrown: 380, swarm: 420, shards: 360, orb: 400, beam: 240, bolt: 200, lunge: 320, arc: 300, chain: 280, wave: 380, shadow: 420, tube: 300 },
+  travelMs: { thrown: 380, swarm: 420, shards: 360, orb: 400, beam: 240, bolt: 200, lunge: 320, arc: 300, chain: 280, wave: 380, shadow: 420, tube: 300, reach: 320 },
   holdMs: 900, // the impact stays this long after it lands, then fades
   fadeMs: 260,
   big: 1.3, // a heavy blow (two hearts or more): everything this much bigger, the impact twice

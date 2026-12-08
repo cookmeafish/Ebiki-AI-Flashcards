@@ -162,3 +162,20 @@ From the re-review (one small round). Script: `.scratch/finalcurtain/r4/r4.py` (
 Checks: silhouettes body-only P1-P2 within, P2-P3 0.631, P1-P3 0.619 (PASS); full P2-P3 0.653, P1-P3 0.628 (PASS); check-art 0 failures (1 warning: no head wrapper in P1/P2, expected); idle-breath 0 failures; art.test.js 151 of 151.
 
 Still weak: the tongue's inner bends make two carved corners rather than a smooth curve (reads as an S at panel size, sharper than ideal up close); the P3 lower jaw's teeth are small beside the upper row; the P1 teeth sit partly behind the pinching glove.
+
+## Fight look round 1 (2026-12-08)
+
+The drawing's own parts now act in every fight moment, in all three phases (only the whole box moved before). Template: the deathmoth fight review.
+
+- Pivots per part and per phase (`impact/bosses/finalcurtain.parts.jsx` `PIVOT`), shared with `fx/finalcurtain.jsx`.
+- Hit, crit, sharpen: the panels ripple or billow, the eye winces, the teeth clack, the tassels swing; P3 the gilt head recoils and the jaw drops. P3's left panel stays inside the frame (it sits on the left edge).
+- The boss's strike: the striking glove lashes out with three gilt rakes from its own tip (per-phase origin and angle), plum vignette.
+- Heavy blow: an amber glare blooms on the REAL eye (P1/P2 the slit eye, P3 the head's eye) with two beams; the curtain parts.
+- Block: a short plum curtain swish in the lower half only (never over the P3 face); shield and second wind: the curtain braces, then straightens.
+- The assault (new pair `reach` + `pluck`): a plum sleeve with gold trim reaches from the striking glove along the boss box edge, then in the band just UNDER the hearts row to the heart; the gloved hand clenches on it, three short slashes and a red burst pluck the heart out, and the arm reels back. It no longer crosses the name, HP bar or the ability chips (the old arc did).
+- Typecast ovation and curtain call: the whole curtain takes a bow (rail dips, gloves sweep, eye shuts, panels skew, tongue rolls in, P3 head bows), gold roses fall (bigger now).
+- Knockout (2.4 s): shudder, the curtain drops over the stage, then the rail sags and every part slumps; P3's gilt head drops hard on its neck and bounces once. The fallen pose is held by `[data-down]` rules (`HOLD`, the eye dimmed), checked in the real arena (full and compact).
+
+Checks: `npx vitest run` 277 files, 4470 tests passed. `EBIKI_ONLY=raids/finalcurtain check-art` (joints, moment-clip, ko-hold, idle-breath included): 0 failures, 2 warnings (joint warns only for this boss: the P3 knockout head moves 10.5 units off the neck at its drop, which is the intended drop; P1/P2 have no head wrapper). Sheets: `.scratch/fcfight-r1/sheet-<moment>.png` (arena card), `boss-<moment>.png` (boss crop), `ko-timeline-p1..p3.png`, `ko-700-*.png`/`ko-1000-*.png`.
+
+Still weak: the knockout's dropped curtain covers the whole figure for about half a second, so the slump is seen only as it lifts; the P2 assault sleeve rises a long way from the raised glove before it turns under the hearts; the strike rakes are small at panel size; second wind and shield are close to each other.

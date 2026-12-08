@@ -2,12 +2,13 @@
 // says how the files fit).
 //   style    its impact style (the shape is documented at the top of impact/styles.js)
 //   assault  its attack on the player when it takes a heart (impact/assault.js: travel + impact, unique per boss)
-// Its own drawn parts live in ./finalcurtain.parts.jsx; its ability effects and fallen pose in fx/finalcurtain.jsx.
+// Its own drawn parts and the drawing's moves in every moment live in ./finalcurtain.parts.jsx; its ability effects,
+// its attack on the player's drawing side and its fallen pose in fx/finalcurtain.jsx.
 // Two colors: antique gold (the cornice, the teeth) and deep plum velvet. Glyph: a gold tassel.
-// The knockout (2400 ms, climax 1300): struck, its gilt teeth come loose and fall, then both velvet panels drop shut
-// over it like a final curtain (a shockwave as they meet), gold dust settles and tassels fall (impact/body.js
-// KO_FRAMES.finalBow: a last deep bow that sags and holds).
-// A first draft of the fight look (simple shapes in its own colors): a reviewer judges it later.
+// The knockout (2400 ms, climax 1300): struck wide-eyed, it shudders while its gilt teeth come loose and fall, then the
+// curtain falls: both velvet panels drop shut over it (a shockwave as they meet), the rail breaks loose and drops at
+// one end, the velvet slumps, the eye shuts, the gloves go limp, phase 3's gilt head drops on its neck; gold dust
+// settles (impact/body.js KO_FRAMES.finalBow: a last deep bow that sags and holds).
 export default {
   style: {
     color: '#e6c35c', accent: '#4a1d3f', glyph: 'tassel',
@@ -17,11 +18,11 @@ export default {
     crit: [['burst', { n: 9, spin: 200, size: 0.7 }], ['starburst', { points: 8, inner: 0.4, spin: 90 }], ['glint', {}]],
     // a Sharpened blade slashes the velvet
     sharpen: [['blade', { angle: -30, n: 2, color: '#fff1c2', fan: 20 }], ['drops', { n: 5, size: 0.7, color: '#7a3a66' }]],
-    // its strike: a white opera glove sweeps out of the velvet at you, gilt claws first
-    strike: [['finalcurtainSweep', {}], ['vignette', { color: '#4a1d3f' }]],
-    // its heavy blow: the amber eye flares wide and glares, the house shakes
+    // its strike: the reaching glove lashes out and gilt claw rakes tear out of its fingertips at you
+    strike: [['finalcurtainClaws', {}], ['vignette', { color: '#4a1d3f' }]],
+    // its heavy blow: its own amber eye swells and glares, footlight beams out of it at you, the house shakes
     heavy: [['finalcurtainGlare', {}], ['quake', { n: 2, color: '#b8892b' }], ['dust', { n: 8, color: '#e6c35c' }]],
-    // a block: a velvet panel swings across in front of it and swallows the blow
+    // a block: the curtain closes and a velvet fold swallows the blow
     block: [['finalcurtainSwish', {}], ['burst', { n: 5, size: 0.55, spin: -140 }]],
     shield: [['bubble', {}], ['deflect', { n: 5 }]],
     wind: [['heart', {}], ['drops', { n: 7, size: 0.45, color: '#ffd36b', from: 8, to: 50 }], ['dust', { n: 6, y: 34, color: '#e6c35c' }]],
@@ -31,6 +32,8 @@ export default {
     koMs: 2400, koPeak: 1300,
     body: { hit: 'wobble', crit: 'whiplash', sharpen: 'sever', strike: 'swipe', heavy: 'loom', block: 'jar', shield: 'rebuff', wind: 'sway', ko: 'finalBow' },
   },
-  // the gloved claws sweep out in an arc to the heart and rake it
-  assault: { travel: 'arc', impact: 'claws' },
+  // its gloved arm reaches out of the velvet on a long plum sleeve, low under the hearts, and the gilt claws close on
+  // the heart and pluck it back to the curtain; `from` = the reaching glove per phase (fractions of the boss box from its
+  // center)
+  assault: { travel: 'reach', impact: 'pluck', from: { 1: [0.4, 0.12], 2: [0.42, -0.36], 3: [0.42, 0.36] } },
 }
