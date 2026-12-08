@@ -63,3 +63,54 @@ Started from the blockout `.scratch/finalcurtain/blockout-v2.svg`. Nothing is co
 - **P2 panels:** the right panel is a mirrored copy of the left (a matrix transform); redraw it by hand.
 - **P3 top-left:** the left glove, flap, arm and ribs are small and crowded at panel size.
 - **Detail:** far below the kitsune's finish overall; organise more carving into the cornice, the head and the pleats.
+
+## Round 2 (2026-12-08): the coordinator's six points
+Renders in `.scratch/finalcurtain/r2/`: `panel.png`, `panel-grey.png`, `panel-grey-blur.png`, `zoom4x_p1..p3.png`;
+the start backup is `start.svg`, and the splice script for the rewritten blocks is `splice.py`.
+1. **P3 head is now the curtain's face.** It is a carved gilt face in three-quarter view with a short scroll nose, a
+   wide leer whose corners hook up into scrolls, and brows carved down into a scowl. The near eye is the P1 eye's
+   markup reused unchanged (amber almond, keyhole pupil, gold-edged lid, the same idle). The upper teeth keep P1's
+   uneven profile. The blank far eye is the size of the living eye's socket, with a heavy carved lid and the lower lid
+   pushed up. The crack glows across the near cheek, the jaw hangs broken with one tooth gone, and acanthus "hair"
+   wraps the crown.
+2. **P3 neck is now a spine.** It is five rounded scroll vertebrae on a curve that bulges left out of a big
+   collarbone scroll and enters the crown. Each vertebra has a rosette, a left volute, a shadowed far side, and a dark
+   cord behind it.
+3. **P3 grouping:** two big ribs replace the three small ones; the shoulder scroll is bigger; the left glove is 1.5x
+   and sits on the end of the gilt arm; the torn flap is bigger.
+4. **P1:** both panels flare to the hem (x 20 to 100). The slit is an organic opening whose velvet lips roll back:
+   dark under, lit on the roll, no gold braid frame. The right glove now comes out of the right panel's folded-back
+   outer edge (the fold covers the cuff), and the left cuff stays in its fold. The tassel cord is pinned to the panel.
+5. **P2:** the right panel and the right glove are drawn by hand, not mirrored: a different swag, folds, fist,
+   knuckles and claw set.
+6. **Finish:** the velvet has wide soft shadow under each valley, a dark core line, lit crests with highlights, and a
+   rounded outer edge. The paths went from 212 to 253 and the animations stayed at 16.
+
+### Checks (live file, agent server 3001)
+- **Silhouettes, full:** P1-P2 0.621, P2-P3 0.632, P1-P3 0.684. Pass (kitsune 0.671, 0.863, 0.699).
+- **Silhouettes, body only:** P1-P2 0.558, P2-P3 0.608 (limit 0.641), P1-P3 **0.685** (limit 0.700). Pass.
+- **`EBIKI_ONLY=raids/finalcurtain` check-art:** 0 failures, 1 warning (no head in P1 and P2, by design).
+- **check-idle-breath:** 0 failures.
+- **`npx vitest run src/features/legends/art.test.js`:** 151 of 151 pass.
+
+### Checkmarks, round 2
+| # | Item | Verdict | Note |
+|---|---|---|---|
+| 0 | Every phase interesting | PASS | |
+| 1 | Phase feel | PASS | holds in the blurred greyscale |
+| 2 | WTF in P2 and P3 | PASS | P3 is now plainly the slit's eye and teeth in a gold face |
+| 3 | Clarity | PASS | P3's head dominates; P1 is wider and reads better but is still the darkest phase |
+| 4 | Detailed and beautiful | WEAK | better velvet; still below the kitsune's finish (253 paths) |
+| 5 | Threat | PASS (P2, P3), WEAK (P1) | P1 is broader now; its menace is still the eye, teeth and claws |
+| 6 | Same character | PASS | same eye markup, same tooth profile, same cornice |
+| 7 | Nothing broken | PASS on the 4x zooms | the right glove's forearm no longer shows past the edge fold |
+| 8 | Motion | PASS on measurement | |
+
+### Still weak
+- The right-side volutes of the vertebrae line up like a string of beads at panel size.
+- The P3 jaw is long and smooth, and can read as a beak or a big grin bar more than a carved jaw.
+- The P1 slit still keeps a symmetric lens shape. Its gum bar under the eye can read as a lower lid.
+- The cornice carving has no new finish; its frieze is flat.
+- The P2 lower velvet lip ends square at both sides.
+- Body-only P1-P3 is at 0.685 against 0.700: little room left if P1 widens again.
+- Fight content is still missing, so the moment-clip, ko-hold and smooth checks have not run.

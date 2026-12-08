@@ -31,49 +31,96 @@
 <!-- ================= P3 RIP INTERIOR: the gilt skeleton under the skin (P3 only) ================= -->
 <g class="lg-p3" style="display:none">
 <g class="lg-finalcurtain-rip">
- <path d="M10 17 H66 C67.6 30 70 42 71 56 L64 74 L8 64 C2 56 0 47 1.4 40 C4 32 7 24 10 17 Z" fill="#1a0814"/>
- <path d="M16 18 H60 C62 32 64 46 64 60 L40 64 C30 50 20 40 10 36 C12 30 14 24 16 18 Z" fill="#2a0f24" opacity=".8"/>
- <!-- ribs: three carved scroll ribs off the spine, sweeping down to the left -->
+ <path d="M8 17 H66 C67.6 30 70 42 71 56 L64 74 L8 64 C1 56 -1 47 .4 40 C3 32 5 24 8 17 Z" fill="#1a0814"/>
+ <path d="M14 18 H60 C62 32 64 46 64 60 L40 64 C30 50 20 40 8 36 C10 30 12 24 14 18 Z" fill="#2a0f24" opacity=".85"/>
+ <!-- two ribs off the spine, sweeping down to the left -->
  <g fill="none" stroke-linecap="round">
-  <path d="M33 30 C26 30.6 19.4 34 16.6 40.4 M33.6 39.4 C26.6 40.4 20.6 44.4 18.6 51 M34.6 48.6 C28.4 50 23.6 54 22.4 59.6" stroke="var(--lg-ink, #1d2230)" stroke-width="4.2"/>
-  <path d="M33 30 C26 30.6 19.4 34 16.6 40.4 M33.6 39.4 C26.6 40.4 20.6 44.4 18.6 51 M34.6 48.6 C28.4 50 23.6 54 22.4 59.6" stroke="#8f6a22" stroke-width="2.8"/>
-  <path d="M32.6 29.2 C26 29.8 20 33 17.2 38.8 M33.2 38.6 C26.6 39.6 21 43.2 19 49 M34.2 47.8 C28.4 49.2 24 52.6 22.8 57.6" stroke="#d2a94a" stroke-width=".8" opacity=".8"/>
-  <path d="M16.6 40.4 C15.4 42.6 17.4 44 18.6 42.4 M18.6 51 C17.6 53.2 19.6 54.4 20.6 52.6" stroke="#8f6a22" stroke-width="1.4"/>
+  <path d="M32 33 C24 33.6 16.4 37.6 12.4 45.4 M34 43 C27 44 20.4 47.8 17.6 54" stroke="var(--lg-ink, #1d2230)" stroke-width="5.4"/>
+  <path d="M32 33 C24 33.6 16.4 37.6 12.4 45.4 M34 43 C27 44 20.4 47.8 17.6 54" stroke="#9c7424" stroke-width="3.8"/>
+  <path d="M31.6 32 C24 32.6 17 36.4 13.2 43.6 M33.6 42 C27 43 21 46.6 18.4 52.4" stroke="#e6c35c" stroke-width="1" opacity=".85"/>
+  <path d="M12.4 45.4 C11 48.6 13.6 50.4 15.2 48.4 M17.6 54 C16.6 57 19 58.4 20.4 56.6" stroke="#9c7424" stroke-width="1.8"/>
  </g>
- <!-- the shoulder: a collarbone scroll under the cornice, a volute at its end -->
- <path d="M40 18.6 C32 18.4 24 19.6 17.4 22.6 C13 24.6 12.2 29.4 15.4 30.8 C18.4 31.8 20.4 28.6 18.8 26.8 C24 25 31 24.2 40 24.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
- <path d="M39 19.8 C32 19.6 25 20.6 19 23.2 C16.4 24.4 15 26.4 15.6 28" stroke="#e6c35c" stroke-width=".9" fill="none" stroke-linecap="round"/>
- <path d="M38 23 C32 22.8 26 23.6 21.6 25" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
- <circle cx="16.6" cy="28.2" r="1.3" fill="#e6c35c" stroke="#6e4a14" stroke-width=".5"/>
- <!-- the gilt arm, shoulder to the left glove: a carved bone with an acanthus flange at the elbow -->
- <path d="M19 26.6 C16.4 29.6 13.6 33 11 36.4 L13.8 38.6 C16.4 35.2 19.2 31.8 21.8 28.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
- <path d="M19.4 27.6 C17 30.4 14.6 33.4 12.2 36.6" stroke="#e6c35c" stroke-width=".7" fill="none" stroke-linecap="round"/>
- <path d="M17.6 30.6 C20.6 31 22.4 33.6 21.4 36.4 C20 34.6 18.4 33.6 16.4 33.2 Z" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+ <!-- the shoulder: a big collarbone scroll under the cornice, the spine grows out of it -->
+ <path d="M44 18.4 C34 18 26 19.6 19.4 23 C14.6 25.4 13.6 31.4 17.6 33.4 C21.2 34.8 24 31 22 28.6 C27.6 26.6 34.6 25.8 44 26.2 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1"/>
+ <path d="M43 19.8 C34 19.6 26.6 21 20.6 24 C18 25.4 16.4 27.6 16.8 29.6" stroke="#e6c35c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+ <path d="M42 24.6 C35 24.4 28.4 25.2 23.6 26.8" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
+ <circle cx="18.6" cy="30" r="2.2" fill="#e6c35c" stroke="#6e4a14" stroke-width=".6"/>
+ <path d="M19.4 29 C18 28.6 17.4 30.2 18.4 30.8" stroke="#6e4a14" stroke-width=".5" fill="none"/>
+ <!-- the gilt arm, shoulder to the left glove -->
+ <path d="M18.4 31.6 C17.4 34 15.4 36.2 11.6 38.2 L14.8 41.2 C17.8 38.8 20.4 36 21.8 33.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+ <path d="M19 32.6 C18 35 16 37.2 13.2 39" stroke="#e6c35c" stroke-width=".8" fill="none" stroke-linecap="round"/>
 </g>
 
-<!-- the neck: five carved vertebrae, thick, running down the rip from under the cornice to the back of the head -->
+<!-- the spine: thick carved scroll vertebrae curving out of the shoulder, down to the back of the head -->
 <g class="lg-finalcurtain-neck">
- <g transform="translate(43 16) rotate(-15)">
-  <path d="M-16 -2 L16 -2 L14 54 L-13 54 Z" fill="#2a0f24"/>
-  <path d="M-15.6 1 Q0 -2 15.6 1 L14.6 9 Q0 11.6 -14.6 9 Z M-15 11.4 Q0 8.6 15 11.4 L14 19.6 Q0 22 -14 19.6 Z M-14.4 22 Q0 19.2 14.4 22 L13.4 30.2 Q0 32.6 -13.4 30.2 Z M-13.8 32.6 Q0 29.8 13.8 32.6 L12.8 40.8 Q0 43.2 -12.8 40.8 Z M-13.2 43.2 Q0 40.4 13.2 43.2 L12.4 51.6 Q0 54 -12.4 51.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-  <path d="M-11 4 Q0 2 11 4 M-10.6 14.4 Q0 12.4 10.6 14.4 M-10 25 Q0 23 10 25 M-9.6 35.6 Q0 33.6 9.6 35.6 M-9.2 46.2 Q0 44.2 9.2 46.2" stroke="#e6c35c" stroke-width="1" fill="none" stroke-linecap="round"/>
-  <path d="M-12 8.4 Q0 10.4 12 8.4 M-11.6 19 Q0 21 11.6 19 M-11 29.6 Q0 31.6 11 29.6 M-10.4 40.2 Q0 42.2 10.4 40.2 M-10 51 Q0 53 10 51" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
-  <!-- round, not flat: the far side of every vertebra in shadow -->
-  <path d="M7 1.4 Q12 1.4 15.6 1 L14.6 9 Q11 10 7 10.4 Z M6.6 11.8 Q11 11.6 15 11.4 L14 19.6 Q10.6 20.6 6.6 21 Z M6.2 22.4 Q10.6 22.2 14.4 22 L13.4 30.2 Q10 31.2 6.2 31.6 Z M5.8 33 Q10 32.8 13.8 32.6 L12.8 40.8 Q9.6 41.8 5.8 42.2 Z M5.6 43.6 Q9.6 43.4 13.2 43.2 L12.4 51.6 Q9 52.6 5.6 53 Z" fill="#6e4a14" opacity=".6"/>
-  <!-- a carved scroll rosette on each vertebra (the spine) -->
-  <g fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6">
-   <circle cx="0" cy="5.4" r="2.6"/><circle cx="0" cy="15.8" r="2.5"/><circle cx="0" cy="26.4" r="2.4"/><circle cx="0" cy="37" r="2.3"/><circle cx="0" cy="47.6" r="2.2"/>
+ <path d="M40 16 Q28 42 54 66" stroke="var(--lg-ink, #1d2230)" stroke-width="25" fill="none"/>
+ <path d="M40 16 Q28 42 54 66" stroke="#2a0f24" stroke-width="22.6" fill="none"/>
+  <g transform="translate(37.2 22.6) rotate(14)">
+   <path d="M-14 -4.4 Q0 -7.6 14 -4.4 Q15.8 0 14 4.6 Q0 7.4 -14 4.6 Q-15.8 0 -14 -4.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+   <path d="M4.9 -5.8 Q11.2 -5.2 14 -4.4 Q15.8 0 14 4.6 Q11.2 5.8 4.9 6.2 Z" fill="#6e4a14" opacity=".6"/>
+   <path d="M-12 -3.8 Q0 -6.2 12 -3.8" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-12.5 3.6 Q0 5.8 12.5 3.6" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+   <circle cx="-15.4" cy="0" r="3.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <path d="M-15.4 -2.4 C-18 -2.2 -18.2 1.8 -15.6 2.2 C-13.8 2.4 -13.6 .2 -15 -.4" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
+   <path d="M-18 -1.2 C-17.4 -2.8 -16.4 -3.4 -15.2 -3.4" stroke="#e6c35c" stroke-width=".6" fill="none" stroke-linecap="round"/>
+   <circle cx="15.2" cy="0" r="3" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <circle cx="0" cy="0" r="2.7" fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+   <path d="M.6 -1.4 C-1 -1.6 -1.6 .2 -.4 1 C.6 1.4 1.2 .4 .6 -.2" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
   </g>
-  <path d="M.6 4 C-1 3.8 -1.6 5.6 -.4 6.4 C.6 6.8 1.2 5.8 .6 5.2 M.6 14.4 C-1 14.2 -1.6 16 -.4 16.8 C.6 17.2 1.2 16.2 .6 15.6 M.6 25 C-1 24.8 -1.6 26.6 -.4 27.4 C.6 27.8 1.2 26.8 .6 26.2 M.6 35.6 C-1 35.4 -1.6 37.2 -.4 38 C.6 38.4 1.2 37.4 .6 36.8 M.6 46.2 C-1 46 -1.6 47.8 -.4 48.6 C.6 49 1.2 48 .6 47.4" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
-  <!-- acanthus flanges, one per vertebra, both sides -->
-  <path d="M-15.6 2 C-20 1 -22.4 4 -21 7.4 C-19.4 6 -17.4 6.4 -15 8 Z M-15 12.6 C-19.4 11.6 -21.8 14.6 -20.4 18 C-18.8 16.6 -16.8 17 -14.4 18.6 Z M-14.4 23.2 C-18.8 22.2 -21.2 25.2 -19.8 28.6 C-18.2 27.2 -16.2 27.6 -13.8 29.2 Z M-13.8 33.8 C-18.2 32.8 -20.6 35.8 -19.2 39.2 C-17.6 37.8 -15.6 38.2 -13.2 39.8 Z M15.6 2 C20 1 22.4 4 21 7.4 C19.4 6 17.4 6.4 15 8 Z M15 12.6 C19.4 11.6 21.8 14.6 20.4 18 C18.8 16.6 16.8 17 14.4 18.6 Z M14.4 23.2 C18.8 22.2 21.2 25.2 19.8 28.6 C18.2 27.2 16.2 27.6 13.8 29.2 Z M13.8 33.8 C18.2 32.8 20.6 35.8 19.2 39.2 C17.6 37.8 15.6 38.2 13.2 39.8 Z" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".7"/>
- </g>
+  <g transform="translate(35.4 32.2) rotate(1)">
+   <path d="M-13.4 -4.4 Q0 -7.6 13.4 -4.4 Q15.200000000000001 0 13.4 4.6 Q0 7.4 -13.4 4.6 Q-15.200000000000001 0 -13.4 -4.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+   <path d="M4.7 -5.8 Q10.7 -5.2 13.4 -4.4 Q15.200000000000001 0 13.4 4.6 Q10.7 5.8 4.7 6.2 Z" fill="#6e4a14" opacity=".6"/>
+   <path d="M-11.4 -3.8 Q0 -6.2 11.4 -3.8" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-11.9 3.6 Q0 5.8 11.9 3.6" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+   <circle cx="-14.8" cy="0" r="3.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <path d="M-14.8 -2.4 C-17.4 -2.2 -17.6 1.8 -15.0 2.2 C-13.200000000000001 2.4 -13.0 .2 -14.4 -.4" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
+   <path d="M-17.4 -1.2 C-16.8 -2.8 -15.8 -3.4 -14.6 -3.4" stroke="#e6c35c" stroke-width=".6" fill="none" stroke-linecap="round"/>
+   <circle cx="14.6" cy="0" r="3" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <circle cx="0" cy="0" r="2.7" fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+   <path d="M.6 -1.4 C-1 -1.6 -1.6 .2 -.4 1 C.6 1.4 1.2 .4 .6 -.2" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(36.6 41.6) rotate(-15)">
+   <path d="M-12.8 -4.4 Q0 -7.6 12.8 -4.4 Q14.600000000000001 0 12.8 4.6 Q0 7.4 -12.8 4.6 Q-14.600000000000001 0 -12.8 -4.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+   <path d="M4.5 -5.8 Q10.2 -5.2 12.8 -4.4 Q14.600000000000001 0 12.8 4.6 Q10.2 5.8 4.5 6.2 Z" fill="#6e4a14" opacity=".6"/>
+   <path d="M-10.8 -3.8 Q0 -6.2 10.8 -3.8" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-11.3 3.6 Q0 5.8 11.3 3.6" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+   <circle cx="-14.200000000000001" cy="0" r="3.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <path d="M-14.200000000000001 -2.4 C-16.8 -2.2 -17.0 1.8 -14.4 2.2 C-12.600000000000001 2.4 -12.4 .2 -13.8 -.4" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
+   <path d="M-16.8 -1.2 C-16.2 -2.8 -15.200000000000001 -3.4 -14.0 -3.4" stroke="#e6c35c" stroke-width=".6" fill="none" stroke-linecap="round"/>
+   <circle cx="14.0" cy="0" r="3" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <circle cx="0" cy="0" r="2.7" fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+   <path d="M.6 -1.4 C-1 -1.6 -1.6 .2 -.4 1 C.6 1.4 1.2 .4 .6 -.2" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(40.6 50.6) rotate(-30)">
+   <path d="M-12.2 -4.4 Q0 -7.6 12.2 -4.4 Q14.0 0 12.2 4.6 Q0 7.4 -12.2 4.6 Q-14.0 0 -12.2 -4.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+   <path d="M4.3 -5.8 Q9.8 -5.2 12.2 -4.4 Q14.0 0 12.2 4.6 Q9.8 5.8 4.3 6.2 Z" fill="#6e4a14" opacity=".6"/>
+   <path d="M-10.2 -3.8 Q0 -6.2 10.2 -3.8" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-10.7 3.6 Q0 5.8 10.7 3.6" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+   <circle cx="-13.6" cy="0" r="3.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <path d="M-13.6 -2.4 C-16.2 -2.2 -16.4 1.8 -13.799999999999999 2.2 C-12.0 2.4 -11.799999999999999 .2 -13.2 -.4" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
+   <path d="M-16.2 -1.2 C-15.6 -2.8 -14.6 -3.4 -13.399999999999999 -3.4" stroke="#e6c35c" stroke-width=".6" fill="none" stroke-linecap="round"/>
+   <circle cx="13.399999999999999" cy="0" r="3" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <circle cx="0" cy="0" r="2.7" fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+   <path d="M.6 -1.4 C-1 -1.6 -1.6 .2 -.4 1 C.6 1.4 1.2 .4 .6 -.2" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(47 59.2) rotate(-42)">
+   <path d="M-11.6 -4.4 Q0 -7.6 11.6 -4.4 Q13.4 0 11.6 4.6 Q0 7.4 -11.6 4.6 Q-13.4 0 -11.6 -4.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+   <path d="M4.1 -5.8 Q9.3 -5.2 11.6 -4.4 Q13.4 0 11.6 4.6 Q9.3 5.8 4.1 6.2 Z" fill="#6e4a14" opacity=".6"/>
+   <path d="M-9.6 -3.8 Q0 -6.2 9.6 -3.8" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-10.1 3.6 Q0 5.8 10.1 3.6" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+   <circle cx="-13.0" cy="0" r="3.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <path d="M-13.0 -2.4 C-15.6 -2.2 -15.8 1.8 -13.2 2.2 C-11.4 2.4 -11.2 .2 -12.6 -.4" stroke="#6e4a14" stroke-width=".7" fill="none" stroke-linecap="round"/>
+   <path d="M-15.6 -1.2 C-15.0 -2.8 -14.0 -3.4 -12.799999999999999 -3.4" stroke="#e6c35c" stroke-width=".6" fill="none" stroke-linecap="round"/>
+   <circle cx="12.799999999999999" cy="0" r="3" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+   <circle cx="0" cy="0" r="2.7" fill="#d2a94a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+   <path d="M.6 -1.4 C-1 -1.6 -1.6 .2 -.4 1 C.6 1.4 1.2 .4 .6 -.2" stroke="#6e4a14" stroke-width=".6" fill="none" stroke-linecap="round"/>
+  </g>
 </g>
 </g>
 
 <!-- ================= P1 GAP: the slit, the eye and the row of teeth (P1 only) ================= -->
 <g class="lg-p1">
- <path d="M60 19.5 C55 25 46 30.4 44.2 37 C45 45 50.4 53 58.8 60.6 L61.2 60.6 C69.6 53 75 45 75.8 37 C74 30.4 65 25 60 19.5 Z" fill="#0d0410"/>
+ <path d="M60 19.5 C56.6 23.6 49 28 45.4 33.4 C43.6 36.4 44.2 40 46 43.4 C49 49 53.6 55 58.8 60.6 L61.2 60.6 C65.8 55.6 70.2 50 73.4 45 C75.6 41.6 76.4 38 74.8 35 C71.4 29 63.4 24.4 60 19.5 Z" fill="#0d0410"/>
  <ellipse cx="60" cy="54" rx="8" ry="4" fill="#4c0714" opacity=".85"/>
 </g>
 <g class="lg-finalcurtain-eye">
@@ -134,17 +181,20 @@
 
 <!-- ================= PANELS (the skin) ================= -->
 <g class="lg-finalcurtain-panelL">
- <!-- P1: hanging shut, the inner edge pinched round the slit -->
+ <!-- P1: hanging shut and flaring to the hem, its inner edge rolled back round the mouth-eye slit -->
  <g class="lg-p1">
-  <path d="M28 17 L60 17 L60 19.5 C55 25 46 30.4 44.2 37 C45 45 50.4 53 58.8 60.6 C60.4 62.4 60.8 65 60.6 68 C60.2 86 60.6 106 60.4 126.4 Q58.8 128.6 57.2 126.8 Q55.2 129.2 53.4 126.8 Q51.4 129.4 49.6 127 Q47.6 129.6 45.6 127 Q43.6 129.2 41.6 126.8 Q39.6 129.4 37.6 126.8 Q35.6 129 33.6 126.6 Q31.4 128.8 29.4 126.4 Q28.4 127.4 27.8 126 C28.4 100 27.6 60 28 17 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M28 17 L60 17 L60 19.5 C56.6 23.6 49 28 45.4 33.4 C43.6 36.4 44.2 40 46 43.4 C49 49 53.6 55 58.8 60.6 C60.4 62.4 60.8 65 60.6 68 C60.2 86 60.6 106 60.4 126.4 Q58.4 128.8 56.4 126.8 Q54 129.4 51.8 127 Q49.4 129.6 47.2 127.2 Q44.8 129.8 42.6 127.2 Q40.2 129.6 38 127 Q35.6 129.4 33.4 126.8 Q31 129.2 28.8 126.6 Q26.4 128.8 24.2 126.4 Q21.8 128.4 19.8 126 C22 100 26.4 60 28 17 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
   <g fill="none" stroke-linecap="round">
-   <path d="M35.2 18 C35.6 54 34.6 92 35.6 127 M42.4 18.6 C41.6 26 40.6 32 40.8 38 C41.2 47 44.2 54 47.6 61 C47.2 80 46.8 104 47.6 127.4 M41.6 20 C37.8 25.6 37.4 31 38.2 36 M56.4 68 C56.6 90 56 108 56.6 127.2 M55.2 19.6 C51 24.4 45.4 28.6 42.6 34.6" stroke="#2a0f24" stroke-width="1.9" opacity=".85"/>
-   <path d="M31.4 18 C32.2 50 30.8 92 31.6 126 M38.8 37.6 C39.6 70 38.2 100 39.4 127 M44.2 20 C40.6 26 39.4 31 39.8 36.4 M43.4 47 C45.6 53 49 58.6 52 62.4 C52.4 84 51.8 106 52.2 127.4 M58.6 66 C58.8 90 58.4 108 58.8 126.6" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.4" opacity=".8"/>
-   <path d="M31 20 C31.8 50 30.4 90 31.2 124 M51.6 64 C52 86 51.4 106 51.8 125" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".7" opacity=".75"/>
+   <path d="M35.2 18 C34.6 54 32.4 92 30.6 127 M42.4 44 C43.4 52 46 56 47.6 61 C46.8 80 44.6 104 43.6 127.4 M56.4 68 C56.4 90 55.4 108 55 127.2 M55.4 21 C50 25.6 44 30 41.6 35.6 M41.6 20 C37.8 25.6 37.4 31 38.2 36" stroke="#2a0f24" stroke-width="3.6" opacity=".45"/>
+   <path d="M35.2 18 C34.6 54 32.4 92 30.6 127 M42.4 44 C43.4 52 46 56 47.6 61 C46.8 80 44.6 104 43.6 127.4 M56.4 68 C56.4 90 55.4 108 55 127.2 M55.4 21 C50 25.6 44 30 41.6 35.6 M41.6 20 C37.8 25.6 37.4 31 38.2 36" stroke="#1e0819" stroke-width="1.5" opacity=".9"/>
+   <path d="M31.4 18 C30.4 50 27.4 92 25.4 126 M38.8 37.6 C38.2 70 36 100 35.6 127 M43.4 47 C45.6 53 49 58.6 52 62.4 C51.8 84 50 106 49.4 127.4 M58.6 66 C58.8 90 58.4 108 58.4 126.6 M44.2 20 C40.6 26 39.4 31 39.8 36.4" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.6" opacity=".85"/>
+   <path d="M31 20 C30 50 27.2 90 25.2 124 M51.4 64 C51.4 86 50 106 49.6 125 M38.6 40 C38 70 36 98 35.6 124" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" opacity=".85"/>
+   <path d="M28 17 C26.4 60 22 100 19.8 126" stroke="#1e0819" stroke-width="3" opacity=".55"/>
   </g>
-  <!-- the gold braid down the slit and the meeting edge -->
-  <path d="M60 19.5 C55 25 46 30.4 44.2 37 C45 45 50.4 53 58.8 60.6 C60.4 62.4 60.8 65 60.6 68 C60.2 86 60.6 106 60.4 126" stroke="#6e4a14" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-  <path d="M60 19.5 C55 25 46 30.4 44.2 37 C45 45 50.4 53 58.8 60.6 C60.4 62.4 60.8 65 60.6 68 C60.2 86 60.6 106 60.4 126" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-dasharray="1.5 .9"/>
+  <!-- the rolled lip of the slit: dark under, lit on the roll -->
+  <path d="M60 19.5 C56.6 23.6 49 28 45.4 33.4 C43.6 36.4 44.2 40 46 43.4 C49 49 53.6 55 58.8 60.6" stroke="#1e0819" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g transform="translate(-1.3 .2)"><path d="M60 19.5 C56.6 23.6 49 28 45.4 33.4 C43.6 36.4 44.2 40 46 43.4 C49 49 53.6 55 58.8 60.6" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+  <path d="M58.8 60.6 C60.4 62.4 60.8 65 60.6 68 C60.2 86 60.6 106 60.4 126" stroke="#1e0819" stroke-width="1.4" fill="none"/>
  </g>
  <!-- P2: flung up and out by the glove at the top corner, a heavy swag falling from the grip -->
  <g class="lg-p2" style="display:none"><g class="lg-p12">
@@ -161,48 +211,46 @@
  </g></g>
  <!-- P3: the left skin torn from the cornice, its flap hauled out by the left glove, the torn hem curled back -->
  <g class="lg-p3" style="display:none">
-  <path d="M14 17 L22 17 C18.6 24 13 31.6 7 36.6 C4.4 38.8 1.6 40 -.6 39.4 C-1.4 34 1.6 27 6 21.6 C8.4 19.4 11 18 14 17 Z" fill="#3d1734" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M-.6 39.4 C1.6 40 4.4 38.8 7 36.6 C9 39 9.6 42 8 44.4 C6 47 2 48 -1.6 47 C-2.6 44.4 -2 41.6 -.6 39.4 Z" fill="#2a0f24" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
-  <path d="M22 17 C18.6 24 13 31.6 7 36.6" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <path d="M12 17 L22 17 C18.6 25 12.6 33 6 38.6 C3 41 -.6 42.4 -2.8 41.6 C-3.6 35.4 -.4 27.6 4 21.6 C6.6 19.2 9 17.8 12 17 Z" fill="#3d1734" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M-2.8 41.6 C-.6 42.4 3 41 6 38.6 C8.2 41.2 8.6 44.6 6.8 47.2 C4.6 49.8 0 50.6 -3.6 49.4 C-4.6 46.6 -4.2 43.8 -2.8 41.6 Z" fill="#2a0f24" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
+  <path d="M22 17 C18.6 25 12.6 33 6 38.6" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
   <path d="M8 21 C5.4 26 4 31 3.6 35.6 M12.6 19 C9.6 24 7 29.4 5.6 34" stroke="#2a0f24" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>
   <path d="M21 19.6 L23.4 20.4 M18.6 24 L21 25.4 M15 28.8 L17 30.6 M11 33 L12.4 35.2" stroke="#9c5a86" stroke-width=".55" stroke-linecap="round" opacity=".9"/>
  </g>
 </g>
 
 <g class="lg-finalcurtain-panelR">
- <!-- P1: hanging shut -->
+ <!-- P1: hanging shut and flaring; the outer edge folds back where the beckoning glove comes out -->
  <g class="lg-p1">
-  <path d="M92 17 L60 17 L60 19.5 C65 25 74 30.4 75.8 37 C75 45 69.6 53 61.2 60.6 C59.6 62.4 59.2 65 59.4 68 C59.8 86 59.4 106 59.6 126.4 Q61.2 128.6 62.8 126.8 Q64.8 129.2 66.6 126.8 Q68.6 129.4 70.4 127 Q72.4 129.6 74.4 127 Q76.4 129.2 78.4 126.8 Q80.4 129.4 82.4 126.8 Q84.4 129 86.4 126.6 Q88.6 128.8 90.6 126.4 Q91.6 127.4 92.2 126 C91.6 100 92.4 60 92 17 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M92 17 L60 17 L60 19.5 C63.4 24.4 71.4 29 74.8 35 C76.4 38 75.6 41.6 73.4 45 C70.2 50 65.8 55.6 61.2 60.6 C59.6 62.4 59.2 65 59.4 68 C59.8 86 59.4 106 59.6 126.4 Q61.6 128.8 63.6 126.8 Q66 129.4 68.2 127 Q70.6 129.6 72.8 127.2 Q75.2 129.8 77.4 127.2 Q79.8 129.6 82 127 Q84.4 129.4 86.6 126.8 Q89 129.2 91.2 126.6 Q93.6 128.8 95.8 126.4 Q98.2 128.4 100.2 126 C99.6 114 98.6 100 97.6 87 C98.4 85 99.4 82 100 78 C100.6 72 99.4 66 95.6 64 C94.4 60 93 40 92 17 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
   <g fill="none" stroke-linecap="round">
-   <path d="M85 18 C84.4 54 85.4 92 84.4 127 M77.6 18.6 C78.4 26 79.4 32 79.2 38 C78.8 47 75.8 54 72.4 61 C72.8 80 73.2 104 72.4 127.4 M78.4 20 C82.2 25.6 82.6 31 81.8 36 M63.6 68 C63.4 90 64 108 63.4 127.2 M64.8 19.6 C69 24.4 74.6 28.6 77.4 34.6" stroke="#2a0f24" stroke-width="1.9" opacity=".85"/>
-   <path d="M88.8 18 C88 50 89.4 92 88.6 126 M81.2 37.6 C80.4 70 81.8 100 80.6 127 M75.8 20 C79.4 26 80.6 31 80.2 36.4 M76.6 47 C74.4 53 71 58.6 68 62.4 C67.6 84 68.2 106 67.8 127.4 M61.4 66 C61.2 90 61.6 108 61.2 126.6" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.4" opacity=".8"/>
-   <path d="M89.2 20 C88.4 50 89.8 90 89 124 M68.4 64 C68 86 68.6 106 68.2 125" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".7" opacity=".75"/>
+   <path d="M84.8 18 C85.4 54 87.4 80 88.6 127 M77.6 44 C76.6 52 74 56 72.4 61 C73.2 80 75.4 104 76.4 127.4 M63.6 68 C63.6 90 64.6 108 65 127.2 M64.6 21 C70 25.6 76 30 78.4 35.6 M78.4 20 C82.2 25.6 82.6 31 81.8 36" stroke="#2a0f24" stroke-width="3.6" opacity=".45"/>
+   <path d="M84.8 18 C85.4 54 87.4 80 88.6 127 M77.6 44 C76.6 52 74 56 72.4 61 C73.2 80 75.4 104 76.4 127.4 M63.6 68 C63.6 90 64.6 108 65 127.2 M64.6 21 C70 25.6 76 30 78.4 35.6 M78.4 20 C82.2 25.6 82.6 31 81.8 36" stroke="#1e0819" stroke-width="1.5" opacity=".9"/>
+   <path d="M88.6 18 C89.6 46 92 70 93.2 88 C93.8 100 94 112 94.4 126 M81.2 37.6 C81.8 70 84 100 82.6 127 M76.6 47 C74.4 53 71 58.6 68 62.4 C68.2 84 70 106 70.6 127.4 M61.4 66 C61.2 90 61.6 108 61.6 126.6 M75.8 20 C79.4 26 80.6 31 80.2 36.4" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.6" opacity=".85"/>
+   <path d="M88.2 20 C89.2 46 91.6 70 92.8 88 M68.6 64 C68.8 86 70.2 106 70.6 125 M81.4 40 C82 70 84 98 82.8 124" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" opacity=".85"/>
+   <path d="M92 17 C93 40 94.4 60 95.6 64 M97.6 87 C98.6 100 99.6 114 100.2 126" stroke="#1e0819" stroke-width="3" opacity=".55"/>
   </g>
-  <path d="M60 19.5 C65 25 74 30.4 75.8 37 C75 45 69.6 53 61.2 60.6" stroke="#6e4a14" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-  <path d="M60 19.5 C65 25 74 30.4 75.8 37 C75 45 69.6 53 61.2 60.6" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-dasharray="1.5 .9"/>
-  <!-- the fold the beckoning glove comes out of -->
-  <path d="M83.4 63 C86.2 69 87 77 85.8 84.6 C88.8 81 90.2 74 89.8 65.4 C88.2 63.6 85.6 62.6 83.4 63 Z" fill="#5a2550" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
-  <path d="M85 64.4 C87 70 87.6 77 86.6 83" stroke="#2a0f24" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <path d="M60 19.5 C63.4 24.4 71.4 29 74.8 35 C76.4 38 75.6 41.6 73.4 45 C70.2 50 65.8 55.6 61.2 60.6" stroke="#1e0819" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g transform="translate(1.3 .2)"><path d="M60 19.5 C63.4 24.4 71.4 29 74.8 35 C76.4 38 75.6 41.6 73.4 45 C70.2 50 65.8 55.6 61.2 60.6" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
   <!-- hem fringe: the bottom folds ripple -->
   <g>
    <animateTransform class="lg-loop" attributeName="transform" type="translate" values="0 0;.8 0;-.6 0;0 0" keyTimes="0;.33;.7;1" dur="4.4s" repeatCount="indefinite"/>
-   <path d="M29 128.4 V131 M32 128.6 V131.4 M35 128.6 V131 M38 128.8 V131.4 M41 128.6 V131 M44 128.8 V131.4 M47 128.8 V131 M50 128.6 V131.4 M53 128.6 V131 M56 128.6 V131.4 M59 128.4 V131 M62 128.6 V131.4 M65 128.6 V131 M68 128.8 V131.4 M71 128.8 V131 M74 128.6 V131.4 M77 128.6 V131 M80 128.6 V131.4 M83 128.6 V131 M86 128.6 V131.4 M89 128.4 V131 M91.6 128.2 V130.6" stroke="#e6c35c" stroke-width=".7" stroke-linecap="round" opacity=".85"/>
+   <path d="M21.0 128.2 V130.8 M23.8 128.6 V131.3 M26.6 128.2 V130.8 M29.4 128.6 V131.3 M32.2 128.2 V130.8 M35.0 128.6 V131.3 M37.8 128.2 V130.8 M40.6 128.6 V131.3 M43.4 128.2 V130.8 M46.2 128.6 V131.3 M49.0 128.2 V130.8 M51.8 128.6 V131.3 M54.6 128.2 V130.8 M57.4 128.6 V131.3 M60.2 128.2 V130.8 M63.0 128.6 V131.3 M65.8 128.2 V130.8 M68.6 128.6 V131.3 M71.4 128.2 V130.8 M74.2 128.6 V131.3 M77.0 128.2 V130.8 M79.8 128.6 V131.3 M82.6 128.2 V130.8 M85.4 128.6 V131.3 M88.2 128.2 V130.8 M91.0 128.6 V131.3 M93.8 128.2 V130.8 M96.6 128.6 V131.3 M99.4 128.2 V130.8" stroke="#e6c35c" stroke-width=".7" stroke-linecap="round" opacity=".85"/>
   </g>
  </g>
- <!-- P2: flung up and out, a mirror of the left swag held at a slightly different height -->
+ <!-- P2: flung up and out by the right glove, drawn on its own (it hangs a little lower and fuller than the left) -->
  <g class="lg-p2" style="display:none"><g class="lg-p12">
-  <g transform="matrix(-1 0 0 1 120 1.4)">
-   <path d="M18.6 15 C10 9 1 2.2 -8.4 -6 C-10.6 -3.8 -11.6 -.4 -11.4 3.6 C-11.6 25 -10.4 48 -6.4 70.4 C-1 82 8 92 19.6 101.2 C21 99.2 22.4 97.6 24.4 96 C22.8 74 23 46 21.6 26 C21.2 21 20 17.6 18.6 15 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
-   <path d="M18.6 15 C10 9 1 2.2 -8.4 -6 C-10.6 -3.8 -11.6 -.4 -11.4 3.6 C-3 6.6 7 12 17 19.6 Z" fill="#2a0f24"/>
-   <path d="M-10.8 3.2 C-3 6.2 7 11.6 17 19.2" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" fill="none" opacity=".8"/>
-   <g fill="none" stroke-linecap="round">
-    <path d="M-6.8 7 C-6.4 34 -2 58 5 79 M-1.8 8.4 C1.8 36 7.4 62 14 87 M5 11 C10.6 38 14.8 64 19.8 93 M-5.4 64 C2.6 78 10.4 89 18.4 97" stroke="#2a0f24" stroke-width="2" opacity=".85"/>
-    <path d="M-9.2 7 C-9.4 32 -7 56 -2.6 75 M-4.2 8 C-1.4 35 4 61 9.8 84 M1.6 9.4 C6.8 36 11.4 63 17 90 M8.8 13 C14 38 17.8 64 21.6 91 M-2 71 C5 83 12 91 19 99" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.4" opacity=".8"/>
-    <path d="M-4 9 C-1 35 4.4 61 10.2 82" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".7" opacity=".75"/>
-   </g>
-   <path d="M18.6 15 C20 17.6 21.2 21 21.6 26 C23 46 22.8 74 24.4 96 M-6.4 70.4 C-1 82 8 92 19.6 101.2" stroke="#6e4a14" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-   <path d="M18.6 15 C20 17.6 21.2 21 21.6 26 C23 46 22.8 74 24.4 96 M-6.4 70.4 C-1 82 8 92 19.6 101.2" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-dasharray="1.5 .9"/>
+  <path d="M101.6 16.4 C109.6 10 118.6 2.6 127.4 -5.2 C129.8 -3.2 131.2 .4 131 4.6 C131.6 25 130.2 47 126.2 71 C121 83 112 92.6 100.6 102.4 C99.2 100.4 97.8 98.8 95.8 97.2 C97.4 75 97.2 47 98.4 26.4 C98.8 21.4 100 18.4 101.6 16.4 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M101.6 16.4 C109.6 10 118.6 2.6 127.4 -5.2 C129.8 -3.2 131.2 .4 131 4.6 C122.6 7.4 112.4 13.2 103.4 21 Z" fill="#2a0f24"/>
+  <path d="M130.4 4.2 C122.4 7 112.6 12.6 103.6 20.6" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" fill="none" opacity=".8"/>
+  <g fill="none" stroke-linecap="round">
+   <path d="M126.4 7.6 C127 33 123.4 55 116.4 78 M121.4 9.6 C118.6 36 113.4 61 106.8 86 M115.6 12.4 C110.4 38 106.4 63 100.8 92 M125.6 67 C118 80 110 90 102 98" stroke="#2a0f24" stroke-width="3.4" opacity=".45"/>
+   <path d="M126.4 7.6 C127 33 123.4 55 116.4 78 M121.4 9.6 C118.6 36 113.4 61 106.8 86 M115.6 12.4 C110.4 38 106.4 63 100.8 92 M125.6 67 C118 80 110 90 102 98" stroke="#1e0819" stroke-width="1.5" opacity=".9"/>
+   <path d="M129 8 C129.8 31 127.6 54 123.4 73 M124.2 9.2 C122 35 116.6 60 111 83 M118.4 11 C113.6 37 109.4 61 103.6 89 M111.6 14.8 C106.6 39 102.8 63 98.8 91 M122.4 72.6 C115.4 85 108.8 92 101.4 100" stroke="var(--lg-tint, #7a3a66)" stroke-width="2.4" opacity=".85"/>
+   <path d="M123.8 10 C121.4 35 116.2 60 110.6 81 M110.8 17 C106 40 102.6 62 99 88" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" opacity=".85"/>
   </g>
+  <path d="M101.6 16.4 C100 18.4 98.8 21.4 98.4 26.4 C97.2 47 97.4 75 95.8 97.2 M126.2 71 C121 83 112 92.6 100.6 102.4" stroke="#6e4a14" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+  <path d="M101.6 16.4 C100 18.4 98.8 21.4 98.4 26.4 C97.2 47 97.4 75 95.8 97.2 M126.2 71 C121 83 112 92.6 100.6 102.4" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-dasharray="1.5 .9"/>
   <!-- the lower lip of velvet the teeth rise from -->
   <path d="M19.6 97 Q60 107.6 100.4 97 L100.6 102.8 Q60 113.4 19.4 102.8 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1"/>
   <path d="M20.6 101.6 Q60 111.6 99.4 101.6" stroke="#2a0f24" stroke-width="1.4" fill="none" opacity=".8"/>
@@ -259,90 +307,95 @@
  <circle cx="12.8" cy="12" r="1.2" fill="#e6c35c"/><circle cx="107.2" cy="12" r="1.2" fill="#e6c35c"/>
 </g>
 
-<!-- ================= P3 THE HEAD: carved gilt, three-quarter, bowed down low on the left ================= -->
+<!-- ================= P3 THE HEAD: the curtain's own face, carved gilt, bowed down low on the left ================= -->
 <g class="lg-p3" style="display:none">
 <g class="lg-finalcurtain-head">
- <g transform="translate(30 86) rotate(25)">
-  <!-- the jaw, broken loose at its far hinge, hanging and working on the near one -->
+ <g transform="translate(28 88) rotate(18) scale(1.08)">
+  <!-- acanthus leaves round the crown, sweeping back: its hair -->
+  <path d="M-28 -12 C-31 -18 -28 -25 -22 -27 C-20 -33 -12 -36.6 -6 -33.6 C-2 -38 6 -38.6 10 -34.6 C14 -38.4 22 -37 24.4 -32 C29 -33.2 34 -29 33.4 -24 C38 -22.6 40 -17 37.4 -13.4 C41 -10.4 40.8 -4.6 37 -2.4 C38.6 1.6 36.4 6 32 6.4 L20 0 L0 -26 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M-22 -27 C-21 -24.4 -22.6 -22.8 -24.6 -23.4 M-6 -33.6 C-5.4 -30.6 -7 -29.2 -9 -29.8 M10 -34.6 C10.4 -31.6 8.8 -30.2 6.8 -30.8 M24.4 -32 C24 -29 22 -28 20 -29 M33.4 -24 C31.6 -22 29.2 -22.4 28.6 -24.4 M37.4 -13.4 C35 -12.4 33 -13.6 33 -15.6 M37 -2.4 C34.6 -2.2 33.2 -4 33.8 -5.8" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
+  <path d="M-26.6 -20 C-25 -24.6 -23.4 -26.4 -22 -27 M-12.4 -34.6 C-9.6 -36 -7.6 -35 -6 -33.6 M2 -37.4 C5.6 -38 8.4 -36.6 10 -34.6 M16 -36.6 C20 -36.4 23 -34.4 24.4 -32 M27.6 -31.4 C31 -30 33 -27.4 33.4 -24 M36 -20.6 C38.6 -19 39.6 -16 38.4 -13.6" stroke="#e6c35c" stroke-width=".9" fill="none" stroke-linecap="round"/>
+  <!-- the open mouth behind the teeth -->
+  <path d="M-24 5 C-16 11 -2 13 10 12 C15 11.6 19.6 9 22.6 4 L18.6 8.6 C15 14 11 19.6 6 24 C-1 30 -10 34 -18 34 C-23 26 -25 14 -24 5 Z" fill="#160610"/>
+  <ellipse cx="-4" cy="22" rx="10" ry="6" fill="#4c0714" opacity=".9"/>
+  <!-- the jaw: broken loose at the far hinge, hanging on the near one; it works as if speaking -->
   <g class="lg-finalcurtain-jaw">
    <g>
-    <animateTransform class="lg-loop" attributeName="transform" type="rotate" values="0 16 13;5 16 13;1.5 16 13;7 16 13;2 16 13;0 16 13" keyTimes="0;.18;.3;.52;.7;1" dur="2.9s" repeatCount="indefinite"/>
-    <path d="M-25 12 C-16 15 -2 17 13 14.6 L16 16 C9 26 0 34 -10 40 C-16 38 -22 30 -25 12 Z" fill="#160610"/>
-    <ellipse cx="-6" cy="24" rx="9" ry="6" fill="#4c0714" opacity=".9"/>
-    <path d="M18.6 11.6 C21 18 19.4 26 13.6 32.4 C8 38.4 0 44 -6.6 47.8 C-10.6 50.2 -15 50.4 -18.2 48 C-20.6 46 -20.4 42.6 -17.8 41.6 C-15.6 41 -14 42.4 -14.6 44.2 C-8.6 40.6 -2 35 3 28.6 C7 23.4 10.4 17.6 13 13.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M18 14.6 C19 21 16.4 27.6 11.6 32.6 C6.6 37.8 -.6 43 -7 46.6" stroke="#6e4a14" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <path d="M14.4 15 C11.4 20 7.6 25.4 3.4 30 C-1 34.6 -6 38.6 -11.6 42.4" stroke="#e6c35c" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <path d="M-17.8 41.6 C-19.6 43.4 -19 46.4 -16.6 47.2" stroke="#e6c35c" stroke-width=".7" fill="none" stroke-linecap="round"/>
-    <!-- lower teeth on the jaw's edge, one knocked out -->
-    <path d="M11.8 15.8 L14.6 17.2 C13.6 14 12.4 11.6 10.8 10.4 C10.6 12.4 11 14.2 11.8 15.8 Z M6.6 21.6 L9.8 23.2 C9.2 19.6 8 17 6.2 15.6 C5.8 17.8 6 19.8 6.6 21.6 Z M-4.4 31.6 L-1.4 33.6 C-1.8 30 -2.8 27.2 -4.6 25.6 C-5.2 27.8 -5 29.8 -4.4 31.6 Z M-9.8 35.6 L-7 37.6 C-7.2 34.6 -8 32.4 -9.6 31 C-10.2 32.6 -10.2 34.2 -9.8 35.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".65" stroke-linejoin="round"/>
-    <path d="M1 28.6 L1.8 26.4 L3 28.4" stroke="#6e4a14" stroke-width=".6" fill="none"/>
+    <animateTransform class="lg-loop" attributeName="transform" type="rotate" values="0 22 6;5 22 6;1.5 22 6;7 22 6;2 22 6;0 22 6" keyTimes="0;.18;.3;.52;.7;1" dur="2.9s" repeatCount="indefinite"/>
+    <path d="M23.4 5 C26 14 22 24 14 31 C6 38 -6 42 -16 41.6 C-20 41.4 -23 38.6 -22 35 C-21.4 33 -19 32.6 -18 34 C-10 34 -1 30 6 24 C11 19.6 15 14 18.6 8.6 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M22.8 9 C23.4 17 19.6 24.6 12.6 30.6 C6 36 -4 39.6 -13 40" stroke="#6e4a14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M17.6 11.6 C14 17 10 22 5.2 26.4 C-1 31.6 -8 35 -15.6 35.6" stroke="#e6c35c" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <path d="M-21.4 36.4 C-21.6 38.4 -20 40 -18 40.2" stroke="#e6c35c" stroke-width=".7" fill="none" stroke-linecap="round"/>
+    <path d="M16.4 12.2 L12.4 17.8 C11.6 15.4 11.4 13 12 11 C13.8 11 15.4 11.4 16.4 12.2 Z M10.6 19.6 L6.2 24.8 C5.4 22.4 5.2 19.8 5.6 17.6 C7.6 17.8 9.4 18.6 10.6 19.6 Z M-.4 28.4 L-5.6 31.4 C-6 29 -5.6 26.6 -4.6 24.8 C-2.8 25.6 -1.4 26.8 -.4 28.4 Z M-7.6 32.4 L-12.6 33.8 C-13 31.6 -12.6 29.8 -11.4 28.4 C-9.8 29.4 -8.4 30.8 -7.6 32.4 Z M-14.4 34 L-18 34 C-18.6 32.4 -18.4 31 -17.4 30 C-16 31 -15 32.4 -14.4 34 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".65" stroke-linejoin="round"/>
+    <path d="M1.6 27.4 L2.6 25.4 L3.6 27.2" stroke="#6e4a14" stroke-width=".6" fill="none"/>
    </g>
   </g>
-  <!-- the back and crown: acanthus leaves sweeping back as its hair, past the skull -->
-  <path d="M-18 -26 C-16.6 -31.4 -11 -33.4 -7 -31 C-5 -35.4 1.4 -36.8 5 -33.4 C8 -37.4 15.4 -36.8 17.6 -32.2 C21.8 -34.4 27.8 -31.8 28.4 -27 C32.8 -27.4 36.8 -23 35.4 -18.6 C39.4 -17 40.8 -12 38.2 -8.8 C41 -5.6 40.4 -.4 36.6 1.6 C37.8 5 35.6 8.6 31.8 8.8 L26 -6 L18 -20 L4 -27 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M-7 -31 C-6.4 -28.4 -7.8 -27 -9.6 -27.6 M5 -33.4 C5.6 -30.4 4 -29 2 -29.6 M17.6 -32.2 C17.4 -29 15.4 -28 13.4 -29 M28.4 -27 C27.4 -24.4 25.2 -24 23.6 -25.4 M35.4 -18.6 C33.4 -16.8 31 -17.4 30.4 -19.2 M38.2 -8.8 C35.8 -7.8 33.8 -9 33.8 -11 M36.6 1.6 C34.2 1.8 32.8 0 33.4 -1.8" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
-  <path d="M-15 -27.4 C-12 -30 -9 -31 -7 -31 M-3 -31.6 C0 -34.4 3 -34.6 5 -33.4 M9 -33.4 C12 -35.4 15.6 -34.4 17.6 -32.2 M20.6 -31.6 C24 -32 27 -29.6 28.4 -27 M30.4 -25.6 C33.6 -24.4 35.6 -21.6 35.4 -18.6" stroke="#e6c35c" stroke-width=".9" fill="none" stroke-linecap="round"/>
-  <!-- the skull: brow, nose, cheek and upper jaw in one carved mass -->
-  <path d="M-33 0 C-31 -3 -29.4 -6 -28.6 -8.6 C-31.6 -10.4 -32 -14 -29.6 -16.4 C-27 -22 -20 -28.4 -8 -30.4 C4 -32.4 17 -29.6 25.4 -21.6 C32 -15 34 -5 31 3.4 C29 8.6 24 12.2 17.4 13.8 L13 13.4 C2.6 15 -10 14.6 -22 12.2 C-26 11.2 -29 8.8 -30.4 5.8 C-32.6 4.4 -33.6 2.4 -33 0 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.3" stroke-linejoin="round"/>
-  <!-- light from below-left: lit planes on the brow, nose and cheekbone; deep shadow at the back -->
-  <path d="M22 -20 C28.6 -13 30.6 -4 27.4 4.6 C25 9.4 20.6 12 15.6 13 C19.8 8 22.4 2 22.6 -5 C22.8 -11 22.6 -16 22 -20 Z" fill="#6e4a14" opacity=".7"/>
-  <path d="M-26 -19 C-20 -26 -10 -29 0 -29 C-8 -26.6 -16 -23 -21 -16.4 Z" fill="#e6c35c" opacity=".85"/>
-  <path d="M-12 -27 C-6 -31 6 -31.4 14 -28.6 M-4 -24 C2 -26.4 10 -26 16 -23 M2 -20 C8 -21.6 14 -20.4 18.6 -17" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
-  <!-- the ear scroll, past the far cheek -->
-  <circle cx="18.6" cy="-.6" r="6.4" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-  <path d="M18.8 -6.6 C14.2 -6.4 12.6 -1.4 15 1.8 C17.4 4.6 21.6 3.4 22 0 C22.2 -2.6 19.6 -3.6 18.4 -1.8" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
-  <path d="M13 -3 C13.8 -5.4 15.8 -6.8 18.4 -7" stroke="#e6c35c" stroke-width=".8" fill="none" stroke-linecap="round"/>
-  <circle cx="18.6" cy="-.4" r="1.3" fill="#e6c35c"/>
-  <!-- the near cheek: an acanthus leaf pulled up into the grin -->
-  <path d="M-15 4.6 C-9.4 -.6 .4 -1.4 8.4 1.6 C12.4 3.4 14.8 7.4 13 10.8 C9 7.8 2.6 7.2 -3.4 8 C-9.4 8.6 -13 7.4 -15 4.6 Z" fill="#e6c35c" opacity=".75"/>
-  <path d="M-12 4.2 C-6 1.6 2 1.4 8.4 4.6 M-8 6.4 C-2 4.6 4 4.6 10 7.6" stroke="#8f6a22" stroke-width=".7" fill="none" stroke-linecap="round"/>
-  <!-- the crack across the cheek; dark inside, glowing -->
-  <g style="transform-box:view-box;transform-origin:7px 5px">
+  <!-- the face: one carved gilt mass, short nose, wide grin -->
+  <path d="M-26 -7 C-27.4 -17 -21 -27 -9 -29.4 C3 -31.6 16 -28.6 23.6 -20.6 C29.6 -14.4 31 -4.6 28.4 4 C27 7.4 25 8.6 23 6 C22.8 5.4 22.7 4.6 22.6 4 C19.6 9 15 11.6 10 12 C-2 13 -16 11 -24 5 C-24.6 4.4 -25 4 -25.4 3.6 C-27.6 3.6 -29.8 1.6 -29.6 -1 C-29.4 -3.6 -27.6 -5.2 -26 -7 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M20 -22 C27 -15 29 -5 26.6 3.4 C25.8 5.6 24.6 7 23.4 6.8 C22.6 1 22.4 -4 22.4 -9 C22.2 -14 21.4 -18 20 -22 Z" fill="#6e4a14" opacity=".65"/>
+  <path d="M-22 -20 C-16 -27 -6 -29.6 4 -29 C-5 -26.4 -13 -22.6 -18 -15.6 Z" fill="#e6c35c" opacity=".85"/>
+  <path d="M-12 -25.4 C-4 -28.4 6 -28.4 14 -25.4 M-4 -22.4 C2 -24.4 9 -24 15 -21.4" stroke="#6e4a14" stroke-width=".8" fill="none" stroke-linecap="round"/>
+  <!-- the cheeks: acanthus leaves, the near one hauled up into the leer -->
+  <path d="M-26 0 C-24 4 -20 6 -16 6.4 C-19 4 -20.6 1 -20.4 -2.4 Z" fill="#e6c35c" opacity=".8"/>
+  <path d="M-4 2 C2 -1.6 12 -1.6 18 2 C22 4 24 7.6 22.6 10.6 C18 7.8 11 7 4 7.6 C0 7.8 -3 6 -4 2 Z" fill="#e6c35c" opacity=".75"/>
+  <path d="M-1 3.4 C5 1.4 12 1.6 18 4.8 M2 6 C8 4.6 14 5 19.6 7.8" stroke="#8f6a22" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <!-- the grin: a carved lip band, the corners hooked up into scrolls -->
+  <path d="M-24 5 C-16 11 -2 13 10 12 C15 11.6 19.6 9 22.6 4" stroke="#6e4a14" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-22.6 4.6 C-15 9.6 -2 11.6 10 10.8 C14.6 10.4 18.6 8 21.4 3.6" stroke="#e6c35c" stroke-width=".8" fill="none" stroke-linecap="round"/>
+  <path d="M22.6 4 C25 1 24.8 -2.8 22.2 -4.4 C20.6 -5.2 19.2 -3.8 20 -2.4" stroke="var(--lg-ink, #1d2230)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <path d="M-24 5 C-26.6 2.4 -26.4 -.6 -24.6 -2.2" stroke="var(--lg-ink, #1d2230)" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <path d="M-22 6.6 L-16 9.4 C-16.4 12 -17.4 14 -19 14.8 C-20.6 13 -21.6 10.2 -22 6.6 Z M-16 9.4 L-10 11 C-10.4 14.6 -11.4 17.4 -13 18.6 C-14.8 16.6 -15.8 13.4 -16 9.4 Z M-10 11 L-4 11.8 C-4.4 14 -5.4 15.6 -7 16.4 C-8.6 15.2 -9.6 13.2 -10 11 Z M-4 11.8 L2 12 C1.6 15.8 .6 18.8 -1 20.2 C-2.6 18.6 -3.6 15.4 -4 11.8 Z M2 12 L8 12 C7.6 14.4 6.6 16.2 5 17 C3.4 16 2.4 14.2 2 12 Z M8 12 L14 11 C13.6 14.8 12.6 17.6 11 19 C9.4 17.4 8.4 14.8 8 12 Z M14 11 L20 7.8 C19.8 11.4 18.8 14.2 17 15.6 C15.4 14.2 14.4 12.6 14 11 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M-20.4 8 C-20.2 10.6 -19.8 12.6 -19.2 13.8 M-14.6 10.6 C-14.4 13.6 -13.8 16 -13.2 17.4 M-8.6 12 C-8.4 13.6 -7.8 14.8 -7.2 15.4 M-2.6 13 C-2.4 15.8 -1.8 18 -1.2 19.2 M3.4 13.2 C3.6 14.8 4.2 15.8 4.8 16.2 M9.4 13 C9.6 15.6 10.2 17.4 10.8 18.2 M15.4 11.4 C15.8 13 16.2 14.2 16.8 14.8" stroke="#ffd36b" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <path d="M-25.4 10 L-23.2 12.8 L-25.2 14.6 L-23.6 16.8" stroke="var(--lg-ink, #1d2230)" stroke-width=".9" fill="none" stroke-linejoin="round"/>
+  <!-- the crack across the near cheek: dark, glowing -->
+  <g style="transform-box:view-box;transform-origin:13px 4px">
    <animateTransform class="lg-loop" attributeName="transform" type="scale" values="1 1;1.25 1.6;1 1;1.15 1.3;1 1" keyTimes="0;.3;.5;.78;1" dur="2.6s" repeatCount="indefinite"/>
-   <path d="M1.4 -1.6 L5 2 L4 4.4 L8.4 6.6 L8 9 L13 11.6" stroke="#ffb22e" stroke-width="2.6" fill="none" stroke-linejoin="round" opacity=".35"/>
+   <path d="M8 -1.6 L11.4 2 L10.4 4.4 L14.8 6.4 L14.4 8.8 L19.6 11" stroke="#ffb22e" stroke-width="3" fill="none" stroke-linejoin="round" opacity=".38"/>
   </g>
-  <path d="M1.4 -1.6 L5 2 L4 4.4 L8.4 6.6 L8 9 L13 11.6" stroke="#2a0f24" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
-  <path d="M1.8 -1 L5 2.2 L4.2 4.4 L8.4 6.6 L8.1 9 L12.6 11.4" stroke="#ffb22e" stroke-width=".6" fill="none" stroke-linejoin="round"/>
-  <!-- the nose: one carved scroll ridge hooking to the tip -->
-  <path d="M-17.6 -8.6 C-21.6 -5 -27 -2 -31.6 -.4" stroke="#e6c35c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-  <path d="M-31.6 2.6 C-28.6 4.8 -25 5.2 -22 4.2" stroke="#6e4a14" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-  <path d="M-27 3.8 C-29 3 -29.4 .8 -27.8 .2 C-26.6 -.2 -25.6 1 -26.4 2" stroke="var(--lg-ink, #1d2230)" stroke-width=".7" fill="none" stroke-linecap="round"/>
-  <g transform="translate(2.6 2.2) scale(1.2) translate(25 8)"><g transform="translate(-25 -8)">
+  <path d="M8 -1.6 L11.4 2 L10.4 4.4 L14.8 6.4 L14.4 8.8 L19.6 11" stroke="#2a0f24" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+  <path d="M8.4 -1 L11.4 2.2 L10.6 4.4 L14.8 6.4 L14.5 8.8 L19.2 10.8" stroke="#ffb22e" stroke-width=".7" fill="none" stroke-linejoin="round"/>
+  <!-- the nose: one short carved scroll -->
+  <path d="M-8.4 -13 C-9.4 -7 -11.4 -2 -14.6 1.6" stroke="#e6c35c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M-17 4.2 C-13 5.8 -9 5.4 -6.6 3.6" stroke="#6e4a14" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M-12 4.4 C-14.2 4 -14.8 1.6 -13.2 .8 C-12 .2 -10.8 1.4 -11.6 2.4" stroke="var(--lg-ink, #1d2230)" stroke-width=".8" fill="none" stroke-linecap="round"/>
   <!-- the far eye: a blank gold eyeball under a deep carved lid, squeezed into the leer -->
-  <path d="M-30.6 -7.6 Q-25 -12.6 -19.2 -8.4 Q-24 -3.4 -30.6 -7.6 Z" fill="#2a0f24"/>
-  <path d="M-29.4 -7.2 Q-25 -10.6 -20.6 -8.2 Q-24.6 -4.6 -29.4 -7.2 Z" fill="#d9b65a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
-  <path d="M-27 -7.6 Q-25 -8.8 -23.4 -8" stroke="#fff1c2" stroke-width=".6" fill="none" stroke-linecap="round"/>
-  <path d="M-31.2 -7.4 Q-25 -13.6 -18.6 -8.6 Q-24.6 -9.8 -31.2 -7.4 Z" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".7"/>
-  <path d="M-29.6 -6.2 Q-25 -3.4 -20.4 -7.4" stroke="#6e4a14" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-  </g></g>
-  <!-- the brow, carved down hard into a scowl over both eyes -->
-  <path d="M-32 -13.4 C-27 -17.6 -21 -16.4 -17 -10.6 C-11 -15.6 -2 -18.4 8.6 -18 C9 -14.6 6.4 -11.6 2 -11.2 C-4 -10.8 -10 -9.6 -15.4 -7.4 C-17.6 -9.8 -20 -11.6 -23.4 -11.8 C-26.4 -12 -29 -11 -30.8 -9.6 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M-29.8 -12 C-26 -14.4 -21.6 -13.6 -18.6 -10.4 M-14.6 -10.2 C-9 -13.8 -1 -15.6 6.6 -15.2" stroke="#8f6a22" stroke-width=".8" fill="none" stroke-linecap="round"/>
-  <path d="M8.6 -18 C11 -20 13.2 -18.6 12.4 -16.2 C11.8 -14.6 10 -14.4 9.4 -15.6" stroke="var(--lg-ink, #1d2230)" stroke-width=".8" fill="#b8892b"/>
-  <!-- the near eye: the living amber eye, heavy-lidded in triumph -->
-  <g class="lg-finalcurtain-headeye" transform="translate(-3.6 -4) scale(1.4) translate(3.6 5.4)">
-   <path d="M-15.6 -5.4 Q-4 -15.6 8.6 -6.2 Q-3 4.6 -15.6 -5.4 Z" fill="#ffb22e" opacity=".25"/>
-   <path d="M-13.2 -5.2 Q-4 -13 6.4 -6.4 Q-3 1.8 -13.2 -5.2 Z" fill="#2a0f24"/>
-   <path d="M-11.8 -5.2 Q-4 -11.2 4.8 -6.4 Q-3 .2 -11.8 -5.2 Z" fill="#ffb22e" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
-   <path d="M-8.6 -5.2 Q-4 -9 1.6 -6.2 Q-3 -2.2 -8.6 -5.2 Z" fill="#ffd36b"/>
-   <ellipse cx="-3.6" cy="-5.4" rx="3.6" ry="2" fill="#fff1c2"/>
-   <g>
-    <animateTransform class="lg-loop" attributeName="transform" type="translate" values="0 0;0 0;1.4 .4;1.4 .4;0 0" keyTimes="0;.4;.46;.8;1" dur="5.4s" repeatCount="indefinite"/>
-    <circle cx="-3.4" cy="-6" r="1.6" fill="#1a0612"/>
-    <path d="M-4.3 -5.6 L-2.5 -5.6 L-1.9 -2.6 L-4.9 -2.6 Z" fill="#1a0612"/>
-   </g>
-   <g>
-    <animateTransform class="lg-loop" attributeName="transform" type="translate" values="0 0;0 0;0 1.6;0 0;0 0" keyTimes="0;.6;.68;.76;1" dur="4.2s" repeatCount="indefinite"/>
-    <path d="M-12.8 -5.2 Q-4 -13.8 5.8 -6.4 Q-3 -8.6 -12.8 -5.2 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".7"/>
-    <path d="M-12.2 -5.4 Q-3 -8.8 5.4 -6.4" stroke="#e6c35c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-   </g>
-   <path d="M-11 -4.4 Q-3 1 4 -5.2" stroke="#6e4a14" stroke-width=".7" fill="none"/>
+  <path d="M-25.6 -8.6 Q-19.4 -14.6 -12.6 -9.6 Q-18.6 -4 -25.6 -8.6 Z" fill="#2a0f24"/>
+  <path d="M-24.4 -8.6 Q-19.2 -12.8 -13.8 -9.8 Q-18.6 -5.4 -24.4 -8.6 Z" fill="#d9b65a" stroke="var(--lg-ink, #1d2230)" stroke-width=".6"/>
+  <path d="M-21.6 -9.2 Q-19.6 -10.4 -17.6 -9.8" stroke="#fff1c2" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <path d="M-26.4 -8.6 Q-19.4 -16 -12 -10 Q-19 -12 -26.4 -8.6 Z" fill="#8f6a22" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+  <path d="M-24.6 -7.4 Q-19 -4.2 -13.6 -8.6" stroke="#6e4a14" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <!-- the near eye: the SAME amber keyhole eye as in the slit and the throat, heavy-lidded in triumph -->
+  <g class="lg-finalcurtain-headeye" transform="translate(3 -9) scale(.8) translate(-60 -35.6)">
+ <g>
+  <path d="M44.6 35.6 Q60 24.4 75.4 35.6 Q60 46 44.6 35.6 Z" fill="#ffb22e" opacity=".22"/>
+  <path d="M47.4 35.6 Q60 27.6 72.6 35.6 Q60 42.8 47.4 35.6 Z" fill="#ffb22e" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
+  <path d="M51 35.8 Q60 30.4 69 35.8 Q60 40.6 51 35.8 Z" fill="#ffd36b"/>
+  <ellipse cx="60" cy="36" rx="5" ry="2.8" fill="#fff1c2"/>
+  <g>
+   <animateTransform class="lg-loop" attributeName="transform" type="translate" values="0 0;0 0;-2.2 .2;-2.2 .2;1.6 0;1.6 0;0 0" keyTimes="0;.3;.36;.6;.66;.9;1" dur="6.2s" repeatCount="indefinite"/>
+   <circle cx="60" cy="35" r="2.2" fill="#1a0612"/>
+   <path d="M58.8 35.6 L61.2 35.6 L62.1 39.8 L57.9 39.8 Z" fill="#1a0612"/>
   </g>
-  <!-- the upper teeth: the same uneven gilt row, a broken stub at the far hinge -->
-  <path d="M-22 12.2 C-10 14.6 2.6 15 13 13.4" stroke="#6e4a14" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M-21 12.6 L-17.8 13.2 C-18 15.6 -18.6 17.4 -19.6 18.6 C-20.4 17.2 -20.8 15 -21 12.6 Z M-17.8 13.2 L-13.6 13.8 C-13.8 17 -14.4 19.6 -15.8 21.4 C-17 19.4 -17.6 16.4 -17.8 13.2 Z M-13.6 13.8 L-9.4 14.2 C-9.6 16.8 -10.2 18.6 -11.4 19.8 C-12.6 18.4 -13.2 16.4 -13.6 13.8 Z M-9.4 14.2 L-4.6 14.4 C-4.8 18 -5.6 21 -7 23 C-8.4 20.8 -9.2 17.6 -9.4 14.2 Z M-4.6 14.4 L.4 14.4 C.2 17.2 -.6 19.2 -2 20.6 C-3.4 19 -4.2 16.8 -4.6 14.4 Z M.4 14.4 L5.8 14.2 C5.6 18 4.6 21.4 3 23.6 C1.6 21.2 .6 18 .4 14.4 Z" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".65" stroke-linejoin="round"/>
-  <path d="M-20.2 13.6 C-20 15.4 -19.8 16.8 -19.6 17.6 M-16.8 14.4 C-16.6 17 -16.2 19 -15.8 20.4 M-12.6 15 C-12.4 16.8 -12 18.2 -11.6 19 M-8.4 15.4 C-8.2 18 -7.6 20.4 -7 22 M-3.6 15.6 C-3.4 17.6 -2.8 19 -2.2 19.8 M1.4 15.4 C1.6 18.2 2.2 20.8 2.8 22.6" stroke="#ffd36b" stroke-width=".7" fill="none" stroke-linecap="round"/>
-  <path d="M-25.6 10.6 L-23.4 13.6 L-25.4 15.2 L-23.8 17.4" stroke="var(--lg-ink, #1d2230)" stroke-width=".9" fill="none" stroke-linejoin="round"/>
+  <path d="M48 36.4 Q60 42.6 72 36.4" stroke="#6e4a14" stroke-width=".7" fill="none"/>
+  <!-- the low lid, gold edged -->
+  <g>
+   <animateTransform class="lg-loop" attributeName="transform" type="translate" values="0 0;0 0;0 1.8;0 1.8;0 0" keyTimes="0;.55;.62;.82;1" dur="3.6s" repeatCount="indefinite"/>
+   <path d="M45.4 35.6 Q60 22.6 74.6 35.6 Q60 30.6 45.4 35.6 Z" fill="#2a0f24" stroke="var(--lg-ink, #1d2230)" stroke-width=".7"/>
+   <path d="M46.4 35.4 Q60 30.2 73.6 35.4" stroke="#e6c35c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M49 33 Q60 28.6 71 33" stroke="#6e4a14" stroke-width=".5" fill="none" opacity=".8"/>
+  </g>
+ </g>
+  </g>
+  <!-- the brows, carved down hard into a scowl -->
+  <path d="M-9 -13.4 C-3 -19 6 -22 16.4 -21.4 C17.6 -18 15.4 -15 11.4 -14.8 C5 -14.6 -1 -13 -6.4 -10.4 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M-6 -13.4 C0 -17.6 7 -19.4 14.4 -19" stroke="#8f6a22" stroke-width=".8" fill="none" stroke-linecap="round"/>
+  <circle cx="17.4" cy="-19.2" r="2.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+  <path d="M17.6 -21 C15.8 -20.8 15.4 -18.6 16.8 -18 C18 -17.6 18.6 -18.8 17.8 -19.4" stroke="#6e4a14" stroke-width=".6" fill="none"/>
+  <path d="M-9.4 -13.4 C-13 -16.6 -19.4 -17.6 -27 -14.2 C-27.6 -11.6 -26 -10 -24 -10.6 C-19.6 -12.4 -14.6 -12.6 -10.8 -10.8 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width="1" stroke-linejoin="round"/>
+  <!-- the ear scroll at the back of the head -->
+  <circle cx="28.4" cy="-3" r="5.6" fill="#b8892b" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+  <path d="M28.6 -8.2 C24.6 -8 23.2 -3.6 25.4 -.8 C27.4 1.6 31 .6 31.4 -2.4 C31.6 -4.6 29.4 -5.4 28.4 -3.8" stroke="#6e4a14" stroke-width=".9" fill="none" stroke-linecap="round"/>
+  <path d="M23.6 -5 C24.4 -7.2 26.2 -8.4 28.4 -8.6" stroke="#e6c35c" stroke-width=".8" fill="none" stroke-linecap="round"/>
  </g>
 </g>
 </g>
@@ -375,7 +428,7 @@
   </g>
  </g></g>
  <!-- P3: on the end of the gilt arm, tearing the rip open by its flap -->
- <g class="lg-p3" style="display:none"><g transform="translate(8 41) scale(1.45) translate(-8 -41)">
+ <g class="lg-p3" style="display:none"><g transform="translate(5.6 45.4) scale(1.5) translate(-8 -41)">
   <path d="M11 36.4 C8.4 38.6 6.8 41 6.4 43.6 L10 45.4 C10.8 43 12.2 40.6 13.8 38.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
   <path d="M11.8 37 L14.2 38.8" stroke="#e6c35c" stroke-width=".9" stroke-linecap="round"/>
   <path d="M6.4 43.6 C3.6 42.6 1 40.6 .2 38.4 C1.4 36.6 3.6 36.8 4.6 38 C5.4 36.2 7.6 36 8.6 37.6 C9.6 40 10 42.8 10 45.4 C8.4 45.6 7.2 44.8 6.4 43.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
@@ -385,37 +438,37 @@
 </g>
 
 <g class="lg-finalcurtain-gloveR">
- <!-- P1: out of a fold of the right panel, beckoning you closer -->
+ <!-- P1: out of the right panel's folded-back edge, beckoning you closer -->
  <g class="lg-p1">
-  <path d="M85.2 69.4 C91 68.6 96 70 100.4 72.2 L100.8 79.4 C96 79.4 91 79 85.6 79.8 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-  <path d="M86 77.8 C91 77.2 96 77.4 100.4 78" stroke="#b9ad9c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <g transform="translate(6.4 0)">
+  <path d="M88.8 69.4 C92.6 69.2 96.4 70.2 100.4 72.2 L100.8 79.4 C96.6 79.4 92.6 79.2 89 79.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+  <path d="M89.6 77.8 C93 77.4 96.6 77.4 100.4 78" stroke="#b9ad9c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
   <path d="M100.4 72 C103 70.6 106 71 107.6 73 C108.6 75.6 107.8 78.6 105.6 80.4 C103.4 81.6 101.6 80.8 100.8 79.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-  <!-- the thumb, up -->
   <path d="M101.6 72.2 C101.6 69.4 103 67.4 104.8 66.8 C105.8 67.2 105.8 68.4 105 69.4 C104.2 70.4 104 71.4 104.4 72.4" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
   <path d="M104.8 66.8 C104.6 65.2 105.6 64 107.2 63.8 C106.6 64.8 106.2 65.8 106.2 66.8 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width=".5"/>
-  <!-- the curled fingers, claws hooked out of the split tips -->
   <path d="M106.6 79.4 C108.6 80.4 109.6 82.2 108.8 83.6 C107.6 84.2 106.2 83.2 105.2 81.8 M104 80.8 C105.2 82.6 105.4 84.4 104.4 85.4 C103.2 85.6 102.4 84.2 102.2 82.6" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
   <path d="M108.8 83.6 C110.2 84.4 110.4 86 109.4 87.2 C109.2 86 108.6 85.2 107.8 84.6 Z M104.4 85.4 C105.4 86.6 105.2 88.2 103.8 89 C104 87.8 103.8 86.8 103.2 86 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width=".5"/>
-  <!-- the index finger, crooked and curling: come here -->
   <g>
    <animateTransform class="lg-loop" attributeName="transform" type="rotate" values="0 106.8 73.4;0 106.8 73.4;-38 106.8 73.4;0 106.8 73.4;-38 106.8 73.4;0 106.8 73.4;0 106.8 73.4" keyTimes="0;.4;.5;.6;.7;.8;1" dur="3.2s" repeatCount="indefinite"/>
    <path d="M106.2 74.4 C108.4 72.4 110.6 70.2 111.6 67.8 C111.8 66.2 110.6 65.6 109.6 66.4 C108.8 68.4 107.2 70.4 105.6 72" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
    <path d="M111.6 67.8 C113 66.4 112.8 64.4 111.2 63.4 C111.2 64.8 110.8 65.8 110.2 66.4 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width=".5"/>
   </g>
+  </g>
+  <!-- the panel's edge, folded back over the cuff -->
+  <path d="M95.6 64 C99.4 66 100.6 72 100 78 C99.4 82 98.4 85 97.6 87 C95.4 84 94.4 79.4 94.6 74.6 C94.8 70 95 66.6 95.6 64 Z" fill="#5a2550" stroke="var(--lg-ink, #1d2230)" stroke-width=".9"/>
+  <path d="M96.6 66.4 C98.4 69.6 98.8 74.6 98.2 79 C97.8 81.6 97.2 83.6 96.6 85" stroke="var(--lg-tint-hi, #9c5a86)" stroke-width=".8" fill="none" stroke-linecap="round"/>
  </g>
- <!-- P2: high at the top right corner, mirroring the left grip -->
+ <!-- P2: high at the top right corner, the fist bunched in the velvet, the cuff into the panel's leading fold -->
  <g class="lg-p2" style="display:none"><g class="lg-p12">
-  <g transform="matrix(-1 0 0 1 120 1.4)">
-   <path d="M6.4 10 C2.8 5.6 -.6 2.2 -4 -.6 L-7.8 3.2 C-4.2 6 -.6 9.6 2.4 13.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-   <path d="M4.6 11.4 C1.6 8 -1.6 5 -5 2.2" stroke="#b9ad9c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-   <path d="M1.4 6.2 C5 8.2 8.4 11.6 10 15.2 C6.6 14.2 3.4 12.2 .4 10 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
-   <path d="M-11.6 -8.2 Q-8 -12.8 -3 -9.6 L-4.6 -6.4 Q-8 -8.8 -10.2 -5.8 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
-   <path d="M-4 -.6 C-3.4 -4.8 -5.4 -8.4 -8.6 -9 C-11.6 -9 -12.8 -5.8 -11.8 -3 C-11 -.2 -9.4 2.4 -7.8 3.2 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
-   <path d="M-10.8 -4.8 C-9 -4.2 -7.2 -4.4 -5.6 -5.4 M-10.4 -2 C-8.6 -1.4 -6.6 -1.6 -5 -2.6" stroke="#b9ad9c" stroke-width=".7" fill="none" stroke-linecap="round"/>
-   <g>
-    <animateTransform class="lg-loop" attributeName="transform" type="rotate" values="0 -8 -7.4;0 -8 -7.4;-7 -8 -7.4;0 -8 -7.4;0 -8 -7.4" keyTimes="0;.45;.6;.77;1" dur="2.7s" repeatCount="indefinite"/>
-    <path d="M-11.8 -7.8 C-12.8 -10.2 -12 -12.2 -10 -13 C-10.4 -11.4 -10.2 -10 -9.8 -8.8 Z M-8.8 -9 C-9.2 -11.4 -8 -13.2 -5.8 -13.6 C-6.4 -12 -6.6 -10.6 -6.6 -9.2 Z M-5.6 -8 C-5.4 -10.4 -3.8 -11.8 -1.6 -11.8 C-2.6 -10.4 -3.2 -9.2 -3.6 -7.8 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width=".5"/>
-   </g>
+  <path d="M113.4 11.8 C117 7.6 120.6 4 124.2 1 L127.8 5 C124 7.8 120.2 11.4 117.2 15.6 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+  <path d="M115 14 C118.2 10.6 121.4 7.4 125 4.4" stroke="#b9ad9c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <path d="M118.4 7 C114.6 9 111 12.6 109.4 16.4 C113 15.4 116.4 13.2 119.4 10.8 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+  <path d="M131.6 -7.6 Q127.6 -12.6 122.6 -9 L124.4 -5.8 Q127.6 -8.4 129.8 -5.2 Z" fill="#4a1d3f" stroke="var(--lg-ink, #1d2230)" stroke-width=".8"/>
+  <path d="M124.2 1 C123.4 -3.4 125.2 -7.4 128.6 -8.2 C131.8 -8.4 133.2 -5 132.4 -2 C131.8 1 130 3.8 127.8 5 Z" fill="#e9e1d2" stroke="var(--lg-ink, #1d2230)" stroke-width="1"/>
+  <path d="M131 -4.4 C129.2 -3.6 127.4 -3.8 125.6 -4.8 M130.8 -1.4 C129 -.6 127.2 -.8 125.4 -1.8" stroke="#b9ad9c" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <g>
+   <animateTransform class="lg-loop" attributeName="transform" type="rotate" values="0 128 -7.4;0 128 -7.4;6 128 -7.4;0 128 -7.4;0 128 -7.4" keyTimes="0;.45;.6;.77;1" dur="2.9s" repeatCount="indefinite"/>
+   <path d="M131.8 -7 C133 -9.6 132.4 -11.8 130.4 -12.8 C130.6 -11 130.4 -9.6 129.8 -8.2 Z M128.6 -8.4 C129 -11 128 -13 125.8 -13.6 C126.4 -11.8 126.4 -10.2 126.2 -8.8 Z M125.4 -7.4 C125 -9.8 123.4 -11 121.2 -10.8 C122.2 -9.6 122.8 -8.4 123 -7 Z" fill="#e6c35c" stroke="var(--lg-ink, #1d2230)" stroke-width=".5"/>
   </g>
  </g></g>
  <!-- P3: sweeping its panel out wide, the cuff into the hem's fold; it tugs -->
