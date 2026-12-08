@@ -23,8 +23,9 @@ export default {
     sharpen: [['blade', { angle: 24, n: 1, color: '#fff4d8', fan: 0 }], ['drops', { n: 6, size: 1.2, color: '#8592a3' }]],
     // its strike: the tusks swing up and two ivory sweeps rip out at you
     strike: [['behemothTusks', {}], ['vignette', { color: '#5b6878' }]],
-    // its heavy blow: it rears and STAMPS: a great foot comes down, the ground cracks and the arena shakes
-    heavy: [['behemothStomp', {}], ['quake', { n: 3, color: '#d9b77a' }], ['crack', { n: 5, color: '#333b47' }]],
+    // its heavy blow: it rears and STAMPS: its foot comes down low on the ground line, the ground splits under it
+    // (behemothStomp draws the fissures there: the shared crack sits mid-box, over its face) and the arena shakes
+    heavy: [['behemothStomp', {}], ['quake', { n: 3, color: '#d9b77a', top: 94 }]],
     // a block: the blow glances off its studded hide, a bronze war plate swings into the way
     block: [['behemothBrace', {}], ['sparks', { n: 6, color: '#e0a75a', width: 0.7 }]],
     shield: [['bubble', {}], ['deflect', { n: 4 }], ['dust', { n: 4, color: '#d9b77a' }]],
@@ -43,7 +44,9 @@ export default {
       behemothToss: '0% { transform: none } 22% { transform: translate(-3px, 3px) rotate(-2deg) scale(1.02, .96) } 44% { transform: translate(10px, -8px) rotate(4deg) scale(1.06) } 60% { transform: translate(7px, -5px) rotate(3deg) scale(1.04) } 82% { transform: translate(1px, 0) rotate(.5deg) } 100% { transform: none }',
     },
     heavy: {
-      behemothStamp: '0% { transform: none } 26% { transform: translateY(-16px) rotate(-3deg) scale(.98, 1.08) } 40% { transform: translateY(-20px) rotate(-4deg) scale(.97, 1.1) } 52% { transform: translateY(8px) scale(1.16, .82) } 60% { transform: translateY(2px) scale(1.06, .94) } 70% { transform: translate(-3px, 3px) scale(1.08, .92) } 80% { transform: translate(3px, 1px) scale(1.02, .98) } 100% { transform: none }',
+      // the rear is a TILT back onto the hind feet with a small lift (at most 7 px): phase 3's head sits at the box's top
+      // left corner and a 20 px rise carried it off the top of the card; the weight is in the slam's squash
+      behemothStamp: '0% { transform: none } 26% { transform: translateY(-5px) rotate(-3deg) scale(1.01, 1.03) } 40% { transform: translateY(-7px) rotate(-4deg) scale(1, 1.04) } 52% { transform: translateY(8px) scale(1.16, .82) } 60% { transform: translateY(2px) scale(1.06, .94) } 70% { transform: translate(-3px, 3px) scale(1.08, .92) } 80% { transform: translate(3px, 1px) scale(1.02, .98) } 100% { transform: none }',
     },
   },
   // a stampede: its tusk charges low and straight at the heart with sand kicking up behind it, and the heart is GORED by

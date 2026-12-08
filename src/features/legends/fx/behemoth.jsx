@@ -1,8 +1,9 @@
 // What Stampede (abilities/behemoth.js) LOOKS like, plus the Mammoth's drawing on its attack and in its fallen pose.
 // The fx contract is in fx/index.js, the juice in fx/_juice.js. Fixed colors from its own drawing (slate hide, old
 // ivory, arena bronze, sand), never theme tokens over the art.
-//   slam  (big)  the right answers have driven it back to the arena wall: a sandstone wall rises at its side, the whole
-//                beast is shoved into it and SLAMS against it: the wall cracks, blocks and sand burst out of it, and
+//   slam  (big)  the right answers have driven it back to the arena wall: a sandstone wall slides in at the box's right
+//                edge (beside the figure, never over it), the whole beast is shoved into it and SLAMS against it, its
+//                flank squashed flat: a white burst at the contact, the wall cracks, blocks and sand burst out of it, and
 //                the beast reels: the head jars, the ears flap, the eyes squeeze shut, the trunk whips, the spears in
 //                its hide rattle; then it shakes it off and charges back to the center.
 // Where its parts turn (the pivots) and the fallen pose come from impact/bosses/behemoth.parts.jsx (one source).
@@ -35,19 +36,33 @@ const Crack = () => (
   </svg>
 )
 
+// THE WALL stands at the box's RIGHT EDGE, in the boss's headroom beside it (left: 100%), never over the figure: the
+// whole beast is shoved right into it (.lgr-behemoth-slam), its flank squashes flat against the stone, and the impact
+// shows where they meet: a white burst, the crack spreading from that point, sand and blocks blown out of it.
+const HIT_AT = 340 // ms: the moment the beast reaches the wall (32% of lgrBehemothSlam's 1100 ms)
 const wall = (ms) => (
-  <div key="w" className="lgx" style={{ right: '-2%', top: '6%', width: 'max(16px, 14%)', height: '92%', transformOrigin: '50% 100%', filter: 'drop-shadow(-0.6cqw 0 0 #0006)', animation: anim('lgrBehemothWall', ms, 0, 'cubic-bezier(.3,.8,.3,1)') }}>
+  <div key="w" className="lgx" style={{ left: '100%', top: '4%', width: 'max(9px, 15%)', height: '94%', transformOrigin: '0 100%', filter: 'drop-shadow(0.5cqw 0 0 #0006)', animation: anim('lgrBehemothWall', ms, 0, 'cubic-bezier(.3,.8,.3,1)') }}>
     <Wall />
-    <div style={{ position: 'absolute', left: '-10%', top: '32%', width: '120%', height: '40%', animation: anim('lgrBehemothCrack', ms - 300, 300, 'ease-out') }}><Crack /></div>
+    <div style={{ position: 'absolute', left: '-6%', top: '26%', width: '112%', height: '46%', animation: anim('lgrBehemothCrack', ms - HIT_AT, HIT_AT, 'ease-out') }}><Crack /></div>
   </div>
 )
+// the burst where flank meets stone: a white star at the wall's face, half height
+const burst = (ms) => (
+  <div key="b" className="lgx" style={{ left: '100%', top: '48%', width: '34%', aspectRatio: '1', marginLeft: '-17%', marginTop: '-17%', animation: anim('lgrBehemothBurst', ms, HIT_AT - 20, 'ease-out') }}>
+    <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+      <path d="M20 0l4 13 13-6-8 11 11 4-12 3 7 12-11-7-4 10-3-11-11 6 6-11L0 21l13-3-8-11 11 5Z" fill="#fff8e6" stroke={STONE_DARK} strokeWidth="1.2" strokeLinejoin="round" />
+    </svg>
+  </div>
+)
+// blocks blown out of the wall at the impact: up and back over the beast, and down into the sand
 const rubble = (n, ms) => Array.from({ length: n }, (_, i) => (
-  <div key={`r${i}`} className="lgx" style={{ right: `${4 + (i % 3) * 3}%`, top: `${34 + ((i * 13) % 26)}%`, width: `max(5px, ${4 + (i % 3) * 1.5}%)`, aspectRatio: '1.3', background: i % 2 ? STONE : STONE_LIT, border: `1px solid ${INK}`, borderRadius: '2px',
-    '--x1': `${-(10 + i * 7)}cqw`, '--r': `${(i % 2 ? 1 : -1) * (120 + i * 40)}deg`, animation: anim('lgrBehemothRubble', ms, 320 + i * 30, 'cubic-bezier(.3,.6,.6,1)') }} />
+  <div key={`r${i}`} className="lgx" style={{ left: `${98 + (i % 3) * 3}%`, top: `${38 + ((i * 11) % 22)}%`, width: `max(4px, ${4 + (i % 3) * 1.5}%)`, aspectRatio: '1.3', background: i % 2 ? STONE : STONE_LIT, border: `1px solid ${INK}`, borderRadius: '2px',
+    '--x1': `${(i % 2 ? -1 : 0.4) * (8 + i * 5)}cqw`, '--r': `${(i % 2 ? 1 : -1) * (120 + i * 40)}deg`, animation: anim('lgrBehemothRubble', ms, HIT_AT + i * 25, 'cubic-bezier(.3,.6,.6,1)') }} />
 ))
+// sand blown out at the impact, low along the wall's foot and around the point of contact
 const cloud = (ms) => [0, 1, 2].map((i) => (
-  <div key={`d${i}`} className="lgx" style={{ right: `${2 + i * 6}%`, top: `${40 + i * 14}%`, width: `${26 - i * 4}%`, aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${SAND}cc 0 30%, ${SAND}55 55%, ${SAND}00 70%)`,
-    animation: anim('lgrBehemothCloud', ms, 300 + i * 50, 'ease-out') }} />
+  <div key={`d${i}`} className="lgx" style={{ left: `${90 + i * 4}%`, top: `${34 + i * 20}%`, width: `${30 - i * 4}%`, aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${SAND}cc 0 30%, ${SAND}55 55%, ${SAND}00 70%)`,
+    animation: anim('lgrBehemothCloud', ms, HIT_AT + i * 50, 'ease-out') }} />
 ))
 
 // a keyframe list -> CSS (frames: [percent, transform])
@@ -59,7 +74,7 @@ const holdCss = [1, 2, 3].map((ph) => Object.entries(HOLD[ph]).map(([part, t]) =
 
 export default {
   effects: {
-    slam: () => <div className="lgx" style={{ inset: 0 }}>{wall(1100)}{cloud(800)}{rubble(7, 760)}</div>,
+    slam: () => <div className="lgx" style={{ inset: 0 }}>{wall(1100)}{cloud(800)}{burst(420)}{rubble(7, 760)}</div>,
   },
   floaters: { slam: 'lg_fx_slam' },
   floaterTone: { slam: 'success' },
@@ -75,8 +90,16 @@ ${pivots}
 @keyframes lgrBehemothRubble { 0% { transform: translate(0, 0) rotate(0); opacity: 0 } 6% { opacity: 1 } 100% { transform: translate(var(--x1), 34cqw) rotate(var(--r)); opacity: 0 } }
 @keyframes lgrBehemothCloud { 0% { transform: scale(.2); opacity: 0 } 20% { opacity: 1 } 100% { transform: scale(1.5); opacity: 0 } }
 /* THE WHOLE BEAST is shoved back into the wall at its side and slams against it, rebounds, then shakes it off */
-@keyframes lgrBehemothSlam { 0% { transform: none } 18% { transform: translateX(-4px) scale(1.02, .98) } 32% { transform: translateX(16px) rotate(3deg) scale(.94, 1.04) } 38% { transform: translateX(13px) rotate(2deg) scale(.9, 1.06) } 50% { transform: translateX(-6px) rotate(-2deg) scale(1.04, .97) } 62% { transform: translateX(3px) rotate(1deg) } 74% { transform: translateX(-2px) rotate(-1.5deg) } 86% { transform: translateX(1px) rotate(1deg) } 100% { transform: none } }
-.lgr-behemoth-slam { transform-origin: 50% 100%; animation: lgrBehemothSlam 1100ms cubic-bezier(.3,.7,.3,1) both }
+/* (in % of the box, so the shove reaches the wall at any box size; pivot at the bottom RIGHT, the side that hits: the
+   squash flattens the flank against the stone instead of pulling it off it) */
+@keyframes lgrBehemothSlam { 0% { transform: none } 18% { transform: translateX(-4%) scale(1.02, .98) } 32% { transform: translateX(9%) rotate(2deg) scale(.95, 1.03) } 38% { transform: translateX(9%) rotate(1deg) scale(.86, 1.07) } 46% { transform: translateX(8%) scale(.9, 1.05) } 56% { transform: translateX(-5%) rotate(-2deg) scale(1.04, .97) } 66% { transform: translateX(2%) rotate(1deg) } 78% { transform: translateX(-1.5%) rotate(-1.5deg) } 88% { transform: translateX(.5%) rotate(.5deg) } 100% { transform: none } }
+@keyframes lgrBehemothBurst { 0% { transform: scale(.1) rotate(0); opacity: 0 } 12% { transform: scale(1.1) rotate(10deg); opacity: 1 } 40% { transform: scale(.9) rotate(18deg); opacity: .9 } 100% { transform: scale(1.3) rotate(30deg); opacity: 0 } }
+.lgr-behemoth-slam { transform-origin: 100% 100%; animation: lgrBehemothSlam 1100ms cubic-bezier(.3,.7,.3,1) both }
+/* its words stay off its face and the phase 2 hood (the tallest part, at the top centre) and the phase 3 head (top
+   left): the slam's floater sits UNDER its feet, in the headroom below the box; so do the shared strike labels
+   ("HEAVY BLOW!") in phases 2 and 3 (phase 1's dome of hair keeps them above, where every boss has them) */
+${B} [data-ab-floater] { bottom: auto !important; top: 99% }
+${B}${P(2)} [data-strike-label], ${B}${P(3)} [data-strike-label] { bottom: auto !important; top: 99% }
 /* ...AND ITS PARTS REEL (the drawing itself): the head jars, the ears flap, the eyes squeeze shut, the trunk whips, the
    spears in its hide rattle, then it shakes its head clear */
 ${kf('lgrBehemothJar', [['0%'], ['30%', 'rotate(-4deg)'], ['40%', 'rotate(5deg)'], ['54%', 'rotate(-3deg)'], ['68%', 'rotate(2deg)'], ['80%', 'rotate(-1deg)'], ['100%']])}

@@ -463,13 +463,19 @@ export const KO_FRAMES = {
   // The Arena Mammoth: rocked back on its haunches, it heaves up for one last stamp that MISSES, then drops forward onto
   // its knees with a ground-shaking thud and holds there, low and heavy (a squash and a slight forward tilt: no
   // whole-figure translate past a few px, the head stays above the DEFEATED tag; its parts kneel in fx/behemoth.jsx).
+  // The middle beat SHUDDERS side to side while its spears are torn out (16 to 30%), the heave is a tilt back (its
+  // phase 3 head sits at the box's top corner: no big lift), and the drop is a hard crash that bounces once.
   kneel: ['translate(2px, -2px) rotate(3deg) scale(1.02)', [
-    [24, 'translate(1px, -4px) rotate(2deg) scale(1.02, 1.05)', 1, { b: 1.3 }],
-    [42, 'translate(-1px, -4px) rotate(-1deg) scale(1.01, 1.06)', 1, { b: 1.5, s: 1.1 }, FALL],
-    [54, 'translate(0, 3px) rotate(1.5deg) scale(1.05, .9)', 1, { b: 1.8, s: 1.2 }],
-    [62, 'translate(0, 1px) rotate(1deg) scale(1.02, .95)', 1, { b: 1.1 }],
-    [70, 'translate(0, 2px) rotate(1.5deg) scale(1.03, .93)', 1, { g: 0.4, o: 0.8 }],
-    [100, 'translate(0, 2px) rotate(1.5deg) scale(1.03, .93)', 1, DOWN],
+    [16, 'translate(-3px, 0) rotate(-2deg) scale(1.03, .99)', 1, { b: 1.3 }],
+    [22, 'translate(3px, -2px) rotate(2.5deg) scale(1.02, 1.03)', 1, { b: 1.2 }],
+    [28, 'translate(-3px, -1px) rotate(-2deg) scale(1.03, 1.01)', 1, { b: 1.2 }],
+    [34, 'translate(2px, -2px) rotate(1.5deg) scale(1.02, 1.03)', 1, { b: 1.3 }],
+    [44, 'translate(-2px, -5px) rotate(-4deg) scale(1.01, 1.05)', 1, { b: 1.5, s: 1.1 }, FALL],
+    [54, 'translate(1px, 7px) rotate(2.5deg) scale(1.13, .8)', 1, { b: 1.9, s: 1.2 }],
+    [60, 'translate(0, 3px) rotate(1deg) scale(1.03, .94)', 1, { b: 1.2 }],
+    [66, 'translate(0, 6px) rotate(2deg) scale(1.08, .86)', 1, { b: 1.1 }],
+    [72, 'translate(0, 5px) rotate(2deg) scale(1.07, .87)', 1, { g: 0.4, o: 0.8 }],
+    [100, 'translate(0, 5px) rotate(2deg) scale(1.07, .87)', 1, DOWN],
   ]],
   // A boss with no style of its own (a newer build's boss): a plain heavy fall.
   fall: ['translateX(-8px) rotate(-6deg)', [

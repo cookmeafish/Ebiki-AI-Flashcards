@@ -52,3 +52,32 @@ falls flat), powers stay off the face (P3 power stage low right), nothing covers
 - Phase 3's trunk tip sits right at the art box's left edge, so its head and trunk only turn up or drop, never left;
   some phase 3 moments are smaller than phases 1 and 2 for that reason.
 - Effects were judged at contact-sheet size; no 4x zoom pass of every frame yet.
+
+## Round 2 (2026-12-08): fixes from the independent review
+What the review ([apex-behemoth-fight-review-v1.md](apex-behemoth-fight-review-v1.md)) failed, and what changed:
+
+| Item | Fix | Looked at |
+|---|---|---|
+| 1. Heavy blow: a grey block at head height over the phase 3 face | The foot is redrawn as this boss's foot (slate hide, ankle wrinkles, five ivory toenails), its top fading into the leg. It lifts at most 12% of the box and lands ON the ground line under its own leg (phase 3: under the raised foreleg, bottom left), so it never reaches the face. The shared `crack` (drawn mid-box, over the face) is gone; fissures now run along the ground from the foot, and the quake ring sits at the feet (`top: 94`). | `f-heavy-p2/p3-*`, `Z-heavy3.png`, phone `f-heavy-p3-*-phone.png` |
+| 2. Heavy blow rise lifts the phase 3 head off the card | `behemothStamp` rears by a tilt back plus at most 7 px (was 16 to 20 px); the weight stays in the slam squash. | `f-heavy-p3-150-phone.png`, `m-heavy-p3-150.png` |
+| 3. Slam wall over the figure | The wall stands at the box's right edge, in the headroom beside the figure (`left: 100%`). The beast is shoved 9% of the box into it, pivoting on its right foot so the flank squashes flat against the stone, then rebounds. A white burst marks the contact, the crack spreads from it, sand and blocks blow out. | `Z-slam.png` (all phases), `f-slam-*-phone.png`, asset view `av-slam.png` |
+| 4. "-5 Wall slam!" over the hood and head | The slam floater sits under its feet, in the headroom below the box (per boss CSS on `[data-ab-floater]`). | `Z-slam.png`, phone, asset view |
+| 5. Knockout flat from 500 to 1100 ms, spears not visible, small kneel | The drawing's spears are torn out at 384 ms (they shrink away in the hide and stay gone in the held pose), and four bigger spears with bronze pennants tumble out, then land point first in the sand around it with a puff each (about 700 to 1300 ms). The body shudders side to side through that beat, heaves back for the missed stamp, then crashes to its knees (squash 1.13 x .80) and bounces once into a lower, heavier hold (5 px down, .87 tall). Opacity never drops; the hold matches the last frame. | `Z-ko3b.png`, `Z-ko3.png`, phone `f-ko-p3-*-phone.png` |
+| 6. Shared labels over the phase 2 hood | In phases 2 and 3 the strike labels ("HEAVY BLOW!") sit under the feet instead of over the head (phase 3's head is at the top left). Phase 1 keeps the shared place above its dome of hair. CSS on this boss only. | `S-heavy.png`, `Z-heavy-350.png` |
+
+Also checked: the entrance (`lgArenaTurn`, `Z-intro.png`, `Z-intro-early.png`: dark and side-on from the left, then the
+turn), the light theme (`Z-light.png`), and the calm path (`focus=1`: heavy and slam play nothing outside the drawing).
+Still bosses goes through the same `quiet` path and was not driven as its own setting.
+
+Checks: `npx vitest run` 278 files, 4503 tests passed. `EBIKI_ONLY=raids/behemoth node dev/legends-gallery/check-art.mjs`:
+0 failures, 1 warning (the same phase 1 knockout joint warning as round 1; a real fight always shows the knockout in
+phase 3). Shots: `.scratch/behemoth/fight2/`.
+
+### Still weak after round 2
+- The stamping foot is small at arena size and shares the hide's colour, so it reads as its own leg landing rather
+  than as a separate effect; the quake ring and the shake carry most of the blow.
+- The falling spears are separate drawings, so at 384 ms the hide's spears vanish and the copies appear near (not
+  exactly at) where they stood.
+- The labels under the feet sit across the card's bottom edge in phases 2 and 3, and on phone the slam floater covers
+  the lower body (never the face).
+- The joint warning (phase 1 knockout, dev sheet only) is unchanged.

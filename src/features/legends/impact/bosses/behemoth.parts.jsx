@@ -3,10 +3,11 @@
 // lgbehemoth). Deterministic, container units, transforms and opacity only. Its own colors only: old ivory, arena
 // bronze, slate hide, arena sand.
 //   behemothTusks   its strike: two ivory tusk sweeps rip up and out of where its tusks are, at the player
-//   behemothStomp   its heavy blow: a great slate foot with ivory toenails stamps down where its foot is, and a sand
-//                   wave runs out from under it
+//   behemothStomp   its heavy blow: its slate foot with ivory toenails comes down LOW onto the ground line where its
+//                   foot is (never near the face), the ground splits and a sand wave runs out from under it
 //   behemothBrace   a block: a bronze war plate swings across its chest and the blow glances off it
-//   behemothSpears  the knockout's build-up: the spears of old champions shake loose from its hide and fall
+//   behemothSpears  the knockout's middle beat: the spears of old champions are torn out of its hide, tumble and land
+//                   point first in the sand around it
 //   behemothPlough  the knockout's climax: the tusks plough into the sand as it drops to its knees: two sand furrows
 //                   spray out sideways from under the tusks
 //
@@ -65,11 +66,15 @@ export const pivots = Object.entries(PIVOT).map(([part, per]) => Object.entries(
   `${B}${P(+ph)} .lg-behemoth-${part} { transform-box: view-box; transform-origin: ${x}px ${y}px }`).join('\n')).join('\n')
 
 // THE FALLEN POSE per phase (the knockout's last frame, held by fx/behemoth.jsx under data-down): on its knees, the head
-// LIFTED (never dropped), the tusks dug in, the trunk limp, the eyes shut.
+// LIFTED (never dropped), the tusks dug in, the trunk limp, the eyes shut. The spears of old champions are GONE from its
+// hide: the knockout tears them loose (behemothSpears draws them falling into the sand), so the drawing's own spears
+// shrink away to their roots the moment the falling ones appear (SPEAR_PARTS in koFrames).
+const GONE = 'scale(.01)'
+const SPEAR_PARTS = ['spears', 'spearA', 'spearB', 'spearC']
 export const HOLD = {
-  1: { head: 'rotate(-5deg) scale(1.01)', ears: 'scale(.92, .96)', eye: 'scale(1.05, .1)', tusks: 'translateY(2px) scale(1.02, .97)', trunk: 'rotate(7deg) scale(.96, .92)', legs: 'rotate(-6deg) scale(1.04, .9)', paw: 'rotate(10deg) scale(1.03, .9)', spears: 'rotate(12deg)', cloth: 'rotate(-2deg)' },
-  2: { head: 'rotate(5deg)', ears: 'scale(.9, .94)', eye: 'scale(1.05, .1)', tusks: 'translateY(2px) scale(1.02, .97)', trunk: 'rotate(-9deg)', hood: 'scale(.82, .9)', legs: 'scale(1.06, .9)', spears: 'rotate(14deg)', cloth: 'rotate(2deg)' },
-  3: { head: 'rotate(7deg)', eye: 'scale(1.05, .12)', jaw: 'rotate(4deg) scale(1, .9)', trunk: 'rotate(-12deg)', ears: 'rotate(8deg)', legs: 'rotate(-12deg)', spearA: 'rotate(9deg)', spearB: 'rotate(11deg)', spearC: 'rotate(8deg)', shed: 'translateY(2px)' },
+  1: { head: 'rotate(-5deg) scale(1.01)', ears: 'scale(.92, .96)', eye: 'scale(1.05, .1)', tusks: 'translateY(2px) scale(1.02, .97)', trunk: 'rotate(7deg) scale(.96, .92)', legs: 'rotate(-6deg) scale(1.04, .9)', paw: 'rotate(10deg) scale(1.03, .9)', spears: GONE, cloth: 'rotate(-2deg)' },
+  2: { head: 'rotate(5deg)', ears: 'scale(.9, .94)', eye: 'scale(1.05, .1)', tusks: 'translateY(2px) scale(1.02, .97)', trunk: 'rotate(-9deg)', hood: 'scale(.82, .9)', legs: 'scale(1.06, .9)', spears: GONE, cloth: 'rotate(2deg)' },
+  3: { head: 'rotate(7deg)', eye: 'scale(1.05, .12)', jaw: 'rotate(4deg) scale(1, .9)', trunk: 'rotate(-12deg)', ears: 'rotate(8deg)', legs: 'rotate(-12deg)', spearA: GONE, spearB: GONE, spearC: GONE, shed: 'translateY(2px)' },
 }
 
 // rules: one moment, parts (space separated), an animation, phases ('' = every phase, else e.g. '12' or '3')
@@ -205,6 +210,9 @@ const over = (t) => t.replace(/rotate\((-?[\d.]+)deg\)/, (_, d) => `rotate(${+(d
 const koFrames = (part, ph) => {
   const [a, b, up] = shudderOf(part, ph)
   const end = HOLD[ph][part]
+  // the spears rattle in the hide for the first beat, then are torn out at 16% (384 ms), as behemothSpears' falling
+  // spears appear (its part starts at 300 ms and is fully shown by about 390 ms)
+  if (SPEAR_PARTS.includes(part)) return [['0%'], ['5%', a], ['11%', b], ['15.5%', a], ['16%, 100%', end]]
   return [['0%'], ['5%', a], ['14%', b], ['24%', a], ['34%', b], ['46%', up], ['54%', over(end)], ['60%', end], ['66%', over(end)], ['72%, 100%', end]]
 }
 const koCss = [1, 2, 3].map((ph) => Object.keys(HOLD[ph]).map((part) => {
@@ -220,21 +228,28 @@ const Tusk = ({ flip }) => (
     <path d="M8 34C10 24 16 16 27 9" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 )
-// the great foot: a slate column with four ivory toenails and a bronze ankle band
+// the great foot, seen from the front as it comes down: the lower leg in its own slate hide (fading out at the top, so it
+// reads as the leg it belongs to), wrinkled at the ankle, flaring into a round pad with five ivory toenails
 const Foot = () => (
-  <svg viewBox="0 0 40 44" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
-    <path d="M6 0h28c1 12 2 24 4 34 1 5-2 8-6 8H8c-4 0-7-3-6-8 2-10 3-22 4-34Z" fill={HIDE} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-    <path d="M10 2c-1 10-2 20-3 30" fill="none" stroke={HIDE_LIT} strokeWidth="2" strokeLinecap="round" />
-    <path d="M5 8h30" stroke={BRONZE} strokeWidth="3.4" />
-    <path d="M5 8h30" stroke={BRONZE_LIT} strokeWidth="1" />
-    {[6, 14, 22, 30].map((x) => <path key={x} d={`M${x} 42c0-4 1.5-6 4-6s4 2 4 6Z`} fill={IVORY} stroke={INK} strokeWidth="1.2" />)}
+  <svg viewBox="0 0 40 34" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+    <path d="M9 0h22c1 8 2 14 4 20 2 6 2 12-4 12H9c-6 0-6-6-4-12 2-6 3-12 4-20Z" fill={HIDE} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M11 2c-1 7-2 13-4 19" fill="none" stroke={HIDE_LIT} strokeWidth="2" strokeLinecap="round" />
+    <path d="M9 13c7 2 15 2 22 0M7 19c8 2.5 18 2.5 26 0M8 24c7 1.6 17 1.6 24 0" fill="none" stroke={INK} strokeOpacity=".55" strokeWidth="1.1" strokeLinecap="round" />
+    {[6, 12.4, 18.6, 24.8, 31].map((x) => <path key={x} d={`M${x - 3} 32c0-3.6 1.4-5.4 3.3-5.4s3.3 1.8 3.3 5.4Z`} fill={IVORY} stroke={INK} strokeWidth="1.1" />)}
+  </svg>
+)
+// the ground splitting under the stamp: dark fissures running out sideways along the sand
+const GroundCrack = () => (
+  <svg viewBox="0 0 80 14" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+    <path d="M40 4l-6 3-5-2-6 4-7-1-5 3-8-1M40 4l7 2 4-3 7 4 6-2 6 3 7-1M34 7l-2 5M51 3l3-3M23 9l1 4M64 6l2 5" fill="none" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
   </svg>
 )
 // a broken spear (a wooden shaft, a grey iron head)
 const Spear = () => (
   <svg viewBox="0 0 8 40" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
-    <path d="M3 10h2v29H3Z" fill="#7a5a36" stroke={INK} strokeWidth="1" />
-    <path d="M4 0l3.4 9-3.4 2-3.4-2Z" fill="#9aa3ae" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+    <path d="M2.6 10h2.8v29H2.6Z" fill="#a8825a" stroke={INK} strokeWidth="1" />
+    <path d="M5.4 12l5 2.4-1.6 2 1.8 2.6-5.2-1Z" fill={BRONZE_LIT} stroke={INK} strokeWidth=".8" strokeLinejoin="round" />
+    <path d="M4 0l3.6 9-3.6 2.2-3.6-2.2Z" fill="#d8d2c4" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
   </svg>
 )
 
@@ -258,9 +273,16 @@ export default {
     const ms = Math.round(880 * ctx.speed)
     return (
       <div key="bhs" data-bh-stomp="" style={{ position: 'absolute', inset: 0 }}>
-        <div style={{ position: 'absolute', left: 'var(--bh-fx, 70%)', top: 'var(--bh-fy, 96%)', width: '30cqw', height: '33cqw', marginLeft: '-15cqw', marginTop: '-33cqw', transformOrigin: '50% 100%',
-          filter: 'drop-shadow(0 1.4cqw 0 #0009)', animation: `lgbehemothFoot ${ms}ms cubic-bezier(.55,0,.4,1) 80ms both` }}>
+        {/* LOW: the foot is lifted only a little (at most 12cqw) and lands on the ground line, so it never reaches the
+            face; its top fades into the leg above it */}
+        <div style={{ position: 'absolute', left: 'var(--bh-fx, 70%)', top: 'var(--bh-fy, 96%)', width: '30cqw', height: '25cqw', marginLeft: '-15cqw', marginTop: '-25cqw', transformOrigin: '50% 100%',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, #000 28%)', maskImage: 'linear-gradient(to bottom, transparent 0, #000 28%)',
+          filter: 'drop-shadow(0 .8cqw 0 #0008)', animation: `lgbehemothFoot ${ms}ms cubic-bezier(.55,0,.4,1) 60ms both` }}>
           <Foot />
+        </div>
+        <div style={{ position: 'absolute', left: 'var(--bh-fx, 70%)', top: 'var(--bh-fy, 96%)', width: '56cqw', height: '8cqw', marginLeft: '-28cqw', marginTop: '-5cqw',
+          animation: `lgbehemothGroundCrack ${Math.round(760 * ctx.speed)}ms ease-out ${Math.round(ms * 0.44)}ms both` }}>
+          <GroundCrack />
         </div>
         {[-1, 1].map((s) => (
           <div key={s} style={{ position: 'absolute', left: 'var(--bh-fx, 70%)', top: 'var(--bh-fy, 96%)', width: '34cqw', height: '9cqw', marginTop: '-7cqw', marginLeft: s < 0 ? '-34cqw' : 0, transformOrigin: s < 0 ? '100% 100%' : '0 100%',
@@ -279,15 +301,24 @@ export default {
     </div>
   ),
   // the knockout's build-up: the spears of old champions shake loose and fall from where they stand in its hide
+  // THE MIDDLE BEAT (about 390 to 1250 ms): each spear is torn up and out of the hide, tumbles, and lands point first in
+  // the sand around it (a puff where it lands), standing there as it drops to its knees among them; they fade at the end
   behemothSpears: (p, ctx) => (
     <div key="bhsp" data-bh-spears="" style={{ position: 'absolute', inset: 0 }}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <div key={`sp${i}`} style={{ position: 'absolute', left: `calc(var(--bh-sx, 78%) + ${(i - 2) * 4}cqw)`, top: `calc(var(--bh-sy, 52%) + ${(i % 2) * 4}cqw)`, width: '4cqw', height: '20cqw', marginLeft: '-2cqw', marginTop: '-10cqw',
-          '--r0': `${-30 + i * 14}deg`, '--r1': `${(i % 2 ? 1 : -1) * (70 + i * 12)}deg`, '--x1': `${(i - 2) * 5}cqw`,
-          animation: `lgbehemothSpearFall ${Math.round((900 + i * 60) * ctx.speed)}ms cubic-bezier(.5,0,.8,.6) ${i * 70}ms both` }}>
-          <Spear />
-        </div>
-      ))}
+      {Array.from({ length: 4 }, (_, i) => {
+        const ms = Math.round(1500 * ctx.speed)
+        const delay = Math.round(i * 80 * ctx.speed)
+        return (
+          <div key={`sp${i}`} style={{ position: 'absolute', left: `calc(var(--bh-sx, 78%) + ${(i - 1.5) * 6}cqw)`, top: `calc(var(--bh-sy, 52%) + ${(i % 2) * 5}cqw)`, width: '7cqw', height: '34cqw', marginLeft: '-3.5cqw', marginTop: '-17cqw',
+            '--r0': `${30 + i * 10}deg`, '--rm': `${(i % 2 ? 1 : -1) * 120 + 40}deg`, '--r1': `${(i % 2 ? 1 : -1) * (160 + i * 4)}deg`, '--xm': `${(i - 1.5) * 5}cqw`, '--x1': `${(i - 1.5) * 11}cqw`,
+            filter: 'drop-shadow(0 0 .8cqw #000a)', animation: `lgbehemothSpearFall ${ms}ms cubic-bezier(.4,0,.7,1) ${delay}ms both` }}>
+            <Spear />
+            {/* at its point (the top of the spear, which lands downward) */}
+            <div style={{ position: 'absolute', left: '50%', top: '-3cqw', width: '14cqw', height: '6cqw', marginLeft: '-7cqw', borderRadius: '50%', background: `radial-gradient(ellipse, ${SAND}ee 0 35%, ${SAND}00 70%)`,
+              animation: `lgbehemothSpearPuff ${ms}ms ease-out ${delay}ms both` }} />
+          </div>
+        )
+      })}
     </div>
   ),
   // the knockout's climax: two sand furrows spray out sideways from under its tusks as it drops to its knees
@@ -306,7 +337,7 @@ export default {
   ),
 }
 
-// Every animation here ends well inside the knockout (2400 ms): the spears fall by 300 + 280 + 1140 = 1720 ms and the
+// Every animation here ends well inside the knockout (2400 ms): the spears are gone by 300 + 240 + 1500 = 2040 ms and the
 // furrows by 1250 + 900 = 2150 ms.
 export const css = `
 ${pivots}
@@ -315,21 +346,23 @@ ${pivots}
 ${B} [data-bh-tusks] { --bh-tx: 66%; --bh-ty: 84% }
 ${B}${P(2)} [data-bh-tusks] { --bh-tx: 68%; --bh-ty: 64% }
 ${B}${P(3)} [data-bh-tusks] { --bh-tx: 18%; --bh-ty: 46% }
-${B} [data-bh-stomp] { --bh-fx: 84%; --bh-fy: 100% }
-${B}${P(2)} [data-bh-stomp] { --bh-fx: 74%; --bh-fy: 104% }
-${B}${P(3)} [data-bh-stomp] { --bh-fx: 16%; --bh-fy: 86% }
+${B} [data-bh-stomp] { --bh-fx: 72%; --bh-fy: 101% }
+${B}${P(2)} [data-bh-stomp] { --bh-fx: 72%; --bh-fy: 102% }
+${B}${P(3)} [data-bh-stomp] { --bh-fx: 20%; --bh-fy: 99% }
 ${B} [data-bh-brace] { --bh-bx: 50%; --bh-by: 66% }
 ${B}${P(3)} [data-bh-brace] { --bh-bx: 22%; --bh-by: 66% }
-${B} [data-bh-spears] { --bh-sx: 82%; --bh-sy: 56% }
-${B}${P(2)} [data-bh-spears] { --bh-sx: 88%; --bh-sy: 56% }
-${B}${P(3)} [data-bh-spears] { --bh-sx: 88%; --bh-sy: 36% }
+${B} [data-bh-spears] { --bh-sx: 80%; --bh-sy: 54%; --bh-fall: 26cqw }
+${B}${P(2)} [data-bh-spears] { --bh-sx: 84%; --bh-sy: 54%; --bh-fall: 26cqw }
+${B}${P(3)} [data-bh-spears] { --bh-sx: 84%; --bh-sy: 38%; --bh-fall: 42cqw }
 ${B} [data-bh-plough] { --bh-px: 50%; --bh-py: 98% }
 ${B}${P(3)} [data-bh-plough] { --bh-px: 22%; --bh-py: 92% }
 @keyframes lgbehemothSweep { 0% { transform: rotate(var(--r0)) scale(.6); opacity: 0 } 12% { opacity: 1 } 40% { transform: rotate(var(--r1)) scale(1.05) } 70% { opacity: 1 } 100% { transform: rotate(calc(var(--r1) + 8deg)) scale(1.08) translateX(3cqw); opacity: 0 } }
-@keyframes lgbehemothFoot { 0% { transform: translateY(-34cqw) scale(.9); opacity: 0 } 12% { opacity: 1 } 40% { transform: translateY(-38cqw) scale(.94) } 52% { transform: translateY(0) scale(1.06, .9) } 60% { transform: scale(1, 1.02) } 76% { transform: none; opacity: 1 } 100% { transform: none; opacity: 0 } }
+@keyframes lgbehemothFoot { 0% { transform: translateY(-9cqw) scale(.96); opacity: 0 } 10% { opacity: 1 } 40% { transform: translateY(-12cqw) scale(.98) } 50% { transform: translateY(0) scale(1.1, .86) } 58% { transform: scale(1, 1.03) } 66% { transform: none } 80% { transform: none; opacity: 1 } 100% { transform: none; opacity: 0 } }
 @keyframes lgbehemothSandWave { 0% { transform: scale(.1, .3); opacity: 0 } 20% { opacity: 1 } 60% { transform: scale(1, 1); opacity: .9 } 100% { transform: scale(1.2, .6); opacity: 0 } }
 @keyframes lgbehemothPlate { 0% { transform: translateX(-30cqw) rotate(-90deg) scale(.6); opacity: 0 } 14% { opacity: 1 } 40% { transform: translateX(0) rotate(8deg) scale(1.04) } 52% { transform: rotate(-4deg) scale(.97) } 64% { transform: rotate(0) scale(1); opacity: 1 } 100% { transform: translateX(10cqw) rotate(30deg) scale(.9); opacity: 0 } }
-@keyframes lgbehemothSpearFall { 0% { transform: rotate(var(--r0)); opacity: 0 } 8% { opacity: 1 } 30% { transform: translateY(-3cqw) rotate(var(--r0)) } 100% { transform: translate(var(--x1), 46cqw) rotate(var(--r1)); opacity: 0 } }
+@keyframes lgbehemothSpearFall { 0% { transform: rotate(var(--r0)); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.4,1) } 6% { opacity: 1 } 24% { transform: translate(var(--xm), -10cqw) rotate(var(--rm)); animation-timing-function: cubic-bezier(.5,0,.9,.5) } 50% { transform: translate(var(--x1), var(--bh-fall, 26cqw)) rotate(var(--r1)) } 54% { transform: translate(var(--x1), calc(var(--bh-fall, 26cqw) - 1cqw)) rotate(calc(var(--r1) + 3deg)) } 58% { transform: translate(var(--x1), var(--bh-fall, 26cqw)) rotate(var(--r1)) } 86% { opacity: 1 } 100% { transform: translate(var(--x1), var(--bh-fall, 26cqw)) rotate(var(--r1)); opacity: 0 } }
+@keyframes lgbehemothSpearPuff { 0%, 49% { transform: scale(.2); opacity: 0 } 52% { transform: scale(.6); opacity: 1 } 70% { transform: scale(1.5); opacity: .7 } 86%, 100% { transform: scale(1.8); opacity: 0 } }
+@keyframes lgbehemothGroundCrack { 0% { transform: scaleX(.05); opacity: 0 } 12% { opacity: 1 } 40% { transform: scaleX(1) } 80% { opacity: 1 } 100% { transform: scaleX(1); opacity: 0 } }
 @keyframes lgbehemothFurrow { 0% { transform: scale(.05, .2); opacity: 0 } 10% { opacity: 1 } 40% { transform: scale(1, 1.1) } 70% { transform: scale(1.1, .9); opacity: .9 } 100% { transform: scale(1.15, .7); opacity: 0 } }
 /* THE DRAWING in every moment */
 ${momentCss}
