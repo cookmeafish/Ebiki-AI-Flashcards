@@ -34,6 +34,13 @@ export const INTRO_EYES_GLOW_LAYER = false
 export const BOSS = { intro: 190, arena: 120, arenaCompact: 68, arenaSlim: 40 } // px: the boss on the intro card, and above the questions
 // The power stage (a cast, a power's hit): the lower part of the boss box, as a share of its height.
 const POWER_STAGE = 0.5
+// Where the power stage sits: the lower half, unless the boss's impact style names a box for this phase
+// (`powerStage: { 3: { left, width, height } }`, shares of the box) because that phase's face reaches down into it.
+export function powerStageBox(style, phase) {
+  const own = style?.powerStage?.[phase]
+  if (!own) return { left: 0, right: 0, bottom: 0, height: `${POWER_STAGE * 100}%` }
+  return { left: `${own.left * 100}%`, width: `${own.width * 100}%`, bottom: 0, height: `${own.height * 100}%` }
+}
 // Below this many layout px of window height the arena shrinks (boss, bar, hearts), so the question and its choices
 // fit under it without scrolling on a short laptop screen (the body zoom is taken out).
 export const ARENA_COMPACT_BELOW = 900
@@ -860,7 +867,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
             of visibility and position; the face and the strike labels at the top stay clear). Not once the boss is down:
             the knockout cinematic owns the killing blow (a Fury proc on it played over the death). */}
         {!down && (powerShow || procShow) && (
-          <div aria-hidden="true" data-power-stage="" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `${POWER_STAGE * 100}%`, pointerEvents: 'none', zIndex: 2 }}>
+          <div aria-hidden="true" data-power-stage="" style={{ position: 'absolute', ...powerStageBox(kind === 'raids' ? impactFor(area.motif) : null, phase), pointerEvents: 'none', zIndex: 2 }}>
             {powerShow && <PowerFx t={t} power={powerShow} />}
             {procShow && <PowerProc t={t} proc={procShow} />}
           </div>

@@ -12,6 +12,8 @@
 export default {
   style: {
     color: '#e6c35c', accent: '#4a1d3f', glyph: 'tassel',
+    // P3's gilt head sits low and left: powers play over the drape on the right, never on the face
+    powerStage: { 3: { left: 0.55, width: 0.45, height: 0.45 } },
     // a hit knocks gold dust off the cornice and the velvet shivers
     hit: [['sparks', { n: 8, color: '#ffd36b', width: 0.8 }], ['dust', { n: 6, color: '#b8892b' }]],
     // a critical: tassels fly and a gold starburst

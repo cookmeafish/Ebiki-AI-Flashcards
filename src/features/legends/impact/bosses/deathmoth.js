@@ -13,6 +13,8 @@
 export default {
   style: {
     color: '#f2c879', accent: '#5b1430', glyph: 'page',
+    // P3's skull fills the box down to its foot: powers play in the free bottom-right corner, never on the face
+    powerStage: { 3: { left: 0.76, width: 0.26, height: 0.3 } },
     // a hit beats moth dust off its wings
     hit: [['deathmothDust', { n: 10 }], ['sparks', { n: 6, color: '#fff1cf', width: 0.8 }]],
     // a critical blows a whole cloud of dust off both wings and tears pages loose

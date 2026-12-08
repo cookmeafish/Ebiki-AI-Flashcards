@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest'
 import { POWER_IDS, POWERS } from './powers'
 import { POWER_FX, POWER_ARMED, POWER_PROC } from './impact/PowerFx'
 import en from '../../i18n/locales/en'
+import { RAID_IMPACT } from './impact/styles'
 
 const pairs = (list) => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b]))
 const HEX = /^#[0-9a-f]{6}$/i
@@ -50,6 +51,19 @@ describe('armed looks and procs', () => {
     for (const [a, b] of pairs(ids)) {
       expect(POWER_PROC[a].shape, `${a} vs ${b}`).not.toBe(POWER_PROC[b].shape)
       expect(POWER_PROC[a].color, `${a} vs ${b}`).not.toBe(POWER_PROC[b].color)
+    }
+  })
+  it('a boss own power stage (a phase whose face reaches the lower half) stays inside the box, at its foot', () => {
+    for (const [motif, style] of Object.entries(RAID_IMPACT)) {
+      for (const [phase, box] of Object.entries(style.powerStage || {})) {
+        const at = `${motif} P${phase}`
+        expect([1, 2, 3], at).toContain(Number(phase))
+        expect(box.left, at).toBeGreaterThanOrEqual(0)
+        expect(box.left + box.width, at).toBeLessThanOrEqual(1.02)
+        expect(box.width, at).toBeGreaterThanOrEqual(0.25) // room for a label
+        expect(box.height, at).toBeGreaterThanOrEqual(0.25)
+        expect(box.height, at).toBeLessThanOrEqual(0.5) // never higher than the shared lower half
+      }
     }
   })
   it('a proc drawing is never one of the cast drawings', () => {
