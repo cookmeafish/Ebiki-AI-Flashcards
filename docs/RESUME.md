@@ -116,8 +116,9 @@ secrets or private data are named in "Linux notes", never quoted.
   `tube` travel + `sip` impact in impact/assault.js + AssaultFx.jsx), fight review v1 + re-review PASS. All tests and
   the five checks green. Shown to the owner (assault sheet .scratch/dmfight-r3/). Not reviewed: entrance, light theme,
   calm modes. Waits for the owner's approval to go live (raidDrafts.js header says how).
-- NEXT apex: The Final Curtain (`finalcurtain`, concept in docs/plans/2026-12-06-apex-raid-bosses-concepts.md §9): write
-  its concept sheet first, then art rounds with independent reviews, then fight content, as for the deathmoth.
+- Apex finalcurtain IN PROGRESS: concept v2 passed review (docs/reviews/apex-finalcurtain-concept-v2.md); art round 1
+  committed (65dda0f, log docs/reviews/apex-finalcurtain-art-v1.md); round 2 being drawn. The RAID_DRAFTS entry in
+  src/features/legends/raidDrafts.js is UNCOMMITTED on purpose (37 content tests fail until fight content exists).
 - Local AI (rule 2026-12-08, ~/.claude/CLAUDE.md "local AI first"): test-checkable code goes to submit_local_task,
   sized 1 to 3 files with node --test built-in tests (the worker has no node_modules, ~65k context); at most 2 Claude
   helpers. The engine's outward-gate guard still refuses submit_local_task (fix promised in the next engine release);
