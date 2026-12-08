@@ -4,7 +4,11 @@
 option shapes? If yes, FAIL pass 3 with an exact fix. Patterns: the stem rules out every wrong option; the key restates
 the stem (or an artifact prints the verdict); only the key is hedged among absolute or absurd decoys; the key alone
 shares a distinctive word with the ask or stem, or differs in form, length or timing; an artifact prints the verdict,
-or its `mark` highlights only the answer's line. NOT a tell: a stem detail only a
+or its `mark` highlights only the answer's line. **Named tell, NEGATION (oversight, 2026-12-08):** a stem, bullet or
+artifact sentence that rules out a wrong option ("no data is exposed", "does not cover the controller", "monitoring saw
+no copy") or restates the key in other words ("decides whether it may go ahead" for Approving) is a FAIL even when a
+blind solver gets it right: elimination still reaches the key, so solvers miss it. Fix: describe what happens and let
+the learner infer; never state what did not happen when that sentence's only job is to rule out an option. NOT a tell: a stem detail only a
 knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
 docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
 
