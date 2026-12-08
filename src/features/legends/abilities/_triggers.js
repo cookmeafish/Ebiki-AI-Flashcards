@@ -138,6 +138,9 @@ export const TRIGGERS = {
     buyTail: { vars: (K) => ({ n: K.tail }), choice: true },
     tail: { vars: none },
   },
+  deathmoth: {
+    eat: { vars: (K) => ({ n: K.heal }) },
+  },
   sugarqueen: {
     cube: { vars: none },
     rush: { vars: (K) => ({ n: K.jar, r: K.rush }) },

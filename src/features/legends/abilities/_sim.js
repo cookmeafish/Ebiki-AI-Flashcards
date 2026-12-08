@@ -65,9 +65,9 @@ export function simulateRaid(ability, { n = 10, answer = () => ({ verdict: 'clea
       if (over()) break
     }
     const before = s
-    const r = raidStep(s, q, { verdict: a.verdict, mode, attackQ: a.attackQ }, { ability, need, lives, dayHp: hp, dayBefore, pos: idx, questions, armed })
+    const r = raidStep(s, q, { verdict: a.verdict, mode, attackQ: a.attackQ, ...(a.skipped ? { skipped: true } : {}) }, { ability, need, lives, dayHp: hp, dayBefore, pos: idx, questions, armed })
     s = r.next
-    log.push({ q, hit: { verdict: a.verdict, mode }, before, after: s, phaseBefore: phase, phaseAfter: barPhase(bar, s.damage) })
+    log.push({ q, hit: { verdict: a.verdict, mode, ...(a.skipped ? { skipped: true } : {}) }, before, after: s, phaseBefore: phase, phaseAfter: barPhase(bar, s.damage) })
     pending.push(...r.groups)
     const g = pending.shift()
     if (g && g.insert.length) list.splice(Math.max(idx + 1, Math.min(g.at, list.length)), 0, ...g.insert.map((x) => ({ ...x, _extra: true })))

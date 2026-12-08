@@ -56,6 +56,7 @@ export const RAID_PROFILES = {
   sugarqueen: { hp: 78, hearts: 7, heal: 4 },
   kitsune: { hp: 94, hearts: 8, heal: 5 },
   ophanim: { hp: 98, hearts: 7, heal: 5 },
+  deathmoth: { hp: 84, hearts: 8, heal: 4 },
   void: { hp: 120, hearts: 9, heal: 6 },
 }
 // A boss without a profile (a newer build's boss read by this one): a middling fight.
