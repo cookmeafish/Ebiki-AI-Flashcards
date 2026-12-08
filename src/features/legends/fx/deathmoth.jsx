@@ -1,36 +1,101 @@
-// What the deathmoth raid ability (Bookworm) LOOKS like, plus the knockout hold. DRAFT: the 'eat' effect is a
-// placeholder (green ink drops drawn up off the page); the knockout hold is real. The fx contract is in fx/index.js,
-// the juice in fx/_juice.js. Fixed bright colors (never theme tokens over the art).
-import { center, anim } from './_kit'
+// What Bookworm (abilities/deathmoth.js) LOOKS like, plus the moth's drawing on its attack and in its fallen pose. The
+// fx contract is in fx/index.js, the juice in fx/_juice.js. Fixed bright colors (never theme tokens over the art).
+//   eat   (medium)  an honest skip: the moth tears a page out of its book and draws it up into its mouth (phase 3: into
+//                   the skull's jaw), the page crumpling as it goes, a green ink bead climbing ahead of it; a green ring
+//                   and three small crosses where it swallows (it heals). The whole moth gulps; the book is yanked, the
+//                   proboscis tugs, phase 3's jaw chews.
+// Where the book and the mouth are (box %) changes with the phase: the [data-dm-eat] variables below.
+import { anim } from './_kit'
 
-const INK = '#4dff96'
-const HOT = '#d8ffe6'
+const INK = '#1d2230'
+const BEAD = '#4dff96'
+const BEAD_HI = '#d8ffe6'
+const PAPER = '#f6e6c4'
+const BLOOD = '#5b1430'
+
+const B = '.lg-boss[data-motif="deathmoth"]'
 
 export default {
   effects: {
-    // Eat (placeholder): drops of green ink rise off the page into the proboscis.
-    eat: () => <>
-      {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="lgx" style={{ left: `${40 + i * 4}%`, top: `${58 + (i % 3) * 4}%`, width: 6, height: 6, borderRadius: '50%', background: i % 2 ? HOT : INK, boxShadow: `0 0 0 1.5px #08260f, 0 0 8px ${INK}`, '--h': `${-40 - (i % 3) * 10}px`, animation: anim('lgxRise', 700, i * 60) }} />)}
-      <div className="lgx" style={{ ...center, width: 70, height: 70, borderRadius: '50%', border: `3px solid ${INK}`, boxShadow: `0 0 10px ${INK}`, '--s': 1.2, animation: anim('lgxRing', 520, 300) }} />
-    </>,
+    eat: () => <div className="lgx" data-dm-eat="" style={{ inset: 0 }}>
+      {/* scraps torn off the book's edge */}
+      {[0, 1, 2, 3].map((i) => <div key={`s${i}`} className="lgx" style={{ left: 'var(--dm-bx)', top: 'var(--dm-by)', width: 7, height: 5, marginLeft: -3, marginTop: -2, background: i % 2 ? '#efd9a8' : PAPER, border: `1px solid ${INK}`, clipPath: 'polygon(0 0, 100% 20%, 80% 100%, 10% 80%)',
+        '--a': `${-150 + i * 40}deg`, '--d': `${-26 - (i % 2) * 10}px`, '--spin': `${i % 2 ? 260 : -260}deg`, animation: anim('lgxShard', 520, 60 + i * 30) }} />)}
+      {/* the green ink bead climbing ahead of the page, a glow behind it */}
+      <div className="lgx" style={{ width: 9, height: 9, marginLeft: -4.5, marginTop: -4.5, borderRadius: '50%', background: `radial-gradient(circle at 35% 35%, ${BEAD_HI}, ${BEAD} 55%, #0f7a3f)`, boxShadow: `0 0 0 1.5px #08260f, 0 0 10px ${BEAD}, 0 0 22px ${BEAD}`, animation: anim('lgrDeathmothBead', 760, 0, 'cubic-bezier(.4,0,.3,1)') }} />
+      {/* the page itself: torn out, then drawn up and crumpled into the mouth */}
+      <div className="lgx" style={{ width: 30, height: 38, marginLeft: -15, marginTop: -19, filter: 'drop-shadow(0 0 4px #fff1cf)', animation: anim('lgrDeathmothPage', 760, 0, 'cubic-bezier(.45,0,.35,1)') }}>
+        <svg viewBox="0 0 20 26" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+          <path d="M1.5 1h13l4 4v17.4l-1.6 1.8-1.5-1.4-1.7 1.8-1.5-1.5-1.7 1.8-1.5-1.5-1.7 1.8-1.5-1.5-1.7 1.8L1.5 23.4Z" fill={PAPER} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
+          <path d="M14.5 1v4h4" fill="#d9c49a" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+          <path d="M4 8.4c2-.6 4 .4 6 0s3-.6 5 0M4 11.8c2-.5 3.6.5 5.6 0s3.8-.6 5.6 0M4 15.2c2-.6 4 .4 6 0M4 18.6c1.6-.4 3.4.4 5.4 0" fill="none" stroke={BLOOD} strokeWidth=".9" strokeLinecap="round" />
+        </svg>
+      </div>
+      {/* swallowed: a green ring at the mouth and three crosses rising (it heals) */}
+      <div className="lgx" style={{ left: 'var(--dm-mx)', top: 'var(--dm-my)', width: 54, height: 54, marginLeft: -27, marginTop: -27, borderRadius: '50%', border: `3px solid ${BEAD}`, boxShadow: `0 0 10px ${BEAD}, inset 0 0 8px ${BEAD}`, '--s': 1.5, animation: anim('lgxRing', 420, 520) }} />
+      {[-1, 0, 1].map((k) => <div key={`h${k}`} className="lgx" style={{ left: `calc(var(--dm-mx) + ${k * 16}px)`, top: 'var(--dm-my)', width: 12, height: 12, marginLeft: -6, marginTop: -6, background: BEAD_HI, clipPath: 'polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%)', filter: `drop-shadow(0 0 3px ${BEAD})`,
+        '--h': `${-26 - (k + 1) * 6}px`, animation: anim('lgxRise', 360, 560 + (k + 1) * 40) }} />)}
+    </div>,
   },
   floaters: { eat: 'lg_fx_eat' },
   floaterTone: { eat: 'success' },
   juice: {
-    eat: { size: 'medium', shake: 1 },
+    eat: { size: 'medium', shake: 1, hitstop: 1, sfx: 'deathmoth.eat' },
   },
   css: `
-@keyframes lgrDeathmothSip { 0%, 100% { transform: none } 40% { transform: scale(1.03, .97) } 70% { transform: scale(.99, 1.01) } }
-.lgr-deathmoth-eat { transform-origin: 50% 100%; animation: lgrDeathmothSip 600ms ease-in-out both }
-/* THE KNOCKOUT HOLD (data-down): the moth sags as if pinned. The wings lift a little and spread (never drop under the
-   DEFEATED tag), the head stays on its neck (a tilt parted it from the body, check-joints), and in phase 3 the skull tips and its jaw
-   shuts. No translate: the figure stays in frame. */
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-wingL { transform: rotate(4deg) }
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-wingR { transform: rotate(-4deg) }
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-skull { transform: rotate(-8deg) }
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-jaw { transform: translateY(-1.5px) }
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-foreR,
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-foreR1 { transform: rotate(-9deg) }
-.lg-boss[data-motif="deathmoth"][data-down] .lg-deathmoth-foreL { transform: rotate(14deg) }
+/* where its book and its mouth are (box %), per phase: phase 1 drinks the open book at its chest, phase 2 clutches it
+   low on the left, phase 3 swallows into the skull's jaw from the book hanging at its lower left */
+${B} [data-dm-eat] { --dm-bx: 50%; --dm-by: 66%; --dm-mx: 50%; --dm-my: 28% }
+${B}[data-phase="2"] [data-dm-eat] { --dm-bx: 42%; --dm-by: 70%; --dm-mx: 51%; --dm-my: 38% }
+${B}[data-phase="3"] [data-dm-eat] { --dm-bx: 25%; --dm-by: 84%; --dm-mx: 50%; --dm-my: 80% }
+@keyframes lgrDeathmothPage { 0% { left: var(--dm-bx); top: var(--dm-by); transform: scale(.5) rotate(0deg); opacity: 0 } 8% { opacity: 1 } 24% { left: var(--dm-bx); top: calc(var(--dm-by) - 6%); transform: scale(1.1) rotate(-24deg) } 34% { left: var(--dm-bx); top: calc(var(--dm-by) - 7%); transform: scale(1.05) rotate(-14deg) } 70% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.4, .2) rotate(200deg); opacity: 1 } 76% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.1, .05) rotate(240deg); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.1, .05); opacity: 0 } }
+@keyframes lgrDeathmothBead { 0%, 18% { left: var(--dm-bx); top: var(--dm-by); transform: scale(.4); opacity: 0 } 24% { opacity: 1; transform: scale(1) } 62% { left: var(--dm-mx); top: var(--dm-my); transform: scale(1.3); opacity: 1 } 74% { left: var(--dm-mx); top: var(--dm-my); transform: scale(2.2); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); opacity: 0 } }
+/* THE BOSS GULPS (the whole figure): a pull back, a swallow that squashes it, a settle */
+@keyframes lgrDeathmothGulp { 0% { transform: none } 22% { transform: translateY(-4px) scale(.97, 1.04) } 48% { transform: translateY(5px) scale(1.09, .91) } 66% { transform: translateY(-1px) scale(.98, 1.02) } 82% { transform: scale(1.01, .99) } 100% { transform: none } }
+.lgr-deathmoth-eat { transform-origin: 50% 100%; animation: lgrDeathmothGulp 700ms cubic-bezier(.3,.7,.3,1) both }
+/* THE ABILITY ON THE REAL PARTS: the book is yanked up toward the mouth, the proboscis tugs, the head nods into the
+   pull, the right foreleg tears, phase 3's jaw chews twice */
+${B} .lg-deathmoth-proboscis { transform-box: view-box; transform-origin: 60px 35px }
+${B} .lg-deathmoth-tufts { transform-box: view-box; transform-origin: 60px 86px }
+@keyframes lgrDeathmothYank { 0% { transform: none } 20% { transform: translateY(-5px) rotate(-9deg) } 40% { transform: translateY(-2px) rotate(-4deg) } 70% { transform: rotate(2deg) } 100% { transform: none } }
+@keyframes lgrDeathmothTug { 0% { transform: none } 20% { transform: rotate(8deg) scale(1, .9) } 50% { transform: rotate(-4deg) scale(1, .94) } 100% { transform: none } }
+@keyframes lgrDeathmothNod { 0% { transform: none } 22% { transform: rotate(4deg) } 55% { transform: rotate(-2deg) } 100% { transform: none } }
+@keyframes lgrDeathmothTear { 0% { transform: none } 20% { transform: rotate(14deg) } 50% { transform: rotate(4deg) } 100% { transform: none } }
+@keyframes lgrDeathmothChew { 0%, 100% { transform: none } 30% { transform: translateY(4px) } 45% { transform: translateY(-1px) } 62% { transform: translateY(3.5px) } 78% { transform: translateY(-1px) } }
+${B}[data-fx="eat"] .lg-deathmoth-book { animation: lgrDeathmothYank 700ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-fx="eat"] .lg-deathmoth-proboscis { animation: lgrDeathmothTug 700ms ease-out both }
+${B}[data-fx="eat"] .lg-deathmoth-head { animation: lgrDeathmothNod 700ms ease-out both }
+${B}[data-fx="eat"] .lg-deathmoth-foreR, ${B}[data-fx="eat"] .lg-deathmoth-foreR1 { animation: lgrDeathmothTear 700ms ease-out both }
+${B}[data-fx="eat"] .lg-deathmoth-jaw { animation: lgrDeathmothChew 700ms ease-in-out both }
+/* THE ATTACK ON THE PLAYER (impact/assault.js lunge + drain: it leaves at 120 ms, lands near 440 ms, drinks to about
+   1340 ms): it draws its wings back and DARTS, the forelegs grab, the proboscis snaps taut (phase 3: the jaw gapes),
+   then it drinks in pulses (the wings pump, the jaw works) and lets go. */
+@keyframes lgrDeathmothDartL { 0% { transform: none } 8% { transform: rotate(-3.5deg) scale(0.916) } 22% { transform: rotate(4.5deg) scale(0.892) } 34% { transform: rotate(2.5deg) scale(0.94) } 46% { transform: rotate(4deg) scale(0.904) } 58% { transform: rotate(2.5deg) scale(0.94) } 70% { transform: rotate(4deg) scale(0.904) } 84% { transform: rotate(1.5deg) scale(0.964) } 100% { transform: none } }
+@keyframes lgrDeathmothDartR { 0% { transform: none } 8% { transform: rotate(3.5deg) scale(0.916) } 22% { transform: rotate(-4.5deg) scale(0.892) } 34% { transform: rotate(-2.5deg) scale(0.94) } 46% { transform: rotate(-4deg) scale(0.904) } 58% { transform: rotate(-2.5deg) scale(0.94) } 70% { transform: rotate(-4deg) scale(0.904) } 84% { transform: rotate(-1.5deg) scale(0.964) } 100% { transform: none } }
+@keyframes lgrDeathmothGrabL { 0% { transform: none } 8% { transform: rotate(10deg) } 22% { transform: rotate(-20deg) } 80% { transform: rotate(-14deg) } 100% { transform: none } }
+@keyframes lgrDeathmothGrabR { 0% { transform: none } 8% { transform: rotate(-10deg) } 22% { transform: rotate(20deg) } 80% { transform: rotate(14deg) } 100% { transform: none } }
+@keyframes lgrDeathmothTaut { 0% { transform: none } 8% { transform: rotate(-8deg) scale(1, .9) } 22% { transform: rotate(10deg) scale(1, 1.1) } 80% { transform: rotate(6deg) scale(1, 1.06) } 100% { transform: none } }
+@keyframes lgrDeathmothDrink { 0% { transform: none } 10% { transform: translateY(-1px) } 22% { transform: translateY(6px) } 36% { transform: translateY(3px) } 48% { transform: translateY(6px) } 60% { transform: translateY(3px) } 72% { transform: translateY(6px) } 86% { transform: translateY(1px) } 100% { transform: none } }
+@keyframes lgrDeathmothLean { 0% { transform: none } 8% { transform: rotate(-4deg) } 22% { transform: rotate(5deg) } 80% { transform: rotate(3deg) } 100% { transform: none } }
+${B}[data-assault-on] .lg-deathmoth-wingL { animation: lgrDeathmothDartL 1500ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-assault-on] .lg-deathmoth-wingR { animation: lgrDeathmothDartR 1500ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-assault-on] .lg-deathmoth-foreL { animation: lgrDeathmothGrabL 1500ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-assault-on] .lg-deathmoth-foreR, ${B}[data-assault-on] .lg-deathmoth-foreR1 { animation: lgrDeathmothGrabR 1500ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-assault-on] .lg-deathmoth-proboscis { animation: lgrDeathmothTaut 1500ms cubic-bezier(.3,.7,.3,1) both }
+${B}[data-assault-on] .lg-deathmoth-jaw { animation: lgrDeathmothDrink 1500ms ease-in-out both }
+${B}[data-assault-on] .lg-deathmoth-head, ${B}[data-assault-on] .lg-deathmoth-skull { animation: lgrDeathmothLean 1500ms cubic-bezier(.3,.7,.3,1) both }
+/* THE KNOCKOUT HOLD (data-down): the pose its knockout cinematic (impact/bosses/deathmoth.parts.jsx) ends on, pinned like
+   a specimen. The wings lifted a little and spread (never dropped under the DEFEATED tag), the head on its neck (a
+   tilt parted it from the body, check-joints), the forelegs splayed, the book dropped, the hindwing eyes shut, phase
+   3's skull tipped with its light gone dim and its jaw shut, the silk tufts fallen. No translate of the figure: it
+   stays in frame. */
+${B}[data-down] .lg-deathmoth-wingL { transform: rotate(2deg) scale(0.952) }
+${B}[data-down] .lg-deathmoth-wingR { transform: rotate(-2deg) scale(0.952) }${B}[data-down] .lg-deathmoth-skull { transform: rotate(-8deg); filter: brightness(.72) }
+${B}[data-down] .lg-deathmoth-jaw { transform: translateY(-1.5px) }
+${B}[data-down] .lg-deathmoth-foreR, ${B}[data-down] .lg-deathmoth-foreR1 { transform: rotate(-9deg) }
+${B}[data-down] .lg-deathmoth-foreL { transform: rotate(14deg) }
+${B}[data-down] .lg-deathmoth-book { transform: translateY(6px) rotate(8deg) }
+${B}[data-down] .lg-deathmoth-eyeL, ${B}[data-down] .lg-deathmoth-eyeR { transform: scaleY(.15) }
+${B}[data-down] .lg-deathmoth-tufts { transform: translateY(6px); opacity: .5 }
 `,
 }

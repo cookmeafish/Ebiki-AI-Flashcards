@@ -45,6 +45,9 @@ export const GLYPHS = {
   star4: { d: 'M12 1.5c.8 6.6 3.3 9.6 10.5 10.5-7.2.9-9.7 3.9-10.5 10.5-.8-6.6-3.3-9.6-10.5-10.5 7.2-.9 9.7-3.9 10.5-10.5Z' },
   // The Headless Horseman's carved jack-o'-lantern (slanted eyes and a jagged grin cut out in the accent color).
   pumpkin: { d: 'M12 5.6C16.6 4.6 21.6 7 21.6 13.2C21.6 18.8 17.4 21.6 12 21.6C6.6 21.6 2.4 18.8 2.4 13.2C2.4 7 7.4 4.6 12 5.6Z M11 5.6C10.8 3.8 11.4 2.4 13 1.8L13.6 3C12.6 3.6 12.4 4.6 12.6 5.6Z', inner: 'M6.4 10.4L10.2 12L7.4 14Z M17.6 10.4L13.8 12L16.6 14Z M6.2 15.4L7.8 16.2L9 15.2L10.4 16.6L12 15.8L13.6 16.6L15 15.2L16.2 16.2L17.8 15.4C17 18 14.6 19.4 12 19.4C9.4 19.4 7 18 6.2 15.4Z' },
+  // The Death's-Head Moth's torn book page (a dog-eared corner, a ragged bottom edge where it was eaten, three lines of
+  // script in the accent color).
+  page: { d: 'M4.6 2.2h10.8l4 4v13.4l-1.5 1.6-1.4-1.3-1.6 1.6-1.5-1.4-1.6 1.6-1.5-1.4-1.6 1.6-1.5-1.4-1.6 1.6-1.1-1.1Z M15.4 2.2v4h4', inner: 'M7.2 8.6h7.6v1.3H7.2Z M7.2 11.8h9.4v1.3H7.2Z M7.2 15h6.2v1.3H7.2Z' },
   // Shared secondary particles (never a boss's own glyph): sand, bolts, rubble, bones, embers.
   grain: { d: 'M12 6a6 6 0 1 0 .01 0Z' },
   nut: { d: 'M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2Z M12 8.2a3.8 3.8 0 1 0 .01 0Z' },
@@ -53,7 +56,7 @@ export const GLYPHS = {
   ember: { d: 'M12 2.5 15.5 12 12 21.5 8.5 12Z' },
 }
 // The secondary particles above are shared; a boss's own glyph is one of these.
-export const BOSS_GLYPHS = ['gear', 'note', 'feather', 'fist', 'bat', 'scale', 'claw', 'coin', 'card', 'wisp', 'drop', 'skull', 'chain', 'bolt', 'bubble', 'axe', 'flame', 'hex', 'crescent', 'fang', 'shard', 'needle', 'candy', 'petal', 'eye', 'star4', 'pumpkin']
+export const BOSS_GLYPHS = ['gear', 'note', 'feather', 'fist', 'bat', 'scale', 'claw', 'coin', 'card', 'wisp', 'drop', 'skull', 'chain', 'bolt', 'bubble', 'axe', 'flame', 'hex', 'crescent', 'fang', 'shard', 'needle', 'candy', 'petal', 'eye', 'star4', 'pumpkin', 'page']
 export const GLYPH_NAMES = Object.keys(GLYPHS)
 
 // One glyph as inline SVG (fill = color, inner = accent), with a thin dark outline so it reads over art of its own color.

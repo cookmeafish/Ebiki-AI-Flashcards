@@ -2536,6 +2536,7 @@ export default {
   lg_fx_ballVolley: "Devolución",
   lg_fx_starfall: "¡Lluvia estelar!",
   lg_fx_ballCaught: "¡Atrapada!",
+  lg_fx_eat: "¡Página devorada!",
   lg_fx_eyeOpen: "Se abre un ojo",
   lg_fx_eyeBlink: "Parpadeo",
   lg_fx_holyBeam: "¡Rayo Sagrado!",

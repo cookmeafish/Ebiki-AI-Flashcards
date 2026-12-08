@@ -435,6 +435,21 @@ export const KO_FRAMES = {
     [70, 'translate(3px, 4px) rotate(3deg) scale(.97)', 1, { g: 0.4, o: 0.8 }],
     [100, 'translate(3px, 4px) rotate(3deg) scale(.97)', 1, DOWN],
   ]],
+  // The Death's-Head Moth: knocked aside, it beats its wings in a panic (a fast flutter that rises), hangs a moment,
+  // then the specimen pin drives through its thorax at the climax: slammed down, squashed, and held there, pinned.
+  pinned: ['translate(5px, -5px) rotate(5deg) scale(1.04)', [
+    [17, 'translate(3px, -4px) rotate(3deg) scale(1.03)', 1, { b: 1.3 }],
+    [22, 'translate(-3px, -6px) rotate(-2deg) scale(1.05, .98)', 1, {}],
+    [27, 'translate(3px, -7px) rotate(2deg) scale(.98, 1.03)', 1, {}],
+    [32, 'translate(-3px, -8px) rotate(-3deg) scale(1.05, .97)', 1, {}],
+    [37, 'translate(3px, -9px) rotate(2deg) scale(.98, 1.03)', 1, { s: 0.85 }],
+    [42, 'translate(-2px, -10px) rotate(-2deg) scale(1.04, .98)', 1, { s: 0.8 }],
+    [50, 'translate(0, -11px) rotate(0deg) scale(1.02)', 1, { s: 0.75 }, FALL],
+    [56, 'translate(0, 6px) rotate(0deg) scale(1.07, .9)', 1, { b: 1.8, s: 0.6 }],
+    [62, 'translate(0, 3px) rotate(0deg) scale(.99, 1.02)', 1, { b: 1.1, s: 0.6 }],
+    [70, 'translate(0, 4px) rotate(0deg) scale(1.01, .98)', 1, { g: 0.4, sp: 0.4 }],
+    [100, 'translate(0, 4px) rotate(0deg) scale(1.01, .98)', 1, DOWN],
+  ]],
   // A boss with no style of its own (a newer build's boss): a plain heavy fall.
   fall: ['translateX(-8px) rotate(-6deg)', [
     [20, 'translateX(-4px) rotate(-3deg)', 1, { b: 1.4 }],

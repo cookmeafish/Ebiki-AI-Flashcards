@@ -373,3 +373,18 @@ Judged on a fresh owner-view render of the asset view's Phase drawings panel (sc
 - 7 Nothing broken: PASS on the panel. P3 right leg thin at panel size.
 - 8 Motion: PASS on measurement (idle-breath, smooth-owner, joints, ko-hold). Fight-moment clip not yet checked (no fx/impact files; check-moment-clip skips drafts).
 Verdict: shown to the owner as a DRAFT. Still open: fight content (impact style, fx, texts), the fight-step checks, and the value lift.
+
+## Fight content round 1 (2026-12-08)
+Built the deathmoth's fight content without touching the art file.
+- Impact style (`impact/bosses/deathmoth.js` + `.parts.jsx`): its own glyph (a torn page), its own colours (gold and oxblood) and its own parts. Hit: moth dust beaten off the wings. Crit: a big dust storm. Sharpen: a cut across the right wing. Strike: the proboscis uncoils and lashes, flicking ink. Heavy blow: the hindwing eyes open and glare, and it shrieks. Block: book covers slam shut. Shield: pages deflect. Second wind: pages drift down onto the heart. Assault: lunge + drain, so the proboscis drinks the heart.
+- Knockout: 2.5 s. The wings beat as it fights the pin, then a storm of scales, then its pages whirl out, then a specimen pin drives in at 1.4 s with a ring, dust and falling pages. The `pinned` body move is unique to it. The hold: wings spread, book dropped, wing eyes shut, phase 3 skull dimmed.
+- Bookworm `eat` (`fx/deathmoth.jsx`): a page is torn from the book (the position follows the phase) and drawn up into the mouth, crumpling as it goes, with a green bead climbing ahead of it. Then a green ring and three crosses for the heal. The figure gulps, the book is yanked, the proboscis tugs, and the jaw chews in phase 3. The floater `lg_fx_eat` is in all four locales.
+- Entrance `lgMothFlight`: it darts in out of the dark like a moth to a lamp, then lands heavy.
+- Fixes from the checks: the wings fill the frame, so wing beats are half a turn and half a fold (`wingT`). The head tilts on its neck, with smaller turns. In phase 3 the head wrapper stays still.
+- Checks (deathmoth only): vitest 4436/4436, check-art 0 fail and 0 warn (it had 56 cuts before the wing fix), check-moment-clip 0, check-joints 0 warnings (it had 20), check-ko-hold 0 (the compact held KO keeps 79.5% of its pixels), check-idle-breath 0.
+- Still weak:
+  - In the compact arena the eat page is large next to the small boss.
+  - The `-3` damage floater overlaps "Page eaten!".
+  - The phase 2 heavy-blow glare eyes sit over the hindwing eyes but cover the book.
+  - The knockout scales read as generic gold dust in phase 1.
+  - Not yet judged by an independent reviewer or by the owner.
