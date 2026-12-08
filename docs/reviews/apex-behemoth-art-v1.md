@@ -232,3 +232,24 @@ Poses, part groups, classes and animation pivots unchanged.
 - Still weak: in blur the shield's four toes still give a slightly toothed edge; P3's body light plane is the
   biggest light area, so the face leads mainly by contrast (eye, mouth, tusk) rather than by value; P1's warm/cool coat
   split is a hard line down the middle; the sleeves were not darkened at the root.
+
+## Round 7 (2026-12-08): P3 back to the character's colour, face first, toenails, dome, P1 light
+
+Poses, part groups, classes and animation pivots unchanged.
+
+- **P3 hide = P2's hide.** The barrel, legs and head use P2's blue-grey; the tan light plane and turn plane are gone.
+  Warm light is a narrow crescent on the top edge of each body mass (spine, shoulder, hip); cool shadows below. The
+  belly bounce is a thin dark warm sliver, no longer a light area.
+- **Face first.** The barrel is one value darker than before (P2's hide). The near eye white is pure white, the teeth
+  brighter, a pale pink line runs along the inner mouth edge, and the near tusk is a brighter ivory with a wider
+  highlight. The skull lost its broad warm plane.
+- **Shield sole.** A rim of hide over the lower edge of the disc with four flat ivory toenails set into it, in the
+  same ivory as the hind feet's nails; no round pads.
+- **Dome.** The P3 fringe is hide-coloured with no outline and a lit top line, so the dome reads as skull, not a cap.
+- **P1 light.** One light from the top left: the coat mass is a warm-dark turn value, strands facing the light are
+  warm, the underside and right shadows stay cool, chosen by each shape's position along the light (no split line).
+- **Spear sleeves** are P2's hide with a shadow-value root where they leave the back; the raw warm edge at the top stays.
+- Checks: 629 paths; silhouettes full 0.640 / 0.556 / 0.609, body only 0.611 / 0.524 / 0.573 (PASS); check-art 0
+  failures 0 warnings; check-idle-breath 0; art.test 153 with the draft listed. Images in `.scratch/behemoth/r7/`.
+- Still weak: the warm top-edge crescents are thin and read only at large size; P1's warm/cool change is subtle at
+  panel size; the shield's hide rim reads dark; still behind the kitsune on beauty.
