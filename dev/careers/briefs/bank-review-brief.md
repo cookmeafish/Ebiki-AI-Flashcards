@@ -10,7 +10,11 @@ no copy") or restates the key in other words ("decides whether it may go ahead" 
 blind solver gets it right: elimination still reaches the key, so solvers miss it. Fix: describe what happens and let
 the learner infer; never state what did not happen when that sentence's only job is to rule out an option. **Description
 is not a tell (oversight, 2026-12-08):** describing a mechanism and asking for its name is the skill being tested; a
-tell is the term's OWN words or a synonym in the stem or ask ("the weakness" for vulnerability, "path" for vector). NOT a tell: a stem detail only a
+tell is the term's OWN words or a synonym in the stem or ask ("the weakness" for vulnerability, "path" for vector),
+or in the key alone among the options (the key says "OS" or "script" and the ask's term does too). **A requirement is
+not a tell (oversight, 2026-12-08):** a requirement that excludes an option only for a reader who knows that option's
+properties ("must not depend on anything outside the car", "no access to the source code") is fair; a sentence that
+names or negates the distractor itself ("the database files stay unencrypted") is the NEGATION tell. NOT a tell: a stem detail only a
 knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
 docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
 
