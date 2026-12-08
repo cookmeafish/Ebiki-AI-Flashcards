@@ -148,3 +148,17 @@ Still weak:
 - P2: the tongue's S reads partly as a hook.
 - The left P3 glove's claws sit close to the neck, so the grip on the flap edge is busy at 1x.
 - Fight content is still missing, so the moment-clip, ko-hold and smooth checks have not run. `raidDrafts.js` stays uncommitted.
+
+## Round 4
+
+From the re-review (one small round). Script: `.scratch/finalcurtain/r4/r4.py` (applied to `r4/start.svg`), images in `.scratch/finalcurtain/r4/`.
+
+1. P3 face menacing, not sly: both brows driven down hard toward the nose, the near eye opened wide in a glare (lid raised), its keyhole pupil pinched to a slit with a thin red ring, upper teeth about 25% longer, the lower face in gilt shade, a lit rim on the skull.
+2. P3 jaw: rebuilt about a third shorter and wider (scale .86 to .8, a thicker body), ending in a squared, carved chin with a rosette (the curl is gone); five teeth along its inner edge with gaps and one broken stub; the hinge break and the crack kept; dropped further (rotate -22) so the gapped teeth show.
+3. P2 tongue: about twice as thick (half width 9.8), one S down out of the throat, a pointed tip lifted up and right toward the viewer; gold edge trims, a groove, a dark side, a sheen; a dark throat hole at the root.
+4. P1 eye and teeth 1.3x; the lips widened to fit and the pinch point moved down, the pinching glove lowered to match. The old seam outside the lips is covered (the lip overlay carries a velvet stroke).
+5. Depth: P1 valleys darkened (3 bands per side) with pale crest rims; P3 a deep valley beside the tear and a lit crest; gilt shade and rims on the P3 face and jaw.
+
+Checks: silhouettes body-only P1-P2 within, P2-P3 0.631, P1-P3 0.619 (PASS); full P2-P3 0.653, P1-P3 0.628 (PASS); check-art 0 failures (1 warning: no head wrapper in P1/P2, expected); idle-breath 0 failures; art.test.js 151 of 151.
+
+Still weak: the tongue's inner bends make two carved corners rather than a smooth curve (reads as an S at panel size, sharper than ideal up close); the P3 lower jaw's teeth are small beside the upper row; the P1 teeth sit partly behind the pinching glove.
