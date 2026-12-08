@@ -65,3 +65,22 @@ green squiggle hanging down and a paper icon thrown across the HUD, and two mome
 - `check-art.mjs`, `check-joints.mjs`, `check-moment-clip.mjs`, `check-ko-hold.mjs` were not run; the visible clip
   (the lash past the card bottom) is from the screenshots only.
 - Power casts and power hits over this boss.
+
+## Re-review (round 3) (2026-12-08, commit 558f722)
+I re-checked only what v1 failed or flagged, using the same method: the real arena in all three phases, real-time
+frame series at 2x, and the knockout at full and compact height, compared with the kitsune frames from v1. Images are
+in `.scratch/dmfightrev2/`: `key-*.png` are close-ups, `W-*` show the whole card, `C-*` show the boss box.
+
+| Item | Verdict | What I saw | Image |
+|---|---|---|---|
+| assault | PASS | An oxblood proboscis now leaves the mouth (in P3, the skull's jaw), arcs straight to the heart it takes and drinks it. The heart bursts into a red spray, the card flashes red, and the line drains back. It reads in one second as the moth harming the player. The big flying page is gone. One small thing: in P3 the tube crosses the "Phase 3" chip for about 1 s. The kitsune's flames cover HUD chips the same way, so this is not a fail. | `key-hurt.png`, `W-hurt.png` |
+| hurt | PASS | The strike lash now aims up and to the right, at the player. No green squiggle runs off the bottom of the card, and it stays in the boss's colours. | `key-hurt.png` |
+| hurtBig, P1 / P2 / P3 | PASS / PASS / PASS | P1: the glaring eyes open on the folded wings instead of floating over the casing. P2: they sit on the drawn wing eyes. P3: no eyes on the skull's cheeks; the beams come from the skull's sockets. In all three phases the beams point at the hearts. | `key-hurtBig.png`, `W-hurtBig.png` |
+| block | PASS | It now reads as a book: pages, then a red cover with a skull emblem slamming shut. In P3 it sits to the right of the skull, so the face stays visible apart from the brief parry spark. | `key-block.png`, `C-block.png` |
+| ko hold | PASS | The pin stays in the held, greyed pose (full and compact), the jaw is shut, and the wings visibly drop from raised to flat between about 1.6 s and 2.5 s. The held pose fits both card heights. | `key-ko.png` |
+| eat floater | PASS | It now says "Page eaten! +1" with no "-3", in all phases. | `W-eat.png` |
+| sharpen scraps | PASS | The page scraps are now big enough to name at arena size. | `C-sharpen.png` |
+| P3 wind heart | PASS | The heart now settles on the lower jaw under the teeth. The eyes and teeth stay clear. | `C-wind.png` |
+
+**Overall (round 3): ready to show the owner as a draft.** Every item that failed or was flagged in v1 now passes. The
+entrance, light theme, calm modes and the check scripts were still not part of this review.
