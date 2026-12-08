@@ -250,3 +250,37 @@ trunk's head), `tusk-l`, `tusk-r`, `ear-l`, `ear-r`, `foreleg-l`, `foreleg-r`, `
   "horns in P2?" before any detail pass.
 - **Body-only P1-P3:** 0.559 now; rerun every round.
 - **Detail:** organised, on the character, the face brightest; distinct shapes counted, never stamped copies.
+
+## Independent review (2026-12-08)
+Read cold against the checkmarks, the lessons, seed §7 and its surprise table, the family panels (chimera, kitsune,
+titan, berserker, savanna), the blockout silhouettes and the two drafted apex P3s.
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | Something happens; P2 and P3 each a WTF | **FAIL (P3)** | P1 (paws, measuring a charge) and P2 (the trunk is a snake) pass. P3 as written is a "whoa, tough" reveal of MORE STUFF on an unchanged body: the creature is still a mammoth, now with sticks in it. That is a pincushion, not a "WTF is that thing". The sheet's own fallback (A2) is the real idea and must be the brief, not a rescue. |
+| 2 | P3 distinct; trunk-serpent not the Chimera's | **PASS, with notes** | No other P3 is close in idea. But the BEAT "a covering tears away and shows what was under it" is the Final Curtain's P3, two drafts earlier; the berserker's ground is a field of stuck weapons; the sphinx's P3 (EE) is "a weapon out of its own body". The serpent passes because it roots in the face and stays slate; keep green inside the hood only. |
+| 3 | One anchor, three silhouettes | **PASS** | Body-only 0.434 / 0.430 / 0.559 against the kitsune's 0.626 / 0.591 / 0.700; the no-weapons run (0.549) shows the pose does the work. |
+| 4 | Drawable without known failures | **FAIL** | Unguarded: (a) slate wide block + two small orange slit eyes under a V ridge IS the Titan's visor in greyscale; (b) the blockout P3 already reads as thin sticks fanned from the hump (hedgehog); (c) a woolly mammoth with a trunk and small eyes slides to plush/cute; (d) the foreshortened sole risks a floating disc; (e) a raised P3 head lifts the tusk tips toward horn height. |
+| 5 | Threat every phase | **PASS** | A house-sized charge measured at you, a striking cobra, a foot coming down on you. |
+| 6 | Stampede fair, not flat | **Fair PASS, flat FAIL** | No timer, nothing hidden or taken back. But with misses inert it is "every 5 right answers +3", no choice and no texture (the sheet admits it). |
+
+**Verdict: not ready for the artist.** P1 and P2 are ready; P3 and the guards need one more pass.
+
+**Changes:**
+1. P3 WTF: the weapons are no longer wounds, they are its ANATOMY. Hide and bone have grown up every shaft; the spears
+   lift and flex with the rear like quills it raises (a muscle under each scar); the split shield is fused into the
+   STAMPING SOLE, so it stamps down with a champion's shield as its foot. "It grew them into itself" is the WTF.
+2. Fewer, bigger weapons (5 to 7), thick shafts with hide sleeves, angled back along the body; at 120 px none may read
+   as a thin line. Rerun silhouettes and judge the P3 blackout for "hedgehog" first.
+3. Different from the Final Curtain beat: the coat does not tear as a curtain; it is SHED as the quills rise
+   (strands pushed out from below), shown mid-way.
+4. Titan guard: round eyes with a visible bloodshot white and an amber iris, no orange slit glow, no straight V
+   visor line; the dome, hump and shaggy edge make a curved outline, never square shoulders. Judge P1 beside the Titan
+   in greyscale at the first render.
+5. Cute guard: heavy brow shadow over the eyes, scarred lip, ragged ears, no round soft cheeks; trunk wrinkled and
+   veined. P3 tusk tips stay below the eye line even with the head raised.
+6. The stamping leg is drawn whole from shoulder to sole; the sole connects through a visible ankle.
+7. Stampede: a clean typed answer drives 2 steps, a glancing or choice answer 1, a blocked attack 2; misses still
+   hold. The player's best play then matters and the slam comes at different times. Re-measure reachability and
+   furycap with that.
+8. Update the surprise table: P3 is a body-becomes-weapon type; check it against BB (geode P3) and EE (sphinx P3).
