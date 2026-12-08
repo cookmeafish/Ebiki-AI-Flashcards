@@ -169,3 +169,45 @@ Still weak:
 - P1's lean is a skew of the whole drawing. It reads as a lean, not a redrawn charging pose.
 - The P1 hump clumps read as a ruff of locks; they could be mistaken for a crest.
 - P2 got only a little finish, because its pose and silhouette had to stay unchanged.
+
+## Round 5 (2026-12-08)
+
+Brief: the re-review ("close, not ready") failed the one-second WTF read and the finish. The shield leg read as a
+cannon or a wheel, the sleeves as drill bits, the head as a knot, the wrinkles as stamped tally marks, and the
+figure as one flat grey.
+
+What changed:
+- **The raised foreleg is BENT**:
+  - the upper arm goes forward to a lit knee bulge, and the forearm drops down to the wrist;
+  - the sole is foreshortened toward the viewer under a hide cuff;
+  - six toe pads ring the lower rim with the nails set into them;
+  - a stronger highlight and a glint on the bronze.
+- **The sleeves are flesh, not rings**:
+  - each root is a mound of the body itself: outlined in the same pass as the body, so no seam shows where it meets the back;
+  - the sleeve has no outline at its root, only along its outer half and the torn edge;
+  - three irregular folds, veins, and a raw warm edge where the skin tears on the wood.
+- **The head is untangled**: a smoother, lower crest, the trunk lengthened so the cobra hood sits on its own patch of
+  background clear of the dome, and the far eye and far tusk stay tucked.
+- **Folds, not tally marks**: every fold group is now a few creases of different lengths, offsets and depths, each a
+  filled shadow sliver with a lit lip. It is used on the shoulder, flank, hip, leg joints and throat.
+- **Warm second colour**:
+  - sand-bounce ochre along the belly, under the neck, under the raised leg and up the inner hind leg;
+  - warm red-brown inner ear;
+  - a bright highlight and a deeper underside on the near tusk; a brighter rim and a glint on the shield.
+- **P1 hump**: the clumps are now uneven in size, spacing and angle (two removed).
+- **P3 hind feet**: the brown sand wedges are removed; only the dust lines remain.
+
+Checks (agent server 3001, behemoth added to RAID_DRAFTS locally and reverted):
+- Panel: `.scratch/behemoth/r5/panel.png`; greyscale `grey.png`, blurred `blur.png`, zooms `z3face.png`, `z3leg.png`,
+  `z1top.png`, `zsp.png` in the same folder. Looked at.
+- Paths: 623.
+- Silhouettes full: P1-P2 0.640, P2-P3 0.553, P1-P3 0.618: PASS. Body only: 0.611 / 0.525 / 0.576: PASS.
+- check-art: 0 failures, 0 warnings. A clip failure from the moved hood was fixed by pulling the hood back in.
+- check-idle-breath: 0 failures. art.test.js: 153/153 with the draft listed, 151/151 after the revert.
+
+Still weak:
+- At panel size the shield foot now reads as a foot, but the knee is half hidden behind the near tusk.
+- The sleeves read as flesh at zoom. At panel size they are pale lumps, and the "grown in" read still needs the second look.
+- The warm colour is subtle (thin strokes at partial opacity). The figure is still mostly grey beside the kitsune.
+- 623 paths, below the kitsune's 787. The total fell slightly because fewer, larger folds replaced the tally marks.
+- The P1 lean is still a skew.
