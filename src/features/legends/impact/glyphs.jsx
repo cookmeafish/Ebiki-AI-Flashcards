@@ -50,6 +50,8 @@ export const GLYPHS = {
   page: { d: 'M4.6 2.2h10.8l4 4v13.4l-1.5 1.6-1.4-1.3-1.6 1.6-1.5-1.4-1.6 1.6-1.5-1.4-1.6 1.6-1.5-1.4-1.6 1.6-1.1-1.1Z M15.4 2.2v4h4', inner: 'M7.2 8.6h7.6v1.3H7.2Z M7.2 11.8h9.4v1.3H7.2Z M7.2 15h6.2v1.3H7.2Z' },
   // The Final Curtain's gold tassel (a knotted head, a band in the accent color, a fringe).
   tassel: { d: 'M12 1.5a3 3 0 0 1 3 3c0 1.4-.8 2.4-1.8 2.8l1.6 2.2c2.6 1 4 3.6 4.6 8l.6 4.5H4l.6-4.5c.6-4.4 2-7 4.6-8l1.6-2.2C9.8 6.9 9 5.9 9 4.5a3 3 0 0 1 3-3Z', inner: 'M7.6 11.6h8.8v1.8H7.6Z M8.6 16.4h1v5h-1Z M11.5 16.4h1v5h-1Z M14.4 16.4h1v5h-1Z' },
+  // The Arena Mammoth's ivory tusk (a heavy curve sweeping up from a broad root, a bronze cap band in the accent color).
+  tusk: { d: 'M3.5 21.5c1-7.4 5.2-13.2 12.2-16.5l5-2.6-1.3 5.2c-4.8 2.9-8.4 7.6-10 14.2Z', inner: 'M15 6.1l4.3-2.2-.9 3.6-3.6 1.9Z M6.4 18.6l3.3.9-.5 1.6-3.3-.9Z' },
   // Shared secondary particles (never a boss's own glyph): sand, bolts, rubble, bones, embers.
   grain: { d: 'M12 6a6 6 0 1 0 .01 0Z' },
   nut: { d: 'M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2Z M12 8.2a3.8 3.8 0 1 0 .01 0Z' },
@@ -58,7 +60,7 @@ export const GLYPHS = {
   ember: { d: 'M12 2.5 15.5 12 12 21.5 8.5 12Z' },
 }
 // The secondary particles above are shared; a boss's own glyph is one of these.
-export const BOSS_GLYPHS = ['gear', 'note', 'feather', 'fist', 'bat', 'scale', 'claw', 'coin', 'card', 'wisp', 'drop', 'skull', 'chain', 'bolt', 'bubble', 'axe', 'flame', 'hex', 'crescent', 'fang', 'shard', 'needle', 'candy', 'petal', 'eye', 'star4', 'pumpkin', 'page', 'tassel']
+export const BOSS_GLYPHS = ['gear', 'note', 'feather', 'fist', 'bat', 'scale', 'claw', 'coin', 'card', 'wisp', 'drop', 'skull', 'chain', 'bolt', 'bubble', 'axe', 'flame', 'hex', 'crescent', 'fang', 'shard', 'needle', 'candy', 'petal', 'eye', 'star4', 'pumpkin', 'page', 'tassel', 'tusk']
 export const GLYPH_NAMES = Object.keys(GLYPHS)
 
 // One glyph as inline SVG (fill = color, inner = accent), with a thin dark outline so it reads over art of its own color.

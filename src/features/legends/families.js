@@ -35,7 +35,7 @@ export const FAMILY_TREES = [
   { id: 'crypt', top: 'deathmoth', links: { deathmoth: ['lich'], lich: ['graveyard', 'library'] } },
   { id: 'haunting', top: 'banshee', links: { banshee: ['manor'] } },
   { id: 'paleRide', top: 'reaper', links: { reaper: ['frontier'] } },
-  { id: 'beastPit', top: 'chimera', links: { chimera: ['savanna'] } },
+  { id: 'beastPit', top: 'behemoth', links: { behemoth: ['chimera'], chimera: ['savanna'] } },
   { id: 'lastGate', top: 'cerberus', links: { cerberus: ['underworld'] } },
   { id: 'hive', top: 'swarmqueen', links: { swarmqueen: ['hive'] } },
   { id: 'sleepyHollow', top: 'horseman', links: { horseman: ['garden', 'forest'] } },

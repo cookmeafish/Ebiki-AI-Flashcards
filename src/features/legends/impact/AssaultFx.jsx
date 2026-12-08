@@ -40,6 +40,7 @@ export const ASSAULT_CSS = `
 @keyframes lgaReachBack { from { offset-distance: 100% } to { offset-distance: 0%; opacity: 0 } }
 @keyframes lgaClench { 0% { transform: none } 30% { transform: scale(1.18, .8) } 60%, 100% { transform: scale(1.05, .72) } }
 @keyframes lgaPlucked { 0% { offset-distance: 0%; transform: scale(1); opacity: 1 } 100% { offset-distance: 100%; transform: scale(.4); opacity: 0 } }
+@keyframes lgaGore { 0% { transform: translateY(45%) scaleY(.15); opacity: 0 } 8% { opacity: 1 } 26% { transform: translateY(0) scaleY(1.1) } 36% { transform: scaleY(.95) } 46%, 78% { transform: scaleY(1); opacity: 1 } 100% { transform: translateY(35%) scaleY(.3); opacity: 0 } }
 @keyframes lgaVig { 0% { opacity: 0 } 18% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes lgaHitShake1 { 0%, 100% { transform: translate(0, 0) } 15% { transform: translate(-7px, 3px) } 30% { transform: translate(6px, -4px) } 45% { transform: translate(-5px, 2px) } 60% { transform: translate(4px, 1px) } 80% { transform: translate(-2px, -1px) } }
 @keyframes lgaHitShake2 { 0%, 100% { transform: translate(0, 0) } 10% { transform: translate(-12px, 6px) } 22% { transform: translate(11px, -7px) } 34% { transform: translate(-9px, 4px) } 48% { transform: translate(8px, 3px) } 62% { transform: translate(-5px, -3px) } 80% { transform: translate(3px, 1px) } }
@@ -180,6 +181,19 @@ export const TRAVEL_DRAW = {
       </>
     )
   },
+  // A stampede: its tusk glyph CHARGES low and straight at the heart, accelerating, and a trail of sand puffs kicks up
+  // behind it along the whole run (each puff where the charge passed, when it passed).
+  charge: (c) => (
+    <>
+      {Array.from({ length: 7 }, (_, i) => {
+        const f = (i + 1) / 8, s = c.S * (0.55 + rnd(i, 21) * 0.35) * c.k
+        const x = c.bx + c.dx * f + (rnd(i, 22) - 0.5) * c.S * 0.3, y = c.by + c.dy * f + c.S * 0.22
+        return <div key={`cp${i}`} style={{ ...at(x, y, s, s * 0.7), borderRadius: '50%', background: 'radial-gradient(circle, #e8cf9acc 0 35%, #d9b77a66 60%, #d9b77a00 72%)',
+          animation: `lgaCreep 520ms ease-out ${ms(c.t0 + c.dur * f * f)} both` }} />
+      })}
+      {moving(c, { size: c.S * 1.1 * c.k, dur: c.dur, ease: 'cubic-bezier(.6,0,1,.7)', grow: [0.7, 1.15], child: glyph(c, c.ang > 90 || c.ang < -90 ? 180 : 0) })}
+    </>
+  ),
   // A long sleeve (velvet in the boss's accent, a gold trim line) reaches out of the boss from `from` along the same low
   // curve as the tube, a gloved hand at its end, gilt claws first; it holds the heart while the impact plays, then the
   // arm reels back in. The hand clenches when it lands (the `pluck` impact reads it).
@@ -434,6 +448,26 @@ export const IMPACT_DRAW = {
         '--hx': `${-Math.cos(a) * r}px`, '--hy': `${-Math.sin(a) * r}px`, animation: `lgaBurst ${ms(360 + rnd(i, 63) * 200)} cubic-bezier(.6,0,.9,.5) ${ms(c.land + 60 + i * 40)} both` }} />
     })}</div>
   </>),
+  // Gored: two bronze-capped ivory tusks THRUST UP from under the heart and through it, the ground cracks round them
+  // and sand sprays out; then they pull back down.
+  gore: (c) => {
+    const h = c.S * 2.4 * c.k, w = c.S * 1.6 * c.k
+    return W0(c, <>
+      <div style={{ ...at(c.tx, c.ty + h * 0.2, w, h), transformOrigin: '50% 100%', filter: 'drop-shadow(0 3px 3px #0009)', animation: `lgaGore 900ms cubic-bezier(.2,.9,.3,1) ${ms(c.land - 40)} both` }}>
+        <svg viewBox="0 0 40 60" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+          {[-1, 1].map((s) => (
+            <g key={s} transform={s > 0 ? 'translate(40 0) scale(-1 1)' : undefined}>
+              <path d="M6 60C5 42 9 24 19 8l4-6 1 7c-7 15-9 32-8 51Z" fill={c.color} stroke="#2a2418" strokeWidth="1.6" strokeLinejoin="round" />
+              <path d="M18 9.5l5-7.5 1 7-5 3Z" fill={c.accent} stroke="#2a2418" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M10 52c0-13 3-26 9-37" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.4" strokeLinecap="round" />
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div style={{ ...at(c.tx, c.ty + h * 0.2, c.S * 3.2 * c.k, c.S * 0.9 * c.k), borderRadius: '50%', border: `${Math.round(4 * c.k)}px solid #d9b77a`, animation: `lgaRing 560ms ease-out ${ms(c.land + 60)} both` }} />
+      {burst(c, 12, '#d9b77a', c.S * 1.5, 7 * c.k, 31)}
+    </>)
+  },
   // The claws close ON the heart (three short gilt rakes and a gold ring, kept to the heart so nothing covers the bar
   // or the name), red bursts out, and the heart is PLUCKED: a red heart rides back along the reaching arm to the boss.
   pluck: (c) => {

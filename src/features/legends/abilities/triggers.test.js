@@ -228,6 +228,10 @@ function scenarios(motif, K) {
       // K = a skipped question ("I don't know"): the first one of a phase is eaten; a plain miss never is.
       eat: { fire: ['C', 'K'], near: ['C', 'M'] },
     }
+    case 'behemoth': return {
+      // a wall of 7: four clean answers (2 each) reach it; three clean answers then misses (a miss holds) never do
+      slam: { fire: rep(4, 'C'), near: [...rep(3, 'C'), 'M', 'M', 'M'] },
+    }
     case 'finalcurtain': return {
       // a 30 bar: the first phase line is 10 damage away. Five clean answers cross it (2+2+3+2+2); a choice on the
       // first answer (1) still crosses on the fifth answer for a curtain call; two choices pay nothing.

@@ -460,6 +460,17 @@ export const KO_FRAMES = {
     [72, 'translate(4px, 2px) rotate(-4deg) scale(1.01, .95)', 1, { g: 0.4, o: 0.8 }],
     [100, 'translate(4px, 2px) rotate(-4deg) scale(1.01, .95)', 1, DOWN],
   ]],
+  // The Arena Mammoth: rocked back on its haunches, it heaves up for one last stamp that MISSES, then drops forward onto
+  // its knees with a ground-shaking thud and holds there, low and heavy (a squash and a slight forward tilt: no
+  // whole-figure translate past a few px, the head stays above the DEFEATED tag; its parts kneel in fx/behemoth.jsx).
+  kneel: ['translate(2px, -2px) rotate(3deg) scale(1.02)', [
+    [24, 'translate(1px, -4px) rotate(2deg) scale(1.02, 1.05)', 1, { b: 1.3 }],
+    [42, 'translate(-1px, -4px) rotate(-1deg) scale(1.01, 1.06)', 1, { b: 1.5, s: 1.1 }, FALL],
+    [54, 'translate(0, 3px) rotate(1.5deg) scale(1.05, .9)', 1, { b: 1.8, s: 1.2 }],
+    [62, 'translate(0, 1px) rotate(1deg) scale(1.02, .95)', 1, { b: 1.1 }],
+    [70, 'translate(0, 2px) rotate(1.5deg) scale(1.03, .93)', 1, { g: 0.4, o: 0.8 }],
+    [100, 'translate(0, 2px) rotate(1.5deg) scale(1.03, .93)', 1, DOWN],
+  ]],
   // A boss with no style of its own (a newer build's boss): a plain heavy fall.
   fall: ['translateX(-8px) rotate(-6deg)', [
     [20, 'translateX(-4px) rotate(-3deg)', 1, { b: 1.4 }],
