@@ -275,3 +275,39 @@ I did not rerun them.
      P3 and on P3's colour matching P2;
    - the silhouettes;
    - check-art.
+
+## Re-review after round 7 (2026-12-08)
+
+Judged on the CURRENT `public/assets/legends/raids/behemoth.svg`. It is byte-identical to `.scratch/behemoth/r7/behemoth.svg`
+(commit b424cbb). Renders used: `.scratch/behemoth/r7/` (`panel.png`, `greyblur.png`, `c3.png`), set beside
+`.scratch/behemoth/review2/kitsune-panel.png`. The numbers are from the art log, not rerun: 629 paths, body-only
+silhouettes 0.611 / 0.524 / 0.573, check-art at 0.
+
+### Checkmarks
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 0 | Every phase interesting | **PASS** | P1 paws and sprays sand. P2's trunk is a hissing cobra. P3 rears with a shield for a foot and spears grown from its back. |
+| 1 | Phase feel | **PASS** | A low block, a braced cross and a diagonal rear; they hold in greyscale. |
+| 2 | WTF in P3 | **PASS** | The flat ivory toenails set in a hide rim make the shield read as the sole of a lifted foot; no knuckles, no wheel. The spears rise out of dark flesh mounds with raw tips. "Its foot is a shield" is the first read of the weapons. |
+| 3 | Clarity (P3 the clearest) | **PASS, weak** | In grey blur the order is now: the bellowing face (eye white, jaw, tusk), then the foot, then the spears. The figure is big and the colour is calm. P2 is still a touch simpler, but P3 no longer loses to it on the first read. |
+| 4 | Detailed and beautiful (vs the kitsune) | **PASS, weak** | 629 paths against 787, with organised detail: folds, joints, a leather girth, coat clumps, warm ears, a lit bronze shield. The hue is back to the character's blue-grey and is no longer muddy. It is still flatter than the kitsune: the warm top edges barely show at panel size, and the light is plain cartoon light, never her glow. |
+| 5 | Threat | **PASS** | P3 is the biggest and loudest phase. P1 is a heavy, scarred, pawing block, not cute or a toy. |
+| 6 | Same character | **PASS** | One hide colour, the same dome, the same bloodshot amber eyes, the same bronze-capped tusks and the same saffron cloth in every phase; the silhouettes are under every limit. |
+| 7 | Nothing broken or stray | **PASS** | The anatomy connects, the stray marks are gone, and every part is nameable (the hide rim is dark but readable). |
+| 8 | Motion | **PASS on measurement only** | The log has check-art and idle breath at 0. It still needs the throttled real asset view and the fight checks once there is fight content. |
+
+The deity check stays PASS: a side-on quadruped with its head turned three-quarter, no fan behind the head and nothing
+held.
+
+### Verdict
+**Ready to show the owner (art side), with the weakness said up front:** "beside the kitsune it is less polished in
+light and colour". Fight content may proceed on these shapes; it must keep every part group and its pivots.
+
+The two weak items (clarity, beauty) are judgment calls the owner should make on the real panel. Another blind round
+of finish is unlikely to move them much.
+
+### Last changes (optional, small; do them before showing only if cheap)
+1. **Make the warm top edges actually register at panel size:** wider or more opaque on the spine, the shoulder and
+   the near tusk's top.
+2. **Lift the hide rim around the shield** one value step, so it does not sit dark against the bronze.
+3. **Push P1's light direction one step:** a brighter lit plane on the left of the dome and the trunk.
