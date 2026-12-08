@@ -19,12 +19,13 @@ export default {
   effects: {
     eat: () => <div className="lgx" data-dm-eat="" style={{ inset: 0 }}>
       {/* scraps torn off the book's edge */}
-      {[0, 1, 2, 3].map((i) => <div key={`s${i}`} className="lgx" style={{ left: 'var(--dm-bx)', top: 'var(--dm-by)', width: 7, height: 5, marginLeft: -3, marginTop: -2, background: i % 2 ? '#efd9a8' : PAPER, border: `1px solid ${INK}`, clipPath: 'polygon(0 0, 100% 20%, 80% 100%, 10% 80%)',
-        '--a': `${-150 + i * 40}deg`, '--d': `${-26 - (i % 2) * 10}px`, '--spin': `${i % 2 ? 260 : -260}deg`, animation: anim('lgxShard', 520, 60 + i * 30) }} />)}
-      {/* the green ink bead climbing ahead of the page, a glow behind it */}
-      <div className="lgx" style={{ width: 9, height: 9, marginLeft: -4.5, marginTop: -4.5, borderRadius: '50%', background: `radial-gradient(circle at 35% 35%, ${BEAD_HI}, ${BEAD} 55%, #0f7a3f)`, boxShadow: `0 0 0 1.5px #08260f, 0 0 10px ${BEAD}, 0 0 22px ${BEAD}`, animation: anim('lgrDeathmothBead', 760, 0, 'cubic-bezier(.4,0,.3,1)') }} />
-      {/* the page itself: torn out, then drawn up and crumpled into the mouth */}
-      <div className="lgx" style={{ width: 30, height: 38, marginLeft: -15, marginTop: -19, filter: 'drop-shadow(0 0 4px #fff1cf)', animation: anim('lgrDeathmothPage', 760, 0, 'cubic-bezier(.45,0,.35,1)') }}>
+      {[0, 1, 2, 3].map((i) => <div key={`s${i}`} className="lgx" style={{ left: 'var(--dm-bx)', top: 'var(--dm-by)', width: 'max(4px, 4.5%)', aspectRatio: '7 / 5', background: i % 2 ? '#efd9a8' : PAPER, border: `1px solid ${INK}`, clipPath: 'polygon(0 0, 100% 20%, 80% 100%, 10% 80%)',
+        '--a': `${-150 + i * 40}deg`, '--d': `${-14 - (i % 2) * 6}px`, '--spin': `${i % 2 ? 260 : -260}deg`, animation: anim('lgxShard', 480, 120 + i * 30) }} />)}
+      {/* the green ink bead climbing the proboscis ahead of the page, a glow behind it */}
+      <div className="lgx" style={{ width: 'max(5px, 5%)', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle at 35% 35%, ${BEAD_HI}, ${BEAD} 55%, #0f7a3f)`, boxShadow: `0 0 0 1px #08260f, 0 0 6px ${BEAD}, 0 0 14px ${BEAD}`, animation: anim('lgrDeathmothBead', 780, 0, 'linear') }} />
+      {/* the page itself, a third of the boss's book: torn out at the book, drawn up the proboscis, crumpled into the
+          mouth. Sized from the box, so a compact arena gets a small page and a full one a readable one. */}
+      <div className="lgx" style={{ width: 'max(10px, 12%)', aspectRatio: '20 / 26', filter: 'drop-shadow(0 0 2px #fff1cf)', animation: anim('lgrDeathmothPage', 780, 0, 'linear') }}>
         <svg viewBox="0 0 20 26" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
           <path d="M1.5 1h13l4 4v17.4l-1.6 1.8-1.5-1.4-1.7 1.8-1.5-1.5-1.7 1.8-1.5-1.5-1.7 1.8-1.5-1.5-1.7 1.8L1.5 23.4Z" fill={PAPER} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
           <path d="M14.5 1v4h4" fill="#d9c49a" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
@@ -32,9 +33,9 @@ export default {
         </svg>
       </div>
       {/* swallowed: a green ring at the mouth and three crosses rising (it heals) */}
-      <div className="lgx" style={{ left: 'var(--dm-mx)', top: 'var(--dm-my)', width: 54, height: 54, marginLeft: -27, marginTop: -27, borderRadius: '50%', border: `3px solid ${BEAD}`, boxShadow: `0 0 10px ${BEAD}, inset 0 0 8px ${BEAD}`, '--s': 1.5, animation: anim('lgxRing', 420, 520) }} />
-      {[-1, 0, 1].map((k) => <div key={`h${k}`} className="lgx" style={{ left: `calc(var(--dm-mx) + ${k * 16}px)`, top: 'var(--dm-my)', width: 12, height: 12, marginLeft: -6, marginTop: -6, background: BEAD_HI, clipPath: 'polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%)', filter: `drop-shadow(0 0 3px ${BEAD})`,
-        '--h': `${-26 - (k + 1) * 6}px`, animation: anim('lgxRise', 360, 560 + (k + 1) * 40) }} />)}
+      <div className="lgx" style={{ left: 'var(--dm-mx)', top: 'var(--dm-my)', width: 'max(14px, 20%)', aspectRatio: '1', borderRadius: '50%', border: `2px solid ${BEAD}`, boxShadow: `0 0 8px ${BEAD}, inset 0 0 6px ${BEAD}`, '--s': 1.2, animation: anim('lgxRing', 360, 600) }} />
+      {[-1, 0, 1].map((k) => <div key={`h${k}`} className="lgx" style={{ left: `calc(var(--dm-mx) + ${k * 9}%)`, top: 'var(--dm-my)', width: 'max(6px, 6%)', aspectRatio: '1', marginLeft: '-3%', marginTop: '-3%', background: BEAD_HI, clipPath: 'polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%)', filter: `drop-shadow(0 0 3px ${BEAD})`,
+        '--h': `${-14 - (k + 1) * 4}px`, animation: anim('lgxRise', 320, 620 + (k + 1) * 40) }} />)}
     </div>,
   },
   floaters: { eat: 'lg_fx_eat' },
@@ -48,8 +49,15 @@ export default {
 ${B} [data-dm-eat] { --dm-bx: 50%; --dm-by: 66%; --dm-mx: 50%; --dm-my: 28% }
 ${B}[data-phase="2"] [data-dm-eat] { --dm-bx: 42%; --dm-by: 70%; --dm-mx: 51%; --dm-my: 38% }
 ${B}[data-phase="3"] [data-dm-eat] { --dm-bx: 25%; --dm-by: 84%; --dm-mx: 50%; --dm-my: 80% }
-@keyframes lgrDeathmothPage { 0% { left: var(--dm-bx); top: var(--dm-by); transform: scale(.5) rotate(0deg); opacity: 0 } 8% { opacity: 1 } 24% { left: var(--dm-bx); top: calc(var(--dm-by) - 6%); transform: scale(1.1) rotate(-24deg) } 34% { left: var(--dm-bx); top: calc(var(--dm-by) - 7%); transform: scale(1.05) rotate(-14deg) } 70% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.4, .2) rotate(200deg); opacity: 1 } 76% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.1, .05) rotate(240deg); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); transform: scale(.1, .05); opacity: 0 } }
-@keyframes lgrDeathmothBead { 0%, 18% { left: var(--dm-bx); top: var(--dm-by); transform: scale(.4); opacity: 0 } 24% { opacity: 1; transform: scale(1) } 62% { left: var(--dm-mx); top: var(--dm-my); transform: scale(1.3); opacity: 1 } 74% { left: var(--dm-mx); top: var(--dm-my); transform: scale(2.2); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); opacity: 0 } }
+/* the page: rises out of the book and is TORN (a tug left, a tug right, it comes free), then travels up the proboscis
+   in three swaying steps, folding smaller, and crumples into the mouth */
+@keyframes lgrDeathmothPage { 0% { left: var(--dm-bx); top: var(--dm-by); transform: translate(-50%, -50%) scale(.5, .2); opacity: 0 } 6% { opacity: 1 } 12% { left: var(--dm-bx); top: calc(var(--dm-by) - 2%); transform: translate(-50%, -50%) rotate(-14deg) } 19% { left: var(--dm-bx); top: calc(var(--dm-by) - 3%); transform: translate(-50%, -50%) rotate(12deg) scale(1.05) } 26% { left: var(--dm-bx); top: calc(var(--dm-by) - 5%); transform: translate(-50%, -50%) rotate(-8deg) scale(1.1) }
+  40% { left: calc(var(--dm-bx) + (var(--dm-mx) - var(--dm-bx)) * .3 + 3%); top: calc(var(--dm-by) + (var(--dm-my) - var(--dm-by)) * .3); transform: translate(-50%, -50%) rotate(16deg) scale(1) }
+  54% { left: calc(var(--dm-bx) + (var(--dm-mx) - var(--dm-bx)) * .6 - 3%); top: calc(var(--dm-by) + (var(--dm-my) - var(--dm-by)) * .6); transform: translate(-50%, -50%) rotate(-18deg) scale(.85) }
+  66% { left: calc(var(--dm-bx) + (var(--dm-mx) - var(--dm-bx)) * .88 + 1.5%); top: calc(var(--dm-by) + (var(--dm-my) - var(--dm-by)) * .88); transform: translate(-50%, -50%) rotate(30deg) scale(.7, .6) }
+  74% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%) rotate(120deg) scale(.45, .3); opacity: 1 }
+  82% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%) rotate(200deg) scale(.12, .08); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%) scale(.1); opacity: 0 } }
+@keyframes lgrDeathmothBead { 0%, 22% { left: var(--dm-bx); top: var(--dm-by); transform: translate(-50%, -50%) scale(.4); opacity: 0 } 28% { left: var(--dm-bx); top: calc(var(--dm-by) - 8%); opacity: 1; transform: translate(-50%, -50%) scale(1) } 54% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%) scale(1.3); opacity: 1 } 66% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%) scale(2.4); opacity: 0 } 100% { left: var(--dm-mx); top: var(--dm-my); transform: translate(-50%, -50%); opacity: 0 } }
 /* THE BOSS GULPS (the whole figure): a pull back, a swallow that squashes it, a settle */
 @keyframes lgrDeathmothGulp { 0% { transform: none } 22% { transform: translateY(-4px) scale(.97, 1.04) } 48% { transform: translateY(5px) scale(1.09, .91) } 66% { transform: translateY(-1px) scale(.98, 1.02) } 82% { transform: scale(1.01, .99) } 100% { transform: none } }
 .lgr-deathmoth-eat { transform-origin: 50% 100%; animation: lgrDeathmothGulp 700ms cubic-bezier(.3,.7,.3,1) both }

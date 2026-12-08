@@ -28,7 +28,7 @@ export default {
     shield: [['bubble', {}], ['deflect', { n: 6, glyph: 'page' }]],
     wind: [['heart', {}], ['drops', { n: 8, glyph: 'page', size: 0.4, color: '#fff1cf', from: 8, to: 50 }], ['dust', { n: 6, y: 34, color: '#e0b46a' }]],
     ko: [['speedlines', { color: '#f2c879', n: 32, rot: -14 }], ['flash', { y: 63, size: 36 }], ['deathmothScales', { at: 200 }], ['deathmothPages', { at: 820 }],
-      ['deathmothPin', { at: 1300 }], ['ring', { at: 1400, color: '#f2c879', scale: 2.4, top: 63, width: 4 }], ['dust', { at: 1420, n: 12, color: '#e0b46a' }],
+      ['deathmothPin', { at: 1300 }], ['ring', { at: 1400, color: '#f2c879', scale: 2.4, top: 63, width: 4 }], ['dust', { at: 1420, n: 12, color: '#9a8670' }],
       ['drops', { at: 1500, n: 14, glyph: 'page', size: 0.6, color: '#f6e6c4' }]],
     koMs: 2500, koPeak: 1400,
     body: { hit: 'flicker', crit: 'jolt', sharpen: 'carve', strike: 'deathmothProbe', heavy: 'deathmothShriek', block: 'stumble', shield: 'ricochet', wind: 'shrink', ko: 'pinned' },

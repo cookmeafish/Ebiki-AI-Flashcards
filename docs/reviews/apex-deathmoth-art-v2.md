@@ -388,3 +388,16 @@ Built the deathmoth's fight content without touching the art file.
   - The phase 2 heavy-blow glare eyes sit over the hindwing eyes but cover the book.
   - The knockout scales read as generic gold dust in phase 1.
   - Not yet judged by an independent reviewer or by the owner.
+
+## Fight content round 2 (2026-12-08)
+- Eat: the page is now sized from the box (max(10px, 12%) wide, about a third of before). It is torn out at the book (it tugs left, then right, then comes free), climbs the proboscis in three swaying steps while folding smaller, and crumples into the mouth. The green bead climbs ahead of it. Round 1 frozen frames all looked the same because freezing every animation hid the travel. Real-time series at 7 times (compact and full arena, phase 2) show the travel.
+- The "-3 Page eaten!" overlap: it is one floater, one line. What crossed the "-3" was the green heal ring at the mouth. The ring is now smaller (20% of the box, scale 1.2), comes later (600 ms) and stays at the mouth, under the floater.
+- Phase 2 heavy blow: the glare eyes open smaller (28 against 40) and further out (33%), and the beams that crossed toward the middle are hidden. The book stays readable.
+- Knockout scales: the moth's own brown-grey paddle wing scales with toothed tips, plus torn hindwing-eye flecks (oxblood, a gold ring piece, a violet iris). The dust after the pin is brown-grey too.
+- Boss name: the real fight (RaidRun, the test fight included) passes `t('lg_raidBoss_deathmoth')`. Only the dev sheet and the asset view's demo arena show the raw id, and they do that for every boss. Nothing changed.
+- Shot: ?arena=deathmoth (the real knockout, compact and full) and the asset view's Impact moments in all three phases.
+- Checks: vitest 4436/4436; check-art, check-moment-clip, check-ko-hold, check-idle-breath and check-joints all 0 failures. The compact held knockout keeps 79.5% of its pixels.
+- Still weak:
+  - The eat effect was proven only in phase 2 (the demo arena sits in phase 2). The phase 1 and 3 book and mouth spots are set but were not shot.
+  - In the compact arena the page is small (about 10 px) and the scales read as specks.
+  - In the phase 3 heavy blow the eyes sit over the cheeks.

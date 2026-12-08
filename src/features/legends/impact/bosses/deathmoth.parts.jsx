@@ -163,6 +163,10 @@ ${rule('ko', 'casing', 'lgdeathmothKoCasing 2500ms linear both')}
 /* where the glaring wing eyes open: phase 3's hindwings lie low and wide behind the skull, so the eyes open there,
    clear of its face */
 .lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-glare] { --dm-gx: 37%; --dm-gy: 80% }
+/* phase 2 holds its book low between the hindwings: the eyes open smaller and further out, and the beams that would
+   cross toward the middle stay dark, so the book stays readable */
+.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-glare] { --dm-gx: 33%; --dm-gw: 28 }
+.lg-boss[data-motif="deathmoth"][data-phase="2"] [data-dm-inner] { display: none }
 /* where the pin enters (the thorax; phase 3: the skull's crown) */
 .lg-boss[data-motif="deathmoth"] [data-dm-pin] { --dm-px: 52%; --dm-py: 60% }
 .lg-boss[data-motif="deathmoth"][data-phase="3"] [data-dm-pin] { --dm-py: 58% }
@@ -201,6 +205,25 @@ const Page = ({ tint = PAPER }) => (
   </svg>
 )
 // one of its hindwing eyes: oxblood ring, gold rim, a violet iris and a slit pupil
+// one of ITS wing scales: a brown-grey paddle with a toothed tip and ridges, the colours of its forewings
+const SCALE_TONES = [['#8a7560', '#5e5146'], ['#a8957e', '#6e604f'], ['#6e665e', '#423c37'], ['#c2ad8c', '#806d55']]
+const WingScale = ({ i }) => {
+  const [hi, lo] = SCALE_TONES[i % SCALE_TONES.length]
+  return (
+    <svg viewBox="0 0 10 15" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+      <path d="M4 14.4C3.4 12 1 9.6 1 5.6L1.6 1.4 3 2.6 4.2 1 5.4 2.6 6.8 1 8.2 2.6 9 1.4 9 5.6C9 9.6 6.6 12 6 14.4Z" fill={hi} stroke={INK} strokeWidth=".8" strokeLinejoin="round" />
+      <path d="M3.4 3.6 4.4 11.4M5 3.4 5 11.8M6.6 3.6 5.6 11.4" fill="none" stroke={lo} strokeWidth=".6" strokeLinecap="round" />
+    </svg>
+  )
+}
+// a torn scrap of a hindwing eye: oxblood with a piece of the gold ring and the violet iris
+const EyeFleck = ({ i }) => (
+  <svg viewBox="-6 -6 12 12" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible', transform: `rotate(${Math.round(rnd(i, 109) * 360)}deg)` }}>
+    <path d="M-5 -1.6-2.6-5 .4-3.6 3-5.4 5.2-2 3.8.6 5.4 3.4 1.6 5.2-1 3.6-4.6 4.8-3.6 1.4Z" fill={BLOOD} stroke={INK} strokeWidth=".8" strokeLinejoin="round" />
+    <path d="M-3.4 2.2A3.6 3.6 0 0 1 2.6-2.6" fill="none" stroke="#e0b440" strokeWidth="1.3" />
+    <circle cx="-.4" cy=".6" r="1.6" fill="#8e5bd6" stroke={INK} strokeWidth=".5" />
+  </svg>
+)
 const WingEye = ({ ms, delay }) => (
   <svg viewBox="-20 -12 40 24" width="100%" height="100%" aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
     <path d="M-19 0C-13 -13 13 -13 19 0C13 13 -13 13 -19 0Z" fill={BLOOD} stroke={INK} strokeWidth="1.4" />
@@ -261,13 +284,13 @@ export default {
     const ms = Math.round(980 * ctx.speed)
     return [
       ...[-1, 1].map((s) => (
-        <div key={`ge${s}`} data-dm-glare="" style={{ position: 'absolute', left: `calc(50% + ${s} * var(--dm-gx, 30%))`, top: 'var(--dm-gy, 64%)', width: '40cqw', height: '24cqw', marginLeft: '-20cqw', marginTop: '-12cqw', filter: `drop-shadow(0 0 2cqw ${VIOLET}) drop-shadow(0 0 .6cqw ${GOLD})`,
+        <div key={`ge${s}`} data-dm-glare="" style={{ position: 'absolute', left: `calc(50% + ${s} * var(--dm-gx, 30%))`, top: 'var(--dm-gy, 64%)', width: 'calc(var(--dm-gw, 40) * 1cqw)', height: 'calc(var(--dm-gw, 40) * .6cqw)', marginLeft: 'calc(var(--dm-gw, 40) * -.5cqw)', marginTop: 'calc(var(--dm-gw, 40) * -.3cqw)', filter: `drop-shadow(0 0 2cqw ${VIOLET}) drop-shadow(0 0 .6cqw ${GOLD})`,
           animation: `lgdeathmothEyeOpen ${ms}ms cubic-bezier(.2,.9,.3,1) ${s > 0 ? 60 : 0}ms both` }}>
           <WingEye ms={ms} delay={s > 0 ? 60 : 0} />
         </div>
       )),
       ...[-1, 1].flatMap((s) => [-24, 0, 24].map((r, k) => (
-        <div key={`gb${s}${k}`} data-dm-glare="" style={{ position: 'absolute', left: `calc(50% + ${s} * var(--dm-gx, 30%))`, top: 'var(--dm-gy, 64%)', width: '3.2cqw', height: '44cqw', marginLeft: '-1.6cqw', transformOrigin: '50% 0', borderRadius: '2cqw',
+        <div key={`gb${s}${k}`} data-dm-glare="" data-dm-inner={s * r > 0 ? '' : undefined} style={{ position: 'absolute', left: `calc(50% + ${s} * var(--dm-gx, 30%))`, top: 'var(--dm-gy, 64%)', width: '3.2cqw', height: '44cqw', marginLeft: '-1.6cqw', transformOrigin: '50% 0', borderRadius: '2cqw',
           background: `linear-gradient(#fffbe8, ${GOLD}cc 40%, ${GOLD}00)`, '--r': `${r + s * 8}deg`, animation: `lgdeathmothBeam ${ms}ms ease-out ${s > 0 ? 60 : 0}ms both` }} />
       ))),
       ...[-1, 1].flatMap((s) => [0, 1, 2].map((k) => (
@@ -308,16 +331,14 @@ export default {
     const side = i % 2 ? 1 : -1
     const x0 = side * (12 + rnd(i, 91) * 26)
     const y0 = -16 + rnd(i, 93) * 26
-    const scale = i % 3 === 0
-    const w = scale ? 3.4 : 8 + rnd(i, 95) * 6
-    const c = i % 4 === 1 ? '#fff1cf' : i % 4 === 2 ? '#d9a25e' : GOLD
+    // its OWN wing: brown-grey paddle scales with toothed tips (most), and every fifth a torn fleck of a hindwing eye
+    const fleck = i % 5 === 2
+    const w = fleck ? 6.5 + rnd(i, 95) * 2 : 4 + rnd(i, 95) * 2.6
     return (
-      <div key={`ds${i}`} style={{ position: 'absolute', left: '50%', top: '50%', width: `${w}cqw`, height: `${scale ? w * 1.5 : w}cqw`, marginLeft: `${-w / 2}cqw`, marginTop: `${-w / 2}cqw`,
-        '--x0': `${x0}cqw`, '--y0': `${y0}cqw`, '--x1': `${x0 + side * rnd(i, 97) * 8}cqw`, '--y1': `${y0 + 30 + rnd(i, 99) * 20}cqw`, '--sw': `${(2 + rnd(i, 101) * 3).toFixed(1)}cqw`, '--r': `${scale ? 70 : 20}deg`,
+      <div key={`ds${i}`} style={{ position: 'absolute', left: '50%', top: '50%', width: `${w}cqw`, height: `${fleck ? w : w * 1.5}cqw`, marginLeft: `${-w / 2}cqw`, marginTop: `${-w / 2}cqw`,
+        '--x0': `${x0}cqw`, '--y0': `${y0}cqw`, '--x1': `${x0 + side * rnd(i, 97) * 8}cqw`, '--y1': `${y0 + 30 + rnd(i, 99) * 20}cqw`, '--sw': `${(2 + rnd(i, 101) * 3).toFixed(1)}cqw`, '--r': `${fleck ? 160 : 70 + rnd(i, 107) * 50}deg`,
         animation: `lgdeathmothFlutter ${Math.round((1000 + rnd(i, 103) * 200) * ctx.speed)}ms ease-in ${Math.round(rnd(i, 105) * 360)}ms both` }}>
-        {scale
-          ? <div style={{ width: '100%', height: '100%', background: `linear-gradient(${c}, #8a5a2e)`, clipPath: 'polygon(50% 0, 100% 35%, 80% 100%, 20% 100%, 0 35%)', filter: 'drop-shadow(0 0 .4cqw #fff6dd)' }} />
-          : <Puff c={c} i={i} />}
+        {fleck ? <EyeFleck i={i} /> : <WingScale i={i} />}
       </div>
     )
   }),
