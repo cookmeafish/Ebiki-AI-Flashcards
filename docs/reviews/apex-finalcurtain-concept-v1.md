@@ -300,3 +300,26 @@ I re-read the draft as a hostile reviewer against every checkmark and the moth l
   lumpy curtain, deepen the eye-tear's light and the teeth before adding creases.
 - **The gloves:** judged beside the Showman on the render (fault 4).
 - **Silhouettes:** the shared cornice band may raise the pairs a little; section 2 says what to move.
+
+## Independent review (2026-12-08)
+Reviewer did not write the sheet. Judged against THE BIGGEST RAID ART RULE, the RAID BOSS CHECKMARKS,
+`docs/raid-art-lessons.md`, concepts §9 and the surprise table, and the Puppeteer, Showman and Kitsune panels in
+`.scratch/finalcurtain/`.
+
+| # | Item | Verdict | Reason |
+|---|---|---|---|
+| 1 | Something happens; P2 and P3 each a WTF | PASS (watch P3) | Peek and beckon, throw open on a throat, bow with a face tearing through: three actions caught mid-way. But P3 keeps P2's eye and teeth and adds a face mass; the WTF ("bigger than the curtain") is not drawn: the face sits inside the panels and nothing passes the cornice or the hem. |
+| 2 | New P3 vs seed; distinct from Showman and Puppeteer | PASS on Showman, FAIL on Puppeteer | Better than the seed (no strings, no face removal, type L relieved). But the Puppeteer's P3 is ALREADY one big central eye over a huge cheek-to-cheek grin filling the middle, framed by red curtains. The same layout in cloth will read as "the Puppeteer's P3 again". |
+| 3 | One anchor, three silhouettes | PASS (conditional) | Cornice and eye are a clean anchor; I / V / A are real opposites. P2 and P3 both fill the middle and spread to the edges: the P2-P3 body-only pair (target 0.591) is at risk. Measure a blockout before any detail. |
+| 4 | Drawable without known failures | FAIL | A face under stretched cloth with a box on top IS the bedsheet-ghost/shroud read, and the cornice over a face reads as headwear. The face has no material of its own. Gloves with no arms, gripping panel edges outside the frame in P2, may read as detached. The red carpet roll may read as comic. |
+| 5 | Threat every phase | PASS (weak P1) | P2 and P3 are strong. P1 is a closed drape with one glove beckoning: close to "window drapes" unless the grin and the claws show clearly. |
+| 6 | Typecast fair | PASS (fix needed) | No timer, nothing hidden, nothing taken, right answers untouched. But an act with zero or one answers (a phase line crossed early, a short run) pays +3 for nothing, and the Hint power and 50:50 cost the ovation, which quietly punishes using powers. |
+
+**Verdict: not ready for the artist.** Ready after these changes:
+1. **Give the P3 face a hard material:** carved gilt (like the teeth), so a gold brow, cheekbone and jaw break out through big torn openings. The velvet is stretched and splitting round it, never draped over it. This kills the ghost and shroud reads.
+2. **Move P3 away from the Puppeteer's layout:** put the face off-centre and leaning (a three-quarter face bursting out low-left, or the lower jaw breaking past the hem), with the eye NOT centred over the grin. Make "bigger than the curtain" true: the face or its jaw must break past the panel edges or the hem.
+3. **P1 threat:** a visible row of gilt teeth in the slit, and long gilt-tipped claws on the beckoning finger.
+4. **Gloves:** in every phase the cuff disappears into a fold that visibly belongs to a panel. Keep the P2 gloves inside x -10 to 130.
+5. **Carpet:** draw it as a tongue (a wet sheen at the root, the teeth over it), never as a neat rolled prop.
+6. **Silhouettes:** a flat blockout run of `silhouettes.mjs` (full and body-only) before detail.
+7. **Typecast:** an act pays only with at least 3 answers in it. Decide and state whether powers count as choices (recommended: they do not).
