@@ -59,12 +59,6 @@
   "reason": "War is between nations by its plain meaning, so the two options naming nations are the everyday reading of the term.",
   "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
  },
- "i2-2-7ed0784b.4": {
-  "hash": "2560145cef0778871d25e58d044aa2f830bfdaea72f84ffbd5def4d1ef5a023e",
-  "verdict": "WEAK",
-  "reason": "'Same flat network' leans toward segmenting, but replacing factory passwords is a fair, real hardening choice that tempts a non-knower.",
-  "record": "docs/reviews/2026-11-27-giveaway-rejudge-remaining.md"
- },
  "i2-2-9587385b.0": {
   "hash": "d0f0b91de5a52832dc07bd0588bef5ce830466d2bc996a87e08a502e41f909f7",
   "verdict": "INHERENT",
