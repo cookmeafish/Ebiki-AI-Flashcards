@@ -96,3 +96,36 @@ Still weak:
 - The cobra scales on the P3 trunk read a little like leaves at 4x.
 - P1 is still a frontal block; "lower" comes from the lowered head, not a changed body pose.
 - The hide tongues over the shield rim can read as fingers gripping it at panel size.
+
+## Round 3 (2026-12-08)
+
+Brief: the independent review (apex-behemoth-review-v1.md) found P3 the smallest, least clear and least threatening
+phase, its WTF unreadable (spears stuck in, shield held) and still carrying deity cues.
+
+What changed:
+- **P3 redrawn from scratch as a side-on rear**: the barrel tilted up about 35 degrees, weight on two bent hind legs,
+  a thick neck, the head thrown up and back in three-quarter view and turned with the body (never square to camera).
+  It is now the widest and tallest shape of the three. The body is one outlined union (barrel, chest, rump, neck)
+  shaded in three values: lit spine, mid flank, dark belly.
+- **The shield is the raised foot's sole**, face to the viewer: one continuous hide cuff over the upper rim (no
+  tongues), six toenails set into the lower rim, the brightest bronze in the picture, the boss at the pad's centre.
+- **Three spears, rooted back along the spine and rump**, each on a swelling of muscle with hide grown up half the
+  shaft, rising up and back like raised quills. None sits behind the head. The fourth spear and the sword spur were dropped.
+- **Face**: brows crushed down to the inner corners, a bloodshot, furious near eye, a wide open bellowing jaw (molars,
+  tongue, throat), a throat line into the chest. The cobra hood sits apart at the top left, one value darker; the
+  cobra scales are overlapping plates.
+- **P1**: the right foreleg is now dragged forward IN FRONT of the tusk with bright toenails, a sand furrow and a
+  spray arc thrown back. P2 unchanged.
+
+Checks (agent server 3001, behemoth added to RAID_DRAFTS locally and reverted):
+- Panel: `.scratch/behemoth/r3/panel.png`; greyscale `grey.png`, blurred `blur.png`, zooms `z3face.png`,
+  `z3shield.png`, `p1.png`, `p3.png`, all in `.scratch/behemoth/r3/`. Looked at.
+- Silhouettes full: P1-P2 0.644, P2-P3 0.580, P1-P3 0.617: PASS. Body only: 0.613 / 0.548 / 0.579: PASS.
+- check-art 0 failures, 0 warnings; check-idle-breath 0 failures; art.test.js 153/153 with the draft, 151/151 after the revert.
+
+Still weak:
+- Path count is 375, below round 2's 398 and far below the kitsune's 787. Detail and finish still fall short of her (flat fills, few value steps on the coat and ears).
+- The spear sleeves are big hide cones. They read as "grown", but at panel size they lean toward horns or spikes, and the wood shows only briefly before the blades.
+- The far eye and far tusk sit close together at the face's left edge; at panel size they are a small busy spot.
+- P1 is still a frontal block: the pawing foot fixes "nothing happens", but its body pose is unchanged.
+- The girth reads as a plain diagonal strap.
