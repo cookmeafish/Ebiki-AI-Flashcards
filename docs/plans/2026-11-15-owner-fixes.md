@@ -33,7 +33,7 @@ The owner tested the new features on their own setup, and much of it did not wor
 11. [ ] (2026-12-09: the empty grid is hidden, `src/features/legends/Extras.jsx` lines 306 to 309. Open: no record of the map's load measurement) **The faint grid at the top of the map:** it is the empty practice calendar, not a slowdown. It is hidden while empty, and the map's load is measured.
 
 ## 5. Subscriptions
-12. [ ] (2026-12-09: ChatGPT plan sign-in exists, `src/components/ChatGptSignIn.jsx`; the other companies' rules were checked 2026-11-14, CLAUDE.md "ChatGPT plan". Open: no screenshots of Settings and onboarding per company) **Sign-in per company:**
+12. [x] (2026-12-09: ChatGPT plan sign-in exists, `src/components/ChatGptSignIn.jsx`; the other companies' rules were checked 2026-11-14, CLAUDE.md "ChatGPT plan". Screenshots taken and looked at: Settings > AI & cost and onboarding "Connect an AI", each of the 4 company tabs, desktop 1440x900 and phone 390x844, writes stubbed, no key. OpenAI shows "API key / ChatGPT plan (sign in)"; Anthropic, Google and xAI each show one line with a "Their rules" link. Found on the way: on a phone the onboarding step text showed through a strip below the pinned Back / Next footer; fixed, proof `node dev/onboarding/check-footer.mjs`, which fails before the fix (39px gap) and passes after at 4 sizes and zooms) **Sign-in per company:**
     - One tab per company, each with its own subscription option if that company allows one.
     - OpenAI: "API key / ChatGPT plan".
     - Claude, Gemini, Grok: re-checked, with the companies' own words quoted.

@@ -422,7 +422,10 @@ export default function OnboardingWizard(p) {
         {/* Footer nav (hidden on welcome/finish which have their own primary button) */}
         {step > 0 && step < last && (
           // Pinned to the bottom of the card while the step scrolls: Back / Next were cut off below the card's edge.
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 28, paddingTop: 14, paddingBottom: 4, borderTop: `1px solid ${C.border}`, position: 'sticky', bottom: 0, background: C.surface, zIndex: 1 }}>
+          // It reaches into the card's 28px bottom padding (sticky bottom -28 + negative margin, same padding inside):
+          // sticky stops at the scroller's CONTENT edge, so with bottom 0 the scrolling step showed through the strip
+          // below the footer on phones.
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 28, marginBottom: -28, paddingTop: 14, paddingBottom: 32, borderTop: `1px solid ${C.border}`, position: 'sticky', bottom: -28, background: C.surface, zIndex: 1 }}>
             <button style={{ ...S.ghostBtn, fontSize: 13, padding: '9px 16px', borderRadius: 12, opacity: creatingFirst ? 0.5 : 1 }} disabled={creatingFirst} onClick={back}>{t('back')}</button>
             <span style={{ fontSize: 12, fontWeight: 800, color: C.inkFaint, letterSpacing: '.06em', whiteSpace: 'nowrap' }}>{step} / {steps.length - 1}</span>
             {steps[step] === 'mode'
