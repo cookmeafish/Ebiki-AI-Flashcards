@@ -10,6 +10,14 @@
 9. **Arena Mammoth phone check**: phases 2 and 3 at phone width. Recommend: Claude takes and looks at those shots first, then you glance at them.
 10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
 
+# Bank 1.3-2.3 local pre-screen: what waits until the usage reset (2026-12-09)
+- Done: all 117 flags whose negating text is in the question were read; 8 real giveaways fixed and stamped by oversight
+  (commits 9ff6526 to the batch 3 commit). The "no demand" / "nothing ties to a government" lines were judged fair
+  discriminators with oversight and kept.
+- Waits: the 143 negate flags whose cited text sits in an option's why (likely a screen artifact, unread), and the 511
+  single non-negate flags (a random sample of 20 found 0 real, 1 borderline: i1-3-e75812c9.6). All are listed in
+  `dev/local-tasks/screen-flags-1-3_to_2-3.json`, in reading order.
+
 # Paused 2026-12-08 at a usage limit (read this first)
 - Card/chapter/stem sweep (oversight's order: a learner never sees "the card", "the chapter" or "the stem"; state the fact):
   DONE, reviewed, stamped, committed: 2.3 (f8e1832), 2.4 (1a93a02), 1.4 (291fd38), 1.2 (c4194de); waiting on
