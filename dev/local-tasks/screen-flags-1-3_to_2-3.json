@@ -1,0 +1,6602 @@
+[
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.6",
+  "score": 6,
+  "negate": "Nothing in the request names an old or unsupported program.",
+  "complete": "Nothing in the request names an old or unsupported program.",
+  "offtype": "Restricted activities (why: The move has not been carried out yet, so nobody has gone beyond its scope.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.2",
+  "score": 6,
+  "negate": "An hour later she learns the IT team had taken the portal offline for an approved upgrade.",
+  "complete": "Planned downtime is announced to the people it affects.",
+  "offtype": "Recording it in the change board's minutes\nEmailing the change owner before the work\nMoving the work into a weekend window"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.5",
+  "score": 6,
+  "negate": "Auditors check procedures later against practice; they do not approve them for use.",
+  "complete": "Staff can only confirm they read the steps after they are published.",
+  "offtype": "The VPN vendor signs off on them."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.7",
+  "score": 6,
+  "negate": "Base64 has no key; nothing about it depends on a secret the firm holds.",
+  "complete": "Base64 is one way",
+  "offtype": "The firm's encryption key\nThe cover file the text was hidden in\nNothing, since Base64 is one way"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-415b3a42.7",
+  "score": 6,
+  "negate": "encrypts the notes folders on a shared file server one by one, each under a separate key, instead of one key for the whole drive.",
+  "complete": "File‑level encryption protects contents, not file names and other metadata.",
+  "offtype": "Swap and temporary files are covered too"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.6",
+  "score": 6,
+  "negate": "the hosting company's staff must not be able to read the shipped files",
+  "complete": "The engine encrypts the whole database, its logs and its backups",
+  "offtype": "Full‑disk encryption"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.5",
+  "score": 6,
+  "negate": "DLP stops data leaving, after an attacker is already in; it does not stop a first foothold.",
+  "complete": "DLP stops data leaving, after an attacker is already in; it does not stop a first foothold.",
+  "offtype": "Offsite backups and a tested restore (why: Offsite backups help recovery after an attack, not prevent an outsider's first way in.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-f924dd16.1",
+  "score": 6,
+  "negate": "why: Access comes from position, such as being an employee, not from money.",
+  "complete": "why: Access comes from position, such as being an employee, not from money.",
+  "offtype": "Legitimate access to internal systems\nA cause that drives the attacks\nAn attack that leaves no evidence at all."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.5",
+  "score": 6,
+  "negate": "Shadow IT is technology IT does not know about; this PC is in the register and kept on purpose.",
+  "complete": "Shadow IT is technology IT does not know about; this PC is in the register and kept on purpose.",
+  "offtype": "Removable device (why: The PC is a fixed system, not removable media.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.1",
+  "score": 6,
+  "negate": "A wired network is not automatically trusted just because cables are inside.",
+  "complete": "Without 802.1X or port security, physical access to a jack equals network access.",
+  "offtype": "Wired traffic can be read only over radio."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.8",
+  "score": 6,
+  "negate": "after finding it in a scan",
+  "complete": "After finding an open port and identifying the service, attackers try known exploits, default credentials or password guessing against it.",
+  "offtype": "Keystroke injection through a USB port; Bluejacking messages to nearby phones; Data hidden in pictures with steganography"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.1",
+  "score": 6,
+  "negate": "These are ways to protect data, not ways to pressure people.",
+  "complete": "Authority, urgency, scarcity, familiarity, trust and fear are the levers.",
+  "offtype": "Encryption, hashing and salting"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.5",
+  "score": 6,
+  "negate": "sorts five audit findings for the report section on application vulnerabilities.",
+  "complete": "A tampered update delivered through the vendor's channel is a malicious update, a kind of application vulnerability.",
+  "offtype": "A router past its last date of vendor support"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.7",
+  "score": 6,
+  "negate": "Quotes with OR 1=1, script tags and simultaneous requests point to other flaws.",
+  "complete": "As an indicator, buffer overflow shows up as crashes and oddly long input.",
+  "offtype": "Quote marks and always-true tests in usernames (why: Quote characters and always-true tests such as 1=1 point to SQL injection.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.1",
+  "score": 6,
+  "negate": "These are web and application vulnerabilities.",
+  "complete": "Firmware, end-of-life and legacy are all hardware vulnerability types.",
+  "offtype": "SQL injection, XSS and buffer overflow"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-33e7c006.2",
+  "score": 5,
+  "negate": "The request is on hold until the change advisory board meets on Thursday.",
+  "complete": "The approval process reviews a request on its purpose, scope, risk and schedule and signs it off before any work starts.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d1b328e1.8",
+  "score": 5,
+  "negate": "Approved: change board 05/03   Tested: staging 05/01",
+  "complete": "Missing a stakeholder causes exactly this kind of surprise outage.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.7",
+  "score": 5,
+  "negate": "Test results confirm a change works and has no harmful side effects.",
+  "complete": "",
+  "offtype": "The change is ready for production; The change needs a longer test run; The change needs an emergency path"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.8",
+  "score": 5,
+  "negate": "Receipt print ..... FAIL (3/12)",
+  "complete": "The results show a failed check, so the change should not be approved until it passes.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.3",
+  "score": 5,
+  "negate": "The change coordinator at a hot sauce maker publishes a document that explains how to submit a change request, who signs it off and how to record the result.",
+  "complete": "",
+  "offtype": "A backout plan for one change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.4",
+  "score": 5,
+  "negate": "and the team already has them.",
+  "complete": "",
+  "offtype": "An incident response procedure (why: Incident response procedures cover handling incidents, not writing change requests.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-e75812c9.7",
+  "score": 5,
+  "negate": "The domain is already on the deny list; that is why the tool would be blocked.",
+  "complete": "",
+  "offtype": "A longer maintenance window\nA restart of every laptop"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.1",
+  "score": 5,
+  "negate": "An application restart closes and reopens a program users have open, not a daemon.",
+  "complete": "",
+  "offtype": "Backout plan"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.8",
+  "score": 5,
+  "negate": "A restart changes no part of the network layout, so the map has nothing new to show.",
+  "complete": "A restart changes no part of the network layout, so the map has nothing new to show.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ad3cfe62.3",
+  "score": 5,
+  "negate": "The job failed because the photos moved, not because something failed to restart.",
+  "complete": "",
+  "offtype": "Legacy applications"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-49f9d06c.6",
+  "score": 5,
+  "negate": "Restart failures come from the systems themselves, not from records.; Vendor support ends for its own reasons, not because records are stale.",
+  "complete": "",
+  "offtype": "Approved changes take longer to schedule."
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.2",
+  "score": 5,
+  "negate": "The way staff carry out their work does not change.",
+  "complete": "",
+  "offtype": "Impact analysis"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.5",
+  "score": 5,
+  "negate": "The drawings that show where customer data flows are left as they were.",
+  "complete": "",
+  "offtype": "Staff follow outdated restore steps; The partner's storage is left off the asset list."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.8",
+  "score": 5,
+  "negate": "Key archive: none",
+  "complete": "",
+  "offtype": "Hardware security module"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.5",
+  "score": 5,
+  "negate": "Steganography (why: Hiding the notes inside other files conceals that they exist, but anyone who finds them can read them.)",
+  "complete": "",
+  "offtype": "Digital signatures"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.2",
+  "score": 5,
+  "negate": "Nothing else on the drive should be encrypted.",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps a key copy for recovery and encrypts nothing.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.2",
+  "score": 5,
+  "negate": "Only that one column may be encrypted",
+  "complete": "",
+  "offtype": "Database encryption, Full‑disk encryption, File encryption"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.4",
+  "score": 5,
+  "negate": "why: With a key per pair, a stolen radio exposes only that crew's conversations, not every pair's.",
+  "complete": "",
+  "offtype": "Each crew must hold a public key pair (why: Key pairs belong to asymmetric designs.)\nMessages take too long to encrypt (why: Symmetric encryption is fast.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.2",
+  "score": 5,
+  "negate": "That secret never travels between them.",
+  "complete": "",
+  "offtype": "Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.3",
+  "score": 5,
+  "negate": "has no network path to anything else.",
+  "complete": "",
+  "offtype": "In-band, with Diffie-Hellman; In-band, with a public key; Key escrow."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-1cd176a8.4",
+  "score": 5,
+  "negate": "TLS is the encryption algorithm protecting the course site.",
+  "complete": "",
+  "offtype": "TLS is the shared key of the session"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-9c84aaa9.2",
+  "score": 5,
+  "negate": "\"a chip in one laptop is a TPM, not an HSM.\"",
+  "complete": "",
+  "offtype": "A PKI, TPMs and an HSM in each laptop"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.3",
+  "score": 5,
+  "negate": "the chip refused further attempts",
+  "complete": "",
+  "offtype": "Partition encryption"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.6",
+  "score": 5,
+  "negate": "A colleague says the second step adds nothing.",
+  "complete": "",
+  "offtype": "A check that the file is unchanged."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.2",
+  "score": 5,
+  "negate": "The passwords are already hashed; hashing alone maps equal passwords to equal digests.",
+  "complete": "",
+  "offtype": "Data masking; Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.4",
+  "score": 5,
+  "negate": "Its job is uniqueness, not secrecy (why: The salt only needs to differ per password, so storing it openly beside the hash is fine.)",
+  "complete": "",
+  "offtype": "It is encrypted with the site's key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4aba3000.7",
+  "score": 5,
+  "negate": "Its signature verifies against the file, but it carries no trusted timestamp, and the signer's certificate was revoked last month for key compromise.",
+  "complete": "",
+  "offtype": "Do not trust it; the CA itself is compromised (why: The certificate was revoked for the signer's key, not the CA's; the CA revoking it shows the check working.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.7",
+  "score": 5,
+  "negate": "Hash links tie each block to the one before. They show tampering, not who authorized a transaction.",
+  "complete": "",
+  "offtype": "Salting (why: Salting belongs to password hashing, not to transactions.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6739a71b.2",
+  "score": 5,
+  "negate": "Once it catches up, the server holds the same data as every other full node, and the engineer can read any of it.",
+  "complete": "",
+  "offtype": "Key escrow\nKey management system\nCertificate revocation list"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.6",
+  "score": 5,
+  "negate": "nobody may enter sensor keys on the server by hand.",
+  "complete": "",
+  "offtype": "One shared password for all sensors (and also A hash of each sensor's serial number)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-82dc7dfc.7",
+  "score": 5,
+  "negate": "the public CA behind the retailer's website has stopped running its OCSP service.",
+  "complete": "",
+  "offtype": "Key escrow records (why: Key escrow is about recovering keys, not revocation.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f292beae.1",
+  "score": 5,
+  "negate": "Expiry is read from the certificate itself; these are not OCSP answers.",
+  "complete": "",
+  "offtype": "Trusted, untrusted or self-signed"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f292beae.5",
+  "score": 5,
+  "negate": "Visitors' browsers must not contact the CA",
+  "complete": "",
+  "offtype": "Longer certificate lifetimes"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78a01b95.3",
+  "score": 5,
+  "negate": "An attacker on the network path alters a message, and the client accepts it.",
+  "complete": "",
+  "offtype": "\"Hashes are encrypted during transit by default\"; \"The client lacks the server's private key\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0efce9eb.4",
+  "score": 5,
+  "negate": "Checking the company does not replace checking the names; each listed name must be validated.",
+  "complete": "",
+  "offtype": "Generate a key pair for each listed name."
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.2",
+  "score": 5,
+  "negate": "The actor is who attacks; the email is the vector it used.",
+  "complete": "",
+  "offtype": "The phishing email itself, The malware the email delivered, The mail server that received it"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.4",
+  "score": 5,
+  "negate": "Script kiddie is the older name for an unskilled attacker, which already has a row.",
+  "complete": "",
+  "offtype": "Competitor"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-75573ecf.4",
+  "score": 5,
+  "negate": "free downloaded tools use flaws that already have patches.",
+  "complete": "free downloaded tools use flaws that already have patches.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-75573ecf.7",
+  "score": 5,
+  "negate": "The page carries no cause or demand",
+  "complete": "Defacement alone does not mean hacktivism",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-28f3af6b.1",
+  "score": 5,
+  "negate": "Both can use denial-of-service tools, so the tool does not separate them.",
+  "complete": "",
+  "offtype": "The use of denial-of-service tools"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-28f3af6b.8",
+  "score": 5,
+  "negate": "Nothing is sold and no payment is asked for, so the profit motive is missing.",
+  "complete": "A leak by an angry current or former employee is an insider threat, not hacktivism, unless a cause is stressed.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-5d300acf.0",
+  "score": 5,
+  "negate": "Access that was stolen was never legitimately the attacker's, so the actor stays external.",
+  "complete": "",
+  "offtype": "An outsider who uses a stolen staff password"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-5d300acf.4",
+  "score": 5,
+  "negate": "warehouse supervisor gave a theft ring the alarm codes and shift times in exchange for cash.",
+  "complete": "",
+  "offtype": "Organized crime, Unskilled attacker, Shadow IT"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.3",
+  "score": 5,
+  "negate": "never received patches",
+  "complete": "Patching follows the asset list; a system that was never listed is never patched, which is the core risk of shadow IT.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-34d297c4.0",
+  "score": 5,
+  "negate": "Motive is compared separately, and vector and target describe the attack, not the actor.",
+  "complete": "",
+  "offtype": "Motive, attack vector and chosen target"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-34d297c4.2",
+  "score": 5,
+  "negate": "He has no technical training",
+  "complete": "no training and no tools mean low funding and skill",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-f924dd16.3",
+  "score": 5,
+  "negate": "attacks hitting local shops are teenagers running free tools they downloaded, with no paid help.",
+  "complete": "Unskilled attackers who run free, downloaded tools sit at the low end of resources and funding.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.2",
+  "score": 5,
+  "negate": "both crews are of similar size that each pay salaried staff",
+  "complete": "Sophistication separates actors that write their own malware from those that reuse others' tools, even when funding is similar.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-67047160.5",
+  "score": 5,
+  "negate": "Shadow IT usually comes from convenience, with no intent to harm.",
+  "complete": "",
+  "offtype": "Shadow IT is usually meant to cause harm."
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.4",
+  "score": 5,
+  "negate": "No demand has ever arrived.",
+  "complete": "",
+  "offtype": "Data exfiltration (why: Already logged: it names the act of moving the papers out, which can serve many goals, not the goal itself.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.6",
+  "score": 5,
+  "negate": "Unskilled attackers seek fun or notoriety with ready‑made tools, not hidden collection.",
+  "complete": "Unskilled attackers seek fun or notoriety with ready‑made tools, not hidden collection.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.2",
+  "score": 5,
+  "negate": "No demand of any kind has been made.",
+  "complete": "A public accusation with no demand pushes a cause, the philosophical or political beliefs motive.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-065ea13c.2",
+  "score": 5,
+  "negate": "The attack serves a military operation, not mischief.",
+  "complete": "A state attacking another state's infrastructure as part of a conflict is war.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-065ea13c.3",
+  "score": 5,
+  "negate": "During a border conflict, a few university students in one country flood the other country's tax office website for fun and post jokes about it.",
+  "complete": "War is one nation attacking another, and a few students acting for fun are not a state.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.1",
+  "score": 5,
+  "negate": "Scans and firewall rules shrink open service ports, not lures in messages.",
+  "complete": "",
+  "offtype": "Port scans and edge firewall rules; Autorun blocking and device control; Strong Wi-Fi encryption and 802.1X."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.7",
+  "score": 5,
+  "negate": "The lure exploits no software flaw; it asks a person to act.",
+  "complete": "",
+  "offtype": "Disabling USB storage, Closing unused service ports, Patching the chat client"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.3",
+  "score": 5,
+  "negate": "while mail attachments are",
+  "complete": "",
+  "offtype": "Trust chat files sent by named coworkers"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.5",
+  "score": 5,
+  "negate": "The first link came before any friendly messages; the rapport came only after it was ignored.",
+  "complete": "Chat lures must build rapport before any link",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.2",
+  "score": 5,
+  "negate": "A picture is not dangerous just because it was emailed; alerting on all of them flags normal mail.",
+  "complete": "A picture is not dangerous just because it was emailed; alerting on all of them flags normal mail.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.3",
+  "score": 5,
+  "negate": "\"The file was a spreadsheet, not a picture.\" \"The file came as a mail attachment and nothing came through chat.\" \"No text was involved; the buyer opened a spreadsheet.\", ",
+  "complete": "",
+  "offtype": "\"A script hidden inside a vector picture\" \"A link sent from a hijacked chat account\" \"A spoofed sender name on a text message\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.8",
+  "score": 5,
+  "negate": "Bluetooth settings do not touch attachments or downloads.",
+  "complete": "",
+  "offtype": "Disabling Bluetooth discovery"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.3",
+  "score": 5,
+  "negate": "nothing points to Bluetooth",
+  "complete": "",
+  "offtype": "The gadget carried a picture that hid script; The gadget used Bluetooth to get around it; The gadget opened a listening service port"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.4",
+  "score": 5,
+  "negate": "a keyboard gadget types commands and needs no autorun",
+  "complete": "",
+  "offtype": "Training tellers never to plug in drives that they find"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.1",
+  "score": 5,
+  "negate": "Removing software takes points away, so the surface shrinks.",
+  "complete": "Every installed program is one more thing that can hold a flaw, so each one adds to the surface.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.5",
+  "score": 5,
+  "negate": "The vendor released a fix three months ago, but no one installed it.",
+  "complete": "",
+  "offtype": "Unsupported systems\nRemovable device\nOpen service ports"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.5",
+  "score": 5,
+  "negate": "moving the loan app from installed desktop software to a web app removes its attack surface",
+  "complete": "",
+  "offtype": "Every PC still needs the app patched"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.9",
+  "score": 5,
+  "negate": "Drives play no part in reaching a web application.",
+  "complete": "",
+  "offtype": "The students' USB drives (why: Drives play no part in reaching a web application.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.2",
+  "score": 5,
+  "negate": "Caller ID spoofing belongs to the voice call vector.",
+  "complete": "",
+  "offtype": "Change the caller ID on calls (why: Caller ID spoofing belongs to the voice call vector.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.0",
+  "score": 5,
+  "negate": "Live jacks are the wired vector.",
+  "complete": "",
+  "offtype": "Wall jacks that let any device join; Short-range device links that accept any pairing request; Mail lures that carry fake links."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.1",
+  "score": 5,
+  "negate": "not an imitation of another one",
+  "complete": "",
+  "offtype": "A device that types commands like a keyboard (why: That is a USB keystroke injection device.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.7",
+  "score": 5,
+  "negate": "a twin must use the same security",
+  "complete": "a twin must use the same security",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.9",
+  "score": 5,
+  "negate": "The switch has no guest VLAN or other fallback configured.",
+  "complete": "",
+  "offtype": "Reach internal servers but not the internet"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e68d194.6",
+  "score": 5,
+  "negate": "The payroll company's employees did nothing against the clinics.",
+  "complete": "",
+  "offtype": "\"Shadow IT\", \"Insider threat\", \"Default credentials\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e68d194.9",
+  "score": 5,
+  "negate": "Sign-in strength does not close an account that stays open out of season.",
+  "complete": "",
+  "offtype": "Add notice terms to the contract"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.5",
+  "score": 5,
+  "negate": "Unsupported systems (why: Nothing in the record says the model is past support.)",
+  "complete": "",
+  "offtype": "Default credentials (why: Nothing in the record mentions logins; the firmware and seller are the issue.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-9587385b.6",
+  "score": 5,
+  "negate": "No payment or data request has been made",
+  "complete": "BEC is defined by a fraud request from a business mailbox",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.1",
+  "score": 5,
+  "negate": "Reach does not decide the term; the sharer's intent does.",
+  "complete": "Reach does not decide the term; the sharer's intent does.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.3",
+  "score": 5,
+  "negate": "Disinformation needs intent to mislead; these members believed the claim.",
+  "complete": "",
+  "offtype": "Business email compromise (why: BEC is a fraud request, usually for money or sensitive data, from a business mailbox; nothing here is a request.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.5",
+  "score": 5,
+  "negate": "\"whoever runs the fake accounts made the story up, so they know it is false: that is disinformation.\"",
+  "complete": "\"no unaware person is sharing yet.\"",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.8",
+  "score": 5,
+  "negate": "(why: The false claims were posted as public reviews; no email reached staff.)",
+  "complete": "",
+  "offtype": "Training staff to report phishing emails (why: The false claims were posted as public reviews; no email reached staff.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.1",
+  "score": 5,
+  "negate": "why: This addresses supplier risk, not impersonation.",
+  "complete": "",
+  "offtype": "Buy hardware from authorized resellers"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.4",
+  "score": 5,
+  "negate": "She gives no reason, no story and no deadline.",
+  "complete": "",
+  "offtype": "Business email compromise (why: BEC comes from a business mailbox; this was a phone call.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.3",
+  "score": 5,
+  "negate": "Some of these requests may come from a supplier's real, hacked mailbox.",
+  "complete": "",
+  "offtype": "- Ask the sender to resend from that address\n- Reply to the email to confirm the change\n- Accept it if the sender address is genuine"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.1",
+  "score": 5,
+  "negate": "Texting lures is smishing; a watering hole sends nothing to the victims.",
+  "complete": "",
+  "offtype": "The attacker texts each victim a link"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3508513c.3",
+  "score": 5,
+  "negate": "This concerns removable media, not mistyped addresses.",
+  "complete": "",
+  "offtype": "Plug in only labeled USB drives; Read a code aloud when IT calls; Reply to emails to confirm them"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.8",
+  "score": 5,
+  "negate": "trained never to open unexpected attachments",
+  "complete": "",
+  "offtype": "The laptop used a factory password"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.4",
+  "score": 5,
+  "negate": "Reaching the site's database through its queries is SQL injection, not code inside a laptop's browser.",
+  "complete": "",
+  "offtype": "The firmware that starts each laptop (why: Firmware runs below the OS; code inside the browser gets the browser's access, not the firmware.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5fd5cff8.8",
+  "score": 5,
+  "negate": "Booking still runs as a later, separate step.",
+  "complete": "Coming first is what every check does; the race is the gap after it.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e5f1bb9c.1",
+  "score": 5,
+  "negate": "Hash checks catch tampered downloads, not timing gaps.",
+  "complete": "",
+  "offtype": "Monitoring for remote threads"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e5f1bb9c.6",
+  "score": 5,
+  "negate": "It is the moment the attacker acts",
+  "complete": "",
+  "offtype": "It is a flaw in how long input may be"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.6",
+  "score": 5,
+  "negate": "why: Font handling is part of the OS, not the firmware below it.",
+  "complete": "",
+  "offtype": "Firmware; update the system BIOS"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.6",
+  "score": 5,
+  "negate": "injectable search box",
+  "complete": "",
+  "offtype": "Output encoding is the main fix for XSS, not for a query."
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.4",
+  "score": 5,
+  "negate": "No database query is involved.",
+  "complete": "",
+  "offtype": "SQL injection in the address handling"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.6",
+  "score": 5,
+  "negate": "\"CSP blocks every injected script\"",
+  "complete": "\"CSP limits scripts from any XSS type\"",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.7",
+  "score": 5,
+  "negate": "Database dumps, VM leftovers and crashes belong to other flaws.",
+  "complete": "",
+  "offtype": "Dumping the user table from the database (why: Pulling tables from the database is SQL injection.)\nReading another VM's leftover disk blocks (why: Leftover data passed between VMs is resource reuse.)\nCrashing the server with a long field (why: Crashing a program with overlong input is a buffer overflow.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.9",
+  "score": 5,
+  "negate": "Cookie attributes limit what a script can steal; they do not stop it running.",
+  "complete": "",
+  "offtype": "Cookie flags fix SQL injection, not XSS (why: Cookie flags have no effect on database queries.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.7",
+  "score": 5,
+  "negate": "(why: Firmware can be changed through the device maker's updates.)",
+  "complete": "",
+  "offtype": "Its flaws are defects in the chips themselves\nIt cannot be changed once the device is made\nIt runs inside the operating system"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-820fe2b5.3",
+  "score": 5,
+  "negate": "For the first model a fix exists but was never installed.",
+  "complete": "Unpatched means a fix exists but was not applied.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-820fe2b5.7",
+  "score": 5,
+  "negate": "The maker's support ended in 2024, so a flaw found this year will get no fix.",
+  "complete": "",
+  "offtype": "Misconfiguration"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-820fe2b5.9",
+  "score": 5,
+  "negate": "End of service life ends support and patches, not only the warranty.",
+  "complete": "only means the model is no longer sold.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e7fa81f3.2",
+  "score": 5,
+  "negate": "No input overran a buffer; the scenario names no coding flaw at all.",
+  "complete": "",
+  "offtype": "Firmware, Operating system (OS)-based, Buffer overflow"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-d7ef2ed9.1",
+  "score": 5,
+  "negate": "Firmware, end-of-life and legacy are hardware weaknesses, not flaws of shared hosts.",
+  "complete": "",
+  "offtype": "Firmware, end-of-life and legacy are hardware weaknesses, not flaws of shared hosts."
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-751d05b0.0",
+  "score": 5,
+  "negate": "Reading leftover data is resource reuse; nothing breaks out.",
+  "complete": "",
+  "offtype": "A new VM reads data a former VM left behind"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-01cada93.0",
+  "score": 5,
+  "negate": "Flaws in code built into a device's hardware (why: That is a firmware flaw.)",
+  "complete": "",
+  "offtype": "Flaws in code built into a device's hardware"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e399052.1",
+  "score": 5,
+  "negate": "These are misconfigurations made inside the firm, not weaknesses passed on by a supplier.",
+  "complete": "These are misconfigurations made inside the firm, not weaknesses passed on by a supplier.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.1",
+  "score": 5,
+  "negate": "These are hardware provider controls.",
+  "complete": "",
+  "offtype": "These are hardware provider controls."
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-0a880ba1.3",
+  "score": 5,
+  "negate": "used a browser flaw unknown to the browser's maker",
+  "complete": "",
+  "offtype": "The exploit was side loaded from a forum (why: Side loading is a mobile app install from outside a store; this was a browser exploit.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-33e7c006.7",
+  "score": 4,
+  "negate": "The server was offline for 20 minutes, as the request stated and staff had been told.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.3",
+  "score": 4,
+  "negate": "The work is approved, tested and scheduled.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.1",
+  "score": 4,
+  "negate": "That is closer to a policy.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.8",
+  "score": 4,
+  "negate": "Nothing in the scenario is urgent.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-e75812c9.2",
+  "score": 4,
+  "negate": "A restart would not help; the firewall would still block the unlisted address.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.4",
+  "score": 4,
+  "negate": "Only the step needed to finish the move is allowed; more space than the share needs goes past the approved scope.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.4",
+  "score": 4,
+  "negate": "if nothing is touched, nothing can break.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ad3cfe62.4",
+  "score": 4,
+  "negate": "Telling the owner afterward does not show, before approval, that the feed still works.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-49f9d06c.3",
+  "score": 4,
+  "negate": "Nothing in the scenario shows work outside an approved scope.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.8",
+  "score": 4,
+  "negate": "Badges still carry a photo, name and expiry date.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-08dbfa2e.2",
+  "score": 4,
+  "negate": "encrypted with her public key",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.1",
+  "score": 4,
+  "negate": "Algorithms are public; the key is the secret.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.2",
+  "score": 4,
+  "negate": "The records on it cannot be read without a key the practice holds.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-415b3a42.4",
+  "score": 4,
+  "negate": "Levels can be layered; none cancels another.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-415b3a42.5",
+  "score": 4,
+  "negate": "Only the tax ID column, which the app encrypts with its own key, stayed unreadable.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75d0df84.1",
+  "score": 4,
+  "negate": "Once the system is unlocked and running, the data is readable to software on it.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.3",
+  "score": 4,
+  "negate": "why: EFS works only on NTFS, so it cannot keep the copy encrypted on FAT32.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.8",
+  "score": 4,
+  "negate": "Full-disk encryption (why: The drive itself is not encrypted; most files are shown as plain.)",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.4",
+  "score": 4,
+  "negate": "A colleague says this cannot be volume encryption, since it does not span disks.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.6",
+  "score": 4,
+  "negate": "Readable access applies while it is mounted, not after.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.6",
+  "score": 4,
+  "negate": "Billing staff need the card numbers and clinicians need the diagnoses, but neither group may read the other's field.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.1",
+  "score": 4,
+  "negate": "Certificates hold long-term public keys, not session keys.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.6",
+  "score": 4,
+  "negate": "A courier route is safe from network attackers; that is its strength.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.3",
+  "score": 4,
+  "negate": "HSMs are server‑side appliances, not parts of a watch.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.2",
+  "score": 4,
+  "negate": "Neither measure scrambles the number with a key.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.9",
+  "score": 4,
+  "negate": "\"Hiding that data exists does not let a partner analyze it.\"",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.0",
+  "score": 4,
+  "negate": "Encryption hides what a message says, but the ciphertext itself shows that a message exists.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.7",
+  "score": 4,
+  "negate": "ordinary-looking web requests",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.7",
+  "score": 4,
+  "negate": "tokenizing card numbers means the company no longer has any card security compliance duties",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4aba3000.5",
+  "score": 4,
+  "negate": "No employer may hold a secret shared with the university.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.1",
+  "score": 4,
+  "negate": "It does not provide confidentiality.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.6",
+  "score": 4,
+  "negate": "records on any blockchain can never be rewritten under any circumstances.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6739a71b.1",
+  "score": 4,
+  "negate": "no single owner keeps it",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4b849629.5",
+  "score": 4,
+  "negate": "Trusted automatically by the group's managed devices",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f292beae.3",
+  "score": 4,
+  "negate": "The door readers have very little storage, yet they must refuse that badge by 9:06.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f292beae.8",
+  "score": 4,
+  "negate": "The response status is successful, so the responder answered when the answer was fetched.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.5",
+  "score": 4,
+  "negate": "The server sits in an isolated lab with no internet access",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-126fb5a6.1",
+  "score": 4,
+  "negate": "No certificate holds a private key.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-126fb5a6.4",
+  "score": 4,
+  "negate": "Nobody, since public certificates cannot be revoked",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-84899d00.7",
+  "score": 4,
+  "negate": "The root key signs every website directly",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a0b65131.2",
+  "score": 4,
+  "negate": "Company rules say only public information may ever be sent to the certificate authority.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-956c9c37.1",
+  "score": 4,
+  "negate": "The bare domain is not covered unless it is listed as well.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0efce9eb.2",
+  "score": 4,
+  "negate": "A wildcard covers subdomains of one domain only, and it would cover other hosts too.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.6",
+  "score": 4,
+  "negate": "nobody on the team meant any harm",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-765d31b4.2",
+  "score": 4,
+  "negate": "why: A quiet implant that hid for a year needs skill and patience this actor lacks.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-765d31b4.8",
+  "score": 4,
+  "negate": "Demands or messages: none",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-75573ecf.3",
+  "score": 4,
+  "negate": "someone ran a public exploit downloaded from a code sharing site, unchanged",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-75573ecf.5",
+  "score": 4,
+  "negate": "The accountant was a banned forum member, not someone with granted access to the forum's systems.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-75573ecf.6",
+  "score": 4,
+  "negate": "Shadow IT is unapproved technology adopted by staff, not an intrusion with an exploit kit.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-b0dd9537.6",
+  "score": 4,
+  "negate": "nothing in the listing ties the seller to any government.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-b0dd9537.8",
+  "score": 4,
+  "negate": "Contacts with any government: none found",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.1",
+  "score": 4,
+  "negate": "Harmful intent marks a malicious insider; shadow IT usually comes from convenience.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.2",
+  "score": 4,
+  "negate": "The audiologists are internal, but they misused no granted access to cause harm; they added an unapproved program for convenience.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.6",
+  "score": 4,
+  "negate": "They used their own accounts, not exploits.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-f924dd16.4",
+  "score": 4,
+  "negate": "A lone activist running a shared free tool usually lacks the money to buy a zero-day.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-67047160.1",
+  "score": 4,
+  "negate": "Shadow IT comes from staff seeking convenience, not from a grudge.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-be91575f.2",
+  "score": 4,
+  "negate": "Nothing became unavailable. The printer and the office kept working.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-be91575f.3",
+  "score": 4,
+  "negate": "The grocer's site stayed up throughout, and no outage was reported.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.2",
+  "score": 4,
+  "negate": "It never touched any files and asked for nothing.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.3",
+  "score": 4,
+  "negate": "The server kept running.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.5",
+  "score": 4,
+  "negate": "Nothing points to a grudge: the intruder did no harm for its own sake and took only the bid secrets.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-aacde5b1.3",
+  "score": 4,
+  "negate": "No money is requested.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-fe8ab197.4",
+  "score": 4,
+  "negate": "The adjuster has no complaint against the company.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-fe8ab197.5",
+  "score": 4,
+  "negate": "The sender is not the CEO, and the account sending it was created that morning.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.3",
+  "score": 4,
+  "negate": "The posts make no demand of any kind.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.4",
+  "score": 4,
+  "negate": "asks for no money",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7bd60b6b.3",
+  "score": 4,
+  "negate": "then hand their findings to the IT team.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-a602bca1.2",
+  "score": 4,
+  "negate": "The post asks for nothing.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-cc44e0ba.1",
+  "score": 4,
+  "negate": "Who carries it out is not what separates the two terms. Chaos for its own sake is typical of unskilled attackers.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-cc44e0ba.2",
+  "score": 4,
+  "negate": "A teenager with no link to the mall later bragged online that he did it \"for laughs\", and nothing was demanded.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-cc44e0ba.3",
+  "score": 4,
+  "negate": "the outage itself was never the aim",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-065ea13c.1",
+  "score": 4,
+  "negate": "Card numbers are a typical target of money-driven attacks, not of war.  Online game servers draw attackers seeking chaos. They are not critical infrastructure.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.5",
+  "score": 4,
+  "negate": "Mail gateway: 0 lures delivered to staff inboxes",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.2",
+  "score": 4,
+  "negate": "Bluetooth flaws are a real risk, but they are not one of the top three the study names.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.8",
+  "score": 4,
+  "negate": "No one called; the lure was a written message.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.9",
+  "score": 4,
+  "negate": "only about 1 in 200 staff clicks a test lure",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-1c5ae044.8",
+  "score": 4,
+  "negate": "Email (why: The lure came as a text, not through a mailbox.)",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.4",
+  "score": 4,
+  "negate": "After a few friendly days, the recruiter sends a 'job brief' file to open.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.3",
+  "score": 4,
+  "negate": "A macro runs inside an office document, and the user opened a picture in a browser.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.5",
+  "score": 4,
+  "negate": "user said a 'PDF' did nothing when opened.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ca2f801f.3",
+  "score": 4,
+  "negate": "War dialing is an attacker dialing out across number ranges to find systems that answer; here calls come in.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.6",
+  "score": 4,
+  "negate": "after the vendor of the PDF reader shipped version 11.4",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.8",
+  "score": 4,
+  "negate": "vulnerable software is a desktop problem only, since the servers sit in a locked data center.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.9",
+  "score": 4,
+  "negate": "The admin password had been changed at install.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.4",
+  "score": 4,
+  "negate": "The flaw is in the web application, not in a plugin on the tablets.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.8",
+  "score": 4,
+  "negate": "An architect at a toy retailer writes down the traits of a flawed stock-count app that is installed on every store tablet.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.9",
+  "score": 4,
+  "negate": "runs an operating system past its support period",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.2",
+  "score": 4,
+  "negate": "Wireless (why: The laptop used a cable in the wall jack, not radio.)",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.5",
+  "score": 4,
+  "negate": "Nothing in the log says the router is past support; the entry that worked is a factory pair.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.9",
+  "score": 4,
+  "negate": "fixed by the latest firmware update",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-de32c64f.2",
+  "score": 4,
+  "negate": "created at 3 a.m. by the technician account of the IT company that manages the clinic's systems. That company later says attackers broke into its remote management platform.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-de32c64f.5",
+  "score": 4,
+  "negate": "the other watches and patches the chain's servers from its own office",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-de32c64f.6",
+  "score": 4,
+  "negate": "Technician session monitoring: on",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.1",
+  "score": 4,
+  "negate": "why: A deceptive call is vishing, not supplier tampering.\nwhy: Nothing ties supplier tampering to updates; the part is weakened before it arrives.\nwhy: Tapping a text link is smishing, not supplier tampering.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.3",
+  "score": 4,
+  "negate": "A seller's own statement is not evidence; a counterfeiter can make the same claim.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.8",
+  "score": 4,
+  "negate": "The case is about hardware, so the software provider weakness does not fit.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ae80dcbc.0",
+  "score": 4,
+  "negate": "Infecting a site a group visits is a watering hole, not a voice lure.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.5",
+  "score": 4,
+  "negate": "claiming no identity and telling no story",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.6",
+  "score": 4,
+  "negate": "He makes no threat",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.7",
+  "score": 4,
+  "negate": "the visits are already confirmed, and the gap is inside the building.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.9",
+  "score": 4,
+  "negate": "only the door system story is the pretext.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.2",
+  "score": 4,
+  "negate": "Smishing uses SMS text; this request came by email.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.5",
+  "score": 4,
+  "negate": "No money is requested.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.8",
+  "score": 4,
+  "negate": "fraud request arrived from a lookalike of a supplier's domain, with one letter changed.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.6",
+  "score": 4,
+  "negate": "No one entered a building; the calls only collected details.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.9",
+  "score": 4,
+  "negate": "pretexting only happens on the phone",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.2",
+  "score": 4,
+  "negate": "The site was the café's real one, not a misspelled copy.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.3",
+  "score": 4,
+  "negate": "Researchers visiting a shipping industry news site see nothing wrong.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.7",
+  "score": 4,
+  "negate": "Both visited the real website of their professional society.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.2",
+  "score": 4,
+  "negate": "Nobody typed or misspelled an address; drivers scanned a code.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.3",
+  "score": 4,
+  "negate": "In this case the real brand's own systems are not touched.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.5",
+  "score": 4,
+  "negate": "The parcel company's own systems were never breached",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.2",
+  "score": 4,
+  "negate": "She was on the real weather site, not a misspelled copy.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.7",
+  "score": 4,
+  "negate": "No lure was sent; the user was reading a news article.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.6",
+  "score": 4,
+  "negate": "\"does not count as a flaw in the software itself\"",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.5",
+  "score": 4,
+  "negate": "Nothing points to oversized input; another program put code into the helper while it ran.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.6",
+  "score": 4,
+  "negate": "attacker with no account and no code on any company system",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-a57c6062.3",
+  "score": 4,
+  "negate": "Nothing here is input too long for its memory area.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-a57c6062.8",
+  "score": 4,
+  "negate": "the claims service misbehaved only when two adjusters saved the same claim within a few milliseconds.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e5f1bb9c.5",
+  "score": 4,
+  "negate": "The attacker changes the target between check and use; the privileged program then writes to it with its own privileges.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e5f1bb9c.7",
+  "score": 4,
+  "negate": "Her file swap lands 40 ms after the script's permission check and 2 ms after the script's write.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.5",
+  "score": 4,
+  "negate": "8.2 carries the vendor's valid signature.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.2",
+  "score": 4,
+  "negate": "How updates arrive is not the reason.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.3",
+  "score": 4,
+  "negate": "Support terms are not the reason.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.5",
+  "score": 4,
+  "negate": "\"only a user already logged in can use it\"",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.7",
+  "score": 4,
+  "negate": "No fix has been issued for app03",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.2",
+  "score": 4,
+  "negate": "No script ran in a browser; the login query itself was changed.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.1",
+  "score": 4,
+  "negate": "SQL injection runs in the server's database instead.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.3",
+  "score": 4,
+  "negate": "A link whose address holds a script makes the browser of whoever opens it run the script.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.8",
+  "score": 4,
+  "negate": "The bank's pages served only their normal content during the attack.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.2",
+  "score": 4,
+  "negate": "one in the ticketing app the museum's developers maintain",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.4",
+  "score": 4,
+  "negate": "The unit maker has released a fixed version.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.9",
+  "score": 4,
+  "negate": "The firm bought its servers through the maker's authorized resellers.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-820fe2b5.5",
+  "score": 4,
+  "negate": "One vendor uses the term for the end of sales, the other for the end of support.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-751d05b0.4",
+  "score": 4,
+  "negate": "After installing every hypervisor patch, an infrastructure manager at a casino group reports that a VM escape is no longer possible on its hosts.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.2",
+  "score": 4,
+  "negate": "Hardware provider (why: No device or part was counterfeit or tampered with.)",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.4",
+  "score": 4,
+  "negate": "the plugin's maker fixed in a release last week",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-7e2a523e.3",
+  "score": 4,
+  "negate": "Encryption protects stored data; it does not stop installs.",
+  "complete": "",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Impact notes, test results, sign-off and a scheduled quiet time are the formal steps a change passes before production.",
+  "offtype": "A contained security incident\nA recovery drill after a site loss\nA scan of the network for unpatched devices"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.7",
+  "score": 2,
+  "negate": "",
+  "complete": "A business process for changes is clear and repeatable, so every team takes each change through the same steps.",
+  "offtype": "A log of every login to production; One shared chat channel for change requests; A copy of every file version"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-33e7c006.4",
+  "score": 2,
+  "negate": "",
+  "complete": "Every emergency change is reviewed afterward, whether or not it causes trouble.",
+  "offtype": "It is closed as an incident, outside change control."
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-73536b57.6",
+  "score": 2,
+  "negate": "",
+  "complete": "Ownership does not move to whoever is doing the work when problems arise.",
+  "offtype": "The director's team takes over the migration\nOwnership moves to IT until the work is done"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.9",
+  "score": 2,
+  "negate": "",
+  "complete": "it erases no logs",
+  "offtype": "The server's payment logs were erased."
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.4",
+  "score": 2,
+  "negate": "",
+  "complete": "The scenario describes no work beyond the approved setting change.",
+  "offtype": "Legacy applications"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.8",
+  "score": 2,
+  "negate": "",
+  "complete": "Programs people have open need an application restart; background engines, daemons and agents need a service restart.",
+  "offtype": "A new setting for the database engine on the server"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.0",
+  "score": 2,
+  "negate": "",
+  "complete": "Legacy applications are older programs, often unsupported and poorly documented, that break easily.",
+  "offtype": "A program that relies on another system to work (why: Relying on another system describes a dependency, not age or lack of support.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Scheduled restarts add change to a fragile system and address none of its legacy risks.",
+  "offtype": "A lower change risk rating"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.7",
+  "score": 2,
+  "negate": "",
+  "complete": "its age does not change the map",
+  "offtype": "Attackers learn how leavers are handled; The network map goes out of date"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-1ff9c96c.4",
+  "score": 2,
+  "negate": "",
+  "complete": "Diagrams show layout; they hold no settings files.",
+  "offtype": "Backout plan, Updating diagrams, Test results"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.2",
+  "score": 2,
+  "negate": "",
+  "complete": "One shared key gives no person an identity of their own and needs no rules for issuing or cancelling certificates.",
+  "offtype": "Key escrow (why: Escrow keeps a recovery copy of a decryption key. Nothing she plans stores key copies.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-08dbfa2e.8",
+  "score": 2,
+  "negate": "",
+  "complete": "Length is not the issue; a private key of any length must not be shared.",
+  "offtype": "Certificates should never be made public (why: Certificates hold public keys and are meant to be shared.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.9",
+  "score": 2,
+  "negate": "",
+  "complete": "Encryption keeps the archive unreadable to anyone without the key.",
+  "offtype": "It produces a fixed-length digest (why: That is hashing, which cannot give back the original values.), It proves who wrote the data (why: Proof of origin comes from digital signatures, not from encryption itself.), It hides that data exists (why: Hiding that data exists is steganography; encrypted data is visibly there.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75d0df84.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Whole‑drive encryption also covers swap and temporary files, where the pieces were found.",
+  "offtype": "Encrypting traffic to the HR portal"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-959d0133.2",
+  "score": 2,
+  "negate": "",
+  "complete": "A PKI issues certificates and encrypts no stored files.",
+  "offtype": "Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.4",
+  "score": 2,
+  "negate": "",
+  "complete": "File-level encryption cannot protect file names and other metadata, which can reveal information.",
+  "offtype": "Contents become readable over the network; Only one user can ever be given access; Encrypted files cannot be moved"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.0",
+  "score": 2,
+  "negate": "",
+  "complete": "encrypts only the sensitive parts of a database",
+  "offtype": "Encrypting a whole database and its backups (why: That is database encryption.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-1cd176a8.0",
+  "score": 2,
+  "negate": "",
+  "complete": "An encryption algorithm, or cipher, is the public mathematical procedure; the key controls it.",
+  "offtype": "\"The secret value that controls the encryption\", \"The size of the key measured in bits\", \"A recovery copy of a key held by a third party\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-9c84aaa9.5",
+  "score": 2,
+  "negate": "",
+  "complete": "Keys that never leave tamper‑resistant hardware point to an HSM.",
+  "offtype": "One laptop's disk key must be sealed at boot (why: Sealing one device's key to its boot state points to a TPM.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.9",
+  "score": 2,
+  "negate": "",
+  "complete": "masking only changes what is shown.",
+  "offtype": "Swapping the number for a vault token; Hiding the number inside a photo; Encrypting the column with a key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Blocks are hash-linked, not encrypted; encryption would not make later blocks fail. | Salting is for password hashing and has nothing to do with block links. | Nodes share the data openly; that is how they validate it.",
+  "offtype": "Each block is encrypted with one shared key. | Each transaction is salted before storage. | Each node hides the data from the others."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4b849629.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Once the internal root is in the trust store, every certificate that chains to it is trusted.",
+  "offtype": "Laptops can now issue and sign certificates themselves"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79529e36.0",
+  "score": 2,
+  "negate": "",
+  "complete": "Each session used its own throwaway keys, so the long-term key never protected any session key.",
+  "offtype": "Key escrow (why: Escrow keeps key copies so data can be recovered, the opposite aim.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4487277e.7",
+  "score": 2,
+  "negate": "",
+  "complete": "An RA never signs certificates.",
+  "offtype": "The RA may sign a forged certificate itself"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.9",
+  "score": 2,
+  "negate": "",
+  "complete": "Company data in unapproved tools is outside backups, monitoring and access reviews.",
+  "offtype": "Deliberate sabotage by the staff (why: Deliberate sabotage is a malicious insider; staff who pick unapproved tools usually mean no harm.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.2",
+  "score": 2,
+  "negate": "",
+  "complete": "Shadow IT counts as a threat actor, so it belongs in the list.",
+  "offtype": "Remove it, since it is not a threat actor (why: Shadow IT counts as a threat actor, so it belongs in the list.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-33ce6508.4",
+  "score": 2,
+  "negate": "",
+  "complete": "No nation is attacking another nation. ; An outage used to serve another goal, here payment, is service disruption.",
+  "offtype": "War (why: No nation is attacking another nation.) ; Espionage (why: A loud outage is the opposite of hidden spying.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-aacde5b1.1",
+  "score": 2,
+  "negate": "",
+  "complete": "why: A second layer of encryption adds no new threat.",
+  "offtype": "Encrypting data twice with two different keys"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.8",
+  "score": 2,
+  "negate": "",
+  "complete": "Message-based threat vectors include email, SMS and instant messaging.",
+  "offtype": "Voice calls are their own vector (vishing), not a message-based channel."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-1c5ae044.2",
+  "score": 2,
+  "negate": "",
+  "complete": "Phone carriers shorten every link in a text",
+  "offtype": "Phone numbers prove who sent the text"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Chat weaknesses are trust and filtering gaps, not listening ports.",
+  "offtype": "Chat apps open a listening port on laptops"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Any macro document is a virus by definition",
+  "offtype": "Macro documents belong to the removable device vector (why: Mailed macro documents are file-based, not removable media.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Vulnerability scanning finds installed programs with known flaws.",
+  "offtype": "Disable autorun on each PC (why: Autorun settings deal with removable media, not flaws in installed programs.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.1",
+  "score": 2,
+  "negate": "",
+  "complete": "Agentless software installs nothing on the device.",
+  "offtype": "Software kept on removable drives"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.0",
+  "score": 2,
+  "negate": "",
+  "complete": "no longer get regular security patches",
+  "offtype": "Programs installed on each user's device"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.9",
+  "score": 2,
+  "negate": "",
+  "complete": "Bluetooth is the third unsecure network type, beside wireless and wired.",
+  "offtype": "Voice call (why: Voice calls are their own vector, not a network type.), Instant messaging (why: Instant messaging is a message-based vector, not a network type.), Removable device (why: Removable media is its own vector, not a network type.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.5",
+  "score": 2,
+  "negate": "",
+  "complete": "An attacker only needs to be within radio range, which can be outside the building.",
+  "offtype": "Wired jacks can be reached from the street"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.9",
+  "score": 2,
+  "negate": "",
+  "complete": "its danger is the back door it opens",
+  "offtype": "It sends unwanted texts to staff phones; It makes nearby Bluetooth devices visible"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.8",
+  "score": 2,
+  "negate": "",
+  "complete": "They are current models; replacing them is not needed to remove a factory login.",
+  "offtype": "Move the cameras to their own segment"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.6",
+  "score": 2,
+  "negate": "",
+  "complete": "Lookalike domains are unrelated to a vendor account signing in.",
+  "offtype": "Change factory passwords on the coolers (why: Nothing here says a factory password was used; the vendor's own account signed in.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.9",
+  "score": 2,
+  "negate": "",
+  "complete": "Supplier risk applies to software only",
+  "offtype": "Supplier risk applies to software only"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-9587385b.0",
+  "score": 2,
+  "negate": "",
+  "complete": "Fake messages, usually email, posing as trusted (why: Phishing uses fraudulent messages, usually email, that pretend to come from a trusted source.)",
+  "offtype": "Factory logins left in place on routers (why: An unchanged factory login is the default credentials vector.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.0",
+  "score": 2,
+  "negate": "",
+  "complete": "Deceptive calls are vishing.",
+  "offtype": "Calls that spoof a bank to get card codes, Lures sent by text message to many phones, False claims spread through fake accounts"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.6",
+  "score": 2,
+  "negate": "",
+  "complete": "Phishing tests do not send staff to sites; the risk is their normal browsing.",
+  "offtype": "Watering holes need staff passwords (why: The planted code targets visitors' devices; it does not need their passwords.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.1",
+  "score": 2,
+  "negate": "",
+  "complete": "why: A misspelled address is the deciding clue for typosquatting.",
+  "offtype": "The misspelled web address (why: A misspelled address is the deciding clue for typosquatting.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.1",
+  "score": 2,
+  "negate": "",
+  "complete": "Secure coding, input validation, code review and patching are the standard fixes for flaws in software.",
+  "offtype": "Segmentation and compensating controls (why: These limit who can reach an old device that cannot be fixed; they are the usual pairing with legacy hardware.)\nVendor assessments and component inventories (why: Assessing vendors and listing the components in each product are supply chain controls.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Memory injection places code into another running process.",
+  "offtype": "Both describe a timing gap between two steps"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.1",
+  "score": 2,
+  "negate": "",
+  "complete": "OS flaws are mitigated by patching quickly after testing, hardening, and removing features that are not needed.",
+  "offtype": "Vendor assessments and component lists\nParameterized queries and output encoding"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.7",
+  "score": 2,
+  "negate": "",
+  "complete": "Output encoding answers cross-site scripting.",
+  "offtype": "A content security policy header"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.5",
+  "score": 2,
+  "negate": "",
+  "complete": "Hardware vulnerabilities are firmware, end-of-life and legacy.",
+  "offtype": "A milk tracking app that crashes on long input; A cloud storage bucket left open to the public; A phone unlocked to remove its OS limits"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Signature updates teach antivirus what to detect; they do not change a network card's firmware.",
+  "offtype": "- The antivirus vendor's signature updates (why: Signature updates teach antivirus what to detect; they do not change a network card's firmware.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-37a7857a.1",
+  "score": 2,
+  "negate": "",
+  "complete": "A breached service is service provider risk.",
+  "offtype": "A breached payroll processor exposing client data"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.3",
+  "score": 2,
+  "negate": "",
+  "complete": "Encryption protects stored data but leaves the demo account and example shares in place.",
+  "offtype": "Encrypt the appliance's disks (why: Encryption protects stored data but leaves the demo account and example shares in place.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Dependency and legacy checks for each change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A quarterly audit of server settings; Version control for server settings; A backup of each server before every edit"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- Version control (why: Version control keeps earlier copies, but it names no accountable person and sets no schedule.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Incident response team; Audit committee; Security operations center"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Service restart (why: A service restart is a technical side effect of the change, not a step that governs it.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-18150c04.8",
+  "score": 1,
+  "negate": "",
+  "complete": "No impact analysis, no test results and no approval means the change skipped the change management process.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-33e7c006.5",
+  "score": 1,
+  "negate": "",
+  "complete": "A board can approve, reject, defer, or approve with conditions such as a second check.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-33e7c006.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Test results (why: The quality lead produced the test results. The panel only reads them.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-73536b57.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Perform the installation work"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d1b328e1.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Naming the one person accountable"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Confirming the change works in a test lab; Signing off the change before it is made; Naming who answers for the change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Who answers for it, and who must be told?"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The owner accountable for the terminals; The groups to tell about the patch; The lab results for the patch"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Test results"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Test results\""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The owner of the courier systems"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Maintenance window"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-abc0c1a4.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The board decision on the request; Lab results from a trial run; The steps to undo the change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A forecast of what the change could break\nSign-off from the change review board\nA list of groups the change will affect"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.4",
+  "score": 1,
+  "negate": "",
+  "complete": "Testing proves something only when the change is applied exactly as planned.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The backout plan was never tested"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-d3624c41.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The board has signed the request\nAn owner has been named\nUsers were warned about the outage"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "An assessment of what a change could break"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.1",
+  "score": 1,
+  "negate": "",
+  "complete": "A backout plan is always required",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.6",
+  "score": 1,
+  "negate": "",
+  "complete": "A backout plan is always required; it may need another way back, such as spare readers on the old firmware.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.7",
+  "score": 1,
+  "negate": "",
+  "complete": "A way back never replaces approval.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-f9c862ac.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A list of departments to notify"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-8e31ede5.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A copy of a system saved before a change\nA rejection of one request by the board\nA hold while a change is tried in a lab"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-8e31ede5.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Backout plan (why: Nothing here describes how to undo an update; it sets the time for updates.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-8e31ede5.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Pre-approval is for routine low-risk changes.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-8e31ede5.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Kept for undoing changes that fail (why: A window is for making planned changes; undoing a failed one is the backout plan.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A scheduled quiet time for changes; A documented way to undo one change; A list of everyone a change affects"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A backout procedure (why: A backout procedure undoes a failed change. These steps describe how to do a routine task.)\nAn impact analysis (why: Nothing is being assessed for risk; the steps say how to do the task.)\nA maintenance window schedule (why: A window is a time for changes. The steps describe how the task is done.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-388470f9.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Why the company values strong passwords\nOptional tips staff may ignore\nThe date of one planned rotation"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The sign-off a change needs before work (why: Sign-off is the approval process, a business step.)\nThe people who must be told about it (why: The people a change affects are its stakeholders, a business step.)\nThe written steps of a routine task (why: Written steps for a routine task are a standard operating procedure.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Collecting sign-off from stakeholders"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Legacy applications"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.8",
+  "score": 1,
+  "negate": "",
+  "complete": "The plan says no legacy apps are affected.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ba3703a5.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The CIO is accountable for it"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-e75812c9.0",
+  "score": 1,
+  "negate": "",
+  "complete": "An allow list permits only what is on it and denies everything else.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-e75812c9.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The database will need a restart"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Scheduling the work for a quiet business period"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Backout plan, Maintenance window, Downtime"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Staying inside the approved scope protects against untested side effects: only the analyzed, tested and approved work is done.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-32194154.8",
+  "score": 1,
+  "negate": "",
+  "complete": "Only rule 2 is about change work. Rule 1 covers everyday use of work email.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The record of who approved a change and when (why: That is part of the approval process, not a period of unavailability.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Limiting the work to the approved scope"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.4",
+  "score": 1,
+  "negate": "",
+  "complete": "The scenario does not describe other systems that must change; it describes keeping one store available.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Take a full backup of the servers before starting; Announce the work to riders a week ahead"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-14ab29d1.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Maintenance window, Backout plan, Service restart"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Rebooting every device on a network segment; Returning a system to its state before a change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Reboot every client computer; Force the clients to resync their clocks"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Loading a certificate does not change what anyone may access.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-c5ebe818.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Users must close and reopen their mail program\nA firewall rule blocked the mail daemon"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Stopping and starting a background daemon (why: That is a service restart, which concerns background processes, not programs users have open.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Legacy applications, Downtime"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Back up the program's settings first"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.5",
+  "score": 1,
+  "negate": "",
+  "complete": "\"No lecture runs at 3 a.m., but a forced close loses the unsaved forms staff left open.\"; \"Without a deadline some computers may not restart this week, so the update is not applied in time.\"",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-b51cf78e.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Confirming the program opens without errors"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.1",
+  "score": 1,
+  "negate": "",
+  "complete": "Legacy applications are often fragile and unsupported, so a nearby change can break them and no vendor will help.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A full disk image of the PC; A quiet shift booked for the work; A list of the PC's installed patches"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Record the new disks in the asset list"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.8",
+  "score": 1,
+  "negate": "",
+  "complete": "Changes that touch a legacy application even indirectly are treated as higher risk.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-734d6e30.9",
+  "score": 1,
+  "negate": "",
+  "complete": "It is unsupported, so its vendor must sign off",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ad3cfe62.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Old components their vendor no longer supports\nLimits that keep work inside the approved scope\nTimes when a component cannot be used"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ad3cfe62.1",
+  "score": 1,
+  "negate": "",
+  "complete": "Dependencies are mapped as part of impact analysis, before approval, so the plan covers every affected system.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-ad3cfe62.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Replace the three systems in the same change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-49f9d06c.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Keeping every change inside its approved scope\nTracking when a service is out of use\nListing old programs that lack vendor support"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-49f9d06c.1",
+  "score": 1,
+  "negate": "",
+  "complete": "so records never fall behind",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-49f9d06c.7",
+  "score": 1,
+  "negate": "",
+  "complete": "A backout runs only when a change fails",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Rewriting the step‑by‑step instructions staff follow; Listing the people a change will affect; Writing down how to undo a change that fails"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Raising the password length for staff accounts; Rewording the help desk's reset instructions; Renewing a web server certificate"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It is signed off by the network owner; It shows every device's serial number; It is printed and kept in the server room"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-a44608df.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A list of installed software releases; The help desk's restore runbook; The log of approved changes"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Revising network drawings so they show the new layout"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The system fails to restart"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Restricted activities (why: No one did work outside an approved change.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A revised drawing of the paging network"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Procedures are revised when a change alters how people do their work; changes that leave the work the same need no new instructions.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-827980ed.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Update the network map for the new scanners (why: A map does not teach staff the new sign‑in.)"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-1ff9c96c.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Planning how to undo a failed change"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-1ff9c96c.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Updating diagrams"
+ },
+ {
+  "sec": "1-3",
+  "id": "i1-3-1ff9c96c.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Version control stores the revisions people commit; it does not copy everything on the server the way a backup does.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps a recovery copy of keys and gives partners nothing to check.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Symmetric encryption; Hardware security module; Key management system"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a61cad69.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificate of destruction (why: A certificate of destruction proves media was sanitized or destroyed at disposal. It plays no part in issuing or revoking certificates.)\nToken vault for card numbers (why: A token vault keeps originals behind substitute values for tokenization. It does not issue or revoke certificates.)\nSalt values for password hashes (why: Salting adds a random value before hashing passwords. It is not part of a PKI.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0208d295.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"The full set of rules and systems for certificates (why: That is a PKI, which makes public keys trustworthy.)\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0208d295.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Prove the dentist's certificate is not revoked"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-08dbfa2e.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A recovery copy kept by a trusted holder; The system of roles that issues certificates"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hiding part of a card number on screen"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.2",
+  "score": 1,
+  "negate": "",
+  "complete": "it is the stored key copy that opens the files.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificate revocation list\nKey stretching\nA longer key pair for her new certificate"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Escrow is for encryption keys.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Data masking, Certificate revocation list, Key stretching"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f2d42bd.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Longer keys for each escrowed copy (why: Key length resists guessing. It does nothing to control who releases a key from escrow.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e6e8fe7f.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Producing a fixed-length digest that cannot be reversed\nHiding a message inside an ordinary picture\nReplacing a value with an unrelated stand-in"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-415b3a42.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "How long the encryption key is"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-415b3a42.1",
+  "score": 1,
+  "negate": "",
+  "complete": "keep protecting on a running system",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75d0df84.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Keeping a spare copy of a decryption key (why: That is key escrow, a recovery measure, not a way of encrypting a drive.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75d0df84.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A hardware security module"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75d0df84.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Record encryption (why: Record encryption covers database fields, which this output does not mention.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-959d0133.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting every sector of the boot drive (why: That is full‑disk encryption.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-959d0133.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Encryption at this level does not travel with a copied file.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-959d0133.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Partitions can hold data only.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting every sector of a drive"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-c5a77381.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A hash of the user's password"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting a whole database as it is stored, Encrypting individual files a user selects, Encrypting selected fields in a table"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "An encrypted folder of HR files (why: Encrypting a folder of files is file encryption.)\nA database encrypted by its server (why: That is database encryption.)\nAn encrypted web session (why: That is encryption in transit.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps a key copy and encrypts nothing.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow keeps a recovery copy of a key; it does not encrypt the drive."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The network switch (why: A switch has nothing to do with stored data.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6b4f11cb.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "One fare column in the ticket sales database (why: One column calls for record encryption.)\nA single route planner's spreadsheet (why: One file calls for file encryption.)\nFare data sent from buses to the main office (why: Data in transit needs transport encryption.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting only chosen columns of a database table; Encrypting a single file a user marks; Encrypting a logical volume of a server"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Nothing, since it already covers connections (why: Transparent database encryption does not encrypt communication channels.), Encrypting each table on its own (why: More encryption at rest does nothing for data in transit.), A longer database encryption key (why: Key length at rest does not protect queries crossing the internet.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The backups were left out of the encryption (why: Backups are not what the DBA queried.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The passwords of the database users"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79e80afb.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Capture of traffic to client apps (why: Connections need TLS; this protects data at rest.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Database encryption covers the whole database, its files and backups; here only individual values are encrypted.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Ciphertext in a column cannot easily be searched, sorted or indexed",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-b7ab40d7.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Backups are no longer encrypted; Every query returns the whole table as ciphertext; Network traffic loses its protection."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting a database's files and backups\nEncrypting everything on a drive at rest\nKeeping a recovery copy of a decryption key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps recovery copies of keys and encrypts nothing.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "None, since a VPN only checks identity"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypt the server's disk instead (why: Disk encryption does nothing for traffic in transit.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "FTP (why: FTP is for file transfer and also sends credentials unencrypted.), HTTP (why: Plain HTTP is unencrypted as well.), AES on the switch disks (why: Encrypting stored data does not protect the session on the network.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Database encryption, Full-disk encryption, Record encryption"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hashing of stored passwords (why: Hashing protects stored passwords; the capture shows one crossing the network in plain text.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bc32a6d5.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps recovery copies of keys.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f0f88c9f.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Full‑disk encryption"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f0f88c9f.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "RSA output cannot be decrypted"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f0f88c9f.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "AES (why: AES is the standard symmetric cipher.), RC4 (why: RC4 is an outdated symmetric stream cipher.), SHA‑256 (why: SHA‑256 is a hash function, not encryption.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Each user needs a public and private key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The need for a key pair (why: Key pairs belong to asymmetric encryption.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The store's private key (why: The server's long-term key authenticates the handshake; it is not used for the bulk data.), Hashing with SHA-256 (why: Hashing is one-way and could not be read by the other side.), A key held in escrow (why: Escrow is for recovery, not session traffic.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hash the whole archive instead (why: A hash cannot be decrypted, so the archive would be lost.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ebd23241.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Asymmetric encryption (why: Asymmetric encryption would use a public key to encrypt and a different private key to decrypt.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encrypting the laptop's disk (why: Disk encryption does nothing for the exchange on the network.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75941be9.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps a recovery copy; this is delivery of a working key.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-1cd176a8.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "SHA-256 (why: SHA-256 is a hash; recordings could never be decrypted.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-17771215.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "AES with a 192‑bit key (why: AES is symmetric and cannot make public key signatures that receivers verify.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-17771215.6",
+  "score": 1,
+  "negate": "",
+  "complete": "AES-256 is weaker than RSA-2048",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-9c84aaa9.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Software that scans systems for weak ciphers; Rules that decide who may read a document; Protocols that carry encrypted web traffic."
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-9c84aaa9.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Each laptop has its own TPM",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-9c84aaa9.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Line 3 (why: Line 3 is a central service for key rules and rotation: a key management system, not hardware.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A clustered appliance serving many servers (why: That is a hardware security module.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Encrypt traffic between two offices\", \"Issue certificates to every employee and server\", \"Hold keys for a whole server farm\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hardware security module (why: An HSM is shared enterprise hardware, not a chip inside each kiosk.), Key escrow (why: Escrow keeps a recovery copy; it does not check the boot.), Public key infrastructure (why: A PKI issues certificates and does not release disk keys.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "KMS (why: A KMS manages key lifecycles centrally; it does not measure a laptop's boot.), HSM (why: An HSM is a shared appliance, not part of each laptop.), Key escrow (why: Escrow holds recovery copies of keys and measures nothing.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The TPM encrypts all of the network traffic; The TPM is a removable smart card in a slot; The TPM signs every boot loader before use"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-2c8a9b3f.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Firmware TPMs only store passwords",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A recovery copy of keys held by a trusted party (why: That is key escrow.) and The roles and rules that govern certificates (why: That is a PKI.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It is a central service with no hardware (why: An HSM is physical hardware.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Escrow keeps a copy of a key, the opposite of keeping it inside hardware.) / PKI (why: A PKI manages certificates; it is not the hardware that holds keys.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- TPM (why: A TPM is a chip built into a computer to protect that computer's own keys, not an added card serving several applications.)\n- Key escrow (why: Escrow keeps an extra copy of a key for recovery; it is not hardware that uses keys and returns results.)\n- Partition encryption (why: Partition encryption protects one section of a disk; it is not a device that applications send key requests to.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A TPM in one build server\nA KMS with no hardware\nKey escrow of the signing key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "KMS (why: A KMS manages key lifecycles; it does not take over handshake processing.)\nKey escrow (why: Escrow stores recovery copies of keys and does no cryptographic work.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A copy of the private key to sign locally"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ca308a3c.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Rotating keys on a schedule\", \"Encrypted traffic to the device\", \"A trusted platform module in each server\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bcc5302a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A chip that protects one computer's keys (why: That is a TPM.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bcc5302a.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Measuring each step of a laptop's startup (why: Boot measurement is a TPM function.)\nConcealing messages inside ordinary pictures (why: That is steganography.)\nVouching for identities with signed certificates (why: Binding keys to identities in certificates is a PKI's job.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bcc5302a.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Measured boot of each server"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-bcc5302a.8",
+  "score": 1,
+  "negate": "",
+  "complete": "never by copying the key out",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A clustered appliance shared by many servers"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificates for a whole web farm; Traffic between two offices; Backup tapes in an offsite vault"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hardware security module (why: An HSM is a separate appliance or card, not a part inside a phone.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.6",
+  "score": 1,
+  "negate": "",
+  "complete": "The OS never holds fingerprint pictures",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-75cb4b03.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A stolen backup tape being read; Traffic captured on store Wi‑Fi; A server's signing key being stolen"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encryption (why: Encryption scrambles data so only key holders can read it. The three techniques named hide, substitute or partly show data instead.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Scrambling data so only key holders read it"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encryption, Hashing, Digital signing"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a5317701.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- The number is encrypted, and a key shows four digits (why: Encryption makes the whole value unreadable without a key. Four plainly shown digits are a masked display.)\n- The number is hashed, so it can never be shown (why: A hash replaces the whole value with a digest. The screen still shows four real digits.)\n- The number is signed, so it cannot be changed (why: A signature proves origin and integrity of data. It does not hide any digits.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It needs a token vault to recover the data"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Tokenization (why: Tokenization swaps a value for a substitute in a business system. It does not hide data inside audio.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Tokenization (why: Tokenization replaces values with substitutes in a business system. It does not hide content in video frames.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The file holds a substitute value from a vault (why: A vault substitute is tokenization, not data hidden inside other data.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.8",
+  "score": 1,
+  "negate": "",
+  "complete": "An encrypted file would not open as a normal picture, and the recovered archive was not encrypted.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-7f91bf9e.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It swaps data for a vault-held token (why: That describes tokenization, a different obfuscation technique.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Data masking (why: Masking hides part of the real value on display. It does not swap in an unrelated substitute.), Record encryption (why: An encrypted field is derived from the value with a key, so a key can reverse it.), Steganography (why: Steganography hides data inside other data. It does not swap a value for a substitute.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.1",
+  "score": 1,
+  "negate": "",
+  "complete": "In vault‑based tokenization the token vault is the only place the original lives, so it becomes the prime target and needs the strongest protection.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Tokens leave the outside lab with nothing to steal or decrypt, while the vault lets the company trace a sample back when it must.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The refund service decrypted it with its key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-27320b93.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It hides the data inside an image (why: Hiding data inside a cover is steganography.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Tokenization\", \"Record encryption\", \"Steganography\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Stored data stays the same while query results are masked\nValues are swapped for tokens held in a vault\nData is hidden inside an image or audio file"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.3",
+  "score": 1,
+  "negate": "",
+  "complete": "cannot be traced back to the originals",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Transport encryption (why: Encrypting the link protects data in transit. It does not change what the demo screen shows.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-95a8f79d.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A vault token for each address"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f84eadd.2",
+  "score": 1,
+  "negate": "",
+  "complete": "\"A single changed bit gives a different digest, so a match with the stored digest shows the record is unchanged.\"",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f84eadd.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Publish the size of each file (why: Two different files can have the same size.)\nPublish each file encoded in Base64 (why: Encoding only changes the format; anyone can decode and re‑encode a file.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6f84eadd.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The digest can be decrypted with a key"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hashing (why: A hash alone maps equal passwords to equal digests; it adds nothing random.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Full-disk encryption (why: Disk encryption protects a powered-off disk. Hashes copied from the running database would still match the tables.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Symmetric encryption (why: Encrypted passwords could be turned back with the key, which password storage avoids.)\nData masking (why: Masking changes the display only and leaves stored values as they are.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78ec4275.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Initialization vector (why: An IV feeds a cipher during encryption, not a password hash.)\nToken (why: A token stands in for a stored sensitive value. It is not mixed into password hashes.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4aba3000.0",
+  "score": 1,
+  "negate": "",
+  "complete": "only the holder of that key can produce the signature",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4aba3000.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The signer's certificate is not trusted (why: The chain line says the certificate chains to a trusted root.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4aba3000.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Nobody else can read the report"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-34d63450.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "SHA-256 (why: SHA-256 on its own is a single fast hash; it is the building block, not the stretching.)\nAES (why: AES is an encryption cipher, not a password stretching function.)\nRSA (why: RSA is an asymmetric algorithm for encryption and signatures.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-34d63450.4",
+  "score": 1,
+  "negate": "",
+  "complete": "cannot be abused to exhaust the servers",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-34d63450.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key escrow (why: Key escrow keeps copies of existing keys. It does not derive a key from a passphrase.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-34d63450.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It makes equal passwords hash differently (why: That is what a unique salt does.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Key stretching (why: Key stretching repeats a hash to slow password guessing. It links no records.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.4",
+  "score": 1,
+  "negate": "",
+  "complete": "A public blockchain gives integrity and transparency, not confidentiality, so grades placed on it are readable.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.5",
+  "score": 1,
+  "negate": "",
+  "complete": "hash links make any edit to an old entry evident to all",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-ad6185df.8",
+  "score": 1,
+  "negate": "",
+  "complete": "A block is rejected if either check fails.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6739a71b.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Token vault (why: A token vault is a private, heavily protected store of original values.)\nKey escrow (why: Key escrow keeps copies of keys for recovery, not a record of transactions.)\nKey management system (why: A key management system creates, stores and rotates keys; it keeps no record of transactions.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-6739a71b.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The real names of the sender and receiver"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Private key\nDigital signature\nKey escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The subject's private key\nThe certificate authority's private key\nThe full list of revoked certificates"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.2",
+  "score": 1,
+  "negate": "",
+  "complete": "Nothing points to the dates; a name the certificate does not list fails whatever the dates are.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Missing an intermediate certificate"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-e020c49f.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The server's private key; The issuer's private key; The CA's full revocation list"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4b849629.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A list of certificates revoked before their expiry dates (why: That is a certificate revocation list.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-82dc7dfc.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificate authority, Digital certificate, Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-82dc7dfc.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The desk laptop's trusted root expired\nThe dispatch laptop asked a different CA"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-82dc7dfc.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Its subject's private key (why: Private keys never appear on a CRL or in a certificate.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-82dc7dfc.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Checks one certificate in real time (why: That is OCSP.)\nDelivered inside the TLS handshake (why: That is OCSP stapling.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-f292beae.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "CRL, CA, Key escrow"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "OCSP response"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.1",
+  "score": 1,
+  "negate": "",
+  "complete": "With no CA behind them there is no practical way to revoke them.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The CA will revoke the certificates (why: No CA signed them, so there is nothing for a CA to revoke.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Nothing above a root publishes a CRL for it; it is trusted because it was placed in the trust store.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0222463a.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The traffic was never encrypted; A public CA must reissue it first"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-126fb5a6.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "That the server's software is up to date (why: A certificate says nothing about patches on the server.)\nThat the site is free of malware and scams (why: Certificates say nothing about malware on a site.)\nThat card data is stored encrypted on the site (why: The certificate protects data on its way to the site; it says nothing about how the site stores it.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-126fb5a6.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "That the store is a registered business (why: A DNS record shows control of the name, not that the business is registered.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-126fb5a6.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Self-signed certificates cannot encrypt any web traffic",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-84899d00.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A web server's end-entity certificate\nA user's account password\nA certificate signing request"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-84899d00.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A CSR sent to a CA (why: A CSR is a request, not something trusted.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a0b65131.0",
+  "score": 1,
+  "negate": "",
+  "complete": "The private key never leaves the requester; it only signs the request.",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-a0b65131.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A list of revoked serial numbers"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-956c9c37.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Root certificate (why: A root certificate anchors a chain of trust; it is not issued for host names.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-956c9c37.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The certificate was revoked overnight"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78a01b95.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Decrypt the tag to read the webhook"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78a01b95.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Salting (why: Salting is for password storage, not checking cookies.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-78a01b95.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "That nobody but the provider could read it (why: An HMAC gives no confidentiality; the message is readable.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79529e36.6",
+  "score": 1,
+  "negate": "",
+  "complete": "It protects only sessions after the theft (why: It is past sessions it protects.)",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-79529e36.7",
+  "score": 1,
+  "negate": "",
+  "complete": "No effect, since every TLS 1.3 session already has it",
+  "offtype": ""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-0efce9eb.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "As a DNS name entry in the SAN"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4487277e.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificate authority (why: The CA signs and issues; checking requesters can be delegated to an RA.), OCSP responder (why: A responder answers certificate status queries.), Certificate revocation list (why: A CRL lists revoked certificates.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4487277e.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Certificate authority\"; \"OCSP responder\"; \"Certificate revocation list\""
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4487277e.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Root of trust (why: The root anchors the chain; the day‑to‑day signing is done by the issuing CA.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-4487277e.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Certificate signing request (why: A CSR is a request for a certificate.)"
+ },
+ {
+  "sec": "1-4",
+  "id": "i1-4-87d6f423.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A salt added to the key\nA hash of each message"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The route an attack takes to reach a target (why: A route such as email or a USB drive is a threat vector. The actor is who uses it.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It lists which systems hold the most data"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The order also shows how often each type attacks"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The vector field (why: An attachment is a path into the organization, which is what the vector field asks for.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-595d0ac6.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The threat vectors it tends to use"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-765d31b4.6",
+  "score": 1,
+  "negate": "",
+  "complete": "The intruder keeps finding new ways in from outside, so it did not hold granted access.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-28f3af6b.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- Selling network access to criminals (why: Selling access for profit fits organized crime, not a group with a cause.)\n- Years of quiet spying for a ministry (why: Long hidden spying for a government fits a nation‑state.)\n- Staff adopting unapproved file sharing (why: Unapproved tools adopted by staff are shadow IT, not a hacktivist method.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-5d300acf.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Shadow IT (why: No unapproved technology is involved; the defining fact is deliberate misuse of granted rights.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-5d300acf.8",
+  "score": 1,
+  "negate": "",
+  "complete": "A claims user opening a claim assigned to her is normal work.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-b0dd9537.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Shadow IT (why: Shadow IT is staff using unapproved technology, not an outside attack.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-b0dd9537.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Defacing the site with a protest message (why: A protest message serves a cause, which fits hacktivists.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Malware an attacker plants on a server"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Deliberate misuse of granted access to get even is a malicious insider, not shadow IT."
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-2cf358a6.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Unsupported systems form their own actor type (why: An unsupported system is a weakness, not a threat actor; this PC is simply known to IT and unsupported.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-34d297c4.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Naming the vector an attack used (why: The vector is found from evidence of the attack, not from the actor's attributes.), Proving guilt in a court case (why: Attributes describe capability; they are not legal proof.), Choosing an encryption algorithm (why: Algorithms are chosen for the data and systems, not from an actor profile.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-34d297c4.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Revenge is not money, people or tools, so it is not a resource.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-34d297c4.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Insider threat (why: The staff are internal, but nothing shows granted access misused to cause harm; they adopted an unapproved service.), Unskilled attacker (why: Unskilled attackers are usually outsiders running tools against a target, and no attack is described.), Hacktivist (why: Hacktivists are usually external and act for a cause.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.0",
+  "score": 1,
+  "negate": "",
+  "complete": "internal actors already have access inside; external actors must first get in",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.7",
+  "score": 1,
+  "negate": "",
+  "complete": "An external actor using stolen credentials stays external, because the access was never legitimately theirs.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-d01a9792.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Alert 1 (why: A staff user copying files uses access they already have, which is internal.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-f924dd16.8",
+  "score": 1,
+  "negate": "",
+  "complete": "Unskilled attackers have the least funding and rely on free tools; worldwide infrastructure for years of campaigns needs resources they lack.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-f924dd16.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Shadow IT"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "How much money the actor can spend; Where the actor sits relative to the target; Why the actor attacks"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.1",
+  "score": 1,
+  "negate": "",
+  "complete": "A downloaded script needs no understanding of how it works.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Raise her funding instead of her skill (why: Nothing shows money spent; the evidence is what she built, which shows skill.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.8",
+  "score": 1,
+  "negate": "",
+  "complete": "Custom malware and unknown flaws mark high sophistication; unchanged kits, public scripts and default builders mark low skill.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-8023de74.9",
+  "score": 1,
+  "negate": "",
+  "complete": "Custom malware is a sign of high capability.\nRunning others' tools is a sign of low skill.\nFinding unknown flaws sits at the top of the skill range.\nLeaving default tool names shows little skill or care to hide.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-67047160.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Which exploit the tool relied on; Which time zone the attack came from; How many hosts the attacker touched"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-67047160.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Line 1 (why: It gives position and funding, which are attributes, not the reason for the attack.)\nLine 2 (why: It names the path in, a vector, not the reason for the attack.)\nLine 4 (why: It describes sophistication, an attribute of the actor.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-67047160.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The box needs the attacker's skill level; Insider threat is a vector, not a motive"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-be91575f.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Making a service unavailable to its users\nSpying to gather secret intelligence\nLocking files until a fee is paid"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-be91575f.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Ransomware encryption (why: Ransomware locks files where they are; this alert is about files being sent out.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-be91575f.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Espionage never involves moving data",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Moving data out without permission (why: That is data exfiltration, the act. Espionage is the goal of gathering secrets.)\nRunning other people's tools for fun (why: That describes an unskilled attacker, an actor type, not the spying motive.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7441fae3.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- Taking a site offline at a busy hour (why: An outage draws attention. It attacks availability rather than gathering secrets.)\n- Announcing the theft to demand payment (why: Announcing a theft for payment is blackmail. A spy keeps the theft secret.)\n- Posting a protest message on the home page (why: A public message serves a cause. Spying avoids notice.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-33ce6508.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Copying data out without permission; Spying to collect secret information quietly; Scanning a network for open ports"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-33ce6508.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Data exfiltration"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-33ce6508.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Keylogger (why: A keylogger records keystrokes to steal secrets while the system keeps running.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-aacde5b1.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Espionage (why: A spy keeps a theft secret. This writer announces it.), Data exfiltration (why: The records were taken earlier; the letter is a threat about data already held.), Service disruption (why: Nothing has stopped working.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-aacde5b1.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Ethical hacking (why: Ethical hacking has permission and reports findings so they get fixed; this sender is outside the program and attaches a payment threat.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-aacde5b1.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Disruption and chaos / Revenge / War"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Moving records out of a network (why: That is data exfiltration, an act that can serve many goals.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hidden long-term collection is espionage."
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-32e687a4.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A demand for cryptocurrency (why: A payment demand points to money.)"
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7bd60b6b.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The wrong options: \"The tools the tester uses\", \"The tester's skill level\", \"Whether a flaw is found\""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-7bd60b6b.2",
+  "score": 1,
+  "negate": "",
+  "complete": "Ethical hacking gives the owner time to fix a reported flaw before any public disclosure.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-a602bca1.1",
+  "score": 1,
+  "negate": "",
+  "complete": "Organized crime is defined by money.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-a602bca1.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Nothing in this case pays him.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-a602bca1.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Revenge strikes the organization blamed for the wrong.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-cc44e0ba.0",
+  "score": 1,
+  "negate": "",
+  "complete": "Disruption and chaos means attacking simply to cause trouble, confusion or damage, with no financial or political goal.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-cc44e0ba.4",
+  "score": 1,
+  "negate": "",
+  "complete": "Financial gain (why: Nothing is asked for and nothing is sold; the post only enjoys the trouble.)\nPolitical beliefs (why: No cause is named; the fun of the angry replies is the point.)\nRevenge (why: The post names no grievance, and it invites the same attack on any site, so nothing is personal.)\nDisruption and chaos (why: Enjoying the trouble for its own sake, with no further goal, is disruption and chaos.)",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-065ea13c.4",
+  "score": 1,
+  "negate": "",
+  "complete": "The stations were wiped, not quietly used to collect secrets.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-1",
+  "id": "i2-1-065ea13c.5",
+  "score": 1,
+  "negate": "",
+  "complete": "War is one nation attacking another as part of conflict or military strategy. Outage size, skill and target size do not make an attack war.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Flaws in programs installed on laptops\nMalware carried in on a plugged‑in drive\nTraffic captured on an open Wi‑Fi network"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-a91a6faa.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A drive left on a seat in the depot"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts sent to phones with links to fake sites\nChat posts sent to staff from hijacked coworker accounts\nPhone calls that ask staff to read out codes"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The records cover texts, not mail (why: These are email records; they do not apply to SMS at all.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Turning off Bluetooth discovery\nUser training\nDisabling unused switch ports"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Filtering might have kept the message out, but it does nothing about passwords already typed into the fake page."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-c4741f77.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The message held no attachment (why: Attachments play no part in a sender domain check.)\nThe display name matched a real team (why: The check looks at the domain, not the display name, so the friendly name did not make it pass.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-1c5ae044.3",
+  "score": 1,
+  "negate": "",
+  "complete": "proves nothing on its own",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-1c5ae044.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "An unencrypted Wi‑Fi network (why: A Wi‑Fi network is part of the wireless vector, not text content.),\nA device that types commands like a keyboard (why: A keystroke injection gadget is removable hardware, not text content.),\nAn office macro that runs when opened (why: Macros ride inside documents, the file‑based vector, not inside a text.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-1c5ae044.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Yes, carriers read the mail records first (why: Phone carriers do not apply a mail domain's records to texts.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts sent through the phone carrier's service; Mail messages carrying harmful attachments; Calls that ask staff to approve their sign-in prompts"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.1",
+  "score": 1,
+  "negate": "",
+  "complete": "Texts are the SMS vector and voicemail is the voice call vector.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b495cdb.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Chat lures are vishing because they are live (why: Vishing is voice phishing; a written chat message is not a voice call.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "No; the banner opens a listening port instead"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"The contractor uploading a profile picture\", \"The browser loading the directory page\", \"The session token sent to an outside site\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Documents with macros may stop arriving (why: Documents still get the close scan; the gap is in the lighter check for pictures.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-691ab9ea.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A drive left in a lobby, A link sent by text, A macro inside a spreadsheet"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Links posted by hijacked accounts in chat\nLures sent as texts that link to fake sites\nTraffic captured by a stranger on an open wireless network"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A spoofed sender name on a text message\nA listening port on an exposed server\nA weak passphrase on the office Wi‑Fi"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The scanner trusts archives from known senders (why: Nothing says the sender was known, and who sent it does not change what a scanner can read inside a locked archive.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-05a2b6bb.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Scan executables and archives on arrival (why: Macro documents are neither, so this leaves the macro risk open.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ca2f801f.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts to phones that carry links to fake sites"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ca2f801f.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Disrupting or denying a target's phone calls (why: Disrupting or denying calls is call tampering.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ca2f801f.4",
+  "score": 1,
+  "negate": "",
+  "complete": "Voice attacks need no malware",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ca2f801f.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Its staff plug in drives that callers send"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Calls that ask staff to read out codes (why: Phone calls are the voice call vector.)\nLures that arrive in staff mailboxes from outside senders (why: Mail lures are the email vector.)\nChat links sent from hijacked accounts (why: Chat links are the instant messaging vector.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"A chat app on a coworker's phone\"\n\"A link inside a text message\"\n\"A recorded message left as voicemail\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Insider threat (why: Insider threat names who acted, not the path the data took.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.7",
+  "score": 1,
+  "negate": "",
+  "complete": "the only thing that reaches this computer",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e6ce1db.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Call back callers on a known number (why: Call-back checks belong to the voice call vector.)\nTurn off Wi-Fi on every laptop (why: Wi-Fi settings do not affect drives plugged into a PC.)\nEnforce DMARC on the mail domain (why: DMARC protects the mail domain, not USB ports.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts that link to fake sign-in sites"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Add an alert that fires when they run"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-4037b670.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- Turn off Bluetooth discovery (why: This lowers a Bluetooth risk, not the risk from flawed programs.)\n- Enforce DMARC on the mail domain (why: DMARC protects against forged mail, not flawed programs.)\n- Block text messages on company phones (why: Texts are a message vector; blocking them does not fix program flaws.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Software users reach on a central system each time\nSoftware that runs from a USB drive\nSoftware delivered inside a picture file"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-8b31aa6a.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Here it means software that never needs patches\nHere it means software kept off the network\nHere it means software stored on USB drives"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Move the records onto a USB drive (why: A drive does not fix the support problem and adds a removable media risk.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.4",
+  "score": 1,
+  "negate": "",
+  "complete": "Moving a server to a segment installs nothing on it.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Changing the default passwords (why: That fixes a password weakness, not missing security updates.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-52b7c44c.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The exploit arrives through text messages\nThe exploit needs a plugged‑in drive\nThe exploit hides inside a picture file"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Software past its support date with no more patches\", \"Drives carried by hand between two separate systems\", \"Lures sent to staff through chat platforms\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Mail filtering, user training and link rewriting (why: These are defenses for message-based vectors.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Disabling Bluetooth pairing (why: Pairing settings do not protect Wi‑Fi traffic.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-307fa1c4.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Disabling Bluetooth pairing (why: Pairing settings do not control who joins the wired or Wi‑Fi network.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A Bluetooth pairing flaw, A removable device on a PC"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Her laptop ran a macro from a document\nHer laptop was left with Bluetooth on\nHer phone received a text with a link"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-14b90d03.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Disabling Bluetooth discovery (why: Bluetooth settings do not find Wi‑Fi access points.), WPA3 on the approved access points (why: Stronger encryption on the approved network does not reveal an unapproved one.), Rewriting links in incoming mail (why: Mail link checks do not find access points.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Short-range device links that accept any pairing request (why: That is the Bluetooth vector.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Access point"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Monitoring for unknown wireless networks (why: A wireless scan finds radio networks; a device plugged into a switch broadcasts none.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Port 12 is down, which is how unused ports should be.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3daafe07.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Spam filtering for staff mail\nWPA3 on the guest Wi-Fi\nTurning off Bluetooth discovery"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts that carry links to fake sites (why: That is the SMS vector.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Sending unwanted messages to nearby devices"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Evil twin (why: An evil twin is a Wi-Fi access point, not a Bluetooth message.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Evil twin (why: An evil twin captures Wi‑Fi traffic; nothing points to Wi‑Fi here.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The tablet has a SIM card"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-e2b7ce9e.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Inside the company's mail system\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A Wi‑Fi network with no password (why: That is an open wireless network.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Add an alert on the service (why: An alert watches the extra door instead of closing it.)\nRename the print server (why: A new name leaves the service listening.)\nMove the server to guest Wi-Fi (why: Moving it changes who can reach it but leaves the unneeded service running.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.3",
+  "score": 1,
+  "negate": "",
+  "complete": "the closed ports expose nothing.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The flaw now counts as unsupported (why: Support status depends on the vendor, not on a firewall rule.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Change the web address of the management page (why: A new address leaves the page reachable from the internet.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-0ea4ef17.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- Default credentials (why: Nothing here says a factory password was left; the finding is the exposed service.)\n- Unsupported systems (why: Nothing says the database is past support; the finding is the exposed service.)\n- Wireless (why: The rule exposes the database to the internet, not over Wi‑Fi.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A code flaw that a vendor patch fixes; A listening service that nobody needs; A system that is past its vendor support period"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Default credentials include built-in accounts whose names are well known and whose shipped password is blank or fixed.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-d05d1d80.7",
+  "score": 1,
+  "negate": "",
+  "complete": "Vendor support does not change a password that anyone can read in the manual.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e68d194.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Threat actor for the first use, vector for the second"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-5e68d194.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Trust placed in a site staff often visit (why: Trust in a site the targets often visit is what a watering hole attack exploits.), Trust placed in a caller claiming authority (why: Trust in a caller who claims authority is what voice phishing and pretexting exploit.), Trust placed in a message from a colleague (why: Trust in a message that seems to come from a colleague is what business email compromise exploits.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-de32c64f.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "They supply physical components; They send lures by text message; They run software past its support."
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Staff who install apps without approval\", \"Malicious code hidden in a document macro\", \"Websites a chosen target group visits, infected first\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Its logo is copied onto a fake shopping website"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Give the vendor's login a longer password; Replace the factory passwords on the controllers; Scan the network for open service ports"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The log sessions line (why: Logging supports monitoring vendor accounts, which is a control to keep.)\nThe require mfa line (why: Requiring a second factor protects the vendor account; least privilege does not remove it.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7ed0784b.9",
+  "score": 1,
+  "negate": "",
+  "complete": "Vendor access follows least privilege, is segmented, is assessed before onboarding and is monitored.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-65e2fa17.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Websites a chosen group visits often (why: Sites a group visits are the target of a watering hole attack.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Signing in with a password set at the factory"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Unsecure networks, Message-based vectors, Supply chain"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Full-disk encryption on every laptop; A firewall rule set reviewed each quarter; Patching every system within seven days"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Nothing shows a software weakness was used; the engineer handed over his own unlocked laptop.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-867735a5.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The patch level of each server; The criminal group behind the call; The mail filter's rule set"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-9587385b.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Phishing sent by text message (why: Phishing by text message is smishing.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-9587385b.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A 10:15 weekday send time (why: Normal working hours are not a phishing sign.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ae80dcbc.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Smishing (why: Smishing uses SMS text; this arrived as a voicemail.), Phishing (why: Phishing names the email form; this came by voice.), Supply chain (why: No provider the company relies on was used as a path.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ae80dcbc.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Caller ID can be spoofed, so the desk number on screen proves nothing.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ae80dcbc.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Vishing arrives on removable media (why: Removable media is a different vector; vishing is a voice call.)\nVishing hides behind shortened links (why: Shortened links are a smishing clue; vishing works through the call itself.)\nThe scanner cannot open SMS texts (why: SMS texts are smishing; vishing is by voice.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-ae80dcbc.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A cloned voice can answer a callback to a known number (why: Calling back a known number reaches the real person, not the cloned voice; that is why that callback is the defense.),\nA caller will not let you call back on a known number (why: Refusing a callback is a warning sign; it helps staff spot the lure.),\nA spoofed caller ID can hide the call from your call log (why: Spoofing changes only the number shown; the call still appears in your call log, under the fake number.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-57f77aca.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Plug a found USB stick into a laptop\nRead a code aloud on a live call\nOpen an attached macro document"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-57f77aca.5",
+  "score": 1,
+  "negate": "",
+  "complete": "phishing is email",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-57f77aca.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Full‑disk encryption turned on for the handsets (why: Encryption protects stored data if a phone is lost; it does not catch a text lure.)\nAn always‑on VPN running on the handsets (why: A VPN protects traffic in transit; it does not catch a malicious text.)\nLink rewriting applied at the mail gateway (why: Mail gateway link rewriting covers email, not texts that arrive on phones.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-57f77aca.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Texts cannot carry real links; Phones are past their support period; Mail filters scan texts as well"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-57f77aca.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The email about a password (why: An email lure is phishing, not smishing.), The call claiming to be the bank (why: A voice call lure is vishing.), The chat message with a file (why: A chat message is the instant messaging channel; the name smishing belongs to SMS text.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A copy of a company's logo and style"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Brand impersonation"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Register misspellings of its domain (why: This defends against typosquatting, not false claims.)\nApply patches to the web servers (why: Patching fixes software flaws; a rumor is not a software flaw.)\nChange default passwords on routers (why: This addresses default credentials, not a spreading rumor.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-95ceb31a.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "USB drives left in the lobby; Open Telnet ports on routers; Counterfeit network switches"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Spreading false claims about an organization (why: Spreading false claims is disinformation.)\nCopying a well known company's logo and look (why: Copying a company's look is brand impersonation, not posing as a person.)\nInfecting a website that a target group visits (why: Infecting a site a group visits is a watering hole attack.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-04f1fe75.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Vishing (why: Vishing uses phone calls; this happened face to face.)\nSmishing (why: Smishing uses text messages; this happened face to face.)\nMisinformation (why: Misinformation is false information spread among people, not a person posing as someone.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Spreading false claims about a product; Knocking the company website offline; Adding devices to a botnet"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "To find open ports on the mail server; To wait for the mail server's support to end; To register a misspelled company domain"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Smishing (why: This is an email, not an SMS text.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-fb0ca70e.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Run a port scan of the mail server (why: A port scan does not recover money already sent.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Registering misspellings of real domains (why: Registering misspelled domains is typosquatting.)\nCopying a well known company's look (why: Copying a company's look is brand impersonation.)\nInfecting a site that a target group visits (why: Infecting a site a group visits is a watering hole attack.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The phone channel (why: The phone channel names vishing; a pretext can be told in any channel.), The copied logo (why: A copied logo points to brand impersonation.), The stolen mailbox (why: A stolen business mailbox points to business email compromise.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- To find open ports on the help desk\n- To register a misspelled hospital domain\n- To spoof the help desk's caller ID"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Vishing (why: Vishing names the phone channel; the field asks about the reason.) / Impersonation (why: Impersonation names a claimed identity; the field asks about the reason.) / Smishing (why: Smishing names the SMS channel, and this was a call.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-56057007.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The misspelled address of the site (why: A misspelled address is typosquatting, defined by the domain, not a story.), The exact logo copied onto the page (why: A copied logo is brand impersonation, defined by the look, not a story.), The bank's number shown on the call (why: A faked caller ID is spoofing, defined by the number shown, not a story.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.0",
+  "score": 1,
+  "negate": "",
+  "complete": "Misspelled domains are typosquatting, a fake site at a new address.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Drive-by download, Typosquatting, Brand impersonation"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.8",
+  "score": 1,
+  "negate": "",
+  "complete": "Code can only be served from the site after it is compromised.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-127e20b6.9",
+  "score": 1,
+  "negate": "",
+  "complete": "A watering hole picks a site for one group, not random users.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Business email compromise (why: BEC uses a business mailbox to request payments from staff; this is a social media account offering refunds.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Watermarking the company's product photos (why: Watermarks mark the company's own photos; they do not stop copycats copying the look.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-7c218a79.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Watering hole\", \"Disinformation\", \"Business email compromise\""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3508513c.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Copying a brand's logo onto any domain; Taking over the real domain's registration; Infecting a real site that a group visits"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3508513c.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Pharming, Clickjacking, DNS poisoning"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-3508513c.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Vishing (why: No phone call was involved.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Malware in a document the user opens; Malware on a USB stick left in a lobby; A fake site waiting at a misspelled address"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Weak encryption on Wi-Fi"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Patching browsers is a defense that closes the flaws drive-by code probes for.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Tracking cookies on real sites (why: A cookie is stored data, not code; it cannot probe or exploit the browser.)"
+ },
+ {
+  "sec": "2-2",
+  "id": "i2-2-27f7e27b.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Removing USB storage from staff laptops (why: Removable media is a different vector; the code arrives in ads on a web page.), Scanning email attachments for macros (why: No file or email is involved; the page delivers the code as staff read it.), Blocking the news site at the proxy (why: Staff must keep reading the site, so blocking it does not meet the need.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Insecure settings left on software with no flaw\nWeak points in physical devices and their firmware\nRisks inherited from outside providers"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Filter large files at the network edge; Make the program restart itself after a crash; Log each name the program imports"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Patching each flaw soon after release"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Scanning finished builds for known malware (why: Malware scans look for known bad code, not flaws such as unchecked input.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5604c2bf.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Run a code review of the vendor's program"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Tampering with a vendor's software update (why: A tampered update delivered through the vendor's channel is a malicious update.)\nWriting more data than a buffer can hold (why: Writing past the end of a buffer is a buffer overflow.)\nActing in the gap between a check and a use (why: Acting between a check and a use is a race condition.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.6",
+  "score": 1,
+  "negate": "",
+  "complete": "Injection writes code into another process and then starts a thread there to run it. Tools look for that write followed by remote thread creation.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Stack canaries in the apps' compiled code (why: Canaries catch a buffer overflow inside one program; they do not stop one process writing into another.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f00942.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Verifying each update's hash first; Adding stack canaries when compiling; Taking a lock before each file check"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Delivering malware through a signed update; Placing code into another running process; Changing a resource between a check and its use"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"A dumped table or a bypassed login\"; \"A changed file or a payment made twice over\"; \"A stolen cookie or a defaced page\""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Confirming the ride data holds only digits, Locking the area while a message is copied"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Signed updates and staged testing\nParameterized queries and least privilege\nOutput encoding and a content policy"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-703cc06a.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It checks each input's length before copying"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-a57c6062.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- A flaw where input overruns a memory area\n- A flaw where code enters another process\n- A flaw where a vendor update carries malware"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-a57c6062.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Cancel any booking that leaves stock below zero (why: Cancelling afterward cleans up; it does not stop the second booking using a stale check.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-a57c6062.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Running script in other users' browsers (why: Script running in visitors' browsers is cross-site scripting.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5fd5cff8.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The moment code is written into a process"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5fd5cff8.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The 50 ms between the two steps"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5fd5cff8.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The balance check uses a memory-safe language"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5fd5cff8.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The food stand sale made after the kiosk's check"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Code written into another running process; Input longer than its memory area can hold; An honest update that contains a coding bug"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.4",
+  "score": 1,
+  "negate": "",
+  "complete": "The vendor's site serves the same backdoored build.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.6",
+  "score": 1,
+  "negate": "",
+  "complete": "A signature is a value computed over the file; it carries no code.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Parameterized queries in the booking forms (why: Parameterized queries fix SQL injection in the hotel's own forms.)\nBlocking side loaded apps on staff phones (why: Blocking side loading addresses apps from outside the store, not the booking vendor's updates.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5e42802a.9",
+  "score": 1,
+  "negate": "",
+  "complete": "A tampered build is signed as normal, whatever the key length.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Insecure settings that an administrator chose"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e85c350.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Stolen browser sessions from page scripts (why: Scripts stealing sessions in browsers are cross-site scripting.) ; Counterfeit parts in delivered hardware (why: Counterfeit parts are a hardware provider supply chain risk.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ffadd305.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Timing flaws between a check and a use"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ffadd305.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "- VM escape and resource reuse (why: These are virtualization vulnerabilities.)\n- Buffer overflow and memory injection (why: These are application vulnerabilities.)\n- Side loading and jailbreaking (why: These are mobile device vulnerabilities.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ffadd305.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Input arriving from two users at once; Input longer than the memory set aside; Input sent through an outdated browser"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ffadd305.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Kiosk firmware that no longer gets fixes (why: A device past the end of its support is a hardware weakness.)\nPhones allowed to install apps from forums (why: Installing apps from outside the store is side loading, a mobile weakness.)\nA signed vendor update hiding a backdoor (why: A tampered update is a malicious update, an application weakness.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ffadd305.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Line 2 (why: A quote followed by a comment marker targets the database query, which is SQL injection.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Input that makes other visitors' browsers run a script (why: Script running in other users' browsers is cross‑site scripting.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A cookie stolen by a page script"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A visitor's browser ran a stored script"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-974dbcd5.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The procedure has turned the flaw into XSS"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-5aa8abf4.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Input longer than the memory area it fills\nCode one process writes into another\nInput that changes the logic of a database query"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Flaws in how software is written or later updated; Flaws in web apps from input not validated; Flaws in the OS kernel and its drivers"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-61f4ddd4.3",
+  "score": 1,
+  "negate": "",
+  "complete": "\"A flaw in a device's firmware is a hardware vulnerability.\"",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Hardware past its last date of support (why: Hardware whose support has ended is end‑of‑life.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.1",
+  "score": 1,
+  "negate": "",
+  "complete": "Firmware is in every device, new or old",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Apply this month's OS patches again"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-8784cc77.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Reinstalling the operating system each quarter\nAntivirus scans of the servers' disks"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-820fe2b5.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Old hardware still in use because a key system needs it; A flaw in a device's embedded control code; A weakness in the OS kernel"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e7fa81f3.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Code inside a device that runs below the operating system (why: Code built into a device below the operating system is firmware.)\nA weakness in the kernel of the operating system (why: Kernel and privilege flaws are operating system vulnerabilities, not a matter of a device's age.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e7fa81f3.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Input length checks and safe functions; Firmware updates and secure boot; Parameterized queries and output encoding"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-e7fa81f3.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It may let a guest machine break out to its host; It may hand old disk blocks to a new tenant; Its flaws may be unknown to its maker."
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-d7ef2ed9.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Old devices kept in use because a system needs them (why: That is legacy hardware.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-d7ef2ed9.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encode the hypervisor console's output (why: Output encoding is a cross-site scripting fix for web pages.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-d7ef2ed9.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The fourth host listed (why: It shows no flaw and holds only 5 guests.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-751d05b0.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Input validation and safe functions (why: These are buffer overflow defenses in a program's code.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-751d05b0.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Wipe the vault's released memory before reuse"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Guest code breaking out to the hypervisor"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.1",
+  "score": 1,
+  "negate": "",
+  "complete": "These are the VM escape defenses.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Memory injection (why: No code was placed into a running process; old data was simply read.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.3",
+  "score": 1,
+  "negate": "",
+  "complete": "Encrypted data that is left behind cannot be read by the next tenant without the key.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.4",
+  "score": 1,
+  "negate": "",
+  "complete": "Disposed drives are sanitized",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Overcommit causes buffer overflows in guests"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-f980ec9a.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It is fixed by wiping drives at disposal"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-01cada93.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The customer must patch the provider's hypervisors"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-01cada93.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Wiping storage before it is reassigned (why: Wiping before reuse stops leftover data leaks; it does nothing for console sign‑ins.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-01cada93.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Alerts on failed console sign-ins\nMalware scanning of the bucket's files\nA yearly penetration test of the web app"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-01cada93.9",
+  "score": 1,
+  "negate": "",
+  "complete": "Settings applied by hand drift apart, as the copied ones did here.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e399052.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Settings left open on otherwise sound systems"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-1e399052.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Segment devices whose supplier support has ended\nPatch the operating systems of the airline's own servers\nEncrypt the files the airline sends to suppliers"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-72607afc.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Devices that arrive counterfeit or tampered (why: That is hardware provider risk.), Libraries inside bought software that carry flaws (why: That is software provider risk.), Exposed storage and weak sign-ins in one's own cloud account (why: That is a cloud‑specific weakness in an organization's own account.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-72607afc.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Verify the code signature of its app; Buy its tablets from authorized sellers; Encrypt the HR database on the chain's servers"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-72607afc.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "It is paid per payslip it produces; Its contract carries the cooperative's security terms; It is a large, well-known company."
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-37a7857a.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"The vendor ending support for the model\"; \"Weak default passwords on the unit\"; \"A flaw in the vendor's cloud console\""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-37a7857a.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Both are hardware provider risks"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-37a7857a.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A billing service breach that exposed customer data, A flaw in a code library inside the billing app, A storage bucket the IT team set to public"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Payroll or cloud businesses that hold a company's data (why: That is service provider risk.)\nStorage handed to a new VM without wiping (why: That is resource reuse.)\nDevices that arrive counterfeit or tampered (why: That is hardware provider risk.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.3",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "The vendor's list of its own suppliers; A list of the product's open network ports; A list of installed programs and versions"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-9e632540.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "List the library in a bill of materials; Scan the build server's open ports; Confirm the library's license allows resale"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-75b00eaa.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Old devices that cannot run modern controls"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-75b00eaa.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "An expired certificate on the booking site\nAn outdated hash for stored passwords\nPredictable session tokens"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-75b00eaa.8",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Encode each token in Base64 first (why: Encoding hides nothing; the predictable value stays predictable.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-75b00eaa.9",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Store user passwords with salted hashes (why: Salted hashing protects stored passwords; it does not check certificates.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A weak algorithm or exposed key in encryption"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A buffer that accepts too much input; A gap between a check and a use; A query built from raw user input"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Replace the switch with a newer model"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.5",
+  "score": 1,
+  "negate": "",
+  "complete": "Secure baselines applied through configuration management and enforcement keep settings from drifting.",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.6",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Zero-day (why: No unknown flaw is shown; a setting changed.), Cryptographic (why: The TLS minimum stayed at 1.2.), Malicious update (why: Nothing shows tampering; the new release's default turned a feature off.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-ad6a05c1.7",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Vendors publish exploit code for each of them (why: Misconfigurations are settings, not vendor flaws with published exploits.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-7e2a523e.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Removing the manufacturer's restrictions on a phone\nReading data left on reassigned storage\nLeaving insecure settings on a sound system"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-7e2a523e.2",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Jailbreaking (why: Jailbreaking removes the OS's limits on a phone; it is not just installing an app from another source.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-7e2a523e.5",
+  "score": 1,
+  "negate": "",
+  "complete": "No review of the app takes place at all",
+  "offtype": ""
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-602a2706.0",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Installing apps from a source outside the official store"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-602a2706.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Sandboxing; Side loading; Notarization"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-602a2706.5",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "Rotate the mail server's certificates at once (why: Rotating server certificates does not change a rooted phone's access.)"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-0a880ba1.1",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "A misconfiguration in the systems that lack it"
+ },
+ {
+  "sec": "2-3",
+  "id": "i2-3-0a880ba1.4",
+  "score": 1,
+  "negate": "",
+  "complete": "",
+  "offtype": "\"Firmware and zero-day\" (why: The kernel is part of the operating system, not code built into the hardware.)"
+ }
+]
