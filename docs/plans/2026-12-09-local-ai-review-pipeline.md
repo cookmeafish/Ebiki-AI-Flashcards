@@ -41,6 +41,8 @@ Status: ready for the owner (2026-12-09), after two oversight reviews.
 | qwen3:4b (used tonight) | 24 of 31 (77%) | 26 of 30 (87%) | 37 (median) |
 | qwen3.8:27b | 18 of 31 (58%) | 12 of 30 (40%) | 17 (median) |
 | gpt-oss:20b | 26 of 31 (84%) | 19 of 30 (63%) | 7 (median) |
+| local-qwen4-uncensored (55B) | 7 of 31 (23%) | 4 of 30 (13%) | 120 (median), 391 max |
+| Qwen4 and gpt-oss together | 27 of 31 (87%) | 19 of 30 (63%) | |
 | gpt-oss and 27b together | 28 of 31 (90%) | 23 of 30 (77%) | |
 | 4b and 27b together | 28 of 31 (90%) | 28 of 30 (93%) | |
 
@@ -63,7 +65,13 @@ What this means:
   (estimate), and a whole section would take about a day (estimate).
 - CPU cost: the split model drives the machine's load to about 30 (`uptime`), which slows other sessions' timing tests.
   gpt-oss:20b also ran partly on CPU (oversight saw about 2,300% CPU during the 1.2 screen).
-- Recall and false alarms: pending, filled in when the test ends.
+- Result (2026-12-09, all 61 answered, 2.4 hours of model time): 7 of 31 known-bad caught (23%), 4 of 30 false alarms
+  (13%), 120 seconds per question (median). The first run lost 37 answers when the server stopped answering for a while;
+  those 37 were run again, so every row is a real answer.
+- What it means: Qwen4 is careful (few false alarms) but misses 3 of every 4 bad questions, and a sorter's job is to
+  catch them. Added to gpt-oss it catches one more (27 of 31) at no extra false alarms, for about 17 times the time.
+  So for this screen gpt-oss:20b stays, by measurement; Qwen4 stays the default for every other local job unless a
+  measurement there says otherwise. The owner and oversight were told before anything ran on another model.
 
 ## 4. Where the saving comes from (honest split)
 Tonight's screen follow-up on 2.4 used 10 Claude helper agents (5 flag readers, 5 blind-solve or review agents for
