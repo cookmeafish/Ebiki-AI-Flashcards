@@ -1,3 +1,15 @@
+# Questions for the owner (2026-12-09; one line each: what is needed, then the recommendation)
+1. **Local AI may take two small coding jobs** (`dev/local-tasks/README.md`: helpers for the question screen and the card-example read, each comes back as a draft branch Claude reviews). Recommend: yes.
+2. **Local-AI review plan** (`docs/plans/2026-12-09-local-ai-review-pipeline.md`): work this way from the next section? Recommend: yes.
+3. **Blind solve after fixes, fixed questions only or the whole section** (same plan, section 5). Recommend: fixed only; each question already had the full review once.
+4. **The bar before a local model may skip a question, 90% or 98%** (same plan, section 6). Recommend: 98%; no local model is near either today (best 84%), so nothing skips either way for now.
+5. **Ship the course questions** (the reviewed sections; 1.4 and 2.1 rebuilt first, then the small exam-check change goes in with them). Recommend: yes.
+6. **"My Claude Code"** (owner-fixes item 13: run your own signed-in Claude Code as Ebi's AI). Recommend: no; Anthropic's terms forbid apps routing requests through a Claude plan, and card or web text could steer its tools.
+7. **Voice-mode check on your key** (owner-fixes item 1: `node dev/voice/check-voice.mjs` makes a few real AI calls on your Anthropic key). Recommend: yes, once.
+8. **Kitsune**: look at her Phase drawings panel in the asset view and say OK or what is wrong. Recommend: look first; nothing else on her starts until then.
+9. **Arena Mammoth phone check**: phases 2 and 3 at phone width. Recommend: Claude takes and looks at those shots first, then you glance at them.
+10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
+
 # Paused 2026-12-08 at a usage limit (read this first)
 - Card/chapter/stem sweep (oversight's order: a learner never sees "the card", "the chapter" or "the stem"; state the fact):
   DONE, reviewed, stamped, committed: 2.3 (f8e1832), 2.4 (1a93a02), 1.4 (291fd38), 1.2 (c4194de); waiting on
