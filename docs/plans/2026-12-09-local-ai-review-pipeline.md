@@ -55,6 +55,16 @@ What this means:
   It is the one now in use, as a SORTER only: its flags are read first, and nothing is skipped because it said OK.
 - The 27B flags 58% of bad against 40% of cleared, fewer false alarms but too many misses.
 
+### Qwen4 (local-qwen4-uncensored, 55B): the owner's default, being measured
+- The owner asked for Qwen4 first. It is 44 to 45 GB loaded, so Ollama splits it about 48% CPU / 52% GPU (`ollama ps`),
+  even with the context cut to 8,192 tokens.
+- First measured questions: 168 to 301 seconds each (gpt-oss: 7). A third timed out at the 5-minute HTTP limit; the test
+  was restarted with streaming so long answers finish. At this speed the 61-question test takes about 3 to 5 hours
+  (estimate), and a whole section would take about a day (estimate).
+- CPU cost: the split model drives the machine's load to about 30 (`uptime`), which slows other sessions' timing tests.
+  gpt-oss:20b also ran partly on CPU (oversight saw about 2,300% CPU during the 1.2 screen).
+- Recall and false alarms: pending, filled in when the test ends.
+
 ## 4. Where the saving comes from (honest split)
 Tonight's screen follow-up on 2.4 used 10 Claude helper agents (5 flag readers, 5 blind-solve or review agents for
 small batches) plus 3 oversight rounds.
