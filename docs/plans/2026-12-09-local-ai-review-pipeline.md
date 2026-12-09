@@ -110,3 +110,6 @@ below would forbid if it were the only review. Options:
 
 ## 7. Not decided yet
 - Whether a local blind solver is accurate enough to be worth running as an extra warning.
+
+## 8. Queued behind the Qwen4 benchmark
+Two local-AI coding tasks with their fail-first tests, plus the runs that follow them: [dev/local-tasks/README.md](../../dev/local-tasks/README.md). Submitted only once the benchmark frees the GPU.
