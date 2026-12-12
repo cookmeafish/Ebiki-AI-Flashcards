@@ -83,6 +83,41 @@ What this means:
   this task, not timing. gpt-oss:20b (26 of 31, 7 s) stays the screen's sorter by measurement, pending the owner's yes. Rule from here: check a model's real identity (`ollama show`) and the
   engine it is meant to run on before benchmarking it.
 
+### Fairer retest, 2026-12-12 (strict prompt, balanced accuracy)
+A review pointed out that catch rate alone rewards "flag everything". Retest on a free card (each run under `gpu-turn`):
+a strict prompt (a flaw only with an exact quote from the item and what it rules out), gpt-oss with reasoning "high",
+Qwen4 on llama-server with its own chat template and Qwen's sampling. All 122 answers finished normally. Balanced =
+(catch rate + clean-pass rate) / 2; 50% is a coin flip.
+
+| Run | Flagged /61 | Caught /31 | Clean passed /30 | Precision | Balanced |
+|---|---|---|---|---|---|
+| Flag everything / flag nothing | 61 / 0 | 31 / 0 | 0 / 30 | 51% / - | 50% |
+| gpt-oss, old prompt | 45 | 26 | 11 | 58% | 60% |
+| Qwen4, old prompt | 15 | 9 | 24 | 60% | 55% |
+| gpt-oss high, strict | 52 | 29 | 7 | 56% | 58% |
+| Qwen4, strict | 10 | 8 | 28 | 80% | 60% |
+
+Five Qwen4 misses read by hand: each a plain, quotable flaw (a stem saying "no failed logins before" next to an online
+brute force option; wrong options of another kind than the ask), answered NO with no reason. **Verdict: neither model
+cuts what Claude reads.** A Qwen4 strict flag is a fair "look here first" hint (8 in 10 right); an unflagged item still
+needs Claude. gpt-oss flags almost everything, so its flags say little.
+
+### Coding test, 2026-12-12 (which local model codes best)
+12 new snippet tasks (JS and Python, hidden tests, one retry) and 3 Ebiki-sized tickets on real modules (hidden tests
+plus the module's existing tests, up to 3 attempts, whole-file replies in a scratch worktree, nothing merged). Each
+model on its best engine, each run on a free card.
+
+| Model | Snippets first try /12 | After retry | Tickets passed /3 | Ticket attempts |
+|---|---|---|---|---|
+| Qwen4-35B-A3B (llama-server) | 12 | 12 | 3 | 1/1/1 |
+| local-uncensored | 12 | 12 | 3 | 1/1/1 |
+| qwen3.8:27b | 10 | 12 | 3 | 1/1/3 |
+| gpt-oss:20b | 12 | 12 | 2 | 1/1/fail |
+| devstral-small-2:24b | 8 | 10 | 2 | 1/1/fail |
+
+Qwen4 stays the default coder: tied best, clean diffs that reuse the module's helpers. The set is small; harder
+multi-file tickets would be the next separator. The harness is an offline copy of the loop, not the agentic worker.
+
 ## 4. Where the saving comes from (honest split)
 Tonight's screen follow-up on 2.4 used 10 Claude helper agents (5 flag readers, 5 blind-solve or review agents for
 small batches) plus 3 oversight rounds.
