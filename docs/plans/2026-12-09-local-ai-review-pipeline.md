@@ -41,7 +41,8 @@ Status: ready for the owner (2026-12-09), after two oversight reviews.
 | qwen3:4b (used tonight) | 24 of 31 (77%) | 26 of 30 (87%) | 37 (median) |
 | qwen3.8:27b | 18 of 31 (58%) | 12 of 30 (40%) | 17 (median) |
 | gpt-oss:20b | 26 of 31 (84%) | 19 of 30 (63%) | 7 (median) |
-| local-qwen4-uncensored (55B) | 7 of 31 (23%) | 4 of 30 (13%) | 120 (median), 391 max |
+| local-qwen4-uncensored = Qwen4-35B-A3B, on Ollama | 7 of 31 (23%) | 4 of 30 (13%) | 120 (median), 391 max |
+| Same Qwen4, on its fast engine (llama-server, 2026-12-12) | 9 of 31 (29%) | 6 of 30 (20%) | 24 (median), 102 max |
 | Qwen4 and gpt-oss together | 27 of 31 (87%) | 19 of 30 (63%) | |
 | gpt-oss and 27b together | 28 of 31 (90%) | 23 of 30 (77%) | |
 | 4b and 27b together | 28 of 31 (90%) | 28 of 30 (93%) | |
@@ -76,8 +77,10 @@ What this means:
   for coding (an uncensored copy at Q6_K, 51.3 GB, `/data/llm-models/dealignai-Qwen4-35B-A3B-Q6_K.gguf`; Ollama's
   "55.5B" label is misleading). No quantization of good quality fits the 24 GB card (Q4_K_M is 37.4 GB). This test ran it
   through Ollama, the SLOW path (about 25 tokens/s); the Local-AI project already serves it through llama-server
-  (`lib/llama_engine.py`, `--n-cpu-moe 12`, about 90 tokens/s). The test is being rerun on that engine; the row above
-  measures Ollama's speed as much as the model. Rule from here: check a model's real identity (`ollama show`) and the
+  (`lib/llama_engine.py`, `--n-cpu-moe 12`, about 90 tokens/s). The rerun on that engine (2026-12-12, same 61 questions,
+  same prompt): 9 of 31 caught, 6 of 30 false alarms, 24 s per question (5 times faster). Every answer finished
+  normally (finish_reason stop on all 61, none timed out or cut short), so the low catch rate is the model's judgment on
+  this task, not timing. gpt-oss:20b (26 of 31, 7 s) stays the screen's sorter by measurement, pending the owner's yes. Rule from here: check a model's real identity (`ollama show`) and the
   engine it is meant to run on before benchmarking it.
 
 ## 4. Where the saving comes from (honest split)
