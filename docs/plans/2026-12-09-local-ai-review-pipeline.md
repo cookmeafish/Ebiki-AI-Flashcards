@@ -72,10 +72,13 @@ What this means:
   catch them. Added to gpt-oss it catches one more (27 of 31) at no extra false alarms, for about 17 times the time.
   So for this screen gpt-oss:20b stays, by measurement; Qwen4 stays the default for every other local job unless a
   measurement there says otherwise. The owner and oversight were told before anything ran on another model.
-- **Which Qwen4 this was (found 2026-12-12):** only the 55B experimental build, which does not fit the 24 GB card. The
-  Qwen4 that reviews praise for coding is Qwen4-35B-A3B, a 35B model with 3B active that fits the card and is reported
-  fast. It is not installed and has not been tested. So this result says nothing about Qwen4-35B-A3B. Rule from here: a
-  model is named by its exact variant in every test and report, and its size is checked against the card first.
+- **Which Qwen4 this was (corrected 2026-12-12):** local-qwen4-uncensored IS Qwen4-35B-A3B, the variant reviews praise
+  for coding (an uncensored copy at Q6_K, 51.3 GB, `/data/llm-models/dealignai-Qwen4-35B-A3B-Q6_K.gguf`; Ollama's
+  "55.5B" label is misleading). No quantization of good quality fits the 24 GB card (Q4_K_M is 37.4 GB). This test ran it
+  through Ollama, the SLOW path (about 25 tokens/s); the Local-AI project already serves it through llama-server
+  (`lib/llama_engine.py`, `--n-cpu-moe 12`, about 90 tokens/s). The test is being rerun on that engine; the row above
+  measures Ollama's speed as much as the model. Rule from here: check a model's real identity (`ollama show`) and the
+  engine it is meant to run on before benchmarking it.
 
 ## 4. Where the saving comes from (honest split)
 Tonight's screen follow-up on 2.4 used 10 Claude helper agents (5 flag readers, 5 blind-solve or review agents for
