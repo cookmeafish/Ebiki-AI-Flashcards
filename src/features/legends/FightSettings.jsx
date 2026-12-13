@@ -1,12 +1,13 @@
 // FIGHT SETTINGS: one compact row under a fight's intro card (a raid, a Legends boss or Legendary). Closed, it reads
 // like a caption ("Spanish · Ebi speaks English · Word hints"); open, it shows the few controls a fight uses. Every
 // value is the MODE's own study setting (ctx.study.rules / setRules, kit/fightSettings.js), so Study and fights stay
-// ONE setting; the deck is the mode deck (ctx.cards.setModeDeck). Language-only controls hide in general modes.
+// ONE setting; the deck is the selected deck, shown read only (DeckNote: the header picker changes it). Language-only controls hide in general modes.
 // `ctx` must be a fight ctx (kit fightCtx). `allowStyle`: the fight can open questions on their choices.
 import { useState } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { LANGS, isDistinctSpoken, langFromName, langDisplayName } from '../../config/languages'
 import { isImmersive } from '../kit/fightSettings'
+import DeckNote from '../kit/DeckNote'
 import { sameLanguage } from '../../utils/tapTokens'
 
 const asOption = (name) => (isDistinctSpoken(name) ? name : (langFromName(name)?.label || name))
@@ -17,7 +18,7 @@ const LANG_OPTIONS = LANGS.filter((l) => l.code !== 'auto').map((l) => l.label)
 // questions are being checked after Fight was pressed: a change then would start the fight on the old questions).
 export default function FightSettings({ ctx, allowStyle = false, busy: rewriting = false, locked = false, deckLocked = false, runSize = null }) {
   const busy = rewriting || locked
-  const { t, subject, cards } = ctx
+  const { t, subject } = ctx
   const f = ctx.fight
   const [open, setOpen] = useState(false)
   if (!f || !ctx.study?.setRules) return null
@@ -25,7 +26,6 @@ export default function FightSettings({ ctx, allowStyle = false, busy: rewriting
   const isLang = !!subject.isLanguage
   const appLang = subject.appLang || subject.userLang
   const set = (change) => { if (!busy) f.set(change) }
-  const decks = cards?.decks || []
   const deck = subject.modeDeck || ''
   const learned = isLang ? asOption(r.learnLang) : ''
   const speaks = r.speaks ? asOption(r.speaks) : ''
@@ -66,15 +66,11 @@ export default function FightSettings({ ctx, allowStyle = false, busy: rewriting
       {open && (
         <div style={{ padding: '4px 14px 14px', display: 'grid', gap: 12 }}>
           <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
-            <label style={field}>
+            <div style={field}>
               <span style={label}>{t('lg_fsDeck')}</span>
-              {decks.length && ctx.ankiConnected !== false ? (
-                <select value={decks.includes(deck) ? deck : ''} disabled={busy || deckLocked} onChange={(e) => { if (e.target.value) cards.setModeDeck(e.target.value) }} style={select}>
-                  {!decks.includes(deck) && <option value="">{deck ? `${deck} (?)` : t('lg_deckChoose')}</option>}
-                  {decks.map((d) => <option key={d} value={d}>{d}</option>)}
-                </select>
-              ) : <span style={{ fontSize: 12.5, color: C.warning, fontWeight: 700 }}>{deck || t('lg_noDeck')}</span>}
-            </label>
+              {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
+              <DeckNote ctx={ctx} label="" />
+            </div>
             {isLang && (
               <label style={field}>
                 <span style={label}>{t('lg_fsLearn')}</span>

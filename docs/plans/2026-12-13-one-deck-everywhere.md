@@ -49,7 +49,9 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
   tapped-word card, Chat cards and Help's deck-edit receipt lost their first-deck fallback; every add with no deck
   says `deck_chooseFirst` and adds nothing; Picture's select is read only. Settings' "Clear saved questions" keeps its
   picker as an explicit target (`data-deck-target`), starting at the selected deck.
-- [ ] T5 Fight settings / NodeRun / Roleplay pickers → "Choose a deck" button (#11)
+- [x] T5 Fight settings / NodeRun / Roleplay pickers → "Choose a deck" button (#11). One kit part, `kit/DeckNote.jsx`
+  (the selected deck read only, else the button), through a generic `ctx.cards.chooseDeck()` (opens the header
+  picker); `setModeDeck` stays for code that picks a course's own deck. On screen: covered by the T9 walk.
 - [ ] T6 Chat: "Also reading" context only; list by deck (#12, #13)
 - [ ] T7 Cross-window sync + live session banner + live-region announcement (#21)
 - [ ] T8 Help wording, Stats label (#15, #18, #19)

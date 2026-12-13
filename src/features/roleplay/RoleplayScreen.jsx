@@ -12,6 +12,7 @@ import { EVENTS } from '../events'
 import { ChunkyButton, EbiSays, depthBorder } from '../ui'
 import { TalkButton, voiceChatOn, useVoiceChat, readPracticeLog, recordPractice, recentTopics } from '../kit'
 import { learnerLevelLine } from '../kit/learnerStore'
+import DeckNote from '../kit/DeckNote'
 import { parseScenarios, cleanScenario, normalizeScorecard, axesFor, scoreAsPractice, mistakesAsMisses, SCORE_MAX, MIN_TURNS_TO_SCORE } from './scoring'
 import {
   buildScenarioPrompt, buildImageScenarioPrompt, buildCustomScenarioPrompt, buildSceneSystem, buildSceneTurn,
@@ -239,7 +240,6 @@ export default function RoleplayScreen({ onExit, params }) {
 
   if (phase === 'card' && card) {
     const axes = axesFor(subject)
-    const decks = ctx.cards.decks || []
     return (
       <div style={{ maxWidth: 680, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -270,16 +270,10 @@ export default function RoleplayScreen({ onExit, params }) {
             {ctx.ankiConnected === false
               ? <div style={{ fontSize: 12.5, color: C.warning, marginBottom: 6 }}>{t('rp_ankiOff')}</div>
               : !subject.modeDeck && (
-                // New cards go to the MODE's deck: pick it right here (saved on the mode, like Legends' deck picker).
+                // New cards go to the selected deck; with none, "Choose a deck" opens the header picker.
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12.5, color: C.warning, marginBottom: 6 }}>
                   {t('rp_noDeck')}
-                  {decks.length > 0 && (
-                    <select value="" aria-label={t('rp_pickDeck')} onChange={(e) => { if (e.target.value) ctx.cards.setModeDeck(e.target.value) }}
-                      style={{ padding: '4px 8px', borderRadius: RADIUS.sm, border: `1px solid ${C.border}`, background: C.surfaceAlt, color: C.ink, fontSize: 12.5 }}>
-                      <option value="">{t('rp_pickDeck')}</option>
-                      {decks.map((d) => <option key={d} value={d}>{d}</option>)}
-                    </select>
-                  )}
+                  <DeckNote ctx={ctx} label="" />
                 </div>
               )}
             <div style={{ display: 'grid', gap: 8 }}>

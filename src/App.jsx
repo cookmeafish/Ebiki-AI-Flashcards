@@ -61,7 +61,7 @@ import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
-import DeckSwitch, { ChooseDeckButton } from './components/DeckSwitch'
+import DeckSwitch, { ChooseDeckButton, openHeaderDeckPicker } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
@@ -15817,7 +15817,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     // the app's text <-> card HTML conventions (bold "Label:" lines, line breaks, escaping).
     cards: {
       decks: Array.isArray(ankiDecks) ? ankiDecks : [], // the collection's decks ([] while Anki is not connected)
-      setModeDeck: (deck) => selectDeck(deck), // picking a deck selects it (its own settings come with it)
+      setModeDeck: (deck) => selectDeck(deck), // a deck chosen by CODE (a course's own deck); people use chooseDeck
+      // The one way a screen asks the PERSON for a deck (2026-12-13, one deck everywhere): opens the header picker.
+      chooseDeck: () => openHeaderDeckPicker(),
       addNew: addNewCard,
       createDeck: async (deck) => { await srs.createDeck(deck); try { const d = await srs.getDecks(); if (Array.isArray(d)) setAnkiDecks(d) } catch { /* the list refreshes later */ } },
       // How many notes a deck (and its subdecks) holds; null when the store can't say.

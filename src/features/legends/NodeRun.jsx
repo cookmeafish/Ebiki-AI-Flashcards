@@ -11,6 +11,7 @@ import { useFocusHold } from '../registry'
 import { ChunkyButton, EbiSays, ProgressBar, Card, tCount } from '../ui'
 import { QuizRunner, RuleCardButton, buildScenePrompt, parseScene, voiceFor, SCENE_ROLE, SCENE_JOBS, SCENE_MAX_TOKENS, judgeStrike, fightCtx, generationKey } from '../kit'
 import FightSettings from './FightSettings'
+import DeckNote from '../kit/DeckNote'
 import { featureCfg } from '../registry'
 import { gradeAnswer, gradeFromStrike } from '../../config/grading'
 import { learnerLevelLine } from '../kit/learnerStore'
@@ -223,24 +224,10 @@ export function ItemAddList({ ctx, modeId, areaId, itemIds, folded = false }) {
   )
 }
 
-// Which deck the mode's cards go to: the mode's saved deck, chosen here (and saved on the mode, like Settings >
-// Cards & Anki). With no deck chosen yet nothing is added: the first deck of the collection is no safe guess.
+// Which deck the cards go to: the selected deck, read only, or "Choose a deck" (the header picker). Never a picker
+// of its own (2026-12-13, one deck everywhere). With no deck nothing is added.
 export function DeckPicker({ ctx }) {
-  const { t, subject, cards } = ctx
-  const decks = cards.decks || []
-  const deck = subject.modeDeck || ''
-  // The mode already has a deck and only Anki is unreachable: never "pick a deck".
-  if (ctx.ankiConnected === false || !decks.length) return <span style={{ fontSize: 12.5, color: C.warning }}>{t(deck && ctx.ankiConnected === false ? 'lg_noAnki' : 'lg_noDeck')}</span>
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 12.5, fontWeight: 700, color: deck ? C.inkDim : C.warning }}>
-      {deck ? t('lg_deckFor') : t('lg_pickDeckFirst')}
-      <select value={decks.includes(deck) ? deck : ''} onChange={(e) => { if (e.target.value) cards.setModeDeck(e.target.value) }}
-        style={{ fontFamily: FONT.body, fontSize: 12.5, fontWeight: 700, padding: '4px 8px', borderRadius: RADIUS.sm, border: `1px solid ${deck ? C.border : C.warning}`, background: C.surfaceAlt, color: C.ink, maxWidth: 260 }}>
-        {!decks.includes(deck) && <option value="">{deck ? `${deck} (?)` : t('lg_deckChoose')}</option>}
-        {decks.map((d) => <option key={d} value={d}>{d}</option>)}
-      </select>
-    </label>
-  )
+  return <DeckNote ctx={ctx} label={ctx.subject?.modeDeck ? ctx.t('lg_deckFor') : ctx.t('lg_pickDeckFirst')} />
 }
 
 // "Add these to my deck" for a list of items; shows what happened.
