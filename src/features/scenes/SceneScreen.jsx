@@ -156,7 +156,7 @@ export default function SceneScreen({ onExit }) {
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
       <button onClick={onExit} style={{ border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', marginBottom: 12, fontSize: 13 }}>← {t('sc_back')}</button>
-      <EbiSays pose={poseFile('book')}>{subject.isLanguage ? t('sc_introLang', { lang: subject.learnLang }) : t('sc_introGeneral', { subject: subject.name })}</EbiSays>
+      <EbiSays pose={poseFile('book')}>{subject.isLanguage ? t('sc_introLang', { lang: subject.learnLang }) : t('sc_introGeneral', { subject: subject.label || subject.name })}</EbiSays>
       {!ai.hasKey && <div style={{ color: C.warning, fontSize: 13, marginTop: 12 }}>{t('sc_needKey')}</div>}
       {error && <div role="alert" style={{ color: C.danger, fontSize: 13, marginTop: 10 }}>{error}</div>}
       <input value={theme} onChange={(e) => setTheme(e.target.value)} placeholder={t('sc_themePlaceholder')}

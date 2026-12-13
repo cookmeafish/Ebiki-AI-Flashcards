@@ -563,7 +563,7 @@ export default function LegendsScreen() {
               Ebi builds your own map (choose your own adventure). A course is offered only to a mode it fits. */}
           {/* A smaller Ebi stays BESIDE the bubble on a phone (at 96 px the bubble wrapped under him and pushed the
               course button below the bottom bar). */}
-          <EbiSays pose={poseFile('king')} size={64} basis={140}>{t('lg_pickTitle', { subject: subject.name })}</EbiSays>
+          <EbiSays pose={poseFile('king')} size={64} basis={140}>{t('lg_pickTitle', { subject: subject.label || subject.name })}</EbiSays>
           {error && <div role="alert" style={{ color: C.danger, fontSize: 13 }}>{error}</div>}
           {(() => {
             const fit = careers.filter((c) => careerMatches(c, subject))
@@ -610,7 +610,7 @@ export default function LegendsScreen() {
                 <div data-pick="adventure" style={{ ...tile, border: `2px solid ${fit.length ? C.border : C.info}` }}>
                   <div style={{ fontSize: 30 }}>🗺️</div>
                   <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 19 }}>{t('lg_pickAdventure')}</div>
-                  <div style={{ fontSize: 13.5, color: C.inkDim, lineHeight: 1.5 }}>{t('lg_pickAdventureDesc', { subject: subject.name })}</div>
+                  <div style={{ fontSize: 13.5, color: C.inkDim, lineHeight: 1.5 }}>{t('lg_pickAdventureDesc', { subject: subject.label || subject.name })}</div>
                   {/* An adventure put aside for the course comes back as it was (a new one would be written over nothing). */}
                   {parked.adventure
                     ? <ChunkyButton color={C.info} variant={fit.length ? 'ghost' : undefined} onClick={async () => { if (!(await switchMapKind(modeId, 'adventure'))) setError(t('lg_errSave')) }}>▶ {t('lg_resumeAdventure')}</ChunkyButton>

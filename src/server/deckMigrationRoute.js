@@ -1,7 +1,7 @@
 // /api/deck-migration: the server half of the ONE-TIME move to "each deck owns one teaching record" (2026-12-13).
 // The plan itself is pure (src/utils/deckMigration.js) and runs on the page, which knows Anki's deck list. This route
 // only gives it what lives on disk and makes the backup:
-//   GET                      → { done, usage: { <id>: { chats, knowledge, map } } }   (done = the marker exists)
+//   GET                      → { done, usage: { <id>: { chats, knowledge, map, parked } } }   (done = the marker exists)
 //   POST { action: 'backup' } → { ok, dir }   modes/, chats/ and features/ copied into the APP folder's
 //                                             local-data-backup-deck-records-<stamp>/ (never the shared folder)
 //   POST { action: 'done', report: [..] } → { ok }   writes the marker modes/.deck-records.json (a dot file: the modes
@@ -15,7 +15,8 @@ export function createDeckMigrationRoute({ dataPath, appRoot, isOffline, readUtf
   const list = (dir) => { try { return fs.readdirSync(dir) } catch (e) { if (e.code === 'ENOENT') return []; throw e } }
   const readJson = (file) => { try { return JSON.parse(readUtf8(file)) } catch (e) { if (e.code === 'ENOENT' || e instanceof SyntaxError) return null; throw e } }
 
-  // What each record holds that a removal would lose: chats tagged with its NAME, knowledge files, a Legends map.
+  // What each record holds that a removal would lose: chats tagged with its NAME, knowledge files, a Legends map, a
+  // parked course or adventure. (Name-keyed stores are merged into the keeper by the page, not counted.)
   // A learner level alone is not use (seeded from evidence, cheap to earn again).
   const usage = () => {
     const modesDir = dataPath('modes')
@@ -33,7 +34,8 @@ export function createDeckMigrationRoute({ dataPath, appRoot, isOffline, readUtf
       if (!cfg || cfg.id === undefined || cfg.id === null) continue
       const knowledge = list(path.join(modesDir, d, 'knowledge')).filter((f) => !f.startsWith('.')).length
       const map = readJson(dataPath('features', 'legends', `map-${cfg.id}.json`))
-      out[String(cfg.id)] = { chats: chatsByName.get(cfg.name) || 0, knowledge, map: !!map }
+      const parked = ['course', 'adventure'].some((k) => fs.existsSync(dataPath('features', 'legends', `park-${cfg.id}-${k}.json`)))
+      out[String(cfg.id)] = { chats: chatsByName.get(cfg.name) || 0, knowledge, map: !!map, parked }
     }
     return out
   }

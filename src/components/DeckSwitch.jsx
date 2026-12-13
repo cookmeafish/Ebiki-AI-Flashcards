@@ -21,13 +21,18 @@ const gearBtn = {
   borderRadius: `0 ${RADIUS.md - 1}px ${RADIUS.md - 1}px 0`, color: C.inkDim, cursor: 'pointer', flex: 'none',
 }
 
-export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false }) {
+// offline (Anki not connected): the picker still switches between known decks' settings, and says Anki is down (a
+// dimmed name, an amber dot, the tooltip) so a closed Anki is visible from the header.
+export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
   const wrap = compact ? { display: 'flex', minWidth: 0, flex: '1 1 0' } : { display: 'flex', minWidth: 0, flex: '0 1 auto', maxWidth: SEG_MAX }
   const opts = compact ? options.map(({ icon, ...o }) => o) : options // eslint-disable-line no-unused-vars
+  const groupTip = offline && options.length ? `${offlineLabel}. ${tip}` : tip
   return (
-    <div role="group" aria-label={tip} className="tip tip-b" data-tip={tip} style={shell(compact)}>
-      {options.length ? (
-        <Dropdown value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={ariaLabel} wrapStyle={wrap} style={deckSeg(compact)} />
+    <div role="group" aria-label={groupTip} className="tip tip-b" data-tip={groupTip} style={shell(compact)}>
+      {options.length ? (<>
+        <Dropdown value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={offline ? `${ariaLabel} (${offlineLabel})` : ariaLabel} wrapStyle={wrap} style={{ ...deckSeg(compact), ...(offline ? { color: C.inkDim } : {}) }} />
+        {offline && <span aria-hidden="true" style={{ alignSelf: 'center', width: 8, height: 8, borderRadius: '50%', background: C.warning, margin: '0 8px 0 2px', flex: 'none' }} />}
+      </>
       ) : (
         <button type="button" disabled aria-label={offlineLabel}
           style={{ ...deckSeg(compact), color: C.inkDim, opacity: 0.5, cursor: 'default', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

@@ -18,7 +18,7 @@ test('MIGRATION_MARK is the meta key', () => assert.equal(MIGRATION_MARK, 'deckR
 
 test('already migrated: nothing to do', () => {
   const p = planDeckMigration(recs, { meta: { deckRecords: 1 }, usage, ankiDecks: ['Vocab', 'Chess'] })
-  assert.deepEqual(p, { done: true, remove: [], newDecks: [], report: [] })
+  assert.deepEqual(p, { done: true, remove: [], newDecks: [], merges: [], report: [] })
 })
 
 test('a shared deck keeps the record with the most use; used others get their own new deck; unused ones are removed', () => {
@@ -59,7 +59,28 @@ test('the report has one plain line per decision, naming records and decks', () 
 
 test('Anki list unknown (null): refuse to plan (no decisions on a failed read)', () => {
   const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: null })
-  assert.deepEqual(p, { done: false, blocked: 'ankiUnknown', remove: [], newDecks: [], report: [] })
+  assert.deepEqual(p, { done: false, blocked: 'ankiUnknown', remove: [], newDecks: [], merges: [], report: [] })
+})
+
+// Review fixes (2026-12-13): a parked course or adventure is use; new deck names avoid every record's deck, not only
+// Anki's; a removed record's name-keyed stores (hooks, grammar notes, Discover) go to the record keeping the deck.
+test('a parked course or adventure counts as use: the record gets its own deck instead of being removed', () => {
+  const u = { ...usage, 1: { chats: 0, map: false, knowledge: 0, parked: true } }
+  const p = planDeckMigration(recs, { meta: {}, usage: u, ankiDecks: ['Vocab', 'Chess'] })
+  assert.deepEqual(p.remove, [])
+  assert.deepEqual(p.newDecks.map((n) => n.recordId).sort(), [1, 9])
+})
+
+test('a new deck name never takes a deck another record points at, even one Anki no longer has', () => {
+  const r = [R(1, 'Kept', 'Shared'), R(2, 'Gone Deck', 'Shared'), R(3, 'Other', 'Gone Deck')]
+  const u = { 1: { chats: 3 }, 2: { chats: 1 }, 3: { chats: 1 } }
+  const p = planDeckMigration(r, { meta: {}, usage: u, ankiDecks: ['Shared'] })
+  assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'Gone Deck 2' }])
+})
+
+test('a removed record hands its stores to the record keeping the deck', () => {
+  const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
+  assert.deepEqual(p.merges, [{ from: 1, to: 13 }])
 })
 
 test('the input records are not changed', () => {

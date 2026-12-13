@@ -205,7 +205,7 @@ export default function RoleplayScreen({ onExit, params }) {
     return (
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         {back}
-        <EbiSays pose={poseFile('singer')}>{subject.isLanguage ? t('rp_introLang', { lang: subject.learnLang }) : t('rp_introGeneral', { subject: subject.name })}</EbiSays>
+        <EbiSays pose={poseFile('singer')}>{subject.isLanguage ? t('rp_introLang', { lang: subject.learnLang }) : t('rp_introGeneral', { subject: subject.label || subject.name })}</EbiSays>
         {!ai.hasKey && <div style={{ color: C.warning, fontSize: 13, marginTop: 12 }}>{t('rp_needKey')}</div>}
         {errorLine}
         <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 17, color: C.ink, margin: '18px 0 8px' }}>{t('rp_pick')}</div>

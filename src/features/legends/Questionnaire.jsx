@@ -46,8 +46,8 @@ export default function Questionnaire({ t, subject, onDone, onBack, focus = fals
   const set = (patch) => setAnswers((a) => ({ ...a, ...patch }))
   const ready = name === 'reason' ? !!answers.reason : name === 'know' ? answers.selfRating > 0 : name === 'goal' ? !!answers.goal : true
   const question = {
-    reason: t('lg_qReason', { subject: subject.name }),
-    know: t('lg_qKnow', { subject: subject.name }),
+    reason: t('lg_qReason', { subject: subject.label || subject.name }),
+    know: t('lg_qKnow', { subject: subject.label || subject.name }),
     goal: t('lg_qGoal'),
     style: t('lg_qStyle'),
     start: t('lg_qStart'),

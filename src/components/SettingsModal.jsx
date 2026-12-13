@@ -501,7 +501,7 @@ export default function SettingsModal(p) {
     openModeStudio,
     // Mode config
     activeMode, updateActiveMode, defaultStudyRules, defaultGeneralStudyRules,
-    ankiConnected, refreshAnkiConnection, ankiDecks, ankiDeck, setAnkiDeck, ankiFormat,
+    ankiConnected, refreshAnkiConnection, ankiDecks, ankiDeck, linkToDeck, ankiFormat,
     // Knowledge
     knowledgeFiles, knowledgeDragging, setKnowledgeDragging, handleKnowledgeDrop,
     handleKnowledgeFileInput, toggleKnowledgeFile, deleteKnowledgeFile, knowledgeStatus, knowledgeBusy,
@@ -646,7 +646,7 @@ export default function SettingsModal(p) {
           {deckName ? t('deck_missingNote', { deck: deckName }) : t('deck_unlinkedNote')}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
             {freeDecks.length > 0 && (
-              <select aria-label={t('deck_linkTo')} value="" onChange={(e) => { if (e.target.value) setAnkiDeck(e.target.value) }} style={{ ...S.select, minWidth: 'min(160px, 100%)', maxWidth: '100%' }}>
+              <select aria-label={t('deck_linkTo')} value="" onChange={(e) => { if (e.target.value) linkToDeck(e.target.value) }} style={{ ...S.select, minWidth: 'min(160px, 100%)', maxWidth: '100%' }}>
                 <option value="" disabled>{t('deck_linkTo')}</option>
                 {freeDecks.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>

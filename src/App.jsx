@@ -1605,7 +1605,10 @@ export default function App() {
   const ankiFormat = activeMode
   const ankiDeck = activeMode.ankiDeck || ''
   const switchActiveModeRef = useRef(null) // set beside switchActiveMode (declared further down)
-  const setAnkiDeck = (deck) => {
+  // RE-LINKS the active settings to another deck: Settings' "Link to a deck" for settings whose deck is gone, and
+  // selectDeck for settings that never had one. Every other deck pick goes through selectDeck (2026-12-13: a raid's
+  // deck pick moved the active deck's settings, chats and map onto the picked deck).
+  const linkToDeck = (deck) => {
     // An empty `modes` means the modes READ failed and the app is running on the
     // in-memory default. Posting that would tell the server every mode folder is
     // gone. Never write a deck choice out of a state we did not load.
@@ -5166,9 +5169,13 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         if (c.adopt && modesRef.current.find((m) => m.id === c.id)?.name === c.suggested) continue
         if (updateModeById(c.id, { name: c.suggested }, { migrate: false })) setAiErrorNotice(tLiveRef.current(c.adopt ? 'mode_renamedElsewhere' : 'mode_nameTakenElsewhere', { name: c.name, newName: c.suggested })) // adopt: our own mode, renamed on another computer
       }
+      // A record refused because its deck already has settings (made on another computer or tab meanwhile) never
+      // reached the disk: a failed save, so callers roll back and the migration writes no marker.
+      const deckTaken = Array.isArray(d?.deckTaken) ? d.deckTaken : []
+      if (deckTaken.length) setAiErrorNotice(tLiveRef.current('deck_takenElsewhere', { deck: deckTaken[0]?.deck || '' }))
       // `saveOk` rides on the list (callers still read it as the conflicts): onboarding must not finish on a
       // first mode that never reached the disk.
-      return Object.assign(conflicts, { saveOk: !!(res && res.ok) })
+      return Object.assign(conflicts, { saveOk: !!(res && res.ok) && !deckTaken.length, deckTaken })
     }).catch(() => { setAiErrorNotice(tLiveRef.current('mode_saveFailed')); return Object.assign([], { saveOk: false }) }) // no server (network error): said, like a refused save
     return modesSaveRef.current
   }
@@ -5388,6 +5395,12 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   })
 
+  useEffect(() => {
+    if (!deckBrowserActive || !ankiDeck || ankiDeck === deckBrowserDeckRef.current || !ankiDecks.includes(ankiDeck)) return
+    if (deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) return
+    resetDeckReview(); setDeckBrowserNotes([]); deckNotesDeckRef.current = null
+    setDeckBrowserDeck(ankiDeck); loadDeckNotes(ankiDeck)
+  }, [ankiDeck]) // eslint-disable-line react-hooks/exhaustive-deps
   const openDeckBrowser = async () => {
     if (!ankiConnected || deckBrowserOpenRef.current) return
     deckBrowserOpenRef.current = true
@@ -5397,10 +5410,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       let decks = await srs.getDecks().catch(() => null)
       if (!decks) { await new Promise((r) => setTimeout(r, 1000)); decks = await srs.getDecks().catch(() => null) }
       if (decks) setAnkiDecks(decks)
-      // Respect the user's last-chosen deck (persisted in localStorage → deckBrowserDeck) if it still
-      // exists; only fall back to the mode deck / first deck when nothing valid is saved. Without this
-      // the browser reset to decks[0] ("Comptia Security+ Test") on every open, discarding the choice.
-      const deck = !decks ? (deckBrowserDeck || ankiDeck || '') : (deckBrowserDeck && decks.includes(deckBrowserDeck)) ? deckBrowserDeck : ((ankiDeck && decks.includes(ankiDeck)) ? ankiDeck : (decks[0] || ''))
+      // The SELECTED deck (the header's) first: one deck everywhere (2026-12-13; the browser kept its own and showed
+      // another deck under the selected deck's title). Then the last one browsed, then the first deck.
+      const has = (d) => !!d && (!decks || decks.includes(d))
+      const deck = has(ankiDeck) ? ankiDeck : has(deckBrowserDeck) ? deckBrowserDeck : ((decks && decks[0]) || '')
       setDeckBrowserDeck(deck)
       setDeckBrowserActive(true)
       setDeckBrowserNotes([])
@@ -11900,6 +11913,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // it: a hook that finished generating after a mode switch then saved the NEW mode's hooks over the
   // OLD mode's stored set, erasing them.
   const hooksModeIdRef = useRef(null)
+  const [storesTick, setStoresTick] = useState(0) // bumped when another record's stores were merged into the active one
   const modeNameById = (id) => modesRef.current.find((m) => m.id === id)?.name
   useEffect(() => {
     // Not before the real modes load: until then activeMode is the in-memory default, and a saved
@@ -11934,7 +11948,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     load()
     return () => { cancelled = true; clearTimeout(retry) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeModeId, configLoaded])
+  }, [activeModeId, configLoaded, storesTick])
   const foldHookWord = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
   // Accents kept (case folded): "té" and "te" are different words, and one key showed the hooks of one on the
   // other's card. (An accentless word keeps exactly its old key.)
@@ -12011,7 +12025,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     load()
     return () => { cancelled = true; clearTimeout(retry) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeModeId, configLoaded])
+  }, [activeModeId, configLoaded, storesTick])
   const addGrammarSlips = (front, notes) => {
     const fresh = (notes || []).filter((n) => n && n.type === 'grammar' && n.text)
     if (!fresh.length) return
@@ -13308,6 +13322,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }
     if (selectingDeckRef.current) return false
     if (!modesLoadedRef.current || dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return false }
+    const active = modesRef.current.find((m) => m.id === activeModeIdRef.current)
+    if (active && active !== defaultMode && !active.ankiDeck) { linkToDeck(deck); setStudyDeck(deck); return true }
     selectingDeckRef.current = true
     try {
       if (!(await endStudyForModeSwitchRef.current())) return false
@@ -13406,7 +13422,6 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (removed.has(String(activeModeIdRef.current)) && !(await endStudyForModeSwitchRef.current())) return
       const backup = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backup' }) })
       if (!backup.ok) return
-      for (const n of plan.newDecks) await srs.createDeck(n.deck)
       const before = modesRef.current
       const list = before.filter((m) => !removed.has(String(m.id))).map((m) => {
         const n = plan.newDecks.find((x) => String(x.recordId) === String(m.id))
@@ -13416,7 +13431,15 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
       const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
       const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
-      if (!saved || saved.saveOk === false) return
+      if (!saved || saved.saveOk === false) return // nothing written: no decks, no merge, no marker; the next start tries again
+      for (const n of plan.newDecks) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
+      for (const m of plan.merges || []) {
+        const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
+        if (from && to) await migrateModeStores(from, to)
+      }
+      // The keeper may be the active record, whose hooks and grammar notes are already in memory: read them again, or
+      // the next save would replace the merged copy.
+      if ((plan.merges || []).some((m) => String(m.to) === String(activeModeIdRef.current))) setStoresTick((n) => n + 1)
       srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
     }
     const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
@@ -15358,6 +15381,18 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
   // Refresh fixes that, so the user is stuck being told to do the one thing that
   // cannot work. When the add-on is genuinely absent the banner says so and offers
   // to install it, which the app can actually do (see /api/ankiconnect).
+  // The selected deck's settings point at a deck Anki no longer has (renamed or deleted there): said on the Study
+  // screens with the one fix, "How this deck teaches" (Link to a deck / Remove). Silent, Study used another deck.
+  const renderDeckGoneNote = (style = {}) => {
+    const deck = activeMode.ankiDeck
+    if (ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current) return null
+    return (
+      <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderRadius: RADIUS.md, border: '1px solid color-mix(in srgb, var(--c-warning) 40%, transparent)', background: 'color-mix(in srgb, var(--c-warning) 10%, transparent)', color: 'var(--c-ink)', fontSize: 13, lineHeight: 1.45, ...style }}>
+        <span style={{ flex: '1 1 220px', minWidth: 0 }}>{t('deck_missingNote', { deck })}</span>
+        <button onClick={openDeckSettings} className="ui-btn" style={{ ...S.ghostBtn, fontSize: 12, color: 'var(--c-warning)', borderColor: 'color-mix(in srgb, var(--c-warning) 40%, transparent)' }}>{t('hdr_deckSettings')}</button>
+      </div>
+    )
+  }
   const renderAnkiOfflineBanner = (style = {}) => {
     // FOUR different situations, and they need four different sentences. This used
     // to be one line - "Anki is not connected. Start Anki with AnkiConnect addon."
@@ -15705,7 +15740,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     },
     // The active mode, described for prompts. ANY subject: `isLanguage` only switches wording, never features.
     subject: {
-      modeId: activeMode.id, name: activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
+      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, // label = what the user reads (the deck); name = the internal key prompts and stores use isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
       deck: ankiDeck || ankiDecks[0] || '',
       modeDeck: ankiDeck, // the deck SAVED on the mode ('' = none chosen; `deck` above falls back to the first deck)
@@ -15729,7 +15764,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     // the app's text <-> card HTML conventions (bold "Label:" lines, line breaks, escaping).
     cards: {
       decks: Array.isArray(ankiDecks) ? ankiDecks : [], // the collection's decks ([] while Anki is not connected)
-      setModeDeck: (deck) => setAnkiDeck(deck), // saves the active mode's deck
+      setModeDeck: (deck) => selectDeck(deck), // picking a deck selects it (its own settings come with it)
       addNew: addNewCard,
       createDeck: async (deck) => { await srs.createDeck(deck); try { const d = await srs.getDecks(); if (Array.isArray(d)) setAnkiDecks(d) } catch { /* the list refreshes later */ } },
       // How many notes a deck (and its subdecks) holds; null when the store can't say.
@@ -16103,6 +16138,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             ariaLabel={t('hdr_deckLabel')}
             settingsLabel={t('hdr_deckSettings')}
             offlineLabel={t('hdr_deckOffline')}
+            offline={ankiConnected === false}
             onSettings={openDeckSettings}
             {...deckPicker()}
           />
@@ -16220,7 +16256,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           activeMode={activeMode} updateActiveMode={updateActiveMode}
           defaultStudyRules={defaultStudyRules} defaultGeneralStudyRules={defaultGeneralStudyRules}
           ankiConnected={ankiConnected} refreshAnkiConnection={refreshAnkiConnection} ankiDecks={ankiDecks}
-          ankiDeck={ankiDeck} setAnkiDeck={setAnkiDeck} ankiFormat={ankiFormat}
+          ankiDeck={ankiDeck} linkToDeck={linkToDeck} ankiFormat={ankiFormat}
           knowledgeFiles={knowledgeFiles} knowledgeDragging={knowledgeDragging} setKnowledgeDragging={setKnowledgeDragging}
           handleKnowledgeDrop={handleKnowledgeDrop} handleKnowledgeFileInput={handleKnowledgeFileInput}
           toggleKnowledgeFile={toggleKnowledgeFile} deleteKnowledgeFile={deleteKnowledgeFile}
@@ -16270,7 +16306,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <img src={shrimpUrl(poseFile('book'))} alt="" style={{ width: 60, height: 60, objectFit: 'contain', flexShrink: 0 }} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.name}</div>
+                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || activeMode.name}</div>
                   <div className="ui-page-title" style={{ fontSize: 32, overflowWrap: 'anywhere' }}>{t('deckBrowser')}</div>
                 </div>
               </div>
@@ -16333,7 +16369,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   if (nextDeck !== deckBrowserDeck) { setDeckBrowserNotes([]); deckNotesDeckRef.current = null }
                   // nextDeck, never e.target.value: after the await above React has already reset the
                   // controlled <select> to the OLD deck, which then loaded under the new deck's name.
-                  if (nextDeck) loadDeckNotes(nextDeck)
+                  if (nextDeck) { loadDeckNotes(nextDeck); if (nextDeck !== ankiDeck) selectDeck(nextDeck) } // browsing a deck selects it
                   else { deckNotesReqRef.current++; setDeckBrowserLoading(false) } // a load in flight would fill the empty picker (and its finally no longer clears the spinner)
                 }}
                 style={{ ...S.select, minWidth: 150 }}>
@@ -17198,7 +17234,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <img src={shrimpUrl(poseFile('idea'))} alt="" aria-hidden="true" style={{ width: 60, height: 60, objectFit: 'contain' }} />
                 <div>
-                  <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                  <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                   <h2 className="ui-page-title">{t('discoverTitle')}</h2>
                 </div>
               </div>
@@ -17259,9 +17295,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           {/* Second pass: a split hero, words on the left and Ebi on the right (stacked on narrow windows). */}
           <div className="sh-hero">
             <div style={{ minWidth: 0 }}>
-            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.name}</div>
+            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || activeMode.name}</div>
             <div className="ui-page-title" style={{ fontSize: 48, marginBottom: 12 }}>{t('studyTitle')}</div>
             <div style={{ fontSize: 16, color: 'var(--c-ink-dim)', fontWeight: 600, lineHeight: 1.55, marginBottom: 26 }}>{t('studyTagline')}</div>
+            {renderDeckGoneNote({ marginBottom: 16 })}
             <div className="sh-cta" style={{ display: 'flex', gap: 12 }}>
               <button
                 onClick={startStudySession}
@@ -17360,7 +17397,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   <img src={shrimpUrl(poseFile('singer'))} alt="Ebi" style={{ width: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', height: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', objectFit: 'contain', marginBottom: 6 }} />
                   <div className="duo-title" style={{ fontSize: 30, marginBottom: 12 }}>{t('chat_withEbi')}</div>
                   <div className="duo-bubble" style={{ fontSize: 13.5, maxWidth: 480, margin: '0 auto 22px' }}>
-                    {apiKey ? <>{t('chat_introPre')}<strong>{activeMode.name}</strong>{t('chat_introPost')}</> : t('chat_noKeyLine')}
+                    {apiKey ? <>{t('chat_introPre')}<strong>{activeMode.ankiDeck || activeMode.name}</strong>{t('chat_introPost')}</> : t('chat_noKeyLine')}
                   </div>
                   {apiKey ? (
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: 640, margin: '0 auto' }}>
@@ -17675,7 +17712,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           <div className="ui-page" style={{ containerType: 'inline-size', containerName: 'stx' }}>
             <div className="ui-page-head">
               <div>
-                <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                 <h2 className="ui-page-title">{t('statsTitle')}</h2>
               </div>
             </div>
@@ -17826,7 +17863,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
                   <img src={shrimpUrl(poseFile('book'))} alt="" aria-hidden="true" style={{ width: 64, height: 64, objectFit: 'contain', flexShrink: 0 }} />
                   <div style={{ minWidth: 0 }}>
-                    <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                    <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                     <div className="ui-page-title" style={{ fontSize: 30 }}>{t('studySession')}</div>
                   </div>
                 </div>
@@ -17834,6 +17871,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 {ankiConnected === false && (
                   <div style={{ maxWidth: 520, margin: '0 auto 10px' }}>{renderAnkiOfflineBanner()}</div>
                 )}
+                {renderDeckGoneNote({ marginBottom: 12 })}
 
                 {/* No overflow:hidden here — it would clip the ⓘ tooltips that extend past the card edge
                     (nothing else paints outside; the sections only draw inset border lines). */}
@@ -19308,7 +19346,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                     {ankiDecks.length > 0 ? (
                       <select
                         value={pictureDeck()}
-                        onChange={(e) => setAnkiDeck(e.target.value)}
+                        onChange={(e) => selectDeck(e.target.value)}
                         style={{ background: 'linear-gradient(180deg, var(--c-surface), var(--c-surface-sunken))', color: 'var(--c-brand)', border: '1px solid rgba(223,37,64,.3)', borderRadius: 4, padding: '2px 4px', fontSize: 10, fontFamily: 'inherit' }}
                       >
                         {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}

@@ -68,7 +68,9 @@ export function deckEntries(records, ankiDecks) {
     }
   } else {
     const seen = new Set()
-    for (const r of list) {
+    // Name order, like Anki's own list (record order read as random in the picker).
+    const byName = list.filter((r) => r?.ankiDeck).sort((a, b) => String(a.ankiDeck).localeCompare(String(b.ankiDeck), undefined, { sensitivity: 'base' }))
+    for (const r of byName) {
       if (!r?.ankiDeck || seen.has(lower(r.ankiDeck))) continue
       seen.add(lower(r.ankiDeck))
       out.push({ ...entry(r.ankiDeck), unknown: true })

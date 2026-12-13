@@ -39,7 +39,13 @@ describe('deck migration route', () => {
   it('GET counts chats by record name, knowledge files and a map; a level is not counted', async () => {
     const r = await call('GET')
     expect(r.status).toBe(200)
-    expect(r.body).toEqual({ done: false, usage: { 3: { chats: 2, knowledge: 1, map: false }, 7: { chats: 0, knowledge: 0, map: true } } })
+    expect(r.body).toEqual({ done: false, usage: { 3: { chats: 2, knowledge: 1, map: false, parked: false }, 7: { chats: 0, knowledge: 0, map: true, parked: false } } })
+  })
+  it('a parked course or adventure counts (Legends park files)', async () => {
+    put('features/legends/park-3-adventure.json', { areas: [] })
+    const r = await call('GET')
+    expect(r.body.usage[3].parked).toBe(true)
+    expect(r.body.usage[7].parked).toBe(false)
   })
   it('backup copies modes, chats and features into the APP folder, the data untouched', async () => {
     const r = await call('POST', { action: 'backup' })

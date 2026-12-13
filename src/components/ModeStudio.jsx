@@ -241,6 +241,8 @@ Do NOT include the <mode> block while you are still asking questions. Include it
           )}
 
           {error && <div style={{ fontSize: 11, color: C.danger, lineHeight: 1.5 }}>{'⚠'} {error}</div>}
+          {/* No key: never a dead end. A deck can be made without Ebi (the header and + Add Deck give it settings at once). */}
+          {!apiKey && !applied && <div style={{ ...card, fontSize: 12.5, color: C.inkDim, lineHeight: 1.55 }}>{t(isEdit ? 'studioNeedKeyEdit' : 'studioNeedKeyCreate')}</div>}
         </div>
 
         {/* Composer */}

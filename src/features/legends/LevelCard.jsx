@@ -20,7 +20,7 @@ export default function LevelCard() {
       </div>
       {model
         ? <LevelChip t={t} learner={model} isLanguage={subject.isLanguage} />
-        : <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.45 }}>{t('lg_levelNone', { subject: subject.name })}</div>}
+        : <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.45 }}>{t('lg_levelNone', { subject: subject.label || subject.name })}</div>}
       <div style={{ marginTop: 10, fontSize: 12.5, fontWeight: 800, color: C.info }}>{model ? t('lg_levelOpen') : t('lg_levelFind')} →</div>
     </Card>
   )

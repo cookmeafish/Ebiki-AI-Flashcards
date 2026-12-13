@@ -83,7 +83,7 @@ export default function ListenScreen({ onExit }) {
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
       <button onClick={onExit} style={{ border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', marginBottom: 12, fontSize: 13 }}>← {t('ls_back')}</button>
-      <EbiSays pose={poseFile('singer')}>{subject.isLanguage ? t('ls_introLang', { lang: subject.learnLang }) : t('ls_introGeneral', { subject: subject.name })}</EbiSays>
+      <EbiSays pose={poseFile('singer')}>{subject.isLanguage ? t('ls_introLang', { lang: subject.learnLang }) : t('ls_introGeneral', { subject: subject.label || subject.name })}</EbiSays>
       <div style={{ fontSize: 13, color: C.inkDim, margin: '14px 0', lineHeight: 1.5 }}>{t('ls_how')}</div>
       {!ai.hasKey && <div style={{ color: C.warning, fontSize: 13, marginBottom: 10 }}>{t('ls_needKey')}</div>}
       {!engines.stt && <div style={{ color: C.warning, fontSize: 13, marginBottom: 10 }}>{t('ls_noStt')}</div>}
