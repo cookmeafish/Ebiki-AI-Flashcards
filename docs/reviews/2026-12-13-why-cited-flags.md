@@ -179,3 +179,8 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
 | S20 | 475 to 510, the last 36 (2.3 resource reuse, cloud, supply chain and providers, cryptographic, misconfiguration, side loading, jailbreak, zero-day) | 36 | 0 | 7 | No giveaway: the L1 asks repeat no word only the key carries, and the options are sibling categories. WEAK, kept (the plain cue is the concept): i2-3-01cada93.4, i2-3-72607afc.3, i2-3-37a7857a.3, i2-3-9e632540.5, i2-3-75b00eaa.5, i2-3-ad6a05c1.4, i2-3-7e2a523e.2. |
 
 **All 511 single flags read (2026-12-13).** Totals across S1 to S20: 16 STRONG (each rewritten and stamped, or accepted by oversight: email and voice call vector definitions), the rest clean or weak-kept with the reason above.
+- Oversight stamped i2-2-0ea4ef17.0.
+- **Correction (C4 landed early):** commit cf25d8e ("correct the why-cited flag totals") also carried the C4
+  "marked/highlighted" exam check (`src/features/legends/exam/examChecks.js`) and its 9 test lines, before the flag
+  reading finished and against the hold. Not rewritten; the 143 exam-check tests pass. Lesson: when a change is held
+  back, stage files by explicit path, never `git add -A`.
