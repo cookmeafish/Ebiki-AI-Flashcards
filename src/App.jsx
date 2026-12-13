@@ -13431,8 +13431,12 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
       const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
       const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
-      if (!saved || saved.saveOk === false) return // nothing written: no decks, no merge, no marker; the next start tries again
-      for (const n of plan.newDecks) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
+      // A refused deck takeover (another computer gave that deck settings meanwhile) skips only that record: the rest
+      // of the save is written (removals included), so its decks and store merges still run; no marker, so the next
+      // start plans again from what is on disk. Any other failure wrote nothing.
+      const refused = new Set((saved?.deckTaken || []).map((x) => String(x?.id)))
+      if (!saved || (saved.saveOk === false && !refused.size)) return
+      for (const n of plan.newDecks) if (!refused.has(String(n.recordId))) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
       for (const m of plan.merges || []) {
         const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
         if (from && to) await migrateModeStores(from, to)
@@ -13441,6 +13445,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       // the next save would replace the merged copy.
       if ((plan.merges || []).some((m) => String(m.to) === String(activeModeIdRef.current))) setStoresTick((n) => n + 1)
       srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
+      if (refused.size) return
     }
     const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
     if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines].join(' '), keep: true })
@@ -15740,7 +15745,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     },
     // The active mode, described for prompts. ANY subject: `isLanguage` only switches wording, never features.
     subject: {
-      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, // label = what the user reads (the deck); name = the internal key prompts and stores use isLanguage: activeMode.type === 'language',
+      // label = what the user reads (the deck); name = the internal key prompts and stores use.
+      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
       deck: ankiDeck || ankiDecks[0] || '',
       modeDeck: ankiDeck, // the deck SAVED on the mode ('' = none chosen; `deck` above falls back to the first deck)
@@ -16369,7 +16375,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   if (nextDeck !== deckBrowserDeck) { setDeckBrowserNotes([]); deckNotesDeckRef.current = null }
                   // nextDeck, never e.target.value: after the await above React has already reset the
                   // controlled <select> to the OLD deck, which then loaded under the new deck's name.
-                  if (nextDeck) { loadDeckNotes(nextDeck); if (nextDeck !== ankiDeck) selectDeck(nextDeck) } // browsing a deck selects it
+                  if (nextDeck) loadDeckNotes(nextDeck) // browsing is not teaching: the selected deck stays (plan)
                   else { deckNotesReqRef.current++; setDeckBrowserLoading(false) } // a load in flight would fill the empty picker (and its finally no longer clears the spinner)
                 }}
                 style={{ ...S.select, minWidth: 150 }}>
