@@ -114,3 +114,4 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   why explains reuse). Blind solve (final text): expert right, high, no second right on both; a novice lands on both
   (a maintenance page announces an outage; the ask "the risk" rules out "nothing"). Review: P1, P3, P4 PASS. Stamped
   p1 to p4. Waiting: oversight.
+| S4 | 75 to 99 (1.3 documentation, version control; 1.4 PKI, keys, escrow) | 25 | 1 (candidate) | 6 | STRONG candidate: **i1-4-a61cad69.3** (form tell: the ask says "this whole system of trust" and two wrong options end in "alone", so the one option that names a system stands out). WEAK, kept (plain description of the term or plain cause and effect): i1-3-827980ed.1, i1-3-827980ed.3, i1-3-827980ed.9, i1-3-1ff9c96c.3, i1-4-6f2d42bd.2, i1-4-6f2d42bd.7. |
