@@ -31,7 +31,7 @@ const RECORD_NAMES = RECORDS.map((r) => r.name)
 const ANKI = { decks: DECKS, down: false }
 let aiCalls = 0 // requests that tried to reach an AI host (all blocked); picking a deck must make none
 const SCREENS = ['study', 'study-start', 'discover', 'deck', 'chat', 'picture', 'stats']
-const TAB_LABEL = { study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
+const TAB_LABEL = { legends: 'Legends', practice: 'Practice', study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
 // An obviously fake key, assembled here so no key-shaped literal sits in the file; never sent (AI hosts are blocked).
 const FAKE_KEY = ['sk', 'ant', 'invented', 'test', 'key'].join('-') + '0'.repeat(24)
 
@@ -116,6 +116,14 @@ async function screenCheck(page, label, expected) {
     check(!own.length, `${label} ${id}: no deck picker of its own${own.length ? ` (saw ${JSON.stringify(own)})` : ''}`)
     const leaked = await page.evaluate((names) => names.filter((n) => document.body.innerText.toLowerCase().includes(n.toLowerCase())), RECORD_NAMES)
     check(!leaked.length, `${label} ${id}: no internal record name on screen${leaked.length ? ` (saw ${leaked.join(', ')})` : ''}`)
+    // The owner: no page shows the deck twice. Besides the header, a screen names its deck at most once (explicit
+    // other-deck targets such as Copy/Move and "Also read another deck" excluded).
+    const times = await page.evaluate((deck) => {
+      const m = document.querySelector('main'); if (!m) return 0
+      const c = m.cloneNode(true); c.querySelectorAll('[data-deck-target]').forEach((e) => e.remove())
+      return (c.textContent.split(deck).length - 1)
+    }, expected)
+    check(times <= 1, `${label} ${id}: the deck is named at most once on the screen (${times})`)
     await page.screenshot({ path: path.join(OUT, `${label}-${id}.png`) })
   }
 }
@@ -157,11 +165,16 @@ try {
       await pickHeaderDeck(page, 'Tide Pools')
     }
 
-    await pickHeaderDeck(page, 'Driftwise Record') // a record with no deck: "Choose a deck" opens the header picker
-    for (const id of ['discover', 'deck', 'study-start']) {
+    await pickHeaderDeck(page, 'No deck chosen') // a record with no deck: "Choose a deck" opens the header picker
+    const hdr = (await headerDeck(page)) || ''
+    check(!RECORD_NAMES.some((n) => hdr.includes(n)), `${vp}: a record with no deck is never named in the header (${hdr})`)
+    for (const id of ['discover', 'deck', 'study-start', 'legends', 'practice']) {
       await goTab(page, id)
       const btn = await page.$('main [data-choose-deck]')
       check(btn, `${vp} ${id}: no deck shows "Choose a deck"`)
+      check((await page.$$('main [data-choose-deck]')).length === 1, `${vp} ${id}: one "Choose a deck" button`)
+      const txt = await page.$eval('main', (m) => m.innerText).catch(() => '')
+      check(!RECORD_NAMES.some((n) => txt.includes(n)) && !/\b(in|for) no deck chosen/i.test(txt), `${vp} ${id}: no record name, no sentence around "no deck chosen"`)
       if (btn) {
         await btn.click()
         check(await page.$('[data-header-deck] button[aria-expanded="true"]'), `${vp} ${id}: "Choose a deck" opens the header picker`)
@@ -200,6 +213,13 @@ try {
       await page.screenshot({ path: path.join(OUT, 'scenario-deck-deleted.png') })
 
       ANKI.decks = [...DECKS, 'Coral Reefs']
+      // A deck made in Anki shows in the header list once the window comes to the front, with no reload.
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      await sleep(2000)
+      await page.click('[data-header-deck] button[aria-haspopup]')
+      const listed = await page.$$eval('[role="listbox"] [role="option"]', (os) => os.map((o) => o.textContent)).catch(() => [])
+      check(listed.some((o) => o.includes('Coral Reefs')), 'a deck new in Anki: listed after the window comes to the front, no reload')
+      await page.keyboard.press('Escape')
       await reload()
       const before = aiCalls
       await pickHeaderDeck(page, 'Coral Reefs')

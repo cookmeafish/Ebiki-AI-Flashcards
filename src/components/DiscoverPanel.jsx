@@ -51,7 +51,7 @@ export default function DiscoverPanel(props) {
     webVerify, setWebVerify, card, cardLoading, cardSaving, ledger, deck, apiKey,
     ankiConnected, onReanalyze, onMakeCard, onSaveCard, onCancelCard, onKnow, onSkip,
     onNext, setCard,
-    started, config, setConfig, onStart, onAdjust, isLanguage, modeName, modeDescription,
+    started, config, setConfig, onStart, onAdjust, isLanguage, deckMissing = false,
     customKinds = null,
     legendsLevel = null, useLegendsLevel = false, onUseLegendsLevel,
   } = props
@@ -65,7 +65,7 @@ export default function DiscoverPanel(props) {
 
   const focusPlaceholder = isLanguage
     ? t('d_focusPlaceholderLang')
-    : (modeName ? t('d_focusPlaceholderGeneral', { mode: `${modeName}${modeDescription ? ` (${modeDescription})` : ''}` }) : t('d_focusPlaceholderLang'))
+    : t('d_focusPlaceholderGeneral') // the deck is named once, on the Deck line above
 
   // What kinds of items Discover can propose — richer than the old Words/Phrases/Both.
   // General modes prefer their AI-generated subject-specific categories (customKinds, created
@@ -102,8 +102,10 @@ export default function DiscoverPanel(props) {
             <span style={{ fontSize: 11, color: C.dim, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               {t('deck')}:
               {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
-              {deck ? <strong data-screen-deck="" style={{ color: C.text, overflowWrap: 'anywhere' }}>{deck}</strong>
-                : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ fontSize: 11, padding: '3px 8px' }} />}
+              {/* One "Choose a deck" button per screen: it sits by Start below. A deck missing from Anki says so,
+                  like the header. */}
+              {deck ? <strong data-screen-deck="" style={{ color: deckMissing ? C.orange : C.text, overflowWrap: 'anywhere' }}>{deckMissing ? t('deck_notFound', { deck }) : deck}</strong>
+                : <span style={{ color: C.text }}>{t('deck_noDeckEntry')}</span>}
             </span>
             <span style={{ fontSize: 11, color: C.dim }}>{cardedCount} {t('d_made')} · {knownCount} {t('d_known')}</span>
           </div>

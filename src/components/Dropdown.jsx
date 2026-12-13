@@ -32,7 +32,7 @@ const dropdownHost = () => {
 // `filterable`: typing narrows the open list to options whose label CONTAINS the typed text (accents and case ignored;
 // Backspace edits it; an option with `keep: true`, such as an action row, always stays). Without it, letters jump.
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-export default function Dropdown({ value, onChange, options: allOptions, style = {}, menuAlign = 'left', title, getZoom, ariaLabel, wrapStyle, filterable = false, filterLabel = '' }) {
+export default function Dropdown({ value, onChange, options: allOptions, style = {}, menuAlign = 'left', title, getZoom, ariaLabel, wrapStyle, filterable = false, filterLabel = '', placeholder = '' }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const options = filterable && query ? allOptions.filter((o) => o.keep || fold(o.label).includes(fold(query))) : allOptions
@@ -174,7 +174,7 @@ export default function Dropdown({ value, onChange, options: allOptions, style =
         aria-controls={open ? `${baseId}-menu` : undefined} aria-activedescendant={open && active >= 0 ? `${baseId}-o${active}` : undefined}
         style={{ boxSizing: 'border-box', ...style, display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
         <span style={{ flex: 1, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {current ? `${current.icon ? current.icon + ' ' : ''}${current.label}` : ''}
+          {current ? `${current.icon ? current.icon + ' ' : ''}${current.label}` : placeholder}
         </span>
         <span style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
       </button>

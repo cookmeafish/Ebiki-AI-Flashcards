@@ -6,6 +6,7 @@ import { poseFile, shrimpUrl } from '../../config/shrimp'
 import { useFeatureCtx, useIntent, useNavEntry, activityIdle, SLOT } from '../registry'
 import { depthBorder } from '../ui'
 import { useHelpEntry } from '../kit/useHelp'
+import DeckNote from '../kit/DeckNote'
 
 const MAX_W = 920
 const TILE_MIN = 260
@@ -83,7 +84,9 @@ export default function PracticeScreen() {
         <img src={shrimpUrl(poseFile(HEADER_POSE))} alt="" width={64} height={64} style={{ flexShrink: 0, objectFit: 'contain' }} />
         <div style={{ flex: '1 1 180px', minWidth: 0, overflowWrap: 'anywhere' }}>
           <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 28, color: C.ink }}>{t('practice_title')}</div>
-          <div style={{ fontSize: 14, color: C.inkDim, fontWeight: 600 }}>{t('practice_sub', { mode: subject?.label || subject?.name || '' })}</div>
+          {/* No deck chosen: the sentence never names a placeholder, and the one "Choose a deck" button follows. */}
+          <div style={{ fontSize: 14, color: C.inkDim, fontWeight: 600 }}>{subject?.modeDeck ? t('practice_sub', { mode: subject.modeDeck }) : t('practice_subNoDeck')}</div>
+          {!subject?.modeDeck && <DeckNote ctx={ctx} label="" style={{ marginTop: 6 }} />}
         </div>
       </div>
       {hero && <hero.Component key={`${heroKey}:${subject?.modeId ?? ''}`} onOpen={(p) => { rememberHub(); setParams(p || null); setOpen(heroKey) }} />}

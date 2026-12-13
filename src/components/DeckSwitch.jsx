@@ -50,22 +50,27 @@ const srOnly = { position: 'absolute', width: 1, height: 1, padding: 0, margin: 
 // dimmed name, an amber dot, the tooltip) so a closed Anki is visible from the header.
 // namedLabel(deck): the picker's accessible name WITH the deck ("Deck: X, change deck"); nowLabel(deck): what a polite
 // live region says after the deck changes (any cause: this picker, a "Choose a deck" button, another window).
-export default function DeckSwitch({ value, options, onChange, ariaLabel, namedLabel, nowLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
-  const current = options.find((o) => o.value === value)?.label || ''
+export default function DeckSwitch({ value, options, onChange, ariaLabel, namedLabel, nowLabel, placeholder = '', tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
+  const picked = options.find((o) => o.value === value)
+  const current = picked?.label || ''
+  // The segment's color says the state: green for a deck in Anki, amber for one missing or none linked (the entry's own
+  // color), neutral while nothing is chosen.
+  const stateColor = picked ? (picked.color || C.success) : C.inkDim
   const [said, setSaid] = useState('')
   const lastRef = useRef(null)
   useEffect(() => {
     if (lastRef.current !== null && lastRef.current !== current && current && nowLabel) setSaid(nowLabel(current))
     lastRef.current = current
   }, [current]) // eslint-disable-line react-hooks/exhaustive-deps
-  const name = current && namedLabel ? namedLabel(current) : ariaLabel
+  // Nothing selected yet (a first run): the picker says so ("Choose a deck…"), never an empty box.
+  const name = current && namedLabel ? namedLabel(current) : placeholder ? `${ariaLabel}: ${placeholder}` : ariaLabel
   const wrap = compact ? { display: 'flex', minWidth: 0, flex: '1 1 0' } : { display: 'flex', minWidth: 0, flex: '0 1 auto', maxWidth: SEG_MAX }
   const opts = compact ? options.map(({ icon, ...o }) => o) : options // eslint-disable-line no-unused-vars
   const groupTip = offline && options.length ? `${offlineLabel}. ${tip}` : tip
   return (
     <div role="group" aria-label={groupTip} className="tip tip-b" data-tip={groupTip} data-header-deck="" style={shell(compact)}>
       {options.length ? (<>
-        <Dropdown filterable value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={offline ? `${name} (${offlineLabel})` : name} wrapStyle={wrap} style={{ ...deckSeg(compact), ...(offline ? { color: C.inkDim } : {}) }} />
+        <Dropdown filterable value={value} getZoom={getZoom} onChange={onChange} options={opts} placeholder={placeholder} ariaLabel={offline ? `${name} (${offlineLabel})` : name} wrapStyle={wrap} style={{ ...deckSeg(compact), color: offline ? C.inkDim : stateColor }} />
         {offline && <span aria-hidden="true" style={{ alignSelf: 'center', width: 8, height: 8, borderRadius: '50%', background: C.warning, margin: '0 8px 0 2px', flex: 'none' }} />}
       </>
       ) : (

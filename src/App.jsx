@@ -1018,6 +1018,7 @@ export default function App() {
   // Persisted user preference: launch the screen overlay on startup. Defaults ON.
   const [overlayEnabled, setOverlayEnabled] = useState(true)
   const [ankiConnected, setAnkiConnected] = useState(null)
+  const ankiLiveRef = useRef(null); ankiLiveRef.current = ankiConnected // read by window-focus handlers
 
   // ── Anki setup: the add-on, and the AnkiWeb account ───────────────────────
   // Two DIFFERENT problems that both used to surface as one unhelpful "Anki is not
@@ -13420,6 +13421,14 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (now - last < 1500) return // focus and visibility fire together
       last = now
       followOtherWindowRef.current?.()
+      // Decks made or deleted in Anki while this window was in the back show at once (the header's list), the same
+      // both ways. Only while Anki answers; a failed read changes nothing; an unchanged list sets nothing.
+      if (ankiLiveRef.current === true) {
+        srs.getDecks().then((d) => {
+          if (!Array.isArray(d)) return
+          setAnkiDecks((prev) => (Array.isArray(prev) && prev.length === d.length && prev.every((x, i) => x === d[i]) ? prev : d))
+        }).catch(() => {})
+      }
     }
     window.addEventListener('focus', onFront)
     document.addEventListener('visibilitychange', onFront)
@@ -13440,10 +13449,12 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const records = modes.filter((m) => m !== defaultMode)
     const entries = deckEntries(records, known ? ankiDecks : null)
     const valueOf = (e) => (e.recordId != null ? `r:${e.recordId}` : `d:${e.deck}`)
-    const nameOf = (id) => records.find((m) => String(m.id) === String(id))?.name || ''
+    // Settings with no deck are named by what they are, never by the record's internal name (numbered when several).
+    const unlinkedIds = entries.filter((e) => e.unlinked).map((e) => String(e.recordId))
+    const unlinkedLabel = (id) => (unlinkedIds.length > 1 ? t('deck_noDeckEntryN', { n: unlinkedIds.indexOf(String(id)) + 1 }) : t('deck_noDeckEntry'))
     const options = entries.map((e) => ({
       value: valueOf(e),
-      label: e.unlinked ? t('deck_unlinked', { name: nameOf(e.recordId) }) : e.missing ? t('deck_notFound', { deck: e.deck }) : e.deck,
+      label: e.unlinked ? unlinkedLabel(e.recordId) : e.missing ? t('deck_notFound', { deck: e.deck }) : e.deck,
       icon: '🗂️',
       color: e.missing || e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
     }))
@@ -15881,7 +15892,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     // The active mode, described for prompts. ANY subject: `isLanguage` only switches wording, never features.
     subject: {
       // label = what the user reads (the deck); name = the internal key prompts and stores use.
-      modeId: activeMode.id, name: activeMode.name, label: deckLabelOf(activeMode), type: activeMode.type, isLanguage: activeMode.type === 'language',
+      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || t('deck_yourStudies'), type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
       deck: ankiDeck || '', // the selected deck; '' = none chosen (never "the first deck", 2026-12-13)
       modeDeck: ankiDeck, // the same deck (kept: features read either name)
@@ -16280,7 +16291,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             tip={t('hdr_deckSwitchTip')}
             ariaLabel={t('hdr_deckLabel')}
             namedLabel={(deck) => t('hdr_deckLabelNamed', { deck })}
-            nowLabel={(deck) => t('hdr_deckNow', { deck })}
+            nowLabel={(deck) => t('hdr_deckNow', { deck })} placeholder={t('deck_chooseTarget')}
             settingsLabel={t('hdr_deckSettings')}
             offlineLabel={t('hdr_deckOffline')}
             offline={ankiConnected === false}
@@ -16451,7 +16462,6 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <img src={shrimpUrl(poseFile('book'))} alt="" style={{ width: 60, height: 60, objectFit: 'contain', flexShrink: 0 }} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{deckBrowserDeck || activeMode.ankiDeck || ''}</div>
                   <div className="ui-page-title" style={{ fontSize: 32, overflowWrap: 'anywhere' }}>{t('deckBrowser')}</div>
                 </div>
               </div>
@@ -16712,13 +16722,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   <div style={{ fontSize: 18, color: 'var(--c-ink)', fontWeight: 800, fontFamily: FONT.display, letterSpacing: '-0.01em' }}>{t('deck_quickAdd')}</div>
                   <button onClick={closeQuickAdd} style={{ ...S.ghostBtn, fontSize: 11 }}>{t('close')}</button>
                 </div>
-                {/* Make the mode (tailors the card format/subject) AND the deck (where cards go) both
-                    explicit, so the user knows to configure each correctly. */}
-                <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 6, fontSize: 11 }}>
-                  <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaDeckLabel')} <b style={{ color: 'var(--c-teal)' }}>{deckBrowserDeck || activeMode.ankiDeck || t('deck_pickDeckAbove')}</b></span>
-                </div>
                 <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6 }}>
-                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral', { mode: deckLabelOf(activeMode) })}
+                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral')}
                 </div>
                 <textarea
                   value={quickAddInput}
@@ -17377,7 +17382,6 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <img src={shrimpUrl(poseFile('idea'))} alt="" aria-hidden="true" style={{ width: 60, height: 60, objectFit: 'contain' }} />
                 <div>
-                  {activeMode.ankiDeck && <div className="ui-eyebrow-brand" data-screen-deck="">{activeMode.ankiDeck}</div>}
                   <h2 className="ui-page-title">{t('discoverTitle')}</h2>
                 </div>
               </div>
@@ -17402,6 +17406,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               cardSaving={discoverCardSaving}
               ledger={discoverLedger}
               deck={ankiDeck || ''} // the selected deck: what Discover reads, profiles and saves to
+              deckMissing={selectedDeckGone()}
               customKinds={(activeMode.type || 'general') !== 'language' ? (activeMode.discoverKinds || null) : null}
               apiKey={apiKey}
               ankiConnected={ankiConnected}
@@ -17422,8 +17427,6 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               onStart={startDiscover}
               onAdjust={adjustDiscover}
               isLanguage={(activeMode.type || 'general') === 'language'}
-              modeName={activeMode.ankiDeck || ''}
-              modeDescription={activeMode.description}
             />
           </div>
         </main>
@@ -17683,7 +17686,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               {chatTabAttachedDeck ? (
                 <div data-deck-target="" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--c-brand-text)' }}>
                   <span>{t((chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length) === 1 ? 'chat_attachedOne' : 'chat_attached', { deck: chatTabAttachedDeck.name, n: chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length })}</span>
-                  <button type="button" aria-label={t('chat_stopReading', { deck: chatTabAttachedDeck.name })} onClick={() => { chatAttachSeqRef.current++; setChatTabAttachedDeck(null) }} style={{ cursor: 'pointer', color: 'var(--c-ink-dim)', background: 'transparent', border: 'none', padding: '0 4px', fontSize: 'inherit', fontFamily: 'inherit', lineHeight: 1, borderRadius: 4 }}>&times;</button>
+                  <button type="button" aria-label={t('chat_stopReading', { deck: chatTabAttachedDeck.name })} onClick={() => { chatAttachSeqRef.current++; setChatTabAttachedDeck(null) }} style={{ cursor: 'pointer', color: 'var(--c-ink-dim)', background: 'transparent', border: 'none', padding: 0, minWidth: 32, minHeight: 32, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '-8px -6px -8px 0', fontSize: 'inherit', fontFamily: 'inherit', lineHeight: 1, borderRadius: 6 }}>&times;</button>
                 </div>
               ) : (
                 <div data-deck-target="" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -18006,7 +18009,6 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
                   <img src={shrimpUrl(poseFile('book'))} alt="" aria-hidden="true" style={{ width: 64, height: 64, objectFit: 'contain', flexShrink: 0 }} />
                   <div style={{ minWidth: 0 }}>
-                    {(studyDeck || activeMode.ankiDeck) && <div className="ui-eyebrow-brand" data-screen-deck="">{studyDeck || activeMode.ankiDeck}</div>}
                     <div className="ui-page-title" style={{ fontSize: 30 }}>{t('studySession')}</div>
                   </div>
                 </div>
@@ -18030,7 +18032,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                       // missing selected deck shows as itself, "(not found)"; no deck = "Choose a deck".
                       activeMode.ankiDeck
                         ? <strong data-screen-deck="" style={{ fontSize: 14, color: selectedDeckGone() ? 'var(--c-warning)' : 'var(--c-ink)', overflowWrap: 'anywhere' }}>{selectedDeckGone() ? t('deck_notFound', { deck: activeMode.ankiDeck }) : (studyDeck || activeMode.ankiDeck)}</strong>
-                        : <ChooseDeckButton label={t('deck_chooseTarget')} />
+                        : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ alignSelf: 'flex-start' }} />
                     ))}
                   </>), true)}
 

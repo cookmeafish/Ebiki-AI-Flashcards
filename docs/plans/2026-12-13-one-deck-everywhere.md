@@ -66,5 +66,10 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
   numbers cover the collection). Found on the way: five screens fell back to the internal record name with no deck
   (Deck, Chat eyebrow and intro, Discover, live Study): now the deck or nothing; Quick Add no longer names the deck
   twice.
-- [ ] T9 Mismatch test: every screen's shown deck equals the header's (Playwright, all screens, both widths), the
+- [x] T9 Mismatch test: every screen's shown deck equals the header's (Playwright, all screens, both widths), the
       scenario tests, screenshot sweep, journey walk, independent judge
+      Done 1.84.12 to 1.84.13: `dev/one-deck/check.mjs` 185 of 185 (screens, scenarios: reload, Anki closed, deck
+      deleted and added in Anki, stale selection, two windows, another browser on focus). Walk:
+      [[../reviews/2026-12-13-one-deck-journey-walk]] (10 FAIL, all fixed). Judge:
+      [[../reviews/2026-12-13-one-deck-judge]] (1 FAIL + 8 problems, fixed except the shared-folder question for the
+      owner).

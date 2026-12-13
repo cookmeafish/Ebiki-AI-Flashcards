@@ -18,6 +18,7 @@ import { knownTile, knownThinText } from './knownReason'
 import { useLegendsMap, updateMap, configureLegends, clearStep, claimReward, rewardKeyFor, LEGENDS_ID, useParkedMaps, switchMapKind, moveCourse } from './store'
 import { applyLegendaryResult, createMap, applyNodeResult, needsDetail, needsMoreAreas, starsFor, logDay, journeyDay, OPTIONAL_KINDS, regradeItem, nextAdventureStep } from './map'
 import { recheckStrike, fightCtx } from '../kit'
+import DeckNote from '../kit/DeckNote'
 import LearnItPanel from '../kit/LearnItPanel'
 import { gradeFromStrike } from '../../config/grading'
 import { MissTools, useFightWords } from './FightExtras'
@@ -579,7 +580,8 @@ export default function LegendsScreen() {
               Ebi builds your own map (choose your own adventure). A course is offered only to a mode it fits. */}
           {/* A smaller Ebi stays BESIDE the bubble on a phone (at 96 px the bubble wrapped under him and pushed the
               course button below the bottom bar). */}
-          <EbiSays pose={poseFile('king')} size={64} basis={140}>{t('lg_pickTitle', { subject: subject.label || subject.name })}</EbiSays>
+          <EbiSays pose={poseFile('king')} size={64} basis={140}>{subject.modeDeck ? t('lg_pickTitle', { subject: subject.modeDeck }) : t('lg_pickTitleNoDeck')}</EbiSays>
+          {!subject.modeDeck && <DeckNote ctx={ctx} label="" />}
           {error && <div role="alert" style={{ color: C.danger, fontSize: 13 }}>{error}</div>}
           {(() => {
             const fit = careers.filter((c) => careerMatches(c, subject))
