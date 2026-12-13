@@ -73,7 +73,10 @@ export function createPickStore(store) {
         if (shaped === null) return undefined // newer format: leave it alone
         const next = fn(shaped)
         if (next === shaped) return shaped // nothing changed
+        // A buggy update must never wipe or delete the stored history: write only a plain non-null, non-Array object that shapes to a known format.
+        if (!next || typeof next !== 'object' || Array.isArray(next)) return undefined
         const shapedNext = shapePick(next)
+        if (shapedNext === null) return undefined // newer format: refuse, no write
         const ok = await store.write(key, shapedNext)
         return ok ? shapedNext : undefined
       } catch {
