@@ -16262,6 +16262,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             getZoom={getZoom}
             tip={t('hdr_deckSwitchTip')}
             ariaLabel={t('hdr_deckLabel')}
+            namedLabel={(deck) => t('hdr_deckLabelNamed', { deck })}
+            nowLabel={(deck) => t('hdr_deckNow', { deck })}
             settingsLabel={t('hdr_deckSettings')}
             offlineLabel={t('hdr_deckOffline')}
             offline={ankiConnected === false}

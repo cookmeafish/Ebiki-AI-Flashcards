@@ -130,6 +130,10 @@ try {
     await screenCheck(page, `${vp}-start`, 'Tide Pools')
     await pickHeaderDeck(page, 'Star Charts')
     check((await headerDeck(page))?.includes('Star Charts'), `${vp}: header switched to Star Charts`)
+    // A screen reader hears the deck in the picker's name, and the switch is announced.
+    const named = await page.$eval('[data-header-deck] button[aria-haspopup]', (b) => b.getAttribute('aria-label') || '').catch(() => '')
+    check(named.includes('Star Charts'), `${vp}: the picker's accessible name names the deck (${named})`)
+    check(await waitFor(async () => (await page.$eval('[data-header-deck] [role="status"]', (e) => e.textContent).catch(() => '')).includes('Star Charts'), 3000), `${vp}: the switch is announced to screen readers`)
     await screenCheck(page, `${vp}-switched`, 'Star Charts')
 
     if (vp === 'desktop') { // a second window of the same app follows the switch (same context: one profile)

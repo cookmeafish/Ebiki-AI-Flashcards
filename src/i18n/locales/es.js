@@ -551,6 +551,8 @@ export default {
   deck_heldOther: 'Otra ventana eligió {deck}. Esta ventana sigue en su mazo hasta que termines de estudiar.',
   stats_allDecks: 'Todos los mazos',
   chat_introNoDeck: 'Pregúntale lo que quieras a Ebi, pídele tarjetas de Anki, que te ponga a prueba, o simplemente charla. Elige un mazo arriba para que Ebi sepa en qué estás trabajando.',
+  hdr_deckLabelNamed: 'Mazo: {deck}, cambiar de mazo',
+  hdr_deckNow: 'Ahora en el mazo {deck}',
   deck_chooseFirst:'Primero elige el mazo al que irán las tarjetas nuevas.',
   d_analyzingLevel: 'Analizando nivel…',
   d_adjust: '← Ajustar',

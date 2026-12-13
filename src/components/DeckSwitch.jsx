@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import Dropdown from './Dropdown'
 import { C, RADIUS, FONT, SHADOW } from '../config/tokens'
 
@@ -42,16 +43,29 @@ export function ChooseDeckButton({ label, style }) {
   )
 }
 
+// Seen by screen readers only (the switch announcement).
+const srOnly = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }
+
 // offline (Anki not connected): the picker still switches between known decks' settings, and says Anki is down (a
 // dimmed name, an amber dot, the tooltip) so a closed Anki is visible from the header.
-export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
+// namedLabel(deck): the picker's accessible name WITH the deck ("Deck: X, change deck"); nowLabel(deck): what a polite
+// live region says after the deck changes (any cause: this picker, a "Choose a deck" button, another window).
+export default function DeckSwitch({ value, options, onChange, ariaLabel, namedLabel, nowLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
+  const current = options.find((o) => o.value === value)?.label || ''
+  const [said, setSaid] = useState('')
+  const lastRef = useRef(null)
+  useEffect(() => {
+    if (lastRef.current !== null && lastRef.current !== current && current && nowLabel) setSaid(nowLabel(current))
+    lastRef.current = current
+  }, [current]) // eslint-disable-line react-hooks/exhaustive-deps
+  const name = current && namedLabel ? namedLabel(current) : ariaLabel
   const wrap = compact ? { display: 'flex', minWidth: 0, flex: '1 1 0' } : { display: 'flex', minWidth: 0, flex: '0 1 auto', maxWidth: SEG_MAX }
   const opts = compact ? options.map(({ icon, ...o }) => o) : options // eslint-disable-line no-unused-vars
   const groupTip = offline && options.length ? `${offlineLabel}. ${tip}` : tip
   return (
     <div role="group" aria-label={groupTip} className="tip tip-b" data-tip={groupTip} data-header-deck="" style={shell(compact)}>
       {options.length ? (<>
-        <Dropdown filterable value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={offline ? `${ariaLabel} (${offlineLabel})` : ariaLabel} wrapStyle={wrap} style={{ ...deckSeg(compact), ...(offline ? { color: C.inkDim } : {}) }} />
+        <Dropdown filterable value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={offline ? `${name} (${offlineLabel})` : name} wrapStyle={wrap} style={{ ...deckSeg(compact), ...(offline ? { color: C.inkDim } : {}) }} />
         {offline && <span aria-hidden="true" style={{ alignSelf: 'center', width: 8, height: 8, borderRadius: '50%', background: C.warning, margin: '0 8px 0 2px', flex: 'none' }} />}
       </>
       ) : (
@@ -60,6 +74,7 @@ export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, o
           {offlineLabel}
         </button>
       )}
+      <span role="status" aria-live="polite" style={srOnly}>{said}</span>
       <button type="button" onClick={onSettings} aria-label={settingsLabel} className="ui-btn tip tip-b" data-tip={settingsLabel} style={gearBtn}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
