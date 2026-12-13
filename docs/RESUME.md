@@ -10,29 +10,18 @@
 9. **Arena Mammoth phone check**: phases 2 and 3 at phone width. Recommend: Claude takes and looks at those shots first, then you glance at them.
 10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
 
-# Bank 1.3-2.3 local pre-screen: what waits until the usage reset (2026-12-09)
-- Done: all 117 flags whose negating text is in the question were read; 8 real giveaways fixed and stamped by oversight
-  (commits 9ff6526 to the batch 3 commit). The "no demand" / "nothing ties to a government" lines were judged fair
-  discriminators with oversight and kept.
-- Waits: the 143 negate flags whose cited text sits in an option's why (likely a screen artifact, unread), and the 511
-  single non-negate flags (a random sample of 20 found 0 real, 1 borderline: i1-3-e75812c9.6). All are listed in
-  `dev/local-tasks/screen-flags-1-3_to_2-3.json`, in reading order.
-
-# Paused 2026-12-08 at a usage limit (read this first)
-- Card/chapter/stem sweep (oversight's order: a learner never sees "the card", "the chapter" or "the stem"; state the fact):
-  DONE, reviewed, stamped, committed: 2.3 (f8e1832), 2.4 (1a93a02), 1.4 (291fd38), 1.2 (c4194de); waiting on
-  oversight's re-read. Method: only why/explain/edge lines change, checked by
-  `/tmp/.../o11/whyonly.mjs N-N` (copy below if the scratchpad is gone: compares each question with HEAD and fails any
-  change outside options[].why, explain, edge), one independent p1/p3/p4 reviewer, then p1..p4 restamped (p2/p2b kept:
-  solvers never see why/explain/edge). Also replace the residue "are named/listed causes/signs" with common/known.
-- UNCOMMITTED, NOT REVIEWED: bank/2-1.json (17 questions, why/explain only) and bank/2-2.json (141 replacements in about
-  93 questions). Next: run the why-only check on both, one reviewer each, stamp, commit, tell oversight.
-- STILL TO DO in 2.2 (the helper left them, since they change what solvers see): about 40 ASKS saying "the chapter",
-  "the card" or "the course" (e.g. de32c64f.6, 7ed0784b.4/.9, 57f77aca.6/.7/.9, 95ceb31a.7/.8/.9, 307fa1c4.*,
-  14b90d03.4/.9, 3daafe07.3/.7, 0ea4ef17.6/.7), plus option text 5e68d194.4 and detail 56057007.9. These need a fresh
-  blind solve (p2, and p2b for BEST/MOST) as well as the review. Then search EVERY objective for "the course" too
-  (2.2 alone has about 13 why/explain lines with it; the earlier sweeps did not search for that phrase).
-- Apex behemoth: phone check of phases 2 and 3 not looked at yet; light theme done. Three drafts wait on the owner.
+# Where things stand (2026-12-13)
+- **Question bank flag reading: DONE.** All 152 why-cited flags and all 511 single flags (objectives 1.3 to 2.3) read
+  by Claude; every STRONG one rewritten, blind solved, reviewed, stamped p1 to p4 and by oversight, or accepted by
+  oversight. Record: `docs/reviews/2026-12-13-why-cited-flags.md` (it also records that cf25d8e carried the C4
+  "marked/highlighted" check early).
+- **The ship waits on the owner** (item 5 above). The preview of all 2,338 questions reports no problems; every edited
+  question has its rev raised. Two suite failures until then: bank-package C4 on the shipped 1.4/2.1 copies (the ship
+  clears it), and pathCase on the local-AI task tests in `dev/local-tasks/` (they fail by design until item 1's jobs
+  run). Nothing is built into `public/` before a yes.
+- The 2026-12-08 card/chapter/stem sweep is DONE: 2.1 and 2.2 committed and stamped, the 2.2 asks rewritten
+  (5e68d194.4 and 56057007.9 included), and a search of every objective finds "card"/"course" only inside scenes.
+- Raid bosses are paused (owner, 2026-12-12): the apex behemoth phone check (item 9) and the three drafts wait.
 
 # Update 2026-11-26
 - Bank SHIPPED through 2.2: 1671 questions, manifest rev 8 (c452be7, 1.79.0), every pass + oversight.
