@@ -137,3 +137,4 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   right, high, no second right; a novice is unsure among three. Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting:
   oversight.
 | S7 | 150 to 174 (1.4 TPM, HSM, KMS, enclave, obfuscation, steganography) | 25 | 0 | 7 | No giveaway: the wrong options are the neighbouring key-protection or hiding terms. WEAK, kept (a plain description of the term is the identification tested, or plain cause and effect): i1-4-ca308a3c.3, i1-4-bcc5302a.4, i1-4-bcc5302a.8, i1-4-a5317701.3, i1-4-a5317701.4, i1-4-7f91bf9e.2, i1-4-7f91bf9e.4. |
+| S8 | 175 to 199 (1.4 steganography, tokenization, masking, hashing, salting, signatures, stretching) | 25 | 0 | 5 | No giveaway: the wrong options are the neighbouring obfuscation and hashing terms. WEAK, kept (identification or plain cause and effect): i1-4-27320b93.1, i1-4-95a8f79d.0, i1-4-6f84eadd.2, i1-4-78ec4275.0, i1-4-34d63450.4. |
