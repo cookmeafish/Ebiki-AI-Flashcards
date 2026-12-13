@@ -14,8 +14,9 @@ returning) and an independent judge, `docs/reviews/2026-12-13-legends-walk/` (ju
   "Add these N to your deck" button (rows behind it), streak popup after the result.
 - [ ] 4. No key / AI failure: ready-made course lessons open without a key (only the quiz needs AI); the key notice is
   a button to Settings > AI & cost; error toasts close on their own and stay clear of the main button on phone.
-- [ ] 5. Course map: one progress line per island; drop the counts that disagree ("1 of 5 bosses beaten" beside
-  "0 of 5 islands cleared").
+- [x] 5. Course map: the "N of M bosses beaten" line is gone (it disagreed with "0 of 5 islands cleared"); each island
+  card keeps its badge ("In progress, region 2 of 4") and one steps line. A region line was tried and dropped: it
+  repeated the badge. Checked desktop + phone with progress.
 - [ ] Re-walk the changed screens and an independent judge verdict per fix (pass/fail table below).
 
 Later (judge's B list, smaller): choice screen wording and phone layout, own-adventure questions auto-advance, codex

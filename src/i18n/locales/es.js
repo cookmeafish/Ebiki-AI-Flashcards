@@ -1530,7 +1530,6 @@ export default {
   lg_tryCourse: "Curso listo",
   lg_resumeAdventure: "Retomar mi aventura",
   lg_regionPart: "(parte {i} de {n})",
-  lg_bossesBeaten: "{i} de {n} jefes vencidos",
   lg_finalRaidDone: "¡Vencido! Completaste todo el curso.",
   lg_finalRaidLocked: "Vence a todos los jefes de incursión de los dominios para desbloquearla ({i} de {n}).",
   lg_finalRaidDesc: "{q} preguntas de los {n} dominios: todo el curso en una pelea.",

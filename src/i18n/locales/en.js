@@ -1589,7 +1589,6 @@ export default {
   lg_tryCourse: "Ready-made course",
   lg_resumeAdventure: "Resume my adventure",
   lg_regionPart: "(part {i} of {n})",
-  lg_bossesBeaten: "{i} of {n} bosses beaten",
   lg_finalRaidDone: "Beaten! You cleared the whole course.",
   lg_finalRaidLocked: "Beat every domain raid boss to unlock it ({i} of {n} done).",
   lg_finalRaidDesc: "{q} questions across all {n} domains: the whole course in one fight.",

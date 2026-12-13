@@ -1530,7 +1530,6 @@ export default {
   lg_tryCourse: "既製のコース",
   lg_resumeAdventure: "自分の冒険を再開",
   lg_regionPart: "（{n} 部中 {i}）",
-  lg_bossesBeaten: "ボス {n} 体中 {i} 体撃破",
   lg_finalRaidDone: "撃破！コースをすべて制覇しました。",
   lg_finalRaidLocked: "すべてのドメインのレイドボスを倒すと解放されます（{n} 中 {i}）。",
   lg_finalRaidDesc: "{n} ドメインすべてから {q} 問。コース全体を一度の戦いで。",

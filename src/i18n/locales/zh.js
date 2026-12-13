@@ -1530,7 +1530,6 @@ export default {
   lg_tryCourse: "现成课程",
   lg_resumeAdventure: "继续我的冒险",
   lg_regionPart: "（第 {i}/{n} 部分）",
-  lg_bossesBeaten: "已击败 {i}/{n} 个首领",
   lg_finalRaidDone: "已击败！你完成了整个课程。",
   lg_finalRaidLocked: "击败所有领域突袭首领后解锁（已完成 {i}/{n}）。",
   lg_finalRaidDesc: "来自全部 {n} 个领域的 {q} 道题：一场战斗涵盖整个课程。",

@@ -197,10 +197,9 @@ function IslandCard({ t, map, area, onOpen, compact = false }) {
         <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 14.5, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</div>
         {(f.state === 'start' || f.state === 'here') && <div><IslandBadge t={t} facts={f} color={C.success} /></div>}
         <ProgressBar value={f.done} max={f.total} color={colors.deep} height={8} />
-        {/* Steps and exam weight on one line (two lines made the overview longer than a screen and a half). */}
+        {/* Steps and exam weight on one line; the badge above names the region. No "bosses beaten" count (the walk's
+            judge: "1 of 5 bosses beaten" beside "0 of 5 islands cleared" read as two counts that disagree). */}
         <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700, lineHeight: 1.35 }}>{t('lg_stepsDone', { i: f.done, n: f.total })}{area.weight > 0 ? ` · ${t('lg_careerWeight', { p: area.weight })}` : ''}</div>
-        {/* Only once a boss of this island is beaten (three numbers per card read as a game before one question). */}
-        {f.bosses > 1 && f.bossesBeaten > 0 && <div style={{ fontSize: 11.5, color: C.inkDim, fontWeight: 700 }}>⚔️ {t('lg_bossesBeaten', { i: f.bossesBeaten, n: f.bosses })}</div>}
       </div>
     </button>
   )
