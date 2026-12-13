@@ -115,3 +115,10 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   (a maintenance page announces an outage; the ask "the risk" rules out "nothing"). Review: P1, P3, P4 PASS. Stamped
   p1 to p4. Waiting: oversight.
 | S4 | 75 to 99 (1.3 documentation, version control; 1.4 PKI, keys, escrow) | 25 | 1 (candidate) | 6 | STRONG candidate: **i1-4-a61cad69.3** (form tell: the ask says "this whole system of trust" and two wrong options end in "alone", so the one option that names a system stands out). WEAK, kept (plain description of the term or plain cause and effect): i1-3-827980ed.1, i1-3-827980ed.3, i1-3-827980ed.9, i1-3-1ff9c96c.3, i1-4-6f2d42bd.2, i1-4-6f2d42bd.7. |
+- Oversight stamped i1-3-14ab29d1.3. It sent back i1-3-e75812c9.6 (the key restated the stem; the concept, reuse of
+  the address by a new device, must be in the key): key now "Another device could reuse that IP" (the reviewer failed a
+  9-word version as the longest option; "address" would echo the stem only in the key, C10). i1-3-c5ebe818.3 rewritten
+  as oversight asked: "which checks every staff and student login" removed (detail now "The university has only one
+  directory server"), original wrong options kept. Blind solve (final text): expert right, high, no second right on
+  both; a novice is torn between two options on e75812c9.6 and lands on c5ebe818.3 by ruling out effects a restart does
+  not cause. Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting: oversight.
