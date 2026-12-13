@@ -194,8 +194,8 @@ Status per objective (card counts in brackets; 10 questions per card):
 
 ### 2. Exam-format plan steps 1b to 1d (same plan, table "Step | Ships | Tests")
 - **1b** (next build step; started 2026-12-13: the pure slot picker `exam/bank.js` (D3.3) is merged, 05023cadb, tests
-  `node --test dev/careers/local/exam-bank*.test.mjs`; next pieces: `exam/examStore.js` updatePick (D3.4),
-  `legends/hash.js` + `syncCardText` (D3.6), `exam/courseQuiz.js` planCourseQuiz (D4)): show bank questions in the app (`kit/ExamQuestion.jsx`, `kit/ExamExplanation.jsx`,
+  `node --test dev/careers/local/`; `exam/cardSync.js` (`syncCardText`, `staleItemIds`, D3.6) merged b12ecb3bc; next
+  pieces: `exam/examStore.js` updatePick (D3.4), `exam/courseQuiz.js` planCourseQuiz (D4)): show bank questions in the app (`kit/ExamQuestion.jsx`, `kit/ExamExplanation.jsx`,
   QuizRunner delegation, bank picker and pick state, lessons, Weak spots, checkpoints, acronym recall, Report, the
   one-time notice, classic fallback, no-key gates). Oversight's added rule: an option's `item` may point at a card on
   an island the learner has not opened; no picker, explanation or "learn this term" link may open such a card.
