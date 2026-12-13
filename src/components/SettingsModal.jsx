@@ -648,10 +648,18 @@ export default function SettingsModal(p) {
       {setDeckType && (
         <div style={{ marginTop: 10 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: C.ink, cursor: 'pointer' }}>
-            <input type="checkbox" checked={isLanguage} onChange={(e) => setDeckType(e.target.checked ? 'language' : 'general')} />
+            <input type="checkbox" checked={isLanguage} onChange={(e) => setDeckType(e.target.checked ? 'language' : 'general')} style={{ width: 15, height: 15, accentColor: C.brand, cursor: 'pointer' }} />
             {t('deck_teachesLanguage')}
           </label>
           <div style={{ fontSize: 11, color: C.inkFaint, marginTop: 3, marginLeft: 23, lineHeight: 1.45 }}>{t('deck_teachesLanguageDesc')}</div>
+          {/* Just switched on with no language yet: ask for it right here (afterwards it lives under Languages). */}
+          {isLanguage && !activeMode.studyRules?.studyLanguage && !isDistinctSpoken(learnLangDefault) && !langFromName(learnLangDefault) && (
+            <select aria-label={t('studyLearning')} value="" onChange={(e) => updateActiveMode({ studyRules: { ...(activeMode.studyRules || defaultStudyRules), studyLanguage: e.target.value } })}
+              style={{ ...S.select, marginTop: 8, marginLeft: 23, maxWidth: 'calc(100% - 23px)' }}>
+              <option value="" disabled>{t('deck_pickLanguage')}</option>
+              {LANGS.filter((l) => l.code !== 'auto').map((l) => <option key={l.code} value={l.label}>{langDisplayName(l.label, appLanguage, { capitalize: true })}</option>)}
+            </select>
+          )}
         </div>
       )}
       {deckGone && (
