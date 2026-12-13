@@ -164,3 +164,8 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
 - Oversight stamped be91575f.0 and d01a9792.7 (keeps "who holds no account at the company": it blocks a second right
   answer). Approved: "over Bluetooth" added to the bluejacking option of i2-2-e2b7ce9e.1.
 | S16 | 375 to 399 (2.2 human vectors, phishing family, disinformation, impersonation, BEC, pretexting) | 25 | 0 | 5 | No giveaway: the L1 options are balanced phishing-family or information-type neighbours. WEAK, kept: i2-2-867735a5.6, i2-2-ae80dcbc.2, i2-2-ae80dcbc.4, i2-2-57f77aca.7, i2-2-04f1fe75.2. |
+- Checks passed: i1-4-0222463a.0 (End-entity certificate; expert right, high, no second right; P1 and P3 PASS),
+  i2-2-05a2b6bb.0 (key "Code that runs when someone opens an attachment", trimmed from the longest option),
+  i2-2-05a2b6bb.1 (key "A user choosing to open and run what was sent"), both P1 and P3 PASS, no second right.
+  i2-2-e2b7ce9e.1: one-phrase fix ("over Bluetooth" on the bluejacking option, approved), judged inline: the "blue"
+  match now splits between two options, expert answer unchanged. Stamped p1 to p4. Waiting: oversight.
