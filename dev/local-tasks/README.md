@@ -1,7 +1,10 @@
 # Local-AI work queued behind the Qwen4 benchmark (submit when it ends, not before: the GPU is the benchmark's)
 
-Two-way tasks on /data/projects/Ebiki-AI-Flashcards. Each test file is copied into `dev/careers/local/` and fails today
-(the module does not exist). Built-ins only, no network.
+Two-way tasks on /data/projects/Ebiki-AI-Flashcards. Built-ins only, no network.
+
+**Done 2026-12-13**: both merged after review (tickets T1213-090444-dd77, T1213-090450-ee4e). The code and its tests now
+live in `dev/careers/local/` (run with `node --test dev/careers/local/`; vitest skips that folder), so the test copies
+that sat here are gone. The briefs below stay as the record; the runs listed at the end are still to do.
 
 ## Task A: screen-lib (1 file: dev/careers/local/screen-lib.mjs)
 - Brief: write the pure helpers of the question pre-screen. `questionText(q)` lays out a bank question as plain text

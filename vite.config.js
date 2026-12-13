@@ -3408,7 +3408,8 @@ export default defineConfig({
   plugins: [react(), apiPlugin()],
   // vitest: never collect tests from the local scratch folder (tooling copies of src land there).
   // setupFiles: the app loads non-English locales on demand; tests get every language up front.
-  test: { exclude: ['**/node_modules/**', '**/.scratch/**'], setupFiles: ['src/i18n/testSetup.js'] },
+  // dev/careers/local: local-AI tooling tested with Node's own runner (node --test, no packages), not vitest.
+  test: { exclude: ['**/node_modules/**', '**/.scratch/**', 'dev/careers/local/**'], setupFiles: ['src/i18n/testSetup.js'] },
   // A production build (`vite build`; the app itself runs on the dev server): libraries in their own long-lived
   // chunks, apart from the app code that changes every release. Heavy feature screens split themselves
   // (lazyComponent in src/features/registry.jsx).
