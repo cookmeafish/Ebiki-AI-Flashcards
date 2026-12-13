@@ -169,3 +169,7 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   i2-2-05a2b6bb.1 (key "A user choosing to open and run what was sent"), both P1 and P3 PASS, no second right.
   i2-2-e2b7ce9e.1: one-phrase fix ("over Bluetooth" on the bluejacking option, approved), judged inline: the "blue"
   match now splits between two options, expert answer unchanged. Stamped p1 to p4. Waiting: oversight.
+- Oversight stamped i1-4-0222463a.0, i2-2-05a2b6bb.0, i2-2-05a2b6bb.1, i2-2-e2b7ce9e.1. Approved and applied:
+  i2-2-0ea4ef17.0 wired option "A live wall port anyone can plug into" (why: a physical socket for a cable, not a
+  program waiting for connections), so "port" is in two options and the item tests listening versus physical.
+  One-phrase change judged inline. Stamped p1 to p4. Waiting: oversight.
