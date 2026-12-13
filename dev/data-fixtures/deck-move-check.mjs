@@ -151,7 +151,8 @@ async function openPage(browser, decks) {
 const before = new Set(backupsNow())
 // A server on a shared data folder mirrors it into the APP folder's .local-sync/ (and .local-offline/ when the folder
 // is unreachable): park whatever is there now and put it back at the end, so a run never leaves fixture data behind.
-const PARKED = ['.local-sync', '.local-offline'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-deck-check`) }))
+// player.json too: the game writes this computer's player id into the APP folder on first start.
+const PARKED = ['.local-sync', '.local-offline', 'player.json'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-deck-check`) }))
 for (const p of PARKED) if (fs.existsSync(p.from)) fs.renameSync(p.from, p.to)
 const restoreParked = () => { for (const p of PARKED) { fs.rmSync(p.from, { recursive: true, force: true }); if (fs.existsSync(p.to)) fs.renameSync(p.to, p.from) } }
 process.on('exit', restoreParked)

@@ -132,7 +132,8 @@ async function screenCheck(page, label, expected) {
 
 // A server on a separate data folder mirrors it into the APP folder's .local-sync/ (and .local-offline/): park what is
 // there now and put it back at the end, so a run never leaves invented data behind.
-const PARKED = ['.local-sync', '.local-offline'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-one-deck`) }))
+// player.json too: the game writes this computer's player id into the APP folder on first start.
+const PARKED = ['.local-sync', '.local-offline', 'player.json'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-one-deck`) }))
 for (const p of PARKED) if (fs.existsSync(p.from)) fs.renameSync(p.from, p.to)
 process.on('exit', () => { for (const p of PARKED) { fs.rmSync(p.from, { recursive: true, force: true }); if (fs.existsSync(p.to)) fs.renameSync(p.to, p.from) } })
 const folder = makeFolder()
