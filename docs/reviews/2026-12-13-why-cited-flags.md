@@ -106,3 +106,11 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   detective is the concept tested). Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting: oversight.
 | S2 | 25 to 49 (1.3 change management) | 25 | 2 (candidates) | 7 | STRONG candidates (wrong options plainly off the stem's subject): **i1-3-14ab29d1.3** (a page telling visitors sales return at 10:30; the other options, scope, approval records, undoing, have nothing to do with a page visitors see), **i1-3-e75812c9.6** (the stem says the old address may go to another system; the wrong options, deny all, block the new server, a restart, do not follow from a leftover allow entry). WEAK, kept: i1-3-f9c862ac.7 (3 + 2 > 4 is the reasoning), i1-3-8e31ede5.2, i1-3-388470f9.2, i1-3-ba3703a5.7, i1-3-32194154.1, i1-3-32194154.5, i1-3-14ab29d1.6 (plain descriptions of the term tested). |
 | S3 | 50 to 74 (1.3 restarts, legacy, dependencies, documentation) | 25 | 1 (candidate) | 9 | STRONG candidate: **i1-3-c5ebe818.3** (the stem says the service "checks every staff and student login" and there is only one server, so "a brief break in signing in" is spelled out; password resets and access changes plainly do not follow from a restart). WEAK, kept (the reasoning tested is plain cause and effect): i1-3-c5ebe818.2, i1-3-c5ebe818.7 (reading "failed" in the log is the skill), i1-3-b51cf78e.2, i1-3-b51cf78e.5, i1-3-b51cf78e.6, i1-3-734d6e30.8, i1-3-734d6e30.9, i1-3-a44608df.8, i1-3-a44608df.9. |
+- S2 rewrites (oversight: rewrite both). i1-3-14ab29d1.3: wrong options are page purposes a careless reader might pick
+  (hiding the upgrade, a breach warning, a ticket discount from 10:30); "retry later" was left out (a second right
+  answer). i1-3-e75812c9.6: the reuse sentence is gone from the stem; key "That IP keeps its access through the
+  firewall" (the reviewer failed "That access is never closed off": absolute and the only abstract option); wrong
+  options: the old server keeps receiving traffic, logs fill with errors, "Nothing, since the server is retired" (its
+  why explains reuse). Blind solve (final text): expert right, high, no second right on both; a novice lands on both
+  (a maintenance page announces an outage; the ask "the risk" rules out "nothing"). Review: P1, P3, P4 PASS. Stamped
+  p1 to p4. Waiting: oversight.
