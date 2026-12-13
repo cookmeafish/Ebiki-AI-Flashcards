@@ -99,3 +99,8 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
 | Batch | Positions | Read | STRONG | WEAK | Notes |
 |---|---|---|---|---|---|
 | S1 | 0 to 24 (1.3 change management) | 25 | 0 | 5 | The flags are mostly "off-type", but the wrong options are other change-management steps (same kind), so no option drops out by its type. WEAK, kept (the stem's plain facts are the reasoning tested): i1-3-18150c04.2 (three gaps → the process covering all three), i1-3-18150c04.5 (cross-team group that approves → advisory board), i1-3-33e7c006.5 (yes, with a condition), i1-3-d3624c41.4 (7.2.1 tested, 7.2.4 planned), i1-3-d3624c41.5 (January clone, March upgrade). |
+- Oversight stamped i2-2-ca2f801f.3. Rewrite of i2-3-7e2a523e.3 (oversight: keep MDM, drop the firewall allow list as a
+  possible second right answer): wrong options now touch apps but act after the fact or do not block (a weekly report of
+  installed apps, security awareness training for staff, a scan of each installed app); key why names side loading.
+  Blind solve: expert right, high, no second right; a novice lands on it by "stop" vs "after the fact" (preventive vs
+  detective is the concept tested). Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting: oversight.
