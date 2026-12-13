@@ -500,7 +500,7 @@ export default function SettingsModal(p) {
     modes, activeModeId, deleteMode,
     openModeStudio,
     // Mode config
-    activeMode, updateActiveMode, defaultStudyRules, defaultGeneralStudyRules,
+    activeMode, updateActiveMode, setDeckType, defaultStudyRules, defaultGeneralStudyRules,
     ankiConnected, refreshAnkiConnection, ankiDecks, ankiDeck, linkToDeck, ankiFormat,
     // Knowledge
     knowledgeFiles, knowledgeDragging, setKnowledgeDragging, handleKnowledgeDrop,
@@ -596,6 +596,8 @@ export default function SettingsModal(p) {
 
   // Each pane has ONE job. App settings apply everywhere; "How this deck teaches" is the deck picked in the header
   // (2026-12-13: a deck owns its teaching settings; the old per-mode group of four panes is this one pane).
+  // A deck's settings are the DECK's own window (opened from the deck: the header's deck button, the Deck browser),
+  // never a section of app Settings, which keeps only what applies everywhere (2026-12-13, "most elegant").
   const NAV = [
     { group: t('settingsApp'), items: [
       { id: 'general', label: t('setGeneral'), icon: '⚙' },
@@ -603,13 +605,11 @@ export default function SettingsModal(p) {
       { id: 'anki', label: t('setAnkiAudio'), icon: '🔊' },
       { id: 'data', label: t('setDataUpdates'), icon: '💾' },
     ] },
-    { group: t('set_thisDeck'), items: [
-      { id: 'deck', label: t('hdr_deckSettings'), icon: '🗂' },
-    ] },
   ]
   // Pane ids from before the regroups (callers and saved state may still use them).
   const PANE_ALIAS = { audio: 'anki', overlay: 'deck', modes: 'deck', study: 'deck', cards: 'deck', knowledge: 'deck' }
   const currentPane = PANE_ALIAS[category] || category
+  const deckScope = currentPane === 'deck' // the deck's own window: no app sidebar
 
   const sectionTitle = (txt) => (
     <div style={{ fontSize: 22, fontWeight: 800, fontFamily: FONT.display, letterSpacing: '-0.01em', color: C.ink, marginBottom: 16 }}>{txt}</div>
@@ -1013,7 +1013,10 @@ export default function SettingsModal(p) {
   // A language outside the list (Swedish, Hebrew...) is shown as itself: shown as "English", the picker hid the
   // mode's real language, and "correcting" it switched the mode to English.
   const langOption = (name) => (isDistinctSpoken(name) ? String(name).trim() : langFromName(name)?.label) || String(name || '').trim() || 'English' // Cantonese stays Cantonese
-  const learnedLabel = langOption(activeMode.studyRules?.studyLanguage || learnLangDefault)
+  // A deck switched to a language by hand, named like no language ("Bird Calls"): the picker asks for the language
+  // instead of showing the deck's name as one.
+  const learnedKnown = !!activeMode.studyRules?.studyLanguage || isDistinctSpoken(learnLangDefault) || !!langFromName(learnLangDefault)
+  const learnedLabel = learnedKnown ? langOption(activeMode.studyRules?.studyLanguage || learnLangDefault) : ''
   // A label as the app language names it, for showing only (values and prompts keep the English label).
   const langName = (label, capitalize = false) => langDisplayName(label, appLanguage, { capitalize })
 
@@ -1084,18 +1087,25 @@ export default function SettingsModal(p) {
 
       <div style={card}>
         {cardTitle(t('set_studyLanguages'))}
+        {/* By hand, no key needed: a deck either teaches a language or a subject (its card layout follows). */}
+        {setDeckType && (
+          <div style={{ marginBottom: 12 }}>
+            {toggleRow(isLanguage, (v) => setDeckType(v ? 'language' : 'general'), t('deck_teachesLanguage'))}
+            <div style={{ ...hint, marginTop: 3, marginLeft: 23 }}>{t('deck_teachesLanguageDesc')}</div>
+          </div>
+        )}
         <div style={fieldGrid}>
           {isLanguage && (
             <div>
               {fieldLabel(t('studyLearning'))}
-              {langSelect(learnedLabel, (v) => updateActiveMode({ studyRules: { ...studyRulesBase, studyLanguage: v } }), undefined, t('studyLearning'))}
+              {langSelect(learnedLabel, (v) => updateActiveMode({ studyRules: { ...studyRulesBase, studyLanguage: v } }), learnedLabel ? undefined : <option value="" disabled>{t('deck_pickLanguage')}</option>, t('studyLearning'))}
             </div>
           )}
           <div>
             {fieldLabel(t('quizIn'))}
             {/* '' = follow the learned language (general modes: the app language). It could not be chosen again once
                 a language was picked, so the mode stayed on that language after the learned one changed. */}
-            {langSelect(activeMode.studyRules?.quizLanguage ? langOption(activeMode.studyRules.quizLanguage) : '', (v) => setStudyRule({ quizLanguage: v }), <option value="">{t('set_quizDefault', { lang: isLanguage ? langName(learnedLabel) : appLangLabel })}</option>, t('quizIn'))}
+            {langSelect(activeMode.studyRules?.quizLanguage ? langOption(activeMode.studyRules.quizLanguage) : '', (v) => setStudyRule({ quizLanguage: v }), <option value="">{t('set_quizDefault', { lang: isLanguage ? (learnedLabel ? langName(learnedLabel) : t('deck_learnedLanguage')) : appLangLabel })}</option>, t('quizIn'))}
           </div>
           <div>
             {fieldLabel(t('set_hookLang'))}
@@ -1369,15 +1379,15 @@ export default function SettingsModal(p) {
     <div style={{ ...S.backdrop, width: 'calc(100vw / var(--app-zoom))', height: 'calc(100vh / var(--app-zoom))' }}
       onMouseDown={(e) => { backdropDownRef.current = e.target === e.currentTarget }}
       onClick={(e) => { if (backdropDownRef.current && e.target === e.currentTarget) onClose(); backdropDownRef.current = false }}>
-      <div ref={modalRef} tabIndex={-1} onClick={(e) => e.stopPropagation()} className="settings-modal ui-pop" role="dialog" aria-modal="true" aria-label={t('settingsTitle')} style={{ outline: 'none',
-        display: 'flex', width: 'min(960px, calc(94vw / var(--app-zoom)))', height: 'min(680px, calc(88vh / var(--app-zoom)))',
+      <div ref={modalRef} tabIndex={-1} onClick={(e) => e.stopPropagation()} className="settings-modal ui-pop" role="dialog" aria-modal="true" aria-label={deckScope ? t('hdr_deckSettings') : t('settingsTitle')} style={{ outline: 'none',
+        display: 'flex', width: deckScope ? 'min(760px, calc(94vw / var(--app-zoom)))' : 'min(960px, calc(94vw / var(--app-zoom)))', height: 'min(680px, calc(88vh / var(--app-zoom)))',
         background: C.surface, border: `1px solid ${C.border}`, borderRadius: RADIUS.xl,
         boxShadow: SHADOW.xl, overflow: 'hidden', cursor: 'default', containerType: 'inline-size', containerName: 'setm',
       }}>
         {/* Sidebar */}
         {/* Narrow windows (high zoom): the sidebar folds to icons (App.jsx `@container setm`), else the 220px column left
             the pane ~140px and its controls spilled out of their cards. */}
-        <div className="set-side" style={{ flexShrink: 0, background: C.surfaceSunken, borderRight: `1px solid ${C.border}`, padding: '18px 12px', overflowY: 'auto' }}>
+        <div className="set-side" hidden={deckScope} style={{ flexShrink: 0, background: C.surfaceSunken, borderRight: `1px solid ${C.border}`, padding: '18px 12px', overflowY: 'auto', ...(deckScope ? { display: 'none' } : {}) }}>
           <div className="set-side-title" style={{ fontSize: 22, fontWeight: 800, fontFamily: FONT.display, letterSpacing: '-0.02em', color: C.ink, padding: '0 10px 14px' }}>{t('settingsTitle')}</div>
           {NAV.map((grp) => (
             <div key={grp.group} style={{ marginBottom: 12 }}>

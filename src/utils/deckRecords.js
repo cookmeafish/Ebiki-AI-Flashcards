@@ -47,6 +47,31 @@ export function seedRecord(records, deck, { id, defaults } = {}) {
   return { ...base, id, ankiDeck: deck, name }
 }
 
+// Switching a deck between a language and a subject by hand (no key): the patch for its record. The card layout
+// and question prompt follow the type only while they are still the OTHER type's defaults (a hand edit stays).
+// `language` / `general` = each type's defaults ({ fields, frontTemplate, backTemplate, tagRules, studyRules }).
+export function deckTypePatch(record, type, { language, general } = {}) {
+  if (!record || !language || !general || (record.type || 'general') === type) return null
+  const [from, to] = type === 'language' ? [general, language] : [language, general]
+  const sameLayout = (record.frontTemplate || '') === from.frontTemplate && (record.backTemplate || '') === from.backTemplate
+  const rules = record.studyRules || from.studyRules || {}
+  const samePrompt = (rules.questionPrompt || '') === (from.studyRules?.questionPrompt || '')
+  return {
+    type,
+    ...(sameLayout ? { fields: to.fields, frontTemplate: to.frontTemplate, backTemplate: to.backTemplate, tagRules: to.tagRules } : {}),
+    studyRules: { ...rules, ...(samePrompt ? { questionPrompt: to.studyRules?.questionPrompt } : {}) },
+  }
+}
+
+// The record a deck MADE in the app gets (the header's "New deck" and the Deck browser's "+ Add Deck" both end here,
+// so both give the same settings): the seed, with a typed purpose as its description (it names THIS deck, so it wins
+// over a description copied from the parent).
+export function newDeckRecord(records, deck, { id, defaults, description } = {}) {
+  const rec = seedRecord(records, deck, { id, defaults })
+  const about = String(description || '').trim()
+  return about ? { ...rec, description: about } : rec
+}
+
 // The deck list the app shows: Anki's decks with their record, then records whose deck Anki no longer has
 // (`missing`), then records linked to no deck (`unlinked`). An unknown Anki list (null) never marks anything missing.
 export function deckEntries(records, ankiDecks) {
