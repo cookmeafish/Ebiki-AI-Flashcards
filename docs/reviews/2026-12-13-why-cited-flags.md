@@ -60,3 +60,4 @@ first" hints only; every item is read by Claude.
   suppliers; bought code = not written in-house; an out-of-date asset list = documentation). The options are now
   the same kind of thing, so the old "only one fits the category" tell is gone.
 - Review: P1, P3, P4 PASS on all three after the one fix. Stamped p1 to p4 (not BEST/MOST). Waiting: oversight.
+- Oversight stamped all three (2026-12-13) and accepted the level-1 recall residue.
