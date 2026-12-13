@@ -644,6 +644,16 @@ export default function SettingsModal(p) {
       <textarea key={`desc-${activeModeId}-${activeMode.description || ''}`} /* a rewrite by Ebi reloads the box: else one blur saved the old text over it */ aria-label={t('deck_aboutLabel')} defaultValue={activeMode.description || ''} placeholder={t('deck_tellEbiAbout')} rows={2}
         onBlur={(e) => { const v = e.target.value.trim(); if (v !== (activeMode.description || '').trim()) updateActiveMode({ description: v }) }}
         style={{ ...S.keyInput, width: '100%', minWidth: 0, marginTop: 8, fontSize: 12.5, lineHeight: 1.5, resize: 'vertical', fontFamily: 'inherit' }} />
+      {/* What KIND of deck it is, first thing in its window, by hand (no key needed). */}
+      {setDeckType && (
+        <div style={{ marginTop: 10 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: C.ink, cursor: 'pointer' }}>
+            <input type="checkbox" checked={isLanguage} onChange={(e) => setDeckType(e.target.checked ? 'language' : 'general')} />
+            {t('deck_teachesLanguage')}
+          </label>
+          <div style={{ fontSize: 11, color: C.inkFaint, marginTop: 3, marginLeft: 23, lineHeight: 1.45 }}>{t('deck_teachesLanguageDesc')}</div>
+        </div>
+      )}
       {deckGone && (
         <div style={warnBox} data-deck-gone="">
           {deckName ? t('deck_missingNote', { deck: deckName }) : t('deck_unlinkedNote')}
@@ -1087,13 +1097,6 @@ export default function SettingsModal(p) {
 
       <div style={card}>
         {cardTitle(t('set_studyLanguages'))}
-        {/* By hand, no key needed: a deck either teaches a language or a subject (its card layout follows). */}
-        {setDeckType && (
-          <div style={{ marginBottom: 12 }}>
-            {toggleRow(isLanguage, (v) => setDeckType(v ? 'language' : 'general'), t('deck_teachesLanguage'))}
-            <div style={{ ...hint, marginTop: 3, marginLeft: 23 }}>{t('deck_teachesLanguageDesc')}</div>
-          </div>
-        )}
         <div style={fieldGrid}>
           {isLanguage && (
             <div>

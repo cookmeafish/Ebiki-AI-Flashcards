@@ -5382,7 +5382,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // A made deck is the selected deck, with its teaching settings. With a purpose and a key, Ebi sets them up from it
       // (one AI call); otherwise standard settings at once (selectDeck, no AI call) and a typed purpose becomes the
       // description (no key used to drop it). A deck that already has settings keeps them.
-      const purpose = deckBrowserAddPurpose.trim()
+      const purpose = apiKey ? deckBrowserAddPurpose.trim() : '' // the field shows only with a key
       if (purpose && apiKey && !recordForDeck(modesRef.current, name)) {
         const deckBefore = deckBrowserDeckRef.current, runsBefore = `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}`
         await createMode(purpose, name)
@@ -15423,6 +15423,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
   // to install it, which the app can actually do (see /api/ankiconnect).
   // The selected deck's settings point at a deck Anki no longer has (renamed or deleted there): said on the Study
   // screens with the one fix, "How this deck teaches" (Link to a deck / Remove). Silent, Study used another deck.
+  // A language deck whose learned language resolves to no language (switched by hand, named like no language): the
+  // deck name is never shown or used as one; Study asks for the language first (the deck window's "Pick the language").
+  const languageUnpicked = () => {
+    if ((activeMode.type || 'general') !== 'language') return false
+    const lang = learnLangName()
+    return !isDistinctSpoken(lang) && !langFromName(lang)
+  }
   const selectedDeckGone = () => {
     const deck = activeMode.ankiDeck
     return !(ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current)
@@ -16373,13 +16380,17 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   style={{ ...S.keyInput, fontSize: 12 }}
                   autoFocus
                 />
-                <input
-                  placeholder={t('deck_purposePlaceholder')}
-                  value={deckBrowserAddPurpose}
-                  onChange={(e) => setDeckBrowserAddPurpose(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && deckBrowserAddName.trim() && !deckBrowserAddLoading) handleAddDeck() }}
-                  style={{ ...S.keyInput, fontSize: 12 }}
-                />
+                {/* The purpose is for Ebi to set the deck up from, so it is asked only with a key; without one the
+                    form matches the header's New deck (a name, standard settings; the description is in the deck's window). */}
+                {apiKey && (
+                  <input
+                    placeholder={t('deck_purposePlaceholder')}
+                    value={deckBrowserAddPurpose}
+                    onChange={(e) => setDeckBrowserAddPurpose(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && deckBrowserAddName.trim() && !deckBrowserAddLoading) handleAddDeck() }}
+                    style={{ ...S.keyInput, fontSize: 12 }}
+                  />
+                )}
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button
                     onClick={handleAddDeck}
@@ -17870,13 +17881,15 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               // Shown as an OPTION label ("Mandarin" / "Chinese" → "Chinese (Simplified)"): a name that
               // matched no option left the control blank. What the generator reads is unchanged.
               const asOption = (name) => (isDistinctSpoken(name) ? name : (langFromName(name)?.label || name))
-              const learned = asOption(sr.studyLanguage || learnLangName())
-              const speaks = asOption(sr.quizLanguage || (isLang ? learned : userLangName()))
+              const learned = languageUnpicked() ? '' : asOption(sr.studyLanguage || learnLangName())
+              const speaks = sr.quizLanguage ? asOption(sr.quizLanguage) : (isLang ? learned : asOption(userLangName()))
               const setSR = (patch) => updateActiveMode({ studyRules: { ...sr, ...patch } })
               // Values stay the English names the generator reads; the labels are in the app language.
               const langOpts = LANGS.filter(l => l.code !== 'auto').map(l => ({ value: l.label, label: langDisplayName(l.label, appLanguage, { capitalize: true }) }))
               // A language outside the list (Cantonese, Swedish) is offered as itself: the control showed blank.
-              const withCur = (v) => (v && !langOpts.some((o) => o.value === v) ? [{ value: v, label: langDisplayName(v, appLanguage, { capitalize: true }) }, ...langOpts] : langOpts)
+              // '' = no language picked yet (languageUnpicked): shown as a request, never as the deck's name.
+              const withCur = (v, empty) => (!v ? [{ value: '', label: empty }, ...langOpts]
+                : !langOpts.some((o) => o.value === v) ? [{ value: v, label: langDisplayName(v, appLanguage, { capitalize: true }) }, ...langOpts] : langOpts)
               // A study type left over from the other mode kind falls back to flashcards
               const shownMode = (isLang && studyMode === 'pbq') || (!isLang && studyMode === 'conjugations') ? 'flashcards' : studyMode
               const showAnswerStyle = shownMode === 'flashcards'
@@ -17945,10 +17958,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   {section(t('studySecLang'), (<>
                     {row(<>
                       {isLang && field(t('studyLearning'), t('studyLearningDesc'), (
-                        <Dropdown value={learned} getZoom={getZoom} onChange={(val) => setSR({ studyLanguage: val })} style={ctl} options={withCur(learned)} />
+                        <Dropdown value={learned} getZoom={getZoom} onChange={(val) => setSR({ studyLanguage: val })} style={ctl} options={withCur(learned, t('deck_pickLanguage'))} />
                       ))}
                       {field(t('quizIn'), isLang ? t('studyEbiSpeaksDesc') : t('studyEbiOnlyDesc'), (
-                        <Dropdown value={speaks} getZoom={getZoom} onChange={(val) => setSR({ quizLanguage: val })} style={ctl} options={withCur(speaks)} />
+                        <Dropdown value={speaks} getZoom={getZoom} onChange={(val) => setSR({ quizLanguage: val })} style={ctl} options={withCur(speaks, t('set_quizDefault', { lang: t('deck_learnedLanguage') }))} />
                       ))}
                     </>)}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginTop: 7 }}>
@@ -18018,7 +18031,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center', marginTop: 18, flexWrap: 'wrap' }}>
                   <button onClick={exitStudy} className="ui-btn" style={{ ...S.ghostBtn, fontSize: 13, padding: '12px 20px', borderRadius: 14 }}>{t('cancel')}</button>
                   {/* A missing deck: never quietly study another deck with its settings (the note above says what to do). */}
-                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading || selectedDeckGone()} className="duo-cta green btn-press"
+                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading || selectedDeckGone() || languageUnpicked()} className="duo-cta green btn-press"
                     style={{ minWidth: 200 }}>
                     {studyLoading ? t('loading') : t('start')}
                   </button>
