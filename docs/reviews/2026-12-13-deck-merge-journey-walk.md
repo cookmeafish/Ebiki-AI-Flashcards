@@ -43,3 +43,26 @@ Not seen: Studio's AI error state (no key, so it could not be sent), and the pho
 | 7. Browsing makes records | kept by design: a record is made on the first pick, invisible, no AI call; picking a deck must carry settings | not changed |
 
 Also from the two code reviews: the server's `deckTaken` answer is now a failed save (roll back, no migration marker); the migration counts parked Legends courses as use, keeps new deck names clear of every record's deck, makes decks only after the save, and merges a removed record's memory hooks, grammar notes and Discover history into the record keeping the deck (re-run on a fresh copy: 5 + 3 hooks became 8). Chinese text uses the app's word 卡组.
+
+## Judge rounds 2 to 5 (independent judges, same day, draft on port 3002, Anki stubbed, AI blocked, no key)
+
+| Round | Commit | Score | What failed | Fixed in |
+|---|---|---|---|---|
+| 2 | 07149c8..606595b | 3/5 | phone settings pane did not scroll; a new deck was not followed by the Deck browser; no way to edit what a deck is about by hand; long deck lists had no filter | 5f32843 (1.81.4) |
+| 3 | 5f32843 | 4/5 | Study start on a missing deck showed "Default" and allowed START; the no-key New deck intro promised questions; phone texts cut | f6ed693 (1.81.5) |
+| 4 | 207ac6e..758c56f | 4/5 | Study start showed a deck's own name as its language; Ask Ebi used the internal record name; the no-key + Add Deck asked a purpose and promised a setup; the language switch below the fold | 00078d83 (1.82.3) |
+| 5 | 00078d83 | 5/5 | none (notes: checkbox colour, language picker away from the switch) | a88e9898 (1.82.4) |
+
+Asked for 5/5 between rounds 3 and 4 (the coordinator, from the owner's words): (a) both ways of making a deck end in
+the same state, (b) the deck's settings are the deck's own window, opened from the deck, (c) a deck becomes a language
+deck by hand with no key. Round 5: all three PASS (the judge made one deck each way; their config files matched apart
+from id, name and deck).
+
+Code reviews (two independent reviewers every round): MERGE on the last commit from both. Their findings fixed on the
+way: `isLanguage` lost to a trailing comment (test added), a partial `deckTaken` save half-running the migration, a
+stale description box writing old text back, a made deck re-linking the current settings (`fresh`), the language switch
+wiping hand-edited tag rules or field choices (test added).
+
+Light theme (T8 "both themes"): every deck-merge screen on desktop and phone (picker, deck window, app Settings, Study
+start, New deck, Deck browser) checked in Ocean Light after round 5; no page errors, all text readable. Weak: the phone
+New deck title is cut with "…" (the full title is the dialog's name).
