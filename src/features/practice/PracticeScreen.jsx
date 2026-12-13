@@ -83,7 +83,7 @@ export default function PracticeScreen() {
         <img src={shrimpUrl(poseFile(HEADER_POSE))} alt="" width={64} height={64} style={{ flexShrink: 0, objectFit: 'contain' }} />
         <div style={{ flex: '1 1 180px', minWidth: 0, overflowWrap: 'anywhere' }}>
           <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 28, color: C.ink }}>{t('practice_title')}</div>
-          <div style={{ fontSize: 14, color: C.inkDim, fontWeight: 600 }}>{t('practice_sub', { mode: subject?.name || '' })}</div>
+          <div style={{ fontSize: 14, color: C.inkDim, fontWeight: 600 }}>{t('practice_sub', { mode: subject?.modeDeck || subject?.name || '' })}</div>
         </div>
       </div>
       {hero && <hero.Component key={`${heroKey}:${subject?.modeId ?? ''}`} onOpen={(p) => { rememberHub(); setParams(p || null); setOpen(heroKey) }} />}

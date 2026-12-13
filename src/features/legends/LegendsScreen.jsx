@@ -599,7 +599,7 @@ export default function LegendsScreen() {
                       <div key={c.id} style={{ display: 'grid', gap: 6, marginTop: 4 }}>
                         <div style={{ fontWeight: 900, fontSize: 15 }}>{keepCodesWhole(t(c.titleKey))}</div>
                         {m
-                          ? <ChunkyButton color={C.success} onClick={async () => { if (!(await rawCtx.modes.switchTo(m.id))) setError(t('lg_errSave')) }}>▶ {t('lg_courseOpenIn', { mode: m.name })}</ChunkyButton>
+                          ? <ChunkyButton color={C.success} onClick={async () => { if (!(await rawCtx.modes.switchTo(m.id))) setError(t('lg_errSave')) }}>▶ {t('lg_courseOpenIn', { mode: m.ankiDeck || m.name })}</ChunkyButton>
                           : <ChunkyButton color={C.success} disabled={!rawCtx.modes?.createForCourse || !!busy} onClick={() => makeCourseMode(c)}>▶ {busy || t('lg_courseMakeMode', { mode: c.deck })}</ChunkyButton>}
                       </div>
                     )
@@ -867,15 +867,15 @@ export default function LegendsScreen() {
         const ok = await moveCourse(modeId, m.id)
         setBusy('')
         if (!ok) { setError(t('lg_errSave')); return }
-        if (!(await rawCtx.modes.switchTo(m.id))) setError(t('lg_switchFailed', { mode: m.name }))
+        if (!(await rawCtx.modes.switchTo(m.id))) setError(t('lg_switchFailed', { mode: m.ankiDeck || m.name }))
       }
       return (
         <div data-misplaced style={{ maxWidth: 600, margin: '30px auto', display: 'grid', gap: 16 }}>
-          <EbiSays pose={poseFile('book')}>{t('lg_courseMisplaced', { course: map.career?.title || t(course.titleKey), mode: rawCtx.subject.name })}</EbiSays>
+          <EbiSays pose={poseFile('book')}>{t('lg_courseMisplaced', { course: map.career?.title || t(course.titleKey), mode: rawCtx.subject.modeDeck || rawCtx.subject.name })}</EbiSays>
           {error && <div role="alert" style={{ color: C.danger, fontSize: 13 }}>{error}</div>}
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             <ChunkyButton variant="ghost" color={C.info} disabled={!!busy} onClick={async () => { if (!(await switchMapKind(modeId, 'adventure'))) setError(t('lg_errSave')) }}>🗺️ {t('lg_toAdventure')}</ChunkyButton>
-            {homes.map((m) => <ChunkyButton key={m.id} color={C.success} disabled={!!busy} onClick={() => move(m)}>▶ {t('lg_courseMoveTo', { mode: m.name })}</ChunkyButton>)}
+            {homes.map((m) => <ChunkyButton key={m.id} color={C.success} disabled={!!busy} onClick={() => move(m)}>▶ {t('lg_courseMoveTo', { mode: m.ankiDeck || m.name })}</ChunkyButton>)}
           </div>
           {/* No fitting mode yet: make the course's own mode and carry this course (with its progress) there. */}
           {!homes.length && rawCtx.modes?.createForCourse && course && <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

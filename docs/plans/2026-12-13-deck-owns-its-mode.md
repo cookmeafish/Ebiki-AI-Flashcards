@@ -72,9 +72,15 @@ only link today and ids fail when Anki is closed), mixed-deck "all due" sessions
       `deckTaken`; already-shared records still save edits) + tests (the local worker overflowed its context, done in session)
 - [x] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
       reviews, split per file]
-- [ ] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings
-- [ ] T6 Onboarding and Studio: "make your first deck" + the conversation creates deck + record
-- [ ] T7 Strings: every user-facing "mode" reworded, four locales
+- [x] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings. Done: one pane (deck
+  head with Ask Ebi, missing/duplicate warnings, Study, Knowledge, Advanced: cards + advanced study); the Modes,
+  Study, Cards, Knowledge panes, the Ask AI review box, rename, "+ Default mode", "Make it for this mode" and the Study
+  start screen's mode field are gone. Also fixed: the phone Settings strip hid its last icon (the title stayed visible).
+- [x] T6 Onboarding and Studio: "make your first deck" + the conversation creates deck + record. Done: createMode and
+  Studio create bring their own deck (`freeDeckName`, `ensureAnkiDeck`; Anki closed = made with the first card);
+  Studio edits never rename; the Deck browser's Create makes the deck's settings from the typed purpose.
+- [x] T7 Strings: every user-facing "mode" reworded, four locales. Done: 61 keys reworded, 33 unused keys and the
+  `modes.edit` job removed; every `{mode}` shows the deck name.
 - [ ] T8 Journey walk + screenshot loop on 3001 (desktop, phone, both themes) + independent judge incl. elegance
 
 ## Judge table

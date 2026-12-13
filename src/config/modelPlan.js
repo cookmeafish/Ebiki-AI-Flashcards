@@ -18,7 +18,7 @@ export const TASKS = [
   { id: 'factcheck', role: 'qcheck', typical: [1500, 120], jobs: ['factcheck.reply'] },
   { id: 'cards', role: 'deck', typical: [2500, 900], jobs: ['deck.generate', 'deck.verify', 'deck.refine', 'deck.bulkEdit', 'deck.bulkVerify', 'deck.duplicates', 'deck.ruleCard', 'deck.leechDoctor', 'legends.area'] },
   { id: 'pictures', role: 'picture', typical: [2500, 800], vision: true, jobs: ['picture.scan', 'picture.wordList', 'picture.translate', 'picture.enrich', 'picture.explain', 'picture.wordStudy', 'picture.chat', 'picture.conjugation'] },
-  { id: 'setup', role: 'general', typical: [3000, 1000], jobs: ['modes.create', 'modes.edit', 'modes.knowledgePick', 'legends.plan', 'legends.edit', 'learner.level', 'practice.roleplaySetup', 'chat.suggest', 'discover.profile', 'discover.suggest', 'discover.verify', 'discover.kinds'] },
+  { id: 'setup', role: 'general', typical: [3000, 1000], jobs: ['modes.create','modes.knowledgePick', 'legends.plan', 'legends.edit', 'learner.level', 'practice.roleplaySetup', 'chat.suggest', 'discover.profile', 'discover.suggest', 'discover.verify', 'discover.kinds'] },
   { id: 'helpers', role: 'pose', typical: [600, 40], jobs: ['mascot.pose', 'study.glosses', 'study.usageTags', 'fight.taunt', 'legends.bossName', 'legends.hint'] },
 ]
 export const TASK_BY_ID = Object.fromEntries(TASKS.map((t) => [t.id, t]))

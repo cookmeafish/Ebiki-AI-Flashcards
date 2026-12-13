@@ -12,6 +12,7 @@ import { apiFetch } from '../platform'
 import { fileSizeLabel } from '../utils/fileSize'
 import { checkStateFor, updateResultState, verifyOutcome, restartOffered, pollUntilAnswered } from './updatesState'
 import { imeActive } from '../utils/keys'
+import { recordForDeck } from '../utils/deckRecords'
 import JobModelSettings from './JobModelSettings'
 import ModelPlanCard from './ModelPlanCard'
 import { modelName } from '../config/modelPlan'
@@ -496,13 +497,11 @@ export default function SettingsModal(p) {
     questionReuse, setQuestionReuse, clearSavedQuestions, getActiveModeId, getActiveMode,
     showTokenUsage, setShowTokenUsage,
     // Modes
-    modes, activeModeId, setActiveModeId, saveModes, editingModeName, setEditingModeName,
-    renameMode, modeEditInput, setModeEditInput, createMode, modeCreating, addDefaultMode, deleteMode,
+    modes, activeModeId, deleteMode,
     openModeStudio,
     // Mode config
     activeMode, updateActiveMode, defaultStudyRules, defaultGeneralStudyRules,
     ankiConnected, refreshAnkiConnection, ankiDecks, ankiDeck, setAnkiDeck, ankiFormat,
-    proposeModeEdit, acceptModeEdit, denyModeEdit, modeEditProposal, modeEditBusy, diffWords,
     // Knowledge
     knowledgeFiles, knowledgeDragging, setKnowledgeDragging, handleKnowledgeDrop,
     handleKnowledgeFileInput, toggleKnowledgeFile, deleteKnowledgeFile, knowledgeStatus, knowledgeBusy,
@@ -513,7 +512,6 @@ export default function SettingsModal(p) {
   // One text state backs three unrelated boxes (Study Ask AI, Cards Ask AI, Create mode). Carried
   // across panes, a study tweak landed in Create mode, where "Design in depth with Ebi" auto-sends it
   // as a paid mode-design request. Each pane starts empty.
-  useEffect(() => { setModeEditInput('') }, [category]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const isLanguage = (activeMode?.type || 'general') === 'language'
   // Per-role "type a custom model" toggles (emergency: provider list empty / future models).
@@ -596,8 +594,8 @@ export default function SettingsModal(p) {
     }
   }, [])
 
-  // Each pane has ONE job. App settings apply everywhere; mode settings follow the mode switcher, so
-  // "Learning modes" (which picks what the others configure) comes first in that group.
+  // Each pane has ONE job. App settings apply everywhere; "How this deck teaches" is the deck picked in the header
+  // (2026-12-13: a deck owns its teaching settings; the old per-mode group of four panes is this one pane).
   const NAV = [
     { group: t('settingsApp'), items: [
       { id: 'general', label: t('setGeneral'), icon: '⚙' },
@@ -605,15 +603,12 @@ export default function SettingsModal(p) {
       { id: 'anki', label: t('setAnkiAudio'), icon: '🔊' },
       { id: 'data', label: t('setDataUpdates'), icon: '💾' },
     ] },
-    { group: t('settingsMode'), items: [
-      { id: 'modes', label: t('setModes'), icon: '🌐' },
-      { id: 'study', label: t('setStudy'), icon: '📚' },
-      { id: 'cards', label: t('setCards'), icon: '🗂' },
-      { id: 'knowledge', label: t('setKnowledge'), icon: '📎' },
+    { group: t('set_thisDeck'), items: [
+      { id: 'deck', label: t('hdr_deckSettings'), icon: '🗂' },
     ] },
   ]
-  // Pane ids from before the regroup (callers and saved state may still use them).
-  const PANE_ALIAS = { audio: 'anki', overlay: 'cards' }
+  // Pane ids from before the regroups (callers and saved state may still use them).
+  const PANE_ALIAS = { audio: 'anki', overlay: 'deck', modes: 'deck', study: 'deck', cards: 'deck', knowledge: 'deck' }
   const currentPane = PANE_ALIAS[category] || category
 
   const sectionTitle = (txt) => (
@@ -625,71 +620,57 @@ export default function SettingsModal(p) {
   const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: RADIUS.lg, padding: '16px 18px', marginBottom: 12, boxShadow: SHADOW.card }
   const hint = { fontSize: 11, color: C.inkFaint, marginTop: 6, lineHeight: 1.5 }
 
-  // ── Mode context bar (shown atop per-mode categories) ──
-  const modeBar = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
-      <span style={{ fontSize: 12, color: C.inkDim, fontWeight: 700 }}>{t('configuring')}</span>
-      <select value={activeModeId} onChange={(e) => { const id = parseInt(e.target.value); if (p.switchMode) p.switchMode(id); else { setActiveModeId(id); saveModes(modes, id, { changedIds: [] }) } }}
-        aria-label={t('configuring')} style={{ ...S.select, maxWidth: '100%', minWidth: 0, color: C.brandText, borderColor: C.brandRing, background: C.brandTint }}>
-        {modes.map((m) => <option key={m.id} value={m.id}>{m.type === 'language' ? '\u{1F310}' : '\u{1F4DA}'} {m.name}</option>)}
-      </select>
-      {editingModeName === activeModeId ? (
-        <input autoFocus defaultValue={activeMode.name}
-          onBlur={(e) => { if (e.target.dataset.cancel !== '1') renameMode(activeModeId, e.target.value || activeMode.name) }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !imeActive(e)) { e.currentTarget.dataset.cancel = '1'; renameMode(activeModeId, e.target.value || activeMode.name) } // the unmount blur must not rename again
-            // Esc cancels: marked first, so a blur fired as the box unmounts can't save the typed name.
-            else if (e.key === 'Escape' && !imeActive(e) && e.keyCode !== 229) { e.preventDefault(); e.currentTarget.dataset.cancel = '1'; setEditingModeName(null) }
-          }}
-          style={{ ...S.keyInput, width: 140, fontSize: 12, padding: '4px 8px' }} />
-      ) : (
-        <button type="button" onClick={() => setEditingModeName(activeModeId)} style={{ cursor: 'pointer', color: C.inkFaint, fontSize: 11, background: 'none', border: 'none', padding: 0, fontFamily: 'inherit' }}>{t('rename')}</button>
+  // ── The deck's head: which deck, what it is about, "Ask Ebi to change this", and what needs fixing (a deck Anki no
+  // longer has, settings linked to no deck, a second set of settings an older build made for the same deck). ──
+  const deckName = activeMode.ankiDeck || ''
+  const sameDeck = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase()
+  const deckListRead = ankiConnected === true && ankiDecks.length > 0
+  const deckGone = !deckName || (deckListRead && !ankiDecks.some((d) => sameDeck(d, deckName)))
+  const otherSettings = deckName ? modes.filter((m) => m.id !== activeModeId && sameDeck(m.ankiDeck, deckName)) : []
+  const freeDecks = ankiDecks.filter((d) => !recordForDeck(modes, d))
+  const warnBox = { marginTop: 10, padding: '10px 12px', borderRadius: RADIUS.sm, background: 'color-mix(in srgb, var(--c-warning) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--c-warning) 35%, transparent)', color: C.ink, fontSize: 12, lineHeight: 1.5 }
+  const deckHead = (
+    <div style={card}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 15, fontWeight: 800, color: C.ink, minWidth: 0, overflowWrap: 'anywhere' }}>{'🗂️'} {deckName || t('deck_noDeckYet')}</span>
+        {openModeStudio && (
+          <button onClick={() => openModeStudio({ kind: 'edit', focus: 'all', modeId: activeModeId })}
+            style={{ ...S.ghostBtn, fontSize: 12, marginLeft: 'auto', color: C.purple, borderColor: 'color-mix(in srgb, var(--c-purple) 35%, transparent)' }}>
+            {'✨'} {t('deck_askEbiChange')}
+          </button>
+        )}
+      </div>
+      <div style={hint}>{activeMode.description ? activeMode.description : t('deck_tellEbiAbout')}</div>
+      {deckGone && (
+        <div style={warnBox} data-deck-gone="">
+          {deckName ? t('deck_missingNote', { deck: deckName }) : t('deck_unlinkedNote')}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+            {freeDecks.length > 0 && (
+              <select aria-label={t('deck_linkTo')} value="" onChange={(e) => { if (e.target.value) setAnkiDeck(e.target.value) }} style={{ ...S.select, minWidth: 'min(160px, 100%)', maxWidth: '100%' }}>
+                <option value="" disabled>{t('deck_linkTo')}</option>
+                {freeDecks.map((d) => <option key={d} value={d}>{d}</option>)}
+              </select>
+            )}
+            {modes.length > 1 && (
+              <button type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: deckName || activeMode.name }))) deleteMode(activeModeId) }}
+                style={{ ...S.ghostBtn, fontSize: 12, color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>{t('deck_removeSettings')}</button>
+            )}
+          </div>
+        </div>
+      )}
+      {otherSettings.length > 0 && (
+        <div style={warnBox} data-deck-dupes="">
+          {t('deck_dupNote')}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+            {otherSettings.map((m) => (
+              <button key={m.id} type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: m.name }))) deleteMode(m.id) }}
+                style={{ ...S.ghostBtn, fontSize: 12, color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>{t('deck_dupDelete', { name: m.name })}</button>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   )
-
-  // ── "Ask AI" box with a review step (propose → before/after → accept/deny/modify) ──
-  const askAi = (scope, placeholder) => {
-    const proposal = modeEditProposal && modeEditProposal.scope === scope ? modeEditProposal : null
-    const toStr = (v) => (v && typeof v === 'object') ? Object.entries(v).filter(([, e]) => e).map(([k]) => k).join(', ') : String(v ?? '')
-    return (
-      <div style={{ marginTop: 10 }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <input value={modeEditInput} onChange={(e) => setModeEditInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && modeEditInput.trim() && !modeEditBusy) { proposeModeEdit(modeEditInput.trim(), scope); } }}
-            placeholder={placeholder} style={{ ...S.keyInput, flex: '1 1 160px', minWidth: 0, fontSize: 12 }} disabled={modeEditBusy} />
-          <button onClick={() => { if (modeEditInput.trim()) proposeModeEdit(modeEditInput.trim(), scope) }}
-            disabled={modeEditBusy || !modeEditInput.trim()} style={{ ...S.getKeyLink, opacity: (modeEditBusy || !modeEditInput.trim()) ? 0.5 : 1, cursor: (modeEditBusy || !modeEditInput.trim()) ? 'default' : 'pointer' }}>
-            {modeEditBusy ? '…' : t('askAi')}
-          </button>
-        </div>
-        {proposal && (
-          <div style={{ marginTop: 10, border: `1px solid ${C.brandRing}`, borderRadius: RADIUS.md, padding: '12px 14px', background: C.brandTint2 }}>
-            <div style={{ fontSize: 11, fontWeight: 800, color: C.brandText, marginBottom: 8, letterSpacing: '.03em' }}>{t('ebiSuggests')}</div>
-            {proposal.changes.map((ch) => (
-              <div key={ch.key} style={{ marginBottom: 10 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: C.inkDim, marginBottom: 3, textTransform: 'uppercase' }}>{ch.label}</div>
-                <div style={{ fontSize: 12, lineHeight: 1.55, background: C.surface, border: `1px solid ${C.border}`, borderRadius: RADIUS.sm, padding: '8px 10px', maxHeight: 160, overflow: 'auto', whiteSpace: 'pre-wrap' }}>
-                  {diffWords(toStr(ch.before), toStr(ch.after)).map((tk, i) => (
-                    <span key={i} style={{
-                      background: tk.type === 'add' ? C.successTint : tk.type === 'del' ? C.dangerTint : 'transparent',
-                      color: tk.type === 'add' ? C.success : tk.type === 'del' ? C.danger : C.ink,
-                      textDecoration: tk.type === 'del' ? 'line-through' : 'none',
-                    }}>{tk.text}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button onClick={() => { if (acceptModeEdit()) setModeEditInput('') }} style={{ ...S.keyDone, fontSize: 12, padding: '7px 16px' }}>✓ {t('accept')}</button>
-              <button onClick={denyModeEdit} style={{ ...S.ghostBtn, fontSize: 12, padding: '7px 14px', color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>✗ {t('deny')}</button>
-              <span style={{ fontSize: 11, color: C.inkFaint, marginLeft: 4 }}>{t('orModify')}</span>
-            </div>
-          </div>
-        )}
-      </div>
-    )
-  }
 
   // ── Panes ──
   const General = (
@@ -1062,7 +1043,6 @@ export default function SettingsModal(p) {
 
   const Study = (
     <div>
-      {sectionTitle(t('setStudy'))}{modeBar}
       <div style={card}>
         {cardTitle(t('set_studySession'))}
         <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
@@ -1173,19 +1153,16 @@ export default function SettingsModal(p) {
           <button onClick={addQPref} disabled={!qPrefInput.trim()}
             style={{ ...S.ghostBtn, fontSize: 11, padding: '5px 12px', opacity: qPrefInput.trim() ? 1 : 0.5 }}>{t('qPrefsAdd')}</button>
         </div>
-        {askAi('study', t('askAiStudyPlaceholder'))}
-        {openModeStudio && activeMode && (
-          <button onClick={() => openModeStudio({ kind: 'edit', focus: 'study', modeId: activeModeId })}
-            style={{ ...S.getKeyLink, fontSize: 12, marginTop: 10, whiteSpace: 'normal', maxWidth: '100%', color: C.purple, borderColor: 'color-mix(in srgb, var(--c-purple) 35%, transparent)' }}>
-            {'✨'} {t('studioStudyEntry')}
-          </button>
-        )}
       </div>
+    </div>
+  )
 
-      {/* The raw instructions. Rarely touched, so collapsed. */}
-      <details style={card}>
-        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 800, color: C.ink, listStyle: 'revert' }}>{t('set_studyAdvanced')}</summary>
-        <div style={{ ...hint, marginTop: 6, marginBottom: 10 }}>{t('set_studyAdvancedDesc')}</div>
+  // The raw question instructions: rarely touched, so in the deck pane's one Advanced section.
+  const StudyAdvanced = (
+    <div>
+      <div style={card}>
+        {fieldLabel(t('set_studyAdvanced'))}
+        <div style={{ ...hint, marginTop: 0, marginBottom: 10 }}>{t('set_studyAdvancedDesc')}</div>
         {fieldLabel(t('questionPrompt'))}
         <textarea value={activeMode.studyRules?.questionPrompt ?? (isLanguage ? defaultStudyRules : defaultGeneralStudyRules).questionPrompt}
           placeholder={(isLanguage ? defaultStudyRules : defaultGeneralStudyRules).questionPrompt}
@@ -1197,39 +1174,14 @@ export default function SettingsModal(p) {
           <div style={{ ...hint, lineHeight: 1.6 }}>{t('set_ratingFixed')}</div>
           <div style={{ ...hint, lineHeight: 1.6 }}>{t('set_ratingOneQ')}</div>
         </div>
-      </details>
+      </div>
     </div>
   )
 
   const Cards = (
     <div>
-      {sectionTitle(t('setCards'))}{modeBar}
-      <div style={card}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ width: 8, height: 8, borderRadius: '50%', background: ankiConnected ? C.success : ankiConnected === false ? C.warning : C.inkFaint }} />
-          <span style={{ fontSize: 12, color: C.inkDim }}>{ankiConnected ? t('connected') : ankiConnected === false ? t('notConnected') : t('checkingAnki')}</span>
-          {ankiConnected && ankiDecks.length > 0 && (<>
-            <span style={{ fontSize: 12, color: C.inkDim, marginLeft: 4 }}>{t('deck')}:</span>
-            <select aria-label={t('deck')} value={ankiDecks.includes(ankiDeck) ? ankiDeck : ''} onChange={(e) => setAnkiDeck(e.target.value)} style={{ ...S.select, minWidth: 'min(140px, 100%)', maxWidth: '100%' }}>
-              {/* No saved deck (or it was deleted): without this the first deck LOOKED chosen, and picking it
-                  fired no change, so nothing was saved and the fallback followed whichever deck sorted first. */}
-              {!ankiDecks.includes(ankiDeck) && <option value="" disabled>{t('deck_selectDeck')}</option>}
-              {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </>)}
-          <button onClick={refreshAnkiConnection} style={{ ...S.getKeyLink, fontSize: 11, marginLeft: 'auto' }}>{ankiConnected === null ? t('checkingAnki') : t('refresh')}</button>
-        </div>
-        <div style={hint}>{t('ankiAddonNote')}</div>
-      </div>
       <div style={card}>
         {fieldLabel(t('cardFormat'))}
-        {askAi('cards', t('aiEditPlaceholder'))}
-        {openModeStudio && activeMode && (
-          <button onClick={() => openModeStudio({ kind: 'edit', focus: 'cards', modeId: activeModeId })}
-            style={{ ...S.getKeyLink, fontSize: 12, marginTop: 10, whiteSpace: 'normal', maxWidth: '100%', color: C.purple, borderColor: 'color-mix(in srgb, var(--c-purple) 35%, transparent)' }}>
-            {'✨'} {t('studioDeckEntry')}
-          </button>
-        )}
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '12px 0 10px' }}>
           {Object.entries(ankiFormat.fields || {}).map(([field, enabled]) => (
             <label key={field} style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: enabled ? C.ink : C.inkDim, cursor: 'pointer' }}>
@@ -1253,7 +1205,7 @@ export default function SettingsModal(p) {
 
   const Knowledge = (
     <div>
-      {sectionTitle(t('setKnowledge'))}{modeBar}
+      <div style={{ fontSize: 15, fontWeight: 800, color: C.ink, margin: '18px 0 10px' }}>{t('setKnowledge')}</div>
       <div style={card}>
         <div style={{ fontSize: 12, color: C.inkDim, marginBottom: 10 }}>{t('knowledgeIntro')}</div>
         {/* Big-KB status: warn when it's giant with no navigable TOC (Ebi can only see the first
@@ -1387,67 +1339,21 @@ export default function SettingsModal(p) {
     </div>
   )
 
-  const Modes = (
+  const Deck = (
     <div>
-      {sectionTitle(t('setModes'))}
-      <div style={card}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-          {modes.map((m) => (
-            <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              {/* Rename in place: clicking the active chip set editingModeName, but only the per-mode panes'
-                  bar rendered the box, so nothing happened here and a rename box popped up on the next pane. */}
-              {editingModeName === m.id && m.id === activeModeId ? (
-                <input autoFocus defaultValue={m.name}
-                  onBlur={(e) => { if (e.target.dataset.cancel !== '1') renameMode(m.id, e.target.value || m.name) }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !imeActive(e)) { e.currentTarget.dataset.cancel = '1'; renameMode(m.id, e.target.value || m.name) } // see the mode bar
-                    else if (e.key === 'Escape' && !imeActive(e) && e.keyCode !== 229) { e.preventDefault(); e.currentTarget.dataset.cancel = '1'; setEditingModeName(null) } // see the mode bar
-                  }}
-                  style={{ ...S.keyInput, width: 160, fontSize: 12, padding: '4px 8px' }} />
-              ) : (
-              <button onClick={() => { if (m.id === activeModeId) setEditingModeName(m.id); else if (p.switchMode) p.switchMode(m.id); else { setActiveModeId(m.id); saveModes(modes, m.id, { changedIds: [] }) } }}
-                className="tip tip-b" data-tip={m.description || m.name}
-                style={{ padding: '5px 12px', borderRadius: RADIUS.pill, fontSize: 12, fontFamily: 'inherit', cursor: 'pointer',
-                  background: m.id === activeModeId ? C.brandTint : C.surfaceAlt, color: m.id === activeModeId ? C.brandText : C.inkDim,
-                  border: m.id === activeModeId ? `1px solid ${C.brandRing}` : `1px solid ${C.border}`, fontWeight: m.id === activeModeId ? 700 : 500 }}>
-                {m.type === 'language' ? '\u{1F310}' : '\u{1F4DA}'} {m.name}
-              </button>
-              )}
-              {modes.length > 1 && (
-                <button type="button" aria-label={t('modeDelete', { name: m.name })} onClick={async () => { if (await confirmDialog(t('modeDeleteConfirm', { name: m.name }))) deleteMode(m.id) }} style={{ cursor: 'pointer', color: C.inkFaint, fontSize: 14, padding: '0 2px', background: 'none', border: 'none', fontFamily: 'inherit' }}>&times;</button>
-              )}
-            </div>
-          ))}
-        </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <input value={modeEditInput} onChange={(e) => setModeEditInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && modeEditInput.trim()) { const text = modeEditInput.trim(); createMode(text).then((ok) => { if (ok) setModeEditInput((cur) => (cur.trim() === text ? '' : cur)) }) } }}
-            placeholder={t('createModePlaceholder')} style={{ ...S.keyInput, flex: '1 1 160px', minWidth: 0 }} disabled={modeCreating} />
-          <button onClick={() => { if (modeEditInput.trim()) { const text = modeEditInput.trim(); createMode(text).then((ok) => { if (ok) setModeEditInput((cur) => (cur.trim() === text ? '' : cur)) }) } }}
-            disabled={modeCreating || !modeEditInput.trim()} style={{ ...S.keyDone, opacity: modeCreating || !modeEditInput.trim() ? 0.5 : 1 }}>{modeCreating ? t('creating') : t('create')}</button>
-        </div>
-        {openModeStudio && (
-          // Whatever is already typed in the box above rides into the studio as the
-          // opening brief, so the two controls are one flow and not two dead ends.
-          <button onClick={() => openModeStudio({ kind: 'create', focus: 'all', seed: modeEditInput.trim() })}
-            style={{ ...S.getKeyLink, fontSize: 12, marginTop: 10, width: '100%', whiteSpace: 'normal', color: C.purple, borderColor: 'color-mix(in srgb, var(--c-purple) 35%, transparent)' }}>
-            {'✨'} {t('studioCreateEntry')}
-          </button>
-        )}
-        <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
-          <button onClick={addDefaultMode} style={{ ...S.ghostBtn, fontSize: 11, color: C.success, borderColor: 'color-mix(in srgb, var(--c-success) 30%, transparent)' }}>+ {t('defaultMode')}</button>
-          {openModeStudio && activeMode && (
-            <button onClick={() => openModeStudio({ kind: 'edit', focus: 'all', modeId: activeModeId })}
-              style={{ ...S.ghostBtn, fontSize: 11, color: C.purple, borderColor: 'color-mix(in srgb, var(--c-purple) 35%, transparent)' }}>
-              {'✨'} {t('studioEditEntry', { name: activeMode.name })}
-            </button>
-          )}
-        </div>
-      </div>
+      {sectionTitle(t('hdr_deckSettings'))}
+      {deckHead}
+      {Study}
+      {Knowledge}
+      <details open={category === 'cards' || category === 'overlay' || undefined} style={{ marginTop: 18 }}>
+        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 800, color: C.inkDim, marginBottom: 10 }}>{t('set_deckAdvanced')}</summary>
+        {Cards}
+        {StudyAdvanced}
+      </details>
     </div>
   )
 
-  const panes = { general: General, models: AIModels, anki: AnkiAudio, data: DataUpdates, study: Study, cards: Cards, knowledge: Knowledge, modes: Modes }
+  const panes = { general: General, models: AIModels, anki: AnkiAudio, data: DataUpdates, deck: Deck }
 
   return (
     // The body has CSS zoom (the app zoom, --app-zoom), which also scales this fixed backdrop — so 100vw/100vh
