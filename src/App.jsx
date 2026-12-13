@@ -892,6 +892,8 @@ export default function App() {
   // The live t for memoized callbacks (the Picture scan's progress lines): their own t is the one from the
   // render that created them, in the language of that moment.
   const tLiveRef = useRef(t)
+  // What the user calls a deck's settings: its DECK, never the record's internal name (2026-12-13, one deck everywhere).
+  const deckLabelOf = (m) => m?.ankiDeck || tLiveRef.current('deck_noDeckLabel')
   tLiveRef.current = t
   // Color theme: 'light' (Ocean Light) | 'dark'. Applied via <html data-theme> so CSS
   // variables flip. Initialized from the pre-paint script in index.html to avoid flash.
@@ -13372,7 +13374,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // is waiting, and the next return to the front follows once the session is over.
   const followSeqRef = useRef(0)
   const followHeldRef = useRef(null)
-  const liveSessionRef = useRef(false); liveSessionRef.current = !!(studyActive && (studyPhase !== 'pick' || studyLoading))
+  // Held too: an unaccepted Deck-screen review (bulk edit or duplicates), which a switch would drop without asking.
+  const liveSessionRef = useRef(false); liveSessionRef.current = !!(studyActive && (studyPhase !== 'pick' || studyLoading)) || deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0
   const followOtherWindow = async () => {
     if (isOverlay || !modesLoadedRef.current || dataSwitchingRef.current) return
     const seq = ++followSeqRef.current
@@ -13384,6 +13387,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const plan = planFollow({ modes: modesRef.current, activeId: activeModeIdRef.current }, { modes: d.modes, activeId: d.activeModeId }, { liveSession: liveSessionRef.current })
     if (plan.list) { modesRef.current = plan.list; setModes(plan.list) }
     const deckOf = (id) => modesRef.current.find((m) => m.id === id)?.ankiDeck || ''
+    if (plan.held == null && plan.switchTo == null) followHeldRef.current = null // nothing waits any more
     if (plan.switchTo != null) {
       followHeldRef.current = null
       activeModeIdRef.current = plan.switchTo
@@ -13394,10 +13398,14 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       setSuccessNotice(deck ? tLiveRef.current('deck_followedOther', { deck }) : null)
     } else if (plan.held != null && followHeldRef.current !== plan.held) {
       followHeldRef.current = plan.held
-      raiseNotice(tLiveRef.current('deck_heldOther', { deck: deckOf(plan.held) || '?' }))
+      raiseNotice(tLiveRef.current(studyActive ? 'deck_heldOther' : 'deck_heldOtherReview', { deck: deckOf(plan.held) || '?' }))
     }
   }
   const followOtherWindowRef = useRef(null); followOtherWindowRef.current = followOtherWindow
+  // A held switch follows as soon as what held it is over (session ended, review accepted or cleared).
+  useEffect(() => {
+    if (followHeldRef.current != null && !liveSessionRef.current) followOtherWindowRef.current?.()
+  }, [studyActive, studyPhase, studyLoading, deckAnalyzeRecs.length, deckDupGroups.length])
   useEffect(() => {
     if (isOverlay) return undefined
     let chan = null
@@ -14253,12 +14261,19 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
     chatAttachSeqRef.current++
     setChatTabAttachedDeck(null)
     setChatTabAttachLoading(false)
-    // The open chat belongs to the previous deck: a new chat starts (the old one is saved and stays in that deck's
-    // list), so this deck's cards and notes never land in a conversation about another deck.
+    chatDeckSwitchRef.current = true // the effect below starts a new chat once nothing is in flight
+  }, [activeModeId])
+  // The open chat belongs to the previous deck: a new chat starts (the old one is saved and stays in that deck's
+  // list), so this deck's cards and notes never land in a conversation about another deck. A reply still on its way
+  // is let finish in the chat it was asked in; the new chat starts as soon as it lands (chatTabLoading turns false).
+  const chatDeckSwitchRef = useRef(false)
+  useEffect(() => {
+    if (!chatDeckSwitchRef.current || chatTabLoading || chatSendingRef.current || chatSwitchingRef.current || chatCardsAddingRef.current.size > 0) return
+    chatDeckSwitchRef.current = false
     const tag = chatTabSessionsRef.current?.find((s) => s.id === chatTabSessionIdRef.current)?.mode
     // (chatTabNewChat is this render's: effects run after the render that defined it, with that render's state.)
-    if (tag && tag !== modesRef.current.find((m) => m.id === activeModeId)?.name) chatTabNewChat()
-  }, [activeModeId])
+    if (tag && tag !== modesRef.current.find((m) => m.id === activeModeIdRef.current)?.name) chatTabNewChat()
+  }, [activeModeId, chatTabLoading]) // eslint-disable-line react-hooks/exhaustive-deps
   const chatTabAttachDeck = async (deckName) => {
     const seq = ++chatAttachSeqRef.current
     if (!deckName) { setChatTabAttachedDeck(null); setChatTabAttachLoading(false); return }
@@ -14294,7 +14309,7 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
     const modeId = activeModeId // pin the target — this resolves async, the user may switch modes
     ;(async () => {
       try {
-        const prompt = `Generate exactly 3 short example chat prompts (3-6 words each) a user could tap to start chatting with an AI tutor about this study mode. Mix a concept question, a "make a flashcard" request, and a "quiz me" request, all specific to the subject.\nMode name: "${activeMode.name}"\nSubject/description: "${activeMode.description || activeMode.name}"\nType: ${activeMode.type}\nWrite all 3 prompts in ${userLangName()} (the app language), like the rest of the catered experience.\nOutput ONLY a raw JSON array of 3 strings. No markdown, no backticks.`
+        const prompt = `Generate exactly 3 short example chat prompts (3-6 words each) a user could tap to start chatting with an AI tutor about this deck. Mix a concept question, a "make a flashcard" request, and a "quiz me" request, all specific to the subject.\nMode name: "${activeMode.name}"\nSubject/description: "${activeMode.description || activeMode.name}"\nType: ${activeMode.type}\nWrite all 3 prompts in ${userLangName()} (the app language), like the rest of the catered experience.\nOutput ONLY a raw JSON array of 3 strings. No markdown, no backticks.`
         const text = await aiCall(apiKey, 'You suggest example chat prompts. Respond with valid JSON only.', prompt, resolveJobModel('chat.suggest'), { silent: true })
         const arr = asList(parseAiJson(text))
         // Text (an object item became a "[object Object]" chip for good), and only if nothing set chips meanwhile
@@ -14349,7 +14364,7 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
     setTimeout(() => { scrollChatToLatestTurn(); focusUnlessCovered(chatTabInputRef.current) }, 60) // not behind a modal the send opened (utils/focusGuard)
     let sentReply = null // what the send returns (voice mode speaks it): the reply, or { error } bubble
     try {
-      let systemPrompt = `You are Ebi, a helpful study assistant. The user is studying with mode "${activeMode.name}".
+      let systemPrompt = `You are Ebi, a helpful study assistant. ${activeMode.ankiDeck ? `The user is studying their deck "${activeMode.ankiDeck}"${activeMode.description ? ` (${activeMode.description})` : ''}.` : `The user has not chosen a deck yet${activeMode.description ? `; their subject: ${activeMode.description}` : ''}.`} The app has decks only: never call anything a "mode".
 
 ACCURACY IS CRITICAL. This is a learning app and the user will MEMORIZE what you teach, so a single error is harmful. Rules:
 - NEVER invent words or state facts you are not sure are correct. Do not guess.
@@ -14986,7 +15001,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         return false
       }
       console.log('[Mode] created:', newMode)
-      setSuccessNotice(t('mode_createdNotice', { mode: newMode.ankiDeck || newMode.name }))
+      setSuccessNotice(t('mode_createdNotice', { mode: deckLabelOf(newMode) }))
       return true
     } catch (err) {
       console.error('[Mode] creation failed:', err.message)
@@ -15036,7 +15051,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         }
         return null
       }
-      setSuccessNotice(t('mode_courseCreated', { mode: newMode.ankiDeck || newMode.name }))
+      setSuccessNotice(t('mode_courseCreated', { mode: deckLabelOf(newMode) }))
       return newId
     } finally {
       modeCreatingRef.current = false
@@ -15146,7 +15161,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
       // "Updated" only once the save really landed (a refused save only showed a toast).
       const r = await modesSaveRef.current
       if (r && r.saveOk === false) throw new Error(t('mode_saveFailed'))
-      return existing.ankiDeck || built.name
+      return deckLabelOf(existing)
     }
     // Made with no AI (no key: Studio sent only a name): the one deck pick, so the deck gets the standard settings
     // (or its parent deck's) exactly like picking it in the header, under the name typed.
@@ -15186,7 +15201,9 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const pictureAddingRef = useRef(false) // double-click guard (a state flag let both clicks add the note)
   // The selected deck only (one deck everywhere, 2026-12-13): one Anki does not list (renamed or deleted) or none at
   // all = no target, and the add asks for a deck (it used to go to the first deck, or re-create the missing one).
-  const pictureDeck = () => (ankiDeck && (!ankiDecks.length || ankiDecks.includes(ankiDeck)) ? ankiDeck : '')
+  // The selected deck. One rule for every add (2026-12-13): a deck not in Anki yet (made in Ebiki, or deleted in Anki)
+  // is created by the add, as Chat, Discover and tapped-word cards do; the header marks it "(missing)" meanwhile.
+  const pictureDeck = () => ankiDeck || ''
   const syncToAnki = async (idx) => {
     if (!ankiCard || ankiSyncing || pictureAddingRef.current) return
     if (!pictureDeck()) { setAnkiError(t('deck_chooseFirst')); return }
@@ -15864,7 +15881,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     // The active mode, described for prompts. ANY subject: `isLanguage` only switches wording, never features.
     subject: {
       // label = what the user reads (the deck); name = the internal key prompts and stores use.
-      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
+      modeId: activeMode.id, name: activeMode.name, label: deckLabelOf(activeMode), type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
       deck: ankiDeck || '', // the selected deck; '' = none chosen (never "the first deck", 2026-12-13)
       modeDeck: ankiDeck, // the same deck (kept: features read either name)
@@ -16493,7 +16510,11 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
               {deckBrowserDeck
                 ? <strong data-screen-deck="" style={{ fontSize: 14, color: 'var(--c-ink)', overflowWrap: 'anywhere' }}>{deckBrowserDeck}</strong>
-                : <ChooseDeckButton label={t('deck_chooseTarget')} />}
+                // A selected deck missing from Anki shows as itself, "(missing)", like the header and Study; no deck
+                // at all = "Choose a deck".
+                : activeMode.ankiDeck
+                  ? <strong data-screen-deck="" style={{ fontSize: 14, color: selectedDeckGone() ? 'var(--c-warning)' : 'var(--c-ink)', overflowWrap: 'anywhere' }}>{selectedDeckGone() ? t('deck_notFound', { deck: activeMode.ankiDeck }) : activeMode.ankiDeck}</strong>
+                  : <ChooseDeckButton label={t('deck_chooseTarget')} />}
               {/* The deck's own settings (the selected deck: this browser shows no other). */}
               {deckBrowserDeck && (
                 <button type="button" onClick={openDeckSettings}
@@ -16697,7 +16718,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaDeckLabel')} <b style={{ color: 'var(--c-teal)' }}>{deckBrowserDeck || activeMode.ankiDeck || t('deck_pickDeckAbove')}</b></span>
                 </div>
                 <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6 }}>
-                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral', { mode: activeMode.ankiDeck || activeMode.name })}
+                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral', { mode: deckLabelOf(activeMode) })}
                 </div>
                 <textarea
                   value={quickAddInput}
@@ -20318,13 +20339,13 @@ ${PALETTE_CSS}
             const sr = targetMode?.studyRules || {}
             const prevPrefs = Array.isArray(sr.questionPreferences) ? sr.questionPreferences : []
             if (pref && !targetMode) return t('hr_prefModeGone', { rule: pref })
-            if (pref && !prevPrefs.includes(pref) && prevPrefs.length >= 12) return t('hr_prefFull', { rule: pref, mode: targetMode?.ankiDeck || targetMode?.name || '' }) // a full list: never drop the oldest rule
+            if (pref && !prevPrefs.includes(pref) && prevPrefs.length >= 12) return t('hr_prefFull', { rule: pref, mode: deckLabelOf(targetMode) }) // a full list: never drop the oldest rule
             if (pref && !prevPrefs.includes(pref)) {
               if (!updateModeById(modeId, { studyRules: { ...sr, questionPreferences: [...prevPrefs, pref] } })) return t('hr_prefNotSaved', { rule: pref })
               console.log('[Help] saved question-style preference:', pref)
-              return t('hr_prefSaved', { mode: targetMode?.ankiDeck || targetMode?.name || '', rule: pref })
+              return t('hr_prefSaved', { mode: deckLabelOf(targetMode), rule: pref })
             }
-            return pref ? t('hr_prefExists', { mode: targetMode?.ankiDeck || targetMode?.name || '' }) : null
+            return pref ? t('hr_prefExists', { mode: deckLabelOf(targetMode) }) : null
           } else if (action?.type === 'set_dialect' && typeof action.dialect === 'string') {
             // Gear ALL future generation (cards, hooks, phonetics, questions) to a regional variant.
             const modeId = askedModeId
@@ -20334,11 +20355,11 @@ ${PALETTE_CSS}
               if (!updateModeById(modeId, { studyRules: { ...(targetMode.studyRules || {}), dialect: d } })) return t('hr_dialectNotSaved')
               console.log('[Help] set mode dialect:', d || '(cleared)')
               return d
-                ? t('hr_dialectSet', { mode: targetMode.ankiDeck || targetMode.name, dialect: d })
-                : t('hr_dialectCleared', { mode: targetMode.ankiDeck || targetMode.name })
+                ? t('hr_dialectSet', { mode: deckLabelOf(targetMode), dialect: d })
+                : t('hr_dialectCleared', { mode: deckLabelOf(targetMode) })
             }
             if (!targetMode) return t('hr_dialectModeGone')
-            return t('hr_dialectNotLanguage', { mode: targetMode.ankiDeck || targetMode.name })
+            return t('hr_dialectNotLanguage', { mode: deckLabelOf(targetMode) })
           } else if (action?.type === 'deck_edit' && typeof action.instruction === 'string' && action.instruction.trim()) {
             // Bulk deck edit requested in chat: hand the instruction to the Deck tab's bulk-edit
             // pipeline. It only produces a PREVIEW — the user accepts/denies each card there.

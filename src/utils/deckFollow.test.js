@@ -47,4 +47,8 @@ describe('shapeRecords', () => {
     expect(shapeRecords([{ id: '5', name: 'x' }, null, 3, { id: 'a' }]).map((m) => m.id)).toEqual([5])
     expect(shapeRecords('nope')).toEqual([])
   })
+  it('a repeated id keeps its first record (merged shared folders)', () => {
+    const out = shapeRecords([{ id: 5, ankiDeck: 'First' }, { id: '5', ankiDeck: 'Second' }, { id: 6 }])
+    expect(out.map((m) => [m.id, m.ankiDeck])).toEqual([[5, 'First'], [6, undefined]])
+  })
 })

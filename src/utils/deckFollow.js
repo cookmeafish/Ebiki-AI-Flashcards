@@ -14,7 +14,11 @@ const idKey = (id) => String(id)
 // The saved list as the app keeps it: numeric ids, records only (a broken entry is skipped, like the load does).
 export function shapeRecords(list) {
   if (!Array.isArray(list)) return []
+  // A repeated id (two shared folders merged) keeps its FIRST record, like the load's repair; the repair itself (new
+  // ids, saved) is the load's job, never a follower's: following only reads.
+  const seen = new Set()
   return list.filter((m) => m && typeof m === 'object' && Number.isFinite(Number(m.id))).map((m) => ({ ...m, id: Number(m.id) }))
+    .filter((m) => (seen.has(m.id) ? false : (seen.add(m.id), true)))
 }
 
 // Stable comparison: key order never counts as a change.

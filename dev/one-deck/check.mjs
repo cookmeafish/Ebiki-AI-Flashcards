@@ -27,6 +27,9 @@ const DECKS = ['Tide Pools', 'Star Charts', 'Unused Deck']
 const rec = (id, name, ankiDeck) => ({ id, name, type: 'general', description: `Learn ${name}`, ankiDeck, fields: {}, studyRules: { questionsPerCard: 1, cardsAtOnce: 3 } })
 const RECORDS = [rec(101, 'Kelpwise Record', 'Tide Pools'), rec(102, 'Orbitwise Record', 'Star Charts'), rec(103, 'Driftwise Record', '')]
 const RECORD_NAMES = RECORDS.map((r) => r.name)
+// What the stubbed Anki answers, changed by the scenarios below: its deck list, or closed (every call fails).
+const ANKI = { decks: DECKS, down: false }
+let aiCalls = 0 // requests that tried to reach an AI host (all blocked); picking a deck must make none
 const SCREENS = ['study', 'study-start', 'discover', 'deck', 'chat', 'picture', 'stats']
 const TAB_LABEL = { study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
 // An obviously fake key, assembled here so no key-shaped literal sits in the file; never sent (AI hosts are blocked).
@@ -58,8 +61,10 @@ async function openPage(browser, viewport, shared = null) {
   if (!shared) await ctx.addInitScript(() => { try { window.speechSynthesis.speak = () => {} } catch {} })
   const page = await ctx.newPage(); const errors = []
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
-  await page.route(/api\.(anthropic|openai)\.com|generativelanguage|api\.x\.ai/, (r) => r.abort())
+  await page.route(/api\.(anthropic|openai)\.com|generativelanguage|api\.x\.ai/, (r) => { aiCalls++; return r.abort() })
   await page.route('**/api/anki', async (route) => {
+    if (ANKI.down) return route.abort()
+    const DECKS = ANKI.decks
     let b = {}; try { b = JSON.parse(route.request().postData() || '{}') } catch {}
     const one = (x) => x.action === 'version' ? 6 : x.action === 'deckNames' ? DECKS : x.action === 'deckNamesAndIds' ? Object.fromEntries(DECKS.map((d, i) => [d, i + 1]))
       : x.action === 'multi' ? (x.params?.actions || []).map((a) => ({ result: one(a), error: null }))
@@ -163,6 +168,56 @@ try {
         await page.keyboard.press('Escape')
       }
       await page.screenshot({ path: path.join(OUT, `${vp}-nodeck-${id}.png`) })
+    }
+    if (vp === 'desktop') { // SCENARIOS: reload, Anki closed, the deck deleted in Anki, a new deck, a stale selection
+      const reload = async () => { await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('[data-header-deck]', { timeout: 30000 }); await sleep(2500) }
+      const named = () => page.$eval('[data-header-deck] button[aria-haspopup]', (b) => b.getAttribute('aria-label') || '').catch(() => '')
+      await pickHeaderDeck(page, 'Star Charts')
+      await reload()
+      check((await headerDeck(page))?.includes('Star Charts'), 'reload: the selected deck stays selected')
+
+      ANKI.down = true
+      await reload()
+      check((await headerDeck(page))?.includes('Star Charts'), 'Anki closed: the header keeps the deck')
+      check(/not connected/i.test(await named()), 'Anki closed: the header says Anki is not connected')
+      check(!/not found/i.test((await headerDeck(page)) || ''), 'Anki closed: the deck is never marked missing')
+      for (const id of ['deck', 'study-start', 'discover']) {
+        await goTab(page, id)
+        const shown = await page.$$eval('[data-screen-deck]', (els) => els.filter((e) => e.offsetParent !== null).map((e) => e.textContent.trim()))
+        check(shown.every((t) => t.includes('Star Charts')), `Anki closed ${id}: shows only the selected deck (${JSON.stringify(shown)})`)
+      }
+      await page.screenshot({ path: path.join(OUT, 'scenario-anki-closed.png') })
+
+      ANKI.down = false; ANKI.decks = DECKS.filter((d) => d !== 'Star Charts')
+      await reload()
+      check(/missing|not found/i.test((await headerDeck(page)) || '') && (await headerDeck(page))?.includes('Star Charts'), 'deck deleted in Anki: the header marks it missing and keeps the deck')
+      for (const id of ['deck', 'study-start', 'discover', 'chat', 'picture']) {
+        await goTab(page, id)
+        // Explicit other-deck targets (Chat's "Also read another deck", Copy/Move) list other decks on purpose.
+        const txt = await page.$eval('main', (m) => { const c = m.cloneNode(true); c.querySelectorAll('[data-deck-target]').forEach((e) => e.remove()); return c.textContent }).catch(() => '')
+        check(!txt.includes('Tide Pools') && !txt.includes('Unused Deck'), `deck deleted ${id}: never falls back to another deck`)
+      }
+      await page.screenshot({ path: path.join(OUT, 'scenario-deck-deleted.png') })
+
+      ANKI.decks = [...DECKS, 'Coral Reefs']
+      await reload()
+      const before = aiCalls
+      await pickHeaderDeck(page, 'Coral Reefs')
+      check((await headerDeck(page))?.includes('Coral Reefs'), 'a deck new in Anki: picking it selects it')
+      const saved = await (await fetch(`http://localhost:${PORT}/api/modes`)).json().catch(() => ({}))
+      const made = (saved.modes || []).filter((m) => m.ankiDeck === 'Coral Reefs')
+      check(made.length === 1 && String(saved.activeModeId) === String(made[0].id), 'a deck new in Anki: one record made and selected')
+      check(aiCalls === before, `a deck new in Anki: no AI call (${aiCalls - before})`)
+      await goTab(page, 'deck')
+      check((await page.$$eval('[data-screen-deck]', (els) => els.map((e) => e.textContent))).every((t) => t.includes('Coral Reefs')), 'a deck new in Anki: the Deck screen follows')
+
+      const metaFile = path.join(folder.data, 'modes', '_meta.json')
+      const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'))
+      fs.writeFileSync(metaFile, JSON.stringify({ ...meta, activeModeId: 987654 }))
+      await reload()
+      const h = (await headerDeck(page)) || ''
+      check(DECKS.concat('Coral Reefs').some((d) => h.includes(d)) && !RECORD_NAMES.some((n) => h.includes(n)), `stale selection (a record that is gone): opens on a real deck (${h})`)
+      ANKI.decks = DECKS
     }
     check(!errors.length, `${vp}: no page errors${errors.length ? ` (${errors.join(' | ')})` : ''}`)
     await ctx.close()

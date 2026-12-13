@@ -715,7 +715,7 @@ export default function SettingsModal(p) {
               </select>
             )}
             {modes.length > 1 && (
-              <button type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: deckName || activeMode.name }))) deleteMode(activeModeId) }}
+              <button type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: deckName || t('deck_noDeckLabel') }))) deleteMode(activeModeId) }}
                 style={{ ...S.ghostBtn, fontSize: 12, color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>{t('deck_removeSettings')}</button>
             )}
           </div>
@@ -725,10 +725,10 @@ export default function SettingsModal(p) {
         <div style={warnBox} data-deck-dupes="">
           {t('deck_dupNote')}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
-            {otherSettings.map((m) => (
-              <button key={m.id} type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: m.name }))) deleteMode(m.id) }}
-                style={{ ...S.ghostBtn, fontSize: 12, color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>{t('deck_dupDelete', { name: m.name })}</button>
-            ))}
+            {otherSettings.map((m, i) => { const label = String(m.description || '').trim().slice(0, 40) || t('deck_settingsCopy', { n: i + 2 }); return (
+              <button key={m.id} type="button" onClick={async () => { if (await confirmDialog(t('deck_removeSettingsConfirm', { deck: label }))) deleteMode(m.id) }}
+                style={{ ...S.ghostBtn, fontSize: 12, color: C.danger, borderColor: 'color-mix(in srgb, var(--c-danger) 30%, transparent)' }}>{t('deck_dupDelete', { name: label })}</button>
+            ) })}
           </div>
         </div>
       )}

@@ -65,7 +65,7 @@ export default function DiscoverPanel(props) {
 
   const focusPlaceholder = isLanguage
     ? t('d_focusPlaceholderLang')
-    : t('d_focusPlaceholderGeneral', { mode: `${modeName}${modeDescription ? ` (${modeDescription})` : ''}` })
+    : (modeName ? t('d_focusPlaceholderGeneral', { mode: `${modeName}${modeDescription ? ` (${modeDescription})` : ''}` }) : t('d_focusPlaceholderLang'))
 
   // What kinds of items Discover can propose — richer than the old Words/Phrases/Both.
   // General modes prefer their AI-generated subject-specific categories (customKinds, created
