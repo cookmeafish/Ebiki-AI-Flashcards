@@ -11,7 +11,9 @@ export const MIGRATION_MARK = 'deckRecords'
 const lower = (s) => String(s ?? '').toLowerCase()
 const num = (id) => Number(id)
 
-export function planDeckMigration(records, { meta, usage, ankiDecks } = {}) {
+// `unsure` (the server could not read every chat): nothing is removed this run; a record that would have been removed
+// gets its own deck instead. Planning again over a partly applied move gives the rest of the same move (convergent).
+export function planDeckMigration(records, { meta, usage, ankiDecks, unsure = false } = {}) {
   const empty = { remove: [], newDecks: [], merges: [], report: [] }
   if (meta && meta[MIGRATION_MARK]) return { done: true, ...empty }
   if (ankiDecks === null || ankiDecks === undefined) return { done: false, blocked: 'ankiUnknown', ...empty }
@@ -30,7 +32,7 @@ export function planDeckMigration(records, { meta, usage, ankiDecks } = {}) {
     const keeper = group.slice().sort((a, b) => score(b) - score(a) || num(a.id) - num(b.id))[0]
     report.push(`"${keeper.name}" keeps the deck "${keeper.ankiDeck}".`)
     for (const r of group.filter((x) => x !== keeper).sort((a, b) => num(a.id) - num(b.id))) {
-      if (score(r) === 0) {
+      if (score(r) === 0 && !unsure) {
         remove.push(r.id)
         merges.push({ from: r.id, to: keeper.id })
         report.push(`"${r.name}" was removed (it shared "${keeper.ankiDeck}" and held no chats, notes or map).`)

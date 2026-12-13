@@ -13434,15 +13434,21 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // Backup first (app folder), then ONE save: records sharing a deck keep the most used one; another with chats, notes
   // or a map gets its own new deck; one holding none is deleted (the backup keeps it). Any failure stops before the
   // marker, so the next start tries again from the start.
+  // Safe for every older install (plan 2026-12-13-safe-deck-conversion.md): ONE checked backup per move (a crash
+  // reuses it), a lock against another computer moving at the same time, nothing removed while any chat could not be
+  // read, and a failure the user can see (nothing lost, retried at the next start). Offline, busy or already done:
+  // quiet, the next start tries again.
   const deckMigrationRanRef = useRef(false)
+  const deckMigrationFailed = (backupDir) => raiseNotice(tLiveRef.current(backupDir ? 'deckmig_failedBackup' : 'deckmig_failed', { dir: backupDir || '' }))
   const runDeckMigration = async (decks) => {
     const got = await apiFetch('/api/deck-migration')
-    if (!got.ok) return
-    const { done, usage } = await got.json()
+    if (got.status === 409) return // offline copy: the move needs the shared truth
+    if (!got.ok) { deckMigrationFailed(''); return }
+    const { done, usage, unsure } = await got.json()
     if (done) return
     const records = modesRef.current.filter((m) => m !== defaultMode)
     if (!records.length) return
-    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks })
+    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks, unsure: !!unsure })
     if (plan.blocked || plan.done) return
     const nameOf = (id) => records.find((m) => String(m.id) === String(id))
     const lines = [
@@ -13453,7 +13459,10 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const removed = new Set(plan.remove.map(String))
       if (removed.has(String(activeModeIdRef.current)) && !(await endStudyForModeSwitchRef.current())) return
       const backup = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backup' }) })
-      if (!backup.ok) return
+      if (backup.status === 409) return // another computer is moving, or it finished meanwhile
+      if (!backup.ok) { deckMigrationFailed(''); return }
+      const backupDir = (await backup.json().catch(() => ({})))?.dir || ''
+      const release = () => apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
       const before = modesRef.current
       const list = before.filter((m) => !removed.has(String(m.id))).map((m) => {
         const n = plan.newDecks.find((x) => String(x.recordId) === String(m.id))
@@ -13468,7 +13477,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       // start plans again from what is on disk. Any other failure wrote nothing.
       const refused = new Set((saved?.deckTaken || []).map((x) => String(x?.id)))
       // written = the server answered OK (a 503 from an unreadable folder may have skipped removals: stop there).
-      if (!saved || (saved.saveOk === false && !(refused.size && saved.written))) return
+      if (!saved || (saved.saveOk === false && !(refused.size && saved.written))) { await release(); deckMigrationFailed(backupDir); return }
       for (const n of plan.newDecks) if (!refused.has(String(n.recordId))) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
       for (const m of plan.merges || []) {
         const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
@@ -13482,11 +13491,14 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         const back = modesRef.current.map((m) => (refused.has(String(m.id)) ? { ...m, ankiDeck: before.find((x) => String(x.id) === String(m.id))?.ankiDeck || m.ankiDeck } : m))
         modesRef.current = back
         setModes(back)
+        await release()
         return
       }
     }
     const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
+    // A failed marker write is harmless: the next start plans again over the moved records and finds nothing to do.
     if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines].join(' '), keep: true })
+    else apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
   }
   useEffect(() => {
     if (isOverlay || !configLoaded || !modesLoadedRef.current || deckMigrationRanRef.current) return

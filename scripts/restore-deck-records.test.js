@@ -101,10 +101,15 @@ describe('restore-deck-records: migrate, restore, re-open', () => {
     expect(tree(DATA)).toEqual(now)
     const older = 'local-data-backup-deck-records-2000-01-01T00-00-00-000Z'
     fs.mkdirSync(path.join(APP, older, 'modes'), { recursive: true })
+    // the move's marker names its backup: that one is used, whatever else lies around
+    expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, dryRun: true }).backup).toBe(path.join(APP, listBackups(APP)[1]))
+    // no marker naming one (an older move, a hand-copied folder): several = refuse
+    fs.rmSync(path.join(DATA, 'modes', MARKER))
+    const unnamed = tree(DATA)
     const r = restoreDeckRecords({ appRoot: APP, dataDir: DATA })
     expect(r.ok).toBe(false)
     expect(r.backups[0]).toBe(older)
-    expect(tree(DATA)).toEqual(now)
+    expect(tree(DATA)).toEqual(unnamed)
     expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, backup: listBackups(APP)[1] }).ok).toBe(true)
     const empty = fs.mkdtempSync(path.join(ROOT, 'none-'))
     expect(restoreDeckRecords({ appRoot: empty, dataDir: DATA }).ok).toBe(false)

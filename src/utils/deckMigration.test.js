@@ -88,3 +88,57 @@ test('the input records are not changed', () => {
   planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
   assert.deepEqual(recs, copy)
 })
+
+// Invented: two shared decks, one record per kind of use, ids as numbers AND strings (older installs).
+const mixed = [
+  { id: 10, name: 'Hawks', ankiDeck: 'Birds' }, { id: '11', name: 'Owls', ankiDeck: 'birds' }, { id: 12, name: 'Wrens', ankiDeck: 'Birds' },
+  { id: 20, name: 'Oaks', ankiDeck: 'Trees' }, { id: 21, name: 'Elms', ankiDeck: 'Trees' },
+  { id: 30, name: 'Solo', ankiDeck: 'Rocks' }, { id: 31, name: 'Nodeck', ankiDeck: '' }, null, { id: 32, name: 'Odd', ankiDeck: 42 },
+]
+const mixedUse = { 10: { chats: 3 }, 11: { map: true }, 12: {}, 20: {}, 21: {}, 30: { chats: 1 } }
+const decksNow = ['Birds', 'Trees', 'Rocks']
+// Applies the chosen steps of a plan the way the save does (removals, new decks), giving the records left on disk.
+const apply = (list, plan, steps) => list.filter((r) => !(r && steps.some((s) => s.kind === 'remove' && String(s.id) === String(r.id))))
+  .map((r) => { const s = r && steps.find((x) => x.kind === 'deck' && String(x.recordId) === String(r.id)); return s ? { ...r, ankiDeck: s.deck } : r })
+const stepsOf = (plan) => [...plan.remove.map((id) => ({ kind: 'remove', id })), ...plan.newDecks.map((n) => ({ kind: 'deck', ...n }))]
+const finalOf = (list) => list.filter(Boolean).map((r) => `${r.id}:${String(r.ankiDeck).toLowerCase()}`).sort()
+
+test('odd records (no deck, null, a number for a deck, string ids) never break the plan and are left alone', () => {
+  const plan = planDeckMigration(mixed, { usage: mixedUse, ankiDecks: decksNow })
+  assert.ok(!plan.remove.some((id) => ['30', '31', '32'].includes(String(id))))
+  assert.ok(!plan.newDecks.some((n) => ['30', '31', '32'].includes(String(n.recordId))))
+})
+
+test('unsure (a chat could not be read): nothing is removed, would-be removals get their own deck', () => {
+  const sure = planDeckMigration(mixed, { usage: mixedUse, ankiDecks: decksNow })
+  assert.ok(sure.remove.length > 0)
+  const unsure = planDeckMigration(mixed, { usage: mixedUse, ankiDecks: decksNow, unsure: true })
+  assert.deepEqual(unsure.remove, [])
+  assert.equal(unsure.newDecks.length, sure.newDecks.length + sure.remove.length)
+})
+
+test('CONVERGENT: after ANY part of the move was saved (a crash), planning again finishes the same move', () => {
+  const plan = planDeckMigration(mixed, { usage: mixedUse, ankiDecks: decksNow })
+  const steps = stepsOf(plan)
+  const full = finalOf(apply(mixed, plan, steps))
+  for (let mask = 0; mask < (1 << steps.length); mask++) {
+    const done = steps.filter((_, i) => mask & (1 << i))
+    const half = apply(mixed, plan, done)
+    // a new deck the move made may exist in Anki already (made right after the save)
+    const decks = [...decksNow, ...done.filter((s) => s.kind === 'deck').map((s) => s.deck)]
+    const again = planDeckMigration(half, { usage: mixedUse, ankiDecks: decks })
+    const end = finalOf(apply(half, again, stepsOf(again)))
+    assert.deepEqual(end, full, `mask ${mask}`)
+    // and a third plan has nothing left to do
+    const third = planDeckMigration(apply(half, again, stepsOf(again)), { usage: mixedUse, ankiDecks: decks })
+    assert.equal(third.remove.length + third.newDecks.length, 0)
+  }
+})
+
+test('a record with any use is never removed, whatever the order of the save', () => {
+  const plan = planDeckMigration(mixed, { usage: mixedUse, ankiDecks: decksNow })
+  for (const id of plan.remove) {
+    const u = mixedUse[id] || {}
+    assert.ok(!(u.chats || u.knowledge || u.map || u.parked), `removed ${id}`)
+  }
+})

@@ -226,6 +226,48 @@ async function confirmUpdateApplied(beforeSha, ms = 45000) {
   return pollUntilAnswered({ fetchLocal, ms })
 }
 
+// ── Undo of the one-time deck settings move (2026-12-13) ──
+// Shown only while the move is done, named its backup and was not undone already (GET /api/deck-migration). The
+// server puts modes/ back from that backup (the current folder parked, never deleted) and keeps the marker so the
+// move does not run again; then the page reloads through the data-folder path (writers frozen first), because the
+// page holds the moved records. Delete with the migration one release after it shipped.
+function DeckMoveCard({ t, card, fieldLabel, hint, confirmDialog, onRestored }) {
+  const [state, setState] = useState(null) // null = unknown/hidden | { backup } | 'busy' | 'done' | { error }
+  useEffect(() => {
+    let live = true
+    apiFetch('/api/deck-migration').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (live && d && d.done && d.backup && !d.restored) setState({ backup: d.backup })
+    }).catch(() => {})
+    return () => { live = false }
+  }, [])
+  if (!state) return null
+  const busy = state === 'busy' || state === 'done'
+  const undo = async () => {
+    if (busy || !(await confirmDialog(t('deckmig_undoConfirm')))) return
+    setState('busy')
+    try {
+      const r = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'restore' }) })
+      const d = await r.json().catch(() => ({}))
+      if (!r.ok || !d.ok) { setState({ error: d.error || `HTTP ${r.status}` }); return }
+      setState('done')
+      onRestored?.()
+    } catch (e) { setState({ error: e.message }) }
+  }
+  return (
+    <div style={card} data-deck-move-undo>
+      {fieldLabel(t('deckmig_undoTitle'))}
+      <div style={hint}>{t('deckmig_undoHint')}</div>
+      {state === 'done'
+        ? <div role="status" style={{ fontSize: 12, color: C.success, fontWeight: 700, marginTop: 8 }}>{t('deckmig_undoDone')}</div>
+        : <button type="button" onClick={undo} disabled={busy}
+            style={{ ...S.ghostBtn, fontSize: 11, marginTop: 8, color: C.warning, borderColor: 'color-mix(in srgb, var(--c-warning) 30%, transparent)', opacity: busy ? 0.5 : 1, cursor: busy ? 'default' : 'pointer' }}>
+            ↩ {t('deckmig_undoBtn')}
+          </button>}
+      {state?.error && <div role="alert" style={{ fontSize: 12, color: C.danger, marginTop: 8 }}>{t('deckmig_undoFailed', { error: state.error })}</div>}
+    </div>
+  )
+}
+
 function UpdatesCard({ t, card, fieldLabel, hint, serverDown }) {
   const [state, setState] = useState('idle')   // idle | checking | uptodate | available | updating | verifying | done | restarting | error | nogit | offline | down | branch | busy | remoteMissing | dirty
   const [info, setInfo] = useState(null)
@@ -1360,6 +1402,7 @@ export default function SettingsModal(p) {
       {sectionTitle(t('setDataUpdates'))}
       <DataFolderCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} onChanged={onDataFolderChanged} />
       <UpdatesCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} serverDown={serverDown} />
+      <DeckMoveCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} confirmDialog={confirmDialog} onRestored={onDataFolderChanged} />
     </div>
   )
 
