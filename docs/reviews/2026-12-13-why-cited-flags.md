@@ -153,3 +153,9 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   for Quick cash-out, the key now "Patient persistence"). Final blind solve: expert right, high, no second right on
   all six; the remaining novice paths go through the meaning of the term itself. Stamped p1 to p4. Waiting: oversight.
 | S12 | 275 to 299 (2.1 motivations; 2.2 message vectors) | 25 | 1 (candidate) | 5 | STRONG candidate: **i2-2-c4741f77.0** (L1 definition: "email" in the ask, and "Mail" opens only the key). WEAK, kept (the plain cue is the motive tested): i2-1-33ce6508.2, i2-1-aacde5b1.2, i2-1-a602bca1.3, i2-1-cc44e0ba.4, i2-1-065ea13c.4. The other L1 definitions pass the ask-repeats-no-key-word rule. |
+- Oversight stamped ad6185df.0, 6739a71b.0, 82dc7dfc.0, 4487277e.6, 765d31b4.6. Held back 0222463a.0: "Private CA
+  certificate" was a second right answer (a private CA's root is itself self-signed); now "A certificate issued by a
+  private CA", why: verified with the private CA's key. S11 fixes applied: d01a9792.7 (no location cue; the attacker
+  "holds no account at the company"; the lure "Internal, since its login was valid"), be91575f.0 (key "Copying files
+  out without permission"). Checks running.
+| S13 | 300 to 324 (2.2 email, SMS, IM, image, file, voice, removable) | 25 | 3 (candidates, one family) | 4 | STRONG candidates, the S12 email kind (an L1 vector definition whose key names the vector's own channel word, and no wrong option shares it): **i2-2-05a2b6bb.0** ("file-based" → "Harmful code delivered inside files a user opens"), **i2-2-05a2b6bb.1** ("file-based attack" → "A user opening the file and running it"), **i2-2-ca2f801f.0** ("voice call" → "Calls that trick people..."). WEAK, kept: i2-2-c4741f77.4, i2-2-691ab9ea.6, i2-2-691ab9ea.8, i2-2-5e6ce1db.6. |
