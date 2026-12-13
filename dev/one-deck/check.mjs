@@ -27,7 +27,7 @@ const DECKS = ['Tide Pools', 'Star Charts', 'Unused Deck']
 const rec = (id, name, ankiDeck) => ({ id, name, type: 'general', description: `Learn ${name}`, ankiDeck, fields: {}, studyRules: { questionsPerCard: 1, cardsAtOnce: 3 } })
 const RECORDS = [rec(101, 'Kelpwise Record', 'Tide Pools'), rec(102, 'Orbitwise Record', 'Star Charts'), rec(103, 'Driftwise Record', '')]
 const RECORD_NAMES = RECORDS.map((r) => r.name)
-const SCREENS = ['study', 'discover', 'deck', 'chat', 'picture', 'stats']
+const SCREENS = ['study', 'study-start', 'discover', 'deck', 'chat', 'picture', 'stats']
 const TAB_LABEL = { study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
 // An obviously fake key, assembled here so no key-shaped literal sits in the file; never sent (AI hosts are blocked).
 const FAKE_KEY = ['sk', 'ant', 'invented', 'test', 'key'].join('-') + '0'.repeat(24)
@@ -80,8 +80,12 @@ async function pickHeaderDeck(page, deck) {
   await sleep(600)
 }
 async function goTab(page, id) {
-  await page.click(`nav [aria-label="${TAB_LABEL[id]}"]`, { timeout: 5000 }).catch(() => {})
+  await page.click(`nav [aria-label="${TAB_LABEL[id === 'study-start' ? 'study' : id]}"]`, { timeout: 5000 }).catch(() => {})
   await sleep(900)
+  if (id === 'study-start') { // the start screen (deck, languages, Start) opens after "Study now"
+    const go = page.getByRole('button', { name: /study now/i })
+    if (await go.count()) { await go.first().click().catch(() => {}); await sleep(1200) }
+  }
 }
 
 const results = []
@@ -136,7 +140,7 @@ try {
     }
 
     await pickHeaderDeck(page, 'Driftwise Record') // a record with no deck: "Choose a deck" opens the header picker
-    for (const id of ['discover']) {
+    for (const id of ['discover', 'deck', 'study-start']) {
       await goTab(page, id)
       const btn = await page.$('main [data-choose-deck]')
       check(btn, `${vp} ${id}: no deck shows "Choose a deck"`)

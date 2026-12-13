@@ -40,8 +40,11 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
 - [x] T1 Discover: no own deck (sweep #1, #2). Reads, profiles and saves to the selected deck only (a save checks the
   deck live, never a deck changed meanwhile); no deck = "Choose a deck" (opens the header picker), Start and
   Re-analyze off, no AI call. Checked by `dev/one-deck/check.mjs` (T9's check, built first: desktop + phone).
-- [ ] T2 Deck browser follows the selected deck; its select is the selection (#3 to #6)
-- [ ] T3 Study start screen: no picker, no `decks[0]` (#7, #8)
+- [x] T2 Deck browser follows the selected deck (#3 to #6). Its own select and its remembered `ebiki-deck` are gone;
+  it shows the selected deck read only (or "Choose a deck"); a header switch with an unaccepted review asks first
+  (`deck_switchDiscard`, as the old select did).
+- [x] T3 Study start screen: no picker, no `decks[0]` (#7, #8). Read-only deck, "(not found)" or "Choose a deck";
+  every start-screen fallback to the first deck removed (a live session still keeps its own deck).
 - [ ] T4 `subject.deck`, learner context, Picture: selected deck only; no-deck states (#9, #10, #14)
 - [ ] T5 Fight settings / NodeRun / Roleplay pickers → "Choose a deck" button (#11)
 - [ ] T6 Chat: "Also reading" context only; list by deck (#12, #13)

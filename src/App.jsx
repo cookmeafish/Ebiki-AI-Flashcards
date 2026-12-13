@@ -61,7 +61,7 @@ import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
-import DeckSwitch from './components/DeckSwitch'
+import DeckSwitch, { ChooseDeckButton } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
@@ -1274,7 +1274,9 @@ export default function App() {
   const [deckBrowserAddName, setDeckBrowserAddName] = useState('')
   const [deckBrowserAddPurpose, setDeckBrowserAddPurpose] = useState('')
   const [deckBrowserAddLoading, setDeckBrowserAddLoading] = useState(false)
-  const [deckBrowserDeck, setDeckBrowserDeck] = useState(() => { try { return localStorage.getItem('ebiki-deck') || '' } catch { return '' } })
+  // The deck whose cards the Deck browser has LOADED: always the selected deck (2026-12-13, one deck everywhere; it
+  // kept its own deck, remembered across restarts, and showed another deck's cards under the selected deck).
+  const [deckBrowserDeck, setDeckBrowserDeck] = useState('')
   const [deckBrowserNotes, setDeckBrowserNotes] = useState([])
   const [deckBrowserLoading, setDeckBrowserLoading] = useState(false)
   // The deck a SUCCESSFUL load found empty (the empty-deck hint shows only then, never after a failed load).
@@ -1595,13 +1597,8 @@ export default function App() {
     } catch {}
   }, [chatTabSessionId])
 
-  // Persist the selected Deck-browser deck across refreshes.
-  useEffect(() => {
-    try {
-      if (deckBrowserDeck) localStorage.setItem('ebiki-deck', deckBrowserDeck)
-      else localStorage.removeItem('ebiki-deck')
-    } catch {}
-  }, [deckBrowserDeck])
+  // The browser's own remembered deck is gone (one deck everywhere): its old key is dropped once.
+  useEffect(() => { try { localStorage.removeItem('ebiki-deck') } catch {} }, [])
 
   const activeMode = modes.find((m) => m.id === activeModeId) || modes[0] || defaultMode
   const ankiFormat = activeMode
@@ -5420,17 +5417,18 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   })
 
-  // The Deck browser follows a NEW header pick once (browsing another deck afterwards stays). ankiDecks too: a deck
-  // just made is selected before Anki's list holds it; followedDeckRef keeps a later list refresh from pulling back.
-  const followedDeckRef = useRef(null)
+  // The Deck browser ALWAYS shows the selected deck: a header pick (or a deck made, or another window's pick) loads it.
+  // An unaccepted review is asked about BEFORE the switch (deckReviewPendingRef, the header picker's confirm), so here
+  // it is simply dropped with the old deck. ankiDecks too: a deck just made is selected before Anki's list holds it.
   useEffect(() => {
-    if (!deckBrowserActive || !ankiDeck || ankiDeck === followedDeckRef.current || !ankiDecks.includes(ankiDeck)) return
-    followedDeckRef.current = ankiDeck // also when held back below: a later list refresh must not pull the browser away
-    if (deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) return
-    if (ankiDeck === deckBrowserDeckRef.current) return
+    if (!deckBrowserActive) return
+    const want = ankiDeck && (!Array.isArray(ankiDecks) || ankiDecks.includes(ankiDeck)) ? ankiDeck : ''
+    if (want === deckBrowserDeckRef.current) return
     resetDeckReview(); setDeckBrowserNotes([]); deckNotesDeckRef.current = null
-    setDeckBrowserDeck(ankiDeck); loadDeckNotes(ankiDeck)
-  }, [ankiDeck, ankiDecks]) // eslint-disable-line react-hooks/exhaustive-deps
+    setDeckBrowserDeck(want)
+    if (want) loadDeckNotes(want)
+    else { deckNotesReqRef.current++; setDeckBrowserLoading(false) } // no deck: a load in flight must not fill the empty browser
+  }, [ankiDeck, ankiDecks, deckBrowserActive]) // eslint-disable-line react-hooks/exhaustive-deps
   const openDeckBrowser = async () => {
     if (!ankiConnected || deckBrowserOpenRef.current) return
     deckBrowserOpenRef.current = true
@@ -5440,11 +5438,9 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       let decks = await srs.getDecks().catch(() => null)
       if (!decks) { await new Promise((r) => setTimeout(r, 1000)); decks = await srs.getDecks().catch(() => null) }
       if (decks) setAnkiDecks(decks)
-      // The SELECTED deck (the header's) first: one deck everywhere (2026-12-13; the browser kept its own and showed
-      // another deck under the selected deck's title). Then the last one browsed, then the first deck.
-      const has = (d) => !!d && (!decks || decks.includes(d))
-      const deck = has(ankiDeck) ? ankiDeck : has(deckBrowserDeck) ? deckBrowserDeck : ((decks && decks[0]) || '')
-      followedDeckRef.current = ankiDeck || null // this pick is followed already (see the effect above)
+      // The SELECTED deck only (one deck everywhere, 2026-12-13): never another deck, never "the first deck". A selected
+      // deck Anki does not list shows nothing (the header says "not found in Anki").
+      const deck = ankiDeck && (!decks || decks.includes(ankiDeck)) ? ankiDeck : ''
       setDeckBrowserDeck(deck)
       setDeckBrowserActive(true)
       setDeckBrowserNotes([])
@@ -9572,7 +9568,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
     // The LIVE mode's deck: a mode switch during the read (Anki slow on a dialog) left the previous mode's deck
     // selected, and the deck-follow effect had already run for the new mode.
     const liveDeck = modesRef.current.find((m) => m.id === activeModeIdRef.current)?.ankiDeck ?? ankiDeck
-    setStudyDeck(decks.includes(liveDeck) ? liveDeck : (decks[0] || ''))
+    setStudyDeck(decks.includes(liveDeck) ? liveDeck : '') // never another deck (one deck everywhere): none = "Choose a deck"
     setStudyActive(true)
     setStudyPhase('pick')
   }
@@ -13350,13 +13346,13 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     if (!(await endStudyForModeSwitchRef.current())) return false
     if (!modesRef.current.some((m) => m.id === id)) return false // deleted while the end-session question was open
     setActiveModeId(id); saveModes(modesRef.current, id, { changedIds: [] }) // a switch writes no mode (a stale copy undid other computers' edits)
-    // The new mode's deck, else the first deck: keeping the old mode's deck on the start screen started a
-    // session on the previous subject's cards under the new mode's prompts.
+    // The new deck, else none (never "the first deck", 2026-12-13): keeping the old deck on the start screen started a
+    // session on the previous subject's cards under the new deck's settings.
     // The LIVE deck list: this runs after the end-session question, and the render-time list may predate a refresh
     // (a deck created or deleted in Anki meanwhile).
     const nm = modesRef.current.find((m) => m.id === id)
     const decksNow = ankiDecksRef.current.length ? ankiDecksRef.current : ankiDecks
-    setStudyDeck((nm?.ankiDeck && (!decksNow.length || decksNow.includes(nm.ankiDeck))) ? nm.ankiDeck : (decksNow[0] || ''))
+    setStudyDeck((nm?.ankiDeck && (!decksNow.length || decksNow.includes(nm.ankiDeck))) ? nm.ankiDeck : '')
     return true
   }
   switchActiveModeRef.current = switchActiveMode
@@ -13385,6 +13381,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       options,
       onChange: async (val) => {
         if (val === '__new__') { setModeStudio({ kind: 'create' }); return }
+        // An unaccepted Deck-browser review belongs to the deck on screen: asked about before the switch drops it.
+        if ((deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) && !(await confirmDialog(t('deck_switchDiscard')))) return
         if (val.startsWith('r:')) {
           const rec = modesRef.current.find((m) => String(m.id) === val.slice(2))
           if (rec) await switchActiveMode(rec.id) // ends a live study session first (see endStudyForModeSwitch)
@@ -13498,7 +13496,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     // changes the mode without switchActiveMode, and Start then quizzed the old deck under the new mode's rules.
     if (prev === null || prev === activeModeId || (studyActive && (studyPhase !== 'pick' || studyLoading))) return
     const nm = modesRef.current.find((m) => m.id === activeModeId)
-    setStudyDeck((nm?.ankiDeck && (!ankiDecks.length || ankiDecks.includes(nm.ankiDeck))) ? nm.ankiDeck : (ankiDecks[0] || ''))
+    setStudyDeck((nm?.ankiDeck && (!ankiDecks.length || ankiDecks.includes(nm.ankiDeck))) ? nm.ankiDeck : '')
   }, [activeModeId, configLoaded])
   // The mode's deck changed WITHOUT a mode change (the header deck switcher, Legends' deck picker, Settings): the
   // start screen follows it too, or Start studied (and recorded reviews in) the deck the header no longer showed.
@@ -13511,9 +13509,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const prev = deckFollowDeckRef.current
     deckFollowDeckRef.current = ankiDeck
     if (prev === null || prev === ankiDeck) return
-    if (!ankiDeck || (studyActive && (studyPhase !== 'pick' || studyLoading))) return
-    if (ankiDecks.length && !ankiDecks.includes(ankiDeck)) return
-    setStudyDeck(ankiDeck)
+    if (studyActive && (studyPhase !== 'pick' || studyLoading)) return
+    // No deck, or one Anki does not list: nothing to start (the start screen says so), never the previous deck.
+    setStudyDeck(ankiDeck && (!ankiDecks.length || ankiDecks.includes(ankiDeck)) ? ankiDeck : '')
   }, [ankiDeck, configLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const exitStudy = async () => {
@@ -16415,27 +16413,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             <div className="dk-sticky">
             {/* Deck picker + search */}
             <div style={{ display: 'flex', gap: 8, marginBottom: deckBrowserDeck ? 10 : 0, flexWrap: 'wrap', alignItems: 'center' }}>
-              <select aria-label={t('deck_selectDeck')} value={deckBrowserDeck} onChange={async (e) => {
-                  const nextDeck = e.target.value // capture before the await (event object may be stale after)
-                  if ((deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) && !(await confirmDialog(t('deck_switchDiscard')))) return
-                  setDeckBrowserDeck(nextDeck)
-                  resetDeckReview() // also stops runs still adding the old deck's results
-                  // The old deck's cards leave the screen now: during a slow load they stayed listed and live, and a
-                  // duplicate scan or check started then ran on them but filed the results (and "do not merge"
-                  // pairs) under the NEW deck.
-                  if (nextDeck !== deckBrowserDeck) { setDeckBrowserNotes([]); deckNotesDeckRef.current = null }
-                  // nextDeck, never e.target.value: after the await above React has already reset the
-                  // controlled <select> to the OLD deck, which then loaded under the new deck's name.
-                  if (nextDeck) loadDeckNotes(nextDeck) // browsing is not teaching: the selected deck stays (plan)
-                  else { deckNotesReqRef.current++; setDeckBrowserLoading(false) } // a load in flight would fill the empty picker (and its finally no longer clears the spinner)
-                }}
-                style={{ ...S.select, minWidth: 150 }}>
-                <option value="">{t('deck_selectDeck')}</option>
-                {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
-              </select>
-              {/* The browsed deck's own settings, from the deck itself (opening them is choosing that deck). */}
+              {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
+              {deckBrowserDeck
+                ? <strong data-screen-deck="" style={{ fontSize: 14, color: 'var(--c-ink)', overflowWrap: 'anywhere' }}>{deckBrowserDeck}</strong>
+                : <ChooseDeckButton label={t('deck_chooseTarget')} />}
+              {/* The deck's own settings (the selected deck: this browser shows no other). */}
               {deckBrowserDeck && (
-                <button type="button" onClick={async () => { if (await selectDeck(deckBrowserDeck, { fresh: true })) openDeckSettings() }}
+                <button type="button" onClick={openDeckSettings}
                   className="ui-btn" style={{ ...S.ghostBtn, fontSize: 12, color: 'var(--c-ink-dim)' }}>{'⚙️'} {t('hdr_deckSettings')}</button>
               )}
               {deckBrowserLoading && <span style={{ fontSize: 11, color: 'var(--c-ink-dim)' }}>{t('loading')}</span>}
@@ -17944,11 +17928,11 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   {/* ── What to study ── */}
                   {section(t('studySecWhat'), row(<>
                     {field(t('deck'), t('studyDeckDesc'), (
-                      // The one deck pick (selectDeck): its teaching settings come with it and the start screen follows.
-                      // A missing selected deck shows as itself, "(missing)", never as the fallback deck Study would use.
-                      <Dropdown value={selectedDeckGone() ? activeMode.ankiDeck : studyDeck} getZoom={getZoom} onChange={(val) => { selectDeck(val) }}
-                        style={ctl}
-                        options={[...(selectedDeckGone() ? [{ value: activeMode.ankiDeck, label: t('deck_notFound', { deck: activeMode.ankiDeck }) }] : []), ...ankiDecks.map((d) => ({ value: d, label: d }))]} />
+                      // The selected deck, read only (2026-12-13: the header picker is the one place to change it). A
+                      // missing selected deck shows as itself, "(not found)"; no deck = "Choose a deck".
+                      activeMode.ankiDeck
+                        ? <strong data-screen-deck="" style={{ fontSize: 14, color: selectedDeckGone() ? 'var(--c-warning)' : 'var(--c-ink)', overflowWrap: 'anywhere' }}>{selectedDeckGone() ? t('deck_notFound', { deck: activeMode.ankiDeck }) : (studyDeck || activeMode.ankiDeck)}</strong>
+                        : <ChooseDeckButton label={t('deck_chooseTarget')} />
                     ))}
                   </>), true)}
 
