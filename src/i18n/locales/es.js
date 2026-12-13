@@ -1651,6 +1651,7 @@ export default {
   lg_showOnIsland: "Ver en el Dominio {n}",
   lg_briefing: "Resumen",
   lg_doneFold: "Completadas: {n}",
+  lg_lockedFold: "Ver {n} lecciones más",
   lg_helpers: "Ayudas",
   lg_islandsHead: "Islas",
   lg_careerDomain: "Dominio {n}",

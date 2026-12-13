@@ -1,0 +1,25 @@
+# Legends "overwhelming and hard to use": fixes from the 2026-12-13 walk
+
+Source: the owner's note (2026-11-15) that Legends is overwhelming and hard to use. Walk: two fresh testers (first-time,
+returning) and an independent judge, `docs/reviews/2026-12-13-legends-walk/` (judge's ranking and top 5 in
+`judge/verdict.md`). Angles: first-time user, returning user (the testers), judge for "least change, most relief".
+
+## Fixes, in the judge's order
+- [x] 1. Island page: "Up next here" right under the island title; locked lessons after the first one in each objective
+  fold behind "Show N more lessons" (`lg_lockedFold`). CareerMap.jsx. Checked desktop + phone, light.
+- [ ] 2. Lesson screen: judge proposes taking Learn it and Memory hook off closed cards (shown once inside the opened
+  card). CONFLICTS with the owner's own ask (owner-fixes item 9: both on every lesson card, before the quiz), so it
+  waits on the owner's choice.
+- [ ] 3. Boss result: name the win ("Region 1 cleared, <boss> is beaten"), fold the "+ Add to deck" rows into one
+  "Add these N to your deck" button (rows behind it), streak popup after the result.
+- [ ] 4. No key / AI failure: ready-made course lessons open without a key (only the quiz needs AI); the key notice is
+  a button to Settings > AI & cost; error toasts close on their own and stay clear of the main button on phone.
+- [ ] 5. Course map: one progress line per island; drop the counts that disagree ("1 of 5 bosses beaten" beside
+  "0 of 5 islands cleared").
+- [ ] Re-walk the changed screens and an independent judge verdict per fix (pass/fail table below).
+
+Later (judge's B list, smaller): choice screen wording and phone layout, own-adventure questions auto-advance, codex
+legend, More menu, Weak spots row, acronyms one main button, briefing rows.
+
+## Judge table
+(filled after the re-walk)

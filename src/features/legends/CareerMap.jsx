@@ -404,6 +404,9 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
   const items = new Set(region.nodes.filter((n) => n.kind !== 'boss').flatMap((n) => n.itemIds || [])).size
   const bodyId = `lg-region-${area.id}-${region.id}`.replace(/[^\w-]/g, '_')
   const [showDone, setShowDone] = useState(false)
+  // Locked lessons past the first one fold behind one button (the walk's judge: an open region listing every locked
+  // tile buried the next step); the first locked one stays, so the learner sees what comes next.
+  const [showLocked, setShowLocked] = useState(false)
   return (
     <div data-region={region.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(region.done ? C.warning : open ? colors.deep : C.border, { bottomColor: region.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
       <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={open ? bodyId : undefined} className="card-head" style={{
@@ -448,6 +451,10 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
             const lead = own.findIndex((n) => n.status !== 'done')
             const doneLead = narrow ? (lead < 0 ? own.length : lead) : 0
             const fold = doneLead >= 2 && !showDone
+            const firstLocked = own.findIndex((n) => n.status === 'locked')
+            const lockedTail = firstLocked < 0 ? 0 : own.slice(firstLocked + 1).filter((n) => n.status === 'locked').length
+            const foldLocked = lockedTail >= 2 && !showLocked
+            const shown = (fold ? own.slice(doneLead) : own).filter((n) => !foldLocked || n.status !== 'locked' || n === own[firstLocked])
             return (
               <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
@@ -460,8 +467,13 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
                 </div>
                 {startsHere && s.brief && <Briefing short={narrow} t={t} colors={colors} label={t('lg_briefingObjective', { id: s.id })} item={(area.items || []).find((it) => it.id === s.brief)} />}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  {(fold ? own.slice(doneLead) : own).map((n) => <StepChip key={n.id} tight={narrow} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
+                  {shown.map((n) => <StepChip key={n.id} tight={narrow} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
                 </div>
+                {foldLocked && (
+                  <button type="button" data-locked-fold="" aria-expanded="false" onClick={() => setShowLocked(true)} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 12px', borderRadius: RADIUS.pill, border: `2px solid ${C.border}`, background: 'transparent', color: C.inkDim, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+                    🔒 {t('lg_lockedFold', { n: lockedTail })} ▸
+                  </button>
+                )}
               </div>
             )
           })}
@@ -861,6 +873,14 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
             {!narrow && <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 800, color: C.inkDim }}>{t('lg_stepsDone', { i: p.done, n: p.total })}</span>}
           </div>
           <h1 ref={headRef} id={headId} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: tiny ? 17 : 21 /* a long word ("Architecture") split mid-word at a high zoom */, color: C.ink, lineHeight: 1.2, overflowWrap: 'break-word' }}>{area.title}</h1>
+          {/* The course's next step when it is on this island: the page's one solid button, right under the title (the
+              walk's judge: below the story, codex and briefing it started at the fold). Full width on a phone. */}
+          {here && (
+            <ChunkyButton color={C.success} data-up-next-here="" aria-label={t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })} onClick={() => onUpNext(here)}
+              style={{ width: narrow ? '100%' : undefined, alignSelf: narrow ? 'stretch' : 'flex-start', margin: '4px 0', textTransform: 'none', letterSpacing: 0, fontSize: narrow ? 14 : 15, ...(narrow ? { padding: '9px 14px' } : {}), lineHeight: 1.3, overflowWrap: 'break-word', whiteSpace: 'normal', textAlign: 'left' }}>
+              <span aria-hidden="true">▶</span> {t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })}
+            </ChunkyButton>
+          )}
           {/* The island's one-line theme: always on a wide screen; on a phone with the intro (a returning learner knows it). */}
           {area.theme && (!narrow || intro) && <div style={{ fontSize: 13, color: C.inkDim, lineHeight: 1.4 }}>{area.theme}</div>}
           {/* The story opens for a first visit (until 2 steps are done: a learner who only pressed Continue first lands
@@ -873,13 +893,6 @@ export function IslandPage({ ctx, map, area, cheat, error = '', busy = '', onOpe
           {!narrow && area.brief && <Briefing row t={t} colors={colors} label={t('lg_briefingDomain', { n: area.number })} item={(area.items || []).find((it) => it.id === area.brief)} />}
         </div>
       </div>
-      {/* The course's next step when it is on this island: the page's one solid button (full width on a phone). */}
-      {here && (
-        <ChunkyButton color={C.success} data-up-next-here="" aria-label={t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })} onClick={() => onUpNext(here)}
-          style={{ width: narrow ? '100%' : undefined, alignSelf: narrow ? 'stretch' : 'flex-start', textTransform: 'none', letterSpacing: 0, fontSize: narrow ? 14 : 15, ...(narrow ? { padding: '9px 14px' } : {}), lineHeight: 1.3, overflowWrap: 'break-word', whiteSpace: 'normal', textAlign: 'left' }}>
-          <span aria-hidden="true">▶</span> {t('lg_upNextHere', { step: careerStepLabel(t, here, { icon: false }) })}
-        </ChunkyButton>
-      )}
       {byRegion ? (<>
         <h2 style={sectionHead}>{t('lg_careerRegions', { n: area.regions.length })}</h2>
         {/* How regions work: for a first visit (until 2 steps are done). On a phone it follows the open region (above it,

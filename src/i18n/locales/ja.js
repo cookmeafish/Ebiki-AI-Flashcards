@@ -1651,6 +1651,7 @@ export default {
   lg_showOnIsland: "ドメイン {n} で表示",
   lg_briefing: "ブリーフィング",
   lg_doneFold: "完了：{n}",
+  lg_lockedFold: "あと {n} 課を表示",
   lg_helpers: "お助けアイテム",
   lg_islandsHead: "島",
   lg_careerDomain: "ドメイン {n}",
