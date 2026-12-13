@@ -1654,6 +1654,8 @@ export default {
   lg_briefing: "Resumen",
   lg_doneFold: "Completadas: {n}",
   lg_lockedFold: "Ver {n} lecciones más",
+  lg_lockedFoldLess: "Ver menos lecciones",
+  lg_hideCards: "Ocultar las tarjetas",
   lg_helpers: "Ayudas",
   lg_islandsHead: "Islas",
   lg_careerDomain: "Dominio {n}",

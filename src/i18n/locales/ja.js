@@ -1654,6 +1654,8 @@ export default {
   lg_briefing: "ブリーフィング",
   lg_doneFold: "完了：{n}",
   lg_lockedFold: "あと {n} 課を表示",
+  lg_lockedFoldLess: "レッスンをたたむ",
+  lg_hideCards: "カードを隠す",
   lg_helpers: "お助けアイテム",
   lg_islandsHead: "島",
   lg_careerDomain: "ドメイン {n}",

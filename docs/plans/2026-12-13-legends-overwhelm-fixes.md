@@ -33,4 +33,14 @@ Later (judge's B list, smaller): choice screen wording and phone layout, own-adv
 legend, More menu, Weak spots row, acronyms one main button, briefing rows.
 
 ## Judge table
-(filled after the re-walk)
+Independent re-walk, 2026-12-13 (`docs/reviews/2026-12-13-legends-walk/rewalk/verdict.md`): all 12 checks PASS
+(fixes 1, 3, 4, 5 and keyboard), desktop + phone, light + dark, with and without a key.
+
+New problems it found, and what happened:
+- [x] The "Show more lessons" toggle opened the whole region, vanished on open (focus fell to the page top, no way
+  back) and had a lock icon: now one toggle per objective, kept both ways ("Show fewer lessons"), no lock icon.
+- [x] "Pick cards one by one" pushed Add-all under 30 rows with no way back: Add-all stays on top, "Hide the cards".
+- [ ] The AI error toast can cover the streak popup's text, and on desktop the score lines; it closes itself after 12 s.
+  Open: stacking toasts under modals is an app-wide choice.
+- [ ] Phone map: the final raid row cuts its name to "T..."; a stray "·" before "Show on Domain". Not from these fixes.
+Not checked by anyone: real quiz and fight screens with a working AI, screen reader output.

@@ -405,7 +405,7 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
   const [showDone, setShowDone] = useState(false)
   // Locked lessons past the first one fold behind one button (the walk's judge: an open region listing every locked
   // tile buried the next step); the first locked one stays, so the learner sees what comes next.
-  const [showLocked, setShowLocked] = useState(false)
+  const [showLocked, setShowLocked] = useState({}) // objective id -> its locked lessons shown
   return (
     <div data-region={region.id} style={{ borderRadius: RADIUS.lg, background: C.surface, ...depthBorder(region.done ? C.warning : open ? colors.deep : C.border, { bottomColor: region.done ? shade(C.warning, 30) : open ? shade(colors.deep, 30) : C.border }) }}>
       <h3 style={headStyle}><button type="button" onClick={onToggle} aria-expanded={open} aria-controls={open ? bodyId : undefined} className="card-head" style={{
@@ -452,7 +452,7 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
             const fold = doneLead >= 2 && !showDone
             const firstLocked = own.findIndex((n) => n.status === 'locked')
             const lockedTail = firstLocked < 0 ? 0 : own.slice(firstLocked + 1).filter((n) => n.status === 'locked').length
-            const foldLocked = lockedTail >= 2 && !showLocked
+            const foldLocked = lockedTail >= 2 && !showLocked[s.id]
             const shown = (fold ? own.slice(doneLead) : own).filter((n) => !foldLocked || n.status !== 'locked' || n === own[firstLocked])
             return (
               <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -468,9 +468,11 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   {shown.map((n) => <StepChip key={n.id} tight={narrow} t={t} node={n} area={area} colors={colors} cheat={cheat} onOpen={(node) => onOpen(area, node)} />)}
                 </div>
-                {foldLocked && (
-                  <button type="button" data-locked-fold="" aria-expanded="false" onClick={() => setShowLocked(true)} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 12px', borderRadius: RADIUS.pill, border: `2px solid ${C.border}`, background: 'transparent', color: C.inkDim, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
-                    🔒 {t('lg_lockedFold', { n: lockedTail })} ▸
+                {/* One toggle per objective, kept on screen both ways (it vanished on open: focus fell to the page top
+                    and the list could not fold again); no lock icon (the button itself is never locked). */}
+                {lockedTail >= 2 && (
+                  <button type="button" data-locked-fold="" aria-expanded={!foldLocked} onClick={() => setShowLocked((v) => ({ ...v, [s.id]: !v[s.id] }))} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 12px', borderRadius: RADIUS.pill, border: `2px solid ${C.border}`, background: 'transparent', color: C.inkDim, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+                    {foldLocked ? `${t('lg_lockedFold', { n: lockedTail })} ▸` : `${t('lg_lockedFoldLess')} ▴`}
                   </button>
                 )}
               </div>

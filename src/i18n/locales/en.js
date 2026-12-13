@@ -1713,6 +1713,8 @@ export default {
   lg_briefing: "Briefing",
   lg_doneFold: "Done: {n}",
   lg_lockedFold: "Show {n} more lessons",
+  lg_lockedFoldLess: "Show fewer lessons",
+  lg_hideCards: "Hide the cards",
   lg_helpers: "Helpers",
   lg_islandsHead: "Islands",
   lg_careerDomain: "Domain {n}",

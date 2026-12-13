@@ -182,16 +182,28 @@ function LessonItems({ ctx, t, modeId, area, ids }) {
 // boss win buried the result).
 export function ItemAddList({ ctx, modeId, areaId, itemIds, folded = false }) {
   useLinkExisting(ctx, modeId, areaId, itemIds)
-  const [open, setOpen] = useState(!folded)
+  const [open, setOpen] = useState(false) // the rows, when `folded`
   const items = liveItems(modeId, areaId, itemIds)
   if (!items.length) return null
-  if (!open) {
+  if (folded) {
+    // Add-all and the deck stay on top and the toggle stays in place both ways (opened, the rows pushed them under
+    // 30 lines and nothing folded the list again).
     return (
-      <div style={{ display: 'grid', gap: 10, justifyItems: 'start' }}>
-        <AddToDeck ctx={ctx} modeId={modeId} areaId={areaId} itemIds={itemIds} />
-        <button type="button" data-cards-fold="" aria-expanded="false" onClick={() => setOpen(true)} style={{ border: 'none', background: 'transparent', color: C.info, fontFamily: FONT.body, fontWeight: 800, fontSize: 13.5, cursor: 'pointer', padding: '4px 0', minHeight: 36 }}>
-          ▸ {ctx.t('lg_pickEachCard', { n: items.length })}
+      <div style={{ display: 'grid', gap: 10 }}>
+        <div style={{ justifySelf: 'start' }}><AddToDeck ctx={ctx} modeId={modeId} areaId={areaId} itemIds={itemIds} /></div>
+        <button type="button" data-cards-fold="" aria-expanded={open} onClick={() => setOpen((v) => !v)} style={{ justifySelf: 'start', border: 'none', background: 'transparent', color: C.info, fontFamily: FONT.body, fontWeight: 800, fontSize: 13.5, cursor: 'pointer', padding: '4px 0', minHeight: 36 }}>
+          {open ? `▾ ${ctx.t('lg_hideCards')}` : `▸ ${ctx.t('lg_pickEachCard', { n: items.length })}`}
         </button>
+        {open && (
+          <div style={{ display: 'grid', gap: 6 }}>
+            {items.map((it) => (
+              <div key={it.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', borderBottom: `1px solid ${C.border}` }}>
+                <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 800, color: C.ink, overflowWrap: 'anywhere' }}>{it.front}</span>
+                <AddOne ctx={ctx} modeId={modeId} areaId={areaId} it={it} />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     )
   }
