@@ -42,3 +42,12 @@ barely overlap, which is why the local NO was not taken as proof. Claude's verdi
 Plus Policies (d5-cards.r5 #3) from the local read: rewrite. Rewrites go through the course process (writer, a
 different reviewer per change, `build-career` no problems) as new card revisions; the shipped package is rebuilt with
 the next ship.
+
+## Rewrites done (same day)
+Seven examples rewritten (the six above plus Attestation) by one writer, each checked by a different reviewer against
+primary sources (GDPR Art. 83(5); the 2024 Federal Register CMMC rule, which bases Level 2 on NIST SP 800-171). The
+reviewer's two fixes were applied: Blockchain names where the stored hash sits, and Attestation shows BOTH senses the
+card defines (an in-person ID check before an admin account, and a quarterly access confirmation), since the term is
+contested (the objectives list it undefined; study sources differ) and the old scene repeated the Identity proofing
+card. New revisions: d1-cards.r8, d4a-cards.r6, d4b-cards.r6, d5-cards.r6 (only the example lines changed).
+`build-career` in a throwaway copy: no problems; the shipped package is rebuilt with the next ship.
