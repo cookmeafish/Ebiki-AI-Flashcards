@@ -41,3 +41,7 @@ first" hints only; every item is read by Claude.
   "OS-based"; it is what rules out Application (the reviewer would not cut it, since that reopens Application).
 - Review: P1, P3, P4 PASS on both after the one key fix. Stamped p1 to p4 (not BEST/MOST). Waiting: oversight.
 - Oversight stamped both (2026-12-13) and accepted both residues as built into the scenario.
+
+| Batch | Ids (positions) | Read | STRONG | WEAK | Notes |
+|---|---|---|---|---|---|
+| 4 | 76 to 100 | 25 | 3 (candidates) | 6 | STRONG candidates: **i2-3-1e399052.1** (asks for SOURCES of supply chain weaknesses; the key is the only option naming who supplies anything, the rest are lists of flaw types), **i2-3-9e632540.1** (asks about bought or bundled CODE; the key is the only software control, the others are hardware, service and legacy controls), **i1-3-49f9d06c.3** (responders' RECORDS show retired servers; "Documentation" is the only option that means records). WEAK, kept: i2-3-01cada93.0 (cloud = hosted, a term item), i1-3-32194154.4 (logging the extra step sounds right), i1-3-ad3cfe62.4 (test the feed that passes the firewall), i1-4-75941be9.1 (session = temporary, a term item), i1-4-75941be9.6 (900 stores by courier each month reads as impractical; the scale is the concept), i1-4-6739a71b.1 ("open public" = anyone can read, a term item). |
