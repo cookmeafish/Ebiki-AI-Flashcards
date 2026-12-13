@@ -45,3 +45,18 @@ first" hints only; every item is read by Claude.
 | Batch | Ids (positions) | Read | STRONG | WEAK | Notes |
 |---|---|---|---|---|---|
 | 4 | 76 to 100 | 25 | 3 (candidates) | 6 | STRONG candidates: **i2-3-1e399052.1** (asks for SOURCES of supply chain weaknesses; the key is the only option naming who supplies anything, the rest are lists of flaw types), **i2-3-9e632540.1** (asks about bought or bundled CODE; the key is the only software control, the others are hardware, service and legacy controls), **i1-3-49f9d06c.3** (responders' RECORDS show retired servers; "Documentation" is the only option that means records). WEAK, kept: i2-3-01cada93.0 (cloud = hosted, a term item), i1-3-32194154.4 (logging the extra step sounds right), i1-3-ad3cfe62.4 (test the feed that passes the firewall), i1-4-75941be9.1 (session = temporary, a term item), i1-4-75941be9.6 (900 stores by courier each month reads as impractical; the scale is the concept), i1-4-6739a71b.1 ("open public" = anyone can read, a term item). |
+
+## Rewrites of the batch 4 giveaways (oversight agreed STRONG, 2026-12-13)
+- i2-3-1e399052.1: every option a pair of "who" (in-house developers and admins; end users and help desk; nation
+  states and competitors; the key's hardware and software providers).
+- i2-3-9e632540.1: every option a pair of code-level controls (secure coding training and peer review; code
+  obfuscation and minification; code style rules and pair programming; the key's SBOM and signature checks). The
+  reviewer failed a first "input validation and a WAF" option as a second right answer (a WAF shields bought web
+  code too); replaced.
+- i1-3-49f9d06c.3: the stem says "asset list and network diagrams"; Approval process and Test results (both make
+  change records, before the change) replace Backout plan and Restricted activities; Impact analysis kept.
+- Blind solve: expert right, high confidence, no second right on all three. **Residue on all three:** a novice still
+  lands on the key, because each is a level-1 term question whose plain words are the definition (supply chain =
+  suppliers; bought code = not written in-house; an out-of-date asset list = documentation). The options are now
+  the same kind of thing, so the old "only one fits the category" tell is gone.
+- Review: P1, P3, P4 PASS on all three after the one fix. Stamped p1 to p4 (not BEST/MOST). Waiting: oversight.
