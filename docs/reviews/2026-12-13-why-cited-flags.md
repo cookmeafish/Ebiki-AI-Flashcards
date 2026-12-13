@@ -13,3 +13,14 @@ first" hints only; every item is read by Claude.
 |---|---|---|---|---|---|
 | 1 | 0 to 25 | 26 | 0 | 1 | WEAK i1-3-e75812c9.7: the stem says the vendor's domain is on the deny list and the tool must work, so "remove it from the deny list" follows from plain reading. It is the concept the item tests (deny lists), like its sibling e75812c9.6 judged borderline before; kept, noted for oversight. Every other flag cites why text only. |
 | 2 | 26 to 50 | 25 | 2 (candidates) | 7 | STRONG candidates, a novice lands on the key by eliminating options the stem plainly contradicts: **i2-2-05a2b6bb.3** (the stem names a spreadsheet attachment, so "picture", "chat" and "text message" fall without knowledge; "enable content" then leaves the macro), **i2-2-5e6ce1db.3** ("plugged in" rules out Bluetooth, nothing was opened rules out a picture, "types a command line" points straight at "poses as a keyboard"). WEAK, kept (the cue is the concept tested): i2-1-f924dd16.3 (teenagers, free tools, no paid help → Low), i2-1-8023de74.2 (custom implants vs rented kit → sophistication), i2-1-065ea13c.2 (a navy claims the outage → War), i2-2-a91a6faa.7 (no link or file → training), i2-2-8b31aa6a.9 (one web app all students reach → the central server), i2-2-307fa1c4.2 (wrong options belong to other vectors), i2-1-32e687a4.2 (an accusation banner → political beliefs). |
+
+## Rewrites of the batch 2 giveaways (oversight agreed STRONG, 2026-12-13)
+- i2-2-05a2b6bb.3: wrong options are now spreadsheet features that cannot start this download on their own (a cell
+  hyperlink, a hidden sheet, an embedded object); no DDE or external data connection (each would be a second right
+  answer). Key "A macro inside the document". Blind solve: expert C high; a novice cannot settle between A and C.
+- i2-2-5e6ce1db.3: the stem now gives the effect ("a command window opens by itself and runs commands"), not "types";
+  wrong options are other USB device classes (a drive the block missed, a network adapter, a serial modem). Blind
+  solve: expert D high. **Residue for oversight:** a novice still leans D, because only a keyboard "runs commands"
+  in everyday terms. The effect is what keystroke injection is, so a wording that hides it would hide the scenario.
+- Review (one independent reviewer, two rounds): P1, P3, P4 PASS on both after its fixes. Stamped p1 to p4 (the asks
+  are not BEST/MOST, so no p2b). Waiting: oversight's stamp.
