@@ -54,6 +54,11 @@ describe('deck migration route', () => {
     expect(r.body.usage[3].stores).toBe(2)
     expect(r.body.usage[7].stores).toBe(0)
   })
+  it('a stray FILE in features/ (.DS_Store on a share) is skipped, never unsure', async () => {
+    put('features/.DS_Store', 'x')
+    put('features/Thumbs.db', 'x')
+    expect((await call('GET')).body.unsure).toBe(false)
+  })
   it('a record config that cannot be parsed makes the answer unsure (nothing may be removed)', async () => {
     fs.mkdirSync(path.join(DATA, 'modes', 'Torn'), { recursive: true })
     fs.writeFileSync(path.join(DATA, 'modes', 'Torn', 'config.json'), '{"id": 9, "na')
@@ -122,6 +127,11 @@ describe('deck migration route', () => {
     expect(r).toMatchObject({ ok: true, dir: 'local-data-backup-deck-records-2026-01-01T00-00-00-000Z', reused: true })
     expect(r.extra).toMatch(/^local-data-backup-deck-partial-/)
     expect(JSON.parse(fs.readFileSync(path.join(DATA, 'modes', DECK_MIGRATION_JOURNAL), 'utf8')).backup).toBe('local-data-backup-deck-records-2026-01-01T00-00-00-000Z')
+    // a second failed start reuses that extra copy: the share never grows one full copy per start
+    expect((await call('POST', { action: 'release' })).body.ok).toBe(true)
+    clock += 5000
+    expect((await call('POST', { action: 'backup' })).body.extra).toBe(r.extra)
+    expect(fs.readdirSync(DATA).filter((n) => n.startsWith('local-data-backup-deck-partial-'))).toEqual([r.extra])
     expect((await call('POST', { action: 'done', report: [] })).body.ok).toBe(true)
     expect(JSON.parse(fs.readFileSync(path.join(DATA, 'modes', DECK_MIGRATION_MARKER), 'utf8')).backup).toBe('local-data-backup-deck-records-2026-01-01T00-00-00-000Z')
   })
@@ -129,6 +139,14 @@ describe('deck migration route', () => {
     fs.writeFileSync(path.join(DATA, 'modes', '.deck-records.lock'), JSON.stringify({ at: clock - 60 * 60 * 1000 }))
     const realNow = make(fs, { now: () => Date.now() })
     expect((await callOn(realNow, 'POST', { action: 'backup' })).body.code).toBe('busy')
+  })
+  it('a lock left by a crashed computer whose clock runs far AHEAD never blocks everyone else', async () => {
+    const lock = path.join(DATA, 'modes', '.deck-records.lock')
+    const ahead = Date.now() + 2 * 60 * 60 * 1000
+    fs.writeFileSync(lock, JSON.stringify({ at: ahead }))
+    fs.utimesSync(lock, ahead / 1000, ahead / 1000)
+    const realNow = make(fs, { now: () => Date.now() })
+    expect((await callOn(realNow, 'POST', { action: 'backup' })).body.ok).toBe(true)
   })
   it('a backup that fails or comes out short changes nothing: no journal, no lock, 503', async () => {
     const broken = make({ ...fs, cpSync: (a, b, o) => { fs.cpSync(a, b, o); if (a.endsWith('chats')) fs.rmSync(path.join(b, 'a.json')) } })

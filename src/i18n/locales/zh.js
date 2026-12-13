@@ -1254,7 +1254,7 @@ export default {
   deckmig_note: "Ebi 现在把每个卡组的教学设置和卡组放在一起：选一个卡组，它的设置就一起来。已保留备份：可在 设置 > 数据和更新 中撤销。",
   deckmig_ownDeck: "“{name}”原本共用“{from}”，现在它的设置有了自己的新卡组“{deck}”（空的）。它的卡片仍在“{from}”里。",
   deckmig_failed: 'Ebi 暂时没能完成为每个卡组设置各自的教学设置。没有任何更改或丢失。下次打开 Ebiki 时会再试。',
-  deckmig_failedBackup: 'Ebi 暂时没能完成为每个卡组设置各自的教学设置。没有丢失任何内容：备份在 Ebiki 文件夹中（{dir}）。下次打开 Ebiki 时会再试。',
+  deckmig_failedBackup: 'Ebi 暂时没能完成为每个卡组设置各自的教学设置。没有丢失任何内容：备份在你的数据文件夹中（{dir}）。下次打开 Ebiki 时会再试。',
   deckmig_undoTitle: '卡组设置迁移',
   deckmig_undoHint: '这次更新在备份之后，让每个卡组拥有自己的教学设置。撤销会把设置恢复到更新前的样子（它在 Anki 中新建的卡组会保留，为空）。你现在的设置会保存在一个文件夹里，绝不删除。',
   deckmig_undoBtn: '撤销卡组设置迁移',

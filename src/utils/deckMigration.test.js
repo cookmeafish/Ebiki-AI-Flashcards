@@ -174,6 +174,11 @@ test('an unused record with the same teaching settings as the keeper is removed 
   const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo', { chatSuggestions: ['x'] })], { usage: { 1: { chats: 1 }, 2: {} }, ankiDecks: ['Geo'] })
   assert.deepEqual(p.remove, [2])
 })
+test('a new deck name is trimmed, NFC, never empty, never a subdeck path, and clears decks in any Unicode form', () => {
+  const recs2 = [S(1, 'Keep', 'Geo'), S(2, '  ', 'Geo'), S(3, 'Rocks::Hard', 'Geo'), S(4, 'Café ', 'Geo')]
+  const p = planDeckMigration(recs2, { usage: { 1: { chats: 9 }, 2: { chats: 1 }, 3: { chats: 1 }, 4: { chats: 1 } }, ankiDecks: ['Geo', 'Café'] })
+  assert.deepEqual(nd(p), [{ recordId: 2, deck: 'Deck 2' }, { recordId: 3, deck: 'Rocks Hard' }, { recordId: 4, deck: 'Café 2' }])
+})
 test('a new deck records which deck its cards stay in', () => {
   const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'geo')], { usage: { 1: { chats: 1 }, 2: { chats: 1 } }, ankiDecks: ['Geo'] })
   assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'Pebbles', from: 'geo' }])

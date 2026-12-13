@@ -1306,7 +1306,7 @@ export default {
   deckmig_note: "Ebi now keeps each deck's teaching settings with the deck: pick a deck and its settings come with it. A backup was kept: Settings > Data & updates can undo this.",
   deckmig_ownDeck: "\"{name}\" shared \"{from}\", so its settings now have their own new, empty deck \"{deck}\". Its cards are still in \"{from}\".",
   deckmig_failed: "Ebi could not finish giving each deck its own settings yet. Nothing was changed or lost. It tries again the next time Ebiki starts.",
-  deckmig_failedBackup: "Ebi could not finish giving each deck its own settings yet. Nothing was lost: a backup is in the Ebiki folder ({dir}). It tries again the next time Ebiki starts.",
+  deckmig_failedBackup: "Ebi could not finish giving each deck its own settings yet. Nothing was lost: a backup is in your data folder ({dir}). It tries again the next time Ebiki starts.",
   deckmig_undoTitle: "Deck settings move",
   deckmig_undoHint: "This update gave each deck its own teaching settings, after a backup. Undo puts your settings back exactly as they were before (decks it made in Anki stay, empty). Your current settings are kept in a folder, never deleted.",
   deckmig_undoBtn: "Undo the deck settings move",

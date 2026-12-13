@@ -8,7 +8,9 @@
 
 export const MIGRATION_MARK = 'deckRecords'
 
-const lower = (s) => String(s ?? '').toLowerCase()
+const lower = (s) => String(s ?? '').normalize('NFC').trim().toLowerCase()
+// A new deck's name from the record's name: trimmed, NFC, no "::" (Anki reads it as a subdeck), never empty.
+const deckBase = (r) => String(r.name ?? '').normalize('NFC').replace(/::/g, ' ').replace(/\s+/g, ' ').trim() || `Deck ${r.id}`
 const num = (id) => Number(id)
 
 // `unsure` (the server could not read every chat): nothing is removed this run; a record that would have been removed
@@ -51,8 +53,9 @@ export function planDeckMigration(records, { meta, usage, ankiDecks, unsure = fa
         report.push(`"${r.name}" was removed (it shared "${keeper.ankiDeck}" and held no chats, notes or map).`)
         continue
       }
-      let deck = r.name
-      for (let n = 2; taken.has(lower(deck)); n++) deck = `${r.name} ${n}`
+      const base = deckBase(r)
+      let deck = base
+      for (let n = 2; taken.has(lower(deck)); n++) deck = `${base} ${n}`
       taken.add(lower(deck))
       newDecks.push({ recordId: r.id, deck, from: String(r.ankiDeck) })
       report.push(`"${r.name}" moved to its own new deck "${deck}".`)

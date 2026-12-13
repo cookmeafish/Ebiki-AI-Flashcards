@@ -60,6 +60,9 @@ export function createDeckMigrationRoute({ dataPath, appRoot, isOffline, readUtf
     const featureFiles = []
     for (const f of list(dataPath('features'))) {
       let names = []
+      // A plain file there (.DS_Store, Thumbs.db, desktop.ini on a share) is not a feature folder: skipped. Only a
+      // folder that cannot be listed makes the answer unsure.
+      try { if (!fs.statSync(dataPath('features', f)).isDirectory()) continue } catch { continue }
       try { names = list(dataPath('features', f)) } catch { unsure = true }
       for (const n of names) if (n.endsWith('.json') && !n.startsWith('level-')) featureFiles.push(n)
     }
@@ -116,7 +119,10 @@ export function createDeckMigrationRoute({ dataPath, appRoot, isOffline, readUtf
       try { mtime = fs.statSync(file).mtimeMs } catch { /* gone meanwhile */ }
       const atAge = held && typeof held.at === 'number' ? now() - held.at : Infinity
       const fileAge = mtime ? now() - mtime : Infinity
-      if (atAge < LOCK_STALE_MS || fileAge < LOCK_STALE_MS) return false
+      // A time far in the FUTURE (a computer whose clock runs ahead) proves nothing; a few seconds (rounding, share
+      // time drift) still count as fresh.
+      const fresh = (age) => age >= -5000 && age < LOCK_STALE_MS
+      if (fresh(atAge) || fresh(fileAge)) return false
       try { fs.renameSync(file, `${file}.stale-${process.pid}-${now()}`) } catch { return false }
       try { for (const n of list(path.dirname(file))) if (n.startsWith(`${DECK_MIGRATION_LOCK}.stale-`)) fs.rmSync(path.join(path.dirname(file), n), { force: true }) } catch { /* tidy only */ }
     }
@@ -154,6 +160,9 @@ export function createDeckMigrationRoute({ dataPath, appRoot, isOffline, readUtf
         // as "before the move" (Undo uses the named one).
         const started = fs.existsSync(journal) ? journalBackupName(dataDir) : null
         if (started && backupPath(appRoot, dataDir, started)) { send(res, 200, { ok: true, dir: started, reused: true }); return }
+        // One extra copy is enough: a move that keeps failing never adds another full copy to the share each start.
+        const partial = started ? list(dataDir).filter((n) => n.startsWith(PARTIAL_PREFIX)).sort().pop() : null
+        if (partial) { send(res, 200, { ok: true, dir: started, reused: true, extra: partial }); return }
         const stamp = new Date(now()).toISOString().replace(/[:.]/g, '-')
         const name = started ? `${PARTIAL_PREFIX}${stamp}` : `${BACKUP_PREFIX}${stamp}`
         const dir = path.join(dataDir, name)

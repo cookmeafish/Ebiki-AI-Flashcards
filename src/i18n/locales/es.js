@@ -1254,7 +1254,7 @@ export default {
   deckmig_note: "Ebi ahora guarda la forma de enseñar de cada mazo junto al mazo: elige un mazo y sus ajustes vienen con él. Se guardó una copia: en Ajustes > Datos y actualizaciones puedes deshacerlo.",
   deckmig_ownDeck: "\"{name}\" compartía \"{from}\", así que sus ajustes tienen ahora su propio mazo nuevo y vacío \"{deck}\". Sus tarjetas siguen en \"{from}\".",
   deckmig_failed: 'Ebi aún no pudo terminar de dar a cada mazo sus propios ajustes. No se cambió ni se perdió nada. Lo intentará de nuevo la próxima vez que se abra Ebiki.',
-  deckmig_failedBackup: 'Ebi aún no pudo terminar de dar a cada mazo sus propios ajustes. No se perdió nada: hay una copia de seguridad en la carpeta de Ebiki ({dir}). Lo intentará de nuevo la próxima vez que se abra Ebiki.',
+  deckmig_failedBackup: 'Ebi aún no pudo terminar de dar a cada mazo sus propios ajustes. No se perdió nada: hay una copia de seguridad en tu carpeta de datos ({dir}). Lo intentará de nuevo la próxima vez que se abra Ebiki.',
   deckmig_undoTitle: 'Cambio de ajustes de los mazos',
   deckmig_undoHint: 'Esta actualización dio a cada mazo sus propios ajustes de enseñanza, después de hacer una copia de seguridad. Deshacer devuelve tus ajustes tal como estaban antes (los mazos que creó en Anki se quedan, vacíos). Tus ajustes actuales se guardan en una carpeta, nunca se borran.',
   deckmig_undoBtn: 'Deshacer el cambio de ajustes de los mazos',
