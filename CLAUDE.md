@@ -153,8 +153,17 @@ One modal, `src/components/SettingsModal.jsx`. Rule of thumb: can differ per mod
 - **Never auto-persist a deck default**: `refreshAnkiConnection` must NOT write `decks[0]` into the mode (can run on
   the placeholder and clobber the chosen deck). Fall back non-persistently (`ankiDeck || decks[0]`).
 - `chatSuggestions` (Chat chips) come from `createMode`; "💬 Just chat with Ebi" is always shown.
-- Header: ONE split control, `src/components/ModeDeckSwitch.jsx` (the owner: mode and deck "must be set together"),
-  deck via `setAnkiDeck`; with `ankiConnected === false` the deck segment shows disabled (`hdr_deckOffline`).
+- **A DECK OWNS ITS TEACHING SETTINGS** (the owner, 2026-12-13: picking mode AND deck "is weird"; "the user only
+  sees the deck"; plan `docs/plans/2026-12-13-deck-owns-its-mode.md`). The mode record IS the deck's record, linked by
+  `ankiDeck`; its `name` is an internal key (folder, chat tags, store keys), never shown. Storage and API keep the
+  `modes` names (older builds on a share). **At most one record per deck** (`src/utils/deckRecords.js`: oldest id
+  wins; the modes save refuses a record TAKING a held deck, `deckTaken`; `setAnkiDeck` on a held deck switches to
+  its record). Header: ONE deck picker (`src/components/DeckSwitch.jsx`, options from `deckEntries`; decks without a
+  record, "not found in Anki", "no deck") + a button opening "How this deck teaches". **Every deck pick goes through
+  `selectDeck`**: a deck with no record gets one at once with NO AI call (`seedRecord`: a one-time copy of the
+  nearest `::` parent's record, else `defaultDeckRecord`). A deck list not read yet is UNKNOWN (`ankiDecksUnreadRef`),
+  never "no decks": nothing is marked missing or migrated on it. One-time migration: `runDeckMigration`
+  (`utils/deckMigration.js` plan, `/api/deck-migration` usage + backup + marker `modes/.deck-records.json`).
 - **Mode ids are repaired on load**: duplicates (merged shared folders) re-id'd, first wins; string ids → numbers;
   persisted (a duplicate turned a switch into a rename). **A saved `activeModeId` that doesn't exist falls back to
   the first mode.**
@@ -2077,7 +2086,8 @@ Capacitor (web UI in a WebView) or React Native (UI rebuilt, logic reused). Both
   only). **Desktop-only** ("not available"): `alive`, `alive-ws` (WebSocket), `bye`, `datadir`, `offline`,
   `sync-backup`, `update`, `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
   overlay's XP relay), `ankiconnect`, `anki-focus`, `anki-start`, `chatgpt` (the ChatGPT plan sign-in; a phone
-  build needs its own OAuth redirect). Keep this list current when adding a route.
+  build needs its own OAuth redirect), `deck-migration` (one-time move to one record per deck; a phone build has no
+  older data). Keep this list current when adding a route.
   Electron, launchers, Alt+Q overlay and the Anki updater are desktop-only.
 
 ## Card backend: Anki is swappable (`src/cards/`)

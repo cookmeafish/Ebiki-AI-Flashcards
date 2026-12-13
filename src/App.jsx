@@ -61,7 +61,7 @@ import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
-import ModeDeckSwitch from './components/ModeDeckSwitch'
+import DeckSwitch from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
@@ -72,6 +72,8 @@ import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choice
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
+import { recordForDeck, seedRecord, deckEntries } from './utils/deckRecords'
+import { planDeckMigration } from './utils/deckMigration' // one-time (2026-12-13): see runDeckMigration
 import { readBlob, readBlobChecked, writeBlob, setBlobWritesPaused, storageKey as blobStoreKey, DEFAULT_LEDGER } from './discover/storage'
 import { buildProfilePrompt, buildSuggestionPrompt, buildVerifyPrompt } from './discover/prompts'
 import { mergeLedgers, mergeGrammarLogs } from './discover/merge'
@@ -365,6 +367,18 @@ const defaultMode = {
   backTemplate: 'Pronunciación: {pronunciation}\nTraducción: {translation}\nSinónimos: {synonyms}\nDefinición: {definition}\nEjemplo: {example}',
   tagRules: 'Always include:\n- part of speech (e.g. verb, noun, adjective)\n- source language (e.g. spanish, french)\n- "ebiki"\n\nAlso include when relevant:\n- verb tense (e.g. present, past, subjunctive)\n- difficulty (e.g. common, intermediate, advanced)\n- topic (e.g. food, emotion, travel, nature)',
   studyRules: defaultStudyRules,
+}
+
+// The teaching settings a deck gets the first time it is picked, when no parent deck has any to copy (no AI call;
+// "Tell Ebi what this deck is about" fills them in later). The same general defaults a course mode starts from.
+const defaultDeckRecord = {
+  type: 'general', description: '',
+  fields: { definition: true, example: true, category: true, keyPoints: true },
+  frontTemplate: '{term}',
+  backTemplate: 'Definition: {definition}\nExample: {example}\nKey points: {keyPoints}',
+  tagRules: 'Include: ebiki',
+  studyRules: defaultGeneralStudyRules,
+  chatSuggestions: [],
 }
 
 export default function App() {
@@ -1594,6 +1608,7 @@ export default function App() {
   const activeMode = modes.find((m) => m.id === activeModeId) || modes[0] || defaultMode
   const ankiFormat = activeMode
   const ankiDeck = activeMode.ankiDeck || ''
+  const switchActiveModeRef = useRef(null) // set beside switchActiveMode (declared further down)
   const setAnkiDeck = (deck) => {
     // An empty `modes` means the modes READ failed and the app is running on the
     // in-memory default. Posting that would tell the server every mode folder is
@@ -1602,6 +1617,10 @@ export default function App() {
     // mode write that landed since, and posting it would undo that write.
     const base = modesRef.current
     if (!base.length || dataSwitchingRef.current) return
+    // One record per deck (2026-12-13): a deck another record already teaches is never taken (the server refuses it
+    // too); picking it opens THAT deck's settings instead, as the header does.
+    const holder = deck ? recordForDeck(base.filter((m) => m.id !== activeModeIdRef.current), deck) : null
+    if (holder) { switchActiveModeRef.current?.(holder.id); return }
     const updated = base.map((m) => m.id === activeModeIdRef.current ? { ...m, ankiDeck: deck } : m)
     modesRef.current = updated
     setModes(updated)
@@ -2649,9 +2668,10 @@ export default function App() {
     return () => clearTimeout(t)
   }, [modelHealNotice])
 
-  // Auto-dismiss the green success toast.
+  // Auto-dismiss the green success toast. `{ text, keep: true }` stays until closed (what happened to the learner's data
+  // must be readable, not gone in 6 s).
   useEffect(() => {
-    if (!successNotice) return
+    if (!successNotice || successNotice.keep) return
     const t = setTimeout(() => setSuccessNotice(null), 6000)
     return () => clearTimeout(t)
   }, [successNotice])
@@ -13463,6 +13483,36 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // saw no study session started meanwhile and switched the mode under it. The ref is always the live one.
   const endStudyForModeSwitchRef = useRef(endStudyForModeSwitch)
   endStudyForModeSwitchRef.current = endStudyForModeSwitch
+  // EVERY deck pick goes here (header, deck settings): the deck's own record becomes active; a deck with none gets one
+  // at once with no AI call, a one-time copy of its nearest parent deck's record (`Lang::Verbs` copies `Lang`), else
+  // defaultDeckRecord. Claimed synchronously: a double pick made two records for one deck.
+  const selectingDeckRef = useRef(false)
+  const selectDeck = async (deck) => {
+    if (!deck) return false
+    const own = recordForDeck(modesRef.current, deck)
+    if (own) return switchActiveMode(own.id)
+    if (selectingDeckRef.current) return false
+    if (!modesLoadedRef.current || dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return false }
+    selectingDeckRef.current = true
+    try {
+      if (!(await endStudyForModeSwitchRef.current())) return false
+      const raced = recordForDeck(modesRef.current, deck) // made meanwhile (another tab, a sync)
+      if (raced) return switchActiveMode(raced.id)
+      const listBefore = modesRef.current, activeBefore = activeModeIdRef.current
+      const list = modesToAddTo()
+      const seeded = seedRecord(list, deck, { id: mintModeId(modesRef.current), defaults: defaultDeckRecord })
+      seeded.name = uniqueModeName(seeded.name) // the folder rules (trailing dots, device names), not only case
+      const saved = await saveModes([...list, seeded], seeded.id, { changedIds: [seeded.id] })
+      if (saved && saved.saveOk === false) {
+        const back = modesRef.current.filter((m) => m.id !== seeded.id)
+        modesRef.current = back.length ? back : listBefore; activeModeIdRef.current = activeBefore
+        setModes(modesRef.current); setActiveModeId(activeBefore)
+        return false
+      }
+      setStudyDeck(deck)
+      return true
+    } finally { selectingDeckRef.current = false }
+  }
   const switchActiveMode = async (id) => {
     if (id === activeModeIdRef.current) return true
     if (!(await endStudyForModeSwitchRef.current())) return false
@@ -13477,6 +13527,92 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     setStudyDeck((nm?.ankiDeck && (!decksNow.length || decksNow.includes(nm.ankiDeck))) ? nm.ankiDeck : (decksNow[0] || ''))
     return true
   }
+  switchActiveModeRef.current = switchActiveMode
+
+  // The header's deck list: Anki's decks with their record, then records whose deck Anki no longer has ("not found",
+  // kept, never replaced), then records linked to no deck. A deck list not read yet (or Anki closed) is UNKNOWN, never
+  // "no decks": nothing is marked missing then. The first-render [] is that unread list (`ankiDecksUnreadRef`).
+  const ankiDecksUnreadRef = useRef(ankiDecks)
+  const deckPicker = () => {
+    const known = ankiConnected === true && Array.isArray(ankiDecks) && ankiDecks !== ankiDecksUnreadRef.current
+    const records = modes.filter((m) => m !== defaultMode)
+    const entries = deckEntries(records, known ? ankiDecks : null)
+    const valueOf = (e) => (e.recordId != null ? `r:${e.recordId}` : `d:${e.deck}`)
+    const nameOf = (id) => records.find((m) => String(m.id) === String(id))?.name || ''
+    const options = entries.map((e) => ({
+      value: valueOf(e),
+      label: e.unlinked ? t('deck_unlinked', { name: nameOf(e.recordId) }) : e.missing ? t('deck_notFound', { deck: e.deck }) : e.deck,
+      icon: '🗂️',
+      color: e.missing || e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
+    }))
+    const mine = entries.find((e) => String(e.recordId) === String(activeModeId))
+      || entries.find((e) => e.deck && ankiDeck && e.deck.toLowerCase() === ankiDeck.toLowerCase())
+    if (options.length) options.push({ value: '__new__', label: t('deck_newMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true })
+    return {
+      value: mine ? valueOf(mine) : '',
+      options,
+      onChange: async (val) => {
+        if (val === '__new__') { setModeStudio({ kind: 'create' }); return }
+        if (val.startsWith('r:')) {
+          const rec = modesRef.current.find((m) => String(m.id) === val.slice(2))
+          if (rec) await switchActiveMode(rec.id) // ends a live study session first (see endStudyForModeSwitch)
+          return
+        }
+        if (val.startsWith('d:')) await selectDeck(val.slice(2))
+      },
+    }
+  }
+  const openDeckSettings = () => { setSettingsCategory('study'); setSettingsOpen(true) }
+
+  // ── ONE-TIME MIGRATION (2026-12-13): each deck owns ONE teaching record. Delete this block, its import,
+  // utils/deckMigration.js and server/deckMigrationRoute.js one release after it shipped. ─────────────────────────────
+  // Runs once per data folder (marker modes/.deck-records.json), only once Anki's deck list was really read (a plan on
+  // an unknown list would decide on nothing), never from the offline copy (the route refuses), never in the overlay.
+  // Backup first (app folder), then ONE save: records sharing a deck keep the most used one; another with chats, notes
+  // or a map gets its own new deck; one holding none is deleted (the backup keeps it). Any failure stops before the
+  // marker, so the next start tries again from the start.
+  const deckMigrationRanRef = useRef(false)
+  const runDeckMigration = async (decks) => {
+    const got = await apiFetch('/api/deck-migration')
+    if (!got.ok) return
+    const { done, usage } = await got.json()
+    if (done) return
+    const records = modesRef.current.filter((m) => m !== defaultMode)
+    if (!records.length) return
+    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks })
+    if (plan.blocked || plan.done) return
+    const nameOf = (id) => records.find((m) => String(m.id) === String(id))
+    const lines = [
+      ...plan.newDecks.map((n) => tLiveRef.current('deckmig_ownDeck', { name: nameOf(n.recordId)?.name || '', deck: n.deck })),
+      ...plan.remove.map((id) => tLiveRef.current('deckmig_removed', { name: nameOf(id)?.name || '', deck: nameOf(id)?.ankiDeck || '' })),
+    ]
+    if (plan.remove.length || plan.newDecks.length) {
+      const removed = new Set(plan.remove.map(String))
+      if (removed.has(String(activeModeIdRef.current)) && !(await endStudyForModeSwitchRef.current())) return
+      const backup = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backup' }) })
+      if (!backup.ok) return
+      for (const n of plan.newDecks) await srs.createDeck(n.deck)
+      const before = modesRef.current
+      const list = before.filter((m) => !removed.has(String(m.id))).map((m) => {
+        const n = plan.newDecks.find((x) => String(x.recordId) === String(m.id))
+        return n ? { ...m, ankiDeck: n.deck } : m
+      })
+      const activeGone = removed.has(String(activeModeIdRef.current))
+      const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
+      const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
+      const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
+      if (!saved || saved.saveOk === false) return
+      srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
+    }
+    const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
+    if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines].join(' '), keep: true })
+  }
+  useEffect(() => {
+    if (isOverlay || !configLoaded || !modesLoadedRef.current || deckMigrationRanRef.current) return
+    if (ankiConnected !== true || !Array.isArray(ankiDecks) || ankiDecks === ankiDecksUnreadRef.current) return
+    deckMigrationRanRef.current = true // once per page life; a failed run tries again at the next start
+    runDeckMigration(ankiDecks).catch((e) => console.warn('[Decks] migration not run:', e?.message || e))
+  }, [configLoaded, ankiConnected, ankiDecks, modes]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // EVERY active-mode change (delete, create, Studio, "+ Default mode" too, not only the switcher) moves the
   // start screen to the new mode's deck: otherwise Start quizzed the previous subject's cards under the new
@@ -16132,43 +16268,20 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             </>
           )}
 
-          {/* Mode + deck as ONE split control (ModeDeckSwitch): the mode on the left, the deck THAT mode studies
-              on the right (the same setting as Settings > Cards & Anki, which Study, Practice, raids, Legends and
-              Discover all read). "+ Add mode" opens the Learning-modes panel in Settings. The deck segment shows
-              while Anki answers; with Anki known to be down it stays, disabled, so the pair is still visible. */}
-          {/* Phone width: the switch is the header's LAST row, alone at full width (order 10), its two halves sharing it
-              equally without their icons so both names stay readable; the gear joins the first row (order 5). */}
+          {/* The deck picker (DeckSwitch): the user only picks a deck; its teaching settings come with it (the button
+              beside it opens them). Anki closed: the decks Ebiki knows still show and stay pickable.
+              Phone width: the picker is the header's LAST row, alone at full width (order 10); the gear joins the first
+              row (order 5). */}
           <div style={phoneHeader ? { display: 'flex', order: 10, flex: '1 1 100%', minWidth: 0 } : { display: 'contents' }}>
-          <ModeDeckSwitch
+          <DeckSwitch
             compact={phoneHeader}
-            rowWidth={viewportW - 22 /* the phone header's side padding and the control's border */}
             getZoom={getZoom}
-            tip={t('hdr_modeDeckTip')}
-            mode={{
-              value: activeModeId,
-              ariaLabel: t('settingsMode'),
-              onChange: async (val) => {
-                if (val === '__add__') { setSettingsCategory('modes'); setSettingsOpen(true); return }
-                await switchActiveMode(parseInt(val)) // ends a live study session first (see endStudyForModeSwitch)
-              },
-              options: [
-                ...modes.map((m) => ({ value: m.id, label: m.name, icon: m.type === 'language' ? '\u{1F310}' : '\u{1F4DA}', color: 'var(--c-brand)' })),
-                { value: '__add__', label: t('mode_addMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true },
-              ],
-            }}
-            deck={ankiConnected && Array.isArray(ankiDecks) && ankiDecks.length > 0 ? {
-              value: ankiDecks.includes(ankiDeck) ? ankiDeck : '__none__',
-              ariaLabel: t('hdr_deckTip', { mode: activeMode.name }),
-              onChange: (val) => { if (val && val !== '__none__' && val !== ankiDeck) setAnkiDeck(val) },
-              options: [
-                ...(ankiDecks.includes(ankiDeck) ? [] : [{ value: '__none__', label: ankiDeck ? `${ankiDeck} (?)` : t('hdr_deckPick'), icon: '🗂️', color: 'var(--c-warning)' }]),
-                ...ankiDecks.map((d) => ({ value: d, label: d, icon: '🗂️', color: 'var(--c-success)' })),
-              ],
-            } : ankiConnected === false ? {
-              disabled: true,
-              label: phoneHeader ? t('hdr_deckOffline') : `🗂️ ${t('hdr_deckOffline')}`,
-              ariaLabel: t('hdr_deckOffline'),
-            } : null}
+            tip={t('hdr_deckSwitchTip')}
+            ariaLabel={t('hdr_deckLabel')}
+            settingsLabel={t('hdr_deckSettings')}
+            offlineLabel={t('hdr_deckOffline')}
+            onSettings={openDeckSettings}
+            {...deckPicker()}
           />
           </div>
 
@@ -20140,7 +20253,7 @@ ${PALETTE_CSS}
           animation: 'slideUp .25s ease',
         }}>
           <span style={{ fontSize: 15 }}>✅</span>
-          <span className="toast-msg" style={{ flex: 1, lineHeight: 1.45 }}>{successNotice}</span>
+          <span className="toast-msg" style={{ flex: 1, lineHeight: 1.45 }}>{typeof successNotice === 'string' ? successNotice : successNotice.text}</span>
           <button type="button" className="toast-x" aria-label={t('close')} onClick={() => setSuccessNotice(null)} style={{ color: C.success, fontSize: 15, lineHeight: 1 }}>×</button>
         </div>
       )}

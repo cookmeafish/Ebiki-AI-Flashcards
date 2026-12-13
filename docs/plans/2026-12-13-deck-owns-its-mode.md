@@ -70,7 +70,7 @@ only link today and ids fail when Anki is closed), mixed-deck "all due" sessions
 - [x] T2 pure migration planner `src/utils/deckMigration.js` + tests on an invented 11-record shape [local AI]
 - [x] T3 server: one record per deck enforced in the modes save (a record TAKING a held deck is refused, listed in
       `deckTaken`; already-shared records still save edits) + tests (the local worker overflowed its context, done in session)
-- [ ] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
+- [x] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
       reviews, split per file]
 - [ ] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings
 - [ ] T6 Onboarding and Studio: "make your first deck" + the conversation creates deck + record

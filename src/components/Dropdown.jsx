@@ -22,6 +22,7 @@ import { imeActive } from '../utils/keys'
 // The menu's own host element under <html> (outside the body's zoom): React warns about rendering a <div> straight
 // into <html> ("div cannot appear as a child of html"). The host is unstyled, so the menu's position:fixed is still
 // relative to the viewport.
+const TYPE_AHEAD_MS = 700 // letters typed within this gap build one search ("sp" finds "Spanish")
 const dropdownHost = () => {
   let h = document.getElementById('ebiki-dropdown-host')
   if (!h) { h = document.createElement('div'); h.id = 'ebiki-dropdown-host'; document.documentElement.appendChild(h) }
@@ -37,6 +38,7 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
   // Keyboard: focus stays on the button; the highlighted option is `active` (aria-activedescendant).
   const [active, setActive] = useState(-1)
   const [kbd, setKbd] = useState(false) // the ring shows only while the keyboard drives it (hover keeps the old look)
+  const typedRef = useRef({ s: '', at: 0 }) // type-ahead buffer (see onBtnKey)
   const baseId = useId()
 
   const current = options.find((o) => String(o.value) === String(value))
@@ -88,6 +90,19 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
   const onBtnKey = (e) => {
     if (imeActive(e)) return
     const k = e.key
+    // Typing letters jumps to the first option starting with them (a long deck list), as a native select does.
+    const letter = k.length === 1 && k !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey
+    if (letter) {
+      const now = Date.now()
+      const buf = (now - typedRef.current.at < TYPE_AHEAD_MS ? typedRef.current.s : '') + k.toLowerCase()
+      typedRef.current = { s: buf, at: now }
+      const i = options.findIndex((o) => String(o.label ?? '').toLowerCase().startsWith(buf))
+      if (i < 0) return
+      e.preventDefault()
+      if (!open) openMenu()
+      setKbd(true); setActive(i)
+      return
+    }
     if (!open) {
       if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); openMenu() }
       return
