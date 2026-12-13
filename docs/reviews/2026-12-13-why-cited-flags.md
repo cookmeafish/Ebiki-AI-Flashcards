@@ -123,3 +123,9 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   both; a novice is torn between two options on e75812c9.6 and lands on c5ebe818.3 by ruling out effects a restart does
   not cause. Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting: oversight.
 | S5 | 100 to 124 (1.4 encryption levels, transport) | 25 | 1 (candidate) | 4 | STRONG candidate: **i1-4-6b4f11cb.7** (the stem says "software volume encryption", so "The operating system" is the one software place; "The network switch" is plainly off for stored data). WEAK, kept (plain description of the term, or at rest vs in transit, the concept tested): i1-4-75d0df84.5, i1-4-959d0133.6, i1-4-79e80afb.3, i1-4-bc32a6d5.3. |
+- Oversight stamped i1-3-e75812c9.6 and i1-3-c5ebe818.3. Rewrite of i1-4-a61cad69.3: ask "Which of the following does
+  this trust come from?", no "alone". Oversight's HSM and symmetric encryption fail C16 (PKI is the first lesson of 1.4,
+  so a level-1 wrong option may only be a card taught there: public key, private key, key escrow), so the wrong options
+  are the server's public key, key escrow and the server's private key. Blind solve: expert right, high, no second
+  right; a novice leans to PKI with the public key a lingering doubt. Review: P1, P3, P4 PASS (private-key why
+  reworded as the reviewer suggested). Stamped p1 to p4. Waiting: oversight.
