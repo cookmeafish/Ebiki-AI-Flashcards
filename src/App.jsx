@@ -1379,11 +1379,8 @@ export default function App() {
   // -> snapshot), so a prompt never waits for a gather; `ctx.learning.cached()` refreshes it in the background.
   const learnerSnapsRef = useRef(new Map())
   const learnerRefreshAtRef = useRef(new Map()) // mode -> when a background refresh last started (throttle)
-  const [discoverDeck, setDiscoverDeck] = useState('') // '' = the mode's own deck; switchable in the panel
-  // Live mirror: the mode-switch reset and the init run in ONE commit, and the init's render-time value was still
-  // the previous mode's switched deck (it loaded that deck's words as this mode's duplicates and skipped its profile).
-  const discoverDeckRef = useRef('')
-  discoverDeckRef.current = discoverDeck
+  // Discover has NO deck of its own (2026-12-13, one deck everywhere): its own switcher built a level profile from one
+  // deck with another deck's chats and knowledge. It reads, profiles and saves to the selected deck only.
   const discoverInitRef = useRef(false)
   const discoverDeckTermsRef = useRef([]) // existing card fronts, to avoid re-suggesting them
   // EVERY headword in the deck, folded, checked client-side (the prompt only carries a sample): with a
@@ -7114,11 +7111,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     setDiscoverProfileLoading(true)
     setDiscoverError(null)
     try {
-      // `deckKey` is the deck this profile is FOR (stored with it); `deck` is the one read. A mode with no deck of its
-      // own saves Discover cards into the first deck (saveDiscoverCard), so it is profiled against that deck too:
-      // profiled against nothing, it was a "beginner" and new words already in that deck were suggested and saved.
-      const deckKey = deckArg || discoverDeck || ankiDeck
-      const deck = deckKey || ankiDecksRef.current[0] || ankiDecks[0] || ''
+      // The deck this profile is FOR (stored with it) and the one read: always the selected deck. With no deck the
+      // Discover screen asks for one, so this never runs on "the first deck" any more.
+      const deckKey = deckArg || ankiDeck
+      const deck = deckKey || ''
       // The shared learner context (kit/learnerContext.js) already holds the mode deck's scheduling sample, this mode's
       // chats, its study sessions and slips: used instead of reading them again when it is THIS mode's snapshot of THIS
       // deck (`discoverEvidence` checks both). The remembered one, else a read capped at 4s; without it, as before.
@@ -7454,9 +7450,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       setAnkiConnected(connected)
       // Not under another mode's Discover either (the ping can take seconds while Anki shows a dialog).
       if (!connected) { if (modeAtClick === activeModeIdRef.current) setDiscoverError(t('d_errAnkiClosed')); return }
-      // Same non-persistent fallback as the Chat cards: with no deck picked anywhere, the add went to a
-      // deck named '' and failed.
-      const targetDeck = discoverDeck || ankiDeck || ankiDecks[0] || 'Default'
+      // Always the selected deck, read LIVE (the deck may have changed while the card was being made): a card never
+      // lands in another deck than the one Discover shows. No deck = nothing saved.
+      const targetDeck = modesRef.current.find((m) => m.id === modeAtClick)?.ankiDeck || ''
+      if (!targetDeck || modeAtClick !== activeModeIdRef.current) { setAiErrorNotice(t('d_saveCancelled')); return }
       const decksNow = await srs.getDecks().catch(() => [])
       if (gen !== discoverGenRef.current) { setAiErrorNotice(t('d_saveCancelled')); return } // Adjust / Re-analyze meanwhile
       if (targetDeck && !decksNow.includes(targetDeck)) {
@@ -7496,33 +7493,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   }
 
-  // Switch which deck Discover targets (evidence, exclusions, and where cards save).
-  // Returns to the setup screen and re-profiles against the new deck in the background.
+  // Bumped when the selected deck changes under Discover (the reset below): work started for the old deck drops.
   const discoverDeckSwitchRef = useRef(0)
-  // A stored profile is the mode deck's only if it was built for the deck the mode has NOW (older ones carry no deck).
+  // A stored profile is the deck's only if it was built for the deck selected NOW (older ones carry no deck).
   const profileFitsModeDeck = (p) => !p || typeof p.deck !== 'string' || p.deck === (ankiDeck || '')
-  const discoverSwitchDeck = (deck) => {
-    if (deck === (discoverDeck || ankiDeck)) return
-    discoverGenRef.current++
-    retireDiscoverCard()
-    discoverDeckSwitchRef.current++ // initDiscover yields to a deck switch (and only to that: Adjust also bumps discoverGenRef)
-    // The mode's own deck is stored as '' (the mode deck): pinned by name, a later mode-deck change in Settings
-    // was ignored and Discover kept saving to the old deck.
-    const pick = deck === ankiDeck ? '' : deck
-    setDiscoverDeck(pick)
-    discoverDeckRef.current = pick
-    setDiscoverStarted(false)
-    setDiscoverSuggestionLoading(false); setDiscoverStatus(null) // a dropped in-flight suggestion no longer clears these
-    setDiscoverSuggestion(null)
-    setDiscoverCard(null)
-    setDiscoverSources(null)
-    discoverDeckTermsRef.current = []
-    discoverAllFrontsRef.current = new Set()
-    // The previous deck's profile goes: if the rebuild below fails, Start used it as is, so suggestions for
-    // this deck were pitched at the other deck's level.
-    setDiscoverProfile(null)
-    buildLearnerProfile(deck)
-  }
 
   // General modes: AI-generate 4-6 subject-specific discovery categories ONCE per mode
   // (like chatSuggestions) — e.g. Security+ gets acronyms/attack types/ports, music theory
@@ -7596,22 +7570,17 @@ Return ONLY a JSON array (no markdown):
     // gave up for the rest of the session (the stored ledger never merged in, ledger writes stayed off).
     const gen = discoverModeGenRef.current
     const live = () => gen === discoverModeGenRef.current
-    const deckGen = discoverDeckSwitchRef.current // bumped only by a deck switch (see the profile step below)
-    // Another deck already picked in the switcher (init waits for Anki, so a switch can come first): the
-    // profile is that switch's job. Init painted the MODE deck's stored profile, or built one, under it.
-    const onOtherDeck = !!discoverDeckRef.current && discoverDeckRef.current !== ankiDeck
+    const deckGen = discoverDeckSwitchRef.current // bumped when the selected deck changes (see the profile step below)
     try {
       // Paint the last known state immediately (same commit as the reset — no flash),
       // then let the authoritative Anki-media blobs replace it when they arrive. Profiles WITHOUT a
       // savedAt were built BEFORE the mode-scoping/save-time fix (potentially cross-mode-contaminated,
       // e.g. an English deck's profile talking about DHCP), so never paint them - rebuild instead.
       const cached = readDiscoverCache(activeMode.name)
-      if (!onOtherDeck && cached.profile?.savedAt && profileFitsModeDeck(cached.profile)) setDiscoverProfile(shapeProfile(cached.profile))
+      if (cached.profile?.savedAt && profileFitsModeDeck(cached.profile)) setDiscoverProfile(shapeProfile(cached.profile))
       if (cached.ledger) { discoverCachedLedgerRef.current = { ledger: cached.ledger, verified: cached.ledgerVerified }; setDiscoverLedger(cached.ledger) }
 
-      // For the deck switcher, and awaited when this render has no deck list yet (a deckless mode's fallback deck).
-      const decksP = srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } return d }).catch(() => null)
-      if (!ankiDeck && !discoverDeckRef.current && !ankiDecksRef.current.length) await decksP
+      srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
       ensureDiscoverKinds() // fire-and-forget; chips appear when ready
       const ledgerRead = await readBlobChecked('ledger', activeMode.name, { siblings: modesRef.current.map((m) => m.name) })
       if (!live()) return
@@ -7631,15 +7600,13 @@ Return ONLY a JSON array (no markdown):
       discoverLedgerRef.current = merged
       setDiscoverLedger(merged)
       if (discoverLedgerWritableRef.current && (cached.ledger || merged !== ledger) && ledgerRead.ok) writeBlob('ledger', activeMode.name, merged).catch(() => {})
-      // The deck switcher was used while this loaded: the switch builds that deck's profile and loads its
-      // terms. Carrying on painted (or built) the MODE deck's profile over it, under the other deck's name.
+      // The selected deck changed while this loaded: the reset for the new deck starts its own init.
       if (discoverDeckSwitchRef.current !== deckGen) return
       // The deck's existing headwords (prompt sample + full duplicate-check set), every time: they used
       // to load only when a profile was REBUILT, which after the first visit never happens.
       // Deck-switch-aware token: this load walks the deck in chunks, and one finishing after a switch wrote
       // the OLD deck's words over the new deck's duplicate set.
-      loadDiscoverDeckTerms(discoverDeckRef.current || ankiDeck || ankiDecksRef.current[0] || '', () => live() && discoverDeckSwitchRef.current === deckGen)
-      if (onOtherDeck) return // see onOtherDeck
+      if (ankiDeck) loadDiscoverDeckTerms(ankiDeck, () => live() && discoverDeckSwitchRef.current === deckGen)
       // Prefer the FRESHER of the Anki-media blob vs the local cache. A re-analyze always updates the
       // local cache, but its blob write can silently fail (Anki offline) or the blob can predate the
       // last analyze — blindly trusting the blob resurrected a stale, contaminated profile the moment
@@ -7698,6 +7665,7 @@ Return ONLY a JSON array (no markdown):
 
   // Re-analyze level on demand.
   const reanalyzeDiscover = async () => {
+    if (!ankiDeck) return // no deck to profile (the panel asks for one)
     // Retire in-flight work first (see adjustDiscover): a card preview for the old suggestion would
     // otherwise land under the next one, and saving it carded the wrong term.
     discoverGenRef.current++
@@ -7734,8 +7702,6 @@ Return ONLY a JSON array (no markdown):
     setDiscoverSources(null)
     setDiscoverStarted(false)
     setDiscoverConfig({ itemType: 'both', focus: '', difficulty: 'stretch' })
-    setDiscoverDeck('')
-    discoverDeckRef.current = '' // the init below runs in this same commit
     // Work in flight for the previous mode is dropped (discoverGenRef), so it no longer clears these.
     setDiscoverProfileLoading(false); setDiscoverSuggestionLoading(false); setDiscoverStatus(null)
   }, [activeModeId])
@@ -7747,22 +7713,21 @@ Return ONLY a JSON array (no markdown):
     if (activeTab !== 'discover' || !apiKey) return
     if (!discoverInitRef.current) {
       const cached = readDiscoverCache(activeMode.name)
-      // Only while Discover shows the MODE deck: on a switched deck it painted the other deck's level for good.
-      if (cached.profile?.savedAt && profileFitsModeDeck(cached.profile) && (!discoverDeckRef.current || discoverDeckRef.current === ankiDeck)) setDiscoverProfile((p) => p || shapeProfile(cached.profile))
+      if (cached.profile?.savedAt && profileFitsModeDeck(cached.profile)) setDiscoverProfile((p) => p || shapeProfile(cached.profile))
       if (cached.ledger) { discoverCachedLedgerRef.current = { ledger: cached.ledger, verified: cached.ledgerVerified }; setDiscoverLedger((l) => (l === DEFAULT_LEDGER ? cached.ledger : l)) }
     }
-    if (ankiConnected && !discoverInitRef.current) initDiscover()
+    // No deck: nothing to profile against or save to (the panel asks for a deck); choosing one runs this again.
+    if (ankiConnected && ankiDeck && !discoverInitRef.current) initDiscover()
   }, [activeTab, ankiConnected, apiKey, activeModeId, ankiDeck])
 
-  // The MODE's deck changed (Settings > Cards) while Discover was showing it: the duplicate sets and the
-  // level profile were the old deck's, and cards saved to the new one could repeat its words. Start over
-  // for the new deck (init runs again on the next Discover visit; a deck picked in its own switcher stays).
+  // The selected deck's name changed under the same record (a deck renamed or re-linked): the duplicate sets and the
+  // level profile were the old deck's, and cards saved to the new one could repeat its words. Start over for the
+  // new deck (init runs again on the next Discover visit).
   const discoverDeckSeenRef = useRef({ modeId: null, deck: null })
   useLayoutEffect(() => {
     const seen = discoverDeckSeenRef.current
     discoverDeckSeenRef.current = { modeId: activeModeId, deck: ankiDeck }
     if (seen.modeId !== activeModeId || seen.deck === null || seen.deck === ankiDeck) return // a mode switch has its own reset
-    if (discoverDeck) return
     discoverGenRef.current++
     retireDiscoverCard()
     discoverDeckSwitchRef.current++
@@ -17355,10 +17320,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               cardLoading={discoverCardLoading}
               cardSaving={discoverCardSaving}
               ledger={discoverLedger}
-              deck={discoverDeck || ankiDeck}
-              saveDeck={discoverDeck || ankiDeck || ankiDecks[0] || 'Default'} // where saveDiscoverCard really adds it
-              decks={ankiDecks}
-              onDeckChange={discoverSwitchDeck}
+              deck={ankiDeck || ''} // the selected deck: what Discover reads, profiles and saves to
               customKinds={(activeMode.type || 'general') !== 'language' ? (activeMode.discoverKinds || null) : null}
               apiKey={apiKey}
               ankiConnected={ankiConnected}
@@ -20471,7 +20433,7 @@ ${PALETTE_CSS}
           duplicates: deckDupGroups.length || 0,
         } : null,
         discover: activeTab === 'discover' ? {
-          started: discoverStarted, level: discoverProfile?.level?.estimate || null, deck: discoverDeck || ankiDeck,
+          started: discoverStarted, level: discoverProfile?.level?.estimate || null, deck: ankiDeck,
           profile: discoverProfile?.summary ? cardText(discoverProfile.summary).slice(0, 400) : null,
           suggestion: discoverSuggestion ? { term: cardText(discoverSuggestion.term), kind: cardText(discoverSuggestion.kind), meaning: cardText(discoverSuggestion.draftMeaning || discoverSuggestion.translation).slice(0, 200), why: cardText(discoverSuggestion.why).slice(0, 200) } : null,
         } : null,

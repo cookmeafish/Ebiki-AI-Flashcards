@@ -32,6 +32,16 @@ export function openHeaderDeckPicker() {
   return true
 }
 
+// The one "no deck here" control every screen uses: opens the header picker (never a picker of its own).
+export function ChooseDeckButton({ label, style }) {
+  return (
+    <button type="button" data-choose-deck="" onClick={() => openHeaderDeckPicker()} className="ui-btn"
+      style={{ background: 'transparent', color: C.brandText, border: `1px solid ${C.border}`, borderRadius: RADIUS.md, padding: '4px 10px', fontSize: 12, fontWeight: 700, fontFamily: FONT.body, cursor: 'pointer', ...style }}>
+      {label}
+    </button>
+  )
+}
+
 // offline (Anki not connected): the picker still switches between known decks' settings, and says Anki is down (a
 // dimmed name, an amber dot, the tooltip) so a closed Anki is visible from the header.
 export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {

@@ -547,6 +547,7 @@ export default {
   d_verifyWeb: 'Verificar datos con búsqueda web (más lento, evita errores)',
   d_verifyWebShort: 'Verificar datos con búsqueda web',
   d_startDiscovering: 'Empezar a descubrir',
+  d_needDeck: 'Primero elige el mazo al que irán las tarjetas nuevas.',
   d_analyzingLevel: 'Analizando nivel…',
   d_adjust: '← Ajustar',
   d_makeCard: 'Crear tarjeta',

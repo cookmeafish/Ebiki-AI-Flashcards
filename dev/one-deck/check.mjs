@@ -1,0 +1,161 @@
+// ONE DECK EVERYWHERE (2026-12-13): the deck a screen shows is ALWAYS the header's deck. Real app on an invented data
+// folder (own server on port 3012, EBIKI_DATA_DIR), Playwright's bundled Chromium (muted), Anki stubbed (deck list
+// only), AI hosts blocked. Plan: docs/plans/2026-12-13-one-deck-everywhere.md (T9).
+//   node dev/one-deck/check.mjs [outDir]
+// For each screen: every element marked data-screen-deck must name the header's deck; no deck picker of its own
+// (data-own-deck-picker); a record with no deck shows the "Choose a deck" button (data-choose-deck), which opens the
+// HEADER picker. Then the header deck is switched and every screen is checked again. A second window on the same
+// folder follows the switch. Desktop and phone width. Exit 1 on a FAIL.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawn } from 'node:child_process'
+import { pathToFileURL, fileURLToPath } from 'node:url'
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+const DEPS = process.env.EBIKI_DRIVE_DEPS || path.join(os.homedir(), '.ebiki-drive')
+const { chromium } = await import(pathToFileURL(path.join(DEPS, 'node_modules', 'playwright-core', 'index.mjs')).href)
+const PORT = 3012
+const OUT = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'one-deck-'))
+fs.mkdirSync(OUT, { recursive: true })
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+async function waitFor(fn, ms, step = 300) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await sleep(step) } return false }
+
+// Invented records: two decks, and one record with no deck (never the owner's names). Record NAMES differ from deck
+// names on purpose: the name is an internal key, and a screen showing it is a mode leaking back into the UI.
+const DECKS = ['Tide Pools', 'Star Charts', 'Unused Deck']
+const rec = (id, name, ankiDeck) => ({ id, name, type: 'general', description: `Learn ${name}`, ankiDeck, fields: {}, studyRules: { questionsPerCard: 1, cardsAtOnce: 3 } })
+const RECORDS = [rec(101, 'Kelpwise Record', 'Tide Pools'), rec(102, 'Orbitwise Record', 'Star Charts'), rec(103, 'Driftwise Record', '')]
+const RECORD_NAMES = RECORDS.map((r) => r.name)
+const SCREENS = ['study', 'discover', 'deck', 'chat', 'picture', 'stats']
+const TAB_LABEL = { study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
+// An obviously fake key, assembled here so no key-shaped literal sits in the file; never sent (AI hosts are blocked).
+const FAKE_KEY = ['sk', 'ant', 'invented', 'test', 'key'].join('-') + '0'.repeat(24)
+
+function makeFolder() {
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'one-deck-data-'))
+  const put = (rel, v) => { const f = path.join(data, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v, null, 2)) }
+  put('config.json', { onboarded: true, provider: 'anthropic', appLanguage: 'en', appTheme: 'light', activeTab: 'study' })
+  for (const r of RECORDS) put(`modes/${r.name}/config.json`, r)
+  put('modes/_meta.json', { activeModeId: 101 })
+  put('modes/.deck-records.json', { done: true, at: new Date().toISOString(), report: [] }) // the one-time move already ran
+  const env = fs.mkdtempSync(path.join(os.tmpdir(), 'one-deck-env-'))
+  fs.writeFileSync(path.join(env, '.env'), `VITE_ANTHROPIC_API_KEY=${FAKE_KEY}\n`)
+  return { data, env }
+}
+
+async function startServer({ data, env }) {
+  const p = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(PORT), '--strictPort'],
+    { cwd: APP, env: { ...process.env, EBIKI_DATA_DIR: data, EBIKI_ENV_DIR: env, EBIKI_BUILT: '0', BROWSER: 'none' }, stdio: 'ignore', detached: true })
+  p.on('error', () => {})
+  if (!(await waitFor(async () => { try { return (await fetch(`http://localhost:${PORT}/`)).ok } catch { return false } }, 60000))) throw new Error('server did not start')
+  return p
+}
+
+async function openPage(browser, viewport) {
+  const ctx = await browser.newContext({ viewport })
+  await ctx.addInitScript(() => { try { window.speechSynthesis.speak = () => {} } catch {} })
+  const page = await ctx.newPage(); const errors = []
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
+  await page.route(/api\.(anthropic|openai)\.com|generativelanguage|api\.x\.ai/, (r) => r.abort())
+  await page.route('**/api/anki', async (route) => {
+    let b = {}; try { b = JSON.parse(route.request().postData() || '{}') } catch {}
+    const one = (x) => x.action === 'version' ? 6 : x.action === 'deckNames' ? DECKS : x.action === 'deckNamesAndIds' ? Object.fromEntries(DECKS.map((d, i) => [d, i + 1]))
+      : x.action === 'multi' ? (x.params?.actions || []).map((a) => ({ result: one(a), error: null }))
+        : /^(find|cards|notes|getDeck|getReviews)/.test(x.action) ? (/Stats$/.test(x.action) ? {} : []) : null
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ result: one(b), error: null }) })
+  })
+  await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector('[data-header-deck]', { timeout: 30000 })
+  await sleep(1500)
+  return { page, ctx, errors }
+}
+
+const headerDeck = (page) => page.$eval('[data-header-deck] button[aria-haspopup]', (b) => b.textContent.trim()).catch(() => null)
+async function pickHeaderDeck(page, deck) {
+  await page.click('[data-header-deck] button[aria-haspopup]')
+  await page.waitForSelector('[role="listbox"] [role="option"]', { timeout: 5000 })
+  for (const o of await page.$$('[role="listbox"] [role="option"]')) if ((await o.textContent()).includes(deck)) { await o.click(); break }
+  await waitFor(async () => (await headerDeck(page))?.includes(deck), 8000)
+  await sleep(600)
+}
+async function goTab(page, id) {
+  await page.click(`nav [aria-label="${TAB_LABEL[id]}"]`, { timeout: 5000 }).catch(() => {})
+  await sleep(900)
+}
+
+const results = []
+const check = (ok, what) => { results.push({ ok: !!ok, what }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}`) }
+
+async function screenCheck(page, label, expected) {
+  for (const id of SCREENS) {
+    await goTab(page, id)
+    const shown = await page.$$eval('[data-screen-deck]', (els) => els.filter((e) => e.offsetParent !== null).map((e) => e.textContent.trim()))
+    // A deck picker of its own = a <select> listing a deck, or a dropdown button in the screen showing a deck or
+    // labelled as a deck choice. Allowed only when marked as an explicit OTHER-deck target (Copy to / Move to).
+    const own = await page.evaluate((decks) => {
+      const main = document.querySelector('main') || document.body
+      const isDeck = (s) => decks.some((d) => String(s || '').includes(d))
+      const sel = [...main.querySelectorAll('select')].filter((s) => !s.closest('[data-deck-target]') && [...s.options].some((o) => isDeck(o.textContent)))
+      const dd = [...main.querySelectorAll('button[aria-haspopup="listbox"]')].filter((b) => !b.closest('[data-header-deck],[data-deck-target]')
+        && (isDeck(b.textContent) || /deck/i.test(b.getAttribute('aria-label') || '')))
+      return [...sel, ...dd].map((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40))
+    }, DECKS)
+    const bad = shown.filter((s) => !s.includes(expected))
+    check(!bad.length, `${label} ${id}: every deck shown is "${expected}"${bad.length ? ` (saw ${JSON.stringify(bad)})` : ''}`)
+    check(!own.length, `${label} ${id}: no deck picker of its own${own.length ? ` (saw ${JSON.stringify(own)})` : ''}`)
+    const leaked = await page.evaluate((names) => names.filter((n) => document.body.innerText.toLowerCase().includes(n.toLowerCase())), RECORD_NAMES)
+    check(!leaked.length, `${label} ${id}: no internal record name on screen${leaked.length ? ` (saw ${leaked.join(', ')})` : ''}`)
+    await page.screenshot({ path: path.join(OUT, `${label}-${id}.png`) })
+  }
+}
+
+// A server on a separate data folder mirrors it into the APP folder's .local-sync/ (and .local-offline/): park what is
+// there now and put it back at the end, so a run never leaves invented data behind.
+const PARKED = ['.local-sync', '.local-offline'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-one-deck`) }))
+for (const p of PARKED) if (fs.existsSync(p.from)) fs.renameSync(p.from, p.to)
+process.on('exit', () => { for (const p of PARKED) { fs.rmSync(p.from, { recursive: true, force: true }); if (fs.existsSync(p.to)) fs.renameSync(p.to, p.from) } })
+const folder = makeFolder()
+const server = await startServer(folder)
+const browser = await chromium.launch({ args: ['--mute-audio'] })
+try {
+  for (const [vp, viewport] of [['desktop', { width: 1400, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+    const { page, ctx, errors } = await openPage(browser, viewport)
+    await pickHeaderDeck(page, 'Tide Pools')
+    await screenCheck(page, `${vp}-start`, 'Tide Pools')
+    await pickHeaderDeck(page, 'Star Charts')
+    check((await headerDeck(page))?.includes('Star Charts'), `${vp}: header switched to Star Charts`)
+    await screenCheck(page, `${vp}-switched`, 'Star Charts')
+
+    if (vp === 'desktop') { // a second window on the same folder follows the switch
+      const two = await openPage(browser, viewport)
+      check((await headerDeck(two.page))?.includes('Star Charts'), 'second window opens on the switched deck')
+      await pickHeaderDeck(page, 'Tide Pools')
+      check(await waitFor(async () => (await headerDeck(two.page))?.includes('Tide Pools'), 5000), 'second window follows a switch in the first')
+      await two.ctx.close()
+    }
+
+    await pickHeaderDeck(page, 'Driftwise Record') // a record with no deck: "Choose a deck" opens the header picker
+    for (const id of ['discover']) {
+      await goTab(page, id)
+      const btn = await page.$('main [data-choose-deck]')
+      check(btn, `${vp} ${id}: no deck shows "Choose a deck"`)
+      if (btn) {
+        await btn.click()
+        check(await page.$('[data-header-deck] button[aria-expanded="true"]'), `${vp} ${id}: "Choose a deck" opens the header picker`)
+        await page.keyboard.press('Escape')
+      }
+      await page.screenshot({ path: path.join(OUT, `${vp}-nodeck-${id}.png`) })
+    }
+    check(!errors.length, `${vp}: no page errors${errors.length ? ` (${errors.join(' | ')})` : ''}`)
+    await ctx.close()
+  }
+} finally {
+  await browser.close()
+  try { process.kill(-server.pid, 'SIGTERM') } catch { /* gone */ }
+  await sleep(800)
+  for (const d of [folder.data, folder.env]) fs.rmSync(d, { recursive: true, force: true })
+}
+const failed = results.filter((r) => !r.ok).length
+console.log(`\n${results.length - failed} passed, ${failed} failed. Screens: ${OUT}`)
+process.exit(failed ? 1 : 0)

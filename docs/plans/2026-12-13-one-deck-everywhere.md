@@ -37,7 +37,9 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
 "not found in Anki" with Link to a deck); a search field and bottom sheet in the picker [P]; a global shortcut [K].
 
 ## Tasks
-- [ ] T1 Discover: no own deck (sweep #1, #2)
+- [x] T1 Discover: no own deck (sweep #1, #2). Reads, profiles and saves to the selected deck only (a save checks the
+  deck live, never a deck changed meanwhile); no deck = "Choose a deck" (opens the header picker), Start and
+  Re-analyze off, no AI call. Checked by `dev/one-deck/check.mjs` (T9's check, built first: desktop + phone).
 - [ ] T2 Deck browser follows the selected deck; its select is the selection (#3 to #6)
 - [ ] T3 Study start screen: no picker, no `decks[0]` (#7, #8)
 - [ ] T4 `subject.deck`, learner context, Picture: selected deck only; no-deck states (#9, #10, #14)

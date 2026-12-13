@@ -4,6 +4,7 @@
 // lives in App.jsx; this is presentational.
 import { sortTagsUsageFirst, usageTagStyle, usageTagTip } from '../tags/usage'
 import { levelBadge, resolveKind, shownSources } from '../discover/panel'
+import { ChooseDeckButton } from './DeckSwitch'
 
 const C = {
   blue: 'var(--c-brand)', info: 'var(--c-info)', purple: 'var(--c-purple)', green: 'var(--c-success)', orange: 'var(--c-warning)',
@@ -47,11 +48,11 @@ export default function DiscoverPanel(props) {
   const {
     t = (k) => k,
     profile, profileLoading, suggestion, suggestionLoading, status, sources, error,
-    webVerify, setWebVerify, card, cardLoading, cardSaving, ledger, deck, saveDeck, apiKey,
+    webVerify, setWebVerify, card, cardLoading, cardSaving, ledger, deck, apiKey,
     ankiConnected, onReanalyze, onMakeCard, onSaveCard, onCancelCard, onKnow, onSkip,
     onNext, setCard,
     started, config, setConfig, onStart, onAdjust, isLanguage, modeName, modeDescription,
-    decks = [], onDeckChange, customKinds = null,
+    customKinds = null,
     legendsLevel = null, useLegendsLevel = false, onUseLegendsLevel,
   } = props
 
@@ -100,21 +101,14 @@ export default function DiscoverPanel(props) {
             <LevelBadge profile={profile} t={t} />
             <span style={{ fontSize: 11, color: C.dim, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               {t('deck')}:
-              {onDeckChange && decks.length > 0 ? (
-                <select value={deck || ''} onChange={(e) => onDeckChange(e.target.value)} aria-label={t('deck')}
-                  style={{ background: 'var(--c-surface)', color: C.text, border: '1px solid var(--c-border)', borderRadius: 10, padding: '3px 6px', fontSize: 11, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer', maxWidth: 200 }}>
-                  {!deck && <option value="">·</option>}
-                  {deck && !decks.includes(deck) && <option value={deck}>{deck}</option>}
-                  {decks.map((d) => <option key={d} value={d}>{d}</option>)}
-                </select>
-              ) : (
-                <strong style={{ color: C.text }}>{deck || '·'}</strong>
-              )}
+              {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
+              {deck ? <strong data-screen-deck="" style={{ color: C.text, overflowWrap: 'anywhere' }}>{deck}</strong>
+                : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ fontSize: 11, padding: '3px 8px' }} />}
             </span>
             <span style={{ fontSize: 11, color: C.dim }}>{cardedCount} {t('d_made')} · {knownCount} {t('d_known')}</span>
           </div>
-          <button type="button" onClick={onReanalyze} disabled={profileLoading}
-            style={{ background: tint(C.dim, 12), color: C.dim, border: `1px solid ${tint(C.dim, 25)}`, borderRadius: 10, padding: '5px 10px', fontSize: 11, fontFamily: 'inherit', ...dim(profileLoading) }}>
+          <button type="button" onClick={onReanalyze} disabled={profileLoading || !deck}
+            style={{ background: tint(C.dim, 12), color: C.dim, border: `1px solid ${tint(C.dim, 25)}`, borderRadius: 10, padding: '5px 10px', fontSize: 11, fontFamily: 'inherit', ...dim(profileLoading || !deck) }}>
             {profileLoading ? t('d_analyzing') : t('d_reanalyze')}
           </button>
         </div>
@@ -161,10 +155,18 @@ export default function DiscoverPanel(props) {
           </label>
           </fieldset>
 
+          {/* No deck: nothing found here could be saved, so Discover asks for a deck first. */}
+          {!deck ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 13, color: C.dim }}>{t('d_needDeck')}</span>
+              <ChooseDeckButton label={t('deck_chooseTarget')} />
+            </div>
+          ) : (
           <button onClick={onStart} disabled={profileLoading} className="duo-cta btn-press"
             style={{ fontSize: 13, padding: '10px 22px', opacity: profileLoading ? 0.5 : 1 }}>
             {profileLoading ? t('d_analyzingLevel') : t('d_startDiscovering')}
           </button>
+          )}
         </div>
       )}
 
@@ -254,9 +256,9 @@ export default function DiscoverPanel(props) {
                   </div>
                 )}
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                  <button onClick={onSaveCard} disabled={cardSaving || ankiConnected === false || !String(card.front || '').trim()}
-                    style={{ background: tint(C.green, 15), color: C.green, border: `1px solid ${tint(C.green, 30)}`, borderRadius: 10, padding: '6px 14px', fontSize: 12, fontWeight: 600, fontFamily: 'inherit', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', ...dim(cardSaving || ankiConnected === false || !String(card.front || '').trim()) }}>
-                    {cardSaving ? t('d_saving') : `${t('d_saveTo')} ${saveDeck || deck || 'Anki'}`}
+                  <button onClick={onSaveCard} disabled={!deck || cardSaving || ankiConnected === false || !String(card.front || '').trim()}
+                    style={{ background: tint(C.green, 15), color: C.green, border: `1px solid ${tint(C.green, 30)}`, borderRadius: 10, padding: '6px 14px', fontSize: 12, fontWeight: 600, fontFamily: 'inherit', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', ...dim(!deck || cardSaving || ankiConnected === false || !String(card.front || '').trim()) }}>
+                    {cardSaving ? t('d_saving') : `${t('d_saveTo')} ${deck}`}
                   </button>
                   <button onClick={onCancelCard} disabled={cardSaving}
                     style={{ background: 'transparent', color: C.dim, border: FIELD_BORDER, borderRadius: 10, padding: '6px 12px', fontSize: 12, fontFamily: 'inherit', ...dim(cardSaving) }}>{t('cancel')}</button>
