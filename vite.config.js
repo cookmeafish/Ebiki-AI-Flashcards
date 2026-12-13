@@ -1376,19 +1376,23 @@ function writeModeFolders(modesDir, modes, activeModeId, deletedIds, changedIds,
   const deckTaken = []
   const onDiskRecords = [...scan].filter(([, r]) => r.state === 'ok' && r.cfg && typeof r.cfg === 'object').map(([, r]) => r.cfg)
   const deletingIds = new Set((Array.isArray(deletedIds) ? deletedIds : []).map(idKey))
-  const takesHeldDeck = (mode) => {
+  const takesHeldDeck = (mode, target) => {
     const p = patchFor(mode.id)
     const set = p ? p.set.find((e) => e.path.length === 1 && e.path[0] === 'ankiDeck') : null
     const deck = set ? set.value : mode.ankiDeck
     if (typeof deck !== 'string' || !deck) return null
-    const mine = onDiskRecords.find((c) => idKey(c.id) === idKey(mode.id))
+    // Its own copy on disk: by id, or (the load's id repair) the id-less config in the folder it saves to.
+    const inFolder = scan.get(target)
+    const idless = inFolder && inFolder.state === 'ok' && inFolder.cfg && typeof inFolder.cfg === 'object'
+      && (inFolder.cfg.id === undefined || inFolder.cfg.id === null || inFolder.cfg.id === '') ? inFolder.cfg : null
+    const mine = onDiskRecords.find((c) => idKey(c.id) === idKey(mode.id)) || idless
     if (mine && String(mine.ankiDeck || '').toLowerCase() === deck.toLowerCase()) return null
     const holder = recordForDeck(onDiskRecords.filter((c) => idKey(c.id) !== idKey(mode.id) && !deletingIds.has(idKey(c.id))), deck)
     return holder ? { id: mode.id, name: mode.name, deck, heldBy: holder.id } : null
   }
   modes.forEach((mode, i) => {
     if (changed && !changed.has(idKey(mode.id))) { untouched.add(idKey(mode.id)); return }
-    const taken = takesHeldDeck(mode)
+    const taken = takesHeldDeck(mode, targets[i])
     if (taken) { console.log('[Modes] not writing', JSON.stringify(mode.name), '(its deck has a record already)'); deckTaken.push(taken); skipped.add(idKey(mode.id)); return }
     const dir = path.join(modesDir, targets[i])
     const ownState = fs.existsSync(dir) ? cfgState(targets[i]) : { state: 'missing', cfg: null }

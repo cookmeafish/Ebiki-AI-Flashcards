@@ -1,0 +1,42 @@
+// The standing rule (2026-12-13): every change to how data is stored ships a safe, tested conversion, listed in
+// DATA_CONVERSIONS with its backup, undo, fixture check and plan. See dataConversions.js.
+import { describe, it, expect } from 'vitest'
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { DATA_CONVERSIONS } from './dataConversions.js'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+const walk = (dir, out = []) => {
+  for (const n of fs.readdirSync(path.join(ROOT, dir))) {
+    const rel = path.join(dir, n)
+    if (fs.statSync(path.join(ROOT, rel)).isDirectory()) walk(rel, out)
+    else if (/\.(m?js|jsx)$/.test(n) && !/\.test\./.test(n)) out.push(rel.split(path.sep).join('/'))
+  }
+  return out
+}
+const SOURCES = [...walk('src'), ...walk('scripts'), 'vite.config.js']
+const listed = new Set(DATA_CONVERSIONS.flatMap((c) => [...c.files, c.undo.command]))
+
+describe('every one-time data conversion is listed and ships what the rule asks', () => {
+  it('each listed conversion names every part, and every part exists', () => {
+    for (const c of DATA_CONVERSIONS) {
+      for (const k of ['id', 'since', 'what', 'marker', 'fixtureCheck', 'plan']) expect(c[k], `${c.id}.${k}`).toBeTruthy()
+      expect(c.tests.length, `${c.id} has tests`).toBeGreaterThan(0)
+      for (const f of [...c.files, ...c.tests, c.undo.settings, c.undo.command, c.fixtureCheck, c.plan]) {
+        expect(fs.existsSync(path.join(ROOT, f)), `${c.id}: ${f} exists`).toBe(true)
+      }
+      expect(fs.readFileSync(path.join(ROOT, c.fixtureCheck), 'utf8'), `${c.id}: the fixture check runs the real app`).toMatch(/EBIKI_DATA_DIR/)
+    }
+  })
+
+  it('a migration file nobody listed fails (a new conversion must be registered with its backup, undo and check)', () => {
+    const unlisted = SOURCES.filter((f) => /migrat/i.test(path.basename(f)) && !listed.has(f))
+    expect(unlisted).toEqual([])
+  })
+
+  it('a *_MARKER constant in a file nobody listed fails', () => {
+    const unlisted = SOURCES.filter((f) => f !== 'vite.config.js' && /export const [A-Z_]*MARKER\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')) && !listed.has(f))
+    expect(unlisted).toEqual([])
+  })
+})

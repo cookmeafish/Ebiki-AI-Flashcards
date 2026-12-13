@@ -48,6 +48,22 @@ describe('one record per deck', () => {
     expect(cfg('B').description).toBe('new')
   })
 
+  it('a record found on disk with NO id gets its id saved (the load repair), even on a deck another record shares', () => {
+    put('Comets', { id: 21, name: 'Comets', ankiDeck: 'Stars' })
+    put('Noid', { name: 'Noid', ankiDeck: 'Stars' })
+    const out = writeModeFolders(MODES, [{ id: 21, name: 'Comets', ankiDeck: 'Stars' }, { id: 22, name: 'Noid', ankiDeck: 'Stars' }], 21, [], [22], [], {})
+    expect(out.deckTaken).toEqual([])
+    expect(cfg('Noid').id).toBe(22)
+    expect(cfg('Noid').ankiDeck).toBe('Stars')
+  })
+
+  it('a NEW record named like an id-less folder still may not take a held deck it did not have', () => {
+    put('Comets', { id: 21, name: 'Comets', ankiDeck: 'Stars' })
+    put('Noid', { name: 'Noid', ankiDeck: 'Planets' })
+    const out = writeModeFolders(MODES, [{ id: 21, name: 'Comets', ankiDeck: 'Stars' }, { id: 22, name: 'Noid', ankiDeck: 'Stars' }], 21, [], [22], [], {})
+    expect(out.deckTaken.map((x) => x.id)).toEqual([22])
+  })
+
   it('a deck freed in the same save (its record deleted) can be taken', () => {
     put('Old', { id: 1, name: 'Old', ankiDeck: 'Birds' })
     const out = writeModeFolders(MODES, [{ id: 2, name: 'New', ankiDeck: 'Birds' }], 2, [1], [2], [], {})

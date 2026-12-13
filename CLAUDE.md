@@ -289,6 +289,19 @@ onboarding.
   /api guard and Vite's `allowedHosts`; the Origin rule is unchanged. Never proxy by rewriting Host/Origin to localhost
   (that erases the cross-site guard). Tests: `hostGuard.test.js`, `api-guard.test.js`.
 
+### EVERY STORAGE CHANGE SHIPS A SAFE, TESTED CONVERSION (owner, 2026-12-13)
+People who already have Ebiki must never end up with corrupted or bugged data. A change to how data is stored (a new
+shape, a move, a merge of records) ships a one-time conversion listed in `src/server/dataConversions.js`
+(`dataConversions.test.js` fails an unlisted migration file or `*_MARKER`). It must: run once (marker; a second run
+changes nothing); BACK UP first, checked file for file, and reuse that same backup after a crash (a journal names it);
+take a lock (two computers on one share); never remove what it could not read (unreadable = keep, `unsure`); skip an
+offline or read-only folder and retry at the next start; say so in a notice when it cannot finish (never silent);
+offer Undo in Settings > Data & updates AND a command; plan convergently (planning again over a half-applied save
+finishes the same move; test every subset). Proven on INVENTED folders of every older release plus broken ones
+(corrupt, no id, string or duplicate ids, BOM, missing deck, unreadable chat, read-only) through the REAL app:
+`dev/data-fixtures/deck-move-check.mjs` is the model (own port, `EBIKI_DATA_DIR`, parks the app folder's
+`.local-sync/` and removes the backups it made). Model: the deck move (`deckMigrationRoute.js`, `deckRestore.js`).
+
 ### NEVER WRITE BACK WHAT YOU FAILED TO READ (the clobber family)
 An autosave posting WHOLE state must not run on a failed read; a handler treating "absent" as "delete" must refuse
 an empty payload.
