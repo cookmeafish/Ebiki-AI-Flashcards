@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { planDeckMigration, MIGRATION_MARK } from './deckMigration.js'
 
 const R = (id, name, ankiDeck) => ({ id, name, ankiDeck, type: 'language' })
+const nd = (p) => p.newDecks.map(({ from, ...x }) => x) // eslint-disable-line no-unused-vars
 // Invented shape: 3 records share one deck, others own theirs, one has none.
 const recs = [
   R(1, 'Generic Words', 'Vocab'),
@@ -25,12 +26,12 @@ test('a shared deck keeps the record with the most use; used others get their ow
   const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
   assert.equal(p.done, false)
   assert.deepEqual(p.remove, [1])
-  assert.deepEqual(p.newDecks, [{ recordId: 9, deck: 'Wrong Link' }])
+  assert.deepEqual(nd(p), [{ recordId: 9, deck: 'Wrong Link' }])
 })
 
 test('use = chats + knowledge files + a map; a level alone is not use; ties keep the smallest id', () => {
   const two = [R(20, 'B', 'D'), R(10, 'A', 'D')]
-  const p = planDeckMigration(two, { meta: {}, usage: {}, ankiDecks: ['D'] })
+  const p = planDeckMigration(two, { meta: {}, usage: { 10: {}, 20: {} }, ankiDecks: ['D'] })
   assert.deepEqual(p.remove, [20])
   assert.deepEqual(p.newDecks, [])
 })
@@ -39,7 +40,7 @@ test('a new deck name never clashes with an Anki deck or another new deck (case-
   const list = [R(1, 'Keep', 'D'), R(2, 'chess', 'D'), R(3, 'Chess', 'D')]
   const u = { 1: { chats: 9 }, 2: { chats: 1 }, 3: { chats: 1 } }
   const p = planDeckMigration(list, { meta: {}, usage: u, ankiDecks: ['D', 'Chess'] })
-  assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'chess 2' }, { recordId: 3, deck: 'Chess 3' }])
+  assert.deepEqual(nd(p), [{ recordId: 2, deck: 'chess 2' }, { recordId: 3, deck: 'Chess 3' }])
 })
 
 test('records with no deck and records that own their deck are untouched', () => {
@@ -75,7 +76,7 @@ test('a new deck name never takes a deck another record points at, even one Anki
   const r = [R(1, 'Kept', 'Shared'), R(2, 'Gone Deck', 'Shared'), R(3, 'Other', 'Gone Deck')]
   const u = { 1: { chats: 3 }, 2: { chats: 1 }, 3: { chats: 1 } }
   const p = planDeckMigration(r, { meta: {}, usage: u, ankiDecks: ['Shared'] })
-  assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'Gone Deck 2' }])
+  assert.deepEqual(nd(p), [{ recordId: 2, deck: 'Gone Deck 2' }])
 })
 
 test('a removed record hands its stores to the record keeping the deck', () => {
@@ -141,4 +142,39 @@ test('a record with any use is never removed, whatever the order of the save', (
     const u = mixedUse[id] || {}
     assert.ok(!(u.chats || u.knowledge || u.map || u.parked), `removed ${id}`)
   }
+})
+
+// Review fixes (2026-12-13): a record is removed only when it is provably an unused, identical copy.
+const S = (id, name, deck, extra = {}) => ({ id, name, ankiDeck: deck, type: 'general', description: 'Rocks', studyRules: { questionsPerCard: 1 }, ...extra })
+test('a record holding per-record progress (raid, practice, gym files) is never removed', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo')], { usage: { 1: { chats: 1 }, 2: { stores: 2 } }, ankiDecks: ['Geo'] })
+  assert.deepEqual(p.remove, [])
+  assert.ok(p.report[0].includes('Pebbles')) // the record with progress keeps the deck
+  assert.deepEqual(p.newDecks.map((n) => n.recordId), [1])
+  const q = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo')], { usage: { 1: { chats: 5 }, 2: { stores: 1 } }, ankiDecks: ['Geo'] })
+  assert.deepEqual(q.remove, []) // only raid/gym files, beside a busier keeper: still kept
+  assert.deepEqual(q.newDecks.map((n) => n.recordId), [2])
+})
+test('a record with no usage reading (its id unknown to the server) is never removed', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo')], { usage: { 1: { chats: 1 } }, ankiDecks: ['Geo'] })
+  assert.deepEqual(p.remove, [])
+})
+test('the ACTIVE record keeps the deck, even with less use', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo')], { usage: { 1: { chats: 3 }, 2: {} }, ankiDecks: ['Geo'], activeId: 2 })
+  assert.ok(p.report[0].includes('Pebbles'))
+  assert.deepEqual(p.newDecks.map((n) => n.recordId), [1])
+  assert.deepEqual(p.remove, [])
+})
+test('an unused record whose teaching settings differ from the keeper is kept (own deck), never removed', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo', { description: 'Minerals in depth' })], { usage: { 1: { chats: 1 }, 2: {} }, ankiDecks: ['Geo'] })
+  assert.deepEqual(p.remove, [])
+  assert.deepEqual(p.newDecks.map((n) => n.recordId), [2])
+})
+test('an unused record with the same teaching settings as the keeper is removed (AI-made extras do not count)', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'Geo', { chatSuggestions: ['x'] })], { usage: { 1: { chats: 1 }, 2: {} }, ankiDecks: ['Geo'] })
+  assert.deepEqual(p.remove, [2])
+})
+test('a new deck records which deck its cards stay in', () => {
+  const p = planDeckMigration([S(1, 'Stones', 'Geo'), S(2, 'Pebbles', 'geo')], { usage: { 1: { chats: 1 }, 2: { chats: 1 } }, ankiDecks: ['Geo'] })
+  assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'Pebbles', from: 'geo' }])
 })

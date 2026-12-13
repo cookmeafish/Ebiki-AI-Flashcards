@@ -21,6 +21,17 @@ const gearBtn = {
   borderRadius: `0 ${RADIUS.md - 1}px ${RADIUS.md - 1}px 0`, color: C.inkDim, cursor: 'pointer', flex: 'none',
 }
 
+// The ONE way any screen asks for a deck (2026-12-13, no second pickers): open THIS picker, focus in it. Returns false
+// when the header has no picker to open (no decks known yet).
+export function openHeaderDeckPicker() {
+  const pick = typeof document !== 'undefined' ? document.querySelector('[data-header-deck] button[aria-haspopup]:not([disabled])') : null
+  if (!pick) return false
+  pick.scrollIntoView?.({ block: 'nearest' })
+  pick.focus()
+  pick.click()
+  return true
+}
+
 // offline (Anki not connected): the picker still switches between known decks' settings, and says Anki is down (a
 // dimmed name, an amber dot, the tooltip) so a closed Anki is visible from the header.
 export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
@@ -28,7 +39,7 @@ export default function DeckSwitch({ value, options, onChange, ariaLabel, tip, o
   const opts = compact ? options.map(({ icon, ...o }) => o) : options // eslint-disable-line no-unused-vars
   const groupTip = offline && options.length ? `${offlineLabel}. ${tip}` : tip
   return (
-    <div role="group" aria-label={groupTip} className="tip tip-b" data-tip={groupTip} style={shell(compact)}>
+    <div role="group" aria-label={groupTip} className="tip tip-b" data-tip={groupTip} data-header-deck="" style={shell(compact)}>
       {options.length ? (<>
         <Dropdown filterable value={value} getZoom={getZoom} onChange={onChange} options={opts} ariaLabel={offline ? `${ariaLabel} (${offlineLabel})` : ariaLabel} wrapStyle={wrap} style={{ ...deckSeg(compact), ...(offline ? { color: C.inkDim } : {}) }} />
         {offline && <span aria-hidden="true" style={{ alignSelf: 'center', width: 8, height: 8, borderRadius: '50%', background: C.warning, margin: '0 8px 0 2px', flex: 'none' }} />}

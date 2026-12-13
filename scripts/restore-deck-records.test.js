@@ -102,7 +102,8 @@ describe('restore-deck-records: migrate, restore, re-open', () => {
     const older = 'local-data-backup-deck-records-2000-01-01T00-00-00-000Z'
     fs.mkdirSync(path.join(APP, older, 'modes'), { recursive: true })
     // the move's marker names its backup: that one is used, whatever else lies around
-    expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, dryRun: true }).backup).toBe(path.join(APP, listBackups(APP)[1]))
+    const named = listBackups(APP, DATA).find((n) => n !== older)
+    expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, dryRun: true }).backup).toBe(path.join(DATA, named))
     // no marker naming one (an older move, a hand-copied folder): several = refuse
     fs.rmSync(path.join(DATA, 'modes', MARKER))
     const unnamed = tree(DATA)
@@ -110,9 +111,10 @@ describe('restore-deck-records: migrate, restore, re-open', () => {
     expect(r.ok).toBe(false)
     expect(r.backups[0]).toBe(older)
     expect(tree(DATA)).toEqual(unnamed)
-    expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, backup: listBackups(APP)[1] }).ok).toBe(true)
+    expect(restoreDeckRecords({ appRoot: APP, dataDir: DATA, backup: named }).ok).toBe(true)
     const empty = fs.mkdtempSync(path.join(ROOT, 'none-'))
-    expect(restoreDeckRecords({ appRoot: empty, dataDir: DATA }).ok).toBe(false)
+    const emptyData = fs.mkdtempSync(path.join(ROOT, 'nodata-'))
+    expect(restoreDeckRecords({ appRoot: empty, dataDir: emptyData }).ok).toBe(false)
   })
 
   it('a folder that cannot be moved aside (held open) cancels the restore and puts back what moved', async () => {
@@ -122,6 +124,16 @@ describe('restore-deck-records: migrate, restore, re-open', () => {
     const r = restoreDeckRecords({ appRoot: APP, dataDir: DATA, all: true, rename })
     expect(r.ok).toBe(false)
     expect(r.error).toMatch(/EBUSY/)
+    expect(tree(DATA)).toEqual(now)
+  })
+
+  it('a restore that fails while putting the copy in place changes nothing (parked folders come back, no half folder)', async () => {
+    await migrate()
+    const now = tree(DATA)
+    const rename = (a, b) => { if (path.basename(a).startsWith('chats.restoring-')) { const e = new Error('full'); e.code = 'ENOSPC'; throw e } fs.renameSync(a, b) }
+    const r = restoreDeckRecords({ appRoot: APP, dataDir: DATA, all: true, rename })
+    expect(r.ok).toBe(false)
+    expect(r.error).toMatch(/ENOSPC/)
     expect(tree(DATA)).toEqual(now)
   })
 

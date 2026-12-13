@@ -5189,7 +5189,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       if (deckTaken.length) setAiErrorNotice(tLiveRef.current('deck_takenElsewhere', { deck: deckTaken[0]?.deck || '' }))
       // `saveOk` rides on the list (callers still read it as the conflicts): onboarding must not finish on a
       // first mode that never reached the disk.
-      return Object.assign(conflicts, { saveOk: !!(res && res.ok) && !deckTaken.length, written: !!(res && res.ok), deckTaken })
+      return Object.assign(conflicts, { saveOk: !!(res && res.ok) && !deckTaken.length, written: !!(res && res.ok), deckTaken, removeFailed: Array.isArray(d?.removeFailed) ? d.removeFailed : [] })
     }).catch(() => { setAiErrorNotice(tLiveRef.current('mode_saveFailed')); return Object.assign([], { saveOk: false }) }) // no server (network error): said, like a refused save
     return modesSaveRef.current
   }
@@ -5340,20 +5340,23 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
   const migrateModeStores = async (oldName, newName) => {
     const siblings = modesRef.current.map((m) => m.name)
     const has = (r) => r.value !== null && r.value !== undefined
+    // Returns false when a store could not be read or written (the deck move stops then; renames ignore it).
+    let allOk = true
     for (const kind of ['hooks', 'grammar', 'profile', 'ledger']) {
       try {
         const from = await readBlobChecked(kind, oldName, { siblings })
-        if (!from.ok || !has(from)) continue
+        if (!from.ok) { allOk = false; continue }
+        if (!has(from)) continue
         const to = await readBlobChecked(kind, newName, { siblings })
-        if (!to.ok) continue
+        if (!to.ok) { allOk = false; continue }
         // Data already under the new name (renaming BACK to an earlier name, whose old blobs stay behind;
         // or something written in the gap since the rename) is MERGED, never left to win: skipping made the
         // week-old copy the live one and the next write replaced everything added since.
         const value = has(to) ? mergeModeStore(kind, to.value, from.value) : from.value
         if (value === undefined) continue
-        await writeBlob(kind, newName, value)
+        if ((await writeBlob(kind, newName, value)) === false) { allOk = false; continue }
         console.log(`[Modes] carried the ${kind} store over to the renamed mode "${newName}"`)
-      } catch (e) { console.warn(`[Modes] could not carry the ${kind} store over to "${newName}":`, e.message) }
+      } catch (e) { allOk = false; console.warn(`[Modes] could not carry the ${kind} store over to "${newName}":`, e.message) }
     }
     try {
       const cache = readDiscoverCache(oldName)
@@ -5366,6 +5369,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         writeDiscoverCache(newName, { ...there, ...(ledger ? { ledger } : {}), ...(profile ? { profile } : {}) })
       }
     } catch { /* instant-paint cache only */ }
+    return allOk
   }
 
   // ─── Deck Browser ──────────────────────────────────────────────────────
@@ -13448,11 +13452,11 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     if (done) return
     const records = modesRef.current.filter((m) => m !== defaultMode)
     if (!records.length) return
-    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks, unsure: !!unsure })
+    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks, unsure: !!unsure, activeId: activeModeIdRef.current })
     if (plan.blocked || plan.done) return
     const nameOf = (id) => records.find((m) => String(m.id) === String(id))
     const lines = [
-      ...plan.newDecks.map((n) => tLiveRef.current('deckmig_ownDeck', { name: nameOf(n.recordId)?.name || '', deck: n.deck })),
+      ...plan.newDecks.map((n) => tLiveRef.current('deckmig_ownDeck', { name: nameOf(n.recordId)?.name || '', deck: n.deck, from: n.from || nameOf(n.recordId)?.ankiDeck || '' })),
       ...plan.remove.map((id) => tLiveRef.current('deckmig_removed', { name: nameOf(id)?.name || '', deck: nameOf(id)?.ankiDeck || '' })),
     ]
     if (plan.remove.length || plan.newDecks.length) {
@@ -13471,6 +13475,13 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const activeGone = removed.has(String(activeModeIdRef.current))
       const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
       const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
+      // Name-keyed stores (memory hooks, grammar notes, Discover history) merge into the keeper BEFORE the record goes:
+      // a crash after the save left them orphaned for good (the next run no longer sees the removed record). A merge
+      // is a union, so doing it again after a crash is harmless. A merge that fails stops the move (nothing removed).
+      for (const m of plan.merges || []) {
+        const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
+        if (from && to && (await migrateModeStores(from, to)) === false) { await release(); deckMigrationFailed(backupDir); return }
+      }
       const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
       // A refused deck takeover (another computer gave that deck settings meanwhile) skips only that record: the rest
       // of the save is written (removals included), so its decks and store merges still run; no marker, so the next
@@ -13478,11 +13489,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const refused = new Set((saved?.deckTaken || []).map((x) => String(x?.id)))
       // written = the server answered OK (a 503 from an unreadable folder may have skipped removals: stop there).
       if (!saved || (saved.saveOk === false && !(refused.size && saved.written))) { await release(); deckMigrationFailed(backupDir); return }
+      // A folder that could not be removed (in use on Windows) is still on disk: not done, said, tried again next start.
+      if (saved.removeFailed?.length) { await release(); deckMigrationFailed(backupDir); return }
       for (const n of plan.newDecks) if (!refused.has(String(n.recordId))) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
-      for (const m of plan.merges || []) {
-        const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
-        if (from && to) await migrateModeStores(from, to)
-      }
       // The keeper may be the active record, whose hooks and grammar notes are already in memory: read them again, or
       // the next save would replace the merged copy.
       if ((plan.merges || []).some((m) => String(m.to) === String(activeModeIdRef.current))) setStoresTick((n) => n + 1)
@@ -13497,7 +13506,10 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }
     const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
     // A failed marker write is harmless: the next start plans again over the moved records and finds nothing to do.
-    if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines].join(' '), keep: true })
+    // At most 4 lines (dozens of records made a wall of text), the rest counted.
+    const extra = lines.length - 4
+    const more = extra > 0 ? [tLiveRef.current(extra === 1 ? 'deckmig_moreOne' : 'deckmig_more', { n: extra })] : []
+    if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines.slice(0, 4), ...more].join(' '), keep: true })
     else apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
   }
   useEffect(() => {

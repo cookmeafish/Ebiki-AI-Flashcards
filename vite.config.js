@@ -1382,7 +1382,7 @@ function writeModeFolders(modesDir, modes, activeModeId, deletedIds, changedIds,
     const deck = set ? set.value : mode.ankiDeck
     if (typeof deck !== 'string' || !deck) return null
     // Its own copy on disk: by id, or (the load's id repair) the id-less config in the folder it saves to.
-    const inFolder = scan.get(target)
+    const inFolder = scan.get(target) || [...scan].find(([d]) => folderKey(d) === folderKey(target))?.[1] // case/NFC-blind like every folder compare here
     const idless = inFolder && inFolder.state === 'ok' && inFolder.cfg && typeof inFolder.cfg === 'object'
       && (inFolder.cfg.id === undefined || inFolder.cfg.id === null || inFolder.cfg.id === '') ? inFolder.cfg : null
     const mine = onDiskRecords.find((c) => idKey(c.id) === idKey(mode.id)) || idless

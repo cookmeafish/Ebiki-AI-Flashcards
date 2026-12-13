@@ -24,7 +24,7 @@ fs.mkdirSync(OUT, { recursive: true })
 // ── Invented fixtures ──────────────────────────────────────────────────────────────────────────────────────────
 const CONFIG = { onboarded: true, provider: 'anthropic', appLanguage: 'en', appTheme: 'light', activeTab: 'study' }
 const mode = (id, name, ankiDeck, extra = {}) => ({ id, name, type: 'general', description: `Learn ${name}`, ankiDeck, fields: {}, studyRules: { questionsPerCard: 1, cardsAtOnce: 3 }, ...extra })
-const langMode = (id, name, ankiDeck, extra = {}) => ({ ...mode(id, name, ankiDeck), type: 'language', studyRules: { studyLanguage: 'Italian', questionsPerCard: 1, cardsAtOnce: 3 }, ...extra })
+const langMode = (id, name, ankiDeck, extra = {}) => ({ ...mode(id, name, ankiDeck), type: 'language', description: 'Learn Italian', studyRules: { studyLanguage: 'Italian', questionsPerCard: 1, cardsAtOnce: 3 }, ...extra })
 const FIXTURES = {
   // 1.50 to 1.79 shape (the record shape has not changed since 1.50): three records share one deck
   'era-1.50': { decks: ['Botany', 'Rivers'], files: {
@@ -35,7 +35,7 @@ const FIXTURES = {
     'modes/Rivers/config.json': mode(1700000000004, 'Rivers', 'Rivers'),
     'modes/_meta.json': { activeModeId: 1700000000003 },
     'chats/c1.json': { id: 'c1', mode: 'Seeds', title: 'Seeds chat', messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }] },
-  }, expect: { removed: ['Roots'], ownDeck: ['Seeds'], kept: ['Plants', 'Rivers'] } },
+  }, expect: { removed: [], ownDeck: ['Seeds', 'Plants'], kept: ['Roots', 'Rivers'] } }, // Roots is active: it keeps "Botany"
   // 1.68 / 1.73 era: language records, a Legends map, string ids from hand edits, a tombstone file
   'era-1.73': { decks: ['Italiano', 'Default'], files: {
     'modes/Italian A/config.json': langMode(5, 'Italian A', 'Italiano'),
@@ -45,7 +45,7 @@ const FIXTURES = {
     'modes/.deleted.json': [{ id: 3, at: '2026-11-01T00:00:00Z' }],
     'features/legends/map-6.json': { v: 1, areas: [] },
     'features/learner/level-7.json': { level: 12 },
-  }, expect: { removed: ['Italian A', 'Italian C'], kept: ['Italian B'] } }, // B holds the map: it keeps the deck; a level alone is not use
+  }, expect: { removed: ['Italian A'], ownDeck: ['Italian B'], kept: ['Italian C'] } }, // C is active: it keeps the deck; B holds a map; A is an unused identical copy
   // pre-modes: only the legacy ankiformat.json (two profiles on one deck)
   'legacy': { decks: ['Words'], files: {
     'ankiformat.json': { profiles: [{ id: 1, name: 'Words one', ankiDeck: 'Words', fields: {} }, { id: 2, name: 'Words two', ankiDeck: 'Words', fields: {} }], activeProfileId: 1 },

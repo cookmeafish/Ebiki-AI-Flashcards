@@ -11,9 +11,9 @@ const DATA = path.join(ROOT, 'data'), APP = path.join(ROOT, 'app')
 afterAll(() => fs.rmSync(ROOT, { recursive: true, force: true }))
 let offline = false
 let clock = 0
-const make = (fsImpl = fs) => createDeckMigrationRoute({
+const make = (fsImpl = fs, extra = {}) => createDeckMigrationRoute({
   dataPath: (...s) => path.join(DATA, ...s), appRoot: APP, isOffline: () => offline,
-  readUtf8: (f) => fs.readFileSync(f, 'utf8'), writeFileAtomic: (f, s) => fs.writeFileSync(f, s), fs: fsImpl, path, now: () => clock,
+  readUtf8: (f) => fs.readFileSync(f, 'utf8'), writeFileAtomic: (f, s) => fs.writeFileSync(f, s), fs: fsImpl, path, now: () => clock, ...extra,
 })
 const route = make()
 const put = (rel, obj) => { const f = path.join(DATA, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof obj === 'string' ? obj : JSON.stringify(obj)) }
@@ -44,7 +44,20 @@ describe('deck migration route', () => {
   it('GET counts chats by record name, knowledge files and a map; a level is not counted', async () => {
     const r = await call('GET')
     expect(r.status).toBe(200)
-    expect(r.body).toEqual({ done: false, usage: { 3: { chats: 2, knowledge: 1, map: false, parked: false }, 7: { chats: 0, knowledge: 0, map: true, parked: false } }, unsure: false, pending: false, backup: null, restored: false })
+    expect(r.body).toEqual({ done: false, usage: { 3: { chats: 2, knowledge: 1, map: false, parked: false, stores: 0 }, 7: { chats: 0, knowledge: 0, map: true, parked: false, stores: 0 } }, unsure: false, pending: false, backup: null, restored: false })
+  })
+  it('every feature file keyed by the record id counts as use (raid, practice, gym...), a level does not', async () => {
+    put('features/legends/raid-3.json', { boss: 1 })
+    put('features/mistake-gym/mistakes-3.json', { items: [] })
+    put('features/legends/rewards-37.json', {}) // another id that merely starts the same
+    const r = await call('GET')
+    expect(r.body.usage[3].stores).toBe(2)
+    expect(r.body.usage[7].stores).toBe(0)
+  })
+  it('a record config that cannot be parsed makes the answer unsure (nothing may be removed)', async () => {
+    fs.mkdirSync(path.join(DATA, 'modes', 'Torn'), { recursive: true })
+    fs.writeFileSync(path.join(DATA, 'modes', 'Torn', 'config.json'), '{"id": 9, "na')
+    expect((await call('GET')).body.unsure).toBe(true)
   })
   it('a parked course or adventure counts (Legends park files)', async () => {
     put('features/legends/park-3-adventure.json', { areas: [] })
@@ -52,11 +65,12 @@ describe('deck migration route', () => {
     expect(r.body.usage[3].parked).toBe(true)
     expect(r.body.usage[7].parked).toBe(false)
   })
-  it('backup copies modes, chats and features into the APP folder, the data untouched', async () => {
+  it('backup copies modes, chats and features into the DATA folder (every computer on a share finds it), the data untouched', async () => {
     const r = await call('POST', { action: 'backup' })
     expect(r.body.ok).toBe(true)
     expect(r.body.dir).toMatch(/^local-data-backup-deck-records-/)
-    const dir = path.join(APP, r.body.dir)
+    const dir = path.join(DATA, r.body.dir)
+    expect(fs.existsSync(path.join(APP, r.body.dir))).toBe(false)
     expect(JSON.parse(fs.readFileSync(path.join(dir, 'modes/Gliders/config.json'), 'utf8')).id).toBe(7)
     expect(fs.existsSync(path.join(dir, 'chats/a.json'))).toBe(true)
     expect(fs.existsSync(path.join(dir, 'features/legends/map-7.json'))).toBe(true)
@@ -99,8 +113,22 @@ describe('deck migration route', () => {
     clock += 5000
     const again = (await call('POST', { action: 'backup' })).body
     expect(again).toMatchObject({ ok: true, dir: first, reused: true })
-    expect(fs.readdirSync(APP).filter((n) => n.startsWith('local-data-backup-deck-records-'))).toEqual([first])
-    expect(fs.existsSync(path.join(APP, first, 'modes', 'Gliders', 'config.json'))).toBe(true)
+    expect(fs.readdirSync(DATA).filter((n) => n.startsWith('local-data-backup-deck-records-'))).toEqual([first])
+    expect(fs.existsSync(path.join(DATA, first, 'modes', 'Gliders', 'config.json'))).toBe(true)
+  })
+  it('a run started on ANOTHER computer whose backup is not reachable here: the journal keeps naming it; this run only takes an extra copy, never "the state before"', async () => {
+    fs.writeFileSync(path.join(DATA, 'modes', DECK_MIGRATION_JOURNAL), JSON.stringify({ backup: 'local-data-backup-deck-records-2026-01-01T00-00-00-000Z' }))
+    const r = (await call('POST', { action: 'backup' })).body
+    expect(r).toMatchObject({ ok: true, dir: 'local-data-backup-deck-records-2026-01-01T00-00-00-000Z', reused: true })
+    expect(r.extra).toMatch(/^local-data-backup-deck-partial-/)
+    expect(JSON.parse(fs.readFileSync(path.join(DATA, 'modes', DECK_MIGRATION_JOURNAL), 'utf8')).backup).toBe('local-data-backup-deck-records-2026-01-01T00-00-00-000Z')
+    expect((await call('POST', { action: 'done', report: [] })).body.ok).toBe(true)
+    expect(JSON.parse(fs.readFileSync(path.join(DATA, 'modes', DECK_MIGRATION_MARKER), 'utf8')).backup).toBe('local-data-backup-deck-records-2026-01-01T00-00-00-000Z')
+  })
+  it('a lock written by a computer whose clock runs BEHIND is still fresh (its file time says so)', async () => {
+    fs.writeFileSync(path.join(DATA, 'modes', '.deck-records.lock'), JSON.stringify({ at: clock - 60 * 60 * 1000 }))
+    const realNow = make(fs, { now: () => Date.now() })
+    expect((await callOn(realNow, 'POST', { action: 'backup' })).body.code).toBe('busy')
   })
   it('a backup that fails or comes out short changes nothing: no journal, no lock, 503', async () => {
     const broken = make({ ...fs, cpSync: (a, b, o) => { fs.cpSync(a, b, o); if (a.endsWith('chats')) fs.rmSync(path.join(b, 'a.json')) } })
