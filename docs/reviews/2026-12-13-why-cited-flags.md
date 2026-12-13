@@ -40,3 +40,4 @@ first" hints only; every item is read by Claude.
   Blind solve: expert A high, no second right. **Residue:** "ships with the operating system" lets a novice match
   "OS-based"; it is what rules out Application (the reviewer would not cut it, since that reopens Application).
 - Review: P1, P3, P4 PASS on both after the one key fix. Stamped p1 to p4 (not BEST/MOST). Waiting: oversight.
+- Oversight stamped both (2026-12-13) and accepted both residues as built into the scenario.
