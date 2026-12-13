@@ -9,6 +9,7 @@ import { spawn, execFile } from 'child_process'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { mergeConfigPatch, lostConfigPatch } from './src/utils/configDiff.js'
 import { applyModePatch, isModePatch } from './src/utils/modePatch.js'
+import { recordForDeck } from './src/utils/deckRecords.js'
 import { featureDataEntries, featureDataRoutes, featureLocalFiles, registerFeatureRoutes } from './src/features/server.js'
 import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
@@ -1368,8 +1369,26 @@ function writeModeFolders(modesDir, modes, activeModeId, deletedIds, changedIds,
     const own = (p) => p[0] !== 'name' && p[0] !== 'id'
     try { writeFileAtomic(path.join(modesDir, home, 'config.json'), JSON.stringify(applyModePatch(cfg, { set: patch.set.filter((e) => own(e.path)), unset: patch.unset.filter(own) }), null, 2)) } catch (e) { console.log('[Modes] could not save the edit into', JSON.stringify(home), e.message) }
   }
+  // One teaching record per deck (2026-12-13): a record may not TAKE a deck another record on disk already holds (a
+  // new record, or one whose deck changed). Records that already share a deck (older data, an older build) still save
+  // their edits; the one-time migration sorts those out. Refused = `deckTaken`, the rest of the save goes on.
+  const deckTaken = []
+  const onDiskRecords = [...scan].filter(([, r]) => r.state === 'ok' && r.cfg && typeof r.cfg === 'object').map(([, r]) => r.cfg)
+  const deletingIds = new Set((Array.isArray(deletedIds) ? deletedIds : []).map(idKey))
+  const takesHeldDeck = (mode) => {
+    const p = patchFor(mode.id)
+    const set = p ? p.set.find((e) => e.path.length === 1 && e.path[0] === 'ankiDeck') : null
+    const deck = set ? set.value : mode.ankiDeck
+    if (typeof deck !== 'string' || !deck) return null
+    const mine = onDiskRecords.find((c) => idKey(c.id) === idKey(mode.id))
+    if (mine && String(mine.ankiDeck || '').toLowerCase() === deck.toLowerCase()) return null
+    const holder = recordForDeck(onDiskRecords.filter((c) => idKey(c.id) !== idKey(mode.id) && !deletingIds.has(idKey(c.id))), deck)
+    return holder ? { id: mode.id, name: mode.name, deck, heldBy: holder.id } : null
+  }
   modes.forEach((mode, i) => {
     if (changed && !changed.has(idKey(mode.id))) { untouched.add(idKey(mode.id)); return }
+    const taken = takesHeldDeck(mode)
+    if (taken) { console.log('[Modes] not writing', JSON.stringify(mode.name), '(its deck has a record already)'); deckTaken.push(taken); skipped.add(idKey(mode.id)); return }
     const dir = path.join(modesDir, targets[i])
     const ownState = fs.existsSync(dir) ? cfgState(targets[i]) : { state: 'missing', cfg: null }
     // The folder this name maps to exists but its config could not be read: it may be another computer's mode, so
@@ -1569,7 +1588,7 @@ function writeModeFolders(modesDir, modes, activeModeId, deletedIds, changedIds,
       }
     }
   } catch (e) { console.log('[Modes] could not re-tag chats after a rename:', e.message) }
-  return { conflicts, renameFailed, deletedElsewhere, removeFailed, unreadable }
+  return { conflicts, renameFailed, deletedElsewhere, removeFailed, unreadable, deckTaken }
 }
 
 // The answer to a POST /api/modes body ({ status, body }), out of the route so it can be tested.
@@ -1592,7 +1611,7 @@ function modesPostAnswer(bodyStr, modesDir) {
     const unreadable = written?.unreadable || []
     // A mode NOT written because a config it depends on could not be read (an SMB blip, a lock): 503, so the client
     // says "try again" (a refused rename shows its old name again); the rest of the save is reported as usual.
-    return { status: unreadable.length ? 503 : 200, body: { ok: !unreadable.length, conflicts: written?.conflicts || [], renameFailed: written?.renameFailed || [], deletedElsewhere: written?.deletedElsewhere || [], removeFailed: written?.removeFailed || [], unreadable } }
+    return { status: unreadable.length ? 503 : 200, body: { ok: !unreadable.length, conflicts: written?.conflicts || [], renameFailed: written?.renameFailed || [], deletedElsewhere: written?.deletedElsewhere || [], removeFailed: written?.removeFailed || [], unreadable, deckTaken: written?.deckTaken || [] } }
   } catch (e) {
     // The body was valid: anything thrown here is the disk (EBUSY, EIO, a dead share), never the request (was 400).
     return { status: 503, body: { error: e.message } }

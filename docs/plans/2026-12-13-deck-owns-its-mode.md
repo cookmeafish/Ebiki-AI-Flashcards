@@ -65,11 +65,11 @@ Deferred (not v1, with reasons): live subdeck inheritance (a hidden lookup rule)
 only link today and ids fail when Anki is closed), mixed-deck "all due" sessions (a new feature).
 
 ## Tasks
-- [ ] T1 pure `src/utils/deckRecords.js` + tests: record for a deck (oldest id wins), duplicates, ancestor seed, picker
+- [x] T1 pure `src/utils/deckRecords.js` + tests: record for a deck (oldest id wins), duplicates, ancestor seed, picker
       entries (records joined with Anki's list; missing decks flagged; Anki unknown handled) [local AI]
-- [ ] T2 pure migration planner `src/utils/deckMigration.js` + tests on an invented 11-record shape [local AI]
-- [ ] T3 server: one record per deck enforced in the modes POST (an incoming second record on a held deck = 409
-      `deckTaken`) + tests [local AI, small]
+- [x] T2 pure migration planner `src/utils/deckMigration.js` + tests on an invented 11-record shape [local AI]
+- [x] T3 server: one record per deck enforced in the modes save (a record TAKING a held deck is refused, listed in
+      `deckTaken`; already-shared records still save edits) + tests (the local worker overflowed its context, done in session)
 - [ ] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
       reviews, split per file]
 - [ ] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings
