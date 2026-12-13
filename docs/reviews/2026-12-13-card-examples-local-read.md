@@ -20,3 +20,25 @@ Reader: Qwen4 (local-qwen4-uncensored) on its own llama-server per GPU turn, `de
 Result: 0 wrong, 1 weak. Limit: Qwen4's NO is not proof. On the 2026-12-12 screening test it missed most real
 flaws (SHARED-FACTS), so the other 845 are unconfirmed by this pass. With the 2026-12-09 pattern scan (52 suspects,
 all concrete), item 8's "full read by a reader that did not write them" is still not done to Claude's standard.
+
+## Independent Claude read of all 855 (same day, blind to the local verdicts)
+A Claude reader that did not write the cards read every example (READ 855 of 855) and flagged 13. The two reads
+barely overlap, which is why the local NO was not taken as proof. Claude's verdicts:
+
+| Card | Term | Flag | Verdict |
+|---|---|---|---|
+| d1-cards.r7 #105 | Blockchain | abstract | rewrite |
+| d4a-cards.r5 #23 | Deployment models (mobile) | abstract | rewrite |
+| d5-cards.r5 #31 | Government entities | abstract | rewrite |
+| d5-cards.r5 #102 | Consequences of non-compliance | fluffy | rewrite |
+| d5-cards.r5 #105 | Reputational damage | abstract | rewrite |
+| d4b-cards.r5 #10 | Attestation | wrong? | fact check first: the card's definition uses the SY0-701 identity meaning, which the example follows |
+| d1-cards.r7 #60 | SOP | abstract | keep: names the change SOP and its steps |
+| d4b-cards.r5 #53 | Automation benefits | fluffy | keep: a fair illustration |
+| d4b-cards.r5 #61 | Other considerations | abstract | keep: a specific one-engineer script |
+| d5-cards.r5 #40 | Risk assessment | abstract | keep: shows the recurring and ad hoc cadence the card is about |
+| d3-cards.r8 #1, #37, #38 | 3.1, 3.2 overviews | abstract | keep: objective overview cards |
+
+Plus Policies (d5-cards.r5 #3) from the local read: rewrite. Rewrites go through the course process (writer, a
+different reviewer per change, `build-career` no problems) as new card revisions; the shipped package is rebuilt with
+the next ship.
