@@ -152,3 +152,4 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   schedule; the stem no longer names the RA), i2-1-765d31b4.6 (removals followed by activity; Insider access swapped
   for Quick cash-out, the key now "Patient persistence"). Final blind solve: expert right, high, no second right on
   all six; the remaining novice paths go through the meaning of the term itself. Stamped p1 to p4. Waiting: oversight.
+| S12 | 275 to 299 (2.1 motivations; 2.2 message vectors) | 25 | 1 (candidate) | 5 | STRONG candidate: **i2-2-c4741f77.0** (L1 definition: "email" in the ask, and "Mail" opens only the key). WEAK, kept (the plain cue is the motive tested): i2-1-33ce6508.2, i2-1-aacde5b1.2, i2-1-a602bca1.3, i2-1-cc44e0ba.4, i2-1-065ea13c.4. The other L1 definitions pass the ask-repeats-no-key-word rule. |
