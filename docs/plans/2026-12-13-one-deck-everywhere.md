@@ -52,7 +52,10 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
 - [x] T5 Fight settings / NodeRun / Roleplay pickers → "Choose a deck" button (#11). One kit part, `kit/DeckNote.jsx`
   (the selected deck read only, else the button), through a generic `ctx.cards.chooseDeck()` (opens the header
   picker); `setModeDeck` stays for code that picks a course's own deck. On screen: covered by the T9 walk.
-- [ ] T6 Chat: "Also reading" context only; list by deck (#12, #13)
+- [x] T6 Chat: "Also reading" context only; list by deck (#12, #13). Cards and progress notes always go to the selected
+  deck; the other deck is read for context only (marked `data-deck-target`, never offers the selected deck). The chat
+  list shows the selected deck's chats (plus untagged ones and the open one); a deck switch starts a new chat when the
+  open one belongs to another deck (a saved chat keeps its own deck on disk). Check: 101 of 102, the last is T7.
 - [ ] T7 Cross-window sync + live session banner + live-region announcement (#21)
 - [ ] T8 Help wording, Stats label (#15, #18, #19)
 - [ ] T9 Mismatch test: every screen's shown deck equals the header's (Playwright, all screens, both widths), the

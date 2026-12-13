@@ -1433,6 +1433,7 @@ export default function App() {
   const [chatTabSessions, setChatTabSessions] = useState([])
   const [chatTabSessionId, setChatTabSessionId] = useState(null)
   const chatTabSessionIdRef = useRef(null); chatTabSessionIdRef.current = chatTabSessionId // for late async writers
+  const chatTabSessionsRef = useRef([]); chatTabSessionsRef.current = chatTabSessions // read by the deck-switch effect
   const [chatTabEditingTitle, setChatTabEditingTitle] = useState(null)
   const [chatTabWebSearch, setChatTabWebSearch] = useState(false)
   // Chat composer "+" menu (learning-focused options) + an optional attached image for the next message.
@@ -14189,6 +14190,11 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
     chatAttachSeqRef.current++
     setChatTabAttachedDeck(null)
     setChatTabAttachLoading(false)
+    // The open chat belongs to the previous deck: a new chat starts (the old one is saved and stays in that deck's
+    // list), so this deck's cards and notes never land in a conversation about another deck.
+    const tag = chatTabSessionsRef.current?.find((s) => s.id === chatTabSessionIdRef.current)?.mode
+    // (chatTabNewChat is this render's: effects run after the render that defined it, with that render's state.)
+    if (tag && tag !== modesRef.current.find((m) => m.id === activeModeId)?.name) chatTabNewChat()
   }, [activeModeId])
   const chatTabAttachDeck = async (deckName) => {
     const seq = ++chatAttachSeqRef.current
@@ -14266,7 +14272,8 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
     const progressOkAtSend = deckProgressOkRef.current
     // The notes this reply is based on: its <progress-update> REPLACES the file, so it is written only while
     // the file still holds exactly these (Generate Insights, or another window, may have updated them).
-    const progressDocAtSend = chatTabAttachedDeck ? String(chatTabAttachedDeck.progress || '') : String(deckProgressDoc || '')
+    // Always the SELECTED deck's notes (2026-12-13): another deck read along is context only, never written.
+    const progressDocAtSend = String(deckProgressDoc || '')
     // The LIVE list: after the photo wait the render-time copy predates a card added meanwhile, which was
     // then reset to "+ Add" (and could be added twice). Text typed during the wait stays in the box.
     const newMsgs = [...(chatTabMsgsRef.current || chatTabMsgs), { role: 'user', content: q || '(image)', image: img || undefined }]
@@ -14359,14 +14366,15 @@ ${TEACHING_STYLE_RULE}
       // (and then claimed to be "generating with search results").
       setChatTabStatus((st) => (st === 'search-failed' || st === 'search-empty' ? st : 'thinking'))
 
-      if (chatTabAttachedDeck) {
+      // Another deck the user asked Ebi to ALSO read (context only, 2026-12-13): its cards inform the reply, but new
+      // cards and the progress notes always belong to the selected deck (below).
+      if (chatTabAttachedDeck && chatTabAttachedDeck.name !== ankiDeck) {
         const cardSummary = chatTabAttachedDeck.cards.map(c => `• ${c.front} → ${c.back}`).join('\n')
-        systemPrompt += `\n\nThe user has attached their Anki deck "${chatTabAttachedDeck.name}" (${chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length} cards).
-${chatTabAttachedDeck.progress ? `Progress observations:\n${chatTabAttachedDeck.progress}\n` : ''}
-Card contents (${(chatTabAttachedDeck.total || 0) > chatTabAttachedDeck.cards.length ? `the ${chatTabAttachedDeck.cards.length} newest of ${chatTabAttachedDeck.total}; the rest are not shown to you` : `all ${chatTabAttachedDeck.cards.length}`} cards):\n${cardSummary}
-
-Focus on their weak areas. If you discover new struggles or notice improvement, wrap observation updates in <progress-update>full revised content for the file</progress-update> tags. MERGE with the existing notes, deduplicate, keep it concise.`
-      } else if (ankiDeck) {
+        systemPrompt += `\n\nThe user asked you to ALSO read their other Anki deck "${chatTabAttachedDeck.name}" (${chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length} cards) for context. New cards and progress notes still go to their selected deck${ankiDeck ? ` "${ankiDeck}"` : ''}.
+${chatTabAttachedDeck.progress ? `Its progress observations (read only):\n${chatTabAttachedDeck.progress}\n` : ''}
+Card contents (${(chatTabAttachedDeck.total || 0) > chatTabAttachedDeck.cards.length ? `the ${chatTabAttachedDeck.cards.length} newest of ${chatTabAttachedDeck.total}; the rest are not shown to you` : `all ${chatTabAttachedDeck.cards.length}`} cards):\n${cardSummary}`
+      }
+      if (ankiDeck) {
         // No deck attached — Ebi still knows (and can update) the learner's long-term notes,
         // so things said in casual chat ("I'm learning Spanish for a trip to Peru") STICK.
         systemPrompt += `\n\nLEARNER PROGRESS NOTES for their "${ankiDeck}" deck (AI-maintained memory across sessions: struggles, improvements, goals, interests):\n${progressOkAtSend
@@ -14445,13 +14453,12 @@ Focus on their weak areas. If you discover new struggles or notice improvement, 
       // Parse anki cards from response
       const parsedCards = chatReplyCards(text)
 
-      // Parse progress updates — the write target is the attached deck, or the mode's own deck
-      // when nothing is attached (so casual chat can still teach Ebi durable facts).
+      // Parse progress updates: always the selected deck's notes (another deck read along is never written).
       // An empty tag means "no change" (the prompt invites skipping trivial turns); it used to erase the notes.
       const progressMatches = [...text.matchAll(/<progress-update>([\s\S]*?)<\/progress-update>/g)].filter((pm) => pm[1].trim())
-      const progressDeck = chatTabAttachedDeck?.name || ankiDeck
+      const progressDeck = ankiDeck
       // Only over notes that were really read: the reply REPLACES the file (see readDeckProgress).
-      const progressReadOk = chatTabAttachedDeck ? chatTabAttachedDeck.progressOk === true : progressOkAtSend
+      const progressReadOk = progressOkAtSend
       if (progressMatches.length > 0 && progressDeck && !progressReadOk) console.warn('[Chat] progress update skipped: the existing notes could not be read, so writing would erase them')
       let progressStill = true
       if (progressMatches.length > 0 && progressDeck && progressReadOk && !dataSwitchingRef.current) {
@@ -14601,7 +14608,8 @@ Focus on their weak areas. If you discover new struggles or notice improvement, 
     const tag = chatTabSessions.find((s) => s.id === chatTabSessionId)?.mode
     return tag && tag !== activeMode.name ? modes.find((m) => m.name === tag) || null : null
   }
-  const chatCardDeck = () => chatTabAttachedDeck?.name || (chatOwnMode() ? chatOwnMode().ankiDeck : ankiDeck) || '' // never "the first deck"
+  // The selected deck (a deck read along is context only); a chat opened from another deck's record keeps that deck.
+  const chatCardDeck = () => (chatOwnMode() ? chatOwnMode().ankiDeck : ankiDeck) || '' // never "the first deck"
 
   // Cards being added right now. A double-click used to add the card twice (chat cards allow
   // duplicates, so Anki does not catch it).
@@ -17387,7 +17395,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               {t('newChat')}
             </button>
             <div className="ch-sessions" style={{ flex: 1, overflow: 'auto', padding: '0 10px 10px' }}>
-              {chatTabSessions.map(s => (
+              {/* The selected deck's chats (and older untagged ones); the open chat always shows. */}
+              {chatTabSessions.filter((s) => !s.mode || s.mode === activeMode.name || s.id === chatTabSessionId).map(s => (
                 // The row stays mouse-clickable anywhere; keyboard and screen readers reach the chat through the title BUTTON
                 // (a role=button row holding the delete button was nested-interactive).
                 <div key={s.id} className="chat-session" onClick={() => chatTabLoadSession(s)}
@@ -17587,12 +17596,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               {/* Attach deck row — the dropdown when nothing is attached, the confirmation chip in
                   the SAME spot once a deck is attached (so the pick registers where you clicked). */}
               {chatTabAttachedDeck ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--c-brand)' }}>
+                <div data-deck-target="" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--c-brand-text)' }}>
                   <span>{t((chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length) === 1 ? 'chat_attachedOne' : 'chat_attached', { deck: chatTabAttachedDeck.name, n: chatTabAttachedDeck.total || chatTabAttachedDeck.cards.length })}</span>
-                  <button type="button" aria-label={t('close')} onClick={() => { chatAttachSeqRef.current++; setChatTabAttachedDeck(null) }} style={{ cursor: 'pointer', color: 'var(--c-ink-dim)', background: 'transparent', border: 'none', padding: '0 4px', fontSize: 'inherit', fontFamily: 'inherit', lineHeight: 1, borderRadius: 4 }}>&times;</button>
+                  <button type="button" aria-label={t('chat_stopReading', { deck: chatTabAttachedDeck.name })} onClick={() => { chatAttachSeqRef.current++; setChatTabAttachedDeck(null) }} style={{ cursor: 'pointer', color: 'var(--c-ink-dim)', background: 'transparent', border: 'none', padding: '0 4px', fontSize: 'inherit', fontFamily: 'inherit', lineHeight: 1, borderRadius: 4 }}>&times;</button>
                 </div>
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div data-deck-target="" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <select
                     value=""
                     aria-label={t('chat_attachDeck')}
@@ -17601,7 +17610,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                     style={{ ...S.select, fontSize: 10, padding: '3px 6px', color: 'var(--c-ink-dim)', maxWidth: 160, ...(ankiConnected ? {} : { opacity: .5, cursor: 'default' }) }}
                   >
                     <option value="">{t('chat_attachDeck')}</option>
-                    {ankiConnected && ankiDecks.map(d => <option key={d} value={d}>{d}</option>)}
+                    {ankiConnected && ankiDecks.filter((d) => d !== ankiDeck).map(d => <option key={d} value={d}>{d}</option>)}
                   </select>
                   {!ankiConnected && <span style={{ fontSize: 10, color: 'var(--c-ink-dim)' }}>{t('chat_ankiNotOpen')}</span>}
                   {chatTabAttachLoading && <span style={{ fontSize: 10, color: 'var(--c-ink-dim)' }}>{t('chat_loadingDeck')}</span>}
