@@ -1,0 +1,855 @@
+{"file":"d1-cards.r7.json","i":0,"term":"SY0-701 Domain 1.0: General Security Concepts (12%)","abstract":"NO","reason":"Names specific controls: badge reader, change board, TPM encryption."}
+{"file":"d1-cards.r7.json","i":1,"term":"SY0-701 1.1: Compare and contrast various types of security controls","abstract":"NO","reason":"Names a specific control (security guard) and its classifications."}
+{"file":"d1-cards.r7.json","i":2,"term":"Security control categories","abstract":"NO","reason":"Names specific controls (firewall, policy, training, fence) for each category."}
+{"file":"d1-cards.r7.json","i":3,"term":"Technical control (control category)","abstract":"YES","reason":"Lists technology types but no actor or specific scenario"}
+{"file":"d1-cards.r7.json","i":4,"term":"Managerial control (control category)","abstract":"YES","reason":"Lists generic policy types without a specific actor or event"}
+{"file":"d1-cards.r7.json","i":5,"term":"Operational control (control category)","abstract":"NO","reason":"Names specific actors (guards, staff) and concrete activities (checking IDs, log reviews)."}
+{"file":"d1-cards.r7.json","i":6,"term":"Physical control (control category)","abstract":"YES","reason":"Lists generic control types, no specific actor or event"}
+{"file":"d1-cards.r7.json","i":7,"term":"Security control types","abstract":"NO","reason":"Names specific controls (lock, sensor, backup) for each type."}
+{"file":"d1-cards.r7.json","i":8,"term":"Preventive control (control type)","abstract":"NO","reason":"Names specific mechanisms: firewall rule, door lock, account lockout."}
+{"file":"d1-cards.r7.json","i":9,"term":"Deterrent control (control type)","abstract":"NO","reason":"Names specific deterrents: login banner, visible guard, demotion threat."}
+{"file":"d1-cards.r7.json","i":10,"term":"Detective control (control type)","abstract":"NO","reason":"Names specific systems (IDS, motion sensor) and actions (alert, tripping alarm)."}
+{"file":"d1-cards.r7.json","i":11,"term":"Corrective control (control type)","abstract":"NO","reason":"Names ransomware, backups, malware removal — specific actions and events."}
+{"file":"d1-cards.r7.json","i":12,"term":"Compensating control (control type)","abstract":"NO","reason":"Names a legacy system, isolated network segment, and firewall rules"}
+{"file":"d1-cards.r7.json","i":13,"term":"Directive control (control type)","abstract":"NO","reason":"Names specific policy, folder, and sign as concrete instances."}
+{"file":"d1-cards.r7.json","i":14,"term":"SY0-701 1.2: Summarize fundamental security concepts","abstract":"NO","reason":"Hospital uses specific systems, actors, and concrete actions."}
+{"file":"d1-cards.r7.json","i":15,"term":"Confidentiality, Integrity, and Availability (CIA triad)","abstract":"YES","reason":"Names techniques but no specific actor, system, or event."}
+{"file":"d1-cards.r7.json","i":16,"term":"Non-repudiation","abstract":"NO","reason":"Describes specific actor signing contract with private key, verifiable via public key."}
+{"file":"d1-cards.r7.json","i":17,"term":"Authentication, Authorization, and Accounting (AAA)","abstract":"NO","reason":"Specific VPN user, RADIUS server, file servers, session logging."}
+{"file":"d1-cards.r7.json","i":18,"term":"Authenticating people (AAA)","abstract":"NO","reason":"Specific employee using username, password, and push notification."}
+{"file":"d1-cards.r7.json","i":19,"term":"Authenticating systems (AAA)","abstract":"NO","reason":"Names a company laptop, device certificate, VPN concentrator, and internal CA."}
+{"file":"d1-cards.r7.json","i":20,"term":"Authorization models (AAA)","abstract":"NO","reason":"Names admin, 500 users, 40 shares, and 'Shipping' role specifically."}
+{"file":"d1-cards.r7.json","i":21,"term":"Gap analysis (security)","abstract":"NO","reason":"Names specific company, framework (NIST SP 800-171), and concrete gap found."}
+{"file":"d1-cards.r7.json","i":22,"term":"Zero Trust (security model)","abstract":"NO","reason":"Names employee, office network, device posture check, HR app."}
+{"file":"d1-cards.r7.json","i":23,"term":"Control plane (Zero Trust)","abstract":"NO","reason":"Names contractor, database, gateway, and specific decision event"}
+{"file":"d1-cards.r7.json","i":24,"term":"Adaptive identity (Zero Trust)","abstract":"NO","reason":"Names specific scenario: new country, unknown device, MFA prompt."}
+{"file":"d1-cards.r7.json","i":25,"term":"Threat scope reduction (Zero Trust)","abstract":"NO","reason":"Names users, specific applications, gateway, and contrasts with VPN."}
+{"file":"d1-cards.r7.json","i":26,"term":"Policy-driven access control (Zero Trust)","abstract":"NO","reason":"Names actors, system, conditions, and specific access rules"}
+{"file":"d1-cards.r7.json","i":27,"term":"Policy Administrator (Zero Trust)","abstract":"NO","reason":"Shows specific actor signaling gateway and issuing session token"}
+{"file":"d1-cards.r7.json","i":28,"term":"Policy Engine (Zero Trust)","abstract":"NO","reason":"Shows specific device, patch check failure, and denial action."}
+{"file":"d1-cards.r7.json","i":29,"term":"Data plane (Zero Trust)","abstract":"NO","reason":"Shows a specific user's traffic passing through a gateway"}
+{"file":"d1-cards.r7.json","i":30,"term":"Implicit trust zones (Zero Trust)","abstract":"NO","reason":"Names gateway, session, and specific application server in a concrete scenario."}
+{"file":"d1-cards.r7.json","i":31,"term":"Subject/System (Zero Trust)","abstract":"NO","reason":"Names a nurse, hospital tablet, and patient records app specifically."}
+{"file":"d1-cards.r7.json","i":32,"term":"Policy Enforcement Point (PEP, Zero Trust)","abstract":"NO","reason":"Names a specific application gateway holding connections pending decision."}
+{"file":"d1-cards.r7.json","i":33,"term":"Physical security (security concepts)","abstract":"NO","reason":"Names specific systems, actors, and layered controls at a data center."}
+{"file":"d1-cards.r7.json","i":34,"term":"Bollards (physical security)","abstract":"NO","reason":"Shows concrete bollards stopping a car at a store entrance."}
+{"file":"d1-cards.r7.json","i":35,"term":"Access control vestibule (physical security)","abstract":"NO","reason":"Names data center, person, badging, and specific door behavior."}
+{"file":"d1-cards.r7.json","i":36,"term":"Fencing (physical security)","abstract":"NO","reason":"Names a specific actor (power substation) and concrete barrier details."}
+{"file":"d1-cards.r7.json","i":37,"term":"Video surveillance (physical security)","abstract":"NO","reason":"Names loading dock, motion detection, and after-hours security alert."}
+{"file":"d1-cards.r7.json","i":38,"term":"Security guard (physical security)","abstract":"NO","reason":"Names a guard performing specific ID-checking and badge-issuing actions."}
+{"file":"d1-cards.r7.json","i":39,"term":"Access badge (physical security)","abstract":"NO","reason":"Shows employees tapping badges on a reader to open doors."}
+{"file":"d1-cards.r7.json","i":40,"term":"Lighting (physical security)","abstract":"NO","reason":"Describes specific parking lot lighting enabling camera footage at night."}
+{"file":"d1-cards.r7.json","i":41,"term":"Sensors (physical security)","abstract":"NO","reason":"Names specific sensor types and locations in an alarm system."}
+{"file":"d1-cards.r7.json","i":42,"term":"Infrared sensor (physical security)","abstract":"NO","reason":"Names a person walking through a closed office at night."}
+{"file":"d1-cards.r7.json","i":43,"term":"Pressure sensor (physical security)","abstract":"NO","reason":"Names a specific location, actor, and action triggering an alert."}
+{"file":"d1-cards.r7.json","i":44,"term":"Microwave sensor (physical security)","abstract":"NO","reason":"Names a specific setting (warehouse) and specific use (cover large open floor areas)."}
+{"file":"d1-cards.r7.json","i":45,"term":"Ultrasonic sensor (physical security)","abstract":"NO","reason":"Names a stockroom, alarm, echo pattern, and person entering."}
+{"file":"d1-cards.r7.json","i":46,"term":"Deception and disruption technology","abstract":"NO","reason":"Names security team deploying specific fake servers, documents, and API keys."}
+{"file":"d1-cards.r7.json","i":47,"term":"Honeypot (deception technology)","abstract":"NO","reason":"Specific fake server with vulnerable database recording attacker tools."}
+{"file":"d1-cards.r7.json","i":48,"term":"Honeynet (deception technology)","abstract":"NO","reason":"Names a research team building a specific fake network."}
+{"file":"d1-cards.r7.json","i":49,"term":"Honeyfile (deception technology)","abstract":"NO","reason":"Names specific file, location, and alert action"}
+{"file":"d1-cards.r7.json","i":50,"term":"Honeytoken (deception technology)","abstract":"NO","reason":"Names specific actor, system (AWS key), and event (alert)."}
+{"file":"d1-cards.r7.json","i":51,"term":"SY0-701 1.3: Explain the importance of change management processes and the impact to security","abstract":"NO","reason":"Names a firewall, team, change request, testing, approval, and backout plan."}
+{"file":"d1-cards.r7.json","i":52,"term":"Business processes impacting security operation (change management)","abstract":"NO","reason":"Names CAB, email server upgrade, impact analysis, Saturday night"}
+{"file":"d1-cards.r7.json","i":53,"term":"Approval process (change management)","abstract":"NO","reason":"Names specific actor (CAB), action (firewall port request), and process."}
+{"file":"d1-cards.r7.json","i":54,"term":"Ownership (change management)","abstract":"NO","reason":"Names specific actor, system, and roles in concrete scenario."}
+{"file":"d1-cards.r7.json","i":55,"term":"Stakeholders (change management)","abstract":"NO","reason":"Names specific actors (HR, finance, IT, vendor) and system."}
+{"file":"d1-cards.r7.json","i":56,"term":"Impact analysis (change management)","abstract":"NO","reason":"Names specific database patch, reporting tool, and active exploitation."}
+{"file":"d1-cards.r7.json","i":57,"term":"Test results (change management)","abstract":"NO","reason":"Shows a specific patch applied to a cloned test server with concrete results."}
+{"file":"d1-cards.r7.json","i":58,"term":"Backout plan (change management)","abstract":"NO","reason":"Names server OS upgrade, team, backup, snapshot, rollback."}
+{"file":"d1-cards.r7.json","i":59,"term":"Maintenance window (change management)","abstract":"NO","reason":"Names a retailer, specific time (2 a.m. Sundays), and event (holiday season freeze)."}
+{"file":"d1-cards.r7.json","i":60,"term":"Standard operating procedure (SOP, change management)","abstract":"NO","reason":"Names specific steps: submit request, approval, recording outcome."}
+{"file":"d1-cards.r7.json","i":61,"term":"Technical implications (change management)","abstract":"NO","reason":"Names specific actions: adding executable hash, service restart, checking dependency."}
+{"file":"d1-cards.r7.json","i":62,"term":"Allow lists/deny lists (change management impact)","abstract":"NO","reason":"Specific app update blocked by hash not on allow list"}
+{"file":"d1-cards.r7.json","i":63,"term":"Restricted activities (change management)","abstract":"NO","reason":"Names a technician, a router, and a specific action."}
+{"file":"d1-cards.r7.json","i":64,"term":"Downtime (change management)","abstract":"NO","reason":"Names e-commerce site, 30 minutes, database upgrade, maintenance page."}
+{"file":"d1-cards.r7.json","i":65,"term":"Service restart (change management)","abstract":"NO","reason":"Names web server, TLS config, and dropped connections specifically."}
+{"file":"d1-cards.r7.json","i":66,"term":"Application restart (change management)","abstract":"NO","reason":"Names a specific client accounting app and workstations"}
+{"file":"d1-cards.r7.json","i":67,"term":"Legacy applications (change management)","abstract":"NO","reason":"Names specific vendor, 15-year-old app, and patch decision."}
+{"file":"d1-cards.r7.json","i":68,"term":"Dependencies (change management)","abstract":"NO","reason":"Names specific components, actions, and number of applications."}
+{"file":"d1-cards.r7.json","i":69,"term":"Documentation (change management)","abstract":"NO","reason":"Names specific actor, action, and artifacts (firewall, diagram, procedure)."}
+{"file":"d1-cards.r7.json","i":70,"term":"Updating diagrams (change management documentation)","abstract":"NO","reason":"Names specific VLAN, IoT devices, and firewall rules."}
+{"file":"d1-cards.r7.json","i":71,"term":"Updating policies/procedures (change management documentation)","abstract":"NO","reason":"Names specific actor, event (new backup product), and action (rewriting procedure)."}
+{"file":"d1-cards.r7.json","i":72,"term":"Version control (change management)","abstract":"NO","reason":"Names specific system (Git), actor (router configs), and action (diff, restore)."}
+{"file":"d1-cards.r7.json","i":73,"term":"SY0-701 1.4: Explain the importance of using appropriate cryptographic solutions","abstract":"NO","reason":"Names specific actions: full-disk encryption, HSM, salted hashes, OCSP."}
+{"file":"d1-cards.r7.json","i":74,"term":"Public key infrastructure (PKI)","abstract":"NO","reason":"Names a company running an internal CA issuing certificates."}
+{"file":"d1-cards.r7.json","i":75,"term":"Public key (PKI)","abstract":"NO","reason":"Names web server, browsers, TLS, and specific action."}
+{"file":"d1-cards.r7.json","i":76,"term":"Private key (PKI)","abstract":"NO","reason":"Names a user signing an email and recipients verifying."}
+{"file":"d1-cards.r7.json","i":77,"term":"Key escrow (PKI)","abstract":"NO","reason":"Names a company, employees, and a specific departure scenario."}
+{"file":"d1-cards.r7.json","i":78,"term":"Encryption (cryptographic solutions)","abstract":"NO","reason":"Names a specific device (laptop), specific technology (TLS), and specific application levels."}
+{"file":"d1-cards.r7.json","i":79,"term":"Encryption levels (data at rest)","abstract":"NO","reason":"Names specific actors (laptop, database server) and specific data (credit card columns)."}
+{"file":"d1-cards.r7.json","i":80,"term":"Full-disk encryption (encryption level)","abstract":"NO","reason":"Names BitLocker/FileVault, a laptop, and theft scenario"}
+{"file":"d1-cards.r7.json","i":81,"term":"Partition encryption (encryption level)","abstract":"NO","reason":"Names specific partitions, drive, and customer files scenario"}
+{"file":"d1-cards.r7.json","i":82,"term":"File encryption (encryption level)","abstract":"NO","reason":"Names Windows EFS, HR documents folder, and unencrypted drive."}
+{"file":"d1-cards.r7.json","i":83,"term":"Volume encryption (encryption level)","abstract":"NO","reason":"Names BitLocker, USB volume, and multi-disk spanning specifically."}
+{"file":"d1-cards.r7.json","i":84,"term":"Database encryption (encryption level)","abstract":"NO","reason":"Names specific product (TDE/SQL Server) and action (encrypts files on disk)."}
+{"file":"d1-cards.r7.json","i":85,"term":"Record encryption (encryption level)","abstract":"NO","reason":"Names specific column (SSN), table, and contrasting readable field."}
+{"file":"d1-cards.r7.json","i":86,"term":"Transport/communication encryption","abstract":"NO","reason":"Names HTTPS, TLS, IPsec VPN, and specific actors/scenarios"}
+{"file":"d1-cards.r7.json","i":87,"term":"Asymmetric encryption","abstract":"NO","reason":"Names RSA/ECC, TLS, server authentication, and session key exchange."}
+{"file":"d1-cards.r7.json","i":88,"term":"Symmetric encryption","abstract":"NO","reason":"Names AES, a laptop drive, and TLS session specifics."}
+{"file":"d1-cards.r7.json","i":89,"term":"Key exchange (cryptography)","abstract":"NO","reason":"Names TLS, browser, server, Diffie-Hellman, and session key specifically."}
+{"file":"d1-cards.r7.json","i":90,"term":"Encryption algorithms (ciphers)","abstract":"YES","reason":"Lists algorithm names but no actor, system, or specific event."}
+{"file":"d1-cards.r7.json","i":91,"term":"Key length (encryption)","abstract":"NO","reason":"Names AES-256, RSA-2048, and specific bit strengths."}
+{"file":"d1-cards.r7.json","i":92,"term":"Cryptographic tools (hardware and key management)","abstract":"NO","reason":"Names specific actors (laptop, bank), systems (TPM, HSM), and tasks."}
+{"file":"d1-cards.r7.json","i":93,"term":"Trusted Platform Module (TPM)","abstract":"NO","reason":"BitLocker, TPM, boot measurements, drive unlock — specific system and behavior."}
+{"file":"d1-cards.r7.json","i":94,"term":"Hardware security module (HSM)","abstract":"NO","reason":"Names a certificate authority performing a specific key-protection action."}
+{"file":"d1-cards.r7.json","i":95,"term":"Key management system (KMS)","abstract":"YES","reason":"Generic 'an organization' with no specific actor or event"}
+{"file":"d1-cards.r7.json","i":96,"term":"Secure enclave (cryptographic hardware)","abstract":"NO","reason":"Names Apple, iPhone, Touch ID, Face ID, and specific protection behavior."}
+{"file":"d1-cards.r7.json","i":97,"term":"Obfuscation (data protection)","abstract":"NO","reason":"Names payment processor, tokens, help desk, and last four digits."}
+{"file":"d1-cards.r7.json","i":98,"term":"Steganography","abstract":"NO","reason":"Describes hiding a message in a photo's pixel bits specifically."}
+{"file":"d1-cards.r7.json","i":99,"term":"Tokenization (data obfuscation)","abstract":"NO","reason":"Names Apple, Device Account Number, phone wallet, card issuer specifically."}
+{"file":"d1-cards.r7.json","i":100,"term":"Data masking","abstract":"NO","reason":"Shows specific card number masked on a receipt screen."}
+{"file":"d1-cards.r7.json","i":101,"term":"Hashing (cryptography)","abstract":"NO","reason":"Names SHA-256, vendor, and specific verification action"}
+{"file":"d1-cards.r7.json","i":102,"term":"Salting (password hashing)","abstract":"NO","reason":"Names specific password, two users, and unique salt effect"}
+{"file":"d1-cards.r7.json","i":103,"term":"Digital signatures","abstract":"NO","reason":"Names a software vendor signing an update, OS verifying it."}
+{"file":"d1-cards.r7.json","i":104,"term":"Key stretching","abstract":"NO","reason":"Names PBKDF2, HMAC-SHA-256, bcrypt, and specific iteration counts."}
+{"file":"d1-cards.r7.json","i":105,"term":"Blockchain","abstract":"NO","reason":"Names specific actors (cryptocurrencies, supply chain systems) and actions."}
+{"file":"d1-cards.r7.json","i":106,"term":"Open public ledger (blockchain)","abstract":"NO","reason":"Names Bitcoin, full nodes, and specific verification action."}
+{"file":"d1-cards.r7.json","i":107,"term":"Digital certificates (PKI)","abstract":"NO","reason":"Names a specific website, CA, domain, and function."}
+{"file":"d1-cards.r7.json","i":108,"term":"Certificates: Certificate authority (CA)","abstract":"NO","reason":"Names a commercial CA, a company, domain, and TLS certificate."}
+{"file":"d1-cards.r7.json","i":109,"term":"Certificates: Certificate revocation list (CRL)","abstract":"NO","reason":"Names a server, stolen key, and specific CRL action"}
+{"file":"d1-cards.r7.json","i":110,"term":"Certificates: Online Certificate Status Protocol (OCSP)","abstract":"NO","reason":"Names browser, bank site, and specific OCSP check action"}
+{"file":"d1-cards.r7.json","i":111,"term":"Certificates: Self-signed certificate","abstract":"NO","reason":"Names admin, internal test server, browser warning, trust store."}
+{"file":"d1-cards.r7.json","i":112,"term":"Certificates: Third-party certificate","abstract":"NO","reason":"Names an online store, a public CA, and HTTPS site."}
+{"file":"d1-cards.r7.json","i":113,"term":"Certificates: Root of trust","abstract":"NO","reason":"Names browser, website, certificate chain, and root CA specifically."}
+{"file":"d1-cards.r7.json","i":114,"term":"Certificates: Certificate signing request (CSR) generation","abstract":"NO","reason":"Names a web admin performing specific actions on a server."}
+{"file":"d1-cards.r7.json","i":115,"term":"Certificates: Wildcard certificate","abstract":"NO","reason":"Names specific subdomains (www, mail, shop) under *.example.com."}
+{"file":"d1-extras.r3.json","i":0,"term":"HMAC (hash-based message authentication code)","abstract":"NO","reason":"Names API, HMAC-SHA-256, client, server, and specific action."}
+{"file":"d1-extras.r3.json","i":1,"term":"Perfect forward secrecy (PFS, DHE, ECDHE)","abstract":"NO","reason":"Names attacker, stolen key, recorded traffic, and ECDHE sessions specifically."}
+{"file":"d1-extras.r3.json","i":2,"term":"Subject Alternative Name (SAN) certificate","abstract":"NO","reason":"Names specific domains and describes securing multiple sites"}
+{"file":"d1-extras.r3.json","i":3,"term":"Registration authority (RA)","abstract":"NO","reason":"Names a company help desk, employee badge, HR record, and internal CA."}
+{"file":"d1-extras.r3.json","i":4,"term":"Initialization vector (IV)","abstract":"NO","reason":"Names AES-GCM, 96-bit IV, device reuse, and attacker forging."}
+{"file":"d2-cards.r18.json","i":0,"term":"SY0-701 Domain 2.0: Threats, Vulnerabilities, and Mitigations (22%)","abstract":"NO","reason":"Names criminal group, phishing, unpatched VPN, SOC, MFA specifically."}
+{"file":"d2-cards.r18.json","i":1,"term":"SY0-701 2.1: Compare and contrast common threat actors and motivations","abstract":"NO","reason":"Names specific actors, actions, and targets concretely."}
+{"file":"d2-cards.r18.json","i":2,"term":"Threat actors (types of attackers)","abstract":"NO","reason":"Names specific actors: ransomware gang, disgruntled employee, government unit."}
+{"file":"d2-cards.r18.json","i":3,"term":"Nation-state (threat actor)","abstract":"NO","reason":"Names Stuxnet, Iranian centrifuges, and specific actors involved."}
+{"file":"d2-cards.r18.json","i":4,"term":"Unskilled attacker (threat actor)","abstract":"NO","reason":"Names a teenager, a DDoS tool, and a school website."}
+{"file":"d2-cards.r18.json","i":5,"term":"Hacktivist (threat actor)","abstract":"NO","reason":"Names a group, company, website, and specific protest event."}
+{"file":"d2-cards.r18.json","i":6,"term":"Insider threat (threat actor)","abstract":"NO","reason":"Names a specific actor (sysadmin), action (copies database), and event (resigning)."}
+{"file":"d2-cards.r18.json","i":7,"term":"Organized crime (threat actor)","abstract":"NO","reason":"Names ransomware group, hospital network, and cryptocurrency payment."}
+{"file":"d2-cards.r18.json","i":8,"term":"Shadow IT (threat actor)","abstract":"NO","reason":"Marketing team uploads customer lists to unapproved service"}
+{"file":"d2-cards.r18.json","i":9,"term":"Attributes of threat actors","abstract":"NO","reason":"Names specific actor types with concrete attribute comparisons"}
+{"file":"d2-cards.r18.json","i":10,"term":"Internal vs external threat actor (attribute)","abstract":"NO","reason":"Names specific actors: employee abusing rights, criminal phishing from abroad."}
+{"file":"d2-cards.r18.json","i":11,"term":"Resources/funding (threat actor attribute)","abstract":"NO","reason":"Names nation-state and hacktivist with specific tooling contrast."}
+{"file":"d2-cards.r18.json","i":12,"term":"Level of sophistication/capability (threat actor attribute)","abstract":"NO","reason":"Names APT group and unskilled attacker with specific actions."}
+{"file":"d2-cards.r18.json","i":13,"term":"Threat actor motivations","abstract":"NO","reason":"Names specific actors (hacktivist, organized crime, ex-employee) with concrete motivations."}
+{"file":"d2-cards.r18.json","i":14,"term":"Data exfiltration (attacker motivation)","abstract":"NO","reason":"Specific actors, data types, and action described"}
+{"file":"d2-cards.r18.json","i":15,"term":"Espionage (attacker motivation)","abstract":"NO","reason":"Names specific actor, target, and stolen asset."}
+{"file":"d2-cards.r18.json","i":16,"term":"Service disruption (attacker motivation)","abstract":"NO","reason":"Names DDoS, online bank, holiday weekend as specific event"}
+{"file":"d2-cards.r18.json","i":17,"term":"Blackmail (attacker motivation)","abstract":"NO","reason":"Specific actors, stolen emails, and payment threat described."}
+{"file":"d2-cards.r18.json","i":18,"term":"Financial gain (attacker motivation)","abstract":"NO","reason":"Names criminal group, specific tactic (BEC), and target (finance staff)."}
+{"file":"d2-cards.r18.json","i":19,"term":"Philosophical/political beliefs (attacker motivation)","abstract":"NO","reason":"Specific group leaks energy company documents over environmental record."}
+{"file":"d2-cards.r18.json","i":20,"term":"Ethical (attacker motivation)","abstract":"NO","reason":"Names a researcher, web app, bug bounty program, and reporting action."}
+{"file":"d2-cards.r18.json","i":21,"term":"Revenge (attacker motivation)","abstract":"NO","reason":"Specific fired employee using un-disabled account to delete files."}
+{"file":"d2-cards.r18.json","i":22,"term":"Disruption/chaos (attacker motivation)","abstract":"NO","reason":"Names attacker, gaming server, traffic flood, and player disconnection."}
+{"file":"d2-cards.r18.json","i":23,"term":"War (attacker motivation)","abstract":"NO","reason":"Names power grid, malware, and military conflict as specific event."}
+{"file":"d2-cards.r18.json","i":24,"term":"SY0-701 2.2: Explain common threat vectors and attack surfaces","abstract":"NO","reason":"Names attacker, USB sticks, parking lot, RDP port, web server"}
+{"file":"d2-cards.r18.json","i":25,"term":"Message-based threat vectors","abstract":"NO","reason":"Specific fake delivery SMS with link and fee request"}
+{"file":"d2-cards.r18.json","i":26,"term":"Email (threat vector)","abstract":"NO","reason":"Names specific actor (IT), action (fake login page phishing)."}
+{"file":"d2-cards.r18.json","i":27,"term":"Short Message Service (SMS) (threat vector)","abstract":"NO","reason":"Names a specific scenario: fake bank lock text with link."}
+{"file":"d2-cards.r18.json","i":28,"term":"Instant messaging (IM) (threat vector)","abstract":"NO","reason":"Specific attacker, compromised account, and malware delivery described."}
+{"file":"d2-cards.r18.json","i":29,"term":"Image-based (threat vector)","abstract":"NO","reason":"Specific SVG email with embedded JavaScript redirecting to phishing page."}
+{"file":"d2-cards.r18.json","i":30,"term":"File-based (threat vector)","abstract":"NO","reason":"Specific Word document, macro, and malware download described."}
+{"file":"d2-cards.r18.json","i":31,"term":"Voice call (threat vector)","abstract":"NO","reason":"Specific caller impersonating help desk, stealing MFA code"}
+{"file":"d2-cards.r18.json","i":32,"term":"Removable device (threat vector)","abstract":"NO","reason":"Specific attacker, labeled USB, employee action, malware execution."}
+{"file":"d2-cards.r18.json","i":33,"term":"Vulnerable software (threat vector)","abstract":"NO","reason":"Names a specific browser plugin exploited by a malicious website."}
+{"file":"d2-cards.r18.json","i":34,"term":"Client-based vs. agentless software (vulnerable software vector)","abstract":"NO","reason":"Names specific actors, numbers, and concrete scenarios for both types."}
+{"file":"d2-cards.r18.json","i":35,"term":"Unsupported systems and applications (threat vector)","abstract":"NO","reason":"Names factory, Windows XP, control workstation — specific situation."}
+{"file":"d2-cards.r18.json","i":36,"term":"Unsecure networks (threat vector)","abstract":"NO","reason":"Names actor, setting, and specific attack action"}
+{"file":"d2-cards.r18.json","i":37,"term":"Wireless (unsecure network vector)","abstract":"NO","reason":"Specific attacker, hotel setting, and evil twin action described."}
+{"file":"d2-cards.r18.json","i":38,"term":"Wired (unsecure network vector)","abstract":"NO","reason":"Names a visitor, laptop, Ethernet jack, and specific action."}
+{"file":"d2-cards.r18.json","i":39,"term":"Bluetooth (unsecure network vector)","abstract":"NO","reason":"Names attacker, location, target, and specific exploit (BlueBorne)."}
+{"file":"d2-cards.r18.json","i":40,"term":"Open service ports (threat vector)","abstract":"NO","reason":"Names specific port, service, actor, and action taken."}
+{"file":"d2-cards.r18.json","i":41,"term":"Default credentials (threat vector)","abstract":"NO","reason":"Names Mirai botnet, IoT cameras, and specific action of logging in."}
+{"file":"d2-cards.r18.json","i":42,"term":"Supply chain (threat vector)","abstract":"NO","reason":"Names attackers, IT vendor, malware, and software update mechanism."}
+{"file":"d2-cards.r18.json","i":43,"term":"Managed service providers (MSPs) (supply chain vector)","abstract":"NO","reason":"Names Kaseya VSA, July 2021, ransomware, specific actors and event."}
+{"file":"d2-cards.r18.json","i":44,"term":"Vendors (supply chain vector)","abstract":"NO","reason":"Names Target, 2013 breach, HVAC vendor, and stolen credentials."}
+{"file":"d2-cards.r18.json","i":45,"term":"Suppliers (supply chain vector)","abstract":"NO","reason":"Names specific counterfeit switches, unauthorized reseller, and modified firmware."}
+{"file":"d2-cards.r18.json","i":46,"term":"Human vectors/social engineering","abstract":"NO","reason":"Specific caller, manager, help desk worker, password reset."}
+{"file":"d2-cards.r18.json","i":47,"term":"Phishing (social engineering)","abstract":"NO","reason":"Names Microsoft 365, fake sign-in page, and password capture."}
+{"file":"d2-cards.r18.json","i":48,"term":"Vishing (social engineering)","abstract":"NO","reason":"Specific caller, spoofed bank number, victim, and PIN request."}
+{"file":"d2-cards.r18.json","i":49,"term":"Smishing (social engineering)","abstract":"NO","reason":"Specific text message with fake toll payment scenario"}
+{"file":"d2-cards.r18.json","i":50,"term":"Misinformation/disinformation (social engineering)","abstract":"NO","reason":"Names specific actors (fake accounts), target (company), and action."}
+{"file":"d2-cards.r18.json","i":51,"term":"Impersonation (social engineering)","abstract":"NO","reason":"Specific attacker, vest, electricity company claim, server room entry."}
+{"file":"d2-cards.r18.json","i":52,"term":"Business email compromise (BEC) (social engineering)","abstract":"NO","reason":"Names finance clerk, CFO, supplier bank details change"}
+{"file":"d2-cards.r18.json","i":53,"term":"Pretexting (social engineering)","abstract":"NO","reason":"Specific caller impersonating insurer to extract personal data"}
+{"file":"d2-cards.r18.json","i":54,"term":"Watering hole (social engineering attack)","abstract":"NO","reason":"Names specific actors (attackers, engineers, defense companies) and a concrete scenario."}
+{"file":"d2-cards.r18.json","i":55,"term":"Brand impersonation (social engineering)","abstract":"NO","reason":"Names PayPal, fake logo, account limitation, and fake login page."}
+{"file":"d2-cards.r18.json","i":56,"term":"Typosquatting (social engineering)","abstract":"NO","reason":"Names specific domains (gooogle.com, micorsoft.com) and actor."}
+{"file":"d2-cards.r18.json","i":57,"term":"SY0-701 2.3: Explain various types of vulnerabilities","abstract":"NO","reason":"Names specific vulnerabilities: SQL injection, public bucket, VM escape."}
+{"file":"d2-cards.r18.json","i":58,"term":"Application vulnerabilities","abstract":"NO","reason":"Shows specific actor, mechanism (input length unchecked), and outcome (memory overwrite)."}
+{"file":"d2-cards.r18.json","i":59,"term":"Memory injection (application vulnerability)","abstract":"NO","reason":"Names malware, DLL, browser process, and specific evasion goal."}
+{"file":"d2-cards.r18.json","i":60,"term":"Buffer overflow (application vulnerability)","abstract":"NO","reason":"Specific login field, 5000 chars, 64-byte buffer, return address overwritten."}
+{"file":"d2-cards.r18.json","i":61,"term":"Race conditions (application vulnerability)","abstract":"NO","reason":"Shows specific actor, system, and concrete overdraft outcome."}
+{"file":"d2-cards.r18.json","i":62,"term":"Time-of-check (TOC) (race condition)","abstract":"NO","reason":"Names specific file, action, and timestamp in a concrete scenario."}
+{"file":"d2-cards.r18.json","i":63,"term":"Time-of-use (TOU) (race condition)","abstract":"NO","reason":"Specific attacker swapping /tmp/report for /etc/passwd symlink"}
+{"file":"d2-cards.r18.json","i":64,"term":"Malicious update (application vulnerability)","abstract":"NO","reason":"Names SolarWinds Orion, 2020, backdoor, and 18,000 customers."}
+{"file":"d2-cards.r18.json","i":65,"term":"Operating system (OS)-based vulnerabilities","abstract":"NO","reason":"Names Microsoft, Patch Tuesday, Windows, and privilege escalation scenario"}
+{"file":"d2-cards.r18.json","i":66,"term":"Web-based vulnerabilities","abstract":"NO","reason":"Shows specific search box, database query, and user table dump."}
+{"file":"d2-cards.r18.json","i":67,"term":"Structured Query Language injection (SQLi) (web vulnerability)","abstract":"NO","reason":"Shows specific payload, login field, and concrete outcome."}
+{"file":"d2-cards.r18.json","i":68,"term":"Cross-site scripting (XSS) (web vulnerability)","abstract":"NO","reason":"Names attacker, forum, script tag, session cookie theft"}
+{"file":"d2-cards.r18.json","i":69,"term":"Hardware vulnerabilities","abstract":"NO","reason":"Names a network printer with unfixed firmware flaw"}
+{"file":"d2-cards.r18.json","i":70,"term":"Firmware (hardware vulnerability)","abstract":"NO","reason":"Names a specific server controller, attackers, and remote control action."}
+{"file":"d2-cards.r18.json","i":71,"term":"End-of-life (EOL) (hardware vulnerability)","abstract":"NO","reason":"Names a specific router model, RCE flaw, and no fix scenario."}
+{"file":"d2-cards.r18.json","i":72,"term":"Legacy (hardware vulnerability)","abstract":"NO","reason":"Names hospital, MRI controller, 20-year-old OS, specific cost"}
+{"file":"d2-cards.r18.json","i":73,"term":"Virtualization vulnerabilities","abstract":"NO","reason":"Specific hypervisor driver flaw enabling cross-VM memory read."}
+{"file":"d2-cards.r18.json","i":74,"term":"Virtual machine (VM) escape (virtualization vulnerability)","abstract":"NO","reason":"Names Pwn2Own 2017, VMware Workstation, specific chained exploits."}
+{"file":"d2-cards.r18.json","i":75,"term":"Resource reuse (virtualization vulnerability)","abstract":"NO","reason":"Shows specific VM, disk blocks, and recovered customer files."}
+{"file":"d2-cards.r18.json","i":76,"term":"Cloud-specific vulnerabilities","abstract":"NO","reason":"Names a company, a specific misconfiguration, and a concrete consequence."}
+{"file":"d2-cards.r18.json","i":77,"term":"Supply chain vulnerabilities","abstract":"NO","reason":"Names Log4j, a specific library, flaw, and year."}
+{"file":"d2-cards.r18.json","i":78,"term":"Service provider (supply chain vulnerability)","abstract":"NO","reason":"Names a specific payroll company breach exposing client employee bank details."}
+{"file":"d2-cards.r18.json","i":79,"term":"Hardware provider (supply chain vulnerability)","abstract":"NO","reason":"Names F-Secure, Cisco switches, year, and specific failure event."}
+{"file":"d2-cards.r18.json","i":80,"term":"Software provider (supply chain vulnerability)","abstract":"NO","reason":"Names Log4j, a specific library, and its real-world impact."}
+{"file":"d2-cards.r18.json","i":81,"term":"Cryptographic vulnerabilities","abstract":"NO","reason":"Names SSL 3.0, MD5, and specific attack outcome."}
+{"file":"d2-cards.r18.json","i":82,"term":"Misconfiguration (vulnerability)","abstract":"NO","reason":"Names a specific database server, open password, and testing scenario."}
+{"file":"d2-cards.r18.json","i":83,"term":"Mobile device vulnerabilities","abstract":"NO","reason":"Names an employee, company iPhone, and specific spyware outcome."}
+{"file":"d2-cards.r18.json","i":84,"term":"Side loading (mobile device vulnerability)","abstract":"NO","reason":"Specific user, forum, APK, malware scenario described."}
+{"file":"d2-cards.r18.json","i":85,"term":"Jailbreaking (mobile device vulnerability)","abstract":"NO","reason":"Names a user, iPhone, and specific action of reaching system files."}
+{"file":"d2-cards.r18.json","i":86,"term":"Zero-day (vulnerability)","abstract":"NO","reason":"Names attackers, browser flaw, weeks, vendor, and fix."}
+{"file":"d2-cards.r18.json","i":87,"term":"SY0-701 2.4: Given a scenario, analyze indicators of malicious activity","abstract":"NO","reason":"Specific analyst, account, locations, log gap, and conclusion."}
+{"file":"d2-cards.r18.json","i":88,"term":"Malware attacks","abstract":"NO","reason":"Names user, Trojan, fake invoice, and ransomware spreading."}
+{"file":"d2-cards.r18.json","i":89,"term":"Ransomware (malware)","abstract":"NO","reason":"Names WannaCry, date, countries, Bitcoin amount, and countdown timer."}
+{"file":"d2-cards.r18.json","i":90,"term":"Trojan (malware)","abstract":"NO","reason":"Names specific software, action, and attacker gaining control"}
+{"file":"d2-cards.r18.json","i":91,"term":"Worm (malware)","abstract":"NO","reason":"Names WannaCry, EternalBlue, MS17-010, TCP 445 specifically"}
+{"file":"d2-cards.r18.json","i":92,"term":"Spyware (malware)","abstract":"NO","reason":"Names a specific toolbar recording websites and capturing form entries."}
+{"file":"d2-cards.r18.json","i":93,"term":"Bloatware (malware category)","abstract":"NO","reason":"Names specific preinstalled software types and a known flaw."}
+{"file":"d2-cards.r18.json","i":94,"term":"Virus (malware)","abstract":"NO","reason":"Names a specific macro virus infecting spreadsheet documents when opened."}
+{"file":"d2-cards.r18.json","i":95,"term":"Keylogger (malware)","abstract":"NO","reason":"Names a hotel PC, guest, and webmail password capture."}
+{"file":"d2-cards.r18.json","i":96,"term":"Logic bomb (malware)","abstract":"NO","reason":"Names administrator, payroll database, and account-disabled trigger."}
+{"file":"d2-cards.r18.json","i":97,"term":"Rootkit (malware)","abstract":"NO","reason":"Names kernel, Task Manager, antivirus scans as specific mechanisms"}
+{"file":"d2-cards.r18.json","i":98,"term":"Physical attacks","abstract":"NO","reason":"Names attacker, badge cloning, coffee line, and office entry."}
+{"file":"d2-cards.r18.json","i":99,"term":"Brute force (physical attack)","abstract":"NO","reason":"Names an intruder performing specific physical actions on specific doors."}
+{"file":"d2-cards.r18.json","i":100,"term":"Radio frequency identification (RFID) cloning (physical attack)","abstract":"NO","reason":"Names attacker, employee, elevator, server room, specific actions"}
+{"file":"d2-cards.r18.json","i":101,"term":"Environmental (physical attack)","abstract":"NO","reason":"Specific actors hack HVAC, specific consequence: servers overheat and shut down."}
+{"file":"d2-cards.r18.json","i":102,"term":"Network attacks","abstract":"NO","reason":"Specific actor poisoning ARP tables on a LAN"}
+{"file":"d2-cards.r18.json","i":103,"term":"Distributed denial-of-service (DDoS) (network attack)","abstract":"NO","reason":"Names Mirai botnet, Dyn, IoT devices, and 2016 event."}
+{"file":"d2-cards.r18.json","i":104,"term":"Amplified DDoS (network attack)","abstract":"NO","reason":"Names NTP monlist queries, specific amplification, and victim."}
+{"file":"d2-cards.r18.json","i":105,"term":"Reflected DDoS (network attack)","abstract":"NO","reason":"Names attackers, DNS queries, victim's IP, open resolvers"}
+{"file":"d2-cards.r18.json","i":106,"term":"Domain Name System (DNS) attacks (network attack)","abstract":"NO","reason":"Specific actors, target (bank), and mechanism described."}
+{"file":"d2-cards.r18.json","i":107,"term":"Wireless (network attack)","abstract":"NO","reason":"Specific attacker using deauth frames to redirect to evil twin."}
+{"file":"d2-cards.r18.json","i":108,"term":"On-path attack (network attack)","abstract":"NO","reason":"Names café network, victim's laptop, attacker's machine specifically."}
+{"file":"d2-cards.r18.json","i":109,"term":"Credential replay (network attack)","abstract":"NO","reason":"Names attacker, NTLM hash, workstation, and pass-the-hash technique."}
+{"file":"d2-cards.r18.json","i":110,"term":"Malicious code (network attack)","abstract":"NO","reason":"Specific Magecart attack with actors, method, and target."}
+{"file":"d2-cards.r18.json","i":111,"term":"Application attacks","abstract":"NO","reason":"Shows specific directory traversal and SQL injection on a login page."}
+{"file":"d2-cards.r18.json","i":112,"term":"Injection (application attack)","abstract":"NO","reason":"Shows specific SQL injection payload in a web form input."}
+{"file":"d2-cards.r18.json","i":113,"term":"Buffer overflow (application attack)","abstract":"NO","reason":"Shows specific crash, logs, and 'A' characters in username field."}
+{"file":"d2-cards.r18.json","i":114,"term":"Replay (application attack)","abstract":"NO","reason":"Specific attacker stealing cookie over Wi-Fi to hijack session."}
+{"file":"d2-cards.r18.json","i":115,"term":"Privilege escalation (application attack)","abstract":"NO","reason":"Specific actor (standard user), system (SYSTEM service), and action described."}
+{"file":"d2-cards.r18.json","i":116,"term":"Forgery (application attack)","abstract":"NO","reason":"Names a malicious page, bank, logged-in victim, and specific action."}
+{"file":"d2-cards.r18.json","i":117,"term":"Directory traversal (application attack)","abstract":"NO","reason":"Shows specific URL, path traversal payload, and returned file."}
+{"file":"d2-cards.r18.json","i":118,"term":"Cryptographic attacks","abstract":"NO","reason":"Names attacker, browser, server, and specific downgrade action"}
+{"file":"d2-cards.r18.json","i":119,"term":"Downgrade (cryptographic attack)","abstract":"NO","reason":"Names POODLE attack, SSL 3.0, and session cookies specifically."}
+{"file":"d2-cards.r18.json","i":120,"term":"Collision (cryptographic attack)","abstract":"NO","reason":"Names specific actors, systems, events, and years."}
+{"file":"d2-cards.r18.json","i":121,"term":"Birthday (cryptographic attack)","abstract":"NO","reason":"Names specific numbers: 23 people, 64-bit hash, 2^32 attempts."}
+{"file":"d2-cards.r18.json","i":122,"term":"Password attacks","abstract":"NO","reason":"Shows specific actor behavior: 500 accounts, specific password 'Spring2026!'."}
+{"file":"d2-cards.r18.json","i":123,"term":"Password spraying (password attack)","abstract":"NO","reason":"Names attacker, specific passwords, directory, and timing."}
+{"file":"d2-cards.r18.json","i":124,"term":"Brute force (password attack)","abstract":"NO","reason":"Specific attacker stealing hash database and running GPU guesses"}
+{"file":"d2-cards.r18.json","i":125,"term":"Indicators of malicious activity (indicators of compromise)","abstract":"NO","reason":"Specific analyst, deleted logs, admin login from two countries"}
+{"file":"d2-cards.r18.json","i":126,"term":"Account lockout (indicator)","abstract":"NO","reason":"Shows specific users calling help desk about locked accounts."}
+{"file":"d2-cards.r18.json","i":127,"term":"Concurrent session usage (indicator)","abstract":"NO","reason":"Names a specific user, office PC, and unknown laptop."}
+{"file":"d2-cards.r18.json","i":128,"term":"Blocked content (indicator)","abstract":"NO","reason":"Names a web proxy, a PC, and a specific C2 domain."}
+{"file":"d2-cards.r18.json","i":129,"term":"Impossible travel (indicator)","abstract":"NO","reason":"Shows specific user, cities, and timestamps in a concrete scenario."}
+{"file":"d2-cards.r18.json","i":130,"term":"Resource consumption (indicator)","abstract":"NO","reason":"Names a file server, specific data volume, time, and destination."}
+{"file":"d2-cards.r18.json","i":131,"term":"Resource inaccessibility (indicator)","abstract":"NO","reason":"Shows users unable to open files with ransom note"}
+{"file":"d2-cards.r18.json","i":132,"term":"Out-of-cycle logging (indicator)","abstract":"NO","reason":"Specific OS patch at 3 a.m. Sunday, deviating from Tuesday schedule."}
+{"file":"d2-cards.r18.json","i":133,"term":"Published/documented (indicator)","abstract":"NO","reason":"Names a company, customer database, and dark web forum event."}
+{"file":"d2-cards.r18.json","i":134,"term":"Missing logs (indicator)","abstract":"NO","reason":"Names specific system, time gap, and log-clear event"}
+{"file":"d2-cards.r18.json","i":135,"term":"SY0-701 2.5: Explain the purpose of mitigation techniques used to secure the enterprise","abstract":"NO","reason":"Names company, card terminals, segmentation, and admin rights removal."}
+{"file":"d2-cards.r18.json","i":136,"term":"Segmentation (mitigation technique)","abstract":"NO","reason":"Names specific actors (POS terminals, office PCs), system (VLAN), and event (breach containment)."}
+{"file":"d2-cards.r18.json","i":137,"term":"Access control (mitigation technique)","abstract":"NO","reason":"Names specific actor (HR staff) and resource (personnel folder)."}
+{"file":"d2-cards.r18.json","i":138,"term":"Access control list (ACL) (mitigation technique)","abstract":"NO","reason":"Names router, database subnet, TCP 1433, application servers specifically."}
+{"file":"d2-cards.r18.json","i":139,"term":"Permissions (mitigation technique)","abstract":"NO","reason":"Names specific actor (interns), resource (policy library), and permission (read-only)."}
+{"file":"d2-cards.r18.json","i":140,"term":"Application allow list (mitigation technique)","abstract":"NO","reason":"Names a kiosk PC, specific apps, and blocks malware."}
+{"file":"d2-cards.r18.json","i":141,"term":"Isolation (mitigation technique)","abstract":"NO","reason":"Names specific actors (infected laptop, browser) and systems (quarantine network, sandbox)."}
+{"file":"d2-cards.r18.json","i":142,"term":"Patching (mitigation technique)","abstract":"NO","reason":"Names IT, browser, 24 hours, zero-day exploit — specific event."}
+{"file":"d2-cards.r18.json","i":143,"term":"Encryption (mitigation technique)","abstract":"NO","reason":"Names specific systems (full disk encryption, TLS) and scenarios (stolen laptop, web traffic)."}
+{"file":"d2-cards.r18.json","i":144,"term":"Monitoring (mitigation technique)","abstract":"NO","reason":"Names SIEM, security team, admin account, and specific login event."}
+{"file":"d2-cards.r18.json","i":145,"term":"Least privilege (mitigation technique)","abstract":"NO","reason":"Names specific role, actions, and access boundary."}
+{"file":"d2-cards.r18.json","i":146,"term":"Configuration enforcement (mitigation technique)","abstract":"NO","reason":"Names laptop, antivirus, patches, NAC, and remediation specifically."}
+{"file":"d2-cards.r18.json","i":147,"term":"Decommissioning (mitigation technique)","abstract":"NO","reason":"Names specific actions: drives wiped/shredded, DNS and firewall rules removed."}
+{"file":"d2-cards.r18.json","i":148,"term":"Hardening techniques (mitigation)","abstract":"NO","reason":"Names specific actions: removing services, changing password, enabling firewall, installing EDR."}
+{"file":"d2-cards.r18.json","i":149,"term":"Encryption (hardening technique)","abstract":"NO","reason":"Names BitLocker, company laptops, and specific deployment action."}
+{"file":"d2-cards.r18.json","i":150,"term":"Installation of endpoint protection (hardening technique)","abstract":"NO","reason":"Specific EDR agent detects file encryption and isolates laptop."}
+{"file":"d2-cards.r18.json","i":151,"term":"Host-based firewall (hardening technique)","abstract":"NO","reason":"Names Windows Defender, laptop, public Wi-Fi, specific action"}
+{"file":"d2-cards.r18.json","i":152,"term":"Host-based intrusion prevention system (HIPS) (hardening technique)","abstract":"NO","reason":"Shows HIPS blocking a specific program modifying system files."}
+{"file":"d2-cards.r18.json","i":153,"term":"Disabling ports/protocols (hardening technique)","abstract":"NO","reason":"Names specific protocols, server, and TCP port numbers."}
+{"file":"d2-cards.r18.json","i":154,"term":"Default password changes (hardening technique)","abstract":"NO","reason":"Names specific device (IP camera), default credentials, and action taken."}
+{"file":"d2-cards.r18.json","i":155,"term":"Removal of unnecessary software (hardening technique)","abstract":"NO","reason":"Specific laptop, bloatware removal, and issuance described."}
+{"file":"d2-extras.r7.json","i":0,"term":"Drive-by download (drive-by compromise)","abstract":"NO","reason":"Names actor, system, and specific event sequence"}
+{"file":"d2-extras.r7.json","i":1,"term":"Botnet and command and control (C2)","abstract":"NO","reason":"Names Mirai, specific devices, default passwords, and DDoS action."}
+{"file":"d2-extras.r7.json","i":2,"term":"Session hijacking","abstract":"NO","reason":"Shows specific XSS script stealing shopper's cookie and attacker using it."}
+{"file":"d2-extras.r7.json","i":3,"term":"Evil twin and rogue access point","abstract":"NO","reason":"Specific attacker, airport setting, fake login page, and stolen credentials."}
+{"file":"d2-extras.r7.json","i":4,"term":"Fileless malware","abstract":"NO","reason":"Names macro, PowerShell, WMI, memory, and reboot persistence specifically."}
+{"file":"d2-extras.r7.json","i":5,"term":"Dictionary, rainbow table and credential stuffing attacks","abstract":"NO","reason":"Shows attackers reusing leaked credentials against a bank login."}
+{"file":"d3-cards.r8.json","i":0,"term":"SY0-701 Domain 3.0: Security Architecture (18%)","abstract":"NO","reason":"Names a factory, specific segmentation, cloud regions, encryption, backups."}
+{"file":"d3-cards.r8.json","i":1,"term":"SY0-701 3.1: Compare and contrast security implications of different architecture models","abstract":"NO","reason":"Names specific actors, systems, and trade-offs being weighed."}
+{"file":"d3-cards.r8.json","i":2,"term":"Architecture and infrastructure concepts (SY0-701 3.1)","abstract":"NO","reason":"Names a company comparing specific hosting options for a portal."}
+{"file":"d3-cards.r8.json","i":3,"term":"Cloud (architecture model)","abstract":"NO","reason":"Names a startup using a specific IaaS platform"}
+{"file":"d3-cards.r8.json","i":4,"term":"Responsibility matrix (cloud shared responsibility)","abstract":"NO","reason":"Names IaaS/SaaS models, specifies who patches OS and manages accounts."}
+{"file":"d3-cards.r8.json","i":5,"term":"Hybrid cloud considerations","abstract":"NO","reason":"Names specific systems, VPN link, and account sync task."}
+{"file":"d3-cards.r8.json","i":6,"term":"Third-party vendors (cloud consideration)","abstract":"NO","reason":"Names specific actor (MSP), event (breach), and consequence (attackers reach systems)."}
+{"file":"d3-cards.r8.json","i":7,"term":"Infrastructure as code (IaC)","abstract":"NO","reason":"Names a team, Terraform, Git, and specific deployment scenario"}
+{"file":"d3-cards.r8.json","i":8,"term":"Serverless architecture","abstract":"NO","reason":"Names specific actor, event (image upload), and action (thumbnail creation)."}
+{"file":"d3-cards.r8.json","i":9,"term":"Microservices architecture","abstract":"NO","reason":"Names specific services (inventory, payment, shipping) and a concrete failure scenario."}
+{"file":"d3-cards.r8.json","i":10,"term":"Network infrastructure (architecture model)","abstract":"NO","reason":"Names hospital, medical devices, guest Wi-Fi, staff workstations specifically."}
+{"file":"d3-cards.r8.json","i":11,"term":"Physical isolation (network infrastructure)","abstract":"NO","reason":"Names a bank, card-processing systems, and office network specifically."}
+{"file":"d3-cards.r8.json","i":12,"term":"Air-gapped network","abstract":"NO","reason":"Names Stuxnet, USB drives, and uranium enrichment plant specifically."}
+{"file":"d3-cards.r8.json","i":13,"term":"Logical segmentation (network infrastructure)","abstract":"NO","reason":"Names specific actors, VLAN numbers, and ACL blocking action."}
+{"file":"d3-cards.r8.json","i":14,"term":"Software-defined networking (SDN)","abstract":"NO","reason":"Names administrator, controller, switches, and specific action"}
+{"file":"d3-cards.r8.json","i":15,"term":"On-premises architecture","abstract":"NO","reason":"Names a defense contractor with specific servers in a locked data center."}
+{"file":"d3-cards.r8.json","i":16,"term":"Centralized vs. decentralized architecture","abstract":"NO","reason":"Names specific systems: central auth server and blockchain ledger."}
+{"file":"d3-cards.r8.json","i":17,"term":"Containerization","abstract":"NO","reason":"Names a team shipping an API across specific environments"}
+{"file":"d3-cards.r8.json","i":18,"term":"Virtualization","abstract":"NO","reason":"Names specific VM types (web, database, mail) on one server."}
+{"file":"d3-cards.r8.json","i":19,"term":"Internet of Things (IoT)","abstract":"NO","reason":"Names Mirai botnet, 2016, specific devices, and DDoS attacks."}
+{"file":"d3-cards.r8.json","i":20,"term":"Industrial control systems (ICS)/supervisory control and data acquisition (SCADA)","abstract":"NO","reason":"Names water utility, pumps, chemical dosing, city stations"}
+{"file":"d3-cards.r8.json","i":21,"term":"Real-time operating system (RTOS)","abstract":"NO","reason":"Names a specific system (ABS) with a concrete timing requirement."}
+{"file":"d3-cards.r8.json","i":22,"term":"Embedded systems","abstract":"NO","reason":"Names a specific device (infusion pump) with a concrete scenario."}
+{"file":"d3-cards.r8.json","i":23,"term":"High availability (architecture concept)","abstract":"NO","reason":"Names specific actors, components, and setup"}
+{"file":"d3-cards.r8.json","i":24,"term":"Architecture considerations (SY0-701 3.1)","abstract":"NO","reason":"Names cloud vs on-premises, seasonal app, scalability, cost, patching."}
+{"file":"d3-cards.r8.json","i":25,"term":"Availability (architecture consideration)","abstract":"NO","reason":"Names e-commerce site, multi-region deployment, and sales impact."}
+{"file":"d3-cards.r8.json","i":26,"term":"Resilience (architecture consideration)","abstract":"NO","reason":"Names specific system, service crash, and degraded behavior."}
+{"file":"d3-cards.r8.json","i":27,"term":"Cost (architecture consideration)","abstract":"NO","reason":"Names a small business choosing SaaS email over servers."}
+{"file":"d3-cards.r8.json","i":28,"term":"Responsiveness (architecture consideration)","abstract":"NO","reason":"Names a trading platform, servers near exchange, specific action."}
+{"file":"d3-cards.r8.json","i":29,"term":"Scalability (architecture consideration)","abstract":"NO","reason":"Names a ticket site, concert event, and specific scaling action."}
+{"file":"d3-cards.r8.json","i":30,"term":"Ease of deployment (architecture consideration)","abstract":"NO","reason":"Names IaC, branch office, minutes, and tested template specifically."}
+{"file":"d3-cards.r8.json","i":31,"term":"Risk transference (architecture consideration)","abstract":"NO","reason":"Names SaaS provider, email, and specific transferred responsibilities"}
+{"file":"d3-cards.r8.json","i":32,"term":"Ease of recovery (architecture consideration)","abstract":"NO","reason":"Names cloud VM, IaC template, snapshot, and specific recovery time."}
+{"file":"d3-cards.r8.json","i":33,"term":"Patch availability (architecture consideration)","abstract":"NO","reason":"Names a vendor, old OS, and specific consequence of unpatched flaw."}
+{"file":"d3-cards.r8.json","i":34,"term":"Inability to patch (architecture consideration)","abstract":"NO","reason":"Names hospital, imaging system, vendor validation, and isolation"}
+{"file":"d3-cards.r8.json","i":35,"term":"Power (architecture consideration)","abstract":"NO","reason":"Names a company moving to cloud, removing need for generators."}
+{"file":"d3-cards.r8.json","i":36,"term":"Compute (architecture consideration)","abstract":"NO","reason":"Names a sensor, cloud workload, and specific CPU scaling action."}
+{"file":"d3-cards.r8.json","i":37,"term":"SY0-701 3.2: Given a scenario, apply security principles to secure enterprise infrastructure","abstract":"NO","reason":"Names specific devices (WAF, IPS, jump server) in a specific context (data center design)."}
+{"file":"d3-cards.r8.json","i":38,"term":"Infrastructure considerations (SY0-701 3.2)","abstract":"NO","reason":"Names a network architect planning specific zones and firewalls"}
+{"file":"d3-cards.r8.json","i":39,"term":"Device placement (network security)","abstract":"NO","reason":"Names specific devices, locations, and network zones"}
+{"file":"d3-cards.r8.json","i":40,"term":"Security zones","abstract":"NO","reason":"Names specific servers, zones, and port restriction"}
+{"file":"d3-cards.r8.json","i":41,"term":"Attack surface (infrastructure)","abstract":"NO","reason":"Names specific actions: disabling services, closing firewall ports on a server."}
+{"file":"d3-cards.r8.json","i":42,"term":"Connectivity (infrastructure consideration)","abstract":"NO","reason":"Names branch offices, HQ, VPN tunnels, backup cellular link."}
+{"file":"d3-cards.r8.json","i":43,"term":"Failure modes (security device)","abstract":"NO","reason":"Names specific device (inline IPS), behavior (fail-open), and outcome (website stays up)."}
+{"file":"d3-cards.r8.json","i":44,"term":"Fail-open","abstract":"NO","reason":"Names specific actor (IPS), system (store), and event (fail to pass-through)."}
+{"file":"d3-cards.r8.json","i":45,"term":"Fail-closed","abstract":"NO","reason":"Names a specific firewall, classified network, and crash event."}
+{"file":"d3-cards.r8.json","i":46,"term":"Device attribute (network security device)","abstract":"NO","reason":"Names specific devices (IPS, IDS) and their concrete attributes."}
+{"file":"d3-cards.r8.json","i":47,"term":"Active vs. passive (device attribute)","abstract":"NO","reason":"Names specific actors (IPS, IDS) and actions (drops, logs)."}
+{"file":"d3-cards.r8.json","i":48,"term":"Inline vs. tap/monitor (device attribute)","abstract":"NO","reason":"Names specific devices (IPS, IDS), locations, and connections."}
+{"file":"d3-cards.r8.json","i":49,"term":"Network appliances (security)","abstract":"NO","reason":"Names specific appliances, locations, and their functions concretely."}
+{"file":"d3-cards.r8.json","i":50,"term":"Jump server","abstract":"NO","reason":"Names admins, SSH, jump server, database servers specifically"}
+{"file":"d3-cards.r8.json","i":51,"term":"Proxy server","abstract":"NO","reason":"Names employees, forward proxy, blocking malicious sites, logging."}
+{"file":"d3-cards.r8.json","i":52,"term":"Intrusion prevention system (IPS)/intrusion detection system (IDS)","abstract":"NO","reason":"Names specific actions: IPS drops SQL injection packets, IDS alerts SOC about port scan."}
+{"file":"d3-cards.r8.json","i":53,"term":"Load balancer","abstract":"NO","reason":"Names four web servers, health checks, and specific routing behavior."}
+{"file":"d3-cards.r8.json","i":54,"term":"Sensors (network appliance)","abstract":"NO","reason":"Names network segments, traffic metadata, central console, specific action"}
+{"file":"d3-cards.r8.json","i":55,"term":"Port security (network access control)","abstract":"NO","reason":"Names a visitor, laptop, wall jack, and 802.1X authentication failure."}
+{"file":"d3-cards.r8.json","i":56,"term":"802.1X (port-based network access control)","abstract":"NO","reason":"Names employee laptop, office Wi-Fi, RADIUS, certificate, access point"}
+{"file":"d3-cards.r8.json","i":57,"term":"Extensible Authentication Protocol (EAP)","abstract":"NO","reason":"Names a company, EAP-TLS, certificates, and mutual authentication."}
+{"file":"d3-cards.r8.json","i":58,"term":"Firewall types (SY0-701)","abstract":"YES","reason":"Generic 'a company uses' with no specifics on traffic or events"}
+{"file":"d3-cards.r8.json","i":59,"term":"Web application firewall (WAF)","abstract":"NO","reason":"Names online store, checkout pages, SQL injection, PCI DSS specifically."}
+{"file":"d3-cards.r8.json","i":60,"term":"Unified threat management (UTM)","abstract":"NO","reason":"Names a specific 20-person office buying one UTM box for specific functions."}
+{"file":"d3-cards.r8.json","i":61,"term":"Next-generation firewall (NGFW)","abstract":"NO","reason":"Names a company, specific apps, and port 443 detail."}
+{"file":"d3-cards.r8.json","i":62,"term":"Layer 4 vs. Layer 7 firewall","abstract":"NO","reason":"Names specific port (443), protocol (TCP), and specific action (approved web apps)."}
+{"file":"d3-cards.r8.json","i":63,"term":"Secure communication/access (SY0-701 3.2)","abstract":"NO","reason":"Names remote staff, branches, TLS VPN, IPSec, SD-WAN specifically."}
+{"file":"d3-cards.r8.json","i":64,"term":"Virtual private network (VPN)","abstract":"NO","reason":"Names two offices, firewalls, and site-to-site VPN specifically."}
+{"file":"d3-cards.r8.json","i":65,"term":"Remote access (secure communication)","abstract":"NO","reason":"Names administrator, VPN, MFA, SSH, and server specifically."}
+{"file":"d3-cards.r8.json","i":66,"term":"Tunneling (secure communication)","abstract":"NO","reason":"Names a remote worker, hotel Wi-Fi, TLS tunnel, corporate network."}
+{"file":"d3-cards.r8.json","i":67,"term":"Transport Layer Security (TLS) tunnel/VPN","abstract":"NO","reason":"Names contractors, company portal, internal web apps, specific action"}
+{"file":"d3-cards.r8.json","i":68,"term":"Internet protocol security (IPSec)","abstract":"NO","reason":"Names two data centers, routers, and tunnel-mode VPN."}
+{"file":"d3-cards.r8.json","i":69,"term":"Software-defined wide area network (SD-WAN)","abstract":"NO","reason":"Names a retail chain, specific traffic, broadband, LTE fallback."}
+{"file":"d3-cards.r8.json","i":70,"term":"Secure access service edge (SASE)","abstract":"NO","reason":"Names remote employees, SASE provider, cloud PoP, specific action"}
+{"file":"d3-cards.r8.json","i":71,"term":"Selection of effective controls (enterprise infrastructure)","abstract":"NO","reason":"Names legacy controller, isolated segment, firewall, specific control types."}
+{"file":"d3-cards.r8.json","i":72,"term":"SY0-701 3.3: Compare and contrast concepts and strategies to protect data","abstract":"NO","reason":"Names specific actions: tokenize card numbers, encrypt laptops, EU data centers."}
+{"file":"d3-cards.r8.json","i":73,"term":"Data types (SY0-701 3.3)","abstract":"NO","reason":"Hospital holds specific data types with distinct handling rules"}
+{"file":"d3-cards.r8.json","i":74,"term":"Regulated data","abstract":"NO","reason":"Names a clinic, HIPAA, patient records, and breach reporting."}
+{"file":"d3-cards.r8.json","i":75,"term":"Trade secret (data type)","abstract":"NO","reason":"Names a specific soft-drink formula, employees, and NDAs."}
+{"file":"d3-cards.r8.json","i":76,"term":"Intellectual property (data type)","abstract":"NO","reason":"Names a game studio with specific assets and actors."}
+{"file":"d3-cards.r8.json","i":77,"term":"Legal information (data type)","abstract":"NO","reason":"Names a law firm, privileged communications, and restricted file shares."}
+{"file":"d3-cards.r8.json","i":78,"term":"Financial information (data type)","abstract":"NO","reason":"Names attackers, a specific report, and insider trading action."}
+{"file":"d3-cards.r8.json","i":79,"term":"Human-readable vs. non-human-readable data","abstract":"NO","reason":"Names DLP system, QR code, image, and credit card number specifically."}
+{"file":"d3-cards.r8.json","i":80,"term":"Data classifications (SY0-701 3.3)","abstract":"NO","reason":"Names specific data types (press releases, HR files, merger plans) with labels."}
+{"file":"d3-cards.r8.json","i":81,"term":"Sensitive (data classification)","abstract":"NO","reason":"Names specific data types (home addresses, SSNs) and actor (employee)."}
+{"file":"d3-cards.r8.json","i":82,"term":"Confidential (data classification)","abstract":"NO","reason":"Names source code, unreleased product, and development team specifically."}
+{"file":"d3-cards.r8.json","i":83,"term":"Public (data classification)","abstract":"NO","reason":"Names specific artifacts: product brochures and annual report."}
+{"file":"d3-cards.r8.json","i":84,"term":"Restricted (data classification)","abstract":"NO","reason":"Names specific actors (executive team, legal counsel) and documents."}
+{"file":"d3-cards.r8.json","i":85,"term":"Private (data classification)","abstract":"NO","reason":"Names specific actor (HR staff) and specific data (salary records)."}
+{"file":"d3-cards.r8.json","i":86,"term":"Critical (data classification)","abstract":"NO","reason":"Names hospital, medication records, replication, and backup actions."}
+{"file":"d3-cards.r8.json","i":87,"term":"General data considerations (SY0-701 3.3)","abstract":"NO","reason":"Cloud architect checks country, encrypts data at rest and in transit."}
+{"file":"d3-cards.r8.json","i":88,"term":"Data states (at rest, in transit, in use)","abstract":"NO","reason":"Shows specific customer record with disk, TLS, and RAM."}
+{"file":"d3-cards.r8.json","i":89,"term":"Data at rest","abstract":"NO","reason":"Names a specific actor (thief), device (laptop), and tool (BitLocker)."}
+{"file":"d3-cards.r8.json","i":90,"term":"Data in transit","abstract":"NO","reason":"Names employee, HTTPS/TLS, public Wi-Fi as specific scenario."}
+{"file":"d3-cards.r8.json","i":91,"term":"Data in use","abstract":"NO","reason":"Names malware, POS terminal, card numbers, and memory scraping."}
+{"file":"d3-cards.r8.json","i":92,"term":"Data sovereignty","abstract":"NO","reason":"Names GDPR, EU residents, specific company action with cloud regions."}
+{"file":"d3-cards.r8.json","i":93,"term":"Geolocation (data consideration)","abstract":"NO","reason":"Shows specific login attempt, continent, and impossible travel flag."}
+{"file":"d3-cards.r8.json","i":94,"term":"Methods to secure data (SY0-701 3.3)","abstract":"NO","reason":"Names a payment company performing specific actions with specific techniques."}
+{"file":"d3-cards.r8.json","i":95,"term":"Geographic restrictions (method to secure data)","abstract":"NO","reason":"Names a company blocking specific countries and an app geofence."}
+{"file":"d3-cards.r8.json","i":96,"term":"Encryption (method to secure data)","abstract":"NO","reason":"Names specific actor, algorithm (AES-256), and scenario."}
+{"file":"d3-cards.r8.json","i":97,"term":"Hashing (method to secure data)","abstract":"NO","reason":"Shows a website storing salted password hashes at login."}
+{"file":"d3-cards.r8.json","i":98,"term":"Masking (method to secure data)","abstract":"NO","reason":"Shows specific card number masked on a receipt."}
+{"file":"d3-cards.r8.json","i":99,"term":"Tokenization (method to secure data)","abstract":"NO","reason":"Describes phone wallet using device-specific token for payment"}
+{"file":"d3-cards.r8.json","i":100,"term":"Obfuscation (method to secure data)","abstract":"NO","reason":"Names a developer, JavaScript, and competitors as specific actors."}
+{"file":"d3-cards.r8.json","i":101,"term":"Segmentation (method to secure data)","abstract":"NO","reason":"Names card data, isolated network segment, PCI DSS scope specifically."}
+{"file":"d3-cards.r8.json","i":102,"term":"Permission restrictions (method to secure data)","abstract":"NO","reason":"Names specific actors (payroll staff, manager) and system (salary folder)."}
+{"file":"d3-cards.r8.json","i":103,"term":"SY0-701 3.4: Explain the importance of resilience and recovery in security architecture","abstract":"NO","reason":"Names specific measures: warm site, UPS, generator, yearly tests."}
+{"file":"d3-cards.r8.json","i":104,"term":"High availability (resilience)","abstract":"NO","reason":"Names specific actors (clustered servers), action (failover), and mechanism."}
+{"file":"d3-cards.r8.json","i":105,"term":"Load balancing vs. clustering","abstract":"NO","reason":"Names specific systems: web servers behind load balancer, database failover cluster."}
+{"file":"d3-cards.r8.json","i":106,"term":"Site considerations (disaster recovery)","abstract":"NO","reason":"Names a bank and small firm with specific site choices."}
+{"file":"d3-cards.r8.json","i":107,"term":"Hot site (site consideration)","abstract":"NO","reason":"Names airline, reservation system, failover, and real-time replication."}
+{"file":"d3-cards.r8.json","i":108,"term":"Cold site (site consideration)","abstract":"NO","reason":"Specific company rents space, installs servers, restores backups."}
+{"file":"d3-cards.r8.json","i":109,"term":"Warm site (site consideration)","abstract":"NO","reason":"Shows staff restoring backups at a site with servers."}
+{"file":"d3-cards.r8.json","i":110,"term":"Geographic dispersion (site consideration)","abstract":"NO","reason":"Names a specific company, regions, and a concrete hurricane scenario."}
+{"file":"d3-cards.r8.json","i":111,"term":"Platform diversity (resilience)","abstract":"NO","reason":"Names firewalls, two vendors, zero-day, specific network scenario"}
+{"file":"d3-cards.r8.json","i":112,"term":"Multi-cloud systems (resilience)","abstract":"NO","reason":"Names an app, two providers, and a specific outage scenario."}
+{"file":"d3-cards.r8.json","i":113,"term":"Continuity of operations (COOP)","abstract":"NO","reason":"Names specific system failure, staff action, and concrete alternatives."}
+{"file":"d3-cards.r8.json","i":114,"term":"Capacity planning (resilience)","abstract":"NO","reason":"Names a retailer, holiday sale, and specific actions taken."}
+{"file":"d3-cards.r8.json","i":115,"term":"People (capacity planning)","abstract":"NO","reason":"Names SOC, analysts, night shift, specific incident scenario"}
+{"file":"d3-cards.r8.json","i":116,"term":"Technology (capacity planning)","abstract":"NO","reason":"Names online store, flash sale, autoscaling, specific action"}
+{"file":"d3-cards.r8.json","i":117,"term":"Infrastructure (capacity planning)","abstract":"NO","reason":"Names data center, cooling, power, and server racks specifically."}
+{"file":"d3-cards.r8.json","i":118,"term":"Testing (resilience and recovery)","abstract":"NO","reason":"Names a company with specific quarterly and annual testing schedule."}
+{"file":"d3-cards.r8.json","i":119,"term":"Tabletop exercises","abstract":"NO","reason":"Names managers, conference room, ransomware scenario, and plan gaps."}
+{"file":"d3-cards.r8.json","i":120,"term":"Fail over (recovery testing)","abstract":"NO","reason":"Names team, primary database, cluster, secondary node, specific action"}
+{"file":"d3-cards.r8.json","i":121,"term":"Simulation (recovery testing)","abstract":"NO","reason":"Specific team, data center loss, isolated environment, 4-hour RTO."}
+{"file":"d3-cards.r8.json","i":122,"term":"Parallel processing (recovery testing)","abstract":"NO","reason":"Names a bank, live transactions, recovery site, and balance checks."}
+{"file":"d3-cards.r8.json","i":123,"term":"Backups (resilience and recovery)","abstract":"NO","reason":"Names specific actions: nightly onsite, weekly encrypted offsite copies."}
+{"file":"d3-cards.r8.json","i":124,"term":"Onsite vs. offsite backups","abstract":"NO","reason":"Names specific appliance, cloud provider, and region"}
+{"file":"d3-cards.r8.json","i":125,"term":"Frequency (backups)","abstract":"NO","reason":"Names specific RPO of one hour and hourly backup requirement."}
+{"file":"d3-cards.r8.json","i":126,"term":"Encryption (backups)","abstract":"NO","reason":"Names backup tapes, offsite transit, and a specific loss scenario."}
+{"file":"d3-cards.r8.json","i":127,"term":"Snapshots (backups)","abstract":"NO","reason":"Names admin, VM, patching, and specific rollback action"}
+{"file":"d3-cards.r8.json","i":128,"term":"Recovery (backup)","abstract":"NO","reason":"Names a quarterly test, corrupted backup, and real outage scenario."}
+{"file":"d3-cards.r8.json","i":129,"term":"Replication (backups)","abstract":"NO","reason":"Names a database, real-time replication, and a specific hot site."}
+{"file":"d3-cards.r8.json","i":130,"term":"Journaling (backups)","abstract":"NO","reason":"Names a database replaying its journal after a crash."}
+{"file":"d3-cards.r8.json","i":131,"term":"Power: generators and UPS (resilience)","abstract":"NO","reason":"Names data center, UPS, diesel generator, specific timing scenario."}
+{"file":"d3-cards.r8.json","i":132,"term":"Generators (power resilience)","abstract":"NO","reason":"Names hospital, diesel generators, two-day outage — specific situation."}
+{"file":"d3-cards.r8.json","i":133,"term":"Uninterruptible power supply (UPS)","abstract":"NO","reason":"Shows servers specifically staying running during a power flicker."}
+{"file":"d3-extras.r2.json","i":0,"term":"Full, incremental and differential backups","abstract":"NO","reason":"Names specific days, actors, and concrete restore steps."}
+{"file":"d3-extras.r2.json","i":1,"term":"Fault tolerance vs high availability","abstract":"NO","reason":"Names RAID 1, disk failure, database cluster, standby node."}
+{"file":"d4a-cards.r5.json","i":0,"term":"SY0-701 Domain 4.0: Security Operations (28%)","abstract":"NO","reason":"Names a security analyst performing specific tasks like patching a CVE."}
+{"file":"d4a-cards.r5.json","i":1,"term":"SY0-701 4.1: Given a scenario, apply common security techniques to computing resources","abstract":"NO","reason":"Names company, tablets, MDM, COPE, WPA3-Enterprise, VPN specifically."}
+{"file":"d4a-cards.r5.json","i":2,"term":"Secure baselines","abstract":"NO","reason":"Names company, Windows 11, SMBv1, BitLocker, specific checks"}
+{"file":"d4a-cards.r5.json","i":3,"term":"Establish (secure baseline)","abstract":"NO","reason":"Names security team, CIS Benchmark, Ubuntu Server, specific actions"}
+{"file":"d4a-cards.r5.json","i":4,"term":"Deploy (secure baseline)","abstract":"NO","reason":"Names administrator, 2,000 computers, and Active Directory GPO specifically."}
+{"file":"d4a-cards.r5.json","i":5,"term":"Maintain (secure baseline)","abstract":"NO","reason":"Names team, OS release, compliance scan, and 40 servers."}
+{"file":"d4a-cards.r5.json","i":6,"term":"Hardening targets","abstract":"NO","reason":"Shows a team performing specific hardening actions on real systems."}
+{"file":"d4a-cards.r5.json","i":7,"term":"Mobile devices (hardening target)","abstract":"NO","reason":"Names MDM enforcing specific passcode, encryption, updates, wipe."}
+{"file":"d4a-cards.r5.json","i":8,"term":"Workstations (hardening target)","abstract":"NO","reason":"Names specific actions: removing admin rights, enabling BitLocker, installing EDR."}
+{"file":"d4a-cards.r5.json","i":9,"term":"Switches (hardening target)","abstract":"NO","reason":"Names administrator performing specific actions: disabling ports, enabling 802.1X, switching to SSH."}
+{"file":"d4a-cards.r5.json","i":10,"term":"Routers (hardening target)","abstract":"NO","reason":"Names a network engineer, specific ACL, SSH, subnet, and firmware update."}
+{"file":"d4a-cards.r5.json","i":11,"term":"Cloud infrastructure (hardening target)","abstract":"NO","reason":"Names specific findings: open bucket, missing MFA, logging enabled."}
+{"file":"d4a-cards.r5.json","i":12,"term":"Servers (hardening target)","abstract":"NO","reason":"Specific web server with named ports, services, and restrictions."}
+{"file":"d4a-cards.r5.json","i":13,"term":"ICS/SCADA (hardening target)","abstract":"NO","reason":"Names water utility, isolated segment, jump server specifically."}
+{"file":"d4a-cards.r5.json","i":14,"term":"Embedded systems (hardening target)","abstract":"NO","reason":"Names hospital, infusion pumps, network segment, specific action"}
+{"file":"d4a-cards.r5.json","i":15,"term":"RTOS (hardening target)","abstract":"NO","reason":"Names factory robot controller, isolated network, tested updates"}
+{"file":"d4a-cards.r5.json","i":16,"term":"IoT devices (hardening target)","abstract":"NO","reason":"Specific actors, actions, and network configuration described."}
+{"file":"d4a-cards.r5.json","i":17,"term":"Wireless devices (secure installation)","abstract":"NO","reason":"Specific team, site survey, heat map, parking lot signal"}
+{"file":"d4a-cards.r5.json","i":18,"term":"Installation considerations (wireless devices)","abstract":"NO","reason":"Names a warehouse, metal racks, and specific action of site survey."}
+{"file":"d4a-cards.r5.json","i":19,"term":"Site surveys (wireless installation)","abstract":"NO","reason":"Specific technician, analyzer, channel conflict, rogue AP found"}
+{"file":"d4a-cards.r5.json","i":20,"term":"Heat maps (wireless installation)","abstract":"NO","reason":"Shows team lowering AP power after seeing red coverage on map."}
+{"file":"d4a-cards.r5.json","i":21,"term":"Mobile solutions (securing computing resources)","abstract":"NO","reason":"Names specific model (COPE), actions (MDM enrollment, VPN requirement)."}
+{"file":"d4a-cards.r5.json","i":22,"term":"Mobile device management (MDM)","abstract":"NO","reason":"Names employee, company tablet, taxi, IT, and specific actions."}
+{"file":"d4a-cards.r5.json","i":23,"term":"Deployment models (mobile devices)","abstract":"NO","reason":"Names a company making a specific BYOD vs COPE decision."}
+{"file":"d4a-cards.r5.json","i":24,"term":"Bring your own device (BYOD)","abstract":"NO","reason":"Names iPhones, work email, app container, IT wipe"}
+{"file":"d4a-cards.r5.json","i":25,"term":"Corporate-owned, personally enabled (COPE)","abstract":"NO","reason":"Names salespeople, company-owned phone, personal apps and calls."}
+{"file":"d4a-cards.r5.json","i":26,"term":"Choose your own device (CYOD)","abstract":"NO","reason":"Names new hires, specific devices (Android/iPhone), and MDM enrollment."}
+{"file":"d4a-cards.r5.json","i":27,"term":"Connection methods (mobile devices)","abstract":"NO","reason":"Names specific actor, network types, and concrete scenario"}
+{"file":"d4a-cards.r5.json","i":28,"term":"Cellular (mobile connection method)","abstract":"NO","reason":"Names employee, laptop, phone hotspot, and corporate web filter bypass."}
+{"file":"d4a-cards.r5.json","i":29,"term":"Wi-Fi (mobile connection method)","abstract":"NO","reason":"Names specific actor, network name, and attack type"}
+{"file":"d4a-cards.r5.json","i":30,"term":"Bluetooth (mobile connection method)","abstract":"NO","reason":"Names attacker, cafe, unpatched phone, and specific action."}
+{"file":"d4a-cards.r5.json","i":31,"term":"Wireless security settings","abstract":"NO","reason":"Names specific protocol (WPA3-Enterprise), system (RADIUS, Active Directory), and actor (company)."}
+{"file":"d4a-cards.r5.json","i":32,"term":"Wi-Fi Protected Access 3 (WPA3)","abstract":"NO","reason":"Names attacker, WPA3 handshake, and specific attack prevented."}
+{"file":"d4a-cards.r5.json","i":33,"term":"AAA/RADIUS (wireless security setting)","abstract":"NO","reason":"Names specific actors, protocol, and concrete action."}
+{"file":"d4a-cards.r5.json","i":34,"term":"Cryptographic protocols (wireless security setting)","abstract":"NO","reason":"Names specific actor (audit), system (TKIP, AES), and action."}
+{"file":"d4a-cards.r5.json","i":35,"term":"Authentication protocols (wireless security setting)","abstract":"NO","reason":"Names company, EAP-TLS, laptop certificates, RADIUS server specifically."}
+{"file":"d4a-cards.r5.json","i":36,"term":"Application security (computing resource technique)","abstract":"NO","reason":"Names specific actions: validating input, setting cookie flags, signing installer."}
+{"file":"d4a-cards.r5.json","i":37,"term":"Input validation","abstract":"NO","reason":"Shows a specific login form rejecting a concrete SQL injection payload."}
+{"file":"d4a-cards.r5.json","i":38,"term":"Secure cookies","abstract":"NO","reason":"Names a web app, specific cookie flags, and concrete outcomes."}
+{"file":"d4a-cards.r5.json","i":39,"term":"Static code analysis (application security technique)","abstract":"NO","reason":"Shows a specific analyzer flagging SQL injection in code."}
+{"file":"d4a-cards.r5.json","i":40,"term":"Code signing","abstract":"NO","reason":"Names Windows, installer, publisher name, and alteration warning"}
+{"file":"d4a-cards.r5.json","i":41,"term":"Sandboxing (computing resource technique)","abstract":"NO","reason":"Names specific actor, action, and target (analysts, C2 server)"}
+{"file":"d4a-cards.r5.json","i":42,"term":"Monitoring (computing resource technique)","abstract":"NO","reason":"Names an admin, a hardened server, and a specific log event."}
+{"file":"d4a-cards.r5.json","i":43,"term":"SY0-701 4.2: Explain the security implications of proper hardware, software, and data asset management","abstract":"NO","reason":"Names specific actions: approved vendors, tagging, inventory, certificate of destruction."}
+{"file":"d4a-cards.r5.json","i":44,"term":"Acquisition/procurement process (asset management)","abstract":"NO","reason":"Names specific switches, IT/security approval, vetted vendor, inventory"}
+{"file":"d4a-cards.r5.json","i":45,"term":"Assignment/accounting (asset management)","abstract":"NO","reason":"Names laptops, employees, departments, databases with specific actions."}
+{"file":"d4a-cards.r5.json","i":46,"term":"Ownership (asset assignment)","abstract":"NO","reason":"Names HR director, payroll system, and specific approval action."}
+{"file":"d4a-cards.r5.json","i":47,"term":"Classification (asset assignment)","abstract":"NO","reason":"Names a specific server, credit card data, and concrete protections."}
+{"file":"d4a-cards.r5.json","i":48,"term":"Monitoring/asset tracking (asset management)","abstract":"NO","reason":"Specific system, numbers (1,050 vs 1,080), and event shown."}
+{"file":"d4a-cards.r5.json","i":49,"term":"Inventory (asset tracking)","abstract":"NO","reason":"Names laptops, asset tags, serial numbers, users, OS versions specifically."}
+{"file":"d4a-cards.r5.json","i":50,"term":"Enumeration (asset tracking)","abstract":"NO","reason":"Shows a discovery scan finding a specific unknown access point."}
+{"file":"d4a-cards.r5.json","i":51,"term":"Disposal/decommissioning (asset management)","abstract":"NO","reason":"Names specific actions: archiving records, wiping/shredding drives, filing certificate."}
+{"file":"d4a-cards.r5.json","i":52,"term":"Sanitization (media disposal)","abstract":"NO","reason":"IT runs secure erase on SSDs before laptop donation"}
+{"file":"d4a-cards.r5.json","i":53,"term":"Destruction (media disposal)","abstract":"NO","reason":"Names a bank, card processing servers, and a specific vendor action."}
+{"file":"d4a-cards.r5.json","i":54,"term":"Certification (media disposal)","abstract":"NO","reason":"Names a vendor, 200 drives, serial numbers, and auditors."}
+{"file":"d4a-cards.r5.json","i":55,"term":"Data retention (asset disposal)","abstract":"NO","reason":"Names a finance server, seven years of records, and specific action."}
+{"file":"d4a-cards.r5.json","i":56,"term":"SY0-701 4.3: Explain various activities associated with vulnerability management","abstract":"NO","reason":"Describes a team performing specific steps: scanning, ranking by CVSS, patching, rescanning, reporting."}
+{"file":"d4a-cards.r5.json","i":57,"term":"Identification methods (vulnerability management)","abstract":"YES","reason":"Generic 'a company' with no specifics on actors, numbers, or events."}
+{"file":"d4a-cards.r5.json","i":58,"term":"Vulnerability scan (identification method)","abstract":"NO","reason":"Names specific actor, number, and identified weakness."}
+{"file":"d4a-cards.r5.json","i":59,"term":"Application security (vulnerability identification method)","abstract":"NO","reason":"Names specific tools (SAST, DAST), actions, and targets"}
+{"file":"d4a-cards.r5.json","i":60,"term":"Static analysis (application security testing)","abstract":"NO","reason":"Names specific tool, function (strcpy), and vulnerability type."}
+{"file":"d4a-cards.r5.json","i":61,"term":"Dynamic analysis (application security testing)","abstract":"NO","reason":"Specific fuzzer, web API, and crash event described"}
+{"file":"d4a-cards.r5.json","i":62,"term":"Package monitoring (application security)","abstract":"NO","reason":"Names specific tool, logging library, and critical CVE event."}
+{"file":"d4a-cards.r5.json","i":63,"term":"Threat feed (vulnerability identification)","abstract":"NO","reason":"Names SIEM, malicious IPs, and workstation connection alert"}
+{"file":"d4a-cards.r5.json","i":64,"term":"Open-source intelligence (OSINT) (threat feed)","abstract":"NO","reason":"Names an analyst following specific sources for a specific exploit."}
+{"file":"d4a-cards.r5.json","i":65,"term":"Proprietary/third-party threat feed","abstract":"NO","reason":"Names a company, vendor feed, malicious domains, firewall, and SIEM."}
+{"file":"d4a-cards.r5.json","i":66,"term":"Information-sharing organization (threat feed)","abstract":"NO","reason":"Names a bank, ISAC, phishing campaign, and specific event."}
+{"file":"d4a-cards.r5.json","i":67,"term":"Dark web (threat feed)","abstract":"NO","reason":"Names specific actors, credentials found, and action taken."}
+{"file":"d4a-cards.r5.json","i":68,"term":"Penetration testing (vulnerability identification)","abstract":"NO","reason":"Specific actors, system, actions, and outcome described"}
+{"file":"d4a-cards.r5.json","i":69,"term":"Responsible disclosure program","abstract":"NO","reason":"Names a researcher, a company website, and a specific action."}
+{"file":"d4a-cards.r5.json","i":70,"term":"Bug bounty program","abstract":"NO","reason":"Names specific actor, amount, and vulnerability type."}
+{"file":"d4a-cards.r5.json","i":71,"term":"System/process audit (vulnerability identification)","abstract":"NO","reason":"Names specific actor, process, and concrete finding"}
+{"file":"d4a-cards.r5.json","i":72,"term":"Analysis (vulnerability management)","abstract":"NO","reason":"Shows specific actors, CVSS score, and prioritization decision"}
+{"file":"d4a-cards.r5.json","i":73,"term":"Confirmation (vulnerability analysis)","abstract":"NO","reason":"Specific analyst manually checks server version, finds false positive."}
+{"file":"d4a-cards.r5.json","i":74,"term":"False positive (vulnerability scan)","abstract":"NO","reason":"Names Apache, banner reading, and backported patch specifically."}
+{"file":"d4a-cards.r5.json","i":75,"term":"False negative (vulnerability scan)","abstract":"NO","reason":"Names a server, outdated signatures, and a specific undetected flaw."}
+{"file":"d4a-cards.r5.json","i":76,"term":"Prioritize (vulnerability analysis)","abstract":"NO","reason":"Names specific actors, systems, and a concrete prioritization decision."}
+{"file":"d4a-cards.r5.json","i":77,"term":"Common Vulnerability Scoring System (CVSS)","abstract":"NO","reason":"Shows specific score 9.8, conditions, and rating Critical."}
+{"file":"d4a-cards.r5.json","i":78,"term":"Common Vulnerability Enumeration (CVE)","abstract":"NO","reason":"Names specific CVE, Log4Shell, and concrete actors referencing it"}
+{"file":"d4a-cards.r5.json","i":79,"term":"Vulnerability classification","abstract":"NO","reason":"Names specific percentage (60%), category (misconfigurations), and root cause (weak baseline)."}
+{"file":"d4a-cards.r5.json","i":80,"term":"Exposure factor (vulnerability analysis)","abstract":"NO","reason":"Names specific asset value, percentage, and calculated SLE."}
+{"file":"d4a-cards.r5.json","i":81,"term":"Environmental variables (vulnerability analysis)","abstract":"NO","reason":"Names specific server scenarios: offline/isolated vs public web server"}
+{"file":"d4a-cards.r5.json","i":82,"term":"Industry/organizational impact (vulnerability analysis)","abstract":"NO","reason":"Names hospital, patient records system, health data regulations specifically."}
+{"file":"d4a-cards.r5.json","i":83,"term":"Risk tolerance (vulnerability analysis)","abstract":"NO","reason":"Names a bank and startup with specific patch deadlines."}
+{"file":"d4a-cards.r5.json","i":84,"term":"Vulnerability response and remediation","abstract":"NO","reason":"Names a legacy system, isolation, monitoring, and exception approval."}
+{"file":"d4a-cards.r5.json","i":85,"term":"Patching (vulnerability remediation)","abstract":"NO","reason":"Names Microsoft, IT, pilot group, and specific servers"}
+{"file":"d4a-cards.r5.json","i":86,"term":"Insurance (vulnerability remediation)","abstract":"NO","reason":"Names a company, ransomware attack, and specific costs covered."}
+{"file":"d4a-cards.r5.json","i":87,"term":"Segmentation (vulnerability remediation)","abstract":"NO","reason":"Names specific actor (manufacturing PC), action (moved to VLAN), and constraint."}
+{"file":"d4a-cards.r5.json","i":88,"term":"Compensating controls (vulnerability remediation)","abstract":"NO","reason":"Names specific application, firewall rule, and timeline"}
+{"file":"d4a-cards.r5.json","i":89,"term":"Exceptions and exemptions (vulnerability remediation)","abstract":"NO","reason":"Names medical device, vendor approval, six-month exception, compensating controls"}
+{"file":"d4a-cards.r5.json","i":90,"term":"Validation of remediation","abstract":"NO","reason":"Specific team rescans servers, confirms fix, closes ticket."}
+{"file":"d4a-cards.r5.json","i":91,"term":"Rescanning (validation of remediation)","abstract":"NO","reason":"Shows specific patching scenario with concrete outcome on servers."}
+{"file":"d4a-cards.r5.json","i":92,"term":"Audit (validation of remediation)","abstract":"NO","reason":"Names auditor, change tickets, configurations, and policy deadline."}
+{"file":"d4a-cards.r5.json","i":93,"term":"Verification (validation of remediation)","abstract":"NO","reason":"Specific tester, patched server, and exploit attempt described."}
+{"file":"d4a-cards.r5.json","i":94,"term":"Reporting (vulnerability management)","abstract":"NO","reason":"Shows specific numbers (45 to 8, 6 days) and audience (management)."}
+{"file":"d4a-cards.r5.json","i":95,"term":"SY0-701 4.4: Explain security alerting and monitoring concepts and tools","abstract":"NO","reason":"Names SOC, SIEM, specific actions like quarantining infected laptop"}
+{"file":"d4a-cards.r5.json","i":96,"term":"Monitoring computing resources (alerting and monitoring)","abstract":"NO","reason":"Shows specific metrics, events, and systems being monitored."}
+{"file":"d4a-cards.r5.json","i":97,"term":"Systems (monitored resource)","abstract":"NO","reason":"Names domain controller, specific failed login count, and timeframe."}
+{"file":"d4a-cards.r5.json","i":98,"term":"Applications (monitored resource)","abstract":"NO","reason":"Shows specific user downloading records, triggering alert."}
+{"file":"d4a-cards.r5.json","i":99,"term":"Infrastructure (monitored resource)","abstract":"NO","reason":"Names specific devices, events, and actions concretely."}
+{"file":"d4a-cards.r5.json","i":100,"term":"Activities (alerting and monitoring)","abstract":"NO","reason":"SOC performs specific actions: collects logs, quarantines hosts"}
+{"file":"d4a-cards.r5.json","i":101,"term":"Log aggregation","abstract":"NO","reason":"Names specific log sources, SIEM, and a concrete analyst scenario."}
+{"file":"d4a-cards.r5.json","i":102,"term":"Alerting (monitoring activity)","abstract":"NO","reason":"Names SIEM, admin account, 3 a.m., foreign country login"}
+{"file":"d4a-cards.r5.json","i":103,"term":"Scanning (monitoring activity)","abstract":"NO","reason":"Names a nightly scan, a server, and a specific baseline mismatch."}
+{"file":"d4a-cards.r5.json","i":104,"term":"Reporting (alerting and monitoring activity)","abstract":"NO","reason":"Names SIEM, specific metrics: attacked systems, blocked malware events."}
+{"file":"d4a-cards.r5.json","i":105,"term":"Archiving (log and monitoring data)","abstract":"NO","reason":"Names specific timeframe (90 days), system (SIEM), and duration (one year)."}
+{"file":"d4a-cards.r5.json","i":106,"term":"Alert response and remediation/validation","abstract":"NO","reason":"Names analyst, malware alert, quarantine, cleaning, and rule tuning."}
+{"file":"d4a-cards.r5.json","i":107,"term":"Quarantine (alert response)","abstract":"NO","reason":"Specific EDR action on an infected laptop with network isolation."}
+{"file":"d4a-cards.r5.json","i":108,"term":"Alert tuning","abstract":"NO","reason":"Shows specific threshold change: 10 failures in 5 minutes."}
+{"file":"d4a-cards.r5.json","i":109,"term":"Tools (alerting and monitoring)","abstract":"NO","reason":"Names a SOC using specific tools for specific purposes."}
+{"file":"d4a-cards.r5.json","i":110,"term":"Security Content Automation Protocol (SCAP)","abstract":"NO","reason":"Names a compliance tool, SCAP file, and 500 servers."}
+{"file":"d4a-cards.r5.json","i":111,"term":"Benchmarks (security configuration)","abstract":"NO","reason":"Names Linux server, CIS Benchmark, and SSH root login finding."}
+{"file":"d4a-cards.r5.json","i":112,"term":"Agents/agentless (monitoring tools)","abstract":"NO","reason":"Names EDR agent on laptops and SNMP/syslog for network devices."}
+{"file":"d4a-cards.r5.json","i":113,"term":"Security information and event management (SIEM)","abstract":"NO","reason":"Names specific events: phishing click, process, bad IP, alert."}
+{"file":"d4a-cards.r5.json","i":114,"term":"Antivirus (monitoring tool)","abstract":"NO","reason":"Shows antivirus quarantining a specific attachment and alerting team."}
+{"file":"d4a-cards.r5.json","i":115,"term":"Data loss prevention (DLP) (monitoring tool)","abstract":"NO","reason":"Names employee, spreadsheet, SSNs, and personal email action."}
+{"file":"d4a-cards.r5.json","i":116,"term":"Simple Network Management Protocol (SNMP) traps","abstract":"NO","reason":"Names a switch, a link, and a specific event (link down)."}
+{"file":"d4a-cards.r5.json","i":117,"term":"NetFlow","abstract":"NO","reason":"Names a workstation, 20 GB, unknown IP, and exfiltration scenario."}
+{"file":"d4a-cards.r5.json","i":118,"term":"Vulnerability scanners (monitoring tool)","abstract":"NO","reason":"Names a web server, expired TLS certificate, and outdated PHP version."}
+{"file":"d4a-cards.r5.json","i":119,"term":"SY0-701 4.5: Given a scenario, modify enterprise capabilities to enhance security","abstract":"NO","reason":"Names CEO spoofing, SPF/DKIM/DMARC, and web filter rule specifically."}
+{"file":"d4a-cards.r5.json","i":120,"term":"Firewall (enterprise capability)","abstract":"NO","reason":"Admin replaces specific rule with HTTPS-only to web server."}
+{"file":"d4a-cards.r5.json","i":121,"term":"Rules (firewall)","abstract":"NO","reason":"Names specific rules, actors (LAN, finance server), and outcome."}
+{"file":"d4a-cards.r5.json","i":122,"term":"Access lists (firewall)","abstract":"NO","reason":"Names router, management subnet, port 22, SSH specifically."}
+{"file":"d4a-cards.r5.json","i":123,"term":"Ports/protocols (firewall)","abstract":"NO","reason":"Names specific ports, protocols, and a concrete blocking action."}
+{"file":"d4a-cards.r5.json","i":124,"term":"Screened subnets","abstract":"NO","reason":"Names specific servers (web, email gateways) and firewall action"}
+{"file":"d4a-cards.r5.json","i":125,"term":"IDS/IPS (enterprise capability)","abstract":"NO","reason":"Names specific components (inline IPS, mirror port IDS) and actions."}
+{"file":"d4a-cards.r5.json","i":126,"term":"Trends (IDS/IPS)","abstract":"NO","reason":"Names VPN gateway, two-week timeframe, and specific team action"}
+{"file":"d4a-cards.r5.json","i":127,"term":"Signatures (IDS/IPS)","abstract":"NO","reason":"Names a specific exploit, IPS, and unpatched server scenario."}
+{"file":"d4a-cards.r5.json","i":128,"term":"Web filter","abstract":"NO","reason":"Shows specific blocking of gambling/malware sites and warning behavior."}
+{"file":"d4a-cards.r5.json","i":129,"term":"Agent-based (web filter)","abstract":"NO","reason":"Names a remote employee, laptop, hotel, and specific action."}
+{"file":"d4a-cards.r5.json","i":130,"term":"Centralized proxy (web filter)","abstract":"NO","reason":"Names office browsers, company proxy, malware blocking, URL logging."}
+{"file":"d4a-cards.r5.json","i":131,"term":"Universal Resource Locator (URL) scanning (web filter)","abstract":"NO","reason":"Shows a user clicking a link, filter blocking phishing page."}
+{"file":"d4a-cards.r5.json","i":132,"term":"Content categorization (web filter)","abstract":"NO","reason":"Names a company, specific categories, and a specific team restriction."}
+{"file":"d4a-cards.r5.json","i":133,"term":"Block rules (web filter)","abstract":"YES","reason":"Generic 'stops downloads' without naming a specific actor or event."}
+{"file":"d4a-cards.r5.json","i":134,"term":"Reputation (web filter)","abstract":"NO","reason":"Names a specific domain, age, and filter action."}
+{"file":"d4a-cards.r5.json","i":135,"term":"Operating system security (enterprise capability)","abstract":"NO","reason":"Names admin, Group Policy, USB blocking, SELinux enforcing mode"}
+{"file":"d4a-cards.r5.json","i":136,"term":"Group Policy","abstract":"NO","reason":"Names Finance OU, 5-minute lock, and USB blocking specifically."}
+{"file":"d4a-cards.r5.json","i":137,"term":"SELinux","abstract":"NO","reason":"Names a specific compromised web server process and action."}
+{"file":"d4a-cards.r5.json","i":138,"term":"Implementation of secure protocols","abstract":"NO","reason":"Names specific protocols (Telnet→SSH, FTP→SFTP, HTTP→HTTPS) being replaced."}
+{"file":"d4a-cards.r5.json","i":139,"term":"Protocol selection (secure protocols)","abstract":"NO","reason":"Names LDAP, LDAPS, clear-text passwords, and a specific migration action."}
+{"file":"d4a-cards.r5.json","i":140,"term":"Port selection (secure protocols)","abstract":"NO","reason":"Names specific ports (993, 143), protocol (IMAPS), and firewall action."}
+{"file":"d4a-cards.r5.json","i":141,"term":"Transport method (secure protocols)","abstract":"NO","reason":"Names branch offices, headquarters, IPsec VPN, and encryption."}
+{"file":"d4a-cards.r5.json","i":142,"term":"DNS filtering","abstract":"NO","reason":"Names malware, laptop, C2 domain, and specific failure event"}
+{"file":"d4a-cards.r5.json","i":143,"term":"Email security (enterprise capability)","abstract":"NO","reason":"Names specific protocols (SPF, DKIM, DMARC) and actions"}
+{"file":"d4a-cards.r5.json","i":144,"term":"Domain-based Message Authentication Reporting and Conformance (DMARC)","abstract":"NO","reason":"Names a company, specific policy p=reject, and daily reports"}
+{"file":"d4a-cards.r5.json","i":145,"term":"DomainKeys Identified Mail (DKIM)","abstract":"NO","reason":"Specific invoice email, vendor's domain, verified signature"}
+{"file":"d4a-cards.r5.json","i":146,"term":"Sender Policy Framework (SPF)","abstract":"NO","reason":"Shows specific company, IP, and SPF check failure event."}
+{"file":"d4a-cards.r5.json","i":147,"term":"Gateway (email security)","abstract":"NO","reason":"Shows specific actions: stripping macro, quarantining phishing message."}
+{"file":"d4a-cards.r5.json","i":148,"term":"File integrity monitoring (FIM)","abstract":"NO","reason":"Names web server, login page file, maintenance window, attacker's credential stealer."}
+{"file":"d4a-cards.r5.json","i":149,"term":"DLP (enterprise capability)","abstract":"NO","reason":"Names specific actions: blocking USB copies, encrypting emails with card numbers."}
+{"file":"d4a-cards.r5.json","i":150,"term":"Network access control (NAC)","abstract":"NO","reason":"Names visitor's laptop, quarantine VLAN, and specific actions."}
+{"file":"d4a-cards.r5.json","i":151,"term":"EDR/XDR","abstract":"NO","reason":"Shows EDR detecting ransomware, killing process, isolating device"}
+{"file":"d4a-cards.r5.json","i":152,"term":"User behavior analytics (UBA)","abstract":"NO","reason":"Specific accountant, specific behavior deviation with time and location details."}
+{"file":"d4a-extras.r7.json","i":0,"term":"Protected management frames (PMF, 802.11w)","abstract":"NO","reason":"Specific attacker, forged deauth frames, laptops, integrity check."}
+{"file":"d4a-extras.r7.json","i":1,"term":"Cryptographic erase (CE)","abstract":"NO","reason":"IT runs CE command on self-encrypting SSDs, specific action"}
+{"file":"d4a-extras.r7.json","i":2,"term":"Credentialed vs non-credentialed scan","abstract":"NO","reason":"Names a specific server, port 22, 40 missing patches, and a vulnerable library."}
+{"file":"d4a-extras.r7.json","i":3,"term":"Encrypted DNS (DoH and DoT) as a blind spot","abstract":"NO","reason":"Names malware, specific domain, port 443, and SIEM"}
+{"file":"d4a-extras.r7.json","i":4,"term":"Email encryption: S/MIME and PGP","abstract":"NO","reason":"Names a lawyer, S/MIME, company certificate, and client verification."}
+{"file":"d4b-cards.r5.json","i":0,"term":"SY0-701 4.6: Given a scenario, implement and maintain identity and access management","abstract":"NO","reason":"Names contractor, HR records, VPN, MFA, PAM vault specifically."}
+{"file":"d4b-cards.r5.json","i":1,"term":"Provisioning and de-provisioning user accounts","abstract":"NO","reason":"Names HR, identity system, specific account types, and timing."}
+{"file":"d4b-cards.r5.json","i":2,"term":"Permission assignments and implications (IAM)","abstract":"NO","reason":"Names specific employee, role change, and concrete access issue"}
+{"file":"d4b-cards.r5.json","i":3,"term":"Identity proofing","abstract":"NO","reason":"Names a bank, passport photo, and selfie verification."}
+{"file":"d4b-cards.r5.json","i":4,"term":"Federation (identity)","abstract":"NO","reason":"Names employees, company login, and supplier portal specifically."}
+{"file":"d4b-cards.r5.json","i":5,"term":"Single sign-on (SSO)","abstract":"NO","reason":"Names a specific user, portal, and systems accessed without re-authentication."}
+{"file":"d4b-cards.r5.json","i":6,"term":"Lightweight Directory Access Protocol (LDAP)","abstract":"NO","reason":"Names a web app, Active Directory, and specific action."}
+{"file":"d4b-cards.r5.json","i":7,"term":"Open Authorization (OAuth)","abstract":"NO","reason":"Names a photo printing site, cloud album, and token."}
+{"file":"d4b-cards.r5.json","i":8,"term":"Security Assertions Markup Language (SAML)","abstract":"NO","reason":"Specific employee, cloud HR app, IdP, and signed assertion."}
+{"file":"d4b-cards.r5.json","i":9,"term":"Interoperability (identity and access management)","abstract":"NO","reason":"Names specific protocols (SAML, SCIM) and a concrete integration scenario."}
+{"file":"d4b-cards.r5.json","i":10,"term":"Attestation (identity and access management)","abstract":"NO","reason":"Shows specific employee showing passport and answering credit questions."}
+{"file":"d4b-cards.r5.json","i":11,"term":"Access controls (access control models)","abstract":"NO","reason":"Names hospital, specific roles, shift restrictions, and least privilege."}
+{"file":"d4b-cards.r5.json","i":12,"term":"Mandatory access control (MAC)","abstract":"NO","reason":"Names a specific analyst, clearance level, and file classifications."}
+{"file":"d4b-cards.r5.json","i":13,"term":"Discretionary access control (DAC)","abstract":"NO","reason":"Names specific actors (user, colleagues, manager) and actions (grants read/full control)."}
+{"file":"d4b-cards.r5.json","i":14,"term":"Role-based access control (RBAC)","abstract":"NO","reason":"Names specific role, permissions, and action for technicians"}
+{"file":"d4b-cards.r5.json","i":15,"term":"Rule-based access control","abstract":"NO","reason":"Names firewall, TCP 443, web server, and time restriction"}
+{"file":"d4b-cards.r5.json","i":16,"term":"Attribute-based access control (ABAC)","abstract":"NO","reason":"Names specific actor, attributes, and conditions in a scenario"}
+{"file":"d4b-cards.r5.json","i":17,"term":"Time-of-day restrictions (access control)","abstract":"NO","reason":"Names specific times, actor (training lab accounts), and event (2 a.m. blocked)."}
+{"file":"d4b-cards.r5.json","i":18,"term":"Least privilege (access control)","abstract":"NO","reason":"Names specific actor, system, and permissions restricted."}
+{"file":"d4b-cards.r5.json","i":19,"term":"Multifactor authentication (MFA)","abstract":"NO","reason":"Shows a specific user performing two distinct authentication actions."}
+{"file":"d4b-cards.r5.json","i":20,"term":"Implementations (multifactor authentication)","abstract":"NO","reason":"Names specific technology (FIDO2), actors, and deployment details."}
+{"file":"d4b-cards.r5.json","i":21,"term":"Biometrics (MFA implementation)","abstract":"NO","reason":"Names a specific laptop, fingerprint reader, and PIN."}
+{"file":"d4b-cards.r5.json","i":22,"term":"Hard and soft authentication tokens","abstract":"NO","reason":"Names a user, specific app, 30-second interval, and action."}
+{"file":"d4b-cards.r5.json","i":23,"term":"Security keys (MFA implementation)","abstract":"NO","reason":"Names administrator, USB key, cloud console, phishing scenario"}
+{"file":"d4b-cards.r5.json","i":24,"term":"Factors (multifactor authentication)","abstract":"NO","reason":"Names specific factors: password, phone app, office network."}
+{"file":"d4b-cards.r5.json","i":25,"term":"Something you know (authentication factor)","abstract":"NO","reason":"Shows a specific actor entering a PIN at an ATM."}
+{"file":"d4b-cards.r5.json","i":26,"term":"Something you have (authentication factor)","abstract":"NO","reason":"Shows specific action: inserting smart card into reader."}
+{"file":"d4b-cards.r5.json","i":27,"term":"Something you are (authentication factor)","abstract":"NO","reason":"Names a specific action: unlocking a phone with facial recognition."}
+{"file":"d4b-cards.r5.json","i":28,"term":"Somewhere you are (authentication factor)","abstract":"NO","reason":"Shows specific actor, locations, and outcome (blocked)."}
+{"file":"d4b-cards.r5.json","i":29,"term":"Password concepts (SY0-701)","abstract":"NO","reason":"Specifies 14-character passphrases, 24-password reuse block, and manager."}
+{"file":"d4b-cards.r5.json","i":30,"term":"Password best practices (policy settings)","abstract":"NO","reason":"Names specific settings: length 12, 10 previous, age 1 day."}
+{"file":"d4b-cards.r5.json","i":31,"term":"Length (password best practice)","abstract":"NO","reason":"Specific action: raising minimum from 8 to 14 characters"}
+{"file":"d4b-cards.r5.json","i":32,"term":"Complexity (password best practice)","abstract":"NO","reason":"Shows specific password strings being accepted or rejected."}
+{"file":"d4b-cards.r5.json","i":33,"term":"Reuse (password best practice)","abstract":"NO","reason":"Names a specific system remembering 12 passwords and rejecting reuse."}
+{"file":"d4b-cards.r5.json","i":34,"term":"Expiration (password best practice)","abstract":"NO","reason":"Specifies 90-day period and user prompt action."}
+{"file":"d4b-cards.r5.json","i":35,"term":"Age (password best practice)","abstract":"NO","reason":"Shows specific user, number (1 day, 12 times), and action."}
+{"file":"d4b-cards.r5.json","i":36,"term":"Password managers","abstract":"NO","reason":"Names employee, company manager, 24-character passwords, vendor sites"}
+{"file":"d4b-cards.r5.json","i":37,"term":"Passwordless authentication","abstract":"NO","reason":"Names specific actor, system (Windows Hello), and method (passkey)."}
+{"file":"d4b-cards.r5.json","i":38,"term":"Privileged access management (PAM) tools","abstract":"NO","reason":"Names admins, specific action, vaulted password, one-hour duration."}
+{"file":"d4b-cards.r5.json","i":39,"term":"Just-in-time (JIT) permissions","abstract":"NO","reason":"Names a specific admin, action, and time-limited access."}
+{"file":"d4b-cards.r5.json","i":40,"term":"Password vaulting (privileged access management)","abstract":"NO","reason":"Names admins, root password, production servers, and automatic rotation."}
+{"file":"d4b-cards.r5.json","i":41,"term":"Ephemeral credentials","abstract":"NO","reason":"Names a cloud job, 15-minute keys, specific expiration event."}
+{"file":"d4b-cards.r5.json","i":42,"term":"SY0-701 4.7: Explain the importance of automation and orchestration related to secure operations","abstract":"NO","reason":"Shows specific actors (HR, SIEM) and concrete actions (isolate, ticket, block)."}
+{"file":"d4b-cards.r5.json","i":43,"term":"Use cases of automation and scripting (security operations)","abstract":"NO","reason":"Specific script automating ticket creation, group assignment, and desktop build."}
+{"file":"d4b-cards.r5.json","i":44,"term":"User provisioning (automation use case)","abstract":"NO","reason":"Names HR, workflow, directory account, mailbox, and specific actions."}
+{"file":"d4b-cards.r5.json","i":45,"term":"Resource provisioning (automation use case)","abstract":"NO","reason":"Shows a developer requesting a server, script building and deleting a VM."}
+{"file":"d4b-cards.r5.json","i":46,"term":"Guard rails (automation use case)","abstract":"NO","reason":"Names cloud policy, storage bucket, and specific blocking/reverting action."}
+{"file":"d4b-cards.r5.json","i":47,"term":"Security groups (automation use case)","abstract":"NO","reason":"Specific script, employee, and group transfer event described."}
+{"file":"d4b-cards.r5.json","i":48,"term":"Ticket creation (automation use case)","abstract":"NO","reason":"Names SIEM alert, specific data fields, and concrete action."}
+{"file":"d4b-cards.r5.json","i":49,"term":"Escalation (automation use case)","abstract":"NO","reason":"Names specific alert type, time threshold, and action."}
+{"file":"d4b-cards.r5.json","i":50,"term":"Enabling and disabling services and access (automation use case)","abstract":"NO","reason":"Names endpoint tool, ransomware, user account, and host isolation."}
+{"file":"d4b-cards.r5.json","i":51,"term":"Continuous integration and testing (automation use case)","abstract":"NO","reason":"Names specific actions: commit triggers pipeline, unit tests, vulnerability scan, build fails."}
+{"file":"d4b-cards.r5.json","i":52,"term":"Integrations and application programming interfaces (APIs) (automation use case)","abstract":"NO","reason":"Names SOAR platform, firewall API, IP blocking, threat feed."}
+{"file":"d4b-cards.r5.json","i":53,"term":"Benefits of security automation and orchestration","abstract":"NO","reason":"Shows a specific team automating patches and account changes."}
+{"file":"d4b-cards.r5.json","i":54,"term":"Efficiency and time saving (automation benefit)","abstract":"NO","reason":"Names a specific task, actor, and concrete time comparison."}
+{"file":"d4b-cards.r5.json","i":55,"term":"Enforcing baselines (automation benefit)","abstract":"NO","reason":"Names a specific tool, nightly schedule, servers, and firewall settings."}
+{"file":"d4b-cards.r5.json","i":56,"term":"Standard infrastructure configurations (automation benefit)","abstract":"NO","reason":"Names web servers, IaC template, and logging agent specifically."}
+{"file":"d4b-cards.r5.json","i":57,"term":"Scaling in a secure manner (automation benefit)","abstract":"NO","reason":"Names 50 web servers, hardened image, monitoring during sales peak."}
+{"file":"d4b-cards.r5.json","i":58,"term":"Employee retention (automation benefit)","abstract":"NO","reason":"Names analysts, specific task (closing duplicate alerts), and new activity (threat hunting)."}
+{"file":"d4b-cards.r5.json","i":59,"term":"Reaction time (automation benefit)","abstract":"NO","reason":"Names specific actor (playbook), action (isolates laptop), and outcome."}
+{"file":"d4b-cards.r5.json","i":60,"term":"Workforce multiplier (automation benefit)","abstract":"NO","reason":"Names specific actor (three-person SOC), number (thousands), and system."}
+{"file":"d4b-cards.r5.json","i":61,"term":"Other considerations (automation and orchestration)","abstract":"NO","reason":"Names a team, a homegrown script, and a specific engineer scenario."}
+{"file":"d4b-cards.r5.json","i":62,"term":"Complexity (automation consideration)","abstract":"NO","reason":"Names specific actors, tools, and a concrete failure scenario."}
+{"file":"d4b-cards.r5.json","i":63,"term":"Cost (automation consideration)","abstract":"NO","reason":"Names SOAR platform, first-year cost exceeding hours saved"}
+{"file":"d4b-cards.r5.json","i":64,"term":"Single point of failure (automation consideration)","abstract":"NO","reason":"Names orchestration server, specific processes (accounts, tickets, firewall changes)"}
+{"file":"d4b-cards.r5.json","i":65,"term":"Technical debt (automation consideration)","abstract":"NO","reason":"Names specific issue: hard-coded paths breaking after migration."}
+{"file":"d4b-cards.r5.json","i":66,"term":"Ongoing supportability (automation consideration)","abstract":"NO","reason":"Names specific actor (vendor), event (API change), and consequence."}
+{"file":"d4b-cards.r5.json","i":67,"term":"SY0-701 4.8: Explain appropriate incident response activities","abstract":"NO","reason":"Names specific actions: isolates server, preserves disk image, lessons-learned meeting."}
+{"file":"d4b-cards.r5.json","i":68,"term":"Incident response process (SY0-701)","abstract":"NO","reason":"Shows specific phishing incident with concrete actions at each phase."}
+{"file":"d4b-cards.r5.json","i":69,"term":"Preparation (incident response process)","abstract":"NO","reason":"Names security team, specific tools (jump kit, forensic laptops, write blockers, call list)."}
+{"file":"d4b-cards.r5.json","i":70,"term":"Detection (incident response process)","abstract":"NO","reason":"Names SIEM, workstation, and malicious domain in specific scenario"}
+{"file":"d4b-cards.r5.json","i":71,"term":"Analysis (incident response process)","abstract":"NO","reason":"Specific analyst correlates logs, confirms malware, finds infected hosts."}
+{"file":"d4b-cards.r5.json","i":72,"term":"Containment (incident response process)","abstract":"NO","reason":"Names infected hosts, isolated VLAN, and specific action taken."}
+{"file":"d4b-cards.r5.json","i":73,"term":"Eradication (incident response process)","abstract":"NO","reason":"Names specific actions: wiping drives, patching VPN flaw, deleting account."}
+{"file":"d4b-cards.r5.json","i":74,"term":"Recovery (incident response process)","abstract":"NO","reason":"Names specific actions: golden image rebuild, backup restore, monitoring."}
+{"file":"d4b-cards.r5.json","i":75,"term":"Lessons learned (incident response process)","abstract":"NO","reason":"Specific team, breach, MFA addition, and IR plan update."}
+{"file":"d4b-cards.r5.json","i":76,"term":"Training (incident response)","abstract":"NO","reason":"Names specific actors (SOC analysts), tasks, and context."}
+{"file":"d4b-cards.r5.json","i":77,"term":"Testing (incident response plan)","abstract":"NO","reason":"Names frequency, exercise types, and specific ransomware scenario."}
+{"file":"d4b-cards.r5.json","i":78,"term":"Tabletop exercise (incident response testing)","abstract":"NO","reason":"Names actors, scenario (ransomware), and specific actions taken."}
+{"file":"d4b-cards.r5.json","i":79,"term":"Simulation (incident response testing)","abstract":"NO","reason":"Names specific actors, tools, and concrete response actions."}
+{"file":"d4b-cards.r5.json","i":80,"term":"Root cause analysis (incident response)","abstract":"NO","reason":"Names specific actor (mail gateway), event (phishing email), and cause."}
+{"file":"d4b-cards.r5.json","i":81,"term":"Threat hunting","abstract":"NO","reason":"Names an analyst, specific technique, endpoint logs, and a backdoor found."}
+{"file":"d4b-cards.r5.json","i":82,"term":"Digital forensics","abstract":"NO","reason":"Names insider theft, laptop imaging, hashing, and chain of custody documentation."}
+{"file":"d4b-cards.r5.json","i":83,"term":"Legal hold (digital forensics)","abstract":"NO","reason":"Names specific actors, mailbox, and wrongful termination lawsuit."}
+{"file":"d4b-cards.r5.json","i":84,"term":"Chain of custody (digital forensics)","abstract":"NO","reason":"Names specific actors, locations, and signed transfer steps."}
+{"file":"d4b-cards.r5.json","i":85,"term":"Acquisition (digital forensics)","abstract":"NO","reason":"Shows a responder capturing RAM then disk image specifically."}
+{"file":"d4b-cards.r5.json","i":86,"term":"Reporting (digital forensics)","abstract":"NO","reason":"Names investigator, intrusion timeline, methods, and hashes specifically."}
+{"file":"d4b-cards.r5.json","i":87,"term":"Preservation (digital forensics)","abstract":"NO","reason":"Names a specific drive, evidence bag, locker, and hashed image."}
+{"file":"d4b-cards.r5.json","i":88,"term":"E-discovery (electronic discovery)","abstract":"NO","reason":"Names a contract dispute, company, managers, emails, and date range."}
+{"file":"d4b-cards.r5.json","i":89,"term":"SY0-701 4.9: Given a scenario, use data sources to support an investigation","abstract":"NO","reason":"Names an analyst tracing data theft using specific log sources."}
+{"file":"d4b-cards.r5.json","i":90,"term":"Log data (investigation source)","abstract":"NO","reason":"Names analyst, specific log types, and attacker timeline event"}
+{"file":"d4b-cards.r5.json","i":91,"term":"Firewall logs","abstract":"NO","reason":"Shows specific host, port 4444, and periodic behavior"}
+{"file":"d4b-cards.r5.json","i":92,"term":"Application logs","abstract":"NO","reason":"Names a web app, failed logins, usernames, and IP address."}
+{"file":"d4b-cards.r5.json","i":93,"term":"Endpoint logs","abstract":"NO","reason":"Shows specific actor (Word), action (launching PowerShell), and event (download)."}
+{"file":"d4b-cards.r5.json","i":94,"term":"OS-specific security logs","abstract":"NO","reason":"Names Windows, admin account, and specific failed/successful logon events."}
+{"file":"d4b-cards.r5.json","i":95,"term":"Intrusion prevention system / intrusion detection system (IPS/IDS) logs","abstract":"NO","reason":"Names SQL injection, web server, external IP, and drop action."}
+{"file":"d4b-cards.r5.json","i":96,"term":"Network logs","abstract":"NO","reason":"Shows specific devices, suspicious IP, and switch port during attack."}
+{"file":"d4b-cards.r5.json","i":97,"term":"Metadata (log data)","abstract":"NO","reason":"Specific scenario: email header reveals spoofed sender origin."}
+{"file":"d4b-cards.r5.json","i":98,"term":"Data sources (investigation, other than logs)","abstract":"NO","reason":"Names analyst using specific tools for specific investigative tasks"}
+{"file":"d4b-cards.r5.json","i":99,"term":"Vulnerability scans (investigation data source)","abstract":"NO","reason":"Names a compromised server, unpatched remote access service, and critical flag."}
+{"file":"d4b-cards.r5.json","i":100,"term":"Automated reports (investigation data source)","abstract":"NO","reason":"Names SIEM, specific metrics, and a password spray event."}
+{"file":"d4b-cards.r5.json","i":101,"term":"Dashboards (investigation data source)","abstract":"NO","reason":"Shows SOC dashboard detecting tripled outbound traffic, triggering investigation."}
+{"file":"d4b-cards.r5.json","i":102,"term":"Packet captures (investigation data source)","abstract":"NO","reason":"Shows specific unencrypted file sent to external FTP server"}
+{"file":"d4b-extras.r2.json","i":0,"term":"OpenID Connect (OIDC)","abstract":"NO","reason":"Names Google, a website, password check, and signed ID token."}
+{"file":"d4b-extras.r2.json","i":1,"term":"SCIM (System for Cross-domain Identity Management)","abstract":"NO","reason":"Names HR, identity provider, specific apps, and a departure event."}
+{"file":"d4b-extras.r2.json","i":2,"term":"SOAR (security orchestration, automation and response)","abstract":"NO","reason":"Names SIEM, phishing alert, specific playbook actions and analyst."}
+{"file":"d5-cards.r5.json","i":0,"term":"SY0-701 Domain 5.0: Security Program Management and Oversight (20%)","abstract":"NO","reason":"Names CISO performing specific tasks like signing SLA, hiring pen testers."}
+{"file":"d5-cards.r5.json","i":1,"term":"SY0-701 5.1: Summarize elements of effective security governance","abstract":"NO","reason":"Names board, committee, IT performing specific governance actions"}
+{"file":"d5-cards.r5.json","i":2,"term":"Guidelines (security governance)","abstract":"NO","reason":"Names specific passphrase length and password character requirement."}
+{"file":"d5-cards.r5.json","i":3,"term":"Policies (security governance)","abstract":"YES","reason":"Generic restatement; no specific actor, event, or detail"}
+{"file":"d5-cards.r5.json","i":4,"term":"Acceptable use policy (AUP)","abstract":"NO","reason":"Names specific activity (crypto mining) and consequence (discipline)."}
+{"file":"d5-cards.r5.json","i":5,"term":"Information security policies","abstract":"NO","reason":"Names CISO, specific data classification levels, and concrete responsibilities."}
+{"file":"d5-cards.r5.json","i":6,"term":"Business continuity (policy)","abstract":"NO","reason":"Names payment system outage, stores, manual card imprints."}
+{"file":"d5-cards.r5.json","i":7,"term":"Disaster recovery (policy)","abstract":"NO","reason":"Names flood, data center, warm site, offsite backups specifically."}
+{"file":"d5-cards.r5.json","i":8,"term":"Incident response (policy)","abstract":"NO","reason":"Names ransomware, 15-minute reporting, and system isolation roles."}
+{"file":"d5-cards.r5.json","i":9,"term":"Software development lifecycle (SDLC) policy","abstract":"NO","reason":"Names specific practices: code review and static analysis scan before production."}
+{"file":"d5-cards.r5.json","i":10,"term":"Change management (policy)","abstract":"NO","reason":"Names firewall rule, change advisory board, specific action"}
+{"file":"d5-cards.r5.json","i":11,"term":"Standards (security governance)","abstract":"NO","reason":"Names specific encryption standard (AES-256) and protocol (TLS 1.2)."}
+{"file":"d5-cards.r5.json","i":12,"term":"Password standard","abstract":"NO","reason":"Specifies concrete requirements: 14 characters, breached passwords, salted hashing."}
+{"file":"d5-cards.r5.json","i":13,"term":"Access control standard","abstract":"NO","reason":"Names specific model, review frequency, and removal timeframe."}
+{"file":"d5-cards.r5.json","i":14,"term":"Physical security standard","abstract":"NO","reason":"Names specific controls: badge+PIN, server room, visitor escorts."}
+{"file":"d5-cards.r5.json","i":15,"term":"Encryption standard","abstract":"NO","reason":"Names specific algorithms (AES-256, TLS 1.3), banned ones, and HSM."}
+{"file":"d5-cards.r5.json","i":16,"term":"Procedures (security governance)","abstract":"NO","reason":"Names specific actions: create account, assign groups, enable MFA."}
+{"file":"d5-cards.r5.json","i":17,"term":"Change management (procedure)","abstract":"NO","reason":"Names admin, database server, CAB, specific time, rollback plan"}
+{"file":"d5-cards.r5.json","i":18,"term":"Onboarding/offboarding (procedure)","abstract":"NO","reason":"Names specific actions: disabling account, collecting laptop/badge, transferring files."}
+{"file":"d5-cards.r5.json","i":19,"term":"Playbooks (security procedure)","abstract":"NO","reason":"Names specific actions: pull email, block domain, reset credentials."}
+{"file":"d5-cards.r5.json","i":20,"term":"External considerations (security governance)","abstract":"NO","reason":"Names hospital, California, HIPAA, CMIA, GDPR, telehealth specifically"}
+{"file":"d5-cards.r5.json","i":21,"term":"Regulatory (external consideration)","abstract":"NO","reason":"Names specific actors, laws (HIPAA, SOX), and consequences."}
+{"file":"d5-cards.r5.json","i":22,"term":"Legal (external consideration)","abstract":"NO","reason":"Names a company, emails, lawsuit, and deletion schedule specifically."}
+{"file":"d5-cards.r5.json","i":23,"term":"Industry (external consideration)","abstract":"NO","reason":"Names PCI DSS, card brands, and specific merchant obligations."}
+{"file":"d5-cards.r5.json","i":24,"term":"Local/regional (external consideration)","abstract":"NO","reason":"Names CCPA, California, and a specific company scenario."}
+{"file":"d5-cards.r5.json","i":25,"term":"National (external consideration)","abstract":"NO","reason":"Names HIPAA, specific actors, and US scope"}
+{"file":"d5-cards.r5.json","i":26,"term":"Global (external consideration)","abstract":"NO","reason":"Names a specific US store, French customers, and GDPR compliance."}
+{"file":"d5-cards.r5.json","i":27,"term":"Monitoring and revision (governance documents)","abstract":"NO","reason":"Names a breach, remote access policy, personal devices, and revision."}
+{"file":"d5-cards.r5.json","i":28,"term":"Types of governance structures","abstract":"NO","reason":"Names specific actors (board, committee, business units) doing specific things."}
+{"file":"d5-cards.r5.json","i":29,"term":"Boards (governance structure)","abstract":"NO","reason":"Names CISO, quarterly reports, and budget approval as specific actions."}
+{"file":"d5-cards.r5.json","i":30,"term":"Committees (governance structure)","abstract":"NO","reason":"Names specific departments, meeting frequency, and concrete action."}
+{"file":"d5-cards.r5.json","i":31,"term":"Government entities (governance structure)","abstract":"NO","reason":"Names a national agency publishing specific controls for federal contractors."}
+{"file":"d5-cards.r5.json","i":32,"term":"Centralized vs decentralized governance","abstract":"NO","reason":"Names a bank and a conglomerate with specific governance actions."}
+{"file":"d5-cards.r5.json","i":33,"term":"Roles and responsibilities for systems and data","abstract":"NO","reason":"Names specific actors (VP Sales, cloud firm, IT admins) with concrete roles."}
+{"file":"d5-cards.r5.json","i":34,"term":"Owners (data and system roles)","abstract":"NO","reason":"Names head of HR, employee records, salaries — specific actor and data."}
+{"file":"d5-cards.r5.json","i":35,"term":"Controllers (data and system roles)","abstract":"NO","reason":"Names an online retailer collecting addresses for shipping specifically."}
+{"file":"d5-cards.r5.json","i":36,"term":"Processors (data and system roles)","abstract":"NO","reason":"Names a payroll company, employee data, and client controller."}
+{"file":"d5-cards.r5.json","i":37,"term":"Custodians/stewards (data and system roles)","abstract":"NO","reason":"Names a DBA applying specific access rights and backups"}
+{"file":"d5-cards.r5.json","i":38,"term":"SY0-701 5.2: Explain elements of the risk management process","abstract":"NO","reason":"Names ransomware, $50,000 ALE, insurance, EDR, board reporting."}
+{"file":"d5-cards.r5.json","i":39,"term":"Risk identification","abstract":"NO","reason":"Names specific actors, risks, and a concrete workshop scenario."}
+{"file":"d5-cards.r5.json","i":40,"term":"Risk assessment","abstract":"NO","reason":"Names security team, annual frequency, and specific trigger event."}
+{"file":"d5-cards.r5.json","i":41,"term":"Ad hoc risk assessment","abstract":"NO","reason":"Names specific zero-day event, VPN product, and team action."}
+{"file":"d5-cards.r5.json","i":42,"term":"Recurring risk assessment","abstract":"NO","reason":"Names specific actor, interval (yearly), and event (budget planning)."}
+{"file":"d5-cards.r5.json","i":43,"term":"One-time risk assessment","abstract":"NO","reason":"Names security team, acquisition, and specific network/data assessment."}
+{"file":"d5-cards.r5.json","i":44,"term":"Continuous risk assessment","abstract":"NO","reason":"Names a platform, cloud resources, storage bucket, and specific action."}
+{"file":"d5-cards.r5.json","i":45,"term":"Risk analysis","abstract":"NO","reason":"Names specific actor, dollar amount, and risk ratings."}
+{"file":"d5-cards.r5.json","i":46,"term":"Qualitative risk analysis","abstract":"NO","reason":"Names phishing, specific likelihood/impact ratings, and orange zone."}
+{"file":"d5-cards.r5.json","i":47,"term":"Quantitative risk analysis","abstract":"NO","reason":"Uses specific numbers: $100,000 asset, 50% EF, 0.2 ARO."}
+{"file":"d5-cards.r5.json","i":48,"term":"Single loss expectancy (SLE)","abstract":"NO","reason":"Specific server room, dollar amounts, and fire event shown."}
+{"file":"d5-cards.r5.json","i":49,"term":"Annualized loss expectancy (ALE)","abstract":"NO","reason":"Shows specific numbers: SLE $50,000, ARO 0.2, ALE $10,000."}
+{"file":"d5-cards.r5.json","i":50,"term":"Annualized rate of occurrence (ARO)","abstract":"NO","reason":"Names floods, a site, and calculates a specific value."}
+{"file":"d5-cards.r5.json","i":51,"term":"Probability (risk analysis)","abstract":"NO","reason":"Names specific event, actor, and numeric probability."}
+{"file":"d5-cards.r5.json","i":52,"term":"Likelihood (risk analysis)","abstract":"NO","reason":"Names a team, phishing attack, and specific reason (overdue training)."}
+{"file":"d5-cards.r5.json","i":53,"term":"Exposure factor (risk analysis)","abstract":"NO","reason":"Names flood, warehouse, 40%, and specific EF value."}
+{"file":"d5-cards.r5.json","i":54,"term":"Impact (risk analysis)","abstract":"NO","reason":"Names specific actor, event, and consequences (fines, costs, lost customers)."}
+{"file":"d5-cards.r5.json","i":55,"term":"Risk register","abstract":"NO","reason":"Names specific risk, owner, strategy, and status details."}
+{"file":"d5-cards.r5.json","i":56,"term":"Key risk indicators (KRIs)","abstract":"NO","reason":"Names specific metric (unpatched vulnerabilities) and threshold (20)."}
+{"file":"d5-cards.r5.json","i":57,"term":"Risk owners","abstract":"NO","reason":"Names specific role (head of finance), risk (payment fraud), and actions."}
+{"file":"d5-cards.r5.json","i":58,"term":"Risk threshold","abstract":"NO","reason":"Shows specific dollar amount, actor, and escalation action."}
+{"file":"d5-cards.r5.json","i":59,"term":"Risk tolerance","abstract":"NO","reason":"Names hospital, patient portal, specific 4-hour limit, and actor."}
+{"file":"d5-cards.r5.json","i":60,"term":"Risk appetite","abstract":"NO","reason":"Names specific actors (startup, bank) with contrasting risk postures."}
+{"file":"d5-cards.r5.json","i":61,"term":"Expansionary risk appetite","abstract":"NO","reason":"Names a tech company launching a specific cloud product"}
+{"file":"d5-cards.r5.json","i":62,"term":"Conservative risk appetite","abstract":"NO","reason":"Hospital refuses specific unproven app until certified"}
+{"file":"d5-cards.r5.json","i":63,"term":"Neutral risk appetite","abstract":"NO","reason":"Names a retailer, payment option, and specific cost-benefit decision."}
+{"file":"d5-cards.r5.json","i":64,"term":"Risk management strategies","abstract":"NO","reason":"Names ransomware, cyber insurance, backups, EDR as specific actions."}
+{"file":"d5-cards.r5.json","i":65,"term":"Transfer (risk strategy)","abstract":"NO","reason":"Names a company buying cybersecurity insurance for breach costs."}
+{"file":"d5-cards.r5.json","i":66,"term":"Accept (risk strategy)","abstract":"NO","reason":"Names a small office, specific outage duration, and cost comparison."}
+{"file":"d5-cards.r5.json","i":67,"term":"Exemption (risk acceptance)","abstract":"NO","reason":"Names a specific legacy lab system, EDR standard, and owner."}
+{"file":"d5-cards.r5.json","i":68,"term":"Exception (risk acceptance)","abstract":"NO","reason":"Names a server, 30-day patch rule, 60-day exception, and isolation."}
+{"file":"d5-cards.r5.json","i":69,"term":"Avoid (risk strategy)","abstract":"NO","reason":"Names a company, specific feature, and concrete decision to drop it."}
+{"file":"d5-cards.r5.json","i":70,"term":"Mitigate (risk strategy)","abstract":"NO","reason":"Names specific controls (firewall, MFA, patching) and outcome."}
+{"file":"d5-cards.r5.json","i":71,"term":"Risk reporting","abstract":"NO","reason":"Names CISO, board, quarterly report, top 10 risks, KRI trends"}
+{"file":"d5-cards.r5.json","i":72,"term":"Business impact analysis (BIA)","abstract":"NO","reason":"Names specific dollar loss, RTO, and RPO values"}
+{"file":"d5-cards.r5.json","i":73,"term":"Recovery time objective (RTO)","abstract":"NO","reason":"Names email system and specifies 4-hour concrete target"}
+{"file":"d5-cards.r5.json","i":74,"term":"Recovery point objective (RPO)","abstract":"NO","reason":"Specifies concrete 1-hour RPO with backup frequency and data loss limit."}
+{"file":"d5-cards.r5.json","i":75,"term":"Mean time to repair (MTTR)","abstract":"NO","reason":"Specific router, 3 failures, concrete repair times, calculated result."}
+{"file":"d5-cards.r5.json","i":76,"term":"Mean time between failures (MTBF)","abstract":"NO","reason":"Names a disk array, specific hours, and failure count."}
+{"file":"d5-cards.r5.json","i":77,"term":"SY0-701 5.3: Explain the processes associated with third-party risk assessment and management","abstract":"NO","reason":"Names specific actions: SOC 2 review, MSA/SLA/NDA, questionnaire."}
+{"file":"d5-cards.r5.json","i":78,"term":"Vendor assessment","abstract":"NO","reason":"Names a bank, software vendor, ISO 27001, pen tests specifically."}
+{"file":"d5-cards.r5.json","i":79,"term":"Penetration testing (vendor assessment)","abstract":"NO","reason":"Names a company, SaaS vendor, testers, and API attack."}
+{"file":"d5-cards.r5.json","i":80,"term":"Right-to-audit clause","abstract":"NO","reason":"Names a specific actor, event (breach), and action (inspect logs)."}
+{"file":"d5-cards.r5.json","i":81,"term":"Evidence of internal audits (vendor assessment)","abstract":"NO","reason":"Specific customer requesting specific report and proof of fixes."}
+{"file":"d5-cards.r5.json","i":82,"term":"Independent assessments (vendor assessment)","abstract":"NO","reason":"Names a cloud provider, SOC 2 Type II report, and audit firm."}
+{"file":"d5-cards.r5.json","i":83,"term":"Supply chain analysis","abstract":"NO","reason":"Names specific product (network switches), actor, and SBOM review."}
+{"file":"d5-cards.r5.json","i":84,"term":"Vendor selection","abstract":"NO","reason":"Hospital comparing specific EHR vendors on named criteria"}
+{"file":"d5-cards.r5.json","i":85,"term":"Due diligence (vendor selection)","abstract":"NO","reason":"Names a company checking specific vendor attributes before outsourcing."}
+{"file":"d5-cards.r5.json","i":86,"term":"Conflict of interest (vendor selection)","abstract":"NO","reason":"Names IT manager, shares in bidder, specific action required"}
+{"file":"d5-cards.r5.json","i":87,"term":"Agreement types (third-party)","abstract":"NO","reason":"Names specific actors, agreement types, and their purposes concretely."}
+{"file":"d5-cards.r5.json","i":88,"term":"Service-level agreement (SLA)","abstract":"NO","reason":"Names specific metrics (99.9%, 4-hour) and consequence (service credits)."}
+{"file":"d5-cards.r5.json","i":89,"term":"Memorandum of agreement (MOA)","abstract":"NO","reason":"Names universities, servers, and research data as specific actors and tasks."}
+{"file":"d5-cards.r5.json","i":90,"term":"Memorandum of understanding (MOU)","abstract":"NO","reason":"Names specific actors (two government agencies) and a specific action (share threat intelligence)."}
+{"file":"d5-cards.r5.json","i":91,"term":"Master service agreement (MSA)","abstract":"NO","reason":"Names specific actors, action, and deliverable (pen test SOW)."}
+{"file":"d5-cards.r5.json","i":92,"term":"Work order (WO)/statement of work (SOW)","abstract":"NO","reason":"Names specific scope, dates, and cost for a pen test."}
+{"file":"d5-cards.r5.json","i":93,"term":"Non-disclosure agreement (NDA)","abstract":"NO","reason":"Names a specific actor (pen testing firm) and specific items (network diagrams, test results)."}
+{"file":"d5-cards.r5.json","i":94,"term":"Business partners agreement (BPA)","abstract":"NO","reason":"Names two companies, specific actions: profit split, data handling, portal security."}
+{"file":"d5-cards.r5.json","i":95,"term":"Vendor monitoring","abstract":"NO","reason":"Names specific actor, actions, and artifacts reviewed"}
+{"file":"d5-cards.r5.json","i":96,"term":"Questionnaires (third-party risk)","abstract":"NO","reason":"Names a vendor completing a specific 200-question questionnaire with topics."}
+{"file":"d5-cards.r5.json","i":97,"term":"Rules of engagement (third-party and testing)","abstract":"NO","reason":"Names specific servers, time window, technique restriction, and contact."}
+{"file":"d5-cards.r5.json","i":98,"term":"SY0-701 5.4: Summarize elements of effective security compliance","abstract":"NO","reason":"Names a retailer, PCI DSS, GDPR, and specific actions taken."}
+{"file":"d5-cards.r5.json","i":99,"term":"Compliance reporting","abstract":"NO","reason":"Names compliance officer, board, monthly report, annual filing, regulator."}
+{"file":"d5-cards.r5.json","i":100,"term":"Internal (compliance reporting)","abstract":"NO","reason":"Names CISO, departments, and specific training completion tracking."}
+{"file":"d5-cards.r5.json","i":101,"term":"External (compliance reporting)","abstract":"NO","reason":"Names specific actors (bank, payment processor) and specific actions."}
+{"file":"d5-cards.r5.json","i":102,"term":"Consequences of non-compliance","abstract":"NO","reason":"Names GDPR, fines, bad press, and lost contracts specifically."}
+{"file":"d5-cards.r5.json","i":103,"term":"Fines (non-compliance)","abstract":"NO","reason":"Names GDPR, specific actor, and concrete fine amounts."}
+{"file":"d5-cards.r5.json","i":104,"term":"Sanctions (non-compliance)","abstract":"NO","reason":"Names a regulator, a company, and a specific action."}
+{"file":"d5-cards.r5.json","i":105,"term":"Reputational damage (non-compliance)","abstract":"NO","reason":"Names specific event: privacy violation, customers leaving, stock drop."}
+{"file":"d5-cards.r5.json","i":106,"term":"Loss of license (non-compliance)","abstract":"NO","reason":"Names specific actors (bank, merchant) and specific consequence (PCI DSS failures)."}
+{"file":"d5-cards.r5.json","i":107,"term":"Contractual impacts (non-compliance)","abstract":"NO","reason":"Names cloud provider, customer, specific failure, and consequences."}
+{"file":"d5-cards.r5.json","i":108,"term":"Compliance monitoring","abstract":"NO","reason":"Names specific tools, servers, daily checks, and yearly policy reacknowledgment."}
+{"file":"d5-cards.r5.json","i":109,"term":"Due diligence/due care (compliance monitoring)","abstract":"NO","reason":"Names specific actions: researching privacy laws, encrypting data, training staff."}
+{"file":"d5-cards.r5.json","i":110,"term":"Attestation and acknowledgement (compliance monitoring)","abstract":"NO","reason":"Names CEO, employees, AUP, and financial controls specifically."}
+{"file":"d5-cards.r5.json","i":111,"term":"Internal and external compliance monitoring","abstract":"NO","reason":"Names specific actors, actions, and frequency of reviews"}
+{"file":"d5-cards.r5.json","i":112,"term":"Automation (compliance monitoring)","abstract":"NO","reason":"Names a specific tool, action, and auditor event."}
+{"file":"d5-cards.r5.json","i":113,"term":"Privacy (security compliance)","abstract":"NO","reason":"Names a company performing specific actions: mapping, retention, deletion."}
+{"file":"d5-cards.r5.json","i":114,"term":"Legal implications (privacy)","abstract":"NO","reason":"Names specific company, regions, laws (CCPA, GDPR)"}
+{"file":"d5-cards.r5.json","i":115,"term":"Local/regional (privacy law)","abstract":"NO","reason":"Names CCPA, California residents, and specific rights (know, delete)."}
+{"file":"d5-cards.r5.json","i":116,"term":"National (privacy law)","abstract":"NO","reason":"Names HIPAA, PIPEDA, specific actors, and countries."}
+{"file":"d5-cards.r5.json","i":117,"term":"Global (privacy law)","abstract":"NO","reason":"Names GDPR, a US website, and tracking in Germany."}
+{"file":"d5-cards.r5.json","i":118,"term":"Data subject (privacy)","abstract":"NO","reason":"Names a specific customer with concrete data types held by a store."}
+{"file":"d5-cards.r5.json","i":119,"term":"Controller vs. processor (privacy)","abstract":"NO","reason":"Names hospital, cloud billing company, and specific task."}
+{"file":"d5-cards.r5.json","i":120,"term":"Ownership (privacy and data)","abstract":"NO","reason":"Names a marketing company, customer list, and specific deletion scenario."}
+{"file":"d5-cards.r5.json","i":121,"term":"Data inventory and retention","abstract":"NO","reason":"Names specific databases, customer records, and 7-year retention period."}
+{"file":"d5-cards.r5.json","i":122,"term":"Right to be forgotten (privacy)","abstract":"NO","reason":"Names a specific customer, store, and deletion request scenario."}
+{"file":"d5-cards.r5.json","i":123,"term":"SY0-701 5.5: Explain types and purposes of audits and assessments","abstract":"NO","reason":"Names specific actors (audit committee, regulator, red team) and events."}
+{"file":"d5-cards.r5.json","i":124,"term":"Attestation (audits and assessments)","abstract":"NO","reason":"Names SOC 2 Type II, cloud provider, 12-month period specifically."}
+{"file":"d5-cards.r5.json","i":125,"term":"Internal audits and assessments","abstract":"NO","reason":"Names internal audit team performing a specific test on access reviews."}
+{"file":"d5-cards.r5.json","i":126,"term":"Compliance (internal audit)","abstract":"NO","reason":"Names a specific team, PCI DSS standard, and concrete action."}
+{"file":"d5-cards.r5.json","i":127,"term":"Audit committee (internal audit)","abstract":"NO","reason":"Names internal audit team reporting to audit committee, not IT department."}
+{"file":"d5-cards.r5.json","i":128,"term":"Self-assessments (internal audit)","abstract":"NO","reason":"Shows departments completing a specific yearly checklist against standards."}
+{"file":"d5-cards.r5.json","i":129,"term":"External audits and assessments","abstract":"NO","reason":"Names specific actors (regulator, bank, SaaS company, SOC 2)"}
+{"file":"d5-cards.r5.json","i":130,"term":"Regulatory (external audit)","abstract":"NO","reason":"Names a health regulator, hospital, and HIPAA specifically."}
+{"file":"d5-cards.r5.json","i":131,"term":"Examinations (external audit)","abstract":"NO","reason":"Names banking examiners, a bank, cybersecurity program, and duration."}
+{"file":"d5-cards.r5.json","i":132,"term":"Assessment (external)","abstract":"NO","reason":"Names a consulting firm, company, and NIST framework specifically."}
+{"file":"d5-cards.r5.json","i":133,"term":"Independent third-party audit","abstract":"NO","reason":"Names a certified audit firm, payroll provider, and SOC 2 report."}
+{"file":"d5-cards.r5.json","i":134,"term":"Penetration testing (audit and assessment)","abstract":"NO","reason":"Specific team, permission, scanning, exploiting web app, database access."}
+{"file":"d5-cards.r5.json","i":135,"term":"Physical (penetration test)","abstract":"NO","reason":"Specific actor (tester), role (delivery driver), and actions described."}
+{"file":"d5-cards.r5.json","i":136,"term":"Offensive (penetration testing, red team)","abstract":"NO","reason":"Names red team, specific goal (domain admin), and timeframe."}
+{"file":"d5-cards.r5.json","i":137,"term":"Defensive (penetration testing, blue team)","abstract":"NO","reason":"Names blue team, red team, SIEM, lateral movement, host isolation."}
+{"file":"d5-cards.r5.json","i":138,"term":"Integrated (penetration testing, purple team)","abstract":"NO","reason":"Names red team, blue team, and specific action of tuning rules."}
+{"file":"d5-cards.r5.json","i":139,"term":"Known environment (penetration testing)","abstract":"NO","reason":"Names testers receiving specific artifacts: source code and architecture documents."}
+{"file":"d5-cards.r5.json","i":140,"term":"Partially known environment (penetration testing)","abstract":"NO","reason":"Shows testers using employee login to escalate privileges"}
+{"file":"d5-cards.r5.json","i":141,"term":"Unknown environment (penetration testing)","abstract":"NO","reason":"Names actors, actions, and specific targets (domains, IPs, systems)."}
+{"file":"d5-cards.r5.json","i":142,"term":"Reconnaissance (penetration testing)","abstract":"NO","reason":"Shows testers performing specific actions: searching records, scanning IPs."}
+{"file":"d5-cards.r5.json","i":143,"term":"Passive reconnaissance","abstract":"NO","reason":"Names a tester collecting specific data from named sources"}
+{"file":"d5-cards.r5.json","i":144,"term":"Active reconnaissance","abstract":"NO","reason":"Names tester, Nmap, company's IPs, and open ports."}
+{"file":"d5-cards.r5.json","i":145,"term":"SY0-701 5.6: Given a scenario, implement security awareness practices","abstract":"NO","reason":"Names a company running specific simulations, training topics, and tracking metrics."}
+{"file":"d5-cards.r5.json","i":146,"term":"Phishing (security awareness)","abstract":"NO","reason":"Names specific actors, event, and consequences for clickers/reporters."}
+{"file":"d5-cards.r5.json","i":147,"term":"Phishing campaigns (security awareness)","abstract":"NO","reason":"Names IT, fake email, 12% click rate, and training."}
+{"file":"d5-cards.r5.json","i":148,"term":"Recognizing a phishing attempt","abstract":"NO","reason":"Names specific domain, urgency tactic, and user action."}
+{"file":"d5-cards.r5.json","i":149,"term":"Responding to reported suspicious messages","abstract":"NO","reason":"Specific actors (SOC), number (three users), and actions described."}
+{"file":"d5-cards.r5.json","i":150,"term":"Anomalous behavior recognition","abstract":"NO","reason":"Names employee, colleague, USB drive, and specific action."}
+{"file":"d5-cards.r5.json","i":151,"term":"Risky behavior (anomalous behavior)","abstract":"NO","reason":"Names a specific user disabling antivirus on a work laptop for gaming."}
+{"file":"d5-cards.r5.json","i":152,"term":"Unexpected behavior (anomalous behavior)","abstract":"NO","reason":"Names accountant, 3 a.m., another country, engineering files."}
+{"file":"d5-cards.r5.json","i":153,"term":"Unintentional behavior (anomalous behavior)","abstract":"NO","reason":"Names an employee performing a specific accidental email action."}
+{"file":"d5-cards.r5.json","i":154,"term":"User guidance and training","abstract":"NO","reason":"Names new hires, specific topics, and timing before access."}
+{"file":"d5-cards.r5.json","i":155,"term":"Policy/handbooks (user training)","abstract":"NO","reason":"Names employees, onboarding, handbook, and signing AUP specifically."}
+{"file":"d5-cards.r5.json","i":156,"term":"Situational awareness (user training)","abstract":"NO","reason":"Specific employee detects tailgater and asks for ID."}
+{"file":"d5-cards.r5.json","i":157,"term":"Insider threat (security awareness training)","abstract":"NO","reason":"Names specific actor, action, and scenario (unhappy coworker downloading lists)"}
+{"file":"d5-cards.r5.json","i":158,"term":"Password management (user training)","abstract":"NO","reason":"Names users, company password manager, and sticky note specifically."}
+{"file":"d5-cards.r5.json","i":159,"term":"Removable media and cables (user training)","abstract":"NO","reason":"Specific employee, labeled USB drive, and concrete action taken."}
+{"file":"d5-cards.r5.json","i":160,"term":"Social engineering (user training)","abstract":"NO","reason":"Specific caller, CEO impersonation, and verification action shown."}
+{"file":"d5-cards.r5.json","i":161,"term":"Operational security (user training)","abstract":"NO","reason":"Specific employee avoids posting desk photo showing project names."}
+{"file":"d5-cards.r5.json","i":162,"term":"Hybrid/remote work environments (user training)","abstract":"NO","reason":"Names a remote worker using VPN and privacy screen in coffee shop."}
+{"file":"d5-cards.r5.json","i":163,"term":"Reporting and monitoring (security awareness)","abstract":"NO","reason":"Shows specific numbers (30% to 8%) and timeline."}
+{"file":"d5-cards.r5.json","i":164,"term":"Initial (security awareness reporting)","abstract":"NO","reason":"Shows specific phishing simulation with 30% click rate as baseline."}
+{"file":"d5-cards.r5.json","i":165,"term":"Recurring (security awareness reporting)","abstract":"NO","reason":"Names security team, monthly phishing rates, and management reporting."}
+{"file":"d5-cards.r5.json","i":166,"term":"Development (security awareness program)","abstract":"NO","reason":"Shows a team surveying staff and building specific content."}
+{"file":"d5-cards.r5.json","i":167,"term":"Execution (security awareness program)","abstract":"NO","reason":"Names specific actions, timeline, and actors doing concrete things."}
+{"file":"d5-extras.r2.json","i":0,"term":"Inherent vs residual risk","abstract":"NO","reason":"Names specific controls (WAF, patching, MFA) and actor"}
+{"file":"d5-extras.r2.json","i":1,"term":"Mean time to failure (MTTF)","abstract":"NO","reason":"Names data center, 1,000 SSDs, specific MTTF value and outcome."}
+{"file":"d5-extras.r2.json","i":2,"term":"Data protection officer (DPO)","abstract":"NO","reason":"Names a specific firm, action, and reporting structure."}
+{"file":"d5-extras.r2.json","i":3,"term":"SOC reports (SOC 1, SOC 2, SOC 3; Type I vs Type II)","abstract":"NO","reason":"Names a company, cloud backup vendor, and specific audit scope."}
