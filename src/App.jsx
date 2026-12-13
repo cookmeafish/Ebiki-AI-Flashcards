@@ -16423,7 +16423,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               </select>
               {/* The browsed deck's own settings, from the deck itself (opening them is choosing that deck). */}
               {deckBrowserDeck && (
-                <button type="button" onClick={async () => { if (await selectDeck(deckBrowserDeck)) openDeckSettings() }}
+                <button type="button" onClick={async () => { if (await selectDeck(deckBrowserDeck, { fresh: true })) openDeckSettings() }}
                   className="ui-btn" style={{ ...S.ghostBtn, fontSize: 12, color: 'var(--c-ink-dim)' }}>{'⚙️'} {t('hdr_deckSettings')}</button>
               )}
               {deckBrowserLoading && <span style={{ fontSize: 11, color: 'var(--c-ink-dim)' }}>{t('loading')}</span>}

@@ -53,12 +53,19 @@ export function seedRecord(records, deck, { id, defaults } = {}) {
 export function deckTypePatch(record, type, { language, general } = {}) {
   if (!record || !language || !general || (record.type || 'general') === type) return null
   const [from, to] = type === 'language' ? [general, language] : [language, general]
-  const sameLayout = (record.frontTemplate || '') === from.frontTemplate && (record.backTemplate || '') === from.backTemplate
+  // Each part on its own: front + back are one layout (they share placeholders); the field choices follow the layout
+  // only while they too are the defaults (they name its placeholders); tag rules and the prompt each on their own.
+  const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '')
+  const sameLayout = same(record.frontTemplate, from.frontTemplate) && same(record.backTemplate, from.backTemplate)
+  const sameFields = sameLayout && (record.fields == null || same(record.fields, from.fields))
+  const sameTags = record.tagRules == null || same(record.tagRules, from.tagRules)
   const rules = record.studyRules || from.studyRules || {}
-  const samePrompt = (rules.questionPrompt || '') === (from.studyRules?.questionPrompt || '')
+  const samePrompt = same(rules.questionPrompt, from.studyRules?.questionPrompt)
   return {
     type,
-    ...(sameLayout ? { fields: to.fields, frontTemplate: to.frontTemplate, backTemplate: to.backTemplate, tagRules: to.tagRules } : {}),
+    ...(sameLayout ? { frontTemplate: to.frontTemplate, backTemplate: to.backTemplate } : {}),
+    ...(sameFields ? { fields: to.fields } : {}),
+    ...(sameTags ? { tagRules: to.tagRules } : {}),
     studyRules: { ...rules, ...(samePrompt ? { questionPrompt: to.studyRules?.questionPrompt } : {}) },
   }
 }
