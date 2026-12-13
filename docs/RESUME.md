@@ -208,9 +208,12 @@ Status per objective (card counts in brackets; 10 questions per card):
 Oversight's instruction (2026-11-17): do not wait for the owner to name a screen. Run fresh angle agents that have not
 seen the code (a first-time user and a returning user), each walking every Legends screen in the running app at
 desktop and phone width with screenshots; an independent judge ranks screens worst to best; fix the worst first;
-walk again; report before and after. If the owner names a screen, it goes first. Status: the two walks were STARTED
-and STOPPED for the move; partial screenshots are in `docs/reviews/2026-11-17-legends-walk/` (no written findings).
-Next step: run both walks again from the start.
+walk again; report before and after. If the owner names a screen, it goes first. Status (2026-12-13): both walks and
+the judge are done (`docs/reviews/2026-12-13-legends-walk/`, ranking in `judge/verdict.md`). Fixes 1, 3, 5 and most
+of 4 are in; fix 2 (Learn it / Memory hook off closed lesson cards) conflicts with owner-fixes item 9 and waits on the
+owner (question in `_coordinator/approvals/ebiki.md`). Plan with checkboxes: `docs/plans/2026-12-13-legends-overwhelm-fixes.md`.
+Walk driver: scratchpad `walk/walk.mjs` (`--phone --dark --nokey`), worth copying into `dev/` if reused.
+Next step: finish fix 4 (toast clearance ticket), re-walk the changed screens, independent judge table in the plan.
 
 ### 4. Other owner asks still open (from this session's work log)
 - "Where are the memory hook buttons?" and "add features to make it easy to learn" (the owner, 2026-11-15): plan

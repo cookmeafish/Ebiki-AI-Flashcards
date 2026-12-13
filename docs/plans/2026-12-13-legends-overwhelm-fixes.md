@@ -14,8 +14,14 @@ returning) and an independent judge, `docs/reviews/2026-12-13-legends-walk/` (ju
   card list is folded (`ItemAddList folded`: the Add-all button, then "Or pick cards one by one (N)"); a result holds
   celebrations `RESULT_HOLD_MS` (5 s) so the streak popup comes after it. Phone: the result column no longer runs past
   the screen (title was cut), Ebi shrinks beside the boss. Checked desktop light + phone dark.
-- [ ] 4. No key / AI failure: ready-made course lessons open without a key (only the quiz needs AI); the key notice is
-  a button to Settings > AI & cost; error toasts close on their own and stay clear of the main button on phone.
+- [ ] 4. No key / AI failure:
+  - [x] lessons and rule steps (`readyMade`) open without a key; the quiz button says "The questions need an AI key"
+    with an "Add an AI key" button (`NeedKey.jsx`, Settings > AI & cost); every no-key notice has that button;
+    `lg_needKey` now names only the own map ("course lessons work without one"), `lg_stepNeedsKey` the rest.
+    Checked desktop light + phone dark with no key (harness `--nokey`).
+  - [x] an AI call's error toast closes itself after `AI_ERROR_TOAST_MS` (12 s); save, merge and config errors stay.
+  - [ ] toasts stay clear of a low main button (`data-toast-avoid`, `toastClearance` option `avoid`: local AI ticket
+    T1213-132932-94af, tests in `src/utils/toastClearanceAvoid.test.js`).
 - [x] 5. Course map: the "N of M bosses beaten" line is gone (it disagreed with "0 of 5 islands cleared"); each island
   card keeps its badge ("In progress, region 2 of 4") and one steps line. A region line was tried and dropped: it
   repeated the badge. Checked desktop + phone with progress.
