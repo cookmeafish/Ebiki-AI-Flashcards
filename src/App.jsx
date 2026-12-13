@@ -5385,7 +5385,8 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       const hadRecord = !!recordForDeck(modesRef.current, name)
       if (!(await selectDeck(name))) return // a live session the user chose to keep: the deck exists, nothing else moves
       const own = recordForDeck(modesRef.current, name)
-      if (purpose && own && !hadRecord && !own.description) updateModeById(own.id, { description: purpose })
+      // The typed purpose names THIS deck: it wins over a description copied from a parent deck's settings.
+      if (purpose && own && !hadRecord) updateModeById(own.id, { description: purpose })
       resetDeckReview() // the review list belonged to the previous deck
       setDeckBrowserNotes([]); deckNotesDeckRef.current = null // not the old deck's cards under the new name while it loads
       setDeckBrowserDeck(name)
@@ -5405,8 +5406,8 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
   const followedDeckRef = useRef(null)
   useEffect(() => {
     if (!deckBrowserActive || !ankiDeck || ankiDeck === followedDeckRef.current || !ankiDecks.includes(ankiDeck)) return
+    followedDeckRef.current = ankiDeck // also when held back below: a later list refresh must not pull the browser away
     if (deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) return
-    followedDeckRef.current = ankiDeck
     if (ankiDeck === deckBrowserDeckRef.current) return
     resetDeckReview(); setDeckBrowserNotes([]); deckNotesDeckRef.current = null
     setDeckBrowserDeck(ankiDeck); loadDeckNotes(ankiDeck)
@@ -15066,6 +15067,15 @@ Output ONLY raw JSON. No markdown, no backticks.`
       if (r && r.saveOk === false) throw new Error(t('mode_saveFailed'))
       return existing.ankiDeck || built.name
     }
+    // Made with no AI (no key: Studio sent only a name): the one deck pick, so the deck gets the standard settings
+    // (or its parent deck's) exactly like picking it in the header, under the name typed.
+    if (spec?.plain) {
+      if (dataSwitchingRef.current) throw new Error(t('mode_cannotSave'))
+      const deck = freeDeckName(String(spec.name || '').trim())
+      await ensureAnkiDeck(deck)
+      if (!(await selectDeck(deck))) throw new Error(t('mode_saveFailed'))
+      return deck
+    }
     // A new mode becomes the active one, which ends a live study session first; declining that
     // still creates the mode, it just doesn't switch to it. Asked BEFORE the id and name are picked
     // (like createMode): a mode added while the dialog was open took the same name and folder.
@@ -15405,9 +15415,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
   // to install it, which the app can actually do (see /api/ankiconnect).
   // The selected deck's settings point at a deck Anki no longer has (renamed or deleted there): said on the Study
   // screens with the one fix, "How this deck teaches" (Link to a deck / Remove). Silent, Study used another deck.
+  const selectedDeckGone = () => {
+    const deck = activeMode.ankiDeck
+    return !(ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current)
+  }
   const renderDeckGoneNote = (style = {}) => {
     const deck = activeMode.ankiDeck
-    if (ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current) return null
+    if (!selectedDeckGone()) return null
     return (
       <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderRadius: RADIUS.md, border: '1px solid color-mix(in srgb, var(--c-warning) 40%, transparent)', background: 'color-mix(in srgb, var(--c-warning) 10%, transparent)', color: 'var(--c-ink)', fontSize: 13, lineHeight: 1.45, ...style }}>
         <span style={{ flex: '1 1 220px', minWidth: 0 }}>{t('deck_missingNote', { deck })}</span>
@@ -17907,9 +17921,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   {section(t('studySecWhat'), row(<>
                     {field(t('deck'), t('studyDeckDesc'), (
                       // The one deck pick (selectDeck): its teaching settings come with it and the start screen follows.
-                      <Dropdown value={studyDeck} getZoom={getZoom} onChange={(val) => { selectDeck(val) }}
+                      // A missing selected deck shows as itself, "(missing)", never as the fallback deck Study would use.
+                      <Dropdown value={selectedDeckGone() ? activeMode.ankiDeck : studyDeck} getZoom={getZoom} onChange={(val) => { selectDeck(val) }}
                         style={ctl}
-                        options={ankiDecks.map((d) => ({ value: d, label: d }))} />
+                        options={[...(selectedDeckGone() ? [{ value: activeMode.ankiDeck, label: t('deck_notFound', { deck: activeMode.ankiDeck }) }] : []), ...ankiDecks.map((d) => ({ value: d, label: d }))]} />
                     ))}
                   </>), true)}
 
@@ -17989,7 +18004,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
 
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center', marginTop: 18, flexWrap: 'wrap' }}>
                   <button onClick={exitStudy} className="ui-btn" style={{ ...S.ghostBtn, fontSize: 13, padding: '12px 20px', borderRadius: 14 }}>{t('cancel')}</button>
-                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading} className="duo-cta green btn-press"
+                  {/* A missing deck: never quietly study another deck with its settings (the note above says what to do). */}
+                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading || selectedDeckGone()} className="duo-cta green btn-press"
                     style={{ minWidth: 200 }}>
                     {studyLoading ? t('loading') : t('start')}
                   </button>

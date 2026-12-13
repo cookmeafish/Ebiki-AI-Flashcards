@@ -100,7 +100,7 @@ export default {
   studioIntroStudy: '告诉我你想怎样被考这个卡组。比如提问风格、难度，或 Ebi 使用的语言。',
   studioPlaceholder: '输入你的想法或回复 Ebi…',
   studioNeedKey: '在设置中添加 AI 密钥后即可使用',
-  studioDeckName: "新卡组的名称",
+  studioDeckName: '卡组名称',
   studioMakeDeck: "创建卡组",
   studioNeedKeyCreate: '和 Ebi 对话需要 AI 密钥（设置 > AI 与费用）。没有密钥时，在下面输入名称，就会用标准设置创建卡组。之后可随时在“这个卡组怎么教”中修改。',
   studioNeedKeyEdit: "和 Ebi 对话需要 AI 密钥（设置 > AI 与费用）。没有密钥也可以在“这个卡组怎么教”中手动修改每项设置。",

@@ -100,7 +100,7 @@ export default {
   studioIntroStudy: 'このデッキでどんなふうに出題してほしいか教えてください。たとえば質問のスタイル、難しさ、Ebi が使う言語など。',
   studioPlaceholder: 'アイデアを入力、または Ebi に返信…',
   studioNeedKey: '設定で AI キーを追加すると使えます',
-  studioDeckName: "新しいデッキの名前",
+  studioDeckName: 'デッキ名',
   studioMakeDeck: "デッキを作る",
   studioNeedKeyCreate: 'Ebi と話すには AI キーが必要です（設定 > AI とコスト）。キーがなくても、下に名前を入力すれば標準の設定でデッキを作れます。設定は「このデッキの教え方」でいつでも変更できます。',
   studioNeedKeyEdit: "Ebi と話すには AI キーが必要です（設定 > AI とコスト）。キーがなくても、「このデッキの教え方」ですべての設定を手で変更できます。",

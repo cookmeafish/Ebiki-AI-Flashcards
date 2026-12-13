@@ -27,7 +27,7 @@ export default function ModeStudio({ t, kind = 'create', focus = 'all', existing
 
   const intro = isEdit
     ? (focus === 'cards' ? t('studioIntroDeck') : focus === 'study' ? t('studioIntroStudy') : t('studioIntroEdit', { name: existing?.name || '' }))
-    : t('studioIntroCreate')
+    : apiKey ? t('studioIntroCreate') : t('studioNeedKeyCreate') // no key: Ebi can't ask questions, so the intro doesn't promise any
 
   const [messages, setMessages] = useState([{ role: 'assistant', text: intro }])
   const [input, setInput] = useState('')
@@ -178,7 +178,7 @@ Do NOT include the <mode> block while you are still asking questions. Include it
     if (!name || applyingRef.current) return
     applyingRef.current = true
     setLoading(true); setError(null)
-    try { setApplied((await onApply({ name })) || name) } catch (e) { setError(String(e?.message || e)) }
+    try { setApplied((await onApply({ name, plain: true })) || name) } catch (e) { setError(String(e?.message || e)) }
     finally { applyingRef.current = false; setLoading(false) }
   }
   const noKeyCreate = !apiKey && !isEdit
@@ -252,7 +252,8 @@ Do NOT include the <mode> block while you are still asking questions. Include it
 
           {error && <div style={{ fontSize: 11, color: C.danger, lineHeight: 1.5 }}>{'⚠'} {error}</div>}
           {/* No key: never a dead end. A deck can be made without Ebi (the header and + Add Deck give it settings at once). */}
-          {!apiKey && !applied && <div style={{ ...card, fontSize: 12.5, color: C.inkDim, lineHeight: 1.55 }}>{t(isEdit ? 'studioNeedKeyEdit' : 'studioNeedKeyCreate')}</div>}
+          {/* Creating, the intro says it already (studioNeedKeyCreate); editing needs the note. */}
+          {!apiKey && isEdit && !applied && <div style={{ ...card, fontSize: 12.5, color: C.inkDim, lineHeight: 1.55 }}>{t('studioNeedKeyEdit')}</div>}
         </div>
 
         {/* Composer */}

@@ -100,7 +100,7 @@ export default {
   studioIntroStudy: 'Dime cómo quieres que te pregunte sobre este mazo. Por ejemplo, el estilo de las preguntas, la dificultad o los idiomas que usa Ebi.',
   studioPlaceholder: 'Escribe tu idea o responde a Ebi...',
   studioNeedKey: 'Añade una clave de IA en Ajustes para usar esto',
-  studioDeckName: "Nombre del mazo nuevo",
+  studioDeckName: 'Nombre del mazo',
   studioMakeDeck: "Crear el mazo",
   studioNeedKeyCreate: 'Hablar con Ebi necesita una clave de IA (Ajustes, IA y costo). Sin ella, escribe un nombre abajo y el mazo se crea con ajustes estándar. Puedes cambiarlos cuando quieras en Cómo enseña este mazo.',
   studioNeedKeyEdit: "Hablar con Ebi necesita una clave de IA (Ajustes, IA y costo). Aun así puedes cambiar cada ajuste a mano en Cómo enseña este mazo.",

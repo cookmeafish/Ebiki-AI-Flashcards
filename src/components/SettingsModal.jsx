@@ -641,7 +641,7 @@ export default function SettingsModal(p) {
         )}
       </div>
       {/* What the deck is about: editable by hand (no key needed), saved on blur; Ask Ebi can still rewrite it. */}
-      <textarea key={`desc-${activeModeId}`} aria-label={t('deck_aboutLabel')} defaultValue={activeMode.description || ''} placeholder={t('deck_tellEbiAbout')} rows={2}
+      <textarea key={`desc-${activeModeId}-${activeMode.description || ''}`} /* a rewrite by Ebi reloads the box: else one blur saved the old text over it */ aria-label={t('deck_aboutLabel')} defaultValue={activeMode.description || ''} placeholder={t('deck_tellEbiAbout')} rows={2}
         onBlur={(e) => { const v = e.target.value.trim(); if (v !== (activeMode.description || '').trim()) updateActiveMode({ description: v }) }}
         style={{ ...S.keyInput, width: '100%', minWidth: 0, marginTop: 8, fontSize: 12.5, lineHeight: 1.5, resize: 'vertical', fontFamily: 'inherit' }} />
       {deckGone && (

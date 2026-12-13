@@ -163,7 +163,7 @@ export default {
   studioIntroStudy: 'Tell me how you want to be quizzed on this deck. For example the question style, difficulty, or the languages Ebi uses.',
   studioPlaceholder: 'Type your idea or answer Ebi...',
   studioNeedKey: 'Add an AI key in Settings to use this',
-  studioDeckName: "Name the new deck",
+  studioDeckName: 'Deck name',
   studioMakeDeck: "Make the deck",
   studioNeedKeyCreate: 'Talking with Ebi needs an AI key (Settings, AI & cost). Without one, type a name below and the deck is made with standard settings. You can change them any time in How this deck teaches.',
   studioNeedKeyEdit: "Talking with Ebi needs an AI key (Settings, AI & cost). You can still change every setting by hand in How this deck teaches.",
