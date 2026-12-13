@@ -244,7 +244,7 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
               <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{t('lg_careerIslandsDone', { a: map.areas.filter((x) => !x.final && x.status === 'done').length, n: map.areas.filter((x) => !x.final).length })}</div>
             </>) : (<>
               <div onClick={titleClick} style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 26, color: C.ink, lineHeight: 1.1, userSelect: 'none' }}>🗺️ {t('lg_title')}{cheat ? ' ⚡' : ''}</div>
-              <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{subject.name} · {t('lg_progress', { a: p.areasDone, n: p.areasTotal })} · ⭐ {p.stars}</div>
+              <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{subject.label || subject.name} · {t('lg_progress', { a: p.areasDone, n: p.areasTotal })} · ⭐ {p.stars}</div>
             </>)}
           </div>
           {!career && <div style={{ flex: '0 1 220px' }}><LevelChip t={t} learner={learner} isLanguage={subject.isLanguage} /></div>}

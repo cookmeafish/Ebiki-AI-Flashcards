@@ -78,6 +78,10 @@ test('deckEntries: Anki list unknown (null) = records only, never marked missing
     { deck: '', recordId: 7, duplicates: 0, unlinked: true },
   ])
 })
+test('deckEntries: Anki list unknown = the decks in name order, not the order records were made', () => {
+  const e = deckEntries([R(5, 'Z', 'zoology'), R(6, 'A', 'Algebra'), R(7, 'M', 'music')], null)
+  assert.deepEqual(e.map((x) => x.deck), ['Algebra', 'music', 'zoology'])
+})
 test('deckEntries: an empty Anki list is a real answer (every linked record missing)', () => {
   assert.equal(deckEntries([R(5, 'B', 'Botany')], [])[0].missing, true)
 })

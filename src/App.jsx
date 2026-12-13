@@ -61,7 +61,7 @@ import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
-import ModeDeckSwitch from './components/ModeDeckSwitch'
+import DeckSwitch from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
@@ -72,6 +72,8 @@ import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choice
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
+import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries } from './utils/deckRecords'
+import { planDeckMigration } from './utils/deckMigration' // one-time (2026-12-13): see runDeckMigration
 import { readBlob, readBlobChecked, writeBlob, setBlobWritesPaused, storageKey as blobStoreKey, DEFAULT_LEDGER } from './discover/storage'
 import { buildProfilePrompt, buildSuggestionPrompt, buildVerifyPrompt } from './discover/prompts'
 import { mergeLedgers, mergeGrammarLogs } from './discover/merge'
@@ -366,6 +368,20 @@ const defaultMode = {
   backTemplate: 'Pronunciación: {pronunciation}\nTraducción: {translation}\nSinónimos: {synonyms}\nDefinición: {definition}\nEjemplo: {example}',
   tagRules: 'Always include:\n- part of speech (e.g. verb, noun, adjective)\n- source language (e.g. spanish, french)\n- "ebiki"\n\nAlso include when relevant:\n- verb tense (e.g. present, past, subjunctive)\n- difficulty (e.g. common, intermediate, advanced)\n- topic (e.g. food, emotion, travel, nature)',
   studyRules: defaultStudyRules,
+}
+
+// Settings pane ids that are the DECK's own window (SettingsModal PANE_ALIAS), not app Settings.
+const DECK_PANES = new Set(['deck', 'modes', 'study', 'cards', 'knowledge', 'overlay'])
+// The teaching settings a deck gets the first time it is picked, when no parent deck has any to copy (no AI call;
+// "Tell Ebi what this deck is about" fills them in later). The same general defaults a course mode starts from.
+const defaultDeckRecord = {
+  type: 'general', description: '',
+  fields: { definition: true, example: true, category: true, keyPoints: true },
+  frontTemplate: '{term}',
+  backTemplate: 'Definition: {definition}\nExample: {example}\nKey points: {keyPoints}',
+  tagRules: 'Include: ebiki',
+  studyRules: defaultGeneralStudyRules,
+  chatSuggestions: [],
 }
 
 export default function App() {
@@ -1150,12 +1166,8 @@ export default function App() {
   const wizardShown = !isOverlay && configLoaded && ((!onboarded && !startupFailed) || rerunSetup) && !dataUnreachable
   const wizardShownRef = useRef(false); wizardShownRef.current = wizardShown
   const [activeModeId, setActiveModeId] = useState(1)
-  const [editingModeName, setEditingModeName] = useState(null)
   const [modeCreating, setModeCreating] = useState(false)
   const [modeStudio, setModeStudio] = useState(null)  // Ebi Studio: { kind:'create'|'edit', focus:'all'|'cards'|'study', modeId? }
-  const [modeEditInput, setModeEditInput] = useState('')
-  const [modeEditProposal, setModeEditProposal] = useState(null) // { scope, changes:[{key,label,before,after}] }
-  const [modeEditBusy, setModeEditBusy] = useState(false)
 
   const [studyActive, setStudyActive] = useState(false)
   const [studyAllCards, setStudyAllCards] = useState([])     // all cards to study
@@ -1597,7 +1609,11 @@ export default function App() {
   const activeMode = modes.find((m) => m.id === activeModeId) || modes[0] || defaultMode
   const ankiFormat = activeMode
   const ankiDeck = activeMode.ankiDeck || ''
-  const setAnkiDeck = (deck) => {
+  const switchActiveModeRef = useRef(null) // set beside switchActiveMode (declared further down)
+  // RE-LINKS the active settings to another deck: Settings' "Link to a deck" for settings whose deck is gone, and
+  // selectDeck for settings that never had one. Every other deck pick goes through selectDeck (2026-12-13: a raid's
+  // deck pick moved the active deck's settings, chats and map onto the picked deck).
+  const linkToDeck = (deck) => {
     // An empty `modes` means the modes READ failed and the app is running on the
     // in-memory default. Posting that would tell the server every mode folder is
     // gone. Never write a deck choice out of a state we did not load.
@@ -1605,6 +1621,10 @@ export default function App() {
     // mode write that landed since, and posting it would undo that write.
     const base = modesRef.current
     if (!base.length || dataSwitchingRef.current) return
+    // One record per deck (2026-12-13): a deck another record already teaches is never taken (the server refuses it
+    // too); picking it opens THAT deck's settings instead, as the header does.
+    const holder = deck ? recordForDeck(base.filter((m) => m.id !== activeModeIdRef.current), deck) : null
+    if (holder) { switchActiveModeRef.current?.(holder.id); return }
     const updated = base.map((m) => m.id === activeModeIdRef.current ? { ...m, ankiDeck: deck } : m)
     modesRef.current = updated
     setModes(updated)
@@ -2652,9 +2672,10 @@ export default function App() {
     return () => clearTimeout(t)
   }, [modelHealNotice])
 
-  // Auto-dismiss the green success toast.
+  // Auto-dismiss the green success toast. `{ text, keep: true }` stays until closed (what happened to the learner's data
+  // must be readable, not gone in 6 s).
   useEffect(() => {
-    if (!successNotice) return
+    if (!successNotice || successNotice.keep) return
     const t = setTimeout(() => setSuccessNotice(null), 6000)
     return () => clearTimeout(t)
   }, [successNotice])
@@ -5162,9 +5183,13 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         if (c.adopt && modesRef.current.find((m) => m.id === c.id)?.name === c.suggested) continue
         if (updateModeById(c.id, { name: c.suggested }, { migrate: false })) setAiErrorNotice(tLiveRef.current(c.adopt ? 'mode_renamedElsewhere' : 'mode_nameTakenElsewhere', { name: c.name, newName: c.suggested })) // adopt: our own mode, renamed on another computer
       }
+      // A record refused because its deck already has settings (made on another computer or tab meanwhile) never
+      // reached the disk: a failed save, so callers roll back and the migration writes no marker.
+      const deckTaken = Array.isArray(d?.deckTaken) ? d.deckTaken : []
+      if (deckTaken.length) setAiErrorNotice(tLiveRef.current('deck_takenElsewhere', { deck: deckTaken[0]?.deck || '' }))
       // `saveOk` rides on the list (callers still read it as the conflicts): onboarding must not finish on a
       // first mode that never reached the disk.
-      return Object.assign(conflicts, { saveOk: !!(res && res.ok) })
+      return Object.assign(conflicts, { saveOk: !!(res && res.ok) && !deckTaken.length, written: !!(res && res.ok), deckTaken })
     }).catch(() => { setAiErrorNotice(tLiveRef.current('mode_saveFailed')); return Object.assign([], { saveOk: false }) }) // no server (network error): said, like a refused save
     return modesSaveRef.current
   }
@@ -5249,6 +5274,14 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
   }
 
   const updateActiveMode = (updates) => updateModeById(activeModeIdRef.current, updates)
+  // "This deck teaches a language", switched by hand (no key needed). The type carries its card layout and question
+  // prompt with it, but only where they are still the other type's defaults: a hand-edited layout or prompt stays.
+  const setDeckType = (type) => {
+    const m = modesRef.current.find((x) => x.id === activeModeIdRef.current)
+    if (!m || m === defaultMode) return false
+    const patch = deckTypePatch(m, type, { language: defaultMode, general: defaultDeckRecord })
+    return patch ? updateModeById(m.id, patch) : false
+  }
 
   // Per-mode chat composer preferences (focus / level / explain language).
   const setChatPref = (k, v) => updateActiveMode({ chatPrefs: { ...(activeMode.chatPrefs || {}), [k]: v } })
@@ -5278,31 +5311,6 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       if (wasActive && activeModeIdRef.current === newActiveId) saveModes(back, id, { changedIds: [] })
       else { modesRef.current = back; setModes(back) }
     }
-  }
-
-  const renameMode = (id, newName) => {
-    const trimmed = newName.trim()
-    if (!trimmed) { setEditingModeName(null); return }
-    if (!modesLoadedRef.current) { setEditingModeName(null); raiseNotice(t('mode_cannotSave')); return } // see deleteMode
-    // Check for name conflict
-    const list = modesRef.current
-    const conflict = list.find((m) => m.id !== id && modeNamesClash(m.name, trimmed))
-    if (conflict) {
-      alertDialog(t('modeNameTaken', { name: trimmed }))
-      setEditingModeName(null)
-      return
-    }
-    const oldName = list.find((m) => m.id === id)?.name
-    if (oldName === trimmed) { setEditingModeName(null); return } // Enter then blur: nothing to save
-    const updated = list.map((m) =>
-      m.id === id ? { ...m, name: trimmed } : m
-    )
-    setEditingModeName(null)
-    // Stores move once the name is FINAL: a name another computer already uses comes back as a conflict
-    // and is renamed again, and migrating into the taken name first merged this mode's hooks, grammar and
-    // Discover history into the OTHER mode's stores.
-    const saved = saveModes(updated, undefined, { changedIds: [id], renamedIds: [id], patches: { [String(id)]: modePatch(list.find((m) => m.id === id), updated.find((m) => m.id === id)) } }) // only the renamed mode, only its name
-    if (oldName && oldName !== trimmed) migrateAfterSave(id, oldName, trimmed, saved)
   }
 
   // Per-mode stores are keyed by the mode's NAME (memory hooks, grammar-slip log, Discover profile
@@ -5360,28 +5368,6 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     } catch { /* instant-paint cache only */ }
   }
 
-  // Once per click: two quick clicks each waited on the end-session check and then added a mode
-  // ("Language Learning" and "Language Learning 2").
-  const addingDefaultModeRef = useRef(false)
-  const addDefaultMode = async () => {
-    if (addingDefaultModeRef.current) return
-    addingDefaultModeRef.current = true
-    try { await addDefaultModeNow() } finally { addingDefaultModeRef.current = false }
-  }
-  const addDefaultModeNow = async () => {
-    if (!modesLoadedRef.current) { raiseNotice(t('mode_cannotSave')); return }
-    // The new mode becomes the active one: a live study session ends first (declining still adds it).
-    const canSwitch = await endStudyForModeSwitchRef.current()
-    // Same collision rules as the mode FOLDERS (trailing dots/spaces, case, illegal characters): a plain
-    // lowercase compare let "Language Learning" coexist with "Language Learning." in ONE folder.
-    // The placeholder is REPLACED (like createMode): kept, it and the new mode shared one name and folder.
-    const list = modesToAddTo()
-    const name = uniqueModeName(t('mode_defaultLanguageName')) // in the app language (an English name for every user before)
-    const newId = mintModeId(modesRef.current)
-    const newMode = { ...defaultMode, id: newId, name }
-    saveModes([...list, newMode], canSwitch || list !== modesRef.current ? newId : activeModeIdRef.current, { changedIds: [newId] }) // only the new mode (see deleteMode)
-  }
-
   // ─── Deck Browser ──────────────────────────────────────────────────────
   // One add at a time (a ref: the loading flag is set only after the confirm, so a double click ran two
   // adds, and with a purpose typed the second one's mode creation was refused and reported as a failure).
@@ -5405,41 +5391,20 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // Anki's own spelling of the deck: "spanish" typed for an existing "Spanish" was linked as typed, the picker
       // showed nothing and Study fell back to another deck.
       name = decks.find((d) => d.toLowerCase() === name.toLowerCase()) || name
-      const purpose = deckBrowserAddPurpose.trim()
-      if (purpose) {
-        // Any script: a non-Latin purpose or mode name normalized to '', and '' "matched" every mode.
-        const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
-        const sigWords = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ' ').split(/\s+/).filter(w => w.length > 2)
-        const purposeNorm = norm(purpose)
-        const purposeWords = new Set(sigWords(purpose))
-        // Read after the awaits above: the live list, not this render's (see deleteMode).
-        // Only the SAME name links an existing mode: one shared word ("Japanese vocabulary" vs "Spanish
-        // Vocabulary") or a substring ("art" in "Startup") silently took over that mode's deck link.
-        void sigWords; void purposeWords
-        const existing = modesRef.current.find((m) => { const mn = norm(m.name); return !!mn && mn === purposeNorm })
-        if (existing) {
-          // Linking the deck makes that mode active; a live study session in another mode ends first
-          // (declining still links the deck, without switching).
-          const canSwitch = existing.id === activeModeIdRef.current || await endStudyForModeSwitchRef.current()
-          // Deleted while the end-session question was open (see switchActiveMode): saved as the active mode, the
-          // app ran on an id that no longer existed. The deck is still created and opened.
-          if (!modesRef.current.some((m) => m.id === existing.id)) setAiErrorNotice(t('mode_cannotSave'))
-          else {
-            // One mode, and only its deck (a patch): the whole stale copy reverted fields another computer had changed.
-            const before = modesRef.current.find((m) => m.id === existing.id)
-            const after = { ...before, ankiDeck: name }
-            saveModes(modesRef.current.map((m) => (m.id === existing.id ? after : m)), canSwitch ? existing.id : activeModeIdRef.current, { changedIds: [existing.id], patches: { [String(existing.id)]: modePatch(before, after) } })
-          }
-        } else {
-          const deckBefore = deckBrowserDeckRef.current, runsBefore = `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}`
-          await createMode(purpose, name)
-          // The picker stayed usable during the AI call: a deck switched to, or a check started, stays as it is.
-          if (deckBrowserDeckRef.current !== deckBefore || `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}` !== runsBefore) {
-            setDeckBrowserAddPanel(false); setDeckBrowserAddName(''); setDeckBrowserAddPurpose('')
-            return
-          }
+      // A made deck is the selected deck, with its teaching settings. With a purpose and a key, Ebi sets them up from it
+      // (one AI call); otherwise standard settings at once (selectDeck, no AI call) and a typed purpose becomes the
+      // description (no key used to drop it). A deck that already has settings keeps them.
+      const purpose = apiKey ? deckBrowserAddPurpose.trim() : '' // the field shows only with a key
+      if (purpose && apiKey && !recordForDeck(modesRef.current, name)) {
+        const deckBefore = deckBrowserDeckRef.current, runsBefore = `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}`
+        await createMode(purpose, name)
+        // The picker stayed usable during the AI call: a deck switched to, or a check started, stays as it is.
+        if (deckBrowserDeckRef.current !== deckBefore || `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}` !== runsBefore) {
+          setDeckBrowserAddPanel(false); setDeckBrowserAddName(''); setDeckBrowserAddPurpose('')
+          return
         }
       }
+      if (!(await selectDeck(name, { fresh: true, description: purpose }))) return // a live session the user chose to keep: the deck exists, nothing else moves
       resetDeckReview() // the review list belonged to the previous deck
       setDeckBrowserNotes([]); deckNotesDeckRef.current = null // not the old deck's cards under the new name while it loads
       setDeckBrowserDeck(name)
@@ -5454,42 +5419,17 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   })
 
-  // One-click "this deck IS for the current mode": create the deck (typed name, or the mode's
-  // name when empty) and link it as the ACTIVE mode's Anki deck — no new mode, no purpose text;
-  // the mode already says what the deck is for. Mode id pinned before the awaits so a mode
-  // switch mid-create can't retarget the link (the async-writer rule).
-  const handleAddDeckForMode = oneDeckAdd(async () => {
-    const modeId = activeModeIdRef.current
-    const mode = modesRef.current.find((m) => m.id === modeId) || activeMode
-    let name = cleanDeckName(deckBrowserAddName) || cleanDeckName(mode.name)
-    if ((deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) && !(await confirmDialog(t('deck_switchDiscard')))) return // it opens the new deck: same question as the deck picker
-    setDeckBrowserAddLoading(true)
-    try {
-      await srs.createDeck(name) // idempotent: linking an existing deck is fine
-      // A failed read keeps the list (an empty one emptied every deck picker, and chat cards went to "Default").
-      const decksRead = await srs.getDecks().catch(() => null)
-      const decks = Array.isArray(decksRead) ? decksRead : []
-      if (Array.isArray(decksRead)) setAnkiDecks(decksRead)
-      name = decks.find((d) => d.toLowerCase() === name.toLowerCase()) || name // Anki's own spelling (see handleAddDeck)
-      // The deck exists either way; "linked" only when the link was really saved.
-      // "Linked" once the save answered: shown at once, it sat beside "could not save" when the POST failed.
-      // Not awaited: the deck opens at once (a slow share held it closed, and a deck picked meanwhile was replaced).
-      if (!updateModeById(modeId, { ankiDeck: name })) setAiErrorNotice(t('mode_cannotSave'))
-      else modesSaveRef.current.then((r) => { if (!(r && r.saveOk === false)) setSuccessNotice(tLiveRef.current('deck_linkedToMode', { deck: name, mode: mode.name })) }).catch(() => {})
-      resetDeckReview() // the review list belonged to the previous deck
-      setDeckBrowserNotes([]); deckNotesDeckRef.current = null // not the old deck's cards under the new name while it loads
-      setDeckBrowserDeck(name)
-      loadDeckNotes(name)
-      setDeckBrowserAddPanel(false)
-      setDeckBrowserAddName('')
-      setDeckBrowserAddPurpose('')
-    } catch (e) {
-      alertDialog(t('deck_failedCreate', { msg: e.message || e }))
-    } finally {
-      setDeckBrowserAddLoading(false)
-    }
-  })
-
+  // The Deck browser follows a NEW header pick once (browsing another deck afterwards stays). ankiDecks too: a deck
+  // just made is selected before Anki's list holds it; followedDeckRef keeps a later list refresh from pulling back.
+  const followedDeckRef = useRef(null)
+  useEffect(() => {
+    if (!deckBrowserActive || !ankiDeck || ankiDeck === followedDeckRef.current || !ankiDecks.includes(ankiDeck)) return
+    followedDeckRef.current = ankiDeck // also when held back below: a later list refresh must not pull the browser away
+    if (deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) return
+    if (ankiDeck === deckBrowserDeckRef.current) return
+    resetDeckReview(); setDeckBrowserNotes([]); deckNotesDeckRef.current = null
+    setDeckBrowserDeck(ankiDeck); loadDeckNotes(ankiDeck)
+  }, [ankiDeck, ankiDecks]) // eslint-disable-line react-hooks/exhaustive-deps
   const openDeckBrowser = async () => {
     if (!ankiConnected || deckBrowserOpenRef.current) return
     deckBrowserOpenRef.current = true
@@ -5499,10 +5439,11 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       let decks = await srs.getDecks().catch(() => null)
       if (!decks) { await new Promise((r) => setTimeout(r, 1000)); decks = await srs.getDecks().catch(() => null) }
       if (decks) setAnkiDecks(decks)
-      // Respect the user's last-chosen deck (persisted in localStorage → deckBrowserDeck) if it still
-      // exists; only fall back to the mode deck / first deck when nothing valid is saved. Without this
-      // the browser reset to decks[0] ("Comptia Security+ Test") on every open, discarding the choice.
-      const deck = !decks ? (deckBrowserDeck || ankiDeck || '') : (deckBrowserDeck && decks.includes(deckBrowserDeck)) ? deckBrowserDeck : ((ankiDeck && decks.includes(ankiDeck)) ? ankiDeck : (decks[0] || ''))
+      // The SELECTED deck (the header's) first: one deck everywhere (2026-12-13; the browser kept its own and showed
+      // another deck under the selected deck's title). Then the last one browsed, then the first deck.
+      const has = (d) => !!d && (!decks || decks.includes(d))
+      const deck = has(ankiDeck) ? ankiDeck : has(deckBrowserDeck) ? deckBrowserDeck : ((decks && decks[0]) || '')
+      followedDeckRef.current = ankiDeck || null // this pick is followed already (see the effect above)
       setDeckBrowserDeck(deck)
       setDeckBrowserActive(true)
       setDeckBrowserNotes([])
@@ -8283,68 +8224,7 @@ Return ONLY a JSON array (no markdown):
     e.target.value = ''
   }
 
-  // ─── AI Format Editing ───────────────────────────────────────────────────
-  // ── "Ask AI" mode edits with a review step (propose → accept/deny/modify) ──
-  // Scopes group which per-mode fields an edit touches.
-  const MODE_EDIT_SCOPES = {
-    cards: [
-      { key: 'fields', label: t('mode_editFields') },
-      { key: 'frontTemplate', label: t('frontTemplate') },
-      { key: 'backTemplate', label: t('backTemplate') },
-      { key: 'tagRules', label: t('tagRules') },
-    ],
-    study: [
-      { key: 'questionPrompt', label: t('questionPrompt') },
-    ],
-  }
-  const modeFieldValue = (key) => {
-    if (key === 'questionPrompt') return activeMode.studyRules?.questionPrompt || (activeMode.type === 'language' ? defaultStudyRules : defaultGeneralStudyRules).questionPrompt
-    if (key === 'ratingRules') return activeMode.studyRules?.ratingRules || defaultStudyRules.ratingRules
-    return activeMode[key]
-  }
-  // Ask the AI for changes but DON'T apply them — store a proposal to review.
-  const proposeModeEdit = async (instruction, scope) => {
-    if (!apiKey) { raiseNotice(t('study_addApiKeyFirst')); return } // it did nothing, silently
-    if (modeEditBusy || !instruction?.trim()) return
-    const modeId = activeModeIdRef.current // the proposal belongs to THIS mode, even if the user switches
-    setModeEditBusy(true); setAnkiError(null)
-    try {
-      const meta = MODE_EDIT_SCOPES[scope] || MODE_EDIT_SCOPES.cards
-      const current = {}; meta.forEach((f) => { current[f.key] = modeFieldValue(f.key) })
-      // "Type above to refine": the new request builds on the proposal on screen (it started over from the
-      // saved settings, so the first change was lost). `before` below stays the saved value.
-      const pending = modeEditProposal && modeEditProposal.scope === scope && modeEditProposal.modeId === modeId ? modeEditProposal : null
-      if (pending) pending.changes.forEach((c) => { current[c.key] = c.after })
-      const prompt = `Current ${scope} settings (JSON):
-${JSON.stringify(current, null, 2)}
-
-User request: "${instruction}"
-
-Return ONLY updated JSON with these exact keys: ${meta.map((f) => f.key).join(', ')}. Keep anything the user didn't ask to change identical to the current value.${scope === 'cards' ? ' "fields" is an object of {fieldName: boolean}.' : ''}
-Output ONLY raw JSON. No markdown, no backticks.`
-      const text = await aiCall(apiKey, 'You modify study-mode settings. Respond with valid JSON only.', prompt, resolveJobModel('modes.edit'))
-      const cfg = parseAiJson(text)
-      if (!cfg || typeof cfg !== 'object') throw new Error(tLiveRef.current('err_replyUnreadable'))
-      if (activeModeIdRef.current !== modeId) return // switched modes while Ebi was thinking
-      const changes = []
-      for (const f of meta) {
-        if (cfg[f.key] === undefined) continue
-        // SHAPED before it is shown: the review showed a list of tag rules as "0, 1" and a false as "false" while
-        // Accept saved the reshaped text (the user approved what they never saw).
-        const after = shapeModeEditValue(f.key, cfg[f.key], modeFieldValue(f.key))
-        if (JSON.stringify(modeFieldValue(f.key)) !== JSON.stringify(after)) {
-          changes.push({ key: f.key, label: f.label, before: modeFieldValue(f.key), after })
-        }
-      }
-      if (changes.length === 0) { setModeEditProposal(null); setAiErrorNotice(t('modeEditNoChanges')) }
-      else setModeEditProposal({ scope, changes, modeId })
-    } catch (e) {
-      raiseNotice(t('modeEditFailed', { msg: e.message }), { keepAi: true }) // keep aiCall's own friendlier toast when it already raised one
-    } finally {
-      setModeEditBusy(false)
-    }
-  }
-  // Same shape guards as createMode/buildModeFromSpec: the model's value is written as-is otherwise, and a
+  // How Ebi Studio shapes a model-written field (same guards as createMode/buildModeFromSpec): the model's value is written as-is otherwise, and a
   // LIST-shaped tagRules ("split is not a function") broke card generation for that mode for good.
   const shapeModeEditValue = (key, after, current) => {
     // A list (or an object leaving fields out) names only what stays ON: the others are kept, switched off. Dropped,
@@ -8359,39 +8239,6 @@ Output ONLY raw JSON. No markdown, no backticks.`
     if (typeof after === 'string') return after // "" is a real edit ("remove the tag rules")
     return modeText(after, typeof current === 'string' ? current : '')
   }
-  const acceptModeEdit = () => {
-    if (!modeEditProposal) return false
-    const { scope, changes, modeId } = modeEditProposal
-    // Applied to the mode it was proposed for (switching modes with a proposal open used to apply
-    // it to the newly active mode).
-    const target = modesRef.current.find((m) => m.id === modeId)
-    if (!target) { setModeEditProposal(null); return false }
-    // A field changed SINCE the proposal (typed into while it was on screen, or by Ebi Studio / Help) would be
-    // overwritten by an edit built from its old text: refused, and said.
-    const nowValue = (key) => key === 'questionPrompt' ? (target.studyRules?.questionPrompt || (target.type === 'language' ? defaultStudyRules : defaultGeneralStudyRules).questionPrompt)
-      : key === 'ratingRules' ? (target.studyRules?.ratingRules || defaultStudyRules.ratingRules) : target[key]
-    if (changes.some((c) => JSON.stringify(nowValue(c.key) ?? null) !== JSON.stringify(c.before ?? null))) {
-      setModeEditProposal(null)
-      setAiErrorNotice(t('modeEditStale'))
-      return false
-    }
-    const shaped = shapeModeEditValue // already shaped by proposeModeEdit; shaping again changes nothing
-    if (scope === 'study') {
-      const sr = { ...(target.studyRules || (target.type === 'language' ? defaultStudyRules : defaultGeneralStudyRules)) }
-      changes.forEach((c) => { sr[c.key] = shaped(c.key, c.after, sr[c.key]) })
-      // Not saved (modes unreadable): say so and keep the proposal, instead of closing it as if applied.
-      if (!updateModeById(modeId, { studyRules: sr })) { raiseNotice(t('mode_cannotSave')); return false }
-    } else {
-      const upd = {}; changes.forEach((c) => { upd[c.key] = shaped(c.key, c.after, target[c.key]) })
-      if (!updateModeById(modeId, upd)) { raiseNotice(t('mode_cannotSave')); return false }
-    }
-    setModeEditProposal(null)
-    return true
-  }
-  const denyModeEdit = () => setModeEditProposal(null)
-  // A proposal is shown on the active mode's settings; after a switch it would read as a change to
-  // the new mode.
-  useEffect(() => { setModeEditProposal(null) }, [activeModeId])
   // A mode switch retires the tapped-word popup and the pinned Picture word's in-flight actions: a lookup or a
   // card/explain started in the previous mode explained in its language and added to its deck, under the new mode.
   const modeSwitchSeenRef = useRef(null)
@@ -12096,6 +11943,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // it: a hook that finished generating after a mode switch then saved the NEW mode's hooks over the
   // OLD mode's stored set, erasing them.
   const hooksModeIdRef = useRef(null)
+  const [storesTick, setStoresTick] = useState(0) // bumped when another record's stores were merged into the active one
   const modeNameById = (id) => modesRef.current.find((m) => m.id === id)?.name
   useEffect(() => {
     // Not before the real modes load: until then activeMode is the in-memory default, and a saved
@@ -12130,7 +11978,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     load()
     return () => { cancelled = true; clearTimeout(retry) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeModeId, configLoaded])
+  }, [activeModeId, configLoaded, storesTick])
   const foldHookWord = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
   // Accents kept (case folded): "té" and "te" are different words, and one key showed the hooks of one on the
   // other's card. (An accentless word keeps exactly its old key.)
@@ -12207,7 +12055,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     load()
     return () => { cancelled = true; clearTimeout(retry) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeModeId, configLoaded])
+  }, [activeModeId, configLoaded, storesTick])
   const addGrammarSlips = (front, notes) => {
     const fresh = (notes || []).filter((n) => n && n.type === 'grammar' && n.text)
     if (!fresh.length) return
@@ -13475,6 +13323,59 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // saw no study session started meanwhile and switched the mode under it. The ref is always the live one.
   const endStudyForModeSwitchRef = useRef(endStudyForModeSwitch)
   endStudyForModeSwitchRef.current = endStudyForModeSwitch
+  // EVERY deck pick goes here (header, deck settings): the deck's own record becomes active; a deck with none gets one
+  // at once with no AI call, a one-time copy of its nearest parent deck's record (`Lang::Verbs` copies `Lang`), else
+  // defaultDeckRecord. Claimed synchronously: a double pick made two records for one deck.
+  // The deck NEW teaching settings bring with them (onboarding, "New deck", Studio): named after them, the next free
+  // name when a deck already has settings (one record per deck). Anki closed: made with its first card instead.
+  const freeDeckName = (name) => {
+    const base = cleanDeckName(name) || String(name || '').trim() || 'Default'
+    let deck = base
+    for (let n = 2; recordForDeck(modesRef.current, deck); n++) deck = `${base} ${n}`
+    return deck
+  }
+  const ensureAnkiDeck = async (deck) => {
+    try {
+      await srs.createDeck(deck)
+      srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
+    } catch { /* Anki closed: the settings still link the deck by name */ }
+  }
+  const selectingDeckRef = useRef(false)
+  // `fresh`: a deck just MADE in the app (New deck, + Add Deck) gets its own settings (newDeckRecord), never the
+  // deckless active record linked to it, and a typed purpose as its description.
+  const selectDeck = async (deck, { fresh = false, description = '' } = {}) => {
+    if (!deck) return false
+    const own = recordForDeck(modesRef.current, deck)
+    if (own) {
+      const ok = await switchActiveMode(own.id)
+      // The same record already active (switchActiveMode returns at once): the start screen still moves to this deck.
+      if (ok && !(studyActive && (studyPhase !== 'pick' || studyLoading))) setStudyDeck(deck)
+      return ok
+    }
+    if (selectingDeckRef.current) return false
+    if (!modesLoadedRef.current || dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return false }
+    const active = modesRef.current.find((m) => m.id === activeModeIdRef.current)
+    if (!fresh && active && active !== defaultMode && !active.ankiDeck) { linkToDeck(deck); setStudyDeck(deck); return true }
+    selectingDeckRef.current = true
+    try {
+      if (!(await endStudyForModeSwitchRef.current())) return false
+      const raced = recordForDeck(modesRef.current, deck) // made meanwhile (another tab, a sync)
+      if (raced) return switchActiveMode(raced.id)
+      const listBefore = modesRef.current, activeBefore = activeModeIdRef.current
+      const list = modesToAddTo()
+      const seeded = newDeckRecord(list, deck, { id: mintModeId(modesRef.current), defaults: defaultDeckRecord, description: fresh ? description : '' })
+      seeded.name = uniqueModeName(seeded.name) // the folder rules (trailing dots, device names), not only case
+      const saved = await saveModes([...list, seeded], seeded.id, { changedIds: [seeded.id] })
+      if (saved && saved.saveOk === false) {
+        const back = modesRef.current.filter((m) => m.id !== seeded.id)
+        modesRef.current = back.length ? back : listBefore; activeModeIdRef.current = activeBefore
+        setModes(modesRef.current); setActiveModeId(activeBefore)
+        return false
+      }
+      setStudyDeck(deck)
+      return true
+    } finally { selectingDeckRef.current = false }
+  }
   const switchActiveMode = async (id) => {
     if (id === activeModeIdRef.current) return true
     if (!(await endStudyForModeSwitchRef.current())) return false
@@ -13489,6 +13390,110 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     setStudyDeck((nm?.ankiDeck && (!decksNow.length || decksNow.includes(nm.ankiDeck))) ? nm.ankiDeck : (decksNow[0] || ''))
     return true
   }
+  switchActiveModeRef.current = switchActiveMode
+
+  // The header's deck list: Anki's decks with their record, then records whose deck Anki no longer has ("not found",
+  // kept, never replaced), then records linked to no deck. A deck list not read yet (or Anki closed) is UNKNOWN, never
+  // "no decks": nothing is marked missing then. The first-render [] is that unread list (`ankiDecksUnreadRef`).
+  const ankiDecksUnreadRef = useRef(ankiDecks)
+  const deckPicker = () => {
+    const known = ankiConnected === true && Array.isArray(ankiDecks) && ankiDecks !== ankiDecksUnreadRef.current
+    const records = modes.filter((m) => m !== defaultMode)
+    const entries = deckEntries(records, known ? ankiDecks : null)
+    const valueOf = (e) => (e.recordId != null ? `r:${e.recordId}` : `d:${e.deck}`)
+    const nameOf = (id) => records.find((m) => String(m.id) === String(id))?.name || ''
+    const options = entries.map((e) => ({
+      value: valueOf(e),
+      label: e.unlinked ? t('deck_unlinked', { name: nameOf(e.recordId) }) : e.missing ? t('deck_notFound', { deck: e.deck }) : e.deck,
+      icon: '🗂️',
+      color: e.missing || e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
+    }))
+    const mine = entries.find((e) => String(e.recordId) === String(activeModeId))
+      || entries.find((e) => e.deck && ankiDeck && e.deck.toLowerCase() === ankiDeck.toLowerCase())
+    if (options.length) options.push({ value: '__new__', label: t('deck_newMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true, keep: true })
+    return {
+      value: mine ? valueOf(mine) : '',
+      options,
+      onChange: async (val) => {
+        if (val === '__new__') { setModeStudio({ kind: 'create' }); return }
+        if (val.startsWith('r:')) {
+          const rec = modesRef.current.find((m) => String(m.id) === val.slice(2))
+          if (rec) await switchActiveMode(rec.id) // ends a live study session first (see endStudyForModeSwitch)
+          return
+        }
+        if (val.startsWith('d:')) await selectDeck(val.slice(2))
+      },
+    }
+  }
+  const openDeckSettings = () => { setSettingsCategory('deck'); setSettingsOpen(true) }
+
+  // ── ONE-TIME MIGRATION (2026-12-13): each deck owns ONE teaching record. Delete this block, its import,
+  // utils/deckMigration.js and server/deckMigrationRoute.js one release after it shipped. ─────────────────────────────
+  // Runs once per data folder (marker modes/.deck-records.json), only once Anki's deck list was really read (a plan on
+  // an unknown list would decide on nothing), never from the offline copy (the route refuses), never in the overlay.
+  // Backup first (app folder), then ONE save: records sharing a deck keep the most used one; another with chats, notes
+  // or a map gets its own new deck; one holding none is deleted (the backup keeps it). Any failure stops before the
+  // marker, so the next start tries again from the start.
+  const deckMigrationRanRef = useRef(false)
+  const runDeckMigration = async (decks) => {
+    const got = await apiFetch('/api/deck-migration')
+    if (!got.ok) return
+    const { done, usage } = await got.json()
+    if (done) return
+    const records = modesRef.current.filter((m) => m !== defaultMode)
+    if (!records.length) return
+    const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks })
+    if (plan.blocked || plan.done) return
+    const nameOf = (id) => records.find((m) => String(m.id) === String(id))
+    const lines = [
+      ...plan.newDecks.map((n) => tLiveRef.current('deckmig_ownDeck', { name: nameOf(n.recordId)?.name || '', deck: n.deck })),
+      ...plan.remove.map((id) => tLiveRef.current('deckmig_removed', { name: nameOf(id)?.name || '', deck: nameOf(id)?.ankiDeck || '' })),
+    ]
+    if (plan.remove.length || plan.newDecks.length) {
+      const removed = new Set(plan.remove.map(String))
+      if (removed.has(String(activeModeIdRef.current)) && !(await endStudyForModeSwitchRef.current())) return
+      const backup = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backup' }) })
+      if (!backup.ok) return
+      const before = modesRef.current
+      const list = before.filter((m) => !removed.has(String(m.id))).map((m) => {
+        const n = plan.newDecks.find((x) => String(x.recordId) === String(m.id))
+        return n ? { ...m, ankiDeck: n.deck } : m
+      })
+      const activeGone = removed.has(String(activeModeIdRef.current))
+      const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
+      const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
+      const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
+      // A refused deck takeover (another computer gave that deck settings meanwhile) skips only that record: the rest
+      // of the save is written (removals included), so its decks and store merges still run; no marker, so the next
+      // start plans again from what is on disk. Any other failure wrote nothing.
+      const refused = new Set((saved?.deckTaken || []).map((x) => String(x?.id)))
+      // written = the server answered OK (a 503 from an unreadable folder may have skipped removals: stop there).
+      if (!saved || (saved.saveOk === false && !(refused.size && saved.written))) return
+      for (const n of plan.newDecks) if (!refused.has(String(n.recordId))) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
+      for (const m of plan.merges || []) {
+        const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
+        if (from && to) await migrateModeStores(from, to)
+      }
+      // The keeper may be the active record, whose hooks and grammar notes are already in memory: read them again, or
+      // the next save would replace the merged copy.
+      if ((plan.merges || []).some((m) => String(m.to) === String(activeModeIdRef.current))) setStoresTick((n) => n + 1)
+      srs.getDecks().then((d) => { if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) } }).catch(() => {})
+      if (refused.size) { // the disk keeps a refused record's old deck: so does the page
+        const back = modesRef.current.map((m) => (refused.has(String(m.id)) ? { ...m, ankiDeck: before.find((x) => String(x.id) === String(m.id))?.ankiDeck || m.ankiDeck } : m))
+        modesRef.current = back
+        setModes(back)
+        return
+      }
+    }
+    const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
+    if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines].join(' '), keep: true })
+  }
+  useEffect(() => {
+    if (isOverlay || !configLoaded || !modesLoadedRef.current || deckMigrationRanRef.current) return
+    if (ankiConnected !== true || !Array.isArray(ankiDecks) || ankiDecks === ankiDecksUnreadRef.current) return
+    deckMigrationRanRef.current = true // once per page life; a failed run tries again at the next start
+    runDeckMigration(ankiDecks).catch((e) => console.warn('[Decks] migration not run:', e?.message || e))
+  }, [configLoaded, ankiConnected, ankiDecks, modes]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // EVERY active-mode change (delete, create, Studio, "+ Default mode" too, not only the switcher) moves the
   // start screen to the new mode's deck: otherwise Start quizzed the previous subject's cards under the new
@@ -14902,6 +14907,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
       }
       // Frozen for a data-folder switch: saveModes writes nothing, so "created" (and onboarding moving on) lied.
       if (dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return false }
+      // No deck given (onboarding's first deck): the settings bring their own deck (one record per deck).
+      if (!newMode.ankiDeck) { newMode.ankiDeck = freeDeckName(newMode.name); await ensureAnkiDeck(newMode.ankiDeck) }
       // Replacing the placeholder, the new mode is active whatever the answer: the old active id is gone.
       const replacingPlaceholder = modesToAddTo() !== modesRef.current
       const listBefore = modesRef.current, activeBefore = activeModeIdRef.current
@@ -14918,7 +14925,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         return false
       }
       console.log('[Mode] created:', newMode)
-      setSuccessNotice(t('mode_createdNotice', { mode: newMode.name }))
+      setSuccessNotice(t('mode_createdNotice', { mode: newMode.ankiDeck || newMode.name }))
       return true
     } catch (err) {
       console.error('[Mode] creation failed:', err.message)
@@ -14968,7 +14975,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         }
         return null
       }
-      setSuccessNotice(t('mode_courseCreated', { mode: newMode.name }))
+      setSuccessNotice(t('mode_courseCreated', { mode: newMode.ankiDeck || newMode.name }))
       return newId
     } finally {
       modeCreatingRef.current = false
@@ -15063,9 +15070,9 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const applyStudioSpec = async (spec) => {
     const editing = modeStudio?.kind === 'edit'
     const existing = editing ? modesRef.current.find((m) => m.id === modeStudio.modeId) : null
-    // A Studio session about the deck prompt or study style is not about the name: the model routinely
-    // shortened it, and Apply renamed the mode (moving its folder) without the user asking.
-    if (editing && modeStudio?.focus && modeStudio.focus !== 'all') spec = { ...spec, name: undefined }
+    // An edit never renames: a record's name is an internal key (folder, chat tags, store keys), the deck is what the
+    // user sees (2026-12-13). The model routinely shortened it, and Apply moved the folder without being asked.
+    if (editing) spec = { ...spec, name: undefined }
     // The modes could not be read at startup: nothing can be saved, so say so instead of "Applied".
     if (!modesLoadedRef.current) throw new Error(t('mode_cannotSave'))
     // The mode being edited was deleted while Studio was open: never fall through to CREATE (a duplicate mode).
@@ -15078,7 +15085,16 @@ Output ONLY raw JSON. No markdown, no backticks.`
       // "Updated" only once the save really landed (a refused save only showed a toast).
       const r = await modesSaveRef.current
       if (r && r.saveOk === false) throw new Error(t('mode_saveFailed'))
-      return modesRef.current.find((m) => m.id === built.id)?.name || built.name
+      return existing.ankiDeck || built.name
+    }
+    // Made with no AI (no key: Studio sent only a name): the one deck pick, so the deck gets the standard settings
+    // (or its parent deck's) exactly like picking it in the header, under the name typed.
+    if (spec?.plain) {
+      if (dataSwitchingRef.current) throw new Error(t('mode_cannotSave'))
+      const deck = freeDeckName(String(spec.name || '').trim())
+      await ensureAnkiDeck(deck)
+      if (!(await selectDeck(deck, { fresh: true }))) throw new Error(t('mode_saveFailed'))
+      return deck
     }
     // A new mode becomes the active one, which ends a live study session first; declining that
     // still creates the mode, it just doesn't switch to it. Asked BEFORE the id and name are picked
@@ -15086,6 +15102,11 @@ Output ONLY raw JSON. No markdown, no backticks.`
     const canSwitch = await endStudyForModeSwitchRef.current()
     const built = buildModeFromSpec(spec, null)
     if (dataSwitchingRef.current) throw new Error(t('mode_cannotSave')) // nothing would be saved (see createMode)
+    // A NEW DECK and its settings together (the conversation named it). A deck that already has settings is never
+    // taken (one record per deck): the next free name. Anki closed: the deck is made with its first card.
+    const deck = freeDeckName(built.name)
+    built.ankiDeck = deck
+    await ensureAnkiDeck(deck)
     const listBefore = modesRef.current, activeBefore = activeModeIdRef.current
     const saved = await saveModes([...modesToAddTo(), built], canSwitch || modesToAddTo() !== modesRef.current ? built.id : activeModeIdRef.current, { changedIds: [built.id] }) // only the new mode (see deleteMode)
     // Not saved: rolled back like createMode (Studio said "Created" and the user configured a mode that was not on
@@ -15097,7 +15118,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
       setModes(modesRef.current); setActiveModeId(activeBefore)
       throw new Error(t('mode_saveFailed'))
     }
-    return modesRef.current.find((m) => m.id === built.id)?.name || built.name // a name conflict renamed it
+    if (activeModeIdRef.current === built.id) setStudyDeck(deck) // the deck list may not hold the new deck yet
+    return deck // what the user sees: the deck
   }
 
   const pictureAddingRef = useRef(false) // double-click guard (a state flag let both clicks add the note)
@@ -15411,6 +15433,29 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
   // Refresh fixes that, so the user is stuck being told to do the one thing that
   // cannot work. When the add-on is genuinely absent the banner says so and offers
   // to install it, which the app can actually do (see /api/ankiconnect).
+  // The selected deck's settings point at a deck Anki no longer has (renamed or deleted there): said on the Study
+  // screens with the one fix, "How this deck teaches" (Link to a deck / Remove). Silent, Study used another deck.
+  // A language deck whose learned language resolves to no language (switched by hand, named like no language): the
+  // deck name is never shown or used as one; Study asks for the language first (the deck window's "Pick the language").
+  const languageUnpicked = () => {
+    if ((activeMode.type || 'general') !== 'language') return false
+    const lang = learnLangName()
+    return !isDistinctSpoken(lang) && !langFromName(lang)
+  }
+  const selectedDeckGone = () => {
+    const deck = activeMode.ankiDeck
+    return !(ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current)
+  }
+  const renderDeckGoneNote = (style = {}) => {
+    const deck = activeMode.ankiDeck
+    if (!selectedDeckGone()) return null
+    return (
+      <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderRadius: RADIUS.md, border: '1px solid color-mix(in srgb, var(--c-warning) 40%, transparent)', background: 'color-mix(in srgb, var(--c-warning) 10%, transparent)', color: 'var(--c-ink)', fontSize: 13, lineHeight: 1.45, ...style }}>
+        <span style={{ flex: '1 1 220px', minWidth: 0 }}>{t('deck_missingNote', { deck })}</span>
+        <button onClick={openDeckSettings} className="ui-btn" style={{ ...S.ghostBtn, fontSize: 12, color: 'var(--c-warning)', borderColor: 'color-mix(in srgb, var(--c-warning) 40%, transparent)' }}>{t('hdr_deckSettings')}</button>
+      </div>
+    )
+  }
   const renderAnkiOfflineBanner = (style = {}) => {
     // FOUR different situations, and they need four different sentences. This used
     // to be one line - "Anki is not connected. Start Anki with AnkiConnect addon."
@@ -15758,7 +15803,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     },
     // The active mode, described for prompts. ANY subject: `isLanguage` only switches wording, never features.
     subject: {
-      modeId: activeMode.id, name: activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
+      // label = what the user reads (the deck); name = the internal key prompts and stores use.
+      modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
       deck: ankiDeck || ankiDecks[0] || '',
       modeDeck: ankiDeck, // the deck SAVED on the mode ('' = none chosen; `deck` above falls back to the first deck)
@@ -15782,7 +15828,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     // the app's text <-> card HTML conventions (bold "Label:" lines, line breaks, escaping).
     cards: {
       decks: Array.isArray(ankiDecks) ? ankiDecks : [], // the collection's decks ([] while Anki is not connected)
-      setModeDeck: (deck) => setAnkiDeck(deck), // saves the active mode's deck
+      setModeDeck: (deck) => selectDeck(deck), // picking a deck selects it (its own settings come with it)
       addNew: addNewCard,
       createDeck: async (deck) => { await srs.createDeck(deck); try { const d = await srs.getDecks(); if (Array.isArray(d)) setAnkiDecks(d) } catch { /* the list refreshes later */ } },
       // How many notes a deck (and its subdecks) holds; null when the store can't say.
@@ -16144,48 +16190,26 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             </>
           )}
 
-          {/* Mode + deck as ONE split control (ModeDeckSwitch): the mode on the left, the deck THAT mode studies
-              on the right (the same setting as Settings > Cards & Anki, which Study, Practice, raids, Legends and
-              Discover all read). "+ Add mode" opens the Learning-modes panel in Settings. The deck segment shows
-              while Anki answers; with Anki known to be down it stays, disabled, so the pair is still visible. */}
-          {/* Phone width: the switch is the header's LAST row, alone at full width (order 10), its two halves sharing it
-              equally without their icons so both names stay readable; the gear joins the first row (order 5). */}
+          {/* The deck picker (DeckSwitch): the user only picks a deck; its teaching settings come with it (the button
+              beside it opens them). Anki closed: the decks Ebiki knows still show and stay pickable.
+              Phone width: the picker is the header's LAST row, alone at full width (order 10); the gear joins the first
+              row (order 5). */}
           <div style={phoneHeader ? { display: 'flex', order: 10, flex: '1 1 100%', minWidth: 0 } : { display: 'contents' }}>
-          <ModeDeckSwitch
+          <DeckSwitch
             compact={phoneHeader}
-            rowWidth={viewportW - 22 /* the phone header's side padding and the control's border */}
             getZoom={getZoom}
-            tip={t('hdr_modeDeckTip')}
-            mode={{
-              value: activeModeId,
-              ariaLabel: t('settingsMode'),
-              onChange: async (val) => {
-                if (val === '__add__') { setSettingsCategory('modes'); setSettingsOpen(true); return }
-                await switchActiveMode(parseInt(val)) // ends a live study session first (see endStudyForModeSwitch)
-              },
-              options: [
-                ...modes.map((m) => ({ value: m.id, label: m.name, icon: m.type === 'language' ? '\u{1F310}' : '\u{1F4DA}', color: 'var(--c-brand)' })),
-                { value: '__add__', label: t('mode_addMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true },
-              ],
-            }}
-            deck={ankiConnected && Array.isArray(ankiDecks) && ankiDecks.length > 0 ? {
-              value: ankiDecks.includes(ankiDeck) ? ankiDeck : '__none__',
-              ariaLabel: t('hdr_deckTip', { mode: activeMode.name }),
-              onChange: (val) => { if (val && val !== '__none__' && val !== ankiDeck) setAnkiDeck(val) },
-              options: [
-                ...(ankiDecks.includes(ankiDeck) ? [] : [{ value: '__none__', label: ankiDeck ? `${ankiDeck} (?)` : t('hdr_deckPick'), icon: '🗂️', color: 'var(--c-warning)' }]),
-                ...ankiDecks.map((d) => ({ value: d, label: d, icon: '🗂️', color: 'var(--c-success)' })),
-              ],
-            } : ankiConnected === false ? {
-              disabled: true,
-              label: phoneHeader ? t('hdr_deckOffline') : `🗂️ ${t('hdr_deckOffline')}`,
-              ariaLabel: t('hdr_deckOffline'),
-            } : null}
+            tip={t('hdr_deckSwitchTip')}
+            ariaLabel={t('hdr_deckLabel')}
+            settingsLabel={t('hdr_deckSettings')}
+            offlineLabel={t('hdr_deckOffline')}
+            offline={ankiConnected === false}
+            onSettings={openDeckSettings}
+            {...deckPicker()}
           />
           </div>
 
           {/* Single Settings entry \u2014 opens the unified modal (right-most, like every tab) */}
-          <button onClick={() => setSettingsOpen(true)} title={t('settingsTitle')} aria-label={t('settingsTitle')} className="ui-btn" style={{ ...S.ghostBtn, position: 'relative', padding: '6px 10px', color: 'var(--c-ink-dim)', ...(phoneHeader ? { order: 5, marginLeft: 'auto' } : {}) }}>
+          <button onClick={() => { if (DECK_PANES.has(settingsCategory)) setSettingsCategory('general'); setSettingsOpen(true) }} title={t('settingsTitle')} aria-label={t('settingsTitle')} className="ui-btn" style={{ ...S.ghostBtn, position: 'relative', padding: '6px 10px', color: 'var(--c-ink-dim)', ...(phoneHeader ? { order: 5, marginLeft: 'auto' } : {}) }}>
             {'\u2699\uFE0F'}{!compactHeader && <> {t('settingsTitle')}</>}
             {!apiKey && <span style={{ position: 'absolute', top: 4, right: 4, width: 7, height: 7, borderRadius: '50%', background: 'var(--c-danger)' }} />}
           </button>
@@ -16291,17 +16315,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           studyAutoSyncMinutes={studyAutoSyncMinutes} setStudyAutoSyncMinutes={setStudyAutoSyncMinutes}
           questionReuse={questionReuse} setQuestionReuse={setQuestionReuse} clearSavedQuestions={clearSavedQuestions}
           showTokenUsage={showTokenUsage} setShowTokenUsage={setShowTokenUsage} getActiveModeId={() => activeModeIdRef.current} getActiveMode={() => modesRef.current.find((m) => m.id === activeModeIdRef.current)}
-          modes={modes} activeModeId={activeModeId} setActiveModeId={setActiveModeId} saveModes={saveModes} switchMode={switchActiveMode}
-          editingModeName={editingModeName} setEditingModeName={setEditingModeName} renameMode={renameMode}
-          modeEditInput={modeEditInput} setModeEditInput={setModeEditInput} createMode={createMode}
-          modeCreating={modeCreating} addDefaultMode={addDefaultMode} deleteMode={deleteMode}
+          modes={modes} activeModeId={activeModeId} deleteMode={deleteMode}
           openModeStudio={(cfg) => setModeStudio(cfg)}
-          activeMode={activeMode} updateActiveMode={updateActiveMode}
+          activeMode={activeMode} updateActiveMode={updateActiveMode} setDeckType={setDeckType}
           defaultStudyRules={defaultStudyRules} defaultGeneralStudyRules={defaultGeneralStudyRules}
           ankiConnected={ankiConnected} refreshAnkiConnection={refreshAnkiConnection} ankiDecks={ankiDecks}
-          ankiDeck={ankiDeck} setAnkiDeck={setAnkiDeck} ankiFormat={ankiFormat}
-          proposeModeEdit={proposeModeEdit} acceptModeEdit={acceptModeEdit} denyModeEdit={denyModeEdit}
-          modeEditProposal={modeEditProposal} modeEditBusy={modeEditBusy} diffWords={diffWords}
+          ankiDeck={ankiDeck} linkToDeck={linkToDeck} ankiFormat={ankiFormat}
           knowledgeFiles={knowledgeFiles} knowledgeDragging={knowledgeDragging} setKnowledgeDragging={setKnowledgeDragging}
           handleKnowledgeDrop={handleKnowledgeDrop} handleKnowledgeFileInput={handleKnowledgeFileInput}
           toggleKnowledgeFile={toggleKnowledgeFile} deleteKnowledgeFile={deleteKnowledgeFile}
@@ -16351,7 +16370,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <img src={shrimpUrl(poseFile('book'))} alt="" style={{ width: 60, height: 60, objectFit: 'contain', flexShrink: 0 }} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.name}</div>
+                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{deckBrowserDeck || activeMode.ankiDeck || activeMode.name}</div>
                   <div className="ui-page-title" style={{ fontSize: 32, overflowWrap: 'anywhere' }}>{t('deckBrowser')}</div>
                 </div>
               </div>
@@ -16373,27 +16392,23 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   style={{ ...S.keyInput, fontSize: 12 }}
                   autoFocus
                 />
-                <input
-                  placeholder={t('deck_purposePlaceholder')}
-                  value={deckBrowserAddPurpose}
-                  onChange={(e) => setDeckBrowserAddPurpose(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && deckBrowserAddName.trim() && !deckBrowserAddLoading) handleAddDeck() }}
-                  style={{ ...S.keyInput, fontSize: 12 }}
-                />
+                {/* The purpose is for Ebi to set the deck up from, so it is asked only with a key; without one the
+                    form matches the header's New deck (a name, standard settings; the description is in the deck's window). */}
+                {apiKey && (
+                  <input
+                    placeholder={t('deck_purposePlaceholder')}
+                    value={deckBrowserAddPurpose}
+                    onChange={(e) => setDeckBrowserAddPurpose(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e) && deckBrowserAddName.trim() && !deckBrowserAddLoading) handleAddDeck() }}
+                    style={{ ...S.keyInput, fontSize: 12 }}
+                  />
+                )}
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button
                     onClick={handleAddDeck}
                     disabled={!deckBrowserAddName.trim() || deckBrowserAddLoading}
                     style={{ background: 'rgba(24,169,87,0.15)', color: 'var(--c-success)', border: '1px solid rgba(24,169,87,0.3)', borderRadius: 5, padding: '6px 14px', fontSize: 11, cursor: (!deckBrowserAddName.trim() || deckBrowserAddLoading) ? 'not-allowed' : 'pointer', fontFamily: 'inherit', opacity: (!deckBrowserAddName.trim() || deckBrowserAddLoading) ? 0.5 : 1 }}
                   >{deckBrowserAddLoading ? t('creating') : t('create')}</button>
-                  {/* One click: create + link as the ACTIVE mode's deck (typed name, or the mode's name) */}
-                  <button
-                    onClick={handleAddDeckForMode}
-                    disabled={deckBrowserAddLoading}
-                    className="ui-btn"
-                    style={{ ...S.ghostBtn, fontSize: 11, fontWeight: 700, color: 'var(--c-brand)', borderColor: 'rgba(223,37,64,.3)', opacity: deckBrowserAddLoading ? 0.5 : 1, cursor: deckBrowserAddLoading ? 'default' : 'pointer' }}
-                  >{t('deck_makeForMode')} {activeMode.name}</button>
-                  <span className="tip" data-tip={t('deck_makeForModeTip', { deck: deckBrowserAddName.trim() || activeMode.name, mode: activeMode.name })} style={{ color: 'var(--c-ink-faint)', fontSize: 11 }}>ⓘ</span>
                   <button
                     onClick={() => { setDeckBrowserAddPanel(false); setDeckBrowserAddName(''); setDeckBrowserAddPurpose('') }}
                     style={{ ...S.ghostBtn, fontSize: 11 }}
@@ -16422,13 +16437,18 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   if (nextDeck !== deckBrowserDeck) { setDeckBrowserNotes([]); deckNotesDeckRef.current = null }
                   // nextDeck, never e.target.value: after the await above React has already reset the
                   // controlled <select> to the OLD deck, which then loaded under the new deck's name.
-                  if (nextDeck) loadDeckNotes(nextDeck)
+                  if (nextDeck) loadDeckNotes(nextDeck) // browsing is not teaching: the selected deck stays (plan)
                   else { deckNotesReqRef.current++; setDeckBrowserLoading(false) } // a load in flight would fill the empty picker (and its finally no longer clears the spinner)
                 }}
                 style={{ ...S.select, minWidth: 150 }}>
                 <option value="">{t('deck_selectDeck')}</option>
                 {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
+              {/* The browsed deck's own settings, from the deck itself (opening them is choosing that deck). */}
+              {deckBrowserDeck && (
+                <button type="button" onClick={async () => { if (await selectDeck(deckBrowserDeck, { fresh: true })) openDeckSettings() }}
+                  className="ui-btn" style={{ ...S.ghostBtn, fontSize: 12, color: 'var(--c-ink-dim)' }}>{'⚙️'} {t('hdr_deckSettings')}</button>
+              )}
               {deckBrowserLoading && <span style={{ fontSize: 11, color: 'var(--c-ink-dim)' }}>{t('loading')}</span>}
               {/* No decks at all (only once Anki answered: the list starts as [] before it does): say how to make one. */}
               {ankiConnected === true && Array.isArray(ankiDecks) && !deckBrowserDeck && (ankiDecks.length === 0 || (ankiDecks.length === 1 && ankiDecks[0] === 'Default')) && (
@@ -16624,11 +16644,11 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 {/* Make the mode (tailors the card format/subject) AND the deck (where cards go) both
                     explicit, so the user knows to configure each correctly. */}
                 <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 6, fontSize: 11 }}>
-                  <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaModeLabel')} <b style={{ color: 'var(--c-brand)' }}>{activeMode.name}</b></span>
+                  <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaModeLabel')} <b style={{ color: 'var(--c-brand)' }}>{activeMode.ankiDeck || activeMode.name}</b></span>
                   <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaDeckLabel')} <b style={{ color: 'var(--c-teal)' }}>{deckBrowserDeck || activeMode.ankiDeck || t('deck_pickDeckAbove')}</b></span>
                 </div>
                 <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6 }}>
-                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral', { mode: activeMode.name })}
+                  {t('deck_qaPasteHelp')} {activeMode.type === 'language' ? t('deck_qaPasteLang') : t('deck_qaPasteGeneral', { mode: activeMode.ankiDeck || activeMode.name })}
                 </div>
                 <textarea
                   value={quickAddInput}
@@ -17287,7 +17307,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <img src={shrimpUrl(poseFile('idea'))} alt="" aria-hidden="true" style={{ width: 60, height: 60, objectFit: 'contain' }} />
                 <div>
-                  <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                  <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                   <h2 className="ui-page-title">{t('discoverTitle')}</h2>
                 </div>
               </div>
@@ -17335,7 +17355,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               onStart={startDiscover}
               onAdjust={adjustDiscover}
               isLanguage={(activeMode.type || 'general') === 'language'}
-              modeName={activeMode.name}
+              modeName={activeMode.ankiDeck || activeMode.name}
               modeDescription={activeMode.description}
             />
           </div>
@@ -17348,9 +17368,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           {/* Second pass: a split hero, words on the left and Ebi on the right (stacked on narrow windows). */}
           <div className="sh-hero">
             <div style={{ minWidth: 0 }}>
-            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.name}</div>
+            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || activeMode.name}</div>
             <div className="ui-page-title" style={{ fontSize: 48, marginBottom: 12 }}>{t('studyTitle')}</div>
             <div style={{ fontSize: 16, color: 'var(--c-ink-dim)', fontWeight: 600, lineHeight: 1.55, marginBottom: 26 }}>{t('studyTagline')}</div>
+            {renderDeckGoneNote({ marginBottom: 16 })}
             <div className="sh-cta" style={{ display: 'flex', gap: 12 }}>
               <button
                 onClick={startStudySession}
@@ -17449,7 +17470,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   <img src={shrimpUrl(poseFile('singer'))} alt="Ebi" style={{ width: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', height: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', objectFit: 'contain', marginBottom: 6 }} />
                   <div className="duo-title" style={{ fontSize: 30, marginBottom: 12 }}>{t('chat_withEbi')}</div>
                   <div className="duo-bubble" style={{ fontSize: 13.5, maxWidth: 480, margin: '0 auto 22px' }}>
-                    {apiKey ? <>{t('chat_introPre')}<strong>{activeMode.name}</strong>{t('chat_introPost')}</> : t('chat_noKeyLine')}
+                    {apiKey ? <>{t('chat_introPre')}<strong>{activeMode.ankiDeck || activeMode.name}</strong>{t('chat_introPost')}</> : t('chat_noKeyLine')}
                   </div>
                   {apiKey ? (
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: 640, margin: '0 auto' }}>
@@ -17764,7 +17785,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           <div className="ui-page" style={{ containerType: 'inline-size', containerName: 'stx' }}>
             <div className="ui-page-head">
               <div>
-                <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                 <h2 className="ui-page-title">{t('statsTitle')}</h2>
               </div>
             </div>
@@ -17872,13 +17893,15 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               // Shown as an OPTION label ("Mandarin" / "Chinese" → "Chinese (Simplified)"): a name that
               // matched no option left the control blank. What the generator reads is unchanged.
               const asOption = (name) => (isDistinctSpoken(name) ? name : (langFromName(name)?.label || name))
-              const learned = asOption(sr.studyLanguage || learnLangName())
-              const speaks = asOption(sr.quizLanguage || (isLang ? learned : userLangName()))
+              const learned = languageUnpicked() ? '' : asOption(sr.studyLanguage || learnLangName())
+              const speaks = sr.quizLanguage ? asOption(sr.quizLanguage) : (isLang ? learned : asOption(userLangName()))
               const setSR = (patch) => updateActiveMode({ studyRules: { ...sr, ...patch } })
               // Values stay the English names the generator reads; the labels are in the app language.
               const langOpts = LANGS.filter(l => l.code !== 'auto').map(l => ({ value: l.label, label: langDisplayName(l.label, appLanguage, { capitalize: true }) }))
               // A language outside the list (Cantonese, Swedish) is offered as itself: the control showed blank.
-              const withCur = (v) => (v && !langOpts.some((o) => o.value === v) ? [{ value: v, label: langDisplayName(v, appLanguage, { capitalize: true }) }, ...langOpts] : langOpts)
+              // '' = no language picked yet (languageUnpicked): shown as a request, never as the deck's name.
+              const withCur = (v, empty) => (!v ? [{ value: '', label: empty }, ...langOpts]
+                : !langOpts.some((o) => o.value === v) ? [{ value: v, label: langDisplayName(v, appLanguage, { capitalize: true }) }, ...langOpts] : langOpts)
               // A study type left over from the other mode kind falls back to flashcards
               const shownMode = (isLang && studyMode === 'pbq') || (!isLang && studyMode === 'conjugations') ? 'flashcards' : studyMode
               const showAnswerStyle = shownMode === 'flashcards'
@@ -17915,7 +17938,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
                   <img src={shrimpUrl(poseFile('book'))} alt="" aria-hidden="true" style={{ width: 64, height: 64, objectFit: 'contain', flexShrink: 0 }} />
                   <div style={{ minWidth: 0 }}>
-                    <div className="ui-eyebrow-brand">{activeMode.name}</div>
+                    <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
                     <div className="ui-page-title" style={{ fontSize: 30 }}>{t('studySession')}</div>
                   </div>
                 </div>
@@ -17923,6 +17946,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 {ankiConnected === false && (
                   <div style={{ maxWidth: 520, margin: '0 auto 10px' }}>{renderAnkiOfflineBanner()}</div>
                 )}
+                {renderDeckGoneNote({ marginBottom: 12 })}
 
                 {/* No overflow:hidden here — it would clip the ⓘ tooltips that extend past the card edge
                     (nothing else paints outside; the sections only draw inset border lines). */}
@@ -17933,18 +17957,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 }}>
                   {/* ── What to study ── */}
                   {section(t('studySecWhat'), row(<>
-                    {field(t('mode'), t('studyModeDesc'), (
-                      <Dropdown value={activeModeId} getZoom={getZoom} onChange={(val) => {
-                        // The one switch path (live mode list, study guard, deck follows the mode). This saved
-                        // the render-time `modes`, which could revert an async write that landed meanwhile.
-                        switchActiveMode(parseInt(val))
-                      }} style={{ ...ctl, color: 'var(--c-brand)', borderColor: 'rgba(223,37,64,.3)' }}
-                        options={modes.map((m) => ({ value: m.id, label: m.name, icon: m.type === 'language' ? '\u{1F310}' : '\u{1F4DA}', color: 'var(--c-brand)' }))} />
-                    ))}
                     {field(t('deck'), t('studyDeckDesc'), (
-                      <Dropdown value={studyDeck} getZoom={getZoom} onChange={(val) => { setStudyDeck(val); setAnkiDeck(val) }}
+                      // The one deck pick (selectDeck): its teaching settings come with it and the start screen follows.
+                      // A missing selected deck shows as itself, "(missing)", never as the fallback deck Study would use.
+                      <Dropdown value={selectedDeckGone() ? activeMode.ankiDeck : studyDeck} getZoom={getZoom} onChange={(val) => { selectDeck(val) }}
                         style={ctl}
-                        options={ankiDecks.map((d) => ({ value: d, label: d }))} />
+                        options={[...(selectedDeckGone() ? [{ value: activeMode.ankiDeck, label: t('deck_notFound', { deck: activeMode.ankiDeck }) }] : []), ...ankiDecks.map((d) => ({ value: d, label: d }))]} />
                     ))}
                   </>), true)}
 
@@ -17952,10 +17970,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   {section(t('studySecLang'), (<>
                     {row(<>
                       {isLang && field(t('studyLearning'), t('studyLearningDesc'), (
-                        <Dropdown value={learned} getZoom={getZoom} onChange={(val) => setSR({ studyLanguage: val })} style={ctl} options={withCur(learned)} />
+                        <Dropdown value={learned} getZoom={getZoom} onChange={(val) => setSR({ studyLanguage: val })} style={ctl} options={withCur(learned, t('deck_pickLanguage'))} />
                       ))}
                       {field(t('quizIn'), isLang ? t('studyEbiSpeaksDesc') : t('studyEbiOnlyDesc'), (
-                        <Dropdown value={speaks} getZoom={getZoom} onChange={(val) => setSR({ quizLanguage: val })} style={ctl} options={withCur(speaks)} />
+                        <Dropdown value={speaks} getZoom={getZoom} onChange={(val) => setSR({ quizLanguage: val })} style={ctl} options={withCur(speaks, t('set_quizDefault', { lang: t('deck_learnedLanguage') }))} />
                       ))}
                     </>)}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginTop: 7 }}>
@@ -18024,7 +18042,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
 
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center', marginTop: 18, flexWrap: 'wrap' }}>
                   <button onClick={exitStudy} className="ui-btn" style={{ ...S.ghostBtn, fontSize: 13, padding: '12px 20px', borderRadius: 14 }}>{t('cancel')}</button>
-                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading} className="duo-cta green btn-press"
+                  {/* A missing deck: never quietly study another deck with its settings (the note above says what to do). */}
+                  <button onClick={() => beginStudy(studyDeck, studyMode)} disabled={!studyDeck || studyLoading || selectedDeckGone() || languageUnpicked()} className="duo-cta green btn-press"
                     style={{ minWidth: 200 }}>
                     {studyLoading ? t('loading') : t('start')}
                   </button>
@@ -19404,7 +19423,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                     {ankiDecks.length > 0 ? (
                       <select
                         value={pictureDeck()}
-                        onChange={(e) => setAnkiDeck(e.target.value)}
+                        onChange={(e) => selectDeck(e.target.value)}
                         style={{ background: 'linear-gradient(180deg, var(--c-surface), var(--c-surface-sunken))', color: 'var(--c-brand)', border: '1px solid rgba(223,37,64,.3)', borderRadius: 4, padding: '2px 4px', fontSize: 10, fontFamily: 'inherit' }}
                       >
                         {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
@@ -19778,7 +19797,7 @@ ${PALETTE_CSS}
         @media (max-width: 520px) {
           .settings-modal { width: calc(100vw / var(--app-zoom, 1)) !important; height: calc(100vh / var(--app-zoom, 1)) !important; border-radius: 0 !important; flex-direction: column; }
           .settings-modal .set-side { width: auto; display: flex; align-items: center; gap: 2px; overflow-x: auto; overflow-y: hidden; padding: 6px 8px !important; border-right: none !important; border-bottom: 1px solid var(--c-border); flex-shrink: 0; }
-          .settings-modal .set-side > div { display: flex; gap: 2px; margin: 0 !important; }
+          .settings-modal .set-side > div:not(.set-side-title) { display: flex; gap: 2px; margin: 0 !important; } /* the title is a div too: this rule outranked its hiding, and its width pushed the last icon off screen */
           .settings-modal .set-side-title, .settings-modal .set-side-group, .settings-modal .set-side-label { display: none; }
           .settings-modal .set-side-item { width: 40px !important; flex: none; justify-content: center; padding: 8px 0 !important; margin: 0 !important; }
           .settings-modal .set-content { padding: 4px 12px 22px !important; }
@@ -20152,7 +20171,7 @@ ${PALETTE_CSS}
           animation: 'slideUp .25s ease',
         }}>
           <span style={{ fontSize: 15 }}>✅</span>
-          <span className="toast-msg" style={{ flex: 1, lineHeight: 1.45 }}>{successNotice}</span>
+          <span className="toast-msg" style={{ flex: 1, lineHeight: 1.45 }}>{typeof successNotice === 'string' ? successNotice : successNotice.text}</span>
           <button type="button" className="toast-x" aria-label={t('close')} onClick={() => setSuccessNotice(null)} style={{ color: C.success, fontSize: 15, lineHeight: 1 }}>×</button>
         </div>
       )}
@@ -20259,13 +20278,13 @@ ${PALETTE_CSS}
             const sr = targetMode?.studyRules || {}
             const prevPrefs = Array.isArray(sr.questionPreferences) ? sr.questionPreferences : []
             if (pref && !targetMode) return t('hr_prefModeGone', { rule: pref })
-            if (pref && !prevPrefs.includes(pref) && prevPrefs.length >= 12) return t('hr_prefFull', { rule: pref, mode: targetMode?.name || '' }) // a full list: never drop the oldest rule
+            if (pref && !prevPrefs.includes(pref) && prevPrefs.length >= 12) return t('hr_prefFull', { rule: pref, mode: targetMode?.ankiDeck || targetMode?.name || '' }) // a full list: never drop the oldest rule
             if (pref && !prevPrefs.includes(pref)) {
               if (!updateModeById(modeId, { studyRules: { ...sr, questionPreferences: [...prevPrefs, pref] } })) return t('hr_prefNotSaved', { rule: pref })
               console.log('[Help] saved question-style preference:', pref)
-              return t('hr_prefSaved', { mode: targetMode?.name || '', rule: pref })
+              return t('hr_prefSaved', { mode: targetMode?.ankiDeck || targetMode?.name || '', rule: pref })
             }
-            return pref ? t('hr_prefExists', { mode: targetMode?.name || '' }) : null
+            return pref ? t('hr_prefExists', { mode: targetMode?.ankiDeck || targetMode?.name || '' }) : null
           } else if (action?.type === 'set_dialect' && typeof action.dialect === 'string') {
             // Gear ALL future generation (cards, hooks, phonetics, questions) to a regional variant.
             const modeId = askedModeId
@@ -20275,11 +20294,11 @@ ${PALETTE_CSS}
               if (!updateModeById(modeId, { studyRules: { ...(targetMode.studyRules || {}), dialect: d } })) return t('hr_dialectNotSaved')
               console.log('[Help] set mode dialect:', d || '(cleared)')
               return d
-                ? t('hr_dialectSet', { mode: targetMode.name, dialect: d })
-                : t('hr_dialectCleared', { mode: targetMode.name })
+                ? t('hr_dialectSet', { mode: targetMode.ankiDeck || targetMode.name, dialect: d })
+                : t('hr_dialectCleared', { mode: targetMode.ankiDeck || targetMode.name })
             }
             if (!targetMode) return t('hr_dialectModeGone')
-            return t('hr_dialectNotLanguage', { mode: targetMode.name })
+            return t('hr_dialectNotLanguage', { mode: targetMode.ankiDeck || targetMode.name })
           } else if (action?.type === 'deck_edit' && typeof action.instruction === 'string' && action.instruction.trim()) {
             // Bulk deck edit requested in chat: hand the instruction to the Deck tab's bulk-edit
             // pipeline. It only produces a PREVIEW — the user accepts/denies each card there.

@@ -47,6 +47,40 @@ export function seedRecord(records, deck, { id, defaults } = {}) {
   return { ...base, id, ankiDeck: deck, name }
 }
 
+// Switching a deck between a language and a subject by hand (no key): the patch for its record. The card layout
+// and question prompt follow the type only while they are still the OTHER type's defaults (a hand edit stays).
+// `language` / `general` = each type's defaults ({ fields, frontTemplate, backTemplate, tagRules, studyRules }).
+export function deckTypePatch(record, type, { language, general } = {}) {
+  if (!record || !language || !general || (record.type || 'general') === type) return null
+  const [from, to] = type === 'language' ? [general, language] : [language, general]
+  // Each part on its own: front + back are one layout (they share placeholders); the field choices follow the layout
+  // only while they too are the defaults (they name its placeholders); tag rules and the prompt each on their own.
+  const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '')
+  // Layout and field choices move as ONE pair: either edited keeps both (edited fields beside a new layout mismatched).
+  const sameLayout = same(record.frontTemplate, from.frontTemplate) && same(record.backTemplate, from.backTemplate)
+    && (record.fields == null || same(record.fields, from.fields))
+  const sameFields = sameLayout
+  const sameTags = record.tagRules == null || same(record.tagRules, from.tagRules)
+  const rules = record.studyRules || from.studyRules || {}
+  const samePrompt = same(rules.questionPrompt, from.studyRules?.questionPrompt)
+  return {
+    type,
+    ...(sameLayout ? { frontTemplate: to.frontTemplate, backTemplate: to.backTemplate } : {}),
+    ...(sameFields ? { fields: to.fields } : {}),
+    ...(sameTags ? { tagRules: to.tagRules } : {}),
+    studyRules: { ...rules, ...(samePrompt ? { questionPrompt: to.studyRules?.questionPrompt } : {}) },
+  }
+}
+
+// The record a deck MADE in the app gets (the header's "New deck" and the Deck browser's "+ Add Deck" both end here,
+// so both give the same settings): the seed, with a typed purpose as its description (it names THIS deck, so it wins
+// over a description copied from the parent).
+export function newDeckRecord(records, deck, { id, defaults, description } = {}) {
+  const rec = seedRecord(records, deck, { id, defaults })
+  const about = String(description || '').trim()
+  return about ? { ...rec, description: about } : rec
+}
+
 // The deck list the app shows: Anki's decks with their record, then records whose deck Anki no longer has
 // (`missing`), then records linked to no deck (`unlinked`). An unknown Anki list (null) never marks anything missing.
 export function deckEntries(records, ankiDecks) {
@@ -68,7 +102,9 @@ export function deckEntries(records, ankiDecks) {
     }
   } else {
     const seen = new Set()
-    for (const r of list) {
+    // Name order, like Anki's own list (record order read as random in the picker).
+    const byName = list.filter((r) => r?.ankiDeck).sort((a, b) => String(a.ankiDeck).localeCompare(String(b.ankiDeck), undefined, { sensitivity: 'base' }))
+    for (const r of byName) {
       if (!r?.ankiDeck || seen.has(lower(r.ankiDeck))) continue
       seen.add(lower(r.ankiDeck))
       out.push({ ...entry(r.ankiDeck), unknown: true })

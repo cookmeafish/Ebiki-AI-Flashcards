@@ -21,13 +21,15 @@ import { imeActive } from '../utils/keys'
 // the user to type the same thing again.
 export default function ModeStudio({ t, kind = 'create', focus = 'all', existing = null, seed = '', askAI, apiKey, parseAiJson, onApply, onClose, userLang = 'English', describeError }) {
   const isEdit = kind === 'edit'
+  // What the user calls it: the DECK (the record's name is an internal key since decks own their settings).
+  const shownName = existing?.ankiDeck || existing?.name || ''
   const title = isEdit
-    ? (focus === 'cards' ? t('studioTitleDeck') : t('studioTitleEdit', { name: existing?.name || '' }))
+    ? (focus === 'cards' ? t('studioTitleDeck') : t('studioTitleEdit', { name: shownName }))
     : t('studioTitleCreate')
 
   const intro = isEdit
-    ? (focus === 'cards' ? t('studioIntroDeck') : focus === 'study' ? t('studioIntroStudy') : t('studioIntroEdit', { name: existing?.name || '' }))
-    : t('studioIntroCreate')
+    ? (focus === 'cards' ? t('studioIntroDeck') : focus === 'study' ? t('studioIntroStudy') : t('studioIntroEdit', { name: shownName }))
+    : apiKey ? t('studioIntroCreate') : t('studioNeedKeyCreate') // no key: Ebi can't ask questions, so the intro doesn't promise any
 
   const [messages, setMessages] = useState([{ role: 'assistant', text: intro }])
   const [input, setInput] = useState('')
@@ -90,6 +92,7 @@ export default function ModeStudio({ t, kind = 'create', focus = 'all', existing
     return [
       `You are Ebi, a warm, sharp learning-design partner helping the user ${isEdit ? 'refine an existing' : 'design a new'} study mode for a flashcard learning app. Ebi speaks in the first person as Ebi and never calls itself a mascot or an AI.`,
       isEdit && cur ? `CURRENT MODE CONFIG (JSON):\n${JSON.stringify(cur, null, 2)}` : '',
+      isEdit && existing?.ankiDeck ? `The user knows this as their deck "${existing.ankiDeck}": call it by that name in every message, never by the config's internal name.` : '',
       // The proposal under review. Its <mode> block is stripped from the chat history, so without this a
       // revision ("just make the tags lowercase") rebuilt the whole spec blind and the rest drifted.
       spec ? `YOUR LATEST PROPOSAL, which the user is reviewing (JSON). When revising, start from THIS and keep everything the user did not ask to change exactly as it is:\n${JSON.stringify(spec, null, 2)}` : '',
@@ -168,10 +171,20 @@ Do NOT include the <mode> block while you are still asking questions. Include it
     setLoading(true); setError(null)
     try {
       const name = await onApply(spec)
-      setApplied(name || asText(spec.name) || existing?.name || '')
+      setApplied(name || (isEdit ? shownName : asText(spec.name)) || '')
     } catch (e) { setError(String(e?.message || e)) }
     finally { applyingRef.current = false; setLoading(false) }
   }
+  // No key, creating: the box takes a deck NAME and makes the deck with standard settings (no AI call), never a dead end.
+  const makeWithoutEbi = async () => {
+    const name = input.trim()
+    if (!name || applyingRef.current) return
+    applyingRef.current = true
+    setLoading(true); setError(null)
+    try { setApplied((await onApply({ name, plain: true })) || name) } catch (e) { setError(String(e?.message || e)) }
+    finally { applyingRef.current = false; setLoading(false) }
+  }
+  const noKeyCreate = !apiKey && !isEdit
 
   const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: RADIUS.md, padding: '12px 14px', boxShadow: SHADOW.sm }
   // The review card renders the model's proposal BEFORE Apply shapes it: a list or object value (tagRules
@@ -220,7 +233,7 @@ Do NOT include the <mode> block while you are still asking questions. Include it
               <div style={{ fontSize: 11, fontWeight: 800, color: C.brandText, letterSpacing: '.03em', marginBottom: 6 }}>{t('studioPlan')}</div>
               {/* An edit never changes the mode's type (buildModeFromSpec keeps it), so the icon follows the mode,
                   not the proposal: a language mode showed the book icon whenever the model wrote "general". */}
-              <div style={{ fontSize: 13, fontWeight: 800, color: C.ink }}>{((isEdit && existing?.type) || spec.type) === 'language' ? '\u{1F310}' : '\u{1F4DA}'} {isEdit && focus !== 'all' ? (existing?.name || '') : (asText(spec.name) || existing?.name || '')}</div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: C.ink }}>{((isEdit && existing?.type) || spec.type) === 'language' ? '\u{1F310}' : '\u{1F4DA}'} {isEdit ? shownName : asText(spec.name)}</div>
               {specLine(t('studioLblGoal'), spec.description)}
               {focus !== 'study' && specLine(t('studioLblBack'), spec.backTemplate)}
               {focus !== 'study' && specLine(t('studioLblTags'), spec.tagRules)}
@@ -241,18 +254,27 @@ Do NOT include the <mode> block while you are still asking questions. Include it
           )}
 
           {error && <div style={{ fontSize: 11, color: C.danger, lineHeight: 1.5 }}>{'⚠'} {error}</div>}
+          {/* No key: never a dead end. A deck can be made without Ebi (the header and + Add Deck give it settings at once). */}
+          {/* Creating, the intro says it already (studioNeedKeyCreate); editing needs the note. */}
+          {!apiKey && isEdit && !applied && <div style={{ ...card, fontSize: 12.5, color: C.inkDim, lineHeight: 1.55 }}>{t('studioNeedKeyEdit')}</div>}
         </div>
 
         {/* Composer */}
         {!applied && (
           <div style={{ display: 'flex', gap: 8, padding: 12, borderTop: `1px solid ${C.border}` }}>
             <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) send() }}
-              placeholder={apiKey ? t('studioPlaceholder') : t('studioNeedKey')} disabled={loading || !apiKey}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) (noKeyCreate ? makeWithoutEbi() : send()) }}
+              placeholder={apiKey ? t('studioPlaceholder') : noKeyCreate ? t('studioDeckName') : t('studioNeedKey')} disabled={loading || (!apiKey && !noKeyCreate)}
+              aria-label={noKeyCreate ? t('studioDeckName') : undefined}
               /* minWidth 0: the key-input style's minimum pushed Send off the panel at phone width. */
               style={{ ...S.keyInput, flex: 1, minWidth: 0, fontSize: 12.5 }} />
-            <button onClick={() => send()} disabled={loading || !apiKey || !input.trim()} className="btn-press"
-              style={{ ...S.keyDone, flex: 'none', opacity: (loading || !apiKey || !input.trim()) ? 0.5 : 1 }}>{t('studioSend')}</button>
+            {noKeyCreate ? (
+              <button onClick={makeWithoutEbi} disabled={loading || !input.trim()} className="btn-press"
+                style={{ ...S.keyDone, flex: 'none', opacity: (loading || !input.trim()) ? 0.5 : 1 }}>{t('studioMakeDeck')}</button>
+            ) : (
+              <button onClick={() => send()} disabled={loading || !apiKey || !input.trim()} className="btn-press"
+                style={{ ...S.keyDone, flex: 'none', opacity: (loading || !apiKey || !input.trim()) ? 0.5 : 1 }}>{t('studioSend')}</button>
+            )}
           </div>
         )}
       </div>

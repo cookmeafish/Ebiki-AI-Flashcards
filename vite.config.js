@@ -15,6 +15,7 @@ import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
+import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
 import { mergeUsage } from './src/server/usageMerge.js'
 import { createTtsRoute } from './src/server/ttsRoute.js'
@@ -2758,7 +2759,7 @@ function apiPlugin() {
       // NOT guarded on purpose: /api/datadir (the way back to the app folder),
       // /api/keys, /api/log, /api/anki, /api/update, /api/ankiconnect, /api/anki-focus,
       // /api/web-search, /api/tts.
-      const DATA_ROUTES = ['/config', '/ankiformat', '/modes', '/knowledge-sections', '/deck-progress', '/discover-store', '/question-bank', '/chats', '/chat-load', ...featureDataRoutes()]
+      const DATA_ROUTES = ['/config', '/ankiformat', '/modes', '/deck-migration', '/knowledge-sections', '/deck-progress', '/discover-store', '/question-bank', '/chats', '/chat-load', ...featureDataRoutes()]
       server.middlewares.use('/api', async (req, res, next) => {
         // Matched like connect matches a mount (src/server/dataGuard.js): case-insensitive (/api/Players reaches the
         // players handler) and followed by "/" or "." (/api/config.x reaches the config handler too).
@@ -3381,6 +3382,7 @@ function apiPlugin() {
 
       // Question reuse (opt-in, Settings > AI & cost): saved question sets per deck and note. The route and its
       // GET/POST/DELETE contract live in src/server/questionBankRoute.js (tested on a temp folder).
+      server.middlewares.use('/api/deck-migration', createDeckMigrationRoute({ dataPath, appRoot: APP_ROOT, isOffline: () => offlineActive, readUtf8, writeFileAtomic, fs, path }))
       server.middlewares.use('/api/question-bank', createQuestionBankRoute({ dataPath, deckDirName, folderKey, readUtf8, writeFileAtomic, fs, path }))
 
       // Chat sessions (chats/<id>.json): list, strict-read save with fork, delete, and load. src/server/chatsRoute.js (tested).

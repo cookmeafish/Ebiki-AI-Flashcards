@@ -22,14 +22,20 @@ import { imeActive } from '../utils/keys'
 // The menu's own host element under <html> (outside the body's zoom): React warns about rendering a <div> straight
 // into <html> ("div cannot appear as a child of html"). The host is unstyled, so the menu's position:fixed is still
 // relative to the viewport.
+const TYPE_AHEAD_MS = 700 // letters typed within this gap build one search ("sp" finds "Spanish")
 const dropdownHost = () => {
   let h = document.getElementById('ebiki-dropdown-host')
   if (!h) { h = document.createElement('div'); h.id = 'ebiki-dropdown-host'; document.documentElement.appendChild(h) }
   return h
 }
 
-export default function Dropdown({ value, onChange, options, style = {}, menuAlign = 'left', title, getZoom, ariaLabel, wrapStyle }) {
+// `filterable`: typing narrows the open list to options whose label CONTAINS the typed text (accents and case ignored;
+// Backspace edits it; an option with `keep: true`, such as an action row, always stays). Without it, letters jump.
+const fold = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export default function Dropdown({ value, onChange, options: allOptions, style = {}, menuAlign = 'left', title, getZoom, ariaLabel, wrapStyle, filterable = false, filterLabel = '' }) {
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const options = filterable && query ? allOptions.filter((o) => o.keep || fold(o.label).includes(fold(query))) : allOptions
   const [menu, setMenu] = useState({ left: 0, top: undefined, bottom: undefined, width: 0, maxH: 300 })
   const wrapRef = useRef(null)
   const btnRef = useRef(null)
@@ -37,9 +43,10 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
   // Keyboard: focus stays on the button; the highlighted option is `active` (aria-activedescendant).
   const [active, setActive] = useState(-1)
   const [kbd, setKbd] = useState(false) // the ring shows only while the keyboard drives it (hover keeps the old look)
+  const typedRef = useRef({ s: '', at: 0 }) // type-ahead buffer (see onBtnKey)
   const baseId = useId()
 
-  const current = options.find((o) => String(o.value) === String(value))
+  const current = allOptions.find((o) => String(o.value) === String(value))
 
   // Position the menu in REAL px. The menu is portaled to document.documentElement (the <html>,
   // which is NOT zoomed — CSS zoom (the app zoom, --app-zoom) lives on <body>) and scaled with transform:scale(z).
@@ -75,7 +82,8 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
 
   const openMenu = () => {
     place()
-    setActive(Math.max(0, options.findIndex((o) => String(o.value) === String(value))))
+    setQuery('')
+    setActive(Math.max(0, allOptions.findIndex((o) => String(o.value) === String(value))))
     setKbd(false)
     setOpen(true)
   }
@@ -88,6 +96,26 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
   const onBtnKey = (e) => {
     if (imeActive(e)) return
     const k = e.key
+    // Typing letters jumps to the first option starting with them (a long deck list), as a native select does.
+    const letter = k.length === 1 && k !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey
+    if (filterable && (letter || (k === ' ' && query) || (k === 'Backspace' && open))) {
+      e.preventDefault()
+      const next = k === 'Backspace' ? query.slice(0, -1) : query + k
+      if (!open) openMenu()
+      setQuery(next); setKbd(true); setActive(0)
+      return
+    }
+    if (letter) {
+      const now = Date.now()
+      const buf = (now - typedRef.current.at < TYPE_AHEAD_MS ? typedRef.current.s : '') + k.toLowerCase()
+      typedRef.current = { s: buf, at: now }
+      const i = options.findIndex((o) => String(o.label ?? '').toLowerCase().startsWith(buf))
+      if (i < 0) return
+      e.preventDefault()
+      if (!open) openMenu()
+      setKbd(true); setActive(i)
+      return
+    }
     if (!open) {
       if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); openMenu() }
       return
@@ -168,6 +196,9 @@ export default function Dropdown({ value, onChange, options, style = {}, menuAli
           // explicitly or the menu falls back to the browser default (serif).
           fontFamily: FONT.body,
         }}>
+          {filterable && query && (
+            <div aria-live="polite" style={{ padding: '4px 10px 6px', fontSize: 11.5, color: 'var(--c-ink-dim)', whiteSpace: 'nowrap' }}>{filterLabel ? `${filterLabel}: ` : ''}"{query}"</div>
+          )}
           {options.map((o, i) => {
             const selected = String(o.value) === String(value)
             const lit = i === active && !selected

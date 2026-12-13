@@ -102,7 +102,6 @@ export const AI_JOBS = [
   j('discover.kinds', 'discover', 'discover'),
   // Modes and knowledge
   j('modes.create', 'general', 'modes'),
-  j('modes.edit', 'general', 'modes'),
   j('modes.studio', 'chat', 'modes'),
   j('modes.knowledgePick', 'general', 'modes'),
   // Mascot

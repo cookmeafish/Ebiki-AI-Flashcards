@@ -70,12 +70,34 @@ only link today and ids fail when Anki is closed), mixed-deck "all due" sessions
 - [x] T2 pure migration planner `src/utils/deckMigration.js` + tests on an invented 11-record shape [local AI]
 - [x] T3 server: one record per deck enforced in the modes save (a record TAKING a held deck is refused, listed in
       `deckTaken`; already-shared records still save edits) + tests (the local worker overflowed its context, done in session)
-- [ ] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
+- [x] T4 App wiring: header deck-only picker, lazy record on activation, migration run, deck settings entry [Claude
       reviews, split per file]
-- [ ] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings
-- [ ] T6 Onboarding and Studio: "make your first deck" + the conversation creates deck + record
-- [ ] T7 Strings: every user-facing "mode" reworded, four locales
-- [ ] T8 Journey walk + screenshot loop on 3001 (desktop, phone, both themes) + independent judge incl. elegance
+- [x] T5 Settings: remove the mode group, add "How this deck teaches" in the deck's settings. Done: one pane (deck
+  head with Ask Ebi, missing/duplicate warnings, Study, Knowledge, Advanced: cards + advanced study); the Modes,
+  Study, Cards, Knowledge panes, the Ask AI review box, rename, "+ Default mode", "Make it for this mode" and the Study
+  start screen's mode field are gone. Also fixed: the phone Settings strip hid its last icon (the title stayed visible).
+- [x] T6 Onboarding and Studio: "make your first deck" + the conversation creates deck + record. Done: createMode and
+  Studio create bring their own deck (`freeDeckName`, `ensureAnkiDeck`; Anki closed = made with the first card);
+  Studio edits never rename; the Deck browser's Create makes the deck's settings from the typed purpose.
+- [x] T7 Strings: every user-facing "mode" reworded, four locales. Done: 61 keys reworded, 33 unused keys and the
+  `modes.edit` job removed; every `{mode}` shows the deck name.
+- [x] T8 Journey walk + screenshot loop (on the draft's own port 3002, desktop, phone, both themes) + independent
+  judge incl. elegance. Done: five judge rounds (3, 3, 4, 4, 5 of 5), two code reviewers each round (MERGE on the last);
+  record in `docs/reviews/2026-12-13-deck-merge-journey-walk.md`.
 
 ## Judge table
-(filled after the build)
+Final round (a88e9898, version 1.82.4), judged without a key on desktop and phone:
+
+| Item | Verdict |
+|---|---|
+| One thing to pick: decks only, no mode wording anywhere a user sees | PASS |
+| (a) New deck (Ebi) and + Add Deck end in the same deck state | PASS (config files equal apart from id, name, deck) |
+| (b) A deck's settings are its own window, opened from the deck (header, Deck browser); app Settings app-wide only | PASS |
+| (c) A deck becomes a language deck by hand, language from a list, no key | PASS |
+| Study start: the deck's own settings, a missing deck or unpicked language named and START blocked | PASS |
+| Ask Ebi names the deck, never the internal record | PASS |
+| Hand edits survive (description box, language switch keeps edited layout, fields, tags, prompt) | PASS |
+| Light and dark, desktop and phone | PASS (phone New deck title cut with "…") |
+| Elegance | 5/5 |
+
+Not done: the migration on the owner's real data and the merge into app-expansion (wait on the owner's go).
