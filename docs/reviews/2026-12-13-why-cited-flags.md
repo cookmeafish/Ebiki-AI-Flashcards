@@ -173,3 +173,4 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   i2-2-0ea4ef17.0 wired option "A live wall port anyone can plug into" (why: a physical socket for a cable, not a
   program waiting for connections), so "port" is in two options and the item tests listening versus physical.
   One-phrase change judged inline. Stamped p1 to p4. Waiting: oversight.
+| S17 | 400 to 424 (2.2 pretexting, watering hole, brand impersonation, typosquatting, drive-by; 2.3 application flaws, memory injection) | 25 | 0 | 5 | No giveaway: the L1 asks repeat no key word, and the options are balanced neighbours. WEAK, kept (the plain cue is the concept): i2-2-56057007.3, i2-2-56057007.8, i2-2-127e20b6.9, i2-2-7c218a79.8, i2-3-5604c2bf.4. |
