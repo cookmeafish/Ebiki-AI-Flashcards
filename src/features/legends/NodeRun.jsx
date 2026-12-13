@@ -177,10 +177,23 @@ function LessonItems({ ctx, t, modeId, area, ids }) {
 }
 
 // Every item of a list, each with its own add, then "Add all" for the rest (the boss result's area cards).
-export function ItemAddList({ ctx, modeId, areaId, itemIds }) {
+// `folded`: the one "Add all" button first and the rows behind a toggle (the walk's judge: about 30 add rows under a
+// boss win buried the result).
+export function ItemAddList({ ctx, modeId, areaId, itemIds, folded = false }) {
   useLinkExisting(ctx, modeId, areaId, itemIds)
+  const [open, setOpen] = useState(!folded)
   const items = liveItems(modeId, areaId, itemIds)
   if (!items.length) return null
+  if (!open) {
+    return (
+      <div style={{ display: 'grid', gap: 10, justifyItems: 'start' }}>
+        <AddToDeck ctx={ctx} modeId={modeId} areaId={areaId} itemIds={itemIds} />
+        <button type="button" data-cards-fold="" aria-expanded="false" onClick={() => setOpen(true)} style={{ border: 'none', background: 'transparent', color: C.info, fontFamily: FONT.body, fontWeight: 800, fontSize: 13.5, cursor: 'pointer', padding: '4px 0', minHeight: 36 }}>
+          ▸ {ctx.t('lg_pickEachCard', { n: items.length })}
+        </button>
+      </div>
+    )
+  }
   return (
     <div style={{ display: 'grid', gap: 10 }}>
       <div style={{ display: 'grid', gap: 6 }}>

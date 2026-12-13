@@ -10,8 +10,10 @@ returning) and an independent judge, `docs/reviews/2026-12-13-legends-walk/` (ju
 - [ ] 2. Lesson screen: judge proposes taking Learn it and Memory hook off closed cards (shown once inside the opened
   card). CONFLICTS with the owner's own ask (owner-fixes item 9: both on every lesson card, before the quiz), so it
   waits on the owner's choice.
-- [ ] 3. Boss result: name the win ("Region 1 cleared, <boss> is beaten"), fold the "+ Add to deck" rows into one
-  "Add these N to your deck" button (rows behind it), streak popup after the result.
+- [x] 3. Boss result: "Region N cleared!" + "<boss> is beaten." (`lg_regionCleared`, `lg_bossBeatenNamed`); the boss
+  card list is folded (`ItemAddList folded`: the Add-all button, then "Or pick cards one by one (N)"); a result holds
+  celebrations `RESULT_HOLD_MS` (5 s) so the streak popup comes after it. Phone: the result column no longer runs past
+  the screen (title was cut), Ebi shrinks beside the boss. Checked desktop light + phone dark.
 - [ ] 4. No key / AI failure: ready-made course lessons open without a key (only the quiz needs AI); the key notice is
   a button to Settings > AI & cost; error toasts close on their own and stay clear of the main button on phone.
 - [x] 5. Course map: the "N of M bosses beaten" line is gone (it disagreed with "0 of 5 islands cleared"); each island

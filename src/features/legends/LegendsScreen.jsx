@@ -5,7 +5,7 @@ import { ctxErrorText } from '../kit/aiError'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { poseFile, shrimpUrl } from '../../config/shrimp'
-import { useFeatureCtx, useIntent, featureCfg, useNavEntry, navPushUnder, activityBusyNow } from '../registry'
+import { useFeatureCtx, useIntent, featureCfg, useNavEntry, navPushUnder, activityBusyNow, useActivityBusy } from '../registry'
 import { islandFor, stepIsland, resultBack } from './courseNav'
 import { setLegendsLive, legendsLive, onLegendsLive, legendsSecretHeld } from './helpContext'
 import { EVENTS } from '../events'
@@ -44,6 +44,7 @@ export { LEGENDS_INTENT }
 const NEW_LEVEL = [0, 0, 3, 8, 14, 20]
 // An exam code ("SY0-701") never breaks at its hyphen on a narrow screen (display only: a non-breaking hyphen).
 const keepCodesWhole = (text) => String(text || '').replace(/([A-Za-z0-9])-(?=[0-9])/g, '$1‑')
+const RESULT_HOLD_MS = 5000 // a result screen holds celebrations this long, so it is read first
 const PLACEMENT_SOURCE = 'legends-placement' // the game gives the placement XP for this source
 
 function Stars({ n }) {
@@ -118,6 +119,14 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
   const { node, area, res, passed, stars, areaDone, nextTitle, earnedLife, firstLegend, helper, flawless, nudgeIds = [] } = result
   const fight = node.kind === 'boss' || node.kind === 'legendary'
   const pose = areaDone ? 'party' : passed ? 'happy' : 'confused'
+  // The result is read FIRST: celebrations (the streak popup) wait RESULT_HOLD_MS (the walk's judge: the popup came
+  // before "Step cleared!" and covered it).
+  const [holding, setHolding] = useState(true)
+  useEffect(() => { const id = setTimeout(() => setHolding(false), RESULT_HOLD_MS); return () => clearTimeout(id) }, [])
+  useActivityBusy(holding)
+  const bossWin = node.kind === 'boss' && passed
+  const regionN = node.stage === 'region' ? (area.regions || []).find((r) => r.id === node.region)?.n || null : null
+  const bossName = node.stage === 'region' ? regionBossName(t, area, node) : node.stage === 'final' ? '' : area.bossName || ''
   const actions = (
     <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
       {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
@@ -130,18 +139,21 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
   // screens down, under the add-missed box and every answer). Otherwise they stay at the end, after the review.
   const actionsUp = passed && !!next
   return (
-    <div style={{ maxWidth: 600, margin: '24px auto', display: 'grid', gap: 16, justifyItems: 'center', textAlign: 'center' }}>
+    <div style={{ maxWidth: 600, margin: '24px auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' /* never wider than the screen: a phone cut the title */, gap: 16, justifyItems: 'center', textAlign: 'center', overflowWrap: 'break-word' }}>
       {node.kind === 'boss' ? (
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 18 }}>
-          <img src={shrimpUrl(poseFile(pose))} alt="" width={120} />
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 18, width: '100%' }}>
+          {/* Ebi gives way on a narrow phone (the boss keeps its size); he was cut at the screen's left edge. */}
+          <img src={shrimpUrl(poseFile(pose))} alt="" width={120} style={{ flex: '0 1 120px', minWidth: 0, height: 'auto' }} />
           {raidLook(node)
             ? <LegendsArt kind="raids" motif={node.motif} height={110} width={110} round={0} room style={passed ? { filter: 'grayscale(.6) opacity(.7)', transform: 'rotate(-8deg)' } : undefined} />
             : <BossArt area={area} size={110} room style={passed ? { filter: 'grayscale(.6) opacity(.7)', transform: 'rotate(-8deg)' } : undefined} />}
         </div>
       ) : <img src={shrimpUrl(poseFile(pose))} alt="" width={130} />}
       <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 30, color: passed ? C.success : C.warning, lineHeight: 1.1 }}>
-        {areaDone ? `🏆 ${t('lg_areaCleared', { area: area.title })}` : passed ? t('lg_stepCleared') : t('lg_stepFailed')}
+        {areaDone ? `🏆 ${t('lg_areaCleared', { area: area.title })}` : bossWin && regionN ? t('lg_regionCleared', { n: regionN }) : passed ? t('lg_stepCleared') : t('lg_stepFailed')}
       </div>
+      {/* A boss win says WHAT was won (the walk's judge: "Step cleared!" after a boss fight said nothing). */}
+      {bossWin && bossName && <div style={{ fontSize: 17, fontWeight: 800, color: C.ink }}>⚔️ {t('lg_bossBeatenNamed', { boss: bossName })}</div>}
       {passed && <Stars n={stars} />}
       {res.total > 0 && <div style={{ fontSize: 16, fontWeight: 800, color: C.inkDim }}>{t('lg_score', { c: res.correct, n: res.total })}</div>}
       {(flawless || (fight && passed && res.power)) && (
@@ -182,7 +194,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
       {node.kind === 'boss' && passed && node.stage !== 'final' && (
         <Card style={{ width: '100%', boxSizing: 'border-box', textAlign: 'left' }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: C.ink, marginBottom: 8 }}>{t('lg_bossCards')}</div>
-          <ItemAddList ctx={ctx} modeId={modeId} areaId={area.id} itemIds={node.stage === 'region' ? node.itemIds || [] : area.items.map((it) => it.id)} />
+          <ItemAddList ctx={ctx} modeId={modeId} areaId={area.id} itemIds={node.stage === 'region' ? node.itemIds || [] : area.items.map((it) => it.id)} folded />
         </Card>
       )}
       {res.answers?.length > 0 && <AllAnswers ctx={ctx} modeId={modeId} area={area} answers={res.answers} fight={fight} />}
