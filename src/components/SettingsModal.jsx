@@ -667,7 +667,8 @@ export default function SettingsModal(p) {
   const deckName = activeMode.ankiDeck || ''
   const sameDeck = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase()
   const deckListRead = ankiConnected === true && ankiDecks.length > 0
-  const deckGone = !deckName || (deckListRead && !ankiDecks.some((d) => sameDeck(d, deckName)))
+  // Only settings with NO deck need linking: a named deck Anki lacks is made there, empty, by the app (2026-12-13).
+  const deckGone = !deckName
   const otherSettings = deckName ? modes.filter((m) => m.id !== activeModeId && sameDeck(m.ankiDeck, deckName)) : []
   const freeDecks = ankiDecks.filter((d) => !recordForDeck(modes, d))
   const warnBox = { marginTop: 10, padding: '10px 12px', borderRadius: RADIUS.sm, background: 'color-mix(in srgb, var(--c-warning) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--c-warning) 35%, transparent)', color: C.ink, fontSize: 12, lineHeight: 1.5 }

@@ -28,7 +28,7 @@ const rec = (id, name, ankiDeck) => ({ id, name, type: 'general', description: `
 const RECORDS = [rec(101, 'Kelpwise Record', 'Tide Pools'), rec(102, 'Orbitwise Record', 'Star Charts'), rec(103, 'Driftwise Record', '')]
 const RECORD_NAMES = RECORDS.map((r) => r.name)
 // What the stubbed Anki answers, changed by the scenarios below: its deck list, or closed (every call fails).
-const ANKI = { decks: DECKS, down: false }
+const ANKI = { decks: DECKS, down: false, made: [] }
 let aiCalls = 0 // requests that tried to reach an AI host (all blocked); picking a deck must make none
 const SCREENS = ['study', 'study-start', 'discover', 'deck', 'chat', 'picture', 'stats']
 const TAB_LABEL = { legends: 'Legends', practice: 'Practice', study: 'Study', discover: 'Discover', deck: 'Deck', chat: 'Chat', picture: 'Picture', stats: 'Stats' }
@@ -66,7 +66,9 @@ async function openPage(browser, viewport, shared = null) {
     if (ANKI.down) return route.abort()
     const DECKS = ANKI.decks
     let b = {}; try { b = JSON.parse(route.request().postData() || '{}') } catch {}
-    const one = (x) => x.action === 'version' ? 6 : x.action === 'deckNames' ? DECKS : x.action === 'deckNamesAndIds' ? Object.fromEntries(DECKS.map((d, i) => [d, i + 1]))
+    // createDeck adds the deck (what Anki does); the scenarios read ANKI.made.
+    if (b.action === 'createDeck' && b.params?.deck) { ANKI.made.push(b.params.deck); if (!ANKI.decks.includes(b.params.deck)) ANKI.decks = [...ANKI.decks, b.params.deck] }
+    const one = (x) => x.action === 'version' ? 6 : x.action === 'createDeck' ? 1 : x.action === 'deckNames' ? DECKS : x.action === 'deckNamesAndIds' ? Object.fromEntries(DECKS.map((d, i) => [d, i + 1]))
       : x.action === 'multi' ? (x.params?.actions || []).map((a) => ({ result: one(a), error: null }))
         : /^(find|cards|notes|getDeck|getReviews)/.test(x.action) ? (/Stats$/.test(x.action) ? {} : []) : null
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ result: one(b), error: null }) })
@@ -203,7 +205,12 @@ try {
 
       ANKI.down = false; ANKI.decks = DECKS.filter((d) => d !== 'Star Charts')
       await reload()
-      check(/missing|not found/i.test((await headerDeck(page)) || '') && (await headerDeck(page))?.includes('Star Charts'), 'deck deleted in Anki: the header marks it missing and keeps the deck')
+      // The owner (2026-12-13): a chosen deck Anki lacks is made again, EMPTY, under the same name: never "(missing)".
+      check(await waitFor(async () => ANKI.decks.includes('Star Charts'), 10000), 'deck deleted in Anki: made again in Anki under the same name')
+      check(ANKI.made.filter((d) => d === 'Star Charts').length === 1, `deck deleted in Anki: made once (${ANKI.made.join(', ')})`)
+      check(!ANKI.made.some((d) => / \d+$/.test(d)), 'deck deleted in Anki: never a numbered copy')
+      const shownDeck = (await headerDeck(page)) || ''
+      check(shownDeck.includes('Star Charts') && !/missing|not found/i.test(shownDeck), `deck deleted in Anki: the header shows it as a normal deck (${shownDeck})`)
       for (const id of ['deck', 'study-start', 'discover', 'chat', 'picture']) {
         await goTab(page, id)
         // Explicit other-deck targets (Chat's "Also read another deck", Copy/Move) list other decks on purpose.

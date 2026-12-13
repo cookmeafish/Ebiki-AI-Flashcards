@@ -30,6 +30,29 @@ describe('every one-time data conversion is listed and ships what the rule asks'
     }
   })
 
+  // The owner (2026-12-13): "make sure it works regardless of how many versions behind the user is". Every
+  // conversion's fixture check jumps STRAIGHT to the newest from every stored shape a release ever wrote, in one
+  // start (the older conversions chained in front of it): the earliest single-format ankiformat.json, its profiles
+  // list, its modes list, the mode-folder releases, plus broken and read-only folders. A shape added later joins
+  // FIXTURE_ERAS and every check. And the fixture check holds the conversion SILENT when it works.
+  const FIXTURE_ERAS = {
+    'single format (1.0 era, no modes)': /'ankiformat\.json': \{ ankiDeck:[^}]*fields:/,
+    'profiles list': /'ankiformat\.json': \{ profiles:/,
+    'modes list in ankiformat.json': /'ankiformat\.json': \{ modes:/,
+    'mode folders, 1.50': /'era-1\.50'/,
+    'mode folders, 1.73 (string ids, a map, a tombstone)': /'era-1\.73'/,
+    'mode folders, 1.79 and later': /'era-1\.79'/,
+    'broken folder (corrupt, BOM, no id, unreadable chat)': /'broken'/,
+    'read-only folder': /readonly: true/,
+  }
+  it('each fixture check covers a jump from EVERY older release shape, and checks the conversion is silent', () => {
+    for (const c of DATA_CONVERSIONS) {
+      const src = fs.readFileSync(path.join(ROOT, c.fixtureCheck), 'utf8')
+      for (const [era, re] of Object.entries(FIXTURE_ERAS)) expect(src, `${c.id}: no fixture for ${era}`).toMatch(re)
+      expect(src, `${c.id}: the fixture check does not hold the conversion silent on success`).toMatch(/SILENT when it works/)
+    }
+  })
+
   it('a migration file nobody listed fails (a new conversion must be registered with its backup, undo and check)', () => {
     const unlisted = SOURCES.filter((f) => /migrat/i.test(path.basename(f)) && !listed.has(f))
     expect(unlisted).toEqual([])

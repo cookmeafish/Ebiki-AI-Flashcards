@@ -56,3 +56,15 @@ on backups.
 - [ ] T5 era + broken fixtures through the real app, judged as a user (screens)
 - [ ] T6 project rule + test
 - [ ] T7 two independent reviews, fixes, records
+
+## Revision after the owner's review (2026-12-13, 1.84.14)
+The first live run (1.84.13) showed a notice on success and made empty "name 2" decks. The owner's orders, now the rule:
+- Silent when it works; only a failure speaks, in one short line (`deckmig_failed`).
+- A second record on a shared deck: FIRST linked to an Anki deck of its own name (nothing made); else REMOVED when it
+  holds nothing (a learner level alone is nothing; backup kept); else a deck of its own name, exactly, never "name 2";
+  that name held by another record = no deck ("No deck chosen"). The move itself creates no deck.
+- Every chosen deck exists: a deck with settings that Anki lacks is made there, EMPTY, same name, once the move settled
+  and Anki answers; never shown as "(missing)". Anki closed = shown normally, made at the next connect.
+- From ANY older version in one jump: `dev/data-fixtures/deck-move-check.mjs` covers the 1.0-era single format, the
+  profiles list, the modes list, mode folders 1.50, 1.73 and 1.79+, broken and read-only folders (10 of 10 pass);
+  `src/server/dataConversions.test.js` fails a fixture check missing any of those shapes or the silent check.

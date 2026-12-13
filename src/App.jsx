@@ -13454,9 +13454,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const unlinkedLabel = (id) => (unlinkedIds.length > 1 ? t('deck_noDeckEntryN', { n: unlinkedIds.indexOf(String(id)) + 1 }) : t('deck_noDeckEntry'))
     const options = entries.map((e) => ({
       value: valueOf(e),
-      label: e.unlinked ? unlinkedLabel(e.recordId) : e.missing ? t('deck_notFound', { deck: e.deck }) : e.deck,
+      label: e.unlinked ? unlinkedLabel(e.recordId) : e.deck, // a missing deck is being made in Anki: shown as itself
       icon: '🗂️',
-      color: e.missing || e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
+      color: e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
     }))
     const mine = entries.find((e) => String(e.recordId) === String(activeModeId))
       || entries.find((e) => e.deck && ankiDeck && e.deck.toLowerCase() === ankiDeck.toLowerCase())
@@ -13483,9 +13483,11 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // utils/deckMigration.js and server/deckMigrationRoute.js one release after it shipped. ─────────────────────────────
   // Runs once per data folder (marker modes/.deck-records.json), only once Anki's deck list was really read (a plan on
   // an unknown list would decide on nothing), never from the offline copy (the route refuses), never in the overlay.
-  // Backup first (app folder), then ONE save: records sharing a deck keep the most used one; another with chats, notes
-  // or a map gets its own new deck; one holding none is deleted (the backup keeps it). Any failure stops before the
-  // marker, so the next start tries again from the start.
+  // Backup first (app folder), then ONE save: records sharing a deck keep the most used one; another links to an Anki
+  // deck of its own name, else is deleted when it holds nothing (a level alone is nothing; the backup keeps it), else
+  // gets a deck of its own name (made by "every chosen deck exists" below) or, when that name is held, no deck. Never a
+  // "name 2" deck. SILENT when it works (the owner, 2026-12-13: "get rid of this message"); only a failure speaks, in
+  // one short line. Any failure stops before the marker, so the next start tries again from the start.
   // Safe for every older install (plan 2026-12-13-safe-deck-conversion.md): ONE checked backup per move (a crash
   // reuses it), a lock against another computer moving at the same time, nothing removed while any chat could not be
   // read, and a failure the user can see (nothing lost, retried at the next start). Offline, busy or already done:
@@ -13503,11 +13505,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const plan = planDeckMigration(records, { meta: {}, usage, ankiDecks: decks, unsure: !!unsure, activeId: activeModeIdRef.current })
     if (plan.blocked || plan.done) return
     const nameOf = (id) => records.find((m) => String(m.id) === String(id))
-    const lines = [
-      ...plan.newDecks.map((n) => tLiveRef.current('deckmig_ownDeck', { name: nameOf(n.recordId)?.name || '', deck: n.deck, from: n.from || nameOf(n.recordId)?.ankiDeck || '' })),
-      ...plan.remove.map((id) => tLiveRef.current('deckmig_removed', { name: nameOf(id)?.name || '', deck: nameOf(id)?.ankiDeck || '' })),
-    ]
-    if (plan.remove.length || plan.newDecks.length) {
+    const changed = [...plan.links.map((n) => n.recordId), ...plan.unlink]
+    if (plan.remove.length || changed.length) {
       const removed = new Set(plan.remove.map(String))
       if (removed.has(String(activeModeIdRef.current)) && !(await endStudyForModeSwitchRef.current())) return
       const backup = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backup' }) })
@@ -13517,12 +13516,13 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const release = () => apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
       const before = modesRef.current
       const list = before.filter((m) => !removed.has(String(m.id))).map((m) => {
-        const n = plan.newDecks.find((x) => String(x.recordId) === String(m.id))
-        return n ? { ...m, ankiDeck: n.deck } : m
+        const n = plan.links.find((x) => String(x.recordId) === String(m.id))
+        if (n) return { ...m, ankiDeck: n.deck }
+        return plan.unlink.some((id) => String(id) === String(m.id)) ? { ...m, ankiDeck: '' } : m
       })
       const activeGone = removed.has(String(activeModeIdRef.current))
       const activeId = activeGone ? (recordForDeck(list, nameOf(activeModeIdRef.current)?.ankiDeck)?.id ?? list[0].id) : activeModeIdRef.current
-      const patches = Object.fromEntries(plan.newDecks.map((n) => [String(n.recordId), modePatch(before.find((m) => String(m.id) === String(n.recordId)), list.find((m) => String(m.id) === String(n.recordId)))]))
+      const patches = Object.fromEntries(changed.map((id) => [String(id), modePatch(before.find((m) => String(m.id) === String(id)), list.find((m) => String(m.id) === String(id)))]))
       // Name-keyed stores (memory hooks, grammar notes, Discover history) merge into the keeper BEFORE the record goes:
       // a crash after the save left them orphaned for good (the next run no longer sees the removed record). A merge
       // is a union, so doing it again after a crash is harmless. A merge that fails stops the move (nothing removed).
@@ -13530,7 +13530,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         const from = nameOf(m.from)?.name, to = before.find((x) => String(x.id) === String(m.to))?.name
         if (from && to && (await migrateModeStores(from, to)) === false) { await release(); deckMigrationFailed(backupDir); return }
       }
-      const saved = await saveModes(list, activeId, { changedIds: plan.newDecks.map((n) => n.recordId), deletedIds: plan.remove, patches })
+      const saved = await saveModes(list, activeId, { changedIds: changed, deletedIds: plan.remove, patches })
       // A refused deck takeover (another computer gave that deck settings meanwhile) skips only that record: the rest
       // of the save is written (removals included), so its decks and store merges still run; no marker, so the next
       // start plans again from what is on disk. Any other failure wrote nothing.
@@ -13539,7 +13539,6 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (!saved || (saved.saveOk === false && !(refused.size && saved.written))) { await release(); deckMigrationFailed(backupDir); return }
       // A folder that could not be removed (in use on Windows) is still on disk: not done, said, tried again next start.
       if (saved.removeFailed?.length) { await release(); deckMigrationFailed(backupDir); return }
-      for (const n of plan.newDecks) if (!refused.has(String(n.recordId))) await srs.createDeck(n.deck).catch(() => {}) // Anki closed now: made with the first card
       // The keeper may be the active record, whose hooks and grammar notes are already in memory: read them again, or
       // the next save would replace the merged copy.
       if ((plan.merges || []).some((m) => String(m.to) === String(activeModeIdRef.current))) setStoresTick((n) => n + 1)
@@ -13554,18 +13553,42 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }
     const mark = await apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'done', report: plan.report }) })
     // A failed marker write is harmless: the next start plans again over the moved records and finds nothing to do.
-    // At most 4 lines (dozens of records made a wall of text), the rest counted.
-    const extra = lines.length - 4
-    const more = extra > 0 ? [tLiveRef.current(extra === 1 ? 'deckmig_moreOne' : 'deckmig_more', { n: extra })] : []
-    if (mark.ok) setSuccessNotice({ text: [tLiveRef.current('deckmig_note'), ...lines.slice(0, 4), ...more].join(' '), keep: true })
-    else apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
+    // No notice on success: the move is invisible when it works (the marker keeps its report).
+    if (!mark.ok) apiFetch('/api/deck-migration', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'release' }) }).catch(() => {})
   }
   useEffect(() => {
     if (isOverlay || !configLoaded || !modesLoadedRef.current || deckMigrationRanRef.current) return
     if (ankiConnected !== true || !Array.isArray(ankiDecks) || ankiDecks === ankiDecksUnreadRef.current) return
     deckMigrationRanRef.current = true // once per page life; a failed run tries again at the next start
     runDeckMigration(ankiDecks).catch((e) => console.warn('[Decks] migration not run:', e?.message || e))
+      .finally(() => { deckMigrationSettledRef.current = true; setDeckEnsureTick((n) => n + 1) })
   }, [configLoaded, ankiConnected, ankiDecks, modes]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // EVERY CHOSEN DECK EXISTS (the owner, 2026-12-13): a deck that has settings here but is not in Anki (deleted there,
+  // made here while Anki was closed, a selection from another computer) is created in Anki, EMPTY, under the SAME
+  // name, and shows as a normal deck with 0 cards, never "(missing)" or "No deck". Only once the one-time deck move
+  // settled (it removes or relinks records first: never a deck for a record it removes), only while Anki answers and
+  // its list was really read; Anki closed = nothing shown as wrong, made at the next connect. Each name is tried once
+  // per connection (a refused create never loops); nothing is ever renamed or numbered.
+  const deckMigrationSettledRef = useRef(false)
+  const [deckEnsureTick, setDeckEnsureTick] = useState(0)
+  const deckEnsuredRef = useRef(new Set())
+  useEffect(() => { if (ankiConnected !== true) deckEnsuredRef.current = new Set() }, [ankiConnected])
+  useEffect(() => {
+    if (isOverlay || !configLoaded || !modesLoadedRef.current || !deckMigrationSettledRef.current || dataSwitchingRef.current) return
+    if (ankiConnected !== true || !Array.isArray(ankiDecks) || ankiDecks === ankiDecksUnreadRef.current) return
+    const have = new Set(ankiDecks.map((d) => String(d).normalize('NFC').trim().toLowerCase()))
+    const want = [...new Map(modesRef.current.filter((m) => m !== defaultMode && typeof m.ankiDeck === 'string' && m.ankiDeck.trim())
+      .map((m) => [m.ankiDeck.normalize('NFC').trim().toLowerCase(), m.ankiDeck.trim()])).entries()]
+      .filter(([k]) => !have.has(k) && !deckEnsuredRef.current.has(k))
+    if (!want.length) return
+    for (const [k] of want) deckEnsuredRef.current.add(k)
+    ;(async () => {
+      for (const [, deck] of want) await srs.createDeck(deck).catch((e) => console.warn('[Decks] could not make', deck, e?.message || e))
+      const d = await srs.getDecks().catch(() => null)
+      if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) }
+    })()
+  }, [configLoaded, ankiConnected, ankiDecks, modes, deckEnsureTick]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // EVERY active-mode change (delete, create, Studio, "+ Default mode" too, not only the switcher) moves the
   // start screen to the new mode's deck: otherwise Start quizzed the previous subject's cards under the new
@@ -15530,10 +15553,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     const lang = learnLangName()
     return !isDistinctSpoken(lang) && !langFromName(lang)
   }
-  const selectedDeckGone = () => {
-    const deck = activeMode.ankiDeck
-    return !(ankiConnected !== true || !deck || !ankiDecks.length || ankiDecks.includes(deck) || ankiDecks === ankiDecksUnreadRef.current)
-  }
+  // A chosen deck is never "missing" (the owner, 2026-12-13: "it should default to having a deck with 0 cards"): one
+  // Anki lacks is made, empty, by "every chosen deck exists" below, and meanwhile shows as a normal deck.
+  const selectedDeckGone = () => false
   const renderDeckGoneNote = (style = {}) => {
     const deck = activeMode.ankiDeck
     if (!selectedDeckGone()) return null

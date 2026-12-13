@@ -48,10 +48,11 @@ async function migrate() {
   expect(got.done).toBe(false)
   const records = readModes()
   const plan = planDeckMigration(records, { meta: {}, usage: got.usage, ankiDecks: ['Sky'] })
-  expect(plan.remove.length + plan.newDecks.length).toBeGreaterThan(0)
+  expect(plan.remove.length + plan.links.length + plan.unlink.length).toBeGreaterThan(0)
   expect((await call('POST', { action: 'backup' })).body.ok).toBe(true)
   for (const id of plan.remove) { const m = records.find((r) => String(r.id) === String(id)); fs.rmSync(path.join(DATA, 'modes', m.name), { recursive: true }) }
-  for (const n of plan.newDecks) { const m = records.find((r) => String(r.id) === String(n.recordId)); put(`modes/${m.name}/config.json`, { ...m, ankiDeck: n.deck }) }
+  for (const n of plan.links) { const m = records.find((r) => String(r.id) === String(n.recordId)); put(`modes/${m.name}/config.json`, { ...m, ankiDeck: n.deck }) }
+  for (const id of plan.unlink) { const m = records.find((r) => String(r.id) === String(id)); put(`modes/${m.name}/config.json`, { ...m, ankiDeck: '' }) }
   expect((await call('POST', { action: 'done', report: plan.report })).body.ok).toBe(true)
   return plan
 }
@@ -74,7 +75,8 @@ describe('restore-deck-records: migrate, restore, re-open', () => {
     expect(again.done).toBe(false)
     const plan2 = planDeckMigration(readModes(), { meta: {}, usage: again.usage, ankiDecks: ['Sky'] })
     expect(plan2.remove).toEqual(plan.remove)
-    expect(plan2.newDecks).toEqual(plan.newDecks)
+    expect(plan2.links).toEqual(plan.links)
+    expect(plan2.unlink).toEqual(plan.unlink)
   })
 
   it('--no-rerun keeps the marker, so the new version does not move the decks again', async () => {

@@ -35,7 +35,7 @@ const FIXTURES = {
     'modes/Rivers/config.json': mode(1700000000004, 'Rivers', 'Rivers'),
     'modes/_meta.json': { activeModeId: 1700000000003 },
     'chats/c1.json': { id: 'c1', mode: 'Seeds', title: 'Seeds chat', messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }] },
-  }, expect: { removed: [], ownDeck: ['Seeds', 'Plants'], kept: ['Roots', 'Rivers'] } }, // Roots is active: it keeps "Botany"
+  }, expect: { removed: [], ownDeck: ['Seeds', 'Plants'], kept: ['Roots', 'Rivers'], made: ['Plants', 'Seeds'] } }, // Roots is active: it keeps "Botany"
   // 1.68 / 1.73 era: language records, a Legends map, string ids from hand edits, a tombstone file
   'era-1.73': { decks: ['Italiano', 'Default'], files: {
     'modes/Italian A/config.json': langMode(5, 'Italian A', 'Italiano'),
@@ -45,7 +45,7 @@ const FIXTURES = {
     'modes/.deleted.json': [{ id: 3, at: '2026-11-01T00:00:00Z' }],
     'features/legends/map-6.json': { v: 1, areas: [] },
     'features/learner/level-7.json': { level: 12 },
-  }, expect: { removed: ['Italian A'], ownDeck: ['Italian B'], kept: ['Italian C'] } }, // C is active: it keeps the deck; B holds a map; A is an unused identical copy
+  }, expect: { removed: ['Italian A'], ownDeck: ['Italian B'], kept: ['Italian C'], made: ['Italian B'] } }, // C is active: it keeps the deck; B holds a map; A holds nothing
   // pre-modes: only the legacy ankiformat.json (two profiles on one deck)
   'legacy': { decks: ['Words'], files: {
     'ankiformat.json': { profiles: [{ id: 1, name: 'Words one', ankiDeck: 'Words', fields: {} }, { id: 2, name: 'Words two', ankiDeck: 'Words', fields: {} }], activeProfileId: 1 },
@@ -66,7 +66,33 @@ const FIXTURES = {
   // nothing shared: the move only writes its marker
   'clean': { decks: ['Alpha', 'Beta'], files: {
     'modes/Alpha/config.json': mode(31, 'Alpha', 'Alpha'), 'modes/Beta/config.json': mode(32, 'Beta', 'Beta'), 'modes/_meta.json': { activeModeId: 31 },
-  }, expect: { removed: [], ownDeck: [], kept: ['Alpha', 'Beta'], noBackup: true } },
+  }, expect: { removed: [], ownDeck: [], kept: ['Alpha', 'Beta'], noBackup: true, made: [] } },
+  // THE EARLIEST RELEASES (1.0 era): no modes, ankiformat.json holds ONE format object ({ fields, ankiDeck }). The
+  // legacy conversion makes the "Language Learning" record, then the deck move runs in the same start (one jump).
+  'era-1.0': { decks: ['Vocabulario'], files: {
+    'ankiformat.json': { ankiDeck: 'Vocabulario', fields: { front: '{word}', back: '{translation}' } },
+  }, expect: { anyOf: true, kept: ['Language Learning'], made: [], noBackup: true } },
+  // 1.0 era whose deck was deleted in Anki since: the deck is made again, empty, under the same name.
+  'era-1.0-deck-gone': { decks: ['Other'], files: {
+    'ankiformat.json': { ankiDeck: 'Old Words', fields: { front: '{word}', back: '{translation}' } },
+  }, expect: { anyOf: true, kept: ['Language Learning'], made: ['Old Words'], noBackup: true } },
+  // An early folder release: the modes LIST inside ankiformat.json (before mode folders), two sharing a deck.
+  'era-modes-list': { decks: ['Kanji'], files: {
+    'ankiformat.json': { modes: [{ id: 3, name: 'Kanji N5', ankiDeck: 'Kanji', type: 'language', fields: {} }, { id: 4, name: 'Kanji N4', ankiDeck: 'Kanji', type: 'language', fields: {} }], activeModeId: 3 },
+  }, expect: { anyOf: true, removed: ['Kanji N4'], kept: ['Kanji N5'], made: [] } },
+  // 1.79 to 1.84.12 shape with the cases the owner's review found (invented names): a record holding only a level
+  // shares the deck (removed, no deck made); a record named like a deck Anki already has (linked to it, never
+  // "name 2"); a record whose own deck is gone from Anki (made again, empty, same name).
+  'era-1.79': { decks: ['Portugues', 'British English'], files: {
+    'modes/Portuguese BR/config.json': langMode(51, 'Portuguese BR', 'Portugues'),
+    'modes/Language Learning/config.json': langMode(52, 'Language Learning', 'Portugues', { description: 'other wording' }),
+    'modes/British English/config.json': langMode(53, 'British English', 'Portugues'),
+    'modes/Netcerts/config.json': mode(54, 'Netcerts', 'net+'),
+    'modes/_meta.json': { activeModeId: 51 },
+    'features/learner/level-52.json': { level: 20 },
+    'chats/p1.json': { id: 'p1', mode: 'Portuguese BR', title: 'Oi', messages: [{ role: 'user', content: 'oi' }, { role: 'assistant', content: 'ola' }] },
+    'chats/b1.json': { id: 'b1', mode: 'British English', title: 'Tea', messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }] },
+  }, expect: { removed: ['Language Learning'], kept: ['Portuguese BR', 'British English', 'Netcerts'], links: { 'British English': 'British English' }, made: ['net+'] } },
   // read-only modes folder: the move must fail visibly, change nothing and try again later
   'readonly': { decks: ['Tides'], readonly: true, files: {
     'modes/Ebb/config.json': mode(41, 'Ebb', 'Tides'), 'modes/Flow/config.json': mode(42, 'Flow', 'Tides'), 'modes/_meta.json': { activeModeId: 41 },
@@ -148,10 +174,10 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
   let server
   try {
     server = await startServer(data, envDir)
-    const { page, ctx, errors } = await openPage(browser, fx.decks)
+    const { page, ctx, errors, made } = await openPage(browser, fx.decks)
     const marker = path.join(data, 'modes', '.deck-records.json')
     if (fx.expect.failVisible) {
-      const seen = await waitFor(async () => /could not finish giving each deck/i.test(await page.evaluate(() => document.body.innerText)), 30000)
+      const seen = await waitFor(async () => /couldn't finish updating your decks/i.test(await page.evaluate(() => document.body.innerText)), 30000)
       await page.screenshot({ path: path.join(OUT, `${name}-1-notice.png`) })
       check(seen, 'no visible notice when the move could not finish')
       check(!fs.existsSync(marker), 'marker written although the move failed')
@@ -163,11 +189,21 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
       await page.screenshot({ path: path.join(OUT, `${name}-1-after-move.png`) })
       check(moved, 'the move never finished (no marker)')
       const shown = await page.evaluate(() => document.body.innerText)
-      check(!/on another computer|could not finish giving each deck|could not be saved|not saved/i.test(shown), 'a failure notice is on screen after a move that worked')
+      check(!/on another computer|couldn't finish updating your decks|could not be saved|not saved/i.test(shown), 'a failure notice is on screen after a move that worked')
+      // SILENT when it works (the owner, 2026-12-13: "get rid of this message"), and never "(missing)".
+      check(!/keeps each deck's teaching settings|their own new, empty deck|was an unused copy/i.test(shown), 'a notice about the move is on screen after it worked')
+      await sleep(2500) // the "every chosen deck exists" rule runs after the move settles
+      const madeNow = [...made].sort()
+      if (fx.expect.made) check(JSON.stringify(madeNow) === JSON.stringify([...fx.expect.made].sort()), `decks made in Anki: [${madeNow.join(', ')}], expected [${fx.expect.made.join(', ')}]`)
+      check(!madeNow.some((d) => / \d+$/.test(d)), `a numbered copy deck was made: ${madeNow.join(', ')}`)
+      check(new Set(madeNow.map((d) => d.toLowerCase())).size === madeNow.length, 'a deck was made twice')
+      check(!/\((missing|not found)\)/i.test(await page.evaluate(() => document.body.innerText)), 'a deck shows as missing')
       const recs = records(data)
       const names = recs.map((r) => r.name)
       for (const k of fx.expect.kept || []) check(names.includes(k), `record "${k}" is gone`)
       for (const k of fx.expect.removed || []) check(!names.includes(k), `record "${k}" should have been removed`)
+      for (const k of fx.expect.removed || []) check(!made.some((d) => d.toLowerCase() === k.toLowerCase()), `a deck was made for the removed record "${k}"`)
+      for (const [k, deck] of Object.entries(fx.expect.links || {})) { const r = recs.find((x) => x.name === k); check(r && r.ankiDeck === deck, `record "${k}" is not linked to the existing deck "${deck}" (has "${r?.ankiDeck}")`) }
       for (const k of fx.expect.ownDeck || []) { const r = recs.find((x) => x.name === k); check(r && r.ankiDeck && r.ankiDeck.toLowerCase() !== fx.files[Object.keys(fx.files).find((f) => f.includes(`/${k}/`))]?.ankiDeck?.toLowerCase(), `record "${k}" did not get its own deck`) }
       const byDeck = new Map(); for (const r of recs) if (r.ankiDeck) { const k = String(r.ankiDeck).toLowerCase(); byDeck.set(k, (byDeck.get(k) || 0) + 1) }
       if (name !== 'broken') check([...byDeck.values()].every((n) => n === 1), 'two records still share a deck')
@@ -215,7 +251,7 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
         const origOf = (n) => { const v = fx.files[`modes/${n}/config.json`]; try { return typeof v === 'string' ? JSON.parse(v.replace(/^﻿/, '')) : v } catch { return null } }
         const back = records(data).map((r) => `${origOf(r.name)?.id === undefined ? undefined : r.id}:${r.name}:${r.ankiDeck}`).sort()
         const orig = Object.entries(fx.files).filter(([f]) => /^modes\/[^/]+\/config\.json$/.test(f)).map(([, v]) => { try { const o = typeof v === 'string' ? JSON.parse(v.replace(/^﻿/, '')) : v; return `${o.id}:${o.name}:${o.ankiDeck}` } catch { return null } }).filter(Boolean).sort()
-        if (name !== 'legacy') check(JSON.stringify(back) === JSON.stringify(orig), `undo did not put the records back: ${back.join(', ')}`)
+        if (!fx.files['ankiformat.json']) check(JSON.stringify(back) === JSON.stringify(orig), `undo did not put the records back: ${back.join(', ')}`)
         const mk2 = JSON.parse(fs.readFileSync(marker, 'utf8'))
         check(mk2.restored === true, 'after Undo the marker is not marked restored (the move would run again)')
       }
