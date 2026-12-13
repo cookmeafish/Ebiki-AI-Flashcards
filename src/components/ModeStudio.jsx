@@ -172,6 +172,16 @@ Do NOT include the <mode> block while you are still asking questions. Include it
     } catch (e) { setError(String(e?.message || e)) }
     finally { applyingRef.current = false; setLoading(false) }
   }
+  // No key, creating: the box takes a deck NAME and makes the deck with standard settings (no AI call), never a dead end.
+  const makeWithoutEbi = async () => {
+    const name = input.trim()
+    if (!name || applyingRef.current) return
+    applyingRef.current = true
+    setLoading(true); setError(null)
+    try { setApplied((await onApply({ name })) || name) } catch (e) { setError(String(e?.message || e)) }
+    finally { applyingRef.current = false; setLoading(false) }
+  }
+  const noKeyCreate = !apiKey && !isEdit
 
   const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: RADIUS.md, padding: '12px 14px', boxShadow: SHADOW.sm }
   // The review card renders the model's proposal BEFORE Apply shapes it: a list or object value (tagRules
@@ -249,12 +259,18 @@ Do NOT include the <mode> block while you are still asking questions. Include it
         {!applied && (
           <div style={{ display: 'flex', gap: 8, padding: 12, borderTop: `1px solid ${C.border}` }}>
             <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) send() }}
-              placeholder={apiKey ? t('studioPlaceholder') : t('studioNeedKey')} disabled={loading || !apiKey}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) (noKeyCreate ? makeWithoutEbi() : send()) }}
+              placeholder={apiKey ? t('studioPlaceholder') : noKeyCreate ? t('studioDeckName') : t('studioNeedKey')} disabled={loading || (!apiKey && !noKeyCreate)}
+              aria-label={noKeyCreate ? t('studioDeckName') : undefined}
               /* minWidth 0: the key-input style's minimum pushed Send off the panel at phone width. */
               style={{ ...S.keyInput, flex: 1, minWidth: 0, fontSize: 12.5 }} />
-            <button onClick={() => send()} disabled={loading || !apiKey || !input.trim()} className="btn-press"
-              style={{ ...S.keyDone, flex: 'none', opacity: (loading || !apiKey || !input.trim()) ? 0.5 : 1 }}>{t('studioSend')}</button>
+            {noKeyCreate ? (
+              <button onClick={makeWithoutEbi} disabled={loading || !input.trim()} className="btn-press"
+                style={{ ...S.keyDone, flex: 'none', opacity: (loading || !input.trim()) ? 0.5 : 1 }}>{t('studioMakeDeck')}</button>
+            ) : (
+              <button onClick={() => send()} disabled={loading || !apiKey || !input.trim()} className="btn-press"
+                style={{ ...S.keyDone, flex: 'none', opacity: (loading || !apiKey || !input.trim()) ? 0.5 : 1 }}>{t('studioSend')}</button>
+            )}
           </div>
         )}
       </div>

@@ -640,7 +640,10 @@ export default function SettingsModal(p) {
           </button>
         )}
       </div>
-      <div style={hint}>{activeMode.description ? activeMode.description : t('deck_tellEbiAbout')}</div>
+      {/* What the deck is about: editable by hand (no key needed), saved on blur; Ask Ebi can still rewrite it. */}
+      <textarea key={`desc-${activeModeId}`} aria-label={t('deck_aboutLabel')} defaultValue={activeMode.description || ''} placeholder={t('deck_tellEbiAbout')} rows={2}
+        onBlur={(e) => { const v = e.target.value.trim(); if (v !== (activeMode.description || '').trim()) updateActiveMode({ description: v }) }}
+        style={{ ...S.keyInput, width: '100%', minWidth: 0, marginTop: 8, fontSize: 12.5, lineHeight: 1.5, resize: 'vertical', fontFamily: 'inherit' }} />
       {deckGone && (
         <div style={warnBox} data-deck-gone="">
           {deckName ? t('deck_missingNote', { deck: deckName }) : t('deck_unlinkedNote')}
@@ -1396,12 +1399,14 @@ export default function SettingsModal(p) {
           ))}
         </div>
         {/* Content */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        {/* minHeight 0 here and on the pane: on a phone the modal is a column, and without it this column grew to the
+            pane's full height inside the clipped modal, so the pane could not scroll (most of a deck's settings unreachable). */}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 14px 0' }}>
             <button onClick={onClose} style={{ ...S.ghostBtn, fontSize: 12, padding: '4px 12px' }}>{t('close')}</button>
           </div>
           {/* key: a new pane starts at the top, not at the previous pane's scroll position. */}
-          <div key={currentPane} className="set-content" style={{ flex: 1, overflowY: 'auto', padding: '4px 30px 28px' }}>
+          <div key={currentPane} className="set-content" style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '4px 30px 28px' }}>
             {panes[currentPane] || General}
           </div>
         </div>

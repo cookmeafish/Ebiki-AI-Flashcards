@@ -5369,10 +5369,11 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // Anki's own spelling of the deck: "spanish" typed for an existing "Spanish" was linked as typed, the picker
       // showed nothing and Study fell back to another deck.
       name = decks.find((d) => d.toLowerCase() === name.toLowerCase()) || name
-      // A purpose typed = the deck's teaching settings, made with it (one AI call). A deck that already has settings
-      // keeps them; without a purpose the settings come at the first pick, with no AI call (selectDeck).
+      // A made deck is the selected deck, with its teaching settings. With a purpose and a key, Ebi sets them up from it
+      // (one AI call); otherwise standard settings at once (selectDeck, no AI call) and a typed purpose becomes the
+      // description (no key used to drop it). A deck that already has settings keeps them.
       const purpose = deckBrowserAddPurpose.trim()
-      if (purpose && !recordForDeck(modesRef.current, name)) {
+      if (purpose && apiKey && !recordForDeck(modesRef.current, name)) {
         const deckBefore = deckBrowserDeckRef.current, runsBefore = `${deckAnalyzeRunRef.current}:${dupScanRunRef.current}`
         await createMode(purpose, name)
         // The picker stayed usable during the AI call: a deck switched to, or a check started, stays as it is.
@@ -5381,6 +5382,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
           return
         }
       }
+      const hadRecord = !!recordForDeck(modesRef.current, name)
+      if (!(await selectDeck(name))) return // a live session the user chose to keep: the deck exists, nothing else moves
+      const own = recordForDeck(modesRef.current, name)
+      if (purpose && own && !hadRecord && !own.description) updateModeById(own.id, { description: purpose })
       resetDeckReview() // the review list belonged to the previous deck
       setDeckBrowserNotes([]); deckNotesDeckRef.current = null // not the old deck's cards under the new name while it loads
       setDeckBrowserDeck(name)
@@ -5395,12 +5400,17 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   })
 
+  // The Deck browser follows a NEW header pick once (browsing another deck afterwards stays). ankiDecks too: a deck
+  // just made is selected before Anki's list holds it; followedDeckRef keeps a later list refresh from pulling back.
+  const followedDeckRef = useRef(null)
   useEffect(() => {
-    if (!deckBrowserActive || !ankiDeck || ankiDeck === deckBrowserDeckRef.current || !ankiDecks.includes(ankiDeck)) return
+    if (!deckBrowserActive || !ankiDeck || ankiDeck === followedDeckRef.current || !ankiDecks.includes(ankiDeck)) return
     if (deckAnalyzeRecs.length > 0 || deckDupGroups.length > 0) return
+    followedDeckRef.current = ankiDeck
+    if (ankiDeck === deckBrowserDeckRef.current) return
     resetDeckReview(); setDeckBrowserNotes([]); deckNotesDeckRef.current = null
     setDeckBrowserDeck(ankiDeck); loadDeckNotes(ankiDeck)
-  }, [ankiDeck]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ankiDeck, ankiDecks]) // eslint-disable-line react-hooks/exhaustive-deps
   const openDeckBrowser = async () => {
     if (!ankiConnected || deckBrowserOpenRef.current) return
     deckBrowserOpenRef.current = true
@@ -5414,6 +5424,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // another deck under the selected deck's title). Then the last one browsed, then the first deck.
       const has = (d) => !!d && (!decks || decks.includes(d))
       const deck = has(ankiDeck) ? ankiDeck : has(deckBrowserDeck) ? deckBrowserDeck : ((decks && decks[0]) || '')
+      followedDeckRef.current = ankiDeck || null // this pick is followed already (see the effect above)
       setDeckBrowserDeck(deck)
       setDeckBrowserActive(true)
       setDeckBrowserNotes([])
@@ -13378,7 +13389,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }))
     const mine = entries.find((e) => String(e.recordId) === String(activeModeId))
       || entries.find((e) => e.deck && ankiDeck && e.deck.toLowerCase() === ankiDeck.toLowerCase())
-    if (options.length) options.push({ value: '__new__', label: t('deck_newMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true })
+    if (options.length) options.push({ value: '__new__', label: t('deck_newMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true, keep: true })
     return {
       value: mine ? valueOf(mine) : '',
       options,
@@ -16318,7 +16329,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <img src={shrimpUrl(poseFile('book'))} alt="" style={{ width: 60, height: 60, objectFit: 'contain', flexShrink: 0 }} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || activeMode.name}</div>
+                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{deckBrowserDeck || activeMode.ankiDeck || activeMode.name}</div>
                   <div className="ui-page-title" style={{ fontSize: 32, overflowWrap: 'anywhere' }}>{t('deckBrowser')}</div>
                 </div>
               </div>
