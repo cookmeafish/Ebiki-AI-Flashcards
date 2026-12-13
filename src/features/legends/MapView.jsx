@@ -285,7 +285,8 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
         {busy && <div style={{ marginTop: 8, fontSize: 13, fontWeight: 700, color: C.info }}>⏳ {busy}</div>}
         {error && (
           <div style={{ marginTop: 8, fontSize: 13, color: C.danger, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            {error}<button onClick={onRetry} style={{ fontFamily: FONT.body, border: `1px solid ${C.danger}`, background: 'transparent', color: C.danger, borderRadius: RADIUS.sm, padding: '3px 10px', fontWeight: 800, cursor: 'pointer' }}>{t('lg_retry')}</button>
+            {/* A text error offers Retry; an element brings its own action (the no-key note's "Add an AI key"). */}
+            {error}{typeof error === 'string' && <button onClick={onRetry} style={{ fontFamily: FONT.body, border: `1px solid ${C.danger}`, background: 'transparent', color: C.danger, borderRadius: RADIUS.sm, padding: '3px 10px', fontWeight: 800, cursor: 'pointer' }}>{t('lg_retry')}</button>}
           </div>
         )}
       </div>

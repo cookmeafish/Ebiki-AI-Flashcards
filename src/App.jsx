@@ -111,6 +111,7 @@ const APP_LANG_NAME = Object.fromEntries(LANGUAGES.map((l) => [l.code, l.name]))
 // study question generation, answer grading, chat, help, card generation and Discover, so the
 // whole app shares the same reference material.
 // Deck tab: rows painted on the first frame of a visit; the rest follow a frame later (see deckRowsAll).
+const AI_ERROR_TOAST_MS = 12000 // an AI call's error toast closes itself after this long
 const DECK_FIRST_ROWS = 100
 // A saved scroll past this needs every row at once (the restore would clamp to the shorter list).
 const DECK_FIRST_ROWS_SCROLL = 2000
@@ -2655,6 +2656,15 @@ export default function App() {
     const t = setTimeout(() => setSuccessNotice(null), 6000)
     return () => clearTimeout(t)
   }, [successNotice])
+  // An AI CALL's error toast ("could not reach the provider") closes itself after AI_ERROR_TOAST_MS (the walk's judge:
+  // it never left and sat over a phone's main button). Only that kind: a failed save, an offline merge or a config
+  // read keeps its toast until it is closed, since the learner has to act on it.
+  useEffect(() => {
+    if (!aiErrorNotice || aiErrorNotice !== aiCallErrorRef.current) return
+    const shown = aiErrorNotice
+    const id = setTimeout(() => setAiErrorNotice((n) => (n === shown ? null : n)), AI_ERROR_TOAST_MS)
+    return () => clearTimeout(id)
+  }, [aiErrorNotice])
 
   // ─── Load Keys & Config from file on mount ─────────────────────────────────
   useEffect(() => {

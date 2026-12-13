@@ -29,6 +29,7 @@ import { itemSections, SECTION_ICON } from '../kit/itemSections'
 import { islandVoice } from '../kit/taunt'
 import { RAID_VOICE_RULES, STOCK_WORDS } from './raidVoices'
 import { useFightCheck, useBossTaunt, useArenaPin, TauntBubble, FightNotice, MissTools } from './FightExtras'
+import NeedKey from './NeedKey'
 import { FIGHT_EXTRAS, fightExtrasFor, expectedOf, isWrongish, learnItemFor } from './fightCheck'
 import { updateMap, peekMap, LEGENDS_ID } from './store'
 import { CheatButton, CheatRow } from './CheatUI'
@@ -541,6 +542,7 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
           <div style={{ marginTop: 8 }}><AddToDeck ctx={ctx} modeId={modeId} areaId={area.id} itemIds={teachItems.map((it) => it.id)} /></div>
         </details>
         <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          {!ai.hasKey && <NeedKey ctx={ctx} textKey="lg_quizNeedsKey" style={{ flex: '1 1 220px' }} />}
           <ChunkyButton onClick={load} color={C.success} disabled={!ai.hasKey}>{t('lg_startQuestions')}</ChunkyButton>
         </div>
       </div>

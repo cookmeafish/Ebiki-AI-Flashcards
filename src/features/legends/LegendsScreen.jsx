@@ -31,6 +31,7 @@ import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, c
 import { chooseCourseDeck, prepareCourseDeck } from './deck'
 import NodeRun, { ItemAddList, NewQuestionsButton, ScrollTop } from './NodeRun'
 import EditPanel from './EditPanel'
+import NeedKey from './NeedKey'
 import AssetView from './AssetView'
 import RaidRun from './RaidRun'
 import { BossArt, LegendsArt } from './art'
@@ -45,6 +46,9 @@ const NEW_LEVEL = [0, 0, 3, 8, 14, 20]
 // An exam code ("SY0-701") never breaks at its hyphen on a narrow screen (display only: a non-breaking hyphen).
 const keepCodesWhole = (text) => String(text || '').replace(/([A-Za-z0-9])-(?=[0-9])/g, '$1‑')
 const RESULT_HOLD_MS = 5000 // a result screen holds celebrations this long, so it is read first
+// Steps whose teaching is already saved (a course lesson, a rule): they open without an AI key, and only their quiz
+// asks for one (the walk's judge: with no key even a ready-made lesson refused to open).
+const readyMade = (node) => node?.kind === 'learn' || node?.kind === 'rule'
 const PLACEMENT_SOURCE = 'legends-placement' // the game gives the placement XP for this source
 
 function Stars({ n }) {
@@ -632,7 +636,7 @@ export default function LegendsScreen() {
             )
           })()}
           {/* Under the choices (above them it pushed a phone's course button below the bottom bar). */}
-          {!ai.hasKey && <div style={{ color: C.warning, fontSize: 13 }}>{t('lg_needKey')}</div>}
+          {!ai.hasKey && <NeedKey ctx={ctx} />}
         </div>
       )
     }
@@ -659,7 +663,7 @@ export default function LegendsScreen() {
         <div style={{ maxWidth: 560, margin: '50px auto', display: 'grid', gap: 14, justifyItems: 'center' }}>
           <EbiSays pose={poseFile('artist')}>{error ? error : busy || t('lg_planning')}</EbiSays>
           {error && <ChunkyButton color={C.success} onClick={() => { setError(''); updateMap(modeId, (m) => (m ? { ...m, updatedAt: Date.now() } : m)) }}>{t('lg_retry')}</ChunkyButton>}
-          {!ai.hasKey && <div style={{ color: C.warning, fontSize: 13 }}>{t('lg_needKey')}</div>}
+          {!ai.hasKey && <NeedKey ctx={ctx} />}
         </div>
       )
     }
@@ -667,7 +671,7 @@ export default function LegendsScreen() {
     // ── A step ──
     // Open a step (remembered for the focus when the learner comes back to the island page).
     const openStepNow = (area, node) => {
-      if (!ai.hasKey) { setError(t('lg_needKey')); return false }
+      if (!ai.hasKey && !readyMade(node)) { setError(<NeedKey ctx={ctx} textKey="lg_stepNeedsKey" />); return false }
       lastStepRef.current = { areaId: area.id, nodeId: node.id }
       setOpenStep({ area, node }); setView('node')
       return true
@@ -676,7 +680,7 @@ export default function LegendsScreen() {
     // another island): its island page goes UNDER the step's history entry (src/nav pushUnder), so every way back from
     // the step (Quit, the result's Back, device Back) lands on that page; then the overview.
     const openOnIsland = (step) => {
-      if (!ai.hasKey) { setError(t('lg_needKey')); return }
+      if (!ai.hasKey && !readyMade(step.node)) { setError(<NeedKey ctx={ctx} textKey="lg_stepNeedsKey" />); return }
       const to = stepIsland(step)
       if (isCareerMap(map) && to !== islandId) navPushUnder({ 'legends.view': 'map' })
       if (isCareerMap(map)) setIsland(to)
@@ -813,7 +817,7 @@ export default function LegendsScreen() {
       const next = step?.node && step.node.id !== result.node.id ? {
         text: replay ? `${t('lg_continue')}: ${isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false })}`
           : t('lg_nextStep', { title: isCareerMap(map) ? careerStepLabel(t, step, { icon: false }) : adventureStepLabel(t, step.area, step.node, { icon: false }) }),
-        run: () => { if (!ai.hasKey) { setError(t('lg_needKey')); backToMap(); return } setResult(null); openOnIsland(step) },
+        run: () => { if (!ai.hasKey && !readyMade(step.node)) { setError(<NeedKey ctx={ctx} textKey="lg_stepNeedsKey" />); backToMap(); return } setResult(null); openOnIsland(step) },
       } : null
       // A course: Back goes to the island page of the step ("Back to Domain N"), the final raid's to the overview.
       const rb = isCareerMap(map) ? resultBack(map, result) : null
