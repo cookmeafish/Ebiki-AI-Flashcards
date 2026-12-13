@@ -45,6 +45,7 @@ export function parseSlots(code) {
 // Ascending slot numbers of the card's slots that are not null, not in `reported`, and fit `want`:
 // `kinds` (array of kind names; missing = every kind), `level` (1 or 2; null/undefined = any level),
 // `neg` (default false: negative stems are excluded; true: allowed), `pick` (max pick count allowed, default 1).
+// No slot appears twice: `parseSlots` yields one entry per slot number, so the result is duplicate-free by construction.
 export function eligibleSlots(code, want = {}, { reported = [] } = {}) {
   const w = want || {}
   const seen = Array.isArray(reported) ? reported : []
@@ -63,18 +64,20 @@ export function eligibleSlots(code, want = {}, { reported = [] } = {}) {
 
 // The slot a card gets next (D3.3): (1) a random eligible slot never asked (not in `order`); when there is none,
 // (2) a random eligible slot outside the 3 most recently asked of the card (outside the last 1 when 3 or fewer are
-// eligible; one eligible slot is returned as it is). Candidates stay in `eligible`'s order and the index is
-// Math.floor(rand() * candidates.length). Empty eligible: null.
+// eligible; one eligible slot is returned as it is). Candidates stay in `eligible`'s order, de-duplicated first, and
+// the index is clamped to the last candidate (rand() returning exactly 1 still picks it). Empty eligible: null.
 export function pickSlot(eligible, order, rand) {
-  const slots = Array.isArray(eligible) ? eligible : []
+  const slots = Array.isArray(eligible) ? [...new Set(eligible)] : []
   if (slots.length === 0) return null
-  const o = typeof order === 'string' ? order : ''
+  const o = typeof order === 'string' ? order.toLowerCase() : ''
   const at = (s) => {
     const c = slotChar(s)
     return c === null ? -1 : o.indexOf(c)
   }
   const never = slots.filter((s) => at(s) === -1)
-  if (never.length > 0) return never[Math.floor(rand() * never.length)]
+  if (never.length > 0) return never[Math.min(never.length - 1, Math.floor(rand() * never.length))]
+  // Recency counts only ELIGIBLE slots on purpose: a slot another step kind asked (outside this want) cannot fill
+  // the window and let this step repeat its own most recent slot.
   // Every eligible slot was asked: rank them by their positions in `order` (only eligible slots count) and drop
   // the 3 most recent (the most recent 1 when there are 3 or fewer eligible slots).
   const byRecency = slots
@@ -85,7 +88,7 @@ export function pickSlot(eligible, order, rand) {
   const rest = byRecency.slice(0, byRecency.length - drop)
   if (rest.length === 0) return slots[0]
   const keep = slots.filter((s) => rest.includes(s))
-  return keep[Math.floor(rand() * keep.length)]
+  return keep[Math.min(keep.length - 1, Math.floor(rand() * keep.length))]
 }
 
 // The spare slot for a planned quiz: `pickSlot` over the eligible slots without `planned`; null when there is
