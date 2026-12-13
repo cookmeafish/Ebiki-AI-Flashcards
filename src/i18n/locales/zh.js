@@ -549,6 +549,8 @@ export default {
   d_startDiscovering: '开始发现',
   deck_followedOther: '已切换到 {deck}（在另一个窗口中选择）。',
   deck_heldOther: '另一个窗口选择了 {deck}。在你学完之前，此窗口保持当前卡组。',
+  stats_allDecks: '所有卡组',
+  chat_introNoDeck: '问 Ebi 任何问题，让 Ebi 制作 Anki 卡片、给你出题，或者随便聊聊。在顶部选择一个卡组，Ebi 就知道你在做什么。',
   deck_chooseFirst:'请先选择新卡片要放入的卡组。',
   d_analyzingLevel: '正在分析水平…',
   d_adjust: '← 调整',

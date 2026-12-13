@@ -599,6 +599,8 @@ export default {
   d_startDiscovering: 'Start discovering',
   deck_followedOther: 'Now on {deck} (picked in another window).',
   deck_heldOther: 'Another window picked {deck}. This window stays on its deck until you finish studying.',
+  stats_allDecks: 'All decks',
+  chat_introNoDeck: 'Ask Ebi anything, have Ebi make Anki cards, quiz you, or just chat. Choose a deck in the header so Ebi knows what you are working on.',
   deck_chooseFirst: 'Choose the deck new cards should go to first.',
   d_analyzingLevel: 'Analyzing level…',
   d_adjust: '← Adjust',

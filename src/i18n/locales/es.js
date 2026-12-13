@@ -549,6 +549,8 @@ export default {
   d_startDiscovering: 'Empezar a descubrir',
   deck_followedOther: 'Ahora en {deck} (elegido en otra ventana).',
   deck_heldOther: 'Otra ventana eligió {deck}. Esta ventana sigue en su mazo hasta que termines de estudiar.',
+  stats_allDecks: 'Todos los mazos',
+  chat_introNoDeck: 'Pregúntale lo que quieras a Ebi, pídele tarjetas de Anki, que te ponga a prueba, o simplemente charla. Elige un mazo arriba para que Ebi sepa en qué estás trabajando.',
   deck_chooseFirst:'Primero elige el mazo al que irán las tarjetas nuevas.',
   d_analyzingLevel: 'Analizando nivel…',
   d_adjust: '← Ajustar',

@@ -549,6 +549,8 @@ export default {
   d_startDiscovering: '発見を開始',
   deck_followedOther: '{deck} に切り替えました（ほかのウィンドウで選択）。',
   deck_heldOther: 'ほかのウィンドウで {deck} が選ばれました。学習が終わるまで、このウィンドウは今のデッキのままです。',
+  stats_allDecks: 'すべてのデッキ',
+  chat_introNoDeck: 'Ebi に何でも質問したり、Anki カードを作らせたり、クイズを出してもらったり、ただおしゃべりしたり。上部でデッキを選ぶと、Ebi はあなたが取り組んでいることを把握できます。',
   deck_chooseFirst:'まず、新しいカードを入れるデッキを選んでください。',
   d_analyzingLevel: 'レベルを分析中…',
   d_adjust: '← 調整',

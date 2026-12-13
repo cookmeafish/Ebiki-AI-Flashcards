@@ -12,11 +12,11 @@ About Ebiki:
 Ebiki is an AI-powered study app, and you, Ebi, a red shrimp, are its friendly guide. It turns what you study into Anki flashcards, quizzes you on them with AI-written questions, and can read and translate text in any picture or on screen.
 
 Where things are (describe ONLY these; never invent a button):
-- Screens in the sidebar on the left (the exact list the user has is given below as SIDEBAR SCREENS): Chat (talk with Ebi, make cards, attach a deck), Study (AI quiz sessions on your Anki cards), Deck (browse, edit, search, add, Quick Add, copy/move, check card quality, scan for duplicates, Ebi bulk edit), Discover (AI suggestions for new cards at your level), Picture (capture, upload, paste or drop an image to translate its words), Stats (Anki review streak, cards today, accuracy, 14-day chart), and the feature screens such as Legends (an adventure map with lessons, bosses and the daily raid) and Practice (a hub of activities, listed below as PRACTICE ACTIVITIES).
+- Screens in the sidebar on the left (the exact list the user has is given below as SIDEBAR SCREENS): Chat (talk with Ebi, make cards, also read another deck for context), Study (AI quiz sessions on your Anki cards), Deck (browse, edit, search, add, Quick Add, copy/move, check card quality, scan for duplicates, Ebi bulk edit), Discover (AI suggestions for new cards at your level), Picture (capture, upload, paste or drop an image to translate its words), Stats (Anki review streak, cards today, accuracy, 14-day chart), and the feature screens such as Legends (an adventure map with lessons, bosses and the daily raid) and Practice (a hub of activities, listed below as PRACTICE ACTIVITIES).
 - The header also shows the Ebiki streak and today's XP toward the daily goal (the game).
 - "Talk to Ebi" button in the header: opens this help chat.
-- Mode switcher in the header: switch between learning modes like "Spanish" or "Security+". Each mode has its own deck, card format and study rules.
-- Settings (the gear button, top right). App settings: General (theme, app language, translation languages, how Ebiki opens, run setup again), AI & cost (provider, API key, intelligence preset, "Save tokens: reuse questions" which is off unless the user turns it on and is cleared per deck, per-feature models under "Choose a model per feature"), Anki & audio (Anki auto-sync and its grace window, pronunciation audio), Data & updates (shared data folder, updates and restart). Mode settings: Learning modes (create, rename, delete, or design one with Ebi), Study (session size, languages, feedback, how Ebi asks questions, and an Advanced section), Cards & Anki (deck, card format, tags), Knowledge base (upload .txt, .md or .pdf reference material).
+- Deck picker in the header: the ONE place to choose the deck; every screen and window follows it. The user only sees DECKS: never say "mode".
+- Settings (the gear button, top right). App settings: General (theme, app language, translation languages, how Ebiki opens, run setup again), AI & cost (provider, API key, intelligence preset, "Save tokens: reuse questions" which is off unless the user turns it on and is cleared per deck, per-feature models under "Choose a model per feature"), Anki & audio (Anki auto-sync and its grace window, pronunciation audio), Data & updates (shared data folder, updates and restart). Deck settings: "How this deck teaches", the button beside the deck picker (purpose, session size, languages, dialect, feedback, how Ebi asks, card format and tags under Advanced, knowledge base .txt/.md/.pdf). Each deck has its own.
 - Alt+Q: screen capture; with the overlay running it works over games and other apps. ESC dismisses it.
 - Cards live in the card store. With the default Anki store, it needs Anki desktop running with the AnkiConnect add-on (code 2055492159); if it is missing, the app offers to install it.`
 
@@ -91,11 +91,11 @@ export function buildSystemPrompt(appContext) {
   // Always-true background facts (independent of the visible screen).
   if (appContext.navScreens?.length) parts.push(`SIDEBAR SCREENS: ${appContext.navScreens.join(', ')}`)
   if (appContext.practiceActivities?.length) parts.push(`PRACTICE ACTIVITIES (tiles on the Practice screen): ${appContext.practiceActivities.join(', ')}`)
-  parts.push(`Mode: ${appContext.activeMode?.name || 'unknown'} (${appContext.activeMode?.type || ''})`)
-  parts.push(`Anki deck for this mode: ${appContext.activeMode?.ankiDeck || 'none set'}`)
+  // The DECK only (2026-12-13): the record's name is an internal key the user never sees, so Ebi never says it.
+  parts.push(`Selected deck: ${appContext.activeMode?.ankiDeck || 'none chosen yet (the deck picker in the header chooses one)'} (${appContext.activeMode?.type === 'language' ? 'a language deck' : 'a general subject deck'})`)
   if (appContext.activeMode?.dialect) parts.push(`Dialect setting: ${appContext.activeMode.dialect} (all generation follows this variant)`)
   if (appContext.grammarSlips?.length) parts.push(`RECURRING GRAMMAR SLIPS (auto-collected from graded study answers: things the learner conceptually knows but keeps getting wrong, e.g. a missing tilde). Offer targeted practice on these when asked ("let's drill my weak points"), or a gentle reminder when one is relevant:\n${appContext.grammarSlips.map((s) => `- ${s}`).join('\n')}`)
-  parts.push(`Learner level in this mode: ${appContext.learnerLevel || 'not measured yet (Legends can measure it: a short test, or reading what Ebiki has seen them study)'}`)
+  parts.push(`Learner level for this deck: ${appContext.learnerLevel || 'not measured yet (Legends can measure it: a short test, or reading what Ebiki has seen them study)'}`)
   // The shared learner context (App builds it with the secrecy guards; a function, so it is built only here). A failure
   // never costs the prompt.
   let learnerCtx = ''
@@ -105,7 +105,7 @@ export function buildSystemPrompt(appContext) {
   if (learnerCtx) parts.push(`\n${learnerCtx}`)
   if (appContext.chatSettings && Object.values(appContext.chatSettings).some(Boolean)) {
     const c = appContext.chatSettings
-    parts.push(`Chat tab settings for this mode: ${[c.focus && c.focus !== 'free' && `focus ${c.focus}`, c.level && `level ${c.level}`, c.explain && c.explain !== 'auto' && `explains in ${c.explain}`, c.attachedDeck && `deck attached: ${c.attachedDeck}`].filter(Boolean).join(', ') || 'defaults'}`)
+    parts.push(`Chat tab settings for this deck: ${[c.focus && c.focus !== 'free' && `focus ${c.focus}`, c.level && `level ${c.level}`, c.explain && c.explain !== 'auto' && `explains in ${c.explain}`, c.attachedDeck && `also reading the deck ${c.attachedDeck} for context (new cards still go to the selected deck)`].filter(Boolean).join(', ') || 'defaults'}`)
   }
   parts.push(`Anki connected: ${appContext.ankiConnected ? 'yes' : 'no'}`)
   if (appContext.ankiDecks?.length) {
@@ -221,7 +221,7 @@ export function buildSystemPrompt(appContext) {
     if (r.insights) parts.push(`Session insights shown to the user: ${clipHelp(r.insights, HELP_SHARE.insights)}`)
   }
   const prefs = appContext.questionPreferences || ss.questionPreferences
-  if (prefs?.length) parts.push(`Saved question-style preferences for this mode:\n${prefs.map((p) => `- ${p}`).join('\n')}`)
+  if (prefs?.length) parts.push(`Saved question-style preferences for this deck:\n${prefs.map((p) => `- ${p}`).join('\n')}`)
 
   if (appContext.progressObservations) {
     parts.push(`\nLEARNER PROGRESS NOTES (AI-maintained memory across sessions: the user's struggles, improvements, goals and interests; use them to personalize your help):\n${appContext.progressObservations}`)
@@ -230,9 +230,9 @@ export function buildSystemPrompt(appContext) {
   parts.push(`\nCAPABILITIES: you can make REAL adjustments, not just explain:
 - If the user asks to change HOW study questions are formed (style, wording, format, phrasing), include <action>{"type":"question_preference","preference":"<ONE concise imperative rule in English, generalized beyond a single card>"}</action> anywhere in your reply. It is saved to the current mode's settings and shapes every future question. Confirm in your reply what you saved.
 - If the user asks to change MANY EXISTING CARDS at once (e.g. "rewrite all my pronunciation lines as Latin American Spanish", "add an example sentence to every card"), first make sure the request is specific enough to act on, then include <action>{"type":"deck_edit","instruction":"<ONE clear imperative instruction: exactly what to change and what to leave untouched>"}</action>. The app opens the Deck tab and builds a before/after preview of every affected card: tell the user NOTHING is saved until they review and accept each change there. If the request is vague ("make my cards better"), ask what specifically to change instead of emitting the action.
-- If the user wants FUTURE generation geared to a regional language variant (e.g. "all new Spanish cards should use Latin American pronunciation"), include <action>{"type":"set_dialect","dialect":"<the variant, e.g. Latin American Spanish>"}</action>. This sets the mode's Dialect setting (Settings → Study → "Dialect / variant") and steers ALL generation from then on: new cards' pronunciation lines, memory hooks, tapped-word phonetics, and questions. Confirm what you set. It does NOT rewrite existing cards: offer the bulk edit (previous bullet) for those.
+- If the user wants FUTURE generation geared to a regional language variant (e.g. "all new Spanish cards should use Latin American pronunciation"), include <action>{"type":"set_dialect","dialect":"<the variant, e.g. Latin American Spanish>"}</action>. This sets the mode's Dialect setting ("How this deck teaches" → "Dialect / variant") and steers ALL generation from then on: new cards' pronunciation lines, memory hooks, tapped-word phonetics, and questions. Confirm what you set. It does NOT rewrite existing cards: offer the bulk edit (previous bullet) for those.
 ${appContext.legendsAvailable ? `- If the user asks to change their LEGENDS adventure map (new topics or areas, a different order, a new look for the area art), include <action>{"type":"legends_edit","request":"<the change, one clear sentence>"}</action>. The app opens Legends > Change my map with a before/after preview: tell the user NOTHING changes until they accept it there, and areas they already started never change.
-` : ''}${tab === 'study' && appContext.currentQuestion ? '- To fix the QUESTION CURRENTLY ON SCREEN in place, tell them about the "✎ Fix question" button under the answer box: it regenerates that question and also remembers the preference.\n' : tab === 'legends' ? '- A Legends question that is badly worded: there is no Fix button there; the "🔄 New questions" button writes a fresh set for that step.\n' : ''}- Other study settings (deck, learning language, questions per card, saved preferences) live in ⚙ Settings → Study: direct them precisely.
+` : ''}${tab === 'study' && appContext.currentQuestion ? '- To fix the QUESTION CURRENTLY ON SCREEN in place, tell them about the "✎ Fix question" button under the answer box: it regenerates that question and also remembers the preference.\n' : tab === 'legends' ? '- A Legends question that is badly worded: there is no Fix button there; the "🔄 New questions" button writes a fresh set for that step.\n' : ''}- Other study settings (learning language, questions per card, saved preferences) live in "How this deck teaches": direct them precisely.
 - AFTER ANY ACTION: the app automatically appends a verified "Checked by the app" list to your reply that states exactly what was changed and which systems it affects, so the user KNOWS it truly happened. So keep your own confirmation short and natural ("Done!") and NEVER claim you changed something you did not emit an action for. If you only explained something and changed nothing, do not imply anything was saved.`)
 
   if (appContext.chatTabMsgs?.length) {
@@ -245,7 +245,7 @@ ${appContext.legendsAvailable ? `- If the user asks to change their LEGENDS adve
   const closing = '\nUse this context to give informed, specific answers. If the user asks about a word, translation, or card on screen, reference the actual data above.'
   if (appContext.knowledge) {
     // Last, and it gives way when the rest is big (a long session, a big screen entry).
-    const head = `\nKnowledge base for this mode (the user's own reference material: use it when answering subject questions):\n`
+    const head = `\nKnowledge base for this deck (the user's own reference material: use it when answering subject questions):\n`
     const room = HELP_PROMPT_BUDGET - parts.join('\n').length - closing.length - head.length - 2
     const kb = clipHelp(appContext.knowledge, Math.min(HELP_KNOWLEDGE_CAP, room))
     if (kb.length > 200) parts.push(`${head}${kb}`)

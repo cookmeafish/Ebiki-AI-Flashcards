@@ -16432,7 +16432,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <img src={shrimpUrl(poseFile('book'))} alt="" style={{ width: 60, height: 60, objectFit: 'contain', flexShrink: 0 }} />
                 <div style={{ minWidth: 0 }}>
-                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{deckBrowserDeck || activeMode.ankiDeck || activeMode.name}</div>
+                  <div className="ui-eyebrow-brand" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{deckBrowserDeck || activeMode.ankiDeck || ''}</div>
                   <div className="ui-page-title" style={{ fontSize: 32, overflowWrap: 'anywhere' }}>{t('deckBrowser')}</div>
                 </div>
               </div>
@@ -16692,7 +16692,6 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 {/* Make the mode (tailors the card format/subject) AND the deck (where cards go) both
                     explicit, so the user knows to configure each correctly. */}
                 <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 6, fontSize: 11 }}>
-                  <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaModeLabel')} <b style={{ color: 'var(--c-brand)' }}>{activeMode.ankiDeck || activeMode.name}</b></span>
                   <span style={{ color: 'var(--c-ink-dim)' }}>{t('deck_qaDeckLabel')} <b style={{ color: 'var(--c-teal)' }}>{deckBrowserDeck || activeMode.ankiDeck || t('deck_pickDeckAbove')}</b></span>
                 </div>
                 <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6 }}>
@@ -17355,7 +17354,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <img src={shrimpUrl(poseFile('idea'))} alt="" aria-hidden="true" style={{ width: 60, height: 60, objectFit: 'contain' }} />
                 <div>
-                  <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
+                  {activeMode.ankiDeck && <div className="ui-eyebrow-brand" data-screen-deck="">{activeMode.ankiDeck}</div>}
                   <h2 className="ui-page-title">{t('discoverTitle')}</h2>
                 </div>
               </div>
@@ -17400,7 +17399,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               onStart={startDiscover}
               onAdjust={adjustDiscover}
               isLanguage={(activeMode.type || 'general') === 'language'}
-              modeName={activeMode.ankiDeck || activeMode.name}
+              modeName={activeMode.ankiDeck || ''}
               modeDescription={activeMode.description}
             />
           </div>
@@ -17413,7 +17412,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           {/* Second pass: a split hero, words on the left and Ebi on the right (stacked on narrow windows). */}
           <div className="sh-hero">
             <div style={{ minWidth: 0 }}>
-            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || activeMode.name}</div>
+            <div className="ui-eyebrow-brand" style={{ marginBottom: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeMode.ankiDeck || ''}</div>
             <div className="ui-page-title" style={{ fontSize: 48, marginBottom: 12 }}>{t('studyTitle')}</div>
             <div style={{ fontSize: 16, color: 'var(--c-ink-dim)', fontWeight: 600, lineHeight: 1.55, marginBottom: 26 }}>{t('studyTagline')}</div>
             {renderDeckGoneNote({ marginBottom: 16 })}
@@ -17516,7 +17515,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   <img src={shrimpUrl(poseFile('singer'))} alt="Ebi" style={{ width: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', height: 'clamp(56px, calc(16vh / var(--app-zoom, 1)), 120px)', objectFit: 'contain', marginBottom: 6 }} />
                   <div className="duo-title" style={{ fontSize: 30, marginBottom: 12 }}>{t('chat_withEbi')}</div>
                   <div className="duo-bubble" style={{ fontSize: 13.5, maxWidth: 480, margin: '0 auto 22px' }}>
-                    {apiKey ? <>{t('chat_introPre')}<strong>{activeMode.ankiDeck || activeMode.name}</strong>{t('chat_introPost')}</> : t('chat_noKeyLine')}
+                    {apiKey ? (activeMode.ankiDeck ? <>{t('chat_introPre')}<strong>{activeMode.ankiDeck}</strong>{t('chat_introPost')}</> : t('chat_introNoDeck')) : t('chat_noKeyLine')}
                   </div>
                   {apiKey ? (
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: 640, margin: '0 auto' }}>
@@ -17831,7 +17830,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           <div className="ui-page" style={{ containerType: 'inline-size', containerName: 'stx' }}>
             <div className="ui-page-head">
               <div>
-                <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
+                <div className="ui-eyebrow-brand">{t('stats_allDecks')}</div>{/* the numbers cover every deck: never a deck, never a record name */}
                 <h2 className="ui-page-title">{t('statsTitle')}</h2>
               </div>
             </div>
@@ -17984,7 +17983,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
                   <img src={shrimpUrl(poseFile('book'))} alt="" aria-hidden="true" style={{ width: 64, height: 64, objectFit: 'contain', flexShrink: 0 }} />
                   <div style={{ minWidth: 0 }}>
-                    <div className="ui-eyebrow-brand">{activeMode.ankiDeck || activeMode.name}</div>
+                    {(studyDeck || activeMode.ankiDeck) && <div className="ui-eyebrow-brand" data-screen-deck="">{studyDeck || activeMode.ankiDeck}</div>}
                     <div className="ui-page-title" style={{ fontSize: 30 }}>{t('studySession')}</div>
                   </div>
                 </div>

@@ -61,6 +61,10 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
   window coming back to the front re-reads (another browser or computer shares no channel). Following only reads, so
   windows never loop. A live study session is never switched: a notice names the waiting deck. The follow notice is a
   `role="status"` toast. Real-app check: same-profile window and another browser both follow (104 of 104).
-- [ ] T8 Help wording, Stats label (#15, #18, #19)
+- [x] T8 Help wording, Stats label (#15, #18, #19). Help's prompt sends the selected deck, never the record's name,
+  and describes the header picker and "How this deck teaches" (inside the prompt budget). Stats says "All decks" (its
+  numbers cover the collection). Found on the way: five screens fell back to the internal record name with no deck
+  (Deck, Chat eyebrow and intro, Discover, live Study): now the deck or nothing; Quick Add no longer names the deck
+  twice.
 - [ ] T9 Mismatch test: every screen's shown deck equals the header's (Playwright, all screens, both widths), the
       scenario tests, screenshot sweep, journey walk, independent judge
