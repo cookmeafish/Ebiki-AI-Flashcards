@@ -1,7 +1,8 @@
 // Owner-fixes item 8: the local model reads every course card's example and flags abstract ones; Claude reads every flag.
-// Run in chunks so the GPU lock is never held long:
-//   while out=$(gpu-turn node dev/careers/local/card-examples.mjs --max 100) && echo "$out" && ! echo "$out" | grep -qE 'read 0 |left 0$'; do :; done
-// ("read 0" stops the loop when the model answers nothing usable, so a down server never loops forever.)
+// Run it on its OWN engine inside one gpu-turn per chunk (127.0.0.1:11435 is the lane worker's per-ticket engine, not a
+// service: calling it hangs). Start the engine with /opt/local-ai/lib/llama_engine.serving(model, ollama) on
+// LOCAL_AI_LLAMA_PORT (e.g. 11436), point LOCAL_URL at <url>/v1/chat/completions, run `--max 200`, and loop while the
+// output reads "read N" with N > 0 and not "left 0" ("read 0" = nothing answered: stop, never loop).
 // Output (resumable, one line per card): dev/local-tasks/card-examples-flags.jsonl
 import fs from 'node:fs'
 import path from 'node:path'
