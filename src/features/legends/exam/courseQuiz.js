@@ -15,18 +15,20 @@ export function objectiveOf(itemId) {
 // How many lessons the learner has finished: nodes with kind 'learn' and status 'done' across all of map.areas.
 // A null (or area-less) map counts 0.
 export function completedLessons(map) {
-  const areas = map?.areas || []
+  const areas = Array.isArray(map?.areas) ? map.areas : []
   let n = 0
-  for (const area of areas)
-    for (const node of area.nodes || [])
-      if (node.kind === 'learn' && node.status === 'done') n += 1
+  for (const area of areas) {
+    const nodes = Array.isArray(area?.nodes) ? area.nodes : []
+    for (const node of nodes)
+      if (node && node.kind === 'learn' && node.status === 'done') n += 1
+  }
   return n
 }
 
 const isCard = (it) => it.kind !== 'brief' && it.kind !== 'acronym'
 
 // Plan the bank quiz of ONE lesson node. area, node and every option are never mutated.
-// Success: { bank: true, obj, items: [{ item, role, slot, spare, want }] } — new cards first, then review cards.
+// Success: { bank: true, obj, items: [{ item, role, slot, spare, want }] }: new cards first, then review cards.
 // Failure: { bank: false, reason, obj, items: [] } with reason 'notLesson' | 'empty' | 'notShipped' | 'stale' |
 // 'noSlot'. A review card that is stale, has no manifest entry or no eligible slot is SKIPPED (the lesson stays
 // bank); a NEW card in that state fails the whole lesson.
@@ -34,11 +36,13 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
   if (!node || node.kind !== 'learn') return { bank: false, reason: 'notLesson', obj: null, items: [] }
 
   // The objective: the node's own section when it has one, else the objective of its first item id.
-  const obj = node.section != null ? node.section : objectiveOf((node.itemIds || [])[0])
+  const itemIds = Array.isArray(node.itemIds) ? node.itemIds : []
+  const obj = node.section != null ? node.section : objectiveOf(itemIds[0])
 
-  // NEW cards: the area items named in node.itemIds, in that order, quizzable kinds only.
-  const byId = new Map((area?.items || []).map((it) => [it.id, it]))
-  const newCards = (node.itemIds || []).map((id) => byId.get(id)).filter((it) => it && isCard(it))
+  // NEW cards: the area items named in node.itemIds, in that order, quizzable kinds only, de-duplicated (a card
+  // id named twice is asked once).
+  const byId = new Map((Array.isArray(area?.items) ? area.items : []).filter((it) => it).map((it) => [it.id, it]))
+  const newCards = [...new Set(itemIds)].map((id) => byId.get(id)).filter((it) => it && isCard(it))
   if (newCards.length === 0) return { bank: false, reason: 'empty', obj, items: [] }
 
   if (!manifest?.objectives?.[obj]) return { bank: false, reason: 'notShipped', obj, items: [] }
@@ -57,7 +61,7 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
     if (staleSet.has(it.id)) return null
     const slots = cards[it.id]?.slots
     if (typeof slots !== 'string') return null
-    const eligible = eligibleSlots(slots, want, { reported: reports[it.id] || [] })
+    const eligible = eligibleSlots(slots, want, { reported: reports?.[it.id] || [] })
     if (eligible.length === 0) return null
     const slot = pickSlot(eligible, orderOf(it.id), rand)
     if (slot === null || slot === undefined) return null
@@ -72,11 +76,12 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
     items.push(entry)
   }
 
-  // REVIEW cards: items of the nodes BEFORE this one that are done 'learn' nodes of the same section, not among
-  // the new cards, no duplicates; shakiest first (seen ? right/seen : -1, ascending; ties keep first-seen order);
+  // REVIEW cards: items of the nodes BEFORE this one that are done 'learn' nodes of the SAME objective (a node's
+  // objective = its section, else objectiveOf its first item id; two missing sections are never equal), not among
+  // the new cards, no duplicates; shakiest first (seen ? right/seen : 0.5, ascending; ties keep first-seen order);
   // the first 4 that are USABLE (a stale/slot-less review card is skipped, the lesson stays bank).
   const newIds = new Set(newCards.map((it) => it.id))
-  const nodes = area?.nodes || []
+  const nodes = Array.isArray(area?.nodes) ? area.nodes : []
   // Position of the node in area.nodes: by reference when the caller passes one of this area's own nodes, else by
   // node id (callers may hand in a node built from a different copy of the map).
   let at = nodes.indexOf(node)
@@ -86,19 +91,18 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
   const candidates = []
   const taken = new Set()
   for (const n of prevNodes) {
-    if (n.kind !== 'learn' || n.status !== 'done' || n.section !== node.section) continue
-    for (const id of n.itemIds || []) {
+    if (!n || n.kind !== 'learn' || n.status !== 'done') continue
+    const nObj = n.section != null ? n.section : objectiveOf((Array.isArray(n.itemIds) ? n.itemIds : [])[0])
+    if (nObj == null || nObj !== obj) continue
+    for (const id of (Array.isArray(n.itemIds) ? n.itemIds : [])) {
       const it = byId.get(id)
       if (!it || !isCard(it) || newIds.has(id) || taken.has(id)) continue
       taken.add(id)
       candidates.push(it)
     }
   }
-  candidates.sort((a, b) => {
-    const sa = a.seen ? (a.right || 0) / a.seen : -1
-    const sb = b.seen ? (b.right || 0) / b.seen : -1
-    return sa - sb
-  })
+  const shaky = (it) => (it.seen ? (it.right || 0) / it.seen : 0.5)
+  candidates.sort((a, b) => shaky(a) - shaky(b))
   let used = 0
   for (const it of candidates) {
     if (used >= 4) break
