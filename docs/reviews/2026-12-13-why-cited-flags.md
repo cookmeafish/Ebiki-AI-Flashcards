@@ -92,3 +92,10 @@ first" hints only; every item is read by Claude.
 **All 152 read** (2026-12-13): 14 STRONG found (11 rewritten, 2 accepted as identification items by oversight,
 1 open), 37 WEAK kept and recorded, the rest clean. Every flag here cited why text the solver never sees; the real
 giveaways were in the stems and options, which the screen did not point at.
+
+## The 511 single flags (score 1), from 2026-12-13
+Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (none overlaps the 152 above).
+
+| Batch | Positions | Read | STRONG | WEAK | Notes |
+|---|---|---|---|---|---|
+| S1 | 0 to 24 (1.3 change management) | 25 | 0 | 5 | The flags are mostly "off-type", but the wrong options are other change-management steps (same kind), so no option drops out by its type. WEAK, kept (the stem's plain facts are the reasoning tested): i1-3-18150c04.2 (three gaps → the process covering all three), i1-3-18150c04.5 (cross-team group that approves → advisory board), i1-3-33e7c006.5 (yes, with a condition), i1-3-d3624c41.4 (7.2.1 tested, 7.2.4 planned), i1-3-d3624c41.5 (January clone, March upgrade). |
