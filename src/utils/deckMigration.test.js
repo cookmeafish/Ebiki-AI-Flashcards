@@ -1,0 +1,69 @@
+// Spec for deckMigration.js (pure). Written as failing tests first (2026-12-13).
+import { test } from 'vitest'
+import assert from 'node:assert/strict'
+import { planDeckMigration, MIGRATION_MARK } from './deckMigration.js'
+
+const R = (id, name, ankiDeck) => ({ id, name, ankiDeck, type: 'language' })
+// Invented shape: 3 records share one deck, others own theirs, one has none.
+const recs = [
+  R(1, 'Generic Words', 'Vocab'),
+  R(9, 'Wrong Link', 'Vocab'),
+  R(13, 'Main Vocab', 'vocab'),
+  R(4, 'Chess', 'Chess'),
+  R(6, 'Drafts', ''),
+]
+const usage = { 1: { chats: 0, map: false, knowledge: 0 }, 9: { chats: 0, map: true, knowledge: 0 }, 13: { chats: 4, map: true, knowledge: 0 }, 4: { chats: 1, map: false, knowledge: 2 } }
+
+test('MIGRATION_MARK is the meta key', () => assert.equal(MIGRATION_MARK, 'deckRecords'))
+
+test('already migrated: nothing to do', () => {
+  const p = planDeckMigration(recs, { meta: { deckRecords: 1 }, usage, ankiDecks: ['Vocab', 'Chess'] })
+  assert.deepEqual(p, { done: true, remove: [], newDecks: [], report: [] })
+})
+
+test('a shared deck keeps the record with the most use; used others get their own new deck; unused ones are removed', () => {
+  const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
+  assert.equal(p.done, false)
+  assert.deepEqual(p.remove, [1])
+  assert.deepEqual(p.newDecks, [{ recordId: 9, deck: 'Wrong Link' }])
+})
+
+test('use = chats + knowledge files + a map; a level alone is not use; ties keep the smallest id', () => {
+  const two = [R(20, 'B', 'D'), R(10, 'A', 'D')]
+  const p = planDeckMigration(two, { meta: {}, usage: {}, ankiDecks: ['D'] })
+  assert.deepEqual(p.remove, [20])
+  assert.deepEqual(p.newDecks, [])
+})
+
+test('a new deck name never clashes with an Anki deck or another new deck (case-insensitive, " 2")', () => {
+  const list = [R(1, 'Keep', 'D'), R(2, 'chess', 'D'), R(3, 'Chess', 'D')]
+  const u = { 1: { chats: 9 }, 2: { chats: 1 }, 3: { chats: 1 } }
+  const p = planDeckMigration(list, { meta: {}, usage: u, ankiDecks: ['D', 'Chess'] })
+  assert.deepEqual(p.newDecks, [{ recordId: 2, deck: 'chess 2' }, { recordId: 3, deck: 'Chess 3' }])
+})
+
+test('records with no deck and records that own their deck are untouched', () => {
+  const p = planDeckMigration([R(4, 'Chess', 'Chess'), R(6, 'Drafts', '')], { meta: {}, usage, ankiDecks: ['Chess'] })
+  assert.deepEqual(p.remove, [])
+  assert.deepEqual(p.newDecks, [])
+})
+
+test('the report has one plain line per decision, naming records and decks', () => {
+  const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
+  assert.equal(p.report.length, 3)
+  assert.ok(p.report.some((l) => l.includes('Main Vocab') && l.includes('Vocab')))
+  assert.ok(p.report.some((l) => l.includes('Generic Words')))
+  assert.ok(p.report.some((l) => l.includes('Wrong Link')))
+  assert.ok(p.report.every((l) => !/[–—]/.test(l)))
+})
+
+test('Anki list unknown (null): refuse to plan (no decisions on a failed read)', () => {
+  const p = planDeckMigration(recs, { meta: {}, usage, ankiDecks: null })
+  assert.deepEqual(p, { done: false, blocked: 'ankiUnknown', remove: [], newDecks: [], report: [] })
+})
+
+test('the input records are not changed', () => {
+  const copy = JSON.parse(JSON.stringify(recs))
+  planDeckMigration(recs, { meta: {}, usage, ankiDecks: ['Vocab', 'Chess'] })
+  assert.deepEqual(recs, copy)
+})
