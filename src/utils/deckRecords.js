@@ -56,8 +56,10 @@ export function deckTypePatch(record, type, { language, general } = {}) {
   // Each part on its own: front + back are one layout (they share placeholders); the field choices follow the layout
   // only while they too are the defaults (they name its placeholders); tag rules and the prompt each on their own.
   const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '')
+  // Layout and field choices move as ONE pair: either edited keeps both (edited fields beside a new layout mismatched).
   const sameLayout = same(record.frontTemplate, from.frontTemplate) && same(record.backTemplate, from.backTemplate)
-  const sameFields = sameLayout && (record.fields == null || same(record.fields, from.fields))
+    && (record.fields == null || same(record.fields, from.fields))
+  const sameFields = sameLayout
   const sameTags = record.tagRules == null || same(record.tagRules, from.tagRules)
   const rules = record.studyRules || from.studyRules || {}
   const samePrompt = same(rules.questionPrompt, from.studyRules?.questionPrompt)

@@ -53,9 +53,13 @@ test('a hand-edited layout or prompt stays when the type switches; the same type
 test('edited tag rules or field choices stay when the layout is still the default', () => {
   const rec = { id: 4, type: 'general', ...GEN, tagRules: 'Include: my-tag', fields: { definition: true, example: true } }
   const p = deckTypePatch(rec, 'language', { language: LANG, general: GEN })
-  assert.equal(p.backTemplate, LANG.backTemplate) // the untouched layout follows
+  assert.equal('backTemplate' in p, false) // edited field choices keep their layout with them
   assert.equal('tagRules' in p, false)
   assert.equal('fields' in p, false)
+  const tagsOnly = deckTypePatch({ ...rec, fields: GEN.fields }, 'language', { language: LANG, general: GEN })
+  assert.equal(tagsOnly.backTemplate, LANG.backTemplate) // untouched layout + fields follow the type
+  assert.deepEqual(tagsOnly.fields, LANG.fields)
+  assert.equal('tagRules' in tagsOnly, false)
 })
 
 test('both ways of making a deck end in selectDeck(..., { fresh: true }), the newDeckRecord path', () => {
