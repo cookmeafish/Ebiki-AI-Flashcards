@@ -31,3 +31,7 @@ test('parseExampleVerdict never throws and gives empty fields on junk or other v
   assert.deepEqual(parseExampleVerdict('???'), { abstract: '', reason: '' })
   assert.deepEqual(parseExampleVerdict('{"abstract":"perhaps"}'), { abstract: '', reason: '' })
 })
+
+test('latestCardFiles sorts by stem, not by the whole file name', () => {
+  assert.deepEqual(latestCardFiles(['a-b.r1.json', 'a.r10.json']), ['a.r10.json', 'a-b.r1.json'])
+})
