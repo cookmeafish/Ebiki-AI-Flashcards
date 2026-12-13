@@ -29,3 +29,14 @@ first" hints only; every item is read by Claude.
 | Batch | Ids (positions) | Read | STRONG | WEAK | Notes |
 |---|---|---|---|---|---|
 | 3 | 51 to 75 | 25 | 2 (candidates) | 4 | STRONG candidates: **i2-2-3508513c.3** (staff keep landing on lookalike sites when they open the payroll portal; the three wrong habits are about USB drives, phone codes and email replies, so "use a saved bookmark" is the only one about opening a site), **i2-3-1e85c350.6** (the stem says an operating system bulletin, a flaw in how the OS draws fonts, and a fix in this month's update, so "OS-based; test and apply the patch" reads straight off it). WEAK, kept: i2-2-5e68d194.9 (an account open all year for winter-only work → disable when unused), i2-2-95ceb31a.8 (nobody noticed for three days → monitoring), i2-3-61f00942.4 (code injected into the browser → what the browser holds), i2-3-e7fa81f3.2 ("legacy" is the plain word for a 25-year-old device; a term item). |
+
+## Rewrites of the batch 3 giveaways (oversight agreed STRONG, 2026-12-13)
+- i2-2-3508513c.3: every option is a habit for reaching the payroll site (search its name, the reminder email's link,
+  check the padlock, a saved bookmark); each wrong one fails against lookalikes. Key "Go to it from a saved bookmark"
+  (the reviewer moved it off "Open", the stem's word). Blind solve: expert B high, no second right. **Residue:** a
+  novice still leans to the bookmark as the safest-sounding habit; the padlock is a real lure for the common belief.
+- i2-3-1e85c350.6: the stem is a vendor bulletin about the font-drawing component that ships with the operating
+  system, "whichever program opens it", system rights; every option pairs a class with a patch-style response.
+  Blind solve: expert A high, no second right. **Residue:** "ships with the operating system" lets a novice match
+  "OS-based"; it is what rules out Application (the reviewer would not cut it, since that reopens Application).
+- Review: P1, P3, P4 PASS on both after the one key fix. Stamped p1 to p4 (not BEST/MOST). Waiting: oversight.
