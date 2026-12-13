@@ -130,3 +130,9 @@ Order: dev/local-tasks/screen-flags-1-3_to_2-3.json, `score === 1`, file order (
   right; a novice leans to PKI with the public key a lingering doubt. Review: P1, P3, P4 PASS (private-key why
   reworded as the reviewer suggested). Stamped p1 to p4. Waiting: oversight.
 | S6 | 125 to 149 (1.4 transport, symmetric/asymmetric, key exchange, TPM/HSM) | 25 | 0 | 4 | No giveaway: the wrong options are real neighbouring crypto terms, so plain reading does not separate them. WEAK, kept (the plain cue is the concept tested): i1-4-bc32a6d5.7 (requests "sent" → in transit), i1-4-ebd23241.3 (emailing the key → distribution), i1-4-17771215.6 (a stolen key is not undone by length), i1-4-2c8a9b3f.6 (the correction mirrors the claim). |
+- Oversight stamped i1-4-a61cad69.3. Rewrite of i1-4-6b4f11cb.7 (L2, so C16 does not apply): "software" removed; the
+  stem says the disks are ordinary drives with no encryption of their own (rules out the controller) and keeps
+  "volume" (rules out the database engine); the switch became "The server's BIOS/UEFI firmware" (why: starts the
+  machine, does not encrypt volume reads and writes); the database why now says what it misses. Blind solve: expert
+  right, high, no second right; a novice is unsure among three. Review: P1, P3, P4 PASS. Stamped p1 to p4. Waiting:
+  oversight.
