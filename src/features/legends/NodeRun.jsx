@@ -543,7 +543,7 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
         </details>
         <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           {!ai.hasKey && <NeedKey ctx={ctx} textKey="lg_quizNeedsKey" style={{ flex: '1 1 220px' }} />}
-          <ChunkyButton onClick={load} color={C.success} disabled={!ai.hasKey}>{t('lg_startQuestions')}</ChunkyButton>
+          <ChunkyButton onClick={load} color={C.success} disabled={!ai.hasKey} data-toast-avoid="">{t('lg_startQuestions')}</ChunkyButton>
         </div>
       </div>
     )

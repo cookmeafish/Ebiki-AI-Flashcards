@@ -132,7 +132,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
   const regionN = node.stage === 'region' ? (area.regions || []).find((r) => r.id === node.region)?.n || null : null
   const bossName = node.stage === 'region' ? regionBossName(t, area, node) : node.stage === 'final' ? '' : area.bossName || ''
   const actions = (
-    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+    <div data-toast-avoid="" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
       {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
       {/* The next step straight from here (every lesson meant a trip back through a long map to find it). */}
       {passed && next && <ChunkyButton onClick={next.run} color={C.success} data-next-step="" aria-label={next.text}><span aria-hidden="true">▶</span> {next.text}</ChunkyButton>}

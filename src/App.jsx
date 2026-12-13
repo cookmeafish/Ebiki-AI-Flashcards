@@ -659,7 +659,9 @@ export default function App() {
     if (!anyToast || isOverlay) { setToastBottom(TOAST_BASE); return }
     const measure = () => {
       const rects = Array.from(document.querySelectorAll('[data-composer]'), (el) => el.getBoundingClientRect())
-      setToastBottom(toastClearance(rects, window.innerHeight, parseFloat(document.body.style.zoom) || 1))
+      // `data-toast-avoid`: a screen's main button; kept clear only while it sits low on the screen.
+      const avoid = Array.from(document.querySelectorAll('[data-toast-avoid]'), (el) => el.getBoundingClientRect())
+      setToastBottom(toastClearance(rects, window.innerHeight, parseFloat(document.body.style.zoom) || 1, { avoid }))
     }
     measure()
     const iv = setInterval(measure, 600) // a tab switch or a growing textarea moves the composer
