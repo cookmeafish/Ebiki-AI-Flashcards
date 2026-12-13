@@ -81,6 +81,7 @@ import PbqQuestion from './components/PbqQuestion'
 import { QUESTION_REUSE_DEFAULT, reuseSettings, replaceQuestion, storableQuestion, clearBank, createQuestionReuse, mergeGlosses, updateBank } from './utils/questionBank'
 import { compilePbq, itemKey as pbqItemKey, reshufflePbq, pbqRatingScore, checkCitations, studentView, parseSolverAnswer, gradePbq, compareToKey, PBQ_GEN_SYSTEM, PBQ_SOLVER_SYSTEM, PBQ_JUDGE_SYSTEM, buildGeneratorPrompt as buildPbqGeneratorPrompt, buildSolverPrompt as buildPbqSolverPrompt, buildJudgePrompt as buildPbqJudgePrompt } from './pbq/engine'
 import { apiFetch, platform } from './platform'
+import { planFollow } from './utils/deckFollow'
 import { pressable } from './utils/pressable'
 import { boundChatHistory, cleanChatReply, chatTitleText, CHAT_STYLE_RULE, chatReplyProblems } from './utils/chatReply'
 import { VOICE_TURN_RULE, VOICE_TURN_REMINDER, spokenReplyProblems, trimSpoken, wantsMore, usesVoseo } from './utils/voiceStyle'
@@ -5119,6 +5120,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
   // mode, and saving that wrote the default over the real "Language Learning" mode (id 1). Same
   // "never write back what you failed to read" rule as configHealthyRef / keysHealthyRef.
   const modesLoadedRef = useRef(false)
+  const deckChanRef = useRef(null) // BroadcastChannel 'ebiki-deck' (see followOtherWindow)
   // First run: the modes folder was read EMPTY, so the list on screen is only the in-memory placeholder. The first
   // real mode replaces it (it was saved next to the user's mode as an unrequested "Language Learning").
   const modesReadEmptyRef = useRef(false)
@@ -5142,6 +5144,8 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       if (res && !res.ok) setAiErrorNotice(tLiveRef.current('mode_saveFailed'))
       // A later save that went through clears an earlier "could not save" toast (it lingered over Ebi Studio's buttons).
       if (res && res.ok) setAiErrorNotice((n) => (n === tLiveRef.current('mode_saveFailed') ? null : n))
+      // The other windows and tabs follow (one deck everywhere, 2026-12-13): they re-read the saved records.
+      if (res && res.ok) { try { deckChanRef.current?.postMessage({ kind: 'modes' }) } catch { /* the window may be closing */ } }
       // A rename whose folder could not be moved (a file inside open in another program) was NOT saved:
       // the server left the mode as it was. Put the old name back here too, so the screen matches.
       for (const f of (Array.isArray(d?.renameFailed) ? d.renameFailed : [])) {
@@ -13359,6 +13363,65 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     return true
   }
   switchActiveModeRef.current = switchActiveMode
+
+  // ── One deck everywhere, across windows (2026-12-13) ──
+  // Another window or tab saved the deck records or picked another deck (announced on 'ebiki-deck'), or this window
+  // comes back to the front (another computer on a shared folder, or a browser tab beside the app window, which share
+  // no channel): re-read the saved records and follow them. Following only READS (planFollow), so windows never
+  // answer each other in a loop. A live study session is never switched under the learner: a notice says which deck
+  // is waiting, and the next return to the front follows once the session is over.
+  const followSeqRef = useRef(0)
+  const followHeldRef = useRef(null)
+  const liveSessionRef = useRef(false); liveSessionRef.current = !!(studyActive && (studyPhase !== 'pick' || studyLoading))
+  const followOtherWindow = async () => {
+    if (isOverlay || !modesLoadedRef.current || dataSwitchingRef.current) return
+    const seq = ++followSeqRef.current
+    const pending = modesSaveRef.current
+    await pending // this window's own saves land first
+    const d = await apiFetch('/api/modes').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    // A newer follow, a save started meanwhile (its answer re-announces) or a data switch: this read is stale.
+    if (seq !== followSeqRef.current || modesSaveRef.current !== pending || dataSwitchingRef.current || !d) return
+    const plan = planFollow({ modes: modesRef.current, activeId: activeModeIdRef.current }, { modes: d.modes, activeId: d.activeModeId }, { liveSession: liveSessionRef.current })
+    if (plan.list) { modesRef.current = plan.list; setModes(plan.list) }
+    const deckOf = (id) => modesRef.current.find((m) => m.id === id)?.ankiDeck || ''
+    if (plan.switchTo != null) {
+      followHeldRef.current = null
+      activeModeIdRef.current = plan.switchTo
+      setActiveModeId(plan.switchTo)
+      const deck = deckOf(plan.switchTo)
+      const decksNow = ankiDecksRef.current
+      setStudyDeck(deck && (!decksNow.length || decksNow.includes(deck)) ? deck : '')
+      setSuccessNotice(deck ? tLiveRef.current('deck_followedOther', { deck }) : null)
+    } else if (plan.held != null && followHeldRef.current !== plan.held) {
+      followHeldRef.current = plan.held
+      raiseNotice(tLiveRef.current('deck_heldOther', { deck: deckOf(plan.held) || '?' }))
+    }
+  }
+  const followOtherWindowRef = useRef(null); followOtherWindowRef.current = followOtherWindow
+  useEffect(() => {
+    if (isOverlay) return undefined
+    let chan = null
+    if (typeof BroadcastChannel !== 'undefined') {
+      try { chan = new BroadcastChannel('ebiki-deck'); chan.onmessage = () => { followOtherWindowRef.current?.() } } catch { chan = null }
+    }
+    deckChanRef.current = chan
+    let last = 0
+    const onFront = () => {
+      if (platform.isHidden()) return
+      const now = Date.now()
+      if (now - last < 1500) return // focus and visibility fire together
+      last = now
+      followOtherWindowRef.current?.()
+    }
+    window.addEventListener('focus', onFront)
+    document.addEventListener('visibilitychange', onFront)
+    return () => {
+      window.removeEventListener('focus', onFront)
+      document.removeEventListener('visibilitychange', onFront)
+      if (deckChanRef.current === chan) deckChanRef.current = null
+      try { chan?.close() } catch { /* already closed */ }
+    }
+  }, [])
 
   // The header's deck list: Anki's decks with their record, then records whose deck Anki no longer has ("not found",
   // kept, never replaced), then records linked to no deck. A deck list not read yet (or Anki closed) is UNKNOWN, never

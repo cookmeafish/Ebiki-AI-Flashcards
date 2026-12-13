@@ -547,6 +547,8 @@ export default {
   d_verifyWeb: 'ウェブ検索で事実を確認（低速・ミス防止）',
   d_verifyWebShort: 'ウェブ検索で事実を確認',
   d_startDiscovering: '発見を開始',
+  deck_followedOther: '{deck} に切り替えました（ほかのウィンドウで選択）。',
+  deck_heldOther: 'ほかのウィンドウで {deck} が選ばれました。学習が終わるまで、このウィンドウは今のデッキのままです。',
   deck_chooseFirst:'まず、新しいカードを入れるデッキを選んでください。',
   d_analyzingLevel: 'レベルを分析中…',
   d_adjust: '← 調整',

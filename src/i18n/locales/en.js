@@ -597,6 +597,8 @@ export default {
   d_verifyWeb: 'Verify facts with web search (slower, avoids mistakes)',
   d_verifyWebShort: 'Verify facts with web search',
   d_startDiscovering: 'Start discovering',
+  deck_followedOther: 'Now on {deck} (picked in another window).',
+  deck_heldOther: 'Another window picked {deck}. This window stays on its deck until you finish studying.',
   deck_chooseFirst: 'Choose the deck new cards should go to first.',
   d_analyzingLevel: 'Analyzing level…',
   d_adjust: '← Adjust',

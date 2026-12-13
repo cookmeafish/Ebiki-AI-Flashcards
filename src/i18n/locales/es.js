@@ -547,6 +547,8 @@ export default {
   d_verifyWeb: 'Verificar datos con búsqueda web (más lento, evita errores)',
   d_verifyWebShort: 'Verificar datos con búsqueda web',
   d_startDiscovering: 'Empezar a descubrir',
+  deck_followedOther: 'Ahora en {deck} (elegido en otra ventana).',
+  deck_heldOther: 'Otra ventana eligió {deck}. Esta ventana sigue en su mazo hasta que termines de estudiar.',
   deck_chooseFirst:'Primero elige el mazo al que irán las tarjetas nuevas.',
   d_analyzingLevel: 'Analizando nivel…',
   d_adjust: '← Ajustar',

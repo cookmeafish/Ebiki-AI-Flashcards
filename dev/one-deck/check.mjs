@@ -52,9 +52,10 @@ async function startServer({ data, env }) {
   return p
 }
 
-async function openPage(browser, viewport) {
-  const ctx = await browser.newContext({ viewport })
-  await ctx.addInitScript(() => { try { window.speechSynthesis.speak = () => {} } catch {} })
+// `shared`: open the page in that context (two windows of one app share its storage and its BroadcastChannel).
+async function openPage(browser, viewport, shared = null) {
+  const ctx = shared || await browser.newContext({ viewport })
+  if (!shared) await ctx.addInitScript(() => { try { window.speechSynthesis.speak = () => {} } catch {} })
   const page = await ctx.newPage(); const errors = []
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
   await page.route(/api\.(anthropic|openai)\.com|generativelanguage|api\.x\.ai/, (r) => r.abort())
@@ -131,12 +132,20 @@ try {
     check((await headerDeck(page))?.includes('Star Charts'), `${vp}: header switched to Star Charts`)
     await screenCheck(page, `${vp}-switched`, 'Star Charts')
 
-    if (vp === 'desktop') { // a second window on the same folder follows the switch
-      const two = await openPage(browser, viewport)
+    if (vp === 'desktop') { // a second window of the same app follows the switch (same context: one profile)
+      const two = await openPage(browser, viewport, ctx)
       check((await headerDeck(two.page))?.includes('Star Charts'), 'second window opens on the switched deck')
       await pickHeaderDeck(page, 'Tide Pools')
       check(await waitFor(async () => (await headerDeck(two.page))?.includes('Tide Pools'), 5000), 'second window follows a switch in the first')
-      await two.ctx.close()
+      await two.page.close()
+      // Another browser (a tab beside the app window) shares no channel: it follows when it comes back to the front.
+      const other = await openPage(browser, viewport)
+      check((await headerDeck(other.page))?.includes('Tide Pools'), 'another browser opens on the selected deck')
+      await pickHeaderDeck(page, 'Star Charts')
+      await other.page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      check(await waitFor(async () => (await headerDeck(other.page))?.includes('Star Charts'), 5000), 'another browser follows when it comes back to the front')
+      await other.ctx.close()
+      await pickHeaderDeck(page, 'Tide Pools')
     }
 
     await pickHeaderDeck(page, 'Driftwise Record') // a record with no deck: "Choose a deck" opens the header picker

@@ -547,6 +547,8 @@ export default {
   d_verifyWeb: '通过网络搜索核实事实（较慢，可避免错误）',
   d_verifyWebShort: '通过网络搜索核实事实',
   d_startDiscovering: '开始发现',
+  deck_followedOther: '已切换到 {deck}（在另一个窗口中选择）。',
+  deck_heldOther: '另一个窗口选择了 {deck}。在你学完之前，此窗口保持当前卡组。',
   deck_chooseFirst:'请先选择新卡片要放入的卡组。',
   d_analyzingLevel: '正在分析水平…',
   d_adjust: '← 调整',
