@@ -43,4 +43,12 @@ New problems it found, and what happened:
 - [ ] The AI error toast can cover the streak popup's text, and on desktop the score lines; it closes itself after 12 s.
   Open: stacking toasts under modals is an app-wide choice.
 - [ ] Phone map: the final raid row cuts its name to "T..."; a stray "·" before "Show on Domain". Not from these fixes.
-Not checked by anyone: real quiz and fight screens with a working AI, screen reader output.
+Not checked by anyone: real quiz and fight screens with a working AI.
+
+## Screen-reader pass (accessibility tree via `walk.mjs` op `aria`), 2026-12-13
+- [x] Lesson cards: Learn it and Memory hook were INSIDE the card's toggle (read as one long button): now siblings,
+  same look, each named with its card ("Learn it: <term>").
+- [x] The no-key note was announced as an alert on every lesson: an alert only when it answers a click (`alert`).
+- [x] Arrows in the new toggles were read out: hidden from screen readers.
+- [x] Region headers read a stray "0" (their progress bar's value): the bar is hidden there, the status says it.
+- [ ] Not fixed: real screen reader software (NVDA, VoiceOver) not run; only the accessibility tree was read.

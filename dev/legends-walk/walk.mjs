@@ -70,7 +70,8 @@ for (const s of steps) {
     else if (op === 'scroll') { await page.mouse.move(phone ? 195 : 800, phone ? 500 : 500); await page.mouse.wheel(0, a) }
     else if (op === 'wait') await page.waitForTimeout(a)
     else if (op === 'nav') await page.evaluate((t) => [...document.querySelectorAll('nav button, nav a, button, a')].find((e) => (e.getAttribute('aria-label') || e.textContent || '').trim() === t)?.click(), a)
-    else if (op === 'eval') console.log('--- EVAL ---\n' + JSON.stringify(await page.evaluate(a)))
+    else if (op === 'aria') console.log('--- ARIA ---\n' + (await page.locator(a || 'main').first().ariaSnapshot()).slice(0, b || 6000))
+    else if (op === 'eval')console.log('--- EVAL ---\n' + JSON.stringify(await page.evaluate(a)))
     else if (op === 'text') console.log('--- TEXT ---\n' + (await page.evaluate(() => document.body.innerText)).slice(0, 2500))
     if (op !== 'shot' && op !== 'text') await page.waitForTimeout(op === 'wait' ? 0 : 900)
   } catch (e) { console.log(`STEP FAILED ${JSON.stringify(s)}: ${String(e.message).split('\n')[0]}`) }

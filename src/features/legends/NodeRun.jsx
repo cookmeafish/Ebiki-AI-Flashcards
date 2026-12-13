@@ -113,17 +113,18 @@ export function ItemCard({ it, t, ctx, modeId, areaId, startOpen = false, relate
           {it.kind === 'rule' && <div style={{ fontSize: 11, fontWeight: 800, color: C.purple, textTransform: 'uppercase', letterSpacing: '.05em' }}>📐 {t('lg_itemRule')}</div>}
           {it.kind === 'skill' && <div style={{ fontSize: 11, fontWeight: 800, color: C.info, textTransform: 'uppercase', letterSpacing: '.05em' }}>🛠 {t('lg_itemSkill')}</div>}
           <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 18.5, color: C.ink, lineHeight: 1.25 }}>{it.front}</div>
-          {/* Collapsed (the owner's rule), the card still offers Learn it and Memory hook right here: hidden inside the
-              card, a returning learner could not find them. Inner controls stop the click from toggling the card. */}
-          {!open && ctx && (
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-              <button type="button" onClick={() => setLearnOpen(true)} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.brandText, border: `1.5px solid color-mix(in srgb, ${C.brand} 45%, transparent)` }}>📖 {t('lg_learnIt')}</button>
-              {ctx.learn?.makeHook && <button type="button" onClick={() => { setOpen(true); makeHook() }} disabled={hookBusy || !ctx.ai?.hasKey} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.purple, border: `1.5px solid color-mix(in srgb, ${C.purple} 45%, transparent)`, opacity: hookBusy || !ctx.ai?.hasKey ? 0.5 : 1, cursor: hookBusy || !ctx.ai?.hasKey ? 'default' : 'pointer' }}>🧠 {hookBusy ? t('lg_hookMaking') : hooks.length ? t('lg_hookAnother') : t('lg_hookMake')}</button>}
-            </div>
-          )}
           {open && category && <span style={{ display: 'inline-block', marginTop: 4, fontSize: 11.5, fontWeight: 700, color: C.inkDim, padding: '2px 8px', borderRadius: RADIUS.pill, border: `1px solid ${C.border}` }}>🏷️ {category.text}</span>}
         </div>
       </div>
+      {/* Collapsed (the owner's rule), the card still offers Learn it and Memory hook right here: hidden inside the
+          card, a returning learner could not find them. A SIBLING of the toggle, never inside it (buttons nested in
+          the toggle were read as one long button by a screen reader); indented under the title. */}
+      {!open && ctx && (
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: -4, paddingLeft: 23 }}>
+              <button type="button" onClick={() => setLearnOpen(true)} aria-label={`${t('lg_learnIt')}: ${it.front}`} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.brandText, border: `1.5px solid color-mix(in srgb, ${C.brand} 45%, transparent)` }}>📖 {t('lg_learnIt')}</button>
+              {ctx.learn?.makeHook && <button type="button" onClick={() => { setOpen(true); makeHook() }} aria-label={`${hookBusy ? t('lg_hookMaking') : hooks.length ? t('lg_hookAnother') : t('lg_hookMake')}: ${it.front}`} disabled={hookBusy || !ctx.ai?.hasKey} style={{ ...small, fontSize: 12, padding: '4px 10px', color: C.purple, border: `1.5px solid color-mix(in srgb, ${C.purple} 45%, transparent)`, opacity: hookBusy || !ctx.ai?.hasKey ? 0.5 : 1, cursor: hookBusy || !ctx.ai?.hasKey ? 'default' : 'pointer' }}>🧠 {hookBusy ? t('lg_hookMaking') : hooks.length ? t('lg_hookAnother') : t('lg_hookMake')}</button>}
+            </div>
+      )}
       {open && body.map((sec, i) => (
         sec.role === 'example' ? (
           <div key={i} style={{ fontSize: 14, lineHeight: 1.5, color: C.ink, padding: '8px 12px', borderRadius: RADIUS.sm, background: `color-mix(in srgb, ${C.info} 9%, ${C.surface})`, borderLeft: `3px solid ${C.info}` }}>
@@ -192,7 +193,7 @@ export function ItemAddList({ ctx, modeId, areaId, itemIds, folded = false }) {
       <div style={{ display: 'grid', gap: 10 }}>
         <div style={{ justifySelf: 'start' }}><AddToDeck ctx={ctx} modeId={modeId} areaId={areaId} itemIds={itemIds} /></div>
         <button type="button" data-cards-fold="" aria-expanded={open} onClick={() => setOpen((v) => !v)} style={{ justifySelf: 'start', border: 'none', background: 'transparent', color: C.info, fontFamily: FONT.body, fontWeight: 800, fontSize: 13.5, cursor: 'pointer', padding: '4px 0', minHeight: 36 }}>
-          {open ? `▾ ${ctx.t('lg_hideCards')}` : `▸ ${ctx.t('lg_pickEachCard', { n: items.length })}`}
+<span aria-hidden="true">{open ? '▾' : '▸'}</span> {open ? ctx.t('lg_hideCards') : ctx.t('lg_pickEachCard', { n: items.length })}
         </button>
         {open && (
           <div style={{ display: 'grid', gap: 6 }}>

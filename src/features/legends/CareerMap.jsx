@@ -433,7 +433,8 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
             </span>
             {!narrow && <span style={{ fontSize: 12.5, color: C.inkDim, lineHeight: 1.35 }}>{t('lg_regionSummary', { ids: region.sections.map((s) => s.id).join(', '), k: items, l: region.lessons })}</span>}
             <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ flex: 1, minWidth: 60 }}><ProgressBar value={region.done ? 1 : frac} max={1} color={region.done ? C.warning : colors.deep} height={7} /></span>
+              {/* Hidden from screen readers: its value ("0") was read into the header's name; the status beside it says it. */}
+              <span aria-hidden="true" style={{ flex: 1, minWidth: 60 }}><ProgressBar value={region.done ? 1 : frac} max={1} color={region.done ? C.warning : colors.deep} height={7} /></span>
               <span style={{ fontSize: 12, fontWeight: 800, color: region.done ? C.warning : C.inkDim, whiteSpace: 'nowrap' }}>{status}</span>
             </span>
           </>)}
@@ -472,7 +473,7 @@ function RegionCard({ t, area, region, regions, open, onToggle, onOpen, colors, 
                     and the list could not fold again); no lock icon (the button itself is never locked). */}
                 {lockedTail >= 2 && (
                   <button type="button" data-locked-fold="" aria-expanded={!foldLocked} onClick={() => setShowLocked((v) => ({ ...v, [s.id]: !v[s.id] }))} style={{ alignSelf: 'flex-start', minHeight: 36, padding: '4px 12px', borderRadius: RADIUS.pill, border: `2px solid ${C.border}`, background: 'transparent', color: C.inkDim, fontFamily: FONT.body, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
-                    {foldLocked ? `${t('lg_lockedFold', { n: lockedTail })} ▸` : `${t('lg_lockedFoldLess')} ▴`}
+                    {foldLocked ? t('lg_lockedFold', { n: lockedTail }) : t('lg_lockedFoldLess')} <span aria-hidden="true">{foldLocked ? '▸' : '▴'}</span>
                   </button>
                 )}
               </div>
