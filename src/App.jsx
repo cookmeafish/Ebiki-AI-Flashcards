@@ -8569,10 +8569,10 @@ Return ONLY a JSON array (no markdown):
                 )}
                 {studyWordLookup.card.tags?.length > 0 && renderUsageTagChips(studyWordLookup.card.tags)}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
-                  <button onClick={studyWordSyncCard} disabled={studyWordLookup.cardSyncing || !ankiConnected}
+                  <button onClick={studyWordSyncCard} disabled={studyWordLookup.cardSyncing || !ankiConnected || !studyWordCardDeck()}
                     title={ankiConnected ? t('lookup_addTo', { deck: studyWordCardDeck() }) : t('lookup_ankiOff')}
-                    style={{ ...S.ghostBtn, fontSize: 11, padding: '4px 12px', fontWeight: 700, color: 'var(--c-success)', borderColor: 'rgba(24,169,87,.45)', opacity: (studyWordLookup.cardSyncing || !ankiConnected) ? 0.5 : 1, cursor: (studyWordLookup.cardSyncing || !ankiConnected) ? 'default' : 'pointer' }}>
-                    {studyWordLookup.cardSyncing ? t('lookup_adding') : `✓ ${t('lookup_addTo', { deck: studyWordCardDeck() })}`}
+                    style={{ ...S.ghostBtn, fontSize: 11, padding: '4px 12px', fontWeight: 700, color: 'var(--c-success)', borderColor: 'rgba(24,169,87,.45)', opacity: (studyWordLookup.cardSyncing || !ankiConnected || !studyWordCardDeck()) ? 0.5 : 1, cursor: (studyWordLookup.cardSyncing || !ankiConnected || !studyWordCardDeck()) ? 'default' : 'pointer' }}>
+                    {studyWordLookup.cardSyncing ? t('lookup_adding') : studyWordCardDeck() ? `✓ ${t('lookup_addTo', { deck: studyWordCardDeck() })}` : t('deck_chooseFirst')}
                   </button>
                 </div>
               </div>
@@ -11588,9 +11588,9 @@ Reply in ${explainLang} as JSON ONLY (no markdown, no extra text, never an em da
     }
   }
 
-  // Target deck for a card made from a tapped study word: prefer the mode's deck, then the deck
-  // being studied, then any connected deck. Never hardcoded to a language/topic.
-  const studyWordCardDeck = () => activeMode.ankiDeck || studyDeck || ankiDeck || ankiDecks[0] || 'Default'
+  // Target deck for a card made from a tapped study word: the deck being studied while a session runs (its own deck),
+  // else the selected deck. Never another deck (one deck everywhere, 2026-12-13): none = the add asks for a deck.
+  const studyWordCardDeck = () => (studyActive && studyPhase !== 'pick' && studyDeck) || activeMode.ankiDeck || ''
 
   // Make an Anki card from the tapped word. Uses the shared, language/topic-agnostic
   // generateCards engine (it branches on activeMode.type + learnLangName), so it works for
@@ -11602,6 +11602,7 @@ Reply in ${explainLang} as JSON ONLY (no markdown, no extra text, never an em da
   const studyWordFindExisting = async (word) => {
     if (!ankiConnected) return null
     const deck = studyWordCardDeck()
+    if (!deck) return null
     const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
     // Kept whole: compileQuery escapes Anki's search operators (deleting them searched "dog_house" as "doghouse").
     const safe = String(word ?? '').trim()
@@ -11706,6 +11707,7 @@ Reply in ${explainLang} as JSON ONLY (no markdown, no extra text, never an em da
     studyWordAddingRef.current = wl.card
     if (!ankiConnected) { studyWordAddingRef.current = null; setStudyWordLookup((prev) => prev ? { ...prev, cardError: t('lookup_ankiOff') } : prev); return }
     const deck = studyWordCardDeck()
+    if (!deck) { studyWordAddingRef.current = null; setStudyWordLookup((prev) => prev ? { ...prev, cardError: t('deck_chooseFirst') } : prev); return }
     setStudyWordLookup((prev) => prev ? { ...prev, cardSyncing: true, cardError: null } : prev)
     try {
       if (!(await srs.getDecks().catch(() => [])).includes(deck)) await srs.createDeck(deck)
@@ -14599,7 +14601,7 @@ Focus on their weak areas. If you discover new struggles or notice improvement, 
     const tag = chatTabSessions.find((s) => s.id === chatTabSessionId)?.mode
     return tag && tag !== activeMode.name ? modes.find((m) => m.name === tag) || null : null
   }
-  const chatCardDeck = () => chatTabAttachedDeck?.name || (chatOwnMode() ? chatOwnMode().ankiDeck : ankiDeck) || ankiDecks[0] || 'Default'
+  const chatCardDeck = () => chatTabAttachedDeck?.name || (chatOwnMode() ? chatOwnMode().ankiDeck : ankiDeck) || '' // never "the first deck"
 
   // Cards being added right now. A double-click used to add the card twice (chat cards allow
   // duplicates, so Anki does not catch it).
@@ -14608,6 +14610,7 @@ Focus on their weak areas. If you discover new struggles or notice improvement, 
     if (!ankiConnected || card.synced || chatCardsAddingRef.current.has(card)) return
     chatCardsAddingRef.current.add(card)
     const deck = chatCardDeck()
+    if (!deck) { chatCardsAddingRef.current.delete(card); setAiErrorNotice(t('deck_chooseFirst')); return }
     try {
       if (!(await srs.getDecks().catch(() => [])).includes(deck)) await srs.createDeck(deck)
       // Bold the "Label:" prefixes so the formatted back renders cleanly in Anki.
@@ -15110,11 +15113,12 @@ Output ONLY raw JSON. No markdown, no backticks.`
   }
 
   const pictureAddingRef = useRef(false) // double-click guard (a state flag let both clicks add the note)
-  // A mode deck Anki no longer has (renamed/deleted) showed the first deck in the picker while the card went to
-  // (and re-created) the missing one: the listed deck wins, like the other pickers.
-  const pictureDeck = () => (ankiDecks.length && ankiDeck && !ankiDecks.includes(ankiDeck) ? ankiDecks[0] : ankiDeck) || ankiDecks[0] || 'Default'
+  // The selected deck only (one deck everywhere, 2026-12-13): one Anki does not list (renamed or deleted) or none at
+  // all = no target, and the add asks for a deck (it used to go to the first deck, or re-create the missing one).
+  const pictureDeck = () => (ankiDeck && (!ankiDecks.length || ankiDecks.includes(ankiDeck)) ? ankiDeck : '')
   const syncToAnki = async (idx) => {
     if (!ankiCard || ankiSyncing || pictureAddingRef.current) return
+    if (!pictureDeck()) { setAnkiError(t('deck_chooseFirst')); return }
     pictureAddingRef.current = true
     const scanGen = scanGenRef.current // word indices are reused by the next picture (see scanGenRef)
     const pinGen = pinGenRef.current // an error from this add belongs under THIS word's card only
@@ -15122,9 +15126,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
     // without pressing Save first was silently dropped. It is committed here, as Save would.
     const card = ankiEditing ? { ...ankiCard, front: ankiEditFront, back: ankiEditBack } : ankiCard
     if (ankiEditing) { setAnkiCard(card); setAnkiEditing(false) }
-    // The deck the picker SHOWS (a mode with no deck shows the first one): adding to '' went nowhere, or
-    // to a stray deck, never the one on screen. Not saved to the mode (see "Never auto-persist a deck").
-    const ankiDeck = pictureDeck()
+    const ankiDeck = pictureDeck() // the deck on screen (checked above)
     console.log('[Anki] syncing card to deck:', ankiDeck)
     setAnkiSyncing(true)
     setAnkiError(null)
@@ -15793,8 +15795,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
       // label = what the user reads (the deck); name = the internal key prompts and stores use.
       modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || activeMode.name, type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
-      deck: ankiDeck || ankiDecks[0] || '',
-      modeDeck: ankiDeck, // the deck SAVED on the mode ('' = none chosen; `deck` above falls back to the first deck)
+      deck: ankiDeck || '', // the selected deck; '' = none chosen (never "the first deck", 2026-12-13)
+      modeDeck: ankiDeck, // the same deck (kept: features read either name)
       learnLang: activeMode.type === 'language' ? learnLangName() : userLangName(),
       learnLangIso: langInfo(activeMode.type === 'language' ? learnLangName() : userLangName())?.iso1 || '',
       userLang: userLangName(),
@@ -15863,7 +15865,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
       context: ({ fresh = false } = {}) => {
         const modeId = activeModeId
         // The same non-persistent fallback Study and Discover use: a mode with no saved deck is studied from the first deck.
-        const deck = ankiDeck || ankiDecksRef.current?.[0] || ''
+        const deck = ankiDeck || '' // the selected deck only: another deck's cards are never this learner's context
         const modeName = activeMode.name
         const isLanguage = activeMode.type === 'language'
         const noteText = (c) => {
@@ -17518,7 +17520,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           </button>
                           <span style={{ fontSize: 11, color: 'var(--c-ink-dim)' }}>
                             {ankiConnected
-                              ? <>{t('card_toDeck')} <b style={{ color: 'var(--c-teal)' }}>{chatCardDeck()}</b></>
+                              ? (chatCardDeck() ? <>{t('card_toDeck')} <b style={{ color: 'var(--c-teal)' }}>{chatCardDeck()}</b></> : t('deck_chooseFirst'))
                               : t('card_ankiOff')}
                           </span>
                         </div>
@@ -19390,17 +19392,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   </div>
                   <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span>{t('pic_deckLabel')}</span>
-                    {ankiDecks.length > 0 ? (
-                      <select
-                        value={pictureDeck()}
-                        onChange={(e) => selectDeck(e.target.value)}
-                        style={{ background: 'linear-gradient(180deg, var(--c-surface), var(--c-surface-sunken))', color: 'var(--c-brand)', border: '1px solid rgba(223,37,64,.3)', borderRadius: 4, padding: '2px 4px', fontSize: 10, fontFamily: 'inherit' }}
-                      >
-                        {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
-                      </select>
-                    ) : (
-                      <strong style={{ color: 'var(--c-brand)' }}>{ankiDeck}</strong>
-                    )}
+                    {/* The selected deck, read only (2026-12-13: the header picker is the one place to change it). */}
+                    {pictureDeck()
+                      ? <strong data-screen-deck="" style={{ color: 'var(--c-brand-text)', overflowWrap: 'anywhere' }}>{pictureDeck()}</strong>
+                      : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ fontSize: 10, padding: '2px 8px' }} />}
                     {ankiConnected === false && <span style={{ color: 'var(--c-warning)' }}>{t('pic_offline')}</span>}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -20284,13 +20279,9 @@ ${PALETTE_CSS}
               return t('hr_deckEditAnkiOff', { instr })
             }
             if (instr) {
-              // Named in the receipt: the Deck tab keeps the deck last browsed, which need not be the mode's deck.
-              // The deck openDeckBrowser will really open when the browser isn't open yet: a saved deck that no
-              // longer exists is replaced there, the pending edit was then dropped as "another deck", and the
-              // receipt had already named the old one.
+              // Named in the receipt: the deck the Deck tab really shows (the selected deck, when Anki lists it).
               const editDeck = deckBrowserActive ? deckBrowserDeck
-                : (deckBrowserDeck && (!ankiDecks.length || ankiDecks.includes(deckBrowserDeck))) ? deckBrowserDeck
-                : ((ankiDeck && (!ankiDecks.length || ankiDecks.includes(ankiDeck))) ? ankiDeck : (ankiDecks[0] || '')) // openDeckBrowser's own fallback
+                : ((ankiDeck && (!ankiDecks.length || ankiDecks.includes(ankiDeck))) ? ankiDeck : '') // the Deck tab shows only the selected deck
               const onDeck = editDeck ? ' ' + t('hr_deckEditOnDeck', { deck: editDeck }) : ''
               pendingDeckEditRef.current = { instr, deck: editDeck, at: Date.now(), req: deckNotesReqRef.current }
               setPendingDeckEditTick((n) => n + 1)

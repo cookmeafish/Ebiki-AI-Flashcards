@@ -158,7 +158,7 @@ export default function DiscoverPanel(props) {
           {/* No deck: nothing found here could be saved, so Discover asks for a deck first. */}
           {!deck ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 13, color: C.dim }}>{t('d_needDeck')}</span>
+              <span style={{ fontSize: 13, color: C.dim }}>{t('deck_chooseFirst')}</span>
               <ChooseDeckButton label={t('deck_chooseTarget')} />
             </div>
           ) : (

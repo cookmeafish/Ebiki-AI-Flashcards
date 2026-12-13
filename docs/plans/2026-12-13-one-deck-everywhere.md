@@ -45,7 +45,10 @@ Not in this round (said plainly): following a deck RENAMED inside Anki by deck i
   (`deck_switchDiscard`, as the old select did).
 - [x] T3 Study start screen: no picker, no `decks[0]` (#7, #8). Read-only deck, "(not found)" or "Choose a deck";
   every start-screen fallback to the first deck removed (a live session still keeps its own deck).
-- [ ] T4 `subject.deck`, learner context, Picture: selected deck only; no-deck states (#9, #10, #14)
+- [x] T4 `subject.deck`, learner context, Picture: selected deck only; no-deck states (#9, #10, #14). Also the
+  tapped-word card, Chat cards and Help's deck-edit receipt lost their first-deck fallback; every add with no deck
+  says `deck_chooseFirst` and adds nothing; Picture's select is read only. Settings' "Clear saved questions" keeps its
+  picker as an explicit target (`data-deck-target`), starting at the selected deck.
 - [ ] T5 Fight settings / NodeRun / Roleplay pickers → "Choose a deck" button (#11)
 - [ ] T6 Chat: "Also reading" context only; list by deck (#12, #13)
 - [ ] T7 Cross-window sync + live session banner + live-region announcement (#21)

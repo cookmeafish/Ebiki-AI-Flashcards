@@ -815,8 +815,9 @@ export default function SettingsModal(p) {
     setCustomRoles((c) => Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith(`${provider}:`))))
   }
   const reuse = questionReuse || { enabled: false, maxPerCard: 10 }
-  // "Clear saved questions" deck: the user's pick, else the mode's deck, else the first one.
-  const clearDeckValue = ankiDecks.includes(clearDeck) ? clearDeck : (ankiDecks.includes(ankiDeck) ? ankiDeck : (ankiDecks[0] || ''))
+  // "Clear saved questions" deck: an explicit target (it may name another deck, on purpose), starting at the selected
+  // deck; never "the first deck" (2026-12-13).
+  const clearDeckValue = ankiDecks.includes(clearDeck) ? clearDeck : (ankiDecks.includes(ankiDeck) ? ankiDeck : '')
   const AIModels = (
     <div>
       {sectionTitle(t('setAICost'))}
@@ -1029,11 +1030,12 @@ export default function SettingsModal(p) {
         {/* Saved questions live with each card's DECK: clearing is per deck (its subdecks included). */}
         {clearSavedQuestions && (
           <div style={{ marginTop: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div data-deck-target="" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 12, color: C.inkDim }}>{t('deck')}:</span>
               <select aria-label={t('deck')} value={clearDeckValue} onChange={(e) => setClearDeck(e.target.value)} disabled={!ankiDecks.length}
                 style={{ ...S.select, minWidth: 'min(160px, 100%)', maxWidth: '100%', opacity: ankiDecks.length ? 1 : 0.5 }}>
                 {!ankiDecks.length && <option value="">{t('notConnected')}</option>}
+                {ankiDecks.length > 0 && !clearDeckValue && <option value="">{t('deck_chooseTarget')}</option>}
                 {ankiDecks.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
               <button onClick={() => clearSavedQuestions(clearDeckValue)} disabled={!clearDeckValue}

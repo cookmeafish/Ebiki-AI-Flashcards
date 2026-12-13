@@ -10,7 +10,7 @@ import { aiErrorText } from './aiError'
 const madeThisSession = new Map()
 
 // `deck`: where Add writes. Legends passes the MODE's deck (never the first-deck fallback: a mode with no deck wrote
-// its rule cards into another mode's deck); others default to the MODE's deck too (subject.deck falls back to Anki's first deck).
+// its rule cards into another mode's deck); others default to the MODE's deck too (subject.deck is the selected deck, '' when none: never Anki's first deck).
 export default function RuleCardButton({ ctx, source, compact = false, deck: deckProp }) {
   const [state, setState] = useState('idle') // idle | making | preview | adding | added | skipped | failed
   const [card, setCard] = useState(null)

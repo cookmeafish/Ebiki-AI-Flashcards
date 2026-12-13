@@ -547,7 +547,7 @@ export default {
   d_verifyWeb: 'ウェブ検索で事実を確認（低速・ミス防止）',
   d_verifyWebShort: 'ウェブ検索で事実を確認',
   d_startDiscovering: '発見を開始',
-  d_needDeck: 'まず、新しいカードを入れるデッキを選んでください。',
+  deck_chooseFirst:'まず、新しいカードを入れるデッキを選んでください。',
   d_analyzingLevel: 'レベルを分析中…',
   d_adjust: '← 調整',
   d_makeCard: 'カードを作成',

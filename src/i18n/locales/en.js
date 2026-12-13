@@ -597,7 +597,7 @@ export default {
   d_verifyWeb: 'Verify facts with web search (slower, avoids mistakes)',
   d_verifyWebShort: 'Verify facts with web search',
   d_startDiscovering: 'Start discovering',
-  d_needDeck: 'Choose the deck new cards should go to first.',
+  deck_chooseFirst: 'Choose the deck new cards should go to first.',
   d_analyzingLevel: 'Analyzing level…',
   d_adjust: '← Adjust',
   d_makeCard: 'Make Card',

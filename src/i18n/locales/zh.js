@@ -547,7 +547,7 @@ export default {
   d_verifyWeb: '通过网络搜索核实事实（较慢，可避免错误）',
   d_verifyWebShort: '通过网络搜索核实事实',
   d_startDiscovering: '开始发现',
-  d_needDeck: '请先选择新卡片要放入的卡组。',
+  deck_chooseFirst:'请先选择新卡片要放入的卡组。',
   d_analyzingLevel: '正在分析水平…',
   d_adjust: '← 调整',
   d_makeCard: '制作卡片',
