@@ -29,7 +29,9 @@ export const syncCardText = (map, pkg, areaId) => {
     if (!item) return item
     const pkgItem = pkgItems.get(item.id)
     if (!pkgItem) return item
-    if (item.cardNoteId) return item // a card the learner added to their own deck is never changed
+    if (item.cardNoteId != null) return item // a card the learner added to their own deck is never changed
+    if (typeof pkgItem.front !== 'string' || pkgItem.front === '') return item // package text must be non-empty
+    if (typeof pkgItem.back !== 'string' || pkgItem.back === '') return item
     if (cardSig(item) === cardSig(pkgItem)) return item
     changed.push(item.id)
     return { ...item, front: pkgItem.front, back: pkgItem.back }
@@ -52,8 +54,9 @@ export const staleItemIds = (map, areaId, cards) => {
   const out = []
   for (const item of mapArea.items) {
     if (!item) continue
+    if (!Object.prototype.hasOwnProperty.call(cards, item.id)) continue
     const entry = cards[item.id]
-    if (!entry) continue
+    if (!entry || typeof entry.sig !== 'string') continue
     if (entry.sig !== cardSig(item)) out.push(item.id)
   }
   return out
