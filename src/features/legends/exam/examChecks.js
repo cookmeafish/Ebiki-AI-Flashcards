@@ -604,6 +604,8 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
   if (texts.some((s) => DASHES.test(s))) out.push(F('C4', id, 'has an en or em dash'))
   if (texts.some((s) => /<[\p{L}/]/u.test(s))) out.push(F('C4', id, 'has "<" before a letter or "/" (HTML)'))
   if ([q.stem, ...q.bullets, q.ask].some((s) => /\byou(r|rs)?\b/i.test(s))) out.push(F('C4', id, 'second person ("you") in the stem, bullets or ask'))
+  // The highlight is shown only after answering (B14a): before it, "the marked line" points at nothing.
+  if (q.artifact?.mark?.length && [q.stem, ...q.bullets, q.ask, ...q.options.map((o) => o.t)].some((s) => /\b(marked|highlighted)\b/i.test(s))) out.push(F('C4', id, 'says "marked" or "highlighted" while the highlight is hidden until after answering: name the line instead'))
   for (const o of q.options) {
     const f = fold(o.t)
     if (/^(all|none|both|neither) of (the )?(above|these)$/.test(f) || f === 'true' || f === 'false') out.push(F('C4', id, `banned option "${o.t}"`))

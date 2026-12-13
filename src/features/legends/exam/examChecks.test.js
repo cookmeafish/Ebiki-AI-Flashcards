@@ -61,6 +61,15 @@ describe('C4 text', () => {
   it('HTML', () => expect(fails(ex({ explain: 'It <b>cracked</b> in place.' }), 'C4')).toBe(true))
   it('"a < b" with spaces is fine', () => expect(fails(ex({ explain: 'The clay shrank by less, so 1 < 2 here.' }), 'C4')).toBe(false))
   it('second person in the stem', () => expect(fails(ex({ stem: `${ex().stem} Your kiln is new.` }), 'C4')).toBe(true))
+  // The artifact's highlight is shown only after answering (B14a), so the question may never point at it.
+  it('"marked" or "highlighted" pointing at the hidden highlight', () => {
+    const art = { type: 'log', lines: ['kiln A ok', 'kiln B cracked'], mark: [1] }
+    expect(fails(ex({ kind: 'artifact', artifact: art, ask: 'Which of the following faults does the marked line MOST likely describe?' }), 'C4')).toBe(true)
+    expect(fails(ex({ kind: 'artifact', artifact: art, stem: `${ex().stem} The highlighted lines matter.` }), 'C4')).toBe(true)
+    expect(fails(withOpt(ex({ kind: 'artifact', artifact: art }), 3, { t: 'The marked kiln' }), 'C4')).toBe(true)
+    expect(fails(ex({ kind: 'artifact', artifact: art, ask: 'Which of the following faults does the line for kiln B MOST likely describe?' }), 'C4')).toBe(false)
+  })
+  it('"marked" in a scene with no highlight is plain English', () => expect(fails(ex({ stem: `${ex().stem} The glaze was marked as food safe.` }), 'C4')).toBe(false))
   it('all of the above, none of these, true, false', () => {
     expect(fails(withOpt(ex(), 3, { t: 'None of the above' }), 'C4')).toBe(true)
     expect(fails(withOpt(ex(), 3, { t: 'Both of these' }), 'C4')).toBe(true)

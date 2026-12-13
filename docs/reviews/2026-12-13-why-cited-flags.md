@@ -89,6 +89,6 @@ first" hints only; every item is read by Claude.
 |---|---|---|---|---|---|
 | 6 | 127 to 152 | 26 | 1 (candidate) | 10 | STRONG candidate: **i2-3-7e2a523e.3** (the goal is stopping app installs; disk encryption, a screen lock and remote wipe plainly do not touch installs, so "MDM policies" is left by elimination). WEAK, kept (the plain words are the term or the concept tested): i2-2-65e2fa17.3, i2-2-04f1fe75.7, i2-2-7c218a79.2 (logo and colors → brand impersonation), i2-2-7c218a79.3, i2-2-27f7e27b.2, i2-2-27f7e27b.7, i2-3-703cc06a.6 (oversized request → buffer overflow), i2-3-a57c6062.3 (at the same moment → race condition), i2-3-1e85c350.3, i2-3-9e632540.2. |
 
-**All 152 read** (2026-12-13): 17 STRONG found (16 rewritten, 2 accepted as identification items by oversight, 1
-open), 37 WEAK kept and recorded, the rest clean. Every flag here cited why text the solver never sees; the real
+**All 152 read** (2026-12-13): 14 STRONG found (11 rewritten, 2 accepted as identification items by oversight,
+1 open), 37 WEAK kept and recorded, the rest clean. Every flag here cited why text the solver never sees; the real
 giveaways were in the stems and options, which the screen did not point at.
