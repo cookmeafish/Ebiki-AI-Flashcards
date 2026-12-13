@@ -11,9 +11,9 @@ export function latestCardFiles(names) {
     const stem = m[1]
     const rev = Number(m[2])
     const held = best.get(stem)
-    if (!held || rev > held.rev) best.set(stem, { rev, name })
+    if (!held || rev > held.rev) best.set(stem, { rev, name, stem })
   }
-  return [...best.values()].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).map((h) => h.name)
+  return [...best.values()].sort((a, b) => (a.stem < b.stem ? -1 : a.stem > b.stem ? 1 : 0)).map((h) => h.name)
 }
 
 // Lay a card out for the model: only term, definition and example, one per line; '' for a missing field.

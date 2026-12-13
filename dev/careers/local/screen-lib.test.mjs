@@ -54,3 +54,13 @@ test('pendingIds keeps order and skips ids already answered with a verdict', () 
   // c has an empty verdict (the call failed), so it is pending again; a broken line is ignored.
   assert.deepEqual(pendingIds(qs, done), ['b', 'c'])
 })
+
+test('parseVerdict skips a stray brace or quote in the prose before the real object', () => {
+  assert.equal(parseVerdict('see { oops then {"negate":"YES"}').negate, 'YES')
+  assert.equal(parseVerdict('He said "hi, then {"negate":"NO","negate_text":"none"}').negate, 'NO')
+})
+
+test('questionText never throws on a missing question or option, and shows a missing stem as empty', () => {
+  assert.doesNotThrow(() => questionText(null))
+  assert.ok(questionText({ ask: 'A?', options: [null] }).startsWith('Stem: \n'))
+})

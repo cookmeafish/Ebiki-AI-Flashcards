@@ -14,56 +14,60 @@ function textOf(value) {
 }
 
 export function questionText(q) {
-  const lines = ['Stem: ' + q.stem]
-  if (Array.isArray(q.bullets) && q.bullets.length > 0) {
-    lines.push('Bullets: ' + q.bullets.join(' | '))
+  const q0 = q || {}
+  const field = (v) => (v == null ? '' : String(v))
+  const lines = ['Stem: ' + field(q0.stem)]
+  if (Array.isArray(q0.bullets) && q0.bullets.length > 0) {
+    lines.push('Bullets: ' + q0.bullets.join(' | '))
   }
-  if (q.artifact && Array.isArray(q.artifact.lines) && q.artifact.lines.length > 0) {
-    lines.push('Exhibit: ' + q.artifact.lines.join(' | '))
+  if (q0.artifact && Array.isArray(q0.artifact.lines) && q0.artifact.lines.length > 0) {
+    lines.push('Exhibit: ' + q0.artifact.lines.join(' | '))
   }
-  lines.push('Ask: ' + q.ask)
+  lines.push('Ask: ' + field(q0.ask))
   lines.push('Options:')
-  for (const opt of q.options || []) {
+  for (const opt of q0.options || []) {
+    if (opt == null) continue
     lines.push(opt.ok
-      ? '- [CORRECT] ' + opt.t + ' (why: ' + opt.why + ')'
-      : '- ' + opt.t + ' (why: ' + opt.why + ')')
+      ? '- [CORRECT] ' + field(opt.t) + ' (why: ' + field(opt.why) + ')'
+      : '- ' + field(opt.t) + ' (why: ' + field(opt.why) + ')')
   }
-  lines.push('Explanation: ' + (q.explain || ''))
+  lines.push('Explanation: ' + (q0.explain || ''))
   return lines.join('\n')
 }
 
-// Finds the first balanced JSON object in text (plain, fenced, or in prose),
-// respecting string literals. Returns null when there is none.
+// Finds the first JSON object in text (plain, fenced, or in prose), trying each '{' in turn:
+// from that '{', track string literals and depth; if the balanced text does not parse into a
+// plain object, try the next '{'. Returns null when there is none.
 function firstJsonObject(text) {
   if (typeof text !== 'string') return null
-  let depth = 0
-  let start = -1
-  let inString = false
-  let escaped = false
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]
-    if (inString) {
-      if (escaped) escaped = false
-      else if (ch === '\\') escaped = true
-      else if (ch === '"') inString = false
-      continue
-    }
-    if (ch === '"') { inString = true; continue }
-    if (ch === '{') {
-      if (depth === 0) start = i
-      depth++
-    } else if (ch === '}') {
-      if (depth > 0) {
+  const s = text
+  let start = s.indexOf('{')
+  while (start !== -1) {
+    let depth = 0
+    let inString = false
+    let escaped = false
+    for (let i = start; i < s.length; i++) {
+      const ch = s[i]
+      if (inString) {
+        if (escaped) escaped = false
+        else if (ch === '\\') escaped = true
+        else if (ch === '"') inString = false
+        continue
+      }
+      if (ch === '"') inString = true
+      else if (ch === '{') depth++
+      else if (ch === '}') {
         depth--
-        if (depth === 0 && start >= 0) {
+        if (depth === 0) {
           try {
-            const parsed = JSON.parse(text.slice(start, i + 1))
+            const parsed = JSON.parse(s.slice(start, i + 1))
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed
-          } catch { /* keep scanning for a later object */ }
-          start = -1
+          } catch { /* not a valid object here; try the next '{' */ }
+          break
         }
       }
     }
+    start = s.indexOf('{', start + 1)
   }
   return null
 }
