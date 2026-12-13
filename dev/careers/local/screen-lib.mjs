@@ -25,7 +25,7 @@ export function questionText(q) {
   }
   lines.push('Ask: ' + field(q0.ask))
   lines.push('Options:')
-  for (const opt of q0.options || []) {
+  for (const opt of Array.isArray(q0.options) ? q0.options : []) {
     if (opt == null) continue
     lines.push(opt.ok
       ? '- [CORRECT] ' + field(opt.t) + ' (why: ' + field(opt.why) + ')'
@@ -35,14 +35,17 @@ export function questionText(q) {
   return lines.join('\n')
 }
 
-// Finds the first JSON object in text (plain, fenced, or in prose), trying each '{' in turn:
+// Finds the first JSON object in text (plain, fenced, or in prose), trying each '{' in turn
+// (at most 64 starting '{' positions, so pathological replies stay fast):
 // from that '{', track string literals and depth; if the balanced text does not parse into a
 // plain object, try the next '{'. Returns null when there is none.
 function firstJsonObject(text) {
   if (typeof text !== 'string') return null
   const s = text
   let start = s.indexOf('{')
-  while (start !== -1) {
+  let attempts = 0
+  while (start !== -1 && attempts < 64) {
+    attempts++
     let depth = 0
     let inString = false
     let escaped = false

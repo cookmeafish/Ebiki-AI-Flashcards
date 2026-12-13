@@ -64,3 +64,16 @@ test('questionText never throws on a missing question or option, and shows a mis
   assert.doesNotThrow(() => questionText(null))
   assert.ok(questionText({ ask: 'A?', options: [null] }).startsWith('Stem: \n'))
 })
+
+test('questionText never throws when options is not a list', () => {
+  assert.doesNotThrow(() => questionText({ stem: 'S', ask: 'A?', options: 5 }))
+  assert.doesNotThrow(() => questionText({ stem: 'S', ask: 'A?', options: { a: 1 } }))
+  assert.ok(questionText({ stem: 'S', ask: 'A?', options: 5 }).includes('Options:'))
+})
+
+test('parseVerdict stays fast on a long reply full of unmatched braces', () => {
+  const t0 = Date.now()
+  assert.equal(parseVerdict('{'.repeat(100000)).negate, '')
+  assert.ok(Date.now() - t0 < 500, 'took ' + (Date.now() - t0) + ' ms')
+  assert.equal(parseVerdict('see { oops then {"negate":"YES"}').negate, 'YES')
+})
