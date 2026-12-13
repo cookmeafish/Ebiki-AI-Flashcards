@@ -1,0 +1,82 @@
+STEP FAILED ["click","BUILD MY MAP"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","For work"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","I'm new"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","Normal"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","Game"]: locator.click: Timeout 5000ms exceeded.
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+--- TEXT ---
+⚠️ Settings is set to Anthropic (Claude), but this computer has no Anthropic (Claude) key saved.
+Add a key for Anthropic (Claude)
+Ebiki
+LOCAL
+Talk to Ebi
+🔥 0
+⚡ 0/30
+📚 Security+
+▾
+🗂️ Security+
+▾
+⚙️ Settings
+Study
+Legends
+Practice
+Chat
+Deck
+Discover
+Picture
+Stats
+«
+Collapse
+How do you want to play Legends in Security+?
+🏝️
+Career mode
+A full course, ready to play: one island per exam domain, split into regions that each end in a boss, a raid boss per island and a final raid over the whole course.
+CompTIA Security+ (SY0‑701)
+▶ START THE COURSE
+Written in our own words. Not affiliated with or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc.
+🗺️
+Choose your own adventure
+Ebi builds a map just for you in Security+: a few quick questions, then themed areas of short lessons with a boss at the top.
+▶ BUILD MY MAP
+Legends needs an AI key. Add one in Settings > AI & cost.
+STEP FAILED ["click","Start from the beginning"]: locator.click: Timeout 5000ms exceeded.
+--- TEXT ---
+⚠️ Settings is set to Anthropic (Claude), but this computer has no Anthropic (Claude) key saved.
+Add a key for Anthropic (Claude)
+Ebiki
+LOCAL
+Talk to Ebi
+🔥 0
+⚡ 0/30
+📚 Security+
+▾
+🗂️ Security+
+▾
+⚙️ Settings
+Study
+Legends
+Practice
+Chat
+Deck
+Discover
+Picture
+Stats
+«
+Collapse
+How do you want to play Legends in Security+?
+🏝️
+Career mode
+A full course, ready to play: one island per exam domain, split into regions that each end in a boss, a raid boss per island and a final raid over the whole course.
+CompTIA Security+ (SY0‑701)
+▶ START THE COURSE
+Written in our own words. Not affiliated with or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc.
+🗺️
+Choose your own adventure
+Ebi builds a map just for you in Security+: a few quick questions, then themed areas of short lessons with a boss at the top.
+▶ BUILD MY MAP
+Legends needs an AI key. Add one in Settings > AI & cost.
+page errors: []

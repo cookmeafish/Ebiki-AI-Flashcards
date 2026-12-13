@@ -1,0 +1,60 @@
+STEP FAILED ["click","CONTINUE"]: locator.click: Timeout 5000ms exceeded.
+--- TEXT ---
+Ebiki
+LOCAL
+Talk to Ebi
+🔥 0
+⚡ 0/30
+📚 Security+
+▾
+🗂️ Security+
+▾
+⚙️ Settings
+Study
+Legends
+Practice
+Chat
+Deck
+Discover
+Picture
+Stats
+«
+Collapse
+←
+How should I set your starting point?
+🌱
+Start from the beginning
+Start from the basics.
+🧭
+Find my level
+A short adaptive test (10 to 30 questions) so the map starts where you are.
+🧠
+Use what Ebiki knows
+Ebiki has seen your chats with Ebi so far. Pick this and it reads everything again, then gives your level or says what it still needs.
+--- TEXT ---
+Ebiki
+LOCAL
+Talk to Ebi
+🔥 0
+⚡ 0/30
+📚 Security+
+▾
+🗂️ Security+
+▾
+⚙️ Settings
+Study
+Legends
+Practice
+Chat
+Deck
+Discover
+Picture
+Stats
+«
+Collapse
+Could not reach the AI provider. Check your connection and try again.
+TRY AGAIN
+⚠️
+Could not reach the AI provider. Check your connection and try again.
+×
+page errors: []
