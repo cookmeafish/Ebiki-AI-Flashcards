@@ -65,3 +65,19 @@ first" hints only; every item is read by Claude.
 | Batch | Ids (positions) | Read | STRONG | WEAK | Notes |
 |---|---|---|---|---|---|
 | 5 | 101 to 126 | 26 | 6 (candidates) | 9 | STRONG candidates. The stem names the answer outright: **i2-1-765d31b4.2** (investigators tie the implant to a foreign agency → Nation-state), **i2-2-ca2f801f.3** (automated sales calls over the VoIP system → spam over internet telephony, word for word). Off-type options: **i2-2-65e2fa17.1** (the key is the only timing about a supplier; the others are vishing and smishing moments). The vector is named in plain words, with options that differ only by channel: **i2-2-c4741f77.8** (a message in the desktop mail client → Email), **i2-2-1c5ae044.8** (a text → SMS; the learning point is attack name vs channel), **i2-2-3daafe07.2** (plugs into the wall jack → Wired). The last three may be inherent channel-identification items, which is oversight's call. WEAK, kept: i1-4-126fb5a6.4, i2-1-75573ecf.5, i2-1-d01a9792.6, i2-1-f924dd16.4, i2-1-be91575f.2, i2-1-7441fae3.3, i2-2-8b31aa6a.4, i2-2-d05d1d80.5, i2-1-2cf358a6.2 (each cue is the concept tested). |
+
+## Rewrites of the batch 5 giveaways (oversight: rewrite 4, accept 2, 2026-12-13)
+- Accepted as identification items (oversight): i2-2-1c5ae044.8 (attack name vs channel), i2-2-3daafe07.2 (L1 wired jack).
+- i2-1-765d31b4.2: no named agency and no negation sentence; behaviour carries it (custom implant in by phishing a year
+  ago, night-time batches of research to an outside server, week after week). Level-1 C16 forced descriptive wrong
+  options (a ransomware gang, an activist group, a disgruntled lab employee; key "A nation-state"); the ask became
+  "Which of the following is most likely behind this intrusion?" (C24: "actor type" named the key's group).
+- i2-2-ca2f801f.3: short voice-threat options; key "Spam over internet telephony" (SPIT alone fails C14: not in the
+  course acronym list); stem "the hotel's phone lines" (the reviewer: "VoIP" echoed the key).
+- i2-2-65e2fa17.1: every option a point in a product's life with an actor; key "When a reseller alters the product
+  before the sale"; no poisoned-update option (a second right answer).
+- i2-2-c4741f77.8: clues instead of "mail client" (outside sender, subject line, mismatched reply-to). The first
+  version's "app they also use for calendar invites" made the EXPERT solver pick instant messaging; removed.
+- Blind solve (final text): expert right, high, no second right on all four. Residue: a novice still lands on each
+  (email fields name email; a reseller altering goods before sale is the definition; behaviour fits only a state).
+- Review: three rounds; P1, P3, P4 PASS on all four. Stamped p1 to p4. Waiting: oversight.
