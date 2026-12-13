@@ -24,3 +24,8 @@ first" hints only; every item is read by Claude.
   in everyday terms. The effect is what keystroke injection is, so a wording that hides it would hide the scenario.
 - Review (one independent reviewer, two rounds): P1, P3, P4 PASS on both after its fixes. Stamped p1 to p4 (the asks
   are not BEST/MOST, so no p2b). Waiting: oversight's stamp.
+- Oversight stamped both (2026-12-13) and accepted the 5e6ce1db.3 residue as built into the scenario.
+
+| Batch | Ids (positions) | Read | STRONG | WEAK | Notes |
+|---|---|---|---|---|---|
+| 3 | 51 to 75 | 25 | 2 (candidates) | 4 | STRONG candidates: **i2-2-3508513c.3** (staff keep landing on lookalike sites when they open the payroll portal; the three wrong habits are about USB drives, phone codes and email replies, so "use a saved bookmark" is the only one about opening a site), **i2-3-1e85c350.6** (the stem says an operating system bulletin, a flaw in how the OS draws fonts, and a fix in this month's update, so "OS-based; test and apply the patch" reads straight off it). WEAK, kept: i2-2-5e68d194.9 (an account open all year for winter-only work → disable when unused), i2-2-95ceb31a.8 (nobody noticed for three days → monitoring), i2-3-61f00942.4 (code injected into the browser → what the browser holds), i2-3-e7fa81f3.2 ("legacy" is the plain word for a 25-year-old device; a term item). |
