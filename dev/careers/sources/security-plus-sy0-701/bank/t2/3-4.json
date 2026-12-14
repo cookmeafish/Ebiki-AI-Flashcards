@@ -40,5 +40,33 @@
   "i3-4-4d012c0f.3": "closest: i1-4-ca308a3c.6 (a clustered HSM so signing continues); differs: an accepted short pause with a tight budget decides failover over lockstep duplicates.",
   "i3-4-4d012c0f.4": "closest: none close; differs: this reads failure events to tell no interruption from a brief failover gap.",
   "i3-4-4d012c0f.5": "closest: i1-3-14ab29d1.0 (what downtime means in change management); differs: this asks what a five nines uptime figure still allows.",
-  "i3-4-4d012c0f.6": "closest: none close; differs: this picks the components that run duplicated at once, not a design goal or a log reading."
+  "i3-4-4d012c0f.6": "closest: none close; differs: this picks the components that run duplicated at once, not a design goal or a log reading.",
+  "i3-4-9f5839a4.0": "closest: i1-3-f9c862ac.0 (what a backout plan is); differs: this defines continuity of operations, with the backout plan only as a neighbor.",
+  "i3-4-9f5839a4.4": "closest: i1-1-02a955cb.0 (a corrective control restores operations); differs: this separates the continuity plan from disaster recovery while IT is rebuilt.",
+  "i3-4-9f5839a4.5": "closest: none close; differs: this identifies the return to normal operations section, not succession or facilities.",
+  "i3-4-9f5839a4.6": "closest: none close; differs: this identifies the communications plan as the missing continuity element.",
+  "i3-4-9f5839a4.7": {
+    "t2": "closest: i3-4-9f5839a4.0 (what continuity of operations planning is, against other topics); differs: this asks its scope, essential functions in priority order, against the full business and IT-only readings.",
+    "decoys": {
+      "The full set of functions, each at its normal level": "a learner who confuses continuity with full redundancy of the business picks this",
+      "The IT systems, restored at another site": "a learner who confuses continuity of operations with disaster recovery picks this",
+      "The functions that can run on paper alone": "a learner who mistakes the manual processes (a means) for the plan's scope picks this"
+    }
+  },
+  "i3-4-9f5839a4.8": {
+    "t2": "closest: i3-4-9f5839a4.9 (delegation of authority for specific decisions); differs: here a whole leadership post is taken over, which is succession, not the power to make one kind of decision.",
+    "decoys": {
+      "A delegation of authority": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
+      "The communications plan": "a learner who thinks naming a spokesperson is naming a leader picks this",
+      "The list of essential functions": "a learner who mixes up what must keep running with who runs it picks this"
+    }
+  },
+  "i3-4-9f5839a4.9": {
+    "t2": "closest: i3-4-9f5839a4.8 (order of succession for a leader's post); differs: here one kind of decision is handed down while the leader stays in post, which is delegation, the opposite case.",
+    "decoys": {
+      "An order of succession": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
+      "An alternate facility": "a learner who reads \"while head office cannot be reached\" as a question of where staff work picks this",
+      "The return to normal operations": "a learner who thinks any rule for an outage belongs to the switch back picks this"
+    }
+  }
 }

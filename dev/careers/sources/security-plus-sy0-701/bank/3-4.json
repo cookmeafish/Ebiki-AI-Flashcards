@@ -2202,5 +2202,362 @@
       "card": "example",
       "chapter": "Fault tolerance vs high availability"
     }
+  },
+  {
+    "id": "i3-4-9f5839a4.0",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes continuity of operations planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Keeping essential functions going through a disruption",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "Continuity of operations keeps the functions that matter most running, with manual or alternate processes if needed."
+      },
+      {
+        "t": "Spreading sites apart so one disaster cannot hit all",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance between sites is geographic dispersion."
+      },
+      {
+        "t": "Undoing a change that failed so systems return to before",
+        "ok": false,
+        "item": "i1-3-f9c862ac",
+        "why": "Returning systems to their state before a failed change is a backout plan."
+      },
+      {
+        "t": "Sending requests across independent servers at one site",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Spreading requests over servers is load balancing."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Continuity of operations covers people, places and processes so essential functions continue through a disruption, even while technology is unavailable.",
+    "source": {
+      "card": "definition",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.4",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A fire closes a county clerk's office. The IT team starts rebuilding the clerk's systems at a recovery site, which will take three days. Meanwhile staff issue marriage licenses at the library using paper forms they rehearsed with.",
+    "bullets": [],
+    "ask": "Which plan covers the staff's work at the library?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The disaster recovery plan",
+        "ok": false,
+        "item": "i5-1-eb961d99",
+        "why": "Disaster recovery covers the IT team rebuilding systems at the recovery site, not the paper process."
+      },
+      {
+        "t": "The incident response plan",
+        "ok": false,
+        "item": "i5-1-422ce829",
+        "why": "Incident response handles security incidents; a fire with paper licenses is a continuity matter."
+      },
+      {
+        "t": "The continuity of operations plan",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "Keeping an essential function going with alternate manual processes while IT is restored is continuity of operations."
+      },
+      {
+        "t": "The backout plan",
+        "ok": false,
+        "item": "i1-3-f9c862ac",
+        "why": "A backout plan undoes a failed change."
+      }
+    ],
+    "detail": "Meanwhile staff issue marriage licenses at the library using paper forms they rehearsed with.",
+    "runner": null,
+    "edge": null,
+    "explain": "The disaster recovery plan restores IT; the continuity plan keeps the business working while that happens. Both take their priorities from the business impact analysis.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.5",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "After three days on paper forms, a wholesale bakery's ordering system is back. Staff must now enter the paper orders taken during the outage and agree when the paper process stops.",
+    "bullets": [],
+    "ask": "Which part of the continuity plan covers this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Orders of succession",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "Succession names who decides when leaders are absent; it does not cover the switch back."
+      },
+      {
+        "t": "Alternate facilities",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "Alternate facilities cover where staff work during the disruption."
+      },
+      {
+        "t": "Return to normal operations",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "How and when to go back, including catching up on work done manually, is the return to normal operations."
+      },
+      {
+        "t": "The communications plan",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "The communications plan says who is told what; it does not set how orders are re-entered."
+      }
+    ],
+    "detail": "enter the paper orders taken during the outage and agree when the paper process stops",
+    "runner": null,
+    "edge": null,
+    "explain": "A continuity plan says how and when to return to normal operations, including catching up on work done by the manual processes.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.6",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a two-day outage at a mobile phone retailer, calls from worried customers flooded the stores, and staff had no approved words to give them.",
+    "bullets": [],
+    "ask": "Which part of continuity planning was missing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Communications with the public and staff",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "A plan for what to tell customers, staff and authorities, and who says it, was what failed."
+      },
+      {
+        "t": "A list of the essential functions to keep",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A priority list says what to keep running; it does not tell staff what to say."
+      },
+      {
+        "t": "An alternate facility for the sales staff",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A place to work does not give staff approved messages for callers."
+      },
+      {
+        "t": "A manual process for taking orders",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A paper process keeps sales going but answers no customer's questions."
+      }
+    ],
+    "detail": "staff had no approved words to give them",
+    "runner": null,
+    "edge": null,
+    "explain": "Continuity plans include communications for staff, customers and authorities. Without one, even a working manual process leaves people uninformed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.7",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which functions does a continuity of operations plan aim to keep running during a disruption?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The full set of functions, each at its normal level",
+        "ok": false,
+        "item": null,
+        "why": "A continuity plan does not try to keep everything running; that would need full duplicates of the whole business."
+      },
+      {
+        "t": "The essential functions, in order of priority",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "A continuity plan lists the essential functions with their priorities and keeps those going."
+      },
+      {
+        "t": "The IT systems, restored at another site",
+        "ok": false,
+        "item": null,
+        "why": "Restoring IT is the disaster recovery part; continuity keeps the business working meanwhile."
+      },
+      {
+        "t": "The functions that can run on paper alone",
+        "ok": false,
+        "item": null,
+        "why": "Paper forms are one way to keep essential work going; the plan picks functions by importance, not by whether they can run on paper."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A continuity plan starts from the list of essential functions and their priorities, taken from the business impact analysis. It keeps those going, by manual means if needed, while other functions may pause and IT is restored.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.8",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a regional blackout, a building supplies firm cannot reach its CEO or deputy CEO for two days. Its continuity plan names the finance director to act as chief executive until either returns.",
+    "bullets": [],
+    "ask": "Which element of the plan is this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A delegation of authority",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A delegation of authority lets a named person make specific decisions; here the finance director takes over the whole post."
+      },
+      {
+        "t": "The communications plan",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "The communications plan says who tells staff and customers what; it does not name who leads."
+      },
+      {
+        "t": "An order of succession",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "Naming who takes over a leader's post when leaders are unreachable is an order of succession."
+      },
+      {
+        "t": "The list of essential functions",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "The list says which work must continue, not who leads the company."
+      }
+    ],
+    "detail": "names the finance director to act as chief executive until either returns",
+    "runner": null,
+    "edge": null,
+    "explain": "An order of succession names who takes over a leadership post when its holder is unavailable. A delegation of authority is separate: it names who may make specific decisions, such as approving emergency spending.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-9f5839a4.9",
+    "item": "i3-4-9f5839a4",
+    "obj": "3.4",
+    "slot": 9,
+    "rev": 1,
+    "cardSig": "6z9mjs",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A chain of hardware stores writes its continuity plan. One section states that, while head office cannot be reached, each store manager may approve refunds above the usual limit. The chief executive stays in charge of the company.",
+    "bullets": [],
+    "ask": "Which element of the plan is this section?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "An order of succession",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "Succession names who takes over a leader's post; no one takes over the chief executive's post here."
+      },
+      {
+        "t": "An alternate facility",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "An alternate facility is a place to work, not a power to approve refunds."
+      },
+      {
+        "t": "The return to normal operations",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "Returning to normal covers switching back after the disruption, not decisions made during it."
+      },
+      {
+        "t": "A delegation of authority",
+        "ok": true,
+        "item": "i3-4-9f5839a4",
+        "why": "Naming who may make a specific decision when the usual approver is unreachable is a delegation of authority."
+      }
+    ],
+    "detail": "each store manager may approve refunds above the usual limit",
+    "runner": null,
+    "edge": null,
+    "explain": "A delegation of authority names who may make specific decisions when the usual approvers cannot be reached. An order of succession is separate: it names who takes over a leadership post.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Continuity of operations (COOP)"
+    }
   }
 ]
