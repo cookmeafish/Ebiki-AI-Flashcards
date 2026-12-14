@@ -806,7 +806,7 @@ export function ipv6Candidates(s) {
 // `opts.shortOk(cardId)` decides per card instead; it may return the card's reason string (a short card needs a
 // recorded reason, see SHORT_REASON_MIN and shortNeed).
 // `opts.cards` = the card ids whose questions are being built (every quizzable card of each objective present).
-export function checkSet(questions, ctx, { allowShort = false, shortOk = null } = {}) {
+export function checkSet(questions, ctx, { allowShort = false, shortOk = null, shared = {} } = {}) {
   const out = []
   const byObj = groupBy(questions, (q) => q.obj)
   const byCard = groupBy(questions, (q) => q.item)
@@ -858,6 +858,26 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
     const s = l1.filter((q) => q.kind === 'scenario').length
     if (list.filter((q) => q.kind === 'artifact').length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 artifact questions`))
     if (list.filter((q) => q.pick > 1).length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 select-N questions`))
+    const targets = Array.isArray(shared?.[cid]) ? shared[cid] : null
+    if (targets) {
+      const sec = ctx.items.get(cid)?.section
+      const good = []
+      for (const tid of targets) {
+        const tq = byCard.get(tid)
+        if (tid === cid || !tq || !ctx.items.has(tid) || !objBefore(ctx.items.get(tid).section, sec)) out.push(F('C22', cid, `card ${cid}: shares ${tid}, which is not a card with questions in an earlier objective`))
+        else good.push(...tq)
+      }
+      if (typeof (shortOk ? shortOk(cid) : null) === 'string') out.push(F('C22', cid, `card ${cid}: listed in both shared.json and short.json`))
+      // level 1 mix over own + good questions
+      const pool = [...list, ...good]
+      const bd = pool.filter((q) => q.level === 1 && q.kind === 'definition').length
+      const bs = pool.filter((q) => q.level === 1 && q.kind === 'scenario').length
+      if (bd < 2 || bs < 2) out.push(F('C22', cid, `card ${cid}: needs at least 2 definition and 2 scenario questions at level 1 counting shared (has ${bd} and ${bs})`))
+      if (list.length < SHARED_OWN_MIN) out.push(F('C22', cid, `card ${cid}: ${list.length} own questions, ${SHARED_OWN_MIN} needed (shared card)`))
+      if (list.length + good.length < 10) out.push(F('C22', cid, `card ${cid}: ${list.length} own + ${good.length} shared questions, 10 needed`))
+      if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
+      continue
+    }
     const short = shortOk ? shortOk(cid) : allowShort
     // A card whose decisions another objective's bank asks may ship with as few as one of each kind at level 1.
     const mix = typeof short === 'string' && shortNeed(short) === OVERLAP_SHORT_MIN ? 1 : 2
@@ -871,6 +891,20 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
 
 // A short card's reason (bank/short.json, recorded in the manifest) must say something: at least this many characters.
 export const SHORT_REASON_MIN = 15
+// A shared card keeps at least this many questions of its own (C22, shared.json).
+export const SHARED_OWN_MIN = 2
+// True only when objective a sits strictly before objective b (numeric parts: '2.9' before '2.10').
+export function objBefore(a, b) {
+  const pa = String(a).split('.')
+  const pb = String(b).split('.')
+  if (!pa.every((p) => /^\d+$/.test(p)) || !pb.every((p) => /^\d+$/.test(p))) return false
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] === undefined ? 0 : Number(pa[i])
+    const y = pb[i] === undefined ? 0 : Number(pb[i])
+    if (x !== y) return x < y
+  }
+  return false
+}
 // Words that can qualify a card name in an option ("key escrow for backup"): the card they hang on still counts (C26).
 export const QUALIFIER_WORDS = new Set(['on', 'of', 'for', 'at', 'in', 'across', 'between', 'with', 'after', 'before', 'to', 'from', 'by', 'around', 'inside', 'per'])
 export const shortReasonOk = (r) => typeof r === 'string' && r.trim().length >= SHORT_REASON_MIN
