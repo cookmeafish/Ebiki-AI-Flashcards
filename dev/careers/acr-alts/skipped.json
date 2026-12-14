@@ -3,5 +3,9 @@
  "acr-usb-otg": "Written \"USB On the Go\": \"on\" and \"the\" carry no letter, so options cannot keep the letters.",
  "acr-ctm": "Written with a bracket note (\"usually written CTR\") that would sit in every option and point to the answer.",
  "acr-sqli-uuul": "\"SQL\" carries three letters in one short word; no plausible near miss keeps them.",
- "acr-wtls": "Written \"Wireless TLS\": the second word is itself an acronym, so a near miss can only change one word."
+ "acr-wtls": "Written \"Wireless TLS\": the second word is itself an acronym, so a near miss can only change one word.",
+ "acr-av": "Written as one word (\"Antivirus\"), so there are no two words to vary.",
+ "acr-sso": "Only two short words carry letters, and every near miss for \"Sign\" read as silly.",
+ "acr-ccmp": "Its words are joined by a slash and a nested acronym, so options cannot vary them cleanly.",
+ "acr-ftps": "Written with a bracket note that would sit in every option and point to the answer."
 }
