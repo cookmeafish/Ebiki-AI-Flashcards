@@ -38,6 +38,10 @@ reviewer (both tiers AND the fact pass), and the next starts only when MUST fail
     is an object `{ "t2": "closest: ...; differs: ...", "decoys": { "<option text>": "a learner who confuses X with
     Y picks this" } }`, one line per wrong option. A wrong option with no real confusion behind it (absurd, not the
     kind of thing the ask wants, ruled out by the stem) is replaced before review. The reviewer judges the notes.
+  - **Stem facts step** (oversight 2026-12-14: all 4 fails of batch 1's final round were a stem fact ruling a decoy
+    out, notes and all): after writing the stem, list its hard facts (limits, times, counts, what is already in place)
+    in the t2 entry as `"facts": [...]`, then check every decoy against each fact. A decoy that a fact rules out (a
+    weekly copy beside a one-day loss limit, "weeks to buy servers" beside "servers are installed") is replaced.
 
 ## CONTESTED in 3.4: these overlap, and every stem must carry the detail that settles which
 - Hot vs warm vs cold site: the deciding detail is how fast it must run again and what is already there (equipment,

@@ -101,6 +101,8 @@ to exclude a decoy. Describe what happens; to fix a second defensible answer, re
 - FAIL: "and the studio runs no lookup service the bureau could query" exists only to rule out Tokenization.
 - PASS: an at-rest question about desktops that dropped "The machines are not running" and let the scene (stolen
   drives) carry the meaning.
+- SHOULD (oversight, 2026-12-14): the same exclusion written as a positive statement ("The chief executive stays
+  in charge" only to rule out a succession option). Not a MUST fail; prefer a scene detail that does other work too.
 
 ## T7. Decoys a reader rules out without knowing security
 Rule: every wrong option is a real neighboring course term or control, in the same form and hedging as the key, that

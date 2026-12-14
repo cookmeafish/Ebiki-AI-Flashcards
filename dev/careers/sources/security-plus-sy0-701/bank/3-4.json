@@ -862,29 +862,29 @@
     "item": "i3-4-cd363a96",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1pn0eav",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A storage architect at an online pharmacy sets up the data feed for its hot site. If the main site is lost, the pharmacy may lose at most a few minutes of orders.",
+    "stem": "A storage architect at an online pharmacy sets up the data feed for its hot site, which must take over orders as soon as the main site is lost.",
     "bullets": [],
-    "ask": "Which method should keep the hot site's data current?",
+    "ask": "Which method should keep the hot site's data in step with the main site?",
     "artifact": null,
     "options": [
       {
         "t": "Shipping backup tapes to the site each week",
         "ok": false,
         "item": null,
-        "why": "Weekly tapes would leave up to a week of orders missing at the site."
+        "why": "Shipped tapes suit a cold site; a hot site needs data that is already current."
       },
       {
         "t": "Restoring the nightly backup at the site each day",
         "ok": false,
         "item": "i3-4-379545dc",
-        "why": "A daily restore still leaves up to a day of orders missing."
+        "why": "Restoring backups before use is how a warm site gets its data; a hot site keeps a current copy."
       },
       {
         "t": "Taking snapshots on the main site's storage",
@@ -899,7 +899,7 @@
         "why": "Continuous replication keeps the site's copy within minutes of the main site."
       }
     ],
-    "detail": "may lose at most a few minutes of orders",
+    "detail": "must take over orders as soon as the main site is lost",
     "runner": null,
     "edge": null,
     "explain": "A hot site pairs with replication, which keeps a near-current copy and supports fast failover. Regular backups suit a warm site and shipped backups a cold one.",

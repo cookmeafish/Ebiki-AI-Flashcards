@@ -11,6 +11,10 @@
 10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
 
 # Where things stand (2026-12-13)
+- **Queued chapter fix (oversight, 2026-12-14), for the next normal chapter pass:** `d3-knowledge.r11.md` line 1490 says
+  NIST "gives resume times only as short, medium and long". SP 800-34 Rev. 1 section 3.4.3 prose gives a warm site
+  "several hours to several days" and a cold site "several days to weeks"; quote those (found by the 3.4 final review,
+  `docs/reviews/bank-3-4-batch1-final.md`).
 - **Question bank flag reading: DONE.** All 152 why-cited flags and all 511 single flags (objectives 1.3 to 2.3) read
   by Claude; every STRONG one rewritten, blind solved, reviewed, stamped p1 to p4 and by oversight, or accepted by
   oversight. Record: `docs/reviews/2026-12-13-why-cited-flags.md` (it also records that cf25d8e carried the C4
