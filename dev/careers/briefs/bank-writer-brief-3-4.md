@@ -34,6 +34,10 @@ reviewer (both tiers AND the fact pass), and the next starts only when MUST fail
     with three IT restoration decoys; "removing accounts" with a load balancer as a decoy).
   - No option stands out by its opening: if three options share their first words, the fourth does too, or none do.
     The build's C29 (warn) flags it; clear it as you clear C26/C27, before any reviewer sees the question.
+  - **Decoy notes** (oversight 2026-12-14, T7 was the top fail in both review rounds): the t2 entry of each question
+    is an object `{ "t2": "closest: ...; differs: ...", "decoys": { "<option text>": "a learner who confuses X with
+    Y picks this" } }`, one line per wrong option. A wrong option with no real confusion behind it (absurd, not the
+    kind of thing the ask wants, ruled out by the stem) is replaced before review. The reviewer judges the notes.
 
 ## CONTESTED in 3.4: these overlap, and every stem must carry the detail that settles which
 - Hot vs warm vs cold site: the deciding detail is how fast it must run again and what is already there (equipment,
