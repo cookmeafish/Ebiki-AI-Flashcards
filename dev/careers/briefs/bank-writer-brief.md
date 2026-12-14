@@ -30,6 +30,27 @@ or stem, or alone differing in form, length or timing. An artifact shows evidenc
 revoked"), and its `mark` never highlights only the line that is the answer. Before handing back, re-read every
 question as a non-knower.
 
+## The five failures that sank half of the 3.3 pilot (oversight, 2026-12-14): check every question for each
+The first 3.3 draft failed clarity on 47 of 95 questions, almost all for these five. Before handing back, read every
+question once per line below.
+1. **Don't retell the chapter's worked scenarios.** Open the chapter section and list its **Scenario:** paragraphs,
+   decision paths, examples and common confusions first. A question that keeps a chapter scene's situation and
+   decision while changing only names, numbers or places is a retelling: it tests memory of the chapter. Invent a
+   different situation where the same knowledge decides.
+2. **Don't reuse a scene or decision from another objective's bank**, above all 1.4 (cryptography), which already
+   asks most encryption, hashing, masking, tokenization and enclave decisions. Grep `bank/1-*.json` and `bank/2-*.json`
+   for the card's key words before writing; if the decision is already asked there, ask a different one or leave the
+   card short with a reason.
+3. **No negation tells.** No stem, bullet or artifact sentence whose only job is to rule out a wrong option or restate
+   the key ("the machines are not running", "staff already have read rights", "nothing shows the files were touched",
+   "the company already encrypts disks and links"). Describe what happens; to fix a second defensible answer, replace
+   the option, never add a sentence that excludes it.
+4. **No absurd or absolute decoys.** Every wrong option is a real neighboring term or control a knowing reader would
+   weigh, written in the same form and hedging as the key. A decoy that plain reasoning rules out, or a sweeping
+   absolute beside a hedged key, gives the key away.
+5. **Every scenario names a role** (an analyst at a ..., a records manager at a ...), and the same role and
+   organization all the way through the stem.
+
 ## The rules that matter most
 1. Exactly one defensible answer (exactly N for select-N). Every wrong option fails something stated in the stem.
 2. CONTESTED is the big risk in 2.2: vectors OVERLAP (a phishing email can carry a malicious file, an image or a link
