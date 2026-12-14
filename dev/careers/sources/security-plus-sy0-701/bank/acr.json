@@ -1,10 +1,10 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "pilot": "domain 1",
+ "scope": "pilot: the acronyms the package assigns to island 1 (General Security Concepts) by where its cards use them; the public list has no domains",
  "skipped": {
-  "acr-p12": "PKCS #12: no letters to keep",
-  "acr-usb-otg": "On the Go: the initials fall away"
+  "acr-p12": "Written \"PKCS #12\": its letters do not spell out words, so there is nothing to vary.",
+  "acr-usb-otg": "Written \"USB On the Go\": \"on\" and \"the\" carry no letter, so options cannot keep the letters."
  },
  "questions": [
   {
@@ -13,9 +13,9 @@
    "answer": "Transport Layer Security",
    "context": "",
    "wrong": [
-    "Transport Link Security",
     "Transfer Layer Security",
-    "Trusted Layer Security"
+    "Transport Link Security",
+    "Transport Layer Service"
    ],
    "sig": "14xpoi7"
   },
@@ -25,9 +25,9 @@
    "answer": "Authentication, Authorization, and Accounting",
    "context": "",
    "wrong": [
-    "Authentication, Authorization, and Assurance",
-    "Authentication, Authorization, and Archiving",
-    "Assurance, Authorization, and Accountability"
+    "Authentication, Approval, and Accounting",
+    "Authentication, Approval, and Archiving",
+    "Assurance, Approval, and Accounting"
    ],
    "sig": "19xgdu8"
   },
@@ -37,9 +37,9 @@
    "answer": "Public Key Infrastructure",
    "context": "",
    "wrong": [
-    "Private Key Infrastructure",
     "Public Key Integration",
-    "Public Key Identity"
+    "Private Key Integration",
+    "Private Keystore Integration"
    ],
    "sig": "thgvh2"
   },
@@ -49,9 +49,9 @@
    "answer": "Trusted Platform Module",
    "context": "",
    "wrong": [
+    "Total Platform Module",
     "Trusted Protection Module",
-    "Trusted Platform Manager",
-    "Total Platform Module"
+    "Trusted Platform Manager"
    ],
    "sig": "6s4v6l"
   },
@@ -62,8 +62,8 @@
    "context": "",
    "wrong": [
     "Hardware Storage Module",
-    "Hardware Security Manager",
-    "Hybrid Security Module"
+    "Hardware Storage Manager",
+    "Hybrid Storage Module"
    ],
    "sig": "1e07dhf"
   },
@@ -74,8 +74,8 @@
    "context": "",
    "wrong": [
     "Confidentiality, Integrity, Authentication",
-    "Confidentiality, Identity, Availability",
-    "Control, Integrity, Availability"
+    "Control, Integrity, Authentication",
+    "Control, Identity, Authentication"
    ],
    "sig": "lsp6gr"
   },
@@ -85,9 +85,9 @@
    "answer": "Certificate Revocation List",
    "context": "",
    "wrong": [
+    "Credential Revocation List",
     "Certificate Renewal List",
-    "Certificate Revocation Log",
-    "Credential Revocation List"
+    "Certificate Revocation Log"
    ],
    "sig": "kl9lgk"
   },
@@ -97,9 +97,9 @@
    "answer": "Online Certificate Status Protocol",
    "context": "",
    "wrong": [
-    "Online Certificate Signing Protocol",
-    "Open Certificate Status Protocol",
-    "Online Credential Status Protocol"
+    "Online Certificate Status Policy",
+    "Open Certificate Status Policy",
+    "Online Credential Status Policy"
    ],
    "sig": "73yfqr"
   },
@@ -109,9 +109,9 @@
    "answer": "Certificate Signing Request",
    "context": "",
    "wrong": [
-    "Certificate Submission Record",
-    "Certificate Storage Request",
-    "Credential Signing Request"
+    "Certificate Signing Record",
+    "Credential Signing Record",
+    "Credential Storage Record"
    ],
    "sig": "k8upe2"
   },
@@ -133,9 +133,9 @@
    "answer": "Advanced Encryption Standard",
    "context": "",
    "wrong": [
-    "Advanced Encryption System",
-    "Automated Encryption Standard",
-    "Applied Encryption Standard"
+    "Advanced Exchange Standard",
+    "Advanced Exchange System",
+    "Automated Exchange Standard"
    ],
    "sig": "1t6tbxx"
   },
@@ -145,9 +145,9 @@
    "answer": "Secure Hash Algorithm",
    "context": "",
    "wrong": [
-    "Secure Hash Authentication",
-    "Standard Hash Algorithm",
-    "Signed Hash Algorithm"
+    "Secure Hash Archive",
+    "Standard Hash Archive",
+    "Standard Header Archive"
    ],
    "sig": "x7ufrx"
   },
@@ -157,9 +157,9 @@
    "answer": "Rivest, Shamir, & Adleman",
    "context": "",
    "wrong": [
+    "Ritchie, Shamir, & Adleman",
     "Rivest, Shannon, & Adleman",
-    "Rivest, Shamir, & Anderson",
-    "Ritchie, Shamir, & Adleman"
+    "Rivest, Shamir, & Anderson"
    ],
    "sig": "2kevhk"
   },
@@ -169,9 +169,9 @@
    "answer": "Elliptic Curve Cryptography",
    "context": "",
    "wrong": [
-    "Elliptic Curve Certificates",
-    "Encrypted Curve Cryptography",
-    "Elliptic Cipher Cryptography"
+    "Elliptic Cipher Cryptography",
+    "Elliptic Cipher Certificates",
+    "Encrypted Cipher Cryptography"
    ],
    "sig": "udryri"
   },
@@ -181,9 +181,9 @@
    "answer": "Pre-shared Key",
    "context": "",
    "wrong": [
-    "Private Shared Key",
-    "Pre-signed Key",
-    "Public Shared Key"
+    "Pre-shared Kit",
+    "Post-shared Kit",
+    "Post-signed Kit"
    ],
    "sig": "ibdx3j"
   },
@@ -193,9 +193,9 @@
    "answer": "Data Encryption Standard",
    "context": "",
    "wrong": [
-    "Data Encryption System",
-    "Digital Encoding Standard",
-    "Data Encoding Standard"
+    "Dynamic Encryption Standard",
+    "Data Encoding Standard",
+    "Data Encryption System"
    ],
    "sig": "q5fmvr"
   },
@@ -205,9 +205,9 @@
    "answer": "Terminal Access Controller Access-Control System Plus",
    "context": "",
    "wrong": [
-    "Terminal Authentication Controller Access-Control System Plus",
-    "Trusted Access Controller Access-Control System Plus",
-    "Terminal Access Controller Authentication-Control System Plus"
+    "Terminal Access Configuration Access-Control System Plus",
+    "Terminal Access Configuration Access-Control Service Plus",
+    "Trusted Access Configuration Access-Control System Plus"
    ],
    "sig": "zcgg04"
   },
@@ -217,9 +217,9 @@
    "answer": "Incident Response Plan",
    "context": "",
    "wrong": [
-    "Incident Recovery Plan",
-    "Incident Reporting Plan",
-    "Intrusion Response Plan"
+    "Incident Response Portfolio",
+    "Intrusion Response Portfolio",
+    "Intrusion Recovery Portfolio"
    ],
    "sig": "119nlk1"
   },
@@ -229,9 +229,9 @@
    "answer": "Near Field Communication",
    "context": "",
    "wrong": [
-    "Near Field Connection",
     "Network Field Communication",
-    "Near Frequency Communication"
+    "Near Frequency Communication",
+    "Near Field Connection"
    ],
    "sig": "14r1re3"
   },
@@ -241,9 +241,9 @@
    "answer": "Rivest Cipher version 4",
    "context": "",
    "wrong": [
-    "Rapid Cipher version 4",
-    "Random Cipher version 4",
-    "Rivest Cryptography version 4"
+    "Rivest Checksum version 4",
+    "Rivest Checksum variant 4",
+    "Rapid Checksum version 4"
    ],
    "sig": "fml4wx"
   },
@@ -253,9 +253,9 @@
    "answer": "Hash-based Message Authentication Code",
    "context": "",
    "wrong": [
-    "Hash-based Message Access Code",
-    "Hash-based Message Authentication Cipher",
-    "Hash-based Media Authentication Code"
+    "Header-based Message Authentication Code",
+    "Header-based Media Authentication Code",
+    "Header-based Media Access Code"
    ],
    "sig": "wdk95p"
   },
@@ -267,7 +267,7 @@
    "wrong": [
     "Recovery Authority",
     "Restore Agent",
-    "Retrieval Agent"
+    "Recovery Archive"
    ],
    "sig": "1tss456"
   },
@@ -277,9 +277,9 @@
    "answer": "Registration Authority",
    "context": "in certificate issuing",
    "wrong": [
-    "Revocation Authority",
     "Request Authority",
-    "Renewal Authority"
+    "Request Archive",
+    "Request Assembly"
    ],
    "sig": "1tss456"
   },
@@ -289,9 +289,9 @@
    "answer": "Storage Area Network",
    "context": "for shared disk arrays",
    "wrong": [
-    "Storage Access Network",
-    "Shared Area Network",
-    "Secure Area Network"
+    "Storage Area Node",
+    "Secure Area Node",
+    "Secure Access Node"
    ],
    "sig": "15foc8e"
   },
@@ -301,9 +301,9 @@
    "answer": "Subject Alternative Name",
    "context": "in a certificate's fields",
    "wrong": [
-    "Subject Alias Name",
     "Secondary Alternative Name",
-    "Signed Alternative Name"
+    "Subject Alias Name",
+    "Subject Alternative Node"
    ],
    "sig": "15foc8e"
   },
@@ -313,9 +313,9 @@
    "answer": "Diffie-Hellman Ephemeral",
    "context": "",
    "wrong": [
-    "Diffie-Hellman Encryption",
-    "Diffie-Hellman Extended",
-    "Diffie-Hellman Enhanced"
+    "Diffie-Hybrid Ephemeral",
+    "Diffie-Hybrid Encryption",
+    "Discrete-Hybrid Ephemeral"
    ],
    "sig": "16ahoh3"
   },
@@ -325,9 +325,9 @@
    "answer": "Elliptic Curve Diffie-Hellman Ephemeral",
    "context": "",
    "wrong": [
-    "Elliptic Curve Diffie-Hellman Encryption",
-    "Elliptic Curve Diffie-Hellman Extended",
-    "Elliptic Curve Diffie-Hellman Enhanced"
+    "Elliptic Curve Diffie-Hellman Enhanced",
+    "Encrypted Curve Diffie-Hellman Enhanced",
+    "Encrypted Cipher Diffie-Hellman Enhanced"
    ],
    "sig": "5gewjm"
   },
@@ -337,9 +337,9 @@
    "answer": "Perfect Forward Secrecy",
    "context": "",
    "wrong": [
-    "Perfect Forward Signature",
-    "Public Forward Secrecy",
-    "Perfect Final Secrecy"
+    "Persistent Forward Secrecy",
+    "Perfect Fixed Secrecy",
+    "Perfect Forward Signature"
    ],
    "sig": "ifkq47"
   },
@@ -350,8 +350,8 @@
    "context": "",
    "wrong": [
     "Galois Cipher Mode",
-    "Galois Chain Mode",
-    "Generic Counter Mode"
+    "Galois Cipher Method",
+    "Generic Cipher Mode"
    ],
    "sig": "1izcomb"
   },
@@ -361,9 +361,9 @@
    "answer": "Initialization Vector",
    "context": "",
    "wrong": [
-    "Integrity Vector",
-    "Identity Vector",
-    "Isolation Vector"
+    "Initialization Variable",
+    "Integrity Variable",
+    "Integrity Verifier"
    ],
    "sig": "1n8nm94"
   },
@@ -373,9 +373,9 @@
    "answer": "Border Gateway Protocol",
    "context": "",
    "wrong": [
-    "Border Gateway Policy",
-    "Basic Gateway Protocol",
-    "Boundary Gateway Protocol"
+    "Boundary Gateway Protocol",
+    "Border Group Protocol",
+    "Border Gateway Policy"
    ],
    "sig": "1imau27"
   },
@@ -385,9 +385,9 @@
    "answer": "Elliptic Curve Digital Signature Algorithm",
    "context": "",
    "wrong": [
-    "Elliptic Curve Digital Security Algorithm",
-    "Elliptic Curve Data Signature Algorithm",
-    "Encrypted Curve Digital Signature Algorithm"
+    "Elliptic Cipher Digital Signature Algorithm",
+    "Elliptic Cipher Data Signature Algorithm",
+    "Elliptic Cipher Digital Security Algorithm"
    ],
    "sig": "h6yu3v"
   },
@@ -397,9 +397,9 @@
    "answer": "Master Boot Record",
    "context": "",
    "wrong": [
-    "Main Boot Record",
-    "Master Backup Record",
-    "Master Boot Registry"
+    "Master Boot Registry",
+    "Main Boot Registry",
+    "Main Backup Registry"
    ],
    "sig": "cakyw2"
   },
@@ -409,9 +409,9 @@
    "answer": "Ticket Granting Ticket",
    "context": "",
    "wrong": [
-    "Ticket Generating Ticket",
     "Token Granting Ticket",
-    "Ticket Granting Token"
+    "Ticket Generating Ticket",
+    "Ticket Granting Table"
    ],
    "sig": "ru5lwb"
   },
@@ -421,9 +421,9 @@
    "answer": "Encrypted File System",
    "context": "",
    "wrong": [
-    "Enhanced File System",
-    "Encrypted File Storage",
-    "External File System"
+    "Encrypted Format System",
+    "Encrypted Format Storage",
+    "Enhanced Format System"
    ],
    "sig": "1b8klsk"
   },
@@ -434,8 +434,8 @@
    "context": "",
    "wrong": [
     "New Technology File Storage",
-    "Network Transfer File System",
-    "New Trusted File System"
+    "Network Technology File Storage",
+    "Network Transfer File Storage"
    ],
    "sig": "81figu"
   },
@@ -445,9 +445,9 @@
    "answer": "Password-based Key Derivation Function 2",
    "context": "",
    "wrong": [
-    "Password-based Key Derivation Format 2",
-    "Password-based Key Distribution Function 2",
-    "Password-bound Key Derivation Function 2"
+    "Protocol-based Key Derivation Function 2",
+    "Password-based Kernel Derivation Function 2",
+    "Password-based Key Distribution Function 2"
    ],
    "sig": "15dslag"
   },
@@ -457,9 +457,9 @@
    "answer": "Closed-circuit Television",
    "context": "",
    "wrong": [
-    "Closed-circuit Transmission",
     "Closed-camera Television",
-    "Central-circuit Television"
+    "Closed-camera Transmission",
+    "Central-camera Television"
    ],
    "sig": "4tohv9"
   },
@@ -469,9 +469,9 @@
    "answer": "Cipher Block Chaining",
    "context": "",
    "wrong": [
-    "Cipher Byte Chaining",
     "Cipher Block Coding",
-    "Code Block Chaining"
+    "Code Block Coding",
+    "Code Byte Coding"
    ],
    "sig": "8im44u"
   },
@@ -494,8 +494,8 @@
    "context": "",
    "wrong": [
     "Chief Threat Officer",
-    "Chief Testing Officer",
-    "Chief Telemetry Officer"
+    "Chief Threat Operator",
+    "Central Threat Officer"
    ],
    "sig": "12jrpci"
   },
@@ -505,9 +505,9 @@
    "answer": "Digital Signature Algorithm",
    "context": "",
    "wrong": [
-    "Digital Security Algorithm",
-    "Data Signature Algorithm",
-    "Digital Signing Authority"
+    "Digital Signature Authority",
+    "Data Signature Authority",
+    "Data Security Authority"
    ],
    "sig": "cgxj54"
   },
@@ -517,9 +517,9 @@
    "answer": "Electronic Serial Number",
    "context": "",
    "wrong": [
-    "Electronic Security Number",
     "Encrypted Serial Number",
-    "Embedded Serial Number"
+    "Electronic Security Number",
+    "Electronic Serial Node"
    ],
    "sig": "8ageqy"
   },
@@ -529,9 +529,9 @@
    "answer": "Generic Routing Encapsulation",
    "context": "",
    "wrong": [
-    "General Routing Encapsulation",
-    "Generic Routing Encryption",
-    "Generic Relay Encapsulation"
+    "Generic Relay Encapsulation",
+    "Generic Relay Encryption",
+    "General Relay Encapsulation"
    ],
    "sig": "1yc0oos"
   },
@@ -541,9 +541,9 @@
    "answer": "Intermediate Distribution Frame",
    "context": "",
    "wrong": [
-    "Internal Distribution Frame",
-    "Intermediate Data Frame",
-    "Independent Distribution Frame"
+    "Intermediate Distribution Fabric",
+    "Internal Distribution Fabric",
+    "Internal Data Fabric"
    ],
    "sig": "13mxrsr"
   },
@@ -553,9 +553,9 @@
    "answer": "Key Encryption Key",
    "context": "",
    "wrong": [
+    "Kernel Encryption Key",
     "Key Encoding Key",
-    "Key Escrow Key",
-    "Key Expiration Key"
+    "Key Encryption Kernel"
    ],
    "sig": "1wrgddi"
   },
@@ -566,8 +566,8 @@
    "context": "",
    "wrong": [
     "Main Data Frame",
-    "Main Delivery Frame",
-    "Main Division Frame"
+    "Main Data Fabric",
+    "Middle Data Frame"
    ],
    "sig": "1n6th2n"
   },
@@ -577,9 +577,9 @@
    "answer": "Microsoft Challenge Handshake Authentication Protocol",
    "context": "",
    "wrong": [
-    "Microsoft Challenge Handshake Access Protocol",
-    "Microsoft Client Handshake Authentication Protocol",
-    "Microsoft Challenge Hash Authentication Protocol"
+    "Microsoft Challenge Handshake Authentication Process",
+    "Microsoft Client Handshake Authentication Process",
+    "Microsoft Client Hash Authentication Process"
    ],
    "sig": "1xgphr7"
   },
@@ -589,9 +589,9 @@
    "answer": "Peer to Peer",
    "context": "",
    "wrong": [
-    "Pair to Pair",
+    "Pair to Peer",
     "Peer to Proxy",
-    "Port to Port"
+    "Port to Peer"
    ],
    "sig": "1kq3q1e"
   },
@@ -601,9 +601,9 @@
    "answer": "Private Branch Exchange",
    "context": "",
    "wrong": [
-    "Public Branch Exchange",
-    "Private Billing Exchange",
-    "Private Bridge Exchange"
+    "Private Bridge Exchange",
+    "Private Bridge Extension",
+    "Public Bridge Exchange"
    ],
    "sig": "skthkh"
   },
@@ -613,9 +613,9 @@
    "answer": "Pan-tilt-zoom",
    "context": "",
    "wrong": [
-    "Pan-track-zoom",
-    "Position-tilt-zoom",
-    "Pan-tilt-zone"
+    "Pan-tilt-zone",
+    "Pin-tilt-zone",
+    "Pin-track-zone"
    ],
    "sig": "17p9yfo"
   },
@@ -625,9 +625,9 @@
    "answer": "Remotely Triggered Black Hole",
    "context": "",
    "wrong": [
+    "Remotely Triggered Black Host",
     "Routing Triggered Black Hole",
-    "Remotely Tracked Black Hole",
-    "Remotely Triggered Blocking Host"
+    "Remotely Tracked Black Hole"
    ],
    "sig": "9uqn90"
   },
@@ -637,9 +637,9 @@
    "answer": "Simple Certificate Enrollment Protocol",
    "context": "",
    "wrong": [
-    "Simple Certificate Exchange Protocol",
     "Secure Certificate Enrollment Protocol",
-    "Simple Credential Enrollment Protocol"
+    "Secure Credential Enrollment Protocol",
+    "Secure Certificate Exchange Protocol"
    ],
    "sig": "fsfh8"
   },
@@ -647,11 +647,11 @@
    "id": "acr-soc-ulu.0",
    "acr": "acr-soc-ulu",
    "answer": "System on Chip",
-   "context": "",
+   "context": "in hardware design",
    "wrong": [
-    "Security on Chip",
     "System on Card",
-    "Storage on Chip"
+    "Security on Card",
+    "Security on Circuit"
    ],
    "sig": "dvnwvx"
   },
@@ -673,9 +673,9 @@
    "answer": "Unmanned Aerial Vehicle",
    "context": "",
    "wrong": [
-    "Unmanned Autonomous Vehicle",
-    "Unattended Aerial Vehicle",
-    "Unmanned Aerial Viewer"
+    "Unmanned Acoustic Vehicle",
+    "Unmanned Acoustic Viewer",
+    "Unattended Acoustic Vehicle"
    ],
    "sig": "10hc2vx"
   },
@@ -685,9 +685,9 @@
    "answer": "Unshielded Twisted Pair",
    "context": "",
    "wrong": [
-    "Unsecured Twisted Pair",
-    "Unshielded Twin Pair",
-    "Unshielded Twisted Port"
+    "Unshielded Twisted Port",
+    "Unsecured Twisted Port",
+    "Unsecured Twin Port"
    ],
    "sig": "crdptk"
   },
@@ -697,9 +697,9 @@
    "answer": "Visual Basic for Applications",
    "context": "",
    "wrong": [
-    "Visual Basic for Automation",
     "Virtual Basic for Applications",
-    "Visual Builder for Applications"
+    "Visual Builder for Applications",
+    "Visual Basic for Automation"
    ],
    "sig": "1l05a5f"
   },
@@ -709,9 +709,9 @@
    "answer": "Video Teleconferencing",
    "context": "",
    "wrong": [
-    "Voice Teleconferencing",
-    "Video Telecasting",
-    "Virtual Teleconferencing"
+    "Venue Teleconferencing",
+    "Venue Telecasting",
+    "Venue Transmission"
    ],
    "sig": "1sb22el"
   },
@@ -721,9 +721,9 @@
    "answer": "Exclusive Or",
    "context": "",
    "wrong": [
-    "Extended Or",
-    "Exclusive One",
-    "Exclusive Order"
+    "Exclusive Order",
+    "Extended Order",
+    "Extended Output"
    ],
    "sig": "o36huw"
   }

@@ -837,6 +837,12 @@ Checks (pure, `exam/acrChecks.js`, build FAILS on each):
   with a capitalized word the others lack (a tell).
 - A5 own words: `verbatim.mjs` as C19 (short texts: only the 12-word rule applies).
 - A6 sig: equals the package entry's.
+- A7 word-share leak (oversight, 2026-12-14: the first pilot's wrong options each changed one word, so the option
+  sharing the most words with the others was the answer 50 of 60 times): score each option by how many words it
+  shares with the other three (`fold` words, ties split); over the whole bank (at least 20 questions) BOTH the
+  highest-score rule and the lowest-score rule pick the answer at most `ACR_LEAK_MAX` = 35% (chance 25% plus 10
+  points). Built by varying each question's SHAPE: answer in the middle, a wrong option in the middle, or a chain.
+- Context is also required when another package acronym has the same letters in another case (SoC beside SOC).
 What code cannot check is a named reviewer line: p2 blind check (a reader who sees only the acronym and the 4 options
 marks every option that is a REAL expansion anywhere in IT or security; any wrong option marked = fail), p4 fact
 check (the answer matches the public objectives' acronym list or the reviewed fix in `acronym-fixes.json`; each wrong

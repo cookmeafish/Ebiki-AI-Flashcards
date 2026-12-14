@@ -1,7 +1,7 @@
 // The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4 and
 // A6). Invented acronyms only.
 import { describe, it, expect } from 'vitest'
-import { initials, acrSig, checkAcrQuestions } from './acrChecks.js'
+import { initials, acrSig, checkAcrQuestions, wordShareLeak, ACR_LEAK_MAX } from './acrChecks.js'
 
 const ACRS = [
   { id: 'acr-zqp', acronym: 'ZQP', expansions: ['Zonal Query Protocol'] },
@@ -66,6 +66,27 @@ describe('checkAcrQuestions', () => {
     expect(codes([q({ sig: 'zzz' })])).toContain('A6')
     expect(acrSig(ACRS[0])).toBe(acrSig({ ...ACRS[0], tier: 'must' }))
     expect(acrSig(ACRS[0])).not.toBe(acrSig({ ...ACRS[0], expansions: ['Zonal Query Protocols'] }))
+  })
+  it('A1 context: also required when another acronym has the same letters in another case', () => {
+    const acrs = [...ACRS, { id: 'acr-zqp-uul', acronym: 'ZQp', expansions: ['Zonal Query pipe'] }]
+    expect(checkAcrQuestions([q()], acrs).map((f) => f.code)).toContain('A1')
+    expect(checkAcrQuestions([q({ context: 'in tide charts' })], acrs).map((f) => f.code)).not.toContain('A1')
+  })
+  it('A7 word-share leak: over 20+ questions, neither the most-shared nor the least-shared option may find the answer over ACR_LEAK_MAX', () => {
+    expect(ACR_LEAK_MAX).toBe(0.35)
+    // every wrong option one word from the answer: the answer shares the most words every time
+    const center = Array.from({ length: 20 }, () => q())
+    expect(wordShareLeak(center).most).toBe(1)
+    expect(codes(center)).toContain('A7')
+    // the answer at the end of a chain, a wrong option in the middle, or the answer in the middle, mixed
+    const hub = q({ wrong: ['Zonal Quota Protocol', 'Zonal Quota Profile', 'Zone Quota Protocol'] })
+    const chain = q({ wrong: ['Zonal Quota Protocol', 'Zonal Quota Profile', 'Zone Quota Profile'] })
+    const mixed = Array.from({ length: 21 }, (_, i) => [q(), hub, chain][i % 3])
+    const leak = wordShareLeak(mixed)
+    expect(leak.most).toBeLessThanOrEqual(0.35); expect(leak.least).toBeLessThanOrEqual(0.35)
+    expect(codes(mixed)).not.toContain('A7')
+    // under 20 questions the leak is not judged
+    expect(codes(center.slice(0, 5))).not.toContain('A7')
   })
   it('ids: "<acr>.<meaning index>", unique; findings carry code, id and a message; inputs are never mutated', () => {
     expect(codes([q({ id: 'acr-zqp.1' })])).toContain('A1')
