@@ -858,57 +858,6 @@
     }
   },
   {
-    "id": "i3-4-cd363a96.4",
-    "item": "i3-4-cd363a96",
-    "obj": "3.4",
-    "slot": 4,
-    "rev": 2,
-    "cardSig": "1pn0eav",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A storage architect at an online pharmacy sets up the data feed for its hot site, which must take over orders as soon as the main site is lost.",
-    "bullets": [],
-    "ask": "Which method should keep the hot site's data in step with the main site?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Shipping backup tapes to the site each week",
-        "ok": false,
-        "item": null,
-        "why": "Shipped tapes suit a cold site; a hot site needs data that is already current."
-      },
-      {
-        "t": "Restoring the nightly backup at the site each day",
-        "ok": false,
-        "item": "i3-4-379545dc",
-        "why": "Restoring backups before use is how a warm site gets its data; a hot site keeps a current copy."
-      },
-      {
-        "t": "Taking snapshots on the main site's storage",
-        "ok": false,
-        "item": "i3-4-4a34f17a",
-        "why": "Snapshots on the main storage are lost along with the main site."
-      },
-      {
-        "t": "Replicating changes to the site as they happen",
-        "ok": true,
-        "item": "i3-4-f4565630",
-        "why": "Continuous replication keeps the site's copy within minutes of the main site."
-      }
-    ],
-    "detail": "must take over orders as soon as the main site is lost",
-    "runner": null,
-    "edge": null,
-    "explain": "A hot site pairs with replication, which keeps a near-current copy and supports fast failover. Regular backups suit a warm site and shipped backups a cold one.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
-    }
-  },
-  {
     "id": "i3-4-cd363a96.5",
     "item": "i3-4-cd363a96",
     "obj": "3.4",
@@ -2558,6 +2507,327 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Continuity of operations (COOP)"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.0",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the technology part of capacity planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Spreading requests across servers that work alone",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Spreading requests over independent servers is load balancing, a way to use capacity, not to plan it."
+      },
+      {
+        "t": "Applications and servers sized for expected demand",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "The technology part makes sure applications, servers and services can handle the expected demand."
+      },
+      {
+        "t": "Keeping a service up through redundant components",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Redundancy for uptime is high availability."
+      },
+      {
+        "t": "Copying data to a second site as it changes",
+        "ok": false,
+        "item": null,
+        "why": "Copying changes to another site is replication, a recovery technique."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The technology part of capacity planning makes sure applications, servers and services can handle expected demand, scaling up or out as needed. Load balancing and redundancy use that capacity; they do not size it.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.2",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "BEST",
+    "neg": false,
+    "stem": "A university's course registration site is swamped for two days at the start of each term. For the rest of the term it sits nearly idle.",
+    "bullets": [],
+    "ask": "Which approach BEST fits this load?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Buying enough servers for the two busy days",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "partly": true,
+        "why": "It handles the peak, but the servers sit idle almost all term, which wastes money."
+      },
+      {
+        "t": "Sizing the servers for an average day of the term",
+        "ok": false,
+        "item": null,
+        "why": "Average sizing leaves the registration days overloaded."
+      },
+      {
+        "t": "Adding a second site in another region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A second region protects against regional events; it does not match capacity to a short peak."
+      },
+      {
+        "t": "Cloud elasticity that adds servers on those days",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Elastic capacity grows for the two busy days and shrinks after, so it meets the peak without paying for idle servers."
+      }
+    ],
+    "detail": "swamped for two days at the start of each term. For the rest of the term it sits nearly idle",
+    "runner": 0,
+    "edge": "Bought capacity also meets the peak, but it sits idle the rest of the term; elasticity meets the same peak without that waste.",
+    "explain": "Short, sharp peaks suit cloud elasticity, which scales on demand. Owning capacity for the peak works but wastes money the rest of the time; sizing for average fails at the peak.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.3",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Monitoring shows that a payroll provider's application servers have used 4 percent more processor time each month for a year. At last month's peak they reached 85 percent.",
+    "bullets": [],
+    "ask": "What should the capacity planner do with this trend?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Lower the monitoring alert to 70 percent",
+        "ok": false,
+        "item": null,
+        "why": "An earlier alert warns sooner but plans nothing; it only reports the problem."
+      },
+      {
+        "t": "Add servers once the peak reaches 100 percent",
+        "ok": false,
+        "item": null,
+        "why": "Waiting for the limit means adding capacity after users already feel the slowdown."
+      },
+      {
+        "t": "Replace the servers when their lease ends",
+        "ok": false,
+        "item": null,
+        "why": "A lease date follows the contract, not the demand trend."
+      },
+      {
+        "t": "Forecast when the peak will pass the limit",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Usage trends are used to predict when demand outgrows capacity, so more can be added in time."
+      }
+    ],
+    "detail": "4 percent more processor time each month for a year",
+    "runner": null,
+    "edge": null,
+    "explain": "Technology capacity planning monitors usage trends to predict future needs. A steady monthly rise is forecast forward so capacity arrives before the peak passes the limit.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.4",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A startup's web app scales automatically with no upper limit. A flood of bot traffic one night grew it to 400 servers and a very large cloud bill.",
+    "bullets": [],
+    "ask": "Which capacity planning change addresses this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Setting a maximum size and budget for scaling",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Elastic capacity still needs planned limits, because it costs money as it grows."
+      },
+      {
+        "t": "Turning off scaling and sizing for an average day",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Fixed average sizing would fail real peaks."
+      },
+      {
+        "t": "Moving the app to a second cloud provider",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "A second provider spreads provider risk; it does not limit how far scaling grows."
+      },
+      {
+        "t": "Adding a second region for the web app",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A second region would scale just as far under the same traffic."
+      }
+    ],
+    "detail": "scales automatically with no upper limit",
+    "runner": null,
+    "edge": null,
+    "explain": "Cloud elasticity eases technology capacity but still has costs and limits to plan. An autoscaling group has a minimum and maximum size, and planning sets them with a budget in mind.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.5",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following is scaling out?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Replacing a server with a larger one",
+        "ok": false,
+        "item": null,
+        "why": "A bigger machine is scaling up."
+      },
+      {
+        "t": "Adding a standby server that waits idle",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "An idle standby adds redundancy for failover, not capacity for load."
+      },
+      {
+        "t": "Moving a server to a larger data hall",
+        "ok": false,
+        "item": "i3-4-37be8c67",
+        "why": "More floor space is infrastructure, not more computing capacity."
+      },
+      {
+        "t": "Adding more servers that share the load",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Scaling out adds more machines that work together on the load."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Technology capacity grows by scaling up (bigger machines) or scaling out (more machines). An idle standby is redundancy, and a bigger room is infrastructure.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.6",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A streaming service expects 4,500 requests a second at its season finale. Each web server handles 500 requests a second, and the account may run up to 20 servers.",
+    "bullets": [],
+    "ask": "Which setting keeps the group from meeting that peak?",
+    "artifact": {
+      "type": "config",
+      "lines": [
+        "min_size = 2",
+        "max_size = 4",
+        "scale_out_when = cpu > 70% for 5 minutes",
+        "health_check_grace = 300 seconds"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "The minimum sets the floor for quiet times; it does not cap the peak."
+      },
+      {
+        "t": "Line 2",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Four servers at 500 requests a second give 2,000, under half the 4,500 expected."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Scaling on CPU above 70 percent is a normal trigger; the group still stops at its maximum."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "A grace period delays health checks on new servers; it does not cap how many start."
+      }
+    ],
+    "detail": "max_size = 4",
+    "runner": null,
+    "edge": null,
+    "explain": "Autoscaling grows only up to its maximum size. Capacity planning sets that maximum from the forecast peak: 4,500 requests at 500 each needs at least 9 servers, plus headroom.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
     }
   }
 ]

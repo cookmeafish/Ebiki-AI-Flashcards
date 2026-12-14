@@ -42,6 +42,10 @@ reviewer (both tiers AND the fact pass), and the next starts only when MUST fail
     out, notes and all): after writing the stem, list its hard facts (limits, times, counts, what is already in place)
     in the t2 entry as `"facts": [...]`, then check every decoy against each fact. A decoy that a fact rules out (a
     weekly copy beside a one-day loss limit, "weeks to buy servers" beside "servers are installed") is replaced.
+  - **Scope rule** (oversight 2026-12-14: batch 2 failed 25 of 61, 19 on T7, mostly this): a decoy is a real
+    confusion INSIDE the ask's scope. An ask that names a scope ("the people part", "a technology measure", "at this
+    site") takes only decoys of that scope (other people-side measures, never servers or bandwidth); the decoy note
+    names the confusion within it. The build's C30 (warn) flags a decoy naming a word of a sibling scope.
 
 ## CONTESTED in 3.4: these overlap, and every stem must carry the detail that settles which
 - Hot vs warm vs cold site: the deciding detail is how fast it must run again and what is already there (equipment,

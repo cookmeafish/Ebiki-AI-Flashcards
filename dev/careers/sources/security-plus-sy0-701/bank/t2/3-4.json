@@ -15,7 +15,6 @@
   "i3-4-cd363a96.1": "closest: none close; differs: this asks the cost position of a hot site, which no earlier row asks.",
   "i3-4-cd363a96.2": "closest: i1-3-14ab29d1.5 (test a failover to a second site before relying on it); differs: here a need to resume within minutes after losing the data center decides the site type.",
   "i3-4-cd363a96.3": "closest: none close; differs: this reads drill findings for the one that breaks a hot site's current-data property, not which site to choose.",
-  "i3-4-cd363a96.4": "closest: i1-4-6f84eadd.8 (an archive changed in transfer to a recovery site); differs: this picks the data feed that keeps a hot site within minutes of the main site.",
   "i3-4-cd363a96.5": "closest: i1-3-14ab29d1.6 (fail over to a second site during planned work); differs: here the risk of losing the only building decides an alternate site over more nodes.",
   "i3-4-1b23bdb2.0": "closest: none close; differs: this asks what a cold site is against a hot site and clustering.",
   "i3-4-1b23bdb2.1": "closest: none close; differs: this asks the recovery time of a cold site, which no earlier row asks.",
@@ -67,6 +66,77 @@
       "An order of succession": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
       "An alternate facility": "a learner who reads \"while head office cannot be reached\" as a question of where staff work picks this",
       "The return to normal operations": "a learner who thinks any rule for an outage belongs to the switch back picks this"
+    }
+  },
+  "i3-4-2c74369a.0": {
+    "t2": "closest: none close; differs: this asks what technology capacity is, against load balancing, redundancy and replication.",
+    "facts": [],
+    "decoys": {
+      "Spreading requests across servers that work alone": "a learner who confuses load balancing with capacity planning picks this",
+      "Keeping a service up through redundant components": "a learner who treats spare servers for uptime and for demand as one thing picks this",
+      "Copying data to a second site as it changes": "a learner who thinks any server-side resilience measure is technology capacity picks this"
+    }
+  },
+  "i3-4-2c74369a.2": {
+    "t2": "closest: i3-4-2c74369a.1 (size for the peak); differs: here a short peak with long idle time decides elasticity over owning peak capacity.",
+    "facts": [
+      "swamped two days per term",
+      "nearly idle the rest of the term"
+    ],
+    "decoys": {
+      "Buying enough servers for the two busy days": "a learner who knows to size for peak but forgets the cost of idle capacity picks this",
+      "Sizing the servers for an average day of the term": "a learner who plans for typical days picks this",
+      "Adding a second site in another region": "a learner who confuses dispersion with capacity picks this"
+    }
+  },
+  "i3-4-2c74369a.3": {
+    "t2": "closest: i3-4-ce262a1d.4 (measure use first); differs: here measurement already exists, and the decision is to forecast from the trend.",
+    "facts": [
+      "4 percent more each month for a year",
+      "peak reached 85 percent last month"
+    ],
+    "decoys": {
+      "Lower the monitoring alert to 70 percent": "a learner who confuses alerting with planning capacity picks this",
+      "Add servers once the peak reaches 100 percent": "a learner who treats capacity work as a reaction to full use picks this",
+      "Replace the servers when their lease ends": "a learner who ties capacity to hardware renewal dates picks this"
+    }
+  },
+  "i3-4-2c74369a.4": {
+    "t2": "closest: i3-4-2c74369a.2 (elasticity for a short peak); differs: this decides limits on elasticity after it grew without bound, the opposite concern.",
+    "facts": [
+      "no upper limit on scaling",
+      "bot flood grew it to 400 servers",
+      "large bill"
+    ],
+    "decoys": {
+      "Turning off scaling and sizing for an average day": "a learner who answers one bad scaling event by giving up elasticity picks this",
+      "Moving the app to a second cloud provider": "a learner who confuses multi-cloud with controlling capacity picks this",
+      "Adding a second region for the web app": "a learner who confuses dispersion with capacity limits picks this"
+    }
+  },
+  "i3-4-2c74369a.5": {
+    "t2": "closest: none close; differs: this asks what scaling out is, against scaling up, a passive standby and floor space.",
+    "facts": [],
+    "decoys": {
+      "Replacing a server with a larger one": "a learner who mixes up scaling up and scaling out picks this",
+      "Adding a standby server that waits idle": "a learner who confuses a passive standby with added capacity picks this",
+      "Moving a server to a larger data hall": "a learner who confuses technology with infrastructure capacity picks this"
+    }
+  },
+  "i3-4-2c74369a.6": {
+    "t2": "closest: i3-4-2c74369a.4 (an autoscaling maximum set to cap runaway cost); differs: the opposite requirement, a maximum set too low for a forecast peak.",
+    "facts": [
+      "peak 4,500 requests a second",
+      "500 requests a second each",
+      "account allows 20 servers",
+      "max 4 servers",
+      "scale at CPU over 70 percent",
+      "grace 300 seconds"
+    ],
+    "decoys": {
+      "Line 1": "a learner who reads the smallest number as the limit picks this",
+      "Line 3": "a learner who blames the trigger delay for a size cap picks this",
+      "Line 4": "a learner who blames any unfamiliar setting picks this"
     }
   }
 }
