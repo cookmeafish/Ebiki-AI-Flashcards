@@ -12,6 +12,10 @@ The first question for every item: could a reader who knows NO security pick the
 Rule: list the chapter section's **Scenario:** paragraphs, examples, listed uses and common confusions first. The
 rows of a decision table in the chapter ("choosing a method by goal") count as listed uses (oversight, 2026-12-14). A
 question that keeps one's situation AND decision, changing only names, places or numbers, fails.
+Ruling (oversight, 2026-12-14): T1 fails only when a CONCRETE chapter situation (a Scenario paragraph, a worked
+example, an example inside a listed use or table cell) is kept together with its decision. A generic decision-table
+row ("protect data at rest: encryption") or a common confusion applied to a NEW scene passes; a chapter situation
+kept with a DIFFERENT decision passes.
 - FAIL: a field app opens records only inside a named depot area. The chapter's own geofencing example is a device
   that opens data only inside a hospital campus; renaming the area keeps the retelling.
 - PASS: two banks train one fraud model in a cloud enclave and neither may see the other's records. The chapter's
@@ -21,11 +25,17 @@ question that keeps one's situation AND decision, changing only names, places or
 ## T2. Reuses a decision another objective's bank already asks
 Lookup list: `dev/careers/briefs/decisions-<earlier obj>-for-<this obj>.md` (made by `node dev/careers/bank-decisions.mjs`)
 lists the key and deciding detail of every earlier question on the overlapping cards. Check every question against
-it; a row with the same key AND the same deciding fact is a T2 fail.
+it; a row with the same DECIDING FACT is a T2 fail, whether the earlier question asked the cause and this one the fix
+or the other way round (oversight, 2026-12-14: "same key" is not required).
 Rule: grep `bank/1-*.json`, `bank/2-*.json` and the rest of the objective for the card's key words before writing. The
 same deciding property (not merely the same topic) already asked elsewhere fails. Ask a different decision, or leave
 the card short with a reason (a card whose decisions are asked by another bank may go to 4 or 5 with the reason "its
 decisions are asked by the N.N bank").
+- Definition questions on a card that shares its concept with an earlier objective's card: allowed only when the ask
+  differs from the earlier bank's definition ask (oversight, 2026-12-14).
+- Shared from 1.4 (oversight, 2026-12-14): an overlap card's own slots carry ONLY decisions the earlier bank does not
+  ask; the earlier bank's questions on the same concept count toward the card (the build and exam read them as
+  shared). So never pad an overlap card to reach a count: a short own list plus the shared questions is the design.
 - FAIL: two digests of very different files have the same length, so the method is hashing. Fixed length output is
   already the deciding property of a 1.4 question.
 - PASS: phone numbers are hashed before going to an ad partner, and the partner matches them anyway. Hashes of a small
@@ -43,6 +53,9 @@ noun, person or place the new scene no longer has fails, and so does an option o
 Rule: an option that describes or names a course concept that has a card ("Rules on which country's laws govern the
 data", "Segmentation of the folder") carries that card's id in `item`. Never null it to get past the lesson-order rule
 (C16); pick a decoy the lesson has taught instead.
+Ruling (oversight, 2026-12-14): decoys on a LEVEL 1 DEFINITION may come from any card taught earlier, in ANY
+objective, each with its id. If fewer than 3 such decoys fit, the question moves to level 2. C16 is never relaxed:
+lesson order keeps unseen terms away from learners.
 - FAIL: an option describing data sovereignty has `item: null` while the card exists.
 - PASS: the same option with `item` set to the sovereignty card, used only where that card is taught at or before
   the question's level.
@@ -54,6 +67,8 @@ data", "Segmentation of the folder") carries that card's id in `item`. Never nul
 (The build's C27 warning finds a near form of a stem word in the key alone; C10 and C25 find the rest.)
 Rule: no distinctive stem or ask word, or a near form of it (usual/unusual, add/adding, approve/approving), may appear
 in the key alone. The key must be built like the decoys (same opening, grammar and kind of thing).
+"Distinctive" (oversight, 2026-12-14) = a word of 5+ letters, not a common stop word (the build's STOP_WORDS and
+C25_GENERIC lists), and not a word of the tested card's own name.
 - FAIL: the stem says payments run "outside the usual pay run days" and the key alone says "alerting on unusual use".
   Also FAIL: three decoys start "Its own keys ..." and the key alone starts "A key taken from ...".
 - PASS: a stem about a national rule on where records are stored, key "Encrypting data leaves the location duty in
