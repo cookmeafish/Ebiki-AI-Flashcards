@@ -14,6 +14,7 @@ import { featureDataEntries, featureDataRoutes, featureLocalFiles, registerFeatu
 import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
+import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
@@ -2938,7 +2939,11 @@ function apiPlugin() {
               console.warn('[Modes] set aside an unreadable config:', r.dir)
             }
             const modes = results.map((r) => r.mode).filter(Boolean)
-            res.end(JSON.stringify({ modes, activeModeId: meta.activeModeId || (modes[0]?.id) || 1 }))
+            // The selected deck is PER COMPUTER (src/server/activeDeck.js); the shared _meta.json only seeds it.
+            const deckFile = activeDeckPath(SELF_DIR)
+            const active = resolveActiveDeck({ file: deckFile, dataDir: DATA_DIR, metaId: meta.activeModeId, ids: modes.map((m) => m.id), fs, readUtf8 })
+            if (active.adopt) writeActiveDeck({ file: deckFile, dataDir: DATA_DIR, id: active.id, fs, readUtf8, writeFileAtomic, log: (e) => console.log("[Modes] could not record this computer's deck:", e.message) })
+            res.end(JSON.stringify({ modes, activeModeId: active.id || 1 }))
           } catch (e) {
             // A FAILED read (a transient SMB error) is not "no modes": answering an empty list made the
             // client run the legacy ankiformat.json migration and post years-old modes over the real ones.
@@ -2948,6 +2953,12 @@ function apiPlugin() {
         } else if (req.method === 'POST') {
           const handleBody = (bodyStr) => {
             const out = modesPostAnswer(bodyStr, MODES_DIR)
+            // The save ran (fully or in part): remember THIS computer's selected deck for this data folder.
+            if (out.status === 200 || out.status === 503) {
+              let id
+              try { id = JSON.parse(bodyStr)?.activeModeId } catch { id = undefined }
+              writeActiveDeck({ file: activeDeckPath(SELF_DIR), dataDir: DATA_DIR, id, fs, readUtf8, writeFileAtomic, log: (e) => console.log("[Modes] could not record this computer's deck:", e.message) })
+            }
             res.setHeader('Content-Type', 'application/json')
             res.statusCode = out.status
             res.end(JSON.stringify(out.body))
@@ -3405,7 +3416,7 @@ function apiPlugin() {
 const ROOT_GLOB = SELF_DIR.split(path.sep).join('/')
 const APP_ROOT_WATCH_IGNORED = [
   ...DATA_ENTRIES.flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
-  ...['logs', 'electron/last-capture.png', 'launchmode.json', 'chatgpt-auth.json', '.deps-installed', '.npm-install-pending', '.update-snooze',
+  ...['logs', 'electron/last-capture.png', 'launchmode.json', 'active-deck.json', 'chatgpt-auth.json', '.deps-installed', '.npm-install-pending', '.update-snooze',
     '.anki-update-declined', '.app-ready', '.app-status', '.app-splash', '.app-answer', '.launcher.lock.d', '.env.bak', '.env.cleared', '.env.declined']
     .flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
 ]

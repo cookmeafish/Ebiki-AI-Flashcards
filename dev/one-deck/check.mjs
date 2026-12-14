@@ -44,12 +44,14 @@ function makeFolder() {
   put('modes/.deck-records.json', { done: true, at: new Date().toISOString(), report: [] }) // the one-time move already ran
   const env = fs.mkdtempSync(path.join(os.tmpdir(), 'one-deck-env-'))
   fs.writeFileSync(path.join(env, '.env'), `VITE_ANTHROPIC_API_KEY=${FAKE_KEY}\n`)
-  return { data, env }
+  // This computer's own files (the per-computer selected deck), never the real app folder.
+  const local = fs.mkdtempSync(path.join(os.tmpdir(), 'one-deck-local-'))
+  return { data, env, local }
 }
 
-async function startServer({ data, env }) {
+async function startServer({ data, env, local }) {
   const p = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(PORT), '--strictPort'],
-    { cwd: APP, env: { ...process.env, EBIKI_DATA_DIR: data, EBIKI_ENV_DIR: env, EBIKI_BUILT: '0', BROWSER: 'none' }, stdio: 'ignore', detached: true })
+    { cwd: APP, env: { ...process.env, EBIKI_DATA_DIR: data, EBIKI_ENV_DIR: env, EBIKI_LOCAL_DIR: local, EBIKI_BUILT: '0', BROWSER: 'none' }, stdio: 'ignore', detached: true })
   p.on('error', () => {})
   if (!(await waitFor(async () => { try { return (await fetch(`http://localhost:${PORT}/`)).ok } catch { return false } }, 60000))) throw new Error('server did not start')
   return p
@@ -268,9 +270,25 @@ try {
       await goTab(page, 'deck')
       check((await page.$$eval('[data-screen-deck]', (els) => els.map((e) => e.textContent))).every((t) => t.includes('Coral Reefs')), 'a deck new in Anki: the Deck screen follows')
 
+      // PER COMPUTER (owner 2026-12-14): another computer on the share picking a deck writes the shared seed; this
+      // computer keeps its own pick.
       const metaFile = path.join(folder.data, 'modes', '_meta.json')
       const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'))
-      fs.writeFileSync(metaFile, JSON.stringify({ ...meta, activeModeId: 987654 }))
+      fs.writeFileSync(metaFile, JSON.stringify({ ...meta, activeModeId: 102 }))
+      await reload()
+      check((await headerDeck(page))?.includes('Coral Reefs'), "per computer: another computer's pick on the share does not move this one")
+      const localFile = path.join(folder.local, 'active-deck.json')
+      check(fs.existsSync(localFile), "per computer: this computer's pick is kept outside the data folder")
+      // a computer with no pick of its own starts on the shared seed
+      fs.rmSync(localFile, { force: true })
+      await reload()
+      check((await headerDeck(page))?.includes('Star Charts'), 'per computer: with no pick of its own, starts on the last deck picked on the share')
+      // ...and keeps it from then on, even if it never picks (else it went on following every other computer)
+      fs.writeFileSync(metaFile, JSON.stringify({ ...meta, activeModeId: 101 }))
+      await reload()
+      check((await headerDeck(page))?.includes('Star Charts'), 'per computer: a computer that never picks stops following the share after its first start')
+      // stale selection: this computer's own pick names a record that is gone
+      fs.writeFileSync(localFile, JSON.stringify({ byFolder: { [folder.data]: 987654 } }))
       await reload()
       const h = (await headerDeck(page)) || ''
       check(DECKS.concat('Coral Reefs').some((d) => h.includes(d)) && !RECORD_NAMES.some((n) => h.includes(n)), `stale selection (a record that is gone): opens on a real deck (${h})`)
@@ -283,7 +301,7 @@ try {
   await browser.close()
   try { process.kill(-server.pid, 'SIGTERM') } catch { /* gone */ }
   await sleep(800)
-  for (const d of [folder.data, folder.env]) fs.rmSync(d, { recursive: true, force: true })
+  for (const d of [folder.data, folder.env, folder.local]) fs.rmSync(d, { recursive: true, force: true })
 }
 const failed = results.filter((r) => !r.ok).length
 console.log(`\n${results.length - failed} passed, ${failed} failed. Screens: ${OUT}`)

@@ -164,6 +164,12 @@ One modal, `src/components/SettingsModal.jsx`. Rule of thumb: can differ per mod
   nearest `::` parent's record, else `defaultDeckRecord`). A deck list not read yet is UNKNOWN (`ankiDecksUnreadRef`),
   never "no decks": nothing is marked missing or migrated on it. One-time migration: `runDeckMigration`
   (`utils/deckMigration.js` plan, `/api/deck-migration` usage + backup + marker `modes/.deck-records.json`).
+- **The SELECTED deck is PER COMPUTER** (the owner, 2026-12-14: on a shared folder "each computer keeps its own"):
+  `/api/modes` answers `activeModeId` from machine-local `active-deck.json` (code folder, gitignored, one entry per
+  data folder; `src/server/activeDeck.js`, tested; `EBIKI_LOCAL_DIR` moves it for test runs). The shared
+  `modes/_meta.json` is still written but only SEEDS a computer with no pick of its own, which ADOPTS it at its first
+  read (`resolveActiveDeck`; a pick whose record is gone falls to the seed, then the first record). `dev/one-deck/check.mjs`
+  proves it in the real app.
 - **Mode ids are repaired on load**: duplicates (merged shared folders) re-id'd, first wins; string ids → numbers;
   persisted (a duplicate turned a switch into a rename). **A saved `activeModeId` that doesn't exist falls back to
   the first mode.**
