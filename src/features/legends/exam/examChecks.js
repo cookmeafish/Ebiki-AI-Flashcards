@@ -764,7 +764,8 @@ export function ipv6Candidates(s) {
 
 // ── across questions ──
 // `questions` = shaped questions (C1 passed) of one bank build; `opts.allowShort` = at least 6 per card, not 10;
-// `opts.shortOk(cardId)` decides per card instead (a short card needs a recorded reason, see SHORT_REASON_MIN).
+// `opts.shortOk(cardId)` decides per card instead; it may return the card's reason string (a short card needs a
+// recorded reason, see SHORT_REASON_MIN and shortNeed).
 // `opts.cards` = the card ids whose questions are being built (every quizzable card of each objective present).
 export function checkSet(questions, ctx, { allowShort = false, shortOk = null } = {}) {
   const out = []
@@ -820,7 +821,7 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
     if (list.filter((q) => q.kind === 'artifact').length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 artifact questions`))
     if (list.filter((q) => q.pick > 1).length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 select-N questions`))
     const short = shortOk ? shortOk(cid) : allowShort
-    const need = short ? 6 : 10
+    const need = typeof short === 'string' ? shortNeed(short) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
   }
@@ -830,6 +831,15 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
 // A short card's reason (bank/short.json, recorded in the manifest) must say something: at least this many characters.
 export const SHORT_REASON_MIN = 15
 export const shortReasonOk = (r) => typeof r === 'string' && r.trim().length >= SHORT_REASON_MIN
+
+// A card may ship with 4 or 5 questions only when its recorded reason says another objective's bank asks its
+// decisions; a plain short reason keeps 6; no reason keeps 10.
+export const OVERLAP_SHORT_MIN = 4
+export function shortNeed(reason) {
+  if (typeof reason !== 'string' || reason.trim().length < SHORT_REASON_MIN) return 10
+  if (/its decisions are asked by the \d\.\d bank/i.test(reason)) return OVERLAP_SHORT_MIN
+  return 6
+}
 
 const groupBy = (list, fn) => { const m = new Map(); for (const x of list) { const k = fn(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x) } return m }
 export const stemKey = (q) => fold(`${q.stem} ${q.ask}`).replace(/\d+/g, '#')
