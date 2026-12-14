@@ -8,6 +8,13 @@ judgments in `docs/reviews/bank-3-3-pilot-round2-review-a.md`), described in wor
 
 The first question for every item: could a reader who knows NO security pick the key from wording or option shapes?
 
+## Two tiers (oversight, 2026-12-14)
+- **MUST**: the question is wrong, ambiguous (two options fit), gives the key away, or repeats a deciding fact
+  already asked. That is T2, T3, T5, T6, T8, and the T7 lines marked MUST. Shipped banks are re-checked on MUST only.
+- **SHOULD**: exam-realism polish. That is T1, T4, and the T7 lines marked SHOULD (an off-scene decoy, for example).
+- New writing passes both tiers. The fail rate a batch is judged on counts only MUST (target about 10% or below);
+  SHOULD fails are fixed before the stamp but not counted. Report the tier beside each type: `T7 (SHOULD)`.
+
 ## T1. Retells a chapter scenario
 Rule: list the chapter section's **Scenario:** paragraphs, examples, listed uses and common confusions first. The
 rows of a decision table in the chapter ("choosing a method by goal") count as listed uses (oversight, 2026-12-14). A
@@ -42,6 +49,8 @@ decisions are asked by the N.N bank").
   set of possible inputs can be found by guessing: no earlier bank asks that decision.
 
 ## T3. A rewrite not read whole
+Also T3 (oversight, 2026-12-14): an ask or stem that points at the course material itself ("Which channels does the
+card name") instead of the scene.
 Rule: after any rewrite, read the ask, every option, every why and the explain against the NEW stem and artifact. A
 noun, person or place the new scene no longer has fails, and so does an option or why written for the old scene.
 - FAIL: the stem moved contracts from USB sticks into personal cloud folders, but the ask still says "the contracts on
@@ -62,6 +71,9 @@ lesson order keeps unseen terms away from learners.
 - Scope (oversight, 2026-12-14): an id is required only when the option IS a course card's own front (or a plain
   paraphrase of it). A concept from inside a card ("expired certificate", a step of a procedure) may stay null. The
   build's C26 warning finds the card-name-plus-qualifier form.
+- Ruling (oversight, 2026-12-14): an option that is a plain paraphrase of ANOTHER card's front is that card, even when
+  the tested card also lists it inside: set its id. If C16 does not allow that card at this level, pick another decoy.
+- A wrong option may carry the tested card's own id (a wrong claim about the tested term) (oversight, 2026-12-14).
 
 ## T5. The key echoes the stem, or alone differs in form
 (The build's C27 warning finds a near form of a stem word in the key alone; C10 and C25 find the rest.)
@@ -91,9 +103,15 @@ preventive controls).
 - PASS: single-use tokens for pay station references that must not link one driver's visits, with decoys a hash and
   a masked number: both real methods, and both repeat for the same card, which only a knowing reader sees.
 
-- FAIL (oversight, 2026-12-14): one decoy is off scene (it answers a situation the stem never shows) while the others
-  stay plausible; that decoy is dead weight, so the choice is really among three.
-- FAIL (oversight, 2026-12-14): the key is hedged ("can", "may", "mainly") and every decoy is a definite claim; the
+- MUST: a decoy the stem itself contradicts or rules out, an absurd claim, an invented non-term, or an ask only the
+  key can answer. SHOULD: an off-scene or unrealistic decoy that is still not ruled out by the text.
+- FAIL, SHOULD (oversight, 2026-12-14): one decoy is off scene (it answers a situation the stem never shows) while the
+  others stay plausible; that decoy is dead weight, so the choice is really among three.
+- Ruling (oversight, 2026-12-14): "off scene" means the scene makes the decoy impossible or plainly irrelevant. A decoy
+  that is possible in this scene but unlikely passes.
+- Absolute decoys ("always", "every", "never needs") fail beside a hedged key under the next line, and also beside
+  an unhedged key when the absolute alone makes them false to a non-expert (oversight, 2026-12-14).
+- FAIL, MUST (oversight, 2026-12-14): the key is hedged ("can", "may", "mainly") and every decoy is a definite claim; the
   qualified option is usually right. It passes only when at least one decoy carries a comparable qualifier, or the
   decoys are wrong on substance in a way no hedge would rescue.
 
@@ -107,6 +125,9 @@ a neighbor, spot the sign, order steps).
   artifact showing the same thing) is still the same decision.
 - Allowed (oversight, 2026-12-14): one question's decoy may be another question's deciding point inside the same card,
   as long as it is clearly wrong in this question's scene.
+- Ruling (oversight, 2026-12-14): a repeat needs the same DECIDING FACT. The same key with a different deciding fact
+  (a definition, then correcting a misconception about the term) passes. A select-two whose keys are the deciding
+  facts of two sibling questions repeats them.
 
 ## NOT a fail (do not fail these)
 - Describing a mechanism and asking for its name: that is the skill under test.
