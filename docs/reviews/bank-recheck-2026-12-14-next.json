@@ -1,0 +1,944 @@
+[
+ {
+  "id": "i1-4-ad6185df.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i1-4-ad6185df.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.6",
+  "verdict": "REWRITE",
+  "field": "options[0].why and options[2].why",
+  "phrase": "\"output encoding for the context is the main fix\" / \"the reason to keep encoding is that it is the main fix\"",
+  "fix": "Match the card's two main fixes: options[0].why \"A Content Security Policy limits which scripts run, but framework protections and output encoding for the context are the main fixes.\"; options[2].why \"CSP limits scripts from any XSS type; the reason to keep encoding is that it is one of the main fixes.\""
+ },
+ {
+  "id": "i2-3-5aa8abf4.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.9",
+  "verdict": "REWRITE",
+  "field": "explain",
+  "phrase": "The fix is output encoding for the context.",
+  "fix": "\"The main fixes are framework protections and output encoding for the context.\""
+ },
+ {
+  "id": "i2-3-8784cc77.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.8",
+  "verdict": "HOLDS"
+ }
+]
