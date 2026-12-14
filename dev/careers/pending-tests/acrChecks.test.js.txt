@@ -1,7 +1,7 @@
 // The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4 and
 // A6). Invented acronyms only.
 import { describe, it, expect } from 'vitest'
-import { initials, acrSig, checkAcrQuestions, wordShareLeak, ACR_LEAK_MAX } from './acrChecks.js'
+import { spellsAcronym, acrSig, checkAcrQuestions, wordShareLeak, ACR_LEAK_MAX } from './acrChecks.js'
 
 const ACRS = [
   { id: 'acr-zqp', acronym: 'ZQP', expansions: ['Zonal Query Protocol'] },
@@ -14,16 +14,31 @@ const q = (over = {}) => ({ id: 'acr-zqp.0', acr: 'acr-zqp', answer: 'Zonal Quer
   wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Query Profile'], sig: acrSig(ACRS[0]), ...over })
 const codes = (qs) => checkAcrQuestions(qs, ACRS).map((f) => f.code)
 
-describe('initials', () => {
-  it('first letter of each word; "and", "of", "the", "for", "to", "in", "on", "a" and "&" skipped; brackets dropped', () => {
-    expect(initials('Zonal Query Protocol')).toBe('ZQP')
-    expect(initials('Quill, Reed, & Ash')).toBe('QRA')
-    expect(initials('Rule of the Port for a Node')).toBe('RPN')
-    expect(initials('Velvet Tide Shield (VT over Kelp)')).toBe('VTS')
+describe('spellsAcronym (A2): the words give every letter of the acronym, in order', () => {
+  it('a word gives its first letter, then any later letters in order; a word may give none, but the first gives the first', () => {
+    expect(spellsAcronym('ZQP', 'Zonal Query Protocol')).toBe(true)
+    expect(spellsAcronym('QRA', 'Quill, Reed, & Ash')).toBe(true)
+    expect(spellsAcronym('MSB', 'Moonstone Bay')).toBe(true) // "Moonstone" carries M and S
+    expect(spellsAcronym('KC4', 'Kelp Cipher version 4')).toBe(true)
+    expect(spellsAcronym('SoK', 'Shell on Kelp')).toBe(true)
+    expect(spellsAcronym('ZQP', 'Query Zonal Protocol')).toBe(false)
   })
-  it('each hyphenated part counts, a digit run counts as itself', () => {
-    expect(initials('Pre-keyed Exchange')).toBe('PKE')
-    expect(initials('Kelp Cipher version 4')).toBe('KCV4')
+  it('X from a word starting "ex" or "cross", a digit run from the number or its number word, "+" from "Plus"', () => {
+    expect(spellsAcronym('XQ', 'Exterior Quay')).toBe(true)
+    expect(spellsAcronym('XQ', 'Cross-quay')).toBe(true)
+    expect(spellsAcronym('R2R', 'Reef to Reef')).toBe(true)
+    expect(spellsAcronym('KEL-256', 'Kelp Exchange Layer 256-bit')).toBe(true)
+    expect(spellsAcronym('KAB+', 'Kelp Access Board Plus')).toBe(true)
+  })
+  it('THE SIX THE FIRST RULE MISSED (each drops a letter carried inside a word): all fail', () => {
+    expect(spellsAcronym('VTC', 'Venue Transmission')).toBe(false)
+    expect(spellsAcronym('CCTV', 'Closed-camera Transmission')).toBe(false)
+    expect(spellsAcronym('CFB', 'Cipher Forwarding')).toBe(false)
+    expect(spellsAcronym('CFB', 'Cipher Filtering')).toBe(false)
+    expect(spellsAcronym('XOR', 'Extended Output')).toBe(false)
+    expect(spellsAcronym('TSIG', 'Transaction Security')).toBe(false)
+    // and their real answers pass
+    for (const [a, t] of [['VTC', 'Video Teleconferencing'], ['CCTV', 'Closed-circuit Television'], ['CFB', 'Cipher Feedback'], ['XOR', 'Exclusive Or'], ['TSIG', 'Transaction Signature']]) expect(spellsAcronym(a, t)).toBe(true)
   })
 })
 
@@ -45,8 +60,9 @@ describe('checkAcrQuestions', () => {
     expect(codes([{ ...two, context: 'for relay networks' }])).toContain('A1')
     expect(codes([q({ context: 'in queries' })])).toContain('A1')
   })
-  it('A2 initials: every wrong option fits the answer\'s letters', () => {
+  it('A2: every wrong option spells the acronym (spellsAcronym)', () => {
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Request Protocol'] })])).toContain('A2')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Quarter'] })])).toContain('A2')
   })
   it('A3 never right: not the answer, not each other, not any expansion or listed spelling of any acronym (by meaning)', () => {
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'The Zonal Query Protocols', 'Zonal Query Profile'] })])).toContain('A3')
@@ -84,6 +100,9 @@ describe('checkAcrQuestions', () => {
     const mixed = Array.from({ length: 21 }, (_, i) => [q(), hub, chain][i % 3])
     const leak = wordShareLeak(mixed)
     expect(leak.most).toBeLessThanOrEqual(0.35); expect(leak.least).toBeLessThanOrEqual(0.35)
+    // the HUB (most options one word away) and a CHAIN END (exactly one option one word away) count the same way
+    expect(leak.hub).toBeLessThanOrEqual(0.35); expect(leak.end).toBeLessThanOrEqual(0.35)
+    expect(wordShareLeak(center).hub).toBe(1)
     expect(codes(mixed)).not.toContain('A7')
     // under 20 questions the leak is not judged
     expect(codes(center.slice(0, 5))).not.toContain('A7')

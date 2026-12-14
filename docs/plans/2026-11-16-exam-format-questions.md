@@ -827,10 +827,13 @@ the question naming the field, never a word of the answer ("in storage networkin
 `expansions` joined, so a changed list drops the question until passed again (C18's rule).
 Checks (pure, `exam/acrChecks.js`, build FAILS on each):
 - A1 shape: 3 wrong, strings, no dash, no `<`; `acr` exists in the package and `answer` is one of its expansions.
-- A2 initials: `initials(w) === initials(answer)` for every wrong option, where `initials` takes the first letter of
-  every word after `expansionKey`-style cleanup (brackets dropped, "and", "of", "the", "for", "to", "in", "on", "a"
-  skipped, hyphenated parts each count, a digit run counts as itself). Options solved by initials are the failure
-  this form avoids, so every option must fit the letters.
+- A2 spells the acronym (rewritten 2026-12-14: oversight found 6 options a first-letters-only rule passed although a
+  letter of the acronym was missing, such as a B gone from a two-word CFB option): `spellsAcronym(acronym, w)` must
+  be true for every wrong option, the same test every real answer of the package passes (321 of 321). The words, in
+  order, give the acronym's letters: each word its first letter and then any later letters in order (one word may
+  carry two, a "Tele-conferencing" kind of word giving T and C), or none (but the first word gives the first
+  letter); X may come from a word starting "ex" or "cross"; a digit run from that number or its number word ("to"
+  for 2, "for" for 4); "+" from "Plus". Brackets are dropped. (`dev/careers/acr-spells.mjs` is the preview.)
 - A3 never right: `expansionKey(w)` differs from the key of EVERY expansion and listed spelling of EVERY acronym in
   the package (a near miss that is another real term teaches a false fact), from the answer, and from each other.
 - A4 parallel: each wrong has the answer's word count within 1 and length within 40%; no option is the only one
@@ -841,7 +844,10 @@ Checks (pure, `exam/acrChecks.js`, build FAILS on each):
   sharing the most words with the others was the answer 50 of 60 times): score each option by how many words it
   shares with the other three (`fold` words, ties split); over the whole bank (at least 20 questions) BOTH the
   highest-score rule and the lowest-score rule pick the answer at most `ACR_LEAK_MAX` = 35% (chance 25% plus 10
-  points). Built by varying each question's SHAPE: answer in the middle, a wrong option in the middle, or a chain.
+  points). Built by varying each question's SHAPE: answer in the middle, a wrong option in the middle, or a chain,
+  picked by a hash of the question id (never its order). Two more rules count the same way, also at most 35%: the
+  HUB (the option with the most others one word away) and a CHAIN END (an option with exactly one other one word
+  away). Pilot: 32.6%, 29.9%, 33.8%, 28.8%.
 - Context is also required when another package acronym has the same letters in another case (SoC beside SOC).
 What code cannot check is a named reviewer line: p2 blind check (a reader who sees only the acronym and the 4 options
 marks every option that is a REAL expansion anywhere in IT or security; any wrong option marked = fail), p4 fact

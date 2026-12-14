@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '')
 const { fnv } = await import(root + '/src/features/legends/hash.js')
+const { spellsAcronym } = await import(root + '/dev/careers/acr-spells.mjs')
 const pkg = JSON.parse(fs.readFileSync(root + '/public/careers/security-plus-sy0-701.json', 'utf8'))
 const byId = new Map(pkg.areas.flatMap((a) => a.acronyms || []).map((e) => [e.id, e]))
 const SKIP = new Set(['and', 'of', 'the', 'for', 'to', 'in', 'on', 'a'])
@@ -22,12 +23,12 @@ const D = {
   'acr-crl': [['', [['Credential', 'Cryptographic'], ['Renewal', 'Registration'], ['Log', 'Ledger']]]],
   'acr-ocsp': [['', [['Open', 'Offline'], ['Credential', 'Cipher'], ['Signing', 'Session'], ['Policy', 'Process']]]],
   'acr-csr': [['', [['Credential', 'Cipher'], ['Storage', 'Submission'], ['Record', 'Registry']]]],
-  'acr-ca': [['', [['Credential', 'Cipher'], ['Agent', 'Administrator']]]],
+  'acr-ca': [['', [['Credential', 'Configuration'], ['Agent', 'Administrator']]]],
   'acr-aes': [['', [['Automated', 'Applied'], ['Exchange', 'Encoding'], ['System', 'Scheme']]]],
   'acr-sha': [['', [['Standard', 'Signed'], ['Header', 'Hybrid'], ['Archive', 'Agent']]]],
   'acr-rsa': [['', [['Ritchie', 'Rogers'], ['Shannon', 'Schneier'], ['Anderson', 'Atkins']]]],
   'acr-ecc': [['', [['Encrypted', 'Exponential'], ['Cipher', 'Circle'], ['Certificates', 'Checksum']]]],
-  'acr-psk': [['', [['Post', 'Peer'], ['signed', 'synced'], ['Kit', 'Kernel']]]],
+  'acr-psk': [['', [['Port', 'Pass'], ['signed', 'synced'], ['Keyring', 'Kit']]]],
   'acr-des': [['', [['Dynamic', 'Direct'], ['Encoding', 'Exchange'], ['System', 'Scheme']]]],
   'acr-tacacs-': [['', [['Trusted', 'Transport'], null, ['Configuration', 'Connection'], null, null, ['Service', 'Scheme'], null]]],
   'acr-irp': [['', [['Intrusion', 'Internal'], ['Recovery', 'Reporting'], ['Portfolio', 'Pipeline']]]],
@@ -38,7 +39,7 @@ const D = {
     ['in certificate issuing', [['Request', 'Renewal'], ['Archive', 'Assembly']]]],
   'acr-san': [['for shared disk arrays', [['Secure', 'Shared'], ['Access', 'Aggregate'], ['Node', 'Namespace']]],
     ['in a certificate\'s fields', [['Secondary', 'Signed'], ['Alias', 'Additional'], ['Node', 'Notation']]]],
-  'acr-dhe': [['', [['Discrete', 'Dual'], ['Hybrid', 'Hash'], ['Encryption', 'Extended']]]],
+  'acr-dhe': [['', [['Dixon', 'Dalton'], ['Hoffman', 'Hartman'], ['Envelope', 'Extended']]]],
   'acr-ecdhe': [['', [['Encrypted', 'Exponential'], ['Cipher', 'Chain'], null, null, ['Enhanced', 'Embedded']]]],
   'acr-pfs': [['', [['Persistent', 'Private'], ['Fixed', 'Final'], ['Signature', 'Session']]]],
   'acr-gcm': [['', [['Generic', 'Global'], ['Cipher', 'Chain'], ['Method', 'Mask']]]],
@@ -50,9 +51,9 @@ const D = {
   'acr-efs': [['', [['Enhanced', 'External'], ['Format', 'Folder'], ['Storage', 'Service']]]],
   'acr-ntfs': [['', [['Network', 'Native'], ['Transfer', 'Trusted'], ['Format', 'Folder'], ['Storage', 'Service']]]],
   'acr-pbkdf2': [['', [['Protocol', 'Private'], null, ['Kernel', 'Keyring'], ['Distribution', 'Delivery'], ['Format', 'Filter'], null]]],
-  'acr-cctv': [['', [['Central', 'Controlled'], ['camera', 'channel'], ['Transmission', 'Telemetry']]]],
+  'acr-cctv': [['', [['Central', 'Controlled'], ['camera', 'channel'], ['Teleview', 'Televising']]]],
   'acr-cbc': [['', [['Code', 'Checksum'], ['Byte', 'Buffer'], ['Coding', 'Compression']]]],
-  'acr-cfb': [['', [['Code', 'Checksum'], ['Forwarding', 'Filtering']]]],
+  'acr-cfb': [['', [['Code', 'Checksum'], ['Forward Block', 'Filter Block']]]],
   'acr-cto': [['', [['Central', 'Corporate'], ['Threat', 'Testing'], ['Operator', 'Overseer']]]],
   'acr-dsa': [['', [['Data', 'Distributed'], ['Security', 'Signing'], ['Authority', 'Architecture']]]],
   'acr-esn': [['', [['Encrypted', 'Embedded'], ['Security', 'System'], ['Node', 'Name']]]],
@@ -63,16 +64,16 @@ const D = {
   'acr-mschap': [['', [null, ['Client', 'Cipher'], ['Hash', 'Header'], ['Access', 'Assurance'], ['Process', 'Policy']]]],
   'acr-p2p': [['', [['Pair', 'Port'], ['Proxy', 'Path']]]],
   'acr-pbx': [['', [['Public', 'Protected'], ['Bridge', 'Billing'], ['Extension', 'Express']]]],
-  'acr-ptz': [['', [['Pin', 'Pivot'], ['track', 'turn'], ['zone', 'zero']]]],
+  'acr-ptz': [['', [['Pivot', 'Push'], ['track', 'turn'], ['zone', 'zero']]]],
   'acr-rtbh': [['', [['Routing', 'Randomly'], ['Tracked', 'Timed'], ['Blocking', 'Bounded'], ['Host', 'Header']]]],
-  'acr-scep': [['', [['Secure', 'Signed'], ['Credential', 'Cipher'], ['Exchange', 'Escrow'], ['Policy', 'Process']]]],
+  'acr-scep': [['', [['Signed', 'Staged'], ['Credential', 'Cipher'], ['Exchange', 'Escrow'], ['Policy', 'Process']]]],
   'acr-soc-ulu': [['in hardware design', [['Security', 'Storage'], ['Card', 'Circuit']]]],
-  'acr-tsig': [['', [['Transfer', 'Trusted'], ['Security', 'Session']]]],
-  'acr-uav': [['', [['Unattended', 'Unified'], ['Acoustic', 'Assisted'], ['Viewer', 'Visor']]]],
+  'acr-tsig': [['', [['Transfer', 'Trusted'], ['Signal', 'Sigma']]]],
+  'acr-uav': [['', [['Unattended', 'Unified'], ['Acoustic', 'Arctic'], ['Vector', 'Venture']]]],
   'acr-utp': [['', [['Unsecured', 'Uncoated'], ['Twin', 'Tangled'], ['Port', 'Patch']]]],
   'acr-vba': [['', [['Virtual', 'Vector'], ['Builder', 'Binary'], ['Automation', 'Analytics']]]],
-  'acr-vtc': [['', [['Venue', 'Vocal'], ['Telecasting', 'Transmission']]]],
-  'acr-xor': [['', [['Extended', 'Exempt'], ['Order', 'Output']]]],
+  'acr-vtc': [['', [['Venue', 'Vocal'], ['Telecasting', 'Teleconnecting']]]],
+  'acr-xor': [['', [['Extended', 'Exempt'], ['Order', 'Origin']]]],
 }
 const SKIPPED = {
   'acr-p12': 'Written "PKCS #12": its letters do not spell out words, so there is nothing to vary.',
@@ -81,13 +82,13 @@ const SKIPPED = {
 
 const tokens = (s) => s.split(/([\s,\-&]+)/)
 const slots = (toks) => toks.map((t, i) => (i % 2 === 0 && t && !SKIP.has(t.toLowerCase()) ? i : -1)).filter((i) => i >= 0)
-function build(answer, alts, n) {
+function build(answer, alts, h) {
   const toks = tokens(answer); const pos = slots(toks)
   if (alts.length !== pos.length) throw new Error(`alts ${answer}: ${alts.length} for ${pos.length} words`)
   const P = pos.map((p, k) => ({ p, a: alts[k] })).filter((x) => x.a)
-  const r = n % P.length; const [x, y, z] = [P[r], P[(r + 1) % P.length], P.length > 2 ? P[(r + 2) % P.length] : null]
+  const r = Math.floor(h / 3) % P.length; const [x, y, z] = [P[r], P[(r + 1) % P.length], P.length > 2 ? P[(r + 2) % P.length] : null]
   const sub = (base, at, w) => { const t = [...base]; t[at.p] = w; return t }
-  const A = toks; const shape = ['center', 'hub', 'chain'][n % 3]
+  const A = toks; const shape = ['center', 'hub', 'chain'][h % 3]
   let o
   if (shape === 'center') o = [sub(A, x, x.a[0]), sub(A, y, y.a[0]), z ? sub(A, z, z.a[0]) : sub(A, x, x.a[1])]
   else if (shape === 'hub') { const B = sub(A, x, x.a[0]); o = [B, sub(B, y, y.a[0]), z ? sub(B, z, z.a[0]) : sub(B, y, y.a[1])] }
@@ -95,13 +96,14 @@ function build(answer, alts, n) {
   return { shape, wrong: o.map((t) => t.join('')) }
 }
 const questions = []
-let n = 0
+const SALT = process.env.ACR_SALT || ''
 for (const [acr, metas] of Object.entries(D)) {
   const e = byId.get(acr); if (!e) throw new Error('unknown ' + acr)
   if (metas.length !== e.expansions.length) throw new Error('meanings ' + acr)
   const sig = fnv(e.expansions.join('\u0001'))
   metas.forEach(([context, alts], i) => {
-    const { shape, wrong } = build(e.expansions[i], alts, n++)
+    const { shape, wrong } = build(e.expansions[i], alts, parseInt(fnv(`${acr}.${i}${SALT}`), 36))
+    for (const w of wrong) if (!spellsAcronym(e.acronym, w)) throw new Error(`A2: "${w}" cannot spell ${e.acronym}`)
     questions.push({ id: `${acr}.${i}`, acr, answer: e.expansions[i], context, wrong, sig, shape })
   })
 }
@@ -116,10 +118,17 @@ function rule(q, pickMax) {
   return tied.includes(0) ? 1 / tied.length : 0
 }
 const rate = (pickMax) => questions.reduce((m, q) => m + rule(q, pickMax), 0) / questions.length
+const oneSwap = (a, b) => { const x = a.split(/[\s,\-&]+/), y = b.split(/[\s,\-&]+/); return x.length === y.length && x.filter((w, i) => w !== y[i]).length === 1 }
+function nbRule(q, pick) {
+  const o = [q.answer, ...q.wrong]; const nb = o.map((a, i) => o.filter((b, j) => i !== j && oneSwap(a, b)).length)
+  const tied = pick === 'hub' ? nb.map((v, i) => (v === Math.max(...nb) ? i : -1)) : nb.map((v, i) => (v === 1 ? i : -1))
+  const t = tied.filter((i) => i >= 0); return t.length ? (t.includes(0) ? 1 / t.length : 0) : 0.25
+}
+const nbRate = (pick) => questions.reduce((m, q) => m + nbRule(q, pick), 0) / questions.length
 const out = root + '/dev/careers/sources/security-plus-sy0-701/bank/acr.json'
 const scope = 'pilot: the acronyms the package assigns to island 1 (General Security Concepts) by where its cards use them; the public list has no domains'
 fs.writeFileSync(out, JSON.stringify({ course: 'security-plus-sy0-701', format: 1, scope, skipped: SKIPPED,
   questions: questions.map(({ shape, ...q }) => q) }, null, 1) + '\n')
 console.log(questions.length, 'questions ->', out)
 console.log('shapes', Object.entries(questions.reduce((m, q) => ((m[q.shape] = (m[q.shape] || 0) + 1), m), {})))
-console.log(`most-shared rule picks the answer ${(100 * rate(true)).toFixed(1)}%, least-shared ${(100 * rate(false)).toFixed(1)}% (chance 25%)`)
+console.log(`picks the answer: most-shared ${(100 * rate(true)).toFixed(1)}%, least-shared ${(100 * rate(false)).toFixed(1)}%, hub ${(100 * nbRate('hub')).toFixed(1)}%, chain end ${(100 * nbRate('end')).toFixed(1)}% (chance 25%)`)
