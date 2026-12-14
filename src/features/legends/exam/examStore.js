@@ -3,17 +3,26 @@
 // mutated. File shape: { v: 1, cards: { <cardId>: '<order string of chars 0-9a-f>' } }.
 
 import { notePicked } from './bank.js'
+import { fnv } from '../hash.js'
 
 // The storage key of a mode/domain pick file: `xq-pick-<mode>-d<domain>`.
 // `mode` is modeId as lower-case alphanumerics and dashes (empty -> 'default').
 // `domain` must be a positive integer (a number or a numeric string like '2');
-// anything else (0, 'x', 2.5, ...) -> null.
+// anything else (0, 'x', 2.5, over 9999, ...) -> null.
 export function pickKey(modeId, domain) {
   let mode = String(modeId ?? 'default').toLowerCase().replace(/[^a-z0-9-]/g, '')
   if (mode === '') mode = 'default'
   const n = typeof domain === 'string' && /^\d+$/.test(domain) ? Number(domain) : domain
-  if (!Number.isInteger(n) || n < 1) return null
-  return `xq-pick-${mode}-d${n}`
+  if (!Number.isInteger(n) || n < 1 || n > 9999) return null // a key must stay short and valid
+  const tail = `-d${n}`
+  if (`xq-pick-${mode}${tail}`.length <= 64) return `xq-pick-${mode}${tail}`
+  // Too long: shorten the mode part and append a short hash of the FULL
+  // cleaned mode, so two different long modes never share a key. fnv is
+  // base-36, so the hash is always [a-z0-9].
+  const hash = fnv(mode)
+  const budget = 64 - 'xq-pick-'.length - tail.length - 1 - hash.length
+  const short = budget > 0 ? mode.slice(0, budget) : ''
+  return `xq-pick-${short}-${hash}${tail}`
 }
 
 // A stored pick file -> a fresh, valid { v: 1, cards } state. A value with
