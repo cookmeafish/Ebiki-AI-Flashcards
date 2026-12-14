@@ -86,6 +86,11 @@ C25_GENERIC lists), and not a word of the tested card's own name.
 - PASS: a stem about a national rule on where records are stored, key "Encrypting data leaves the location duty in
   place": it shares no distinctive word with the stem, and the decoys are statements of the same shape.
 
+- FAIL, MUST (2026-12-14, agreement test): an odd-one-out shape. When every decoy shares an opening word or
+  pattern the key alone lacks ("Static RSA ...", "Static DH ...", "Static RSA ..." beside "ECDHE ..."), a reader picks
+  the odd one without knowing why, even when that word is the decision itself. Fix: make at least one decoy break the
+  pattern too ("DH with a fixed server key").
+
 ## T6. Negation: a sentence whose only job is to rule out an option
 Rule: no stem, bullet or artifact sentence that states what did NOT happen, or what is NOT there, when its only use is
 to exclude a decoy. Describe what happens; to fix a second defensible answer, replace the option.
@@ -109,8 +114,8 @@ preventive controls).
   others stay plausible; that decoy is dead weight, so the choice is really among three.
 - Ruling (oversight, 2026-12-14): "off scene" means the scene makes the decoy impossible or plainly irrelevant. A decoy
   that is possible in this scene but unlikely passes.
-- Absolute decoys ("always", "every", "never needs") fail beside a hedged key under the next line, and also beside
-  an unhedged key when the absolute alone makes them false to a non-expert (oversight, 2026-12-14).
+- FAIL, MUST: absolute decoys ("always", "every", "never needs") fail beside a hedged key under the next line, and
+  also beside an unhedged key when the absolute alone makes them false to a non-expert (oversight, 2026-12-14).
 - FAIL, MUST (oversight, 2026-12-14): the key is hedged ("can", "may", "mainly") and every decoy is a definite claim; the
   qualified option is usually right. It passes only when at least one decoy carries a comparable qualifier, or the
   decoys are wrong on substance in a way no hedge would rescue.

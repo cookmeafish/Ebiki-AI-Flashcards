@@ -57,3 +57,18 @@ Two fresh Opus reviewers judged the same 20 questions independently against dev/
 - i2-1-28f3af6b.3 (B): 'Flooding the site with traffic' describes distributed denial of service, which has the card i2-4-0690524d (2.4, taught after 2.1), but its item is null in a level 1 question.
 - i3-3-5cffdf3b.3 (A): 1.4 masking .6 already decides that an analyst whose filter queries on a masked column infer the hidden values shows masking hides only the display (key: restrict her ad hoc access). This question asks the cause of the same deciding fact.
 - i3-3-5cffdf3b.3 (B): The 1.4 bank's i1-4-95a8f79d.6 has an analyst whose queries filtering on a masked column reveal its values (fix: restrict her ad hoc access). This question has the same inference through range filters on a masked salary column and asks the cause.
+
+## Re-judge of the 3 disputed questions under the tiered rubric (b71926acba)
+| id | A | B |
+|---|---|---|
+| i2-2-8b31aa6a.6 | FAIL T7 (MUST): "never needs patches" decoy | FAIL T7 (MUST): same decoy |
+| i2-2-57f77aca.1 | PASS | FAIL T7 (SHOULD): found USB stick decoy |
+| i2-1-28f3af6b.3 | FAIL T4 (SHOULD): DDoS paraphrase with no id | FAIL T4 (SHOULD): same |
+| i1-4-79529e36.5, T5 only | PASS | FAIL T5: three decoys start "Static", key alone does not |
+
+- Verdict agreement over the 20: 19 of 20 (95%). On the MUST tier alone: 20 of 20 (57f77aca.1 is no MUST fail for
+  either; 79529e36.5 already fails MUST under T8 for both).
+- The two remaining gaps got rubric lines: the absolute-decoy line is MUST, and an odd-one-out shape (every decoy
+  shares an opening the key lacks) is a T5 MUST fail even when the differing word is the decision.
+- Shipped 10 on MUST: 3 certain T8 repeats (3daafe07.6, 79529e36.5, 6739a71b.9), plus 8b31aa6a.6 (an absolute decoy)
+  and aacde5b1.5 (a decoy the stem contradicts): 5 of 10 under the final rubric.
