@@ -845,7 +845,8 @@ Checks (pure, `exam/acrChecks.js`, build FAILS on each):
   shares with the other three (`fold` words, ties split); over the whole bank (at least 20 questions) BOTH the
   highest-score rule and the lowest-score rule pick the answer at most `ACR_LEAK_MAX` = 35% (chance 25% plus 10
   points). Built by varying each question's SHAPE: answer in the middle, a wrong option in the middle, or a chain,
-  picked by a hash of the question id (never its order). Two more rules count the same way, also at most 35%: the
+  dealt in equal thirds per island in the order of a hash of the question id (never id order; `hash % 3` alone gave
+  one island 55% answer-in-the-middle and a 55% leak). Two more rules count the same way, also at most 35%: the
   HUB (the option with the most others one word away) and a CHAIN END (an option with exactly one other one word
   away). Pilot: 32.6%, 29.9%, 33.8%, 28.8%.
 - Context is also required when another package acronym has the same letters in another case (SoC beside SOC).
