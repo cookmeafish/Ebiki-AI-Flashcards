@@ -81,3 +81,14 @@ T1 judged against section 3.3 of `dev/careers/out/next/knowledge/d3.md`; T2 agai
 - **Select-two with one key repeating a sibling** (08b20131.6 TEE = .3's key). T8's ruling covers two keys only.
 - **Odd-one-out by structure, not opening word** (00111565.5). The T5 MUST line speaks of a shared opening word or
   pattern; failed here as a pattern, but the C27/C10 build checks may not catch a "<X> of <Y>" shape.
+
+## Round 10 (2 new questions)
+
+Blind solve (before reading the rubric or the bank):
+- i3-3-413e22f2.8: picked "Extra verification for sign-ins made abroad" (= key). Sure: about 80%. twoFit: weak, "Impossible travel alerts instead of the country block" also keeps a location signal and lets the partners in; it loses only because it is detective and drops the protection the stem says the block gave.
+- i3-3-00111565.3: picked "Granting the login select rights and nothing else" (= key). Sure: about 95%. twoFit: no.
+
+| id | verdict | type (tier) | evidence |
+|---|---|---|---|
+| i3-3-413e22f2.8 | PASS | | T1: the chapter's listed use "require extra verification from unusual places" is a generic row with no concrete scene; the travelling-partners scene is new, and the chapter Scenario (Toronto then Singapore) is impossible travel, not this. T2: no 2.4 row asks a step-up instead of a block (fb7f .6/.7 are VPN false positives, .9 correct-password takeover); the t2 note names a real difference. T8: .7 is how attackers pass the block, .1 a VPN weakness, .6 picking the method; none asks how the restriction acts on real travellers. T9: the impossible-travel decoy keeps a location signal but blocks nothing, so the automated attacks the stem says the block stopped return; a knowing reader rejects it, though the ask could say "keeps the protection" to close the gap fully (blind twoFit flag, weak). T5/T7: no key-only stem word, decoys are real neighbors in the same gerund/noun shape. C16 line for the 2.4 decoy is expected. |
+| i3-3-00111565.3 | FAIL | T8 (MUST) | Same deciding fact as .2: permissions, not masking, segmentation or encryption at rest, control what an account may do (read vs change/delete). The three decoys are .2's three decoys and each fails for the same reason .2's whys give ("changes what is shown, not what it may do", "decides where data lives", "decryption does not split read from delete"). The app-takeover detail does not discriminate any option. It also repeats .6's decision (cut a principal holding more than it needs down to read, "read rather than modify"), and sits on i2-1-5d300acf.5 (least privilege for an over-rights account), so the t2 note's difference ("an application login, a database grant") is the scene, not the deciding fact. T1 passes (chapter Scenario is an intern on a finance share). Fix: drop it and leave the card short with the reason "read-vs-change and least-privilege decisions are asked by .2, .6 and 2.1", or ask a decision no sibling asks. |
