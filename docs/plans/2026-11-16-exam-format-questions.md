@@ -1372,6 +1372,10 @@ order it gets built (most useful to a learner first):
 7. The bar on a phone: 56 CSS px is 76 real px at the default zoom; measure on a small phone and trim it to the
    plan's height.
 8. Up and Down in the option list say the row they land on (screen readers).
+9. Review, per question: the lesson link (a layer; Back returns to the same question), Learn it, Add to deck, Report
+   (D7.7). The judge: "a miss is explained but leads nowhere" without them; next after this list's first two.
+10. Acronym expansion in the review's explanation block (D2.5 item 4, `expandAcronyms` from the package's list).
+11. Review on a phone: the filter header fills the first screen; shrink it so a question shows without scrolling.
 Done since 1.85.0: the Submit confirm is a neutral go-ahead named "Submit answers" (the shared confirm got a `tone`
 option; every other confirm is unchanged).
 

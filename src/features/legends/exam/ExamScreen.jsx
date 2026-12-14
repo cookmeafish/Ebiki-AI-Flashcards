@@ -4,12 +4,12 @@
 // count listed before Start (oversight's rule, D7.9). A running exam is saved in THIS WINDOW (platform.kv) on every
 // change and resumes after a reload. Nothing here changes the map or records a review in the learner's deck.
 // Pure parts: composeExam (what is asked), examRun (the run state), examClock (the time), examScore (the score).
-// Not built yet (open in the plan): history and trend (D7.8), the review screen (D7.7), the cross-window marker
+// Not built yet (open in the plan, D7.10): history and trend (D7.8), the review's per-question links, the cross-window marker
 // (G-R1/G-R2), used-slot rotation (D7.2), task items.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { C, FONT, RADIUS, SHADOW } from '../../../config/tokens'
 import { ChunkyButton, Card, Modal, tCount } from '../../ui'
-import { useActivityBusy } from '../../registry'
+import { useActivityBusy, useNavEntry } from '../../registry'
 import { useHelpEntry } from '../../kit/useHelp'
 import { platform } from '../../../platform'
 import { loadCareer, useNarrow } from '../CareerMap'
@@ -18,6 +18,8 @@ import { shapeExamQuestion } from './examQuestion'
 import { newRun, runReducer, runSummary, isAnswered, upgradeRun, runAgeDays, isStale } from './examRun'
 import { createExamClock, startClock, tickClock, pauseClock, timeLeft, isTimeUp, dueWarnings, restoreClock } from './examClock'
 import { scoreRun } from './examScore'
+import ExamReview from './ExamReview'
+import { objectiveBreakdown } from './examBreakdown'
 
 export const EXAM_SIZE = 90
 const MINUTE = 60_000
@@ -25,6 +27,7 @@ const TIME_MODES = [{ id: 'standard', mul: 1 }, { id: 'x15', mul: 1.5 }, { id: '
 const TIME_KEY = 'ebiki-exam-time'
 const LETTERS = 'ABCDEFG'
 const SAVE_EVERY_MS = 5000
+const PEEK_MS = 5000 // how long "Time left" shows the time when the timer is hidden
 const runKey = (course) => `ebiki-exam-run-${course}`
 const stateKey = (course) => `${runKey(course)}-state`
 const resultKey = (course) => `${runKey(course)}-result`
@@ -75,6 +78,15 @@ function readSaved(courseId, map) {
   if (u.run.course !== courseId || u.run.mapCreatedAt !== map?.createdAt) return { other: u.run }
   return { run: u.run }
 }
+// The last finished result of this course on this map, or null (none, damaged, or from a course since started over).
+function readLastResult(courseId, map) {
+  const v = platform.kv.getJson(resultKey(courseId), null)
+  if (!v || typeof v !== 'object' || !Number.isInteger(v.total) || !Number.isInteger(v.right) || !Number.isFinite(v.at)) return null
+  if (v.mapCreatedAt !== undefined && map?.createdAt !== undefined && v.mapCreatedAt !== map.createdAt) return null
+  const rv = v.review
+  const okReview = rv && Array.isArray(rv.items) && rv.items.every((it) => it && it.q && Array.isArray(it.order)) && rv.answers && typeof rv.answers === 'object'
+  return { ...v, review: okReview ? { items: rv.items, answers: rv.answers, struck: rv.struck || {}, flags: rv.flags || {} } : null }
+}
 const clearSaved = (courseId) => { platform.kv.remove(runKey(courseId)); platform.kv.remove(stateKey(courseId)) }
 // The nearest box that scrolls vertically goes back to its top (never scrollIntoView: it also moved the page root).
 function scrollBoxTop(el) {
@@ -95,6 +107,14 @@ export default function ExamScreen({ ctx, map, onExit }) {
   const [saved, setSaved] = useState({})
   const [run, setRun] = useState(null)
   const [score, setScore] = useState(null)
+  // The finished run, kept in memory for the review (D7.7); `reviewing` is a Back step of its own.
+  const [doneRun, setDoneRun] = useState(null)
+  const [lastResult, setLastResult] = useState(null)
+  const [reviewing, setReviewing] = useState(false)
+  useNavEntry('legends.examReview', phase === 'result' && reviewing ? 'review' : null, (v) => setReviewing(v === 'review'), { rest: null })
+  // Set once the review opens on this result, so the result shown after it puts focus back on its button.
+  const reviewedRef = useRef(false)
+  if (reviewing) reviewedRef.current = true
   const [saveFailed, setSaveFailed] = useState(false)
   const alive = useRef(true)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
@@ -108,7 +128,7 @@ export default function ExamScreen({ ctx, map, onExit }) {
     setPhase('loading')
     const [p, b] = await Promise.all([loadCareer(courseId), loadBank(courseId)])
     if (!alive.current) return
-    setPkg(p); setBank(b); setSaved(readSaved(courseId, mapRef.current))
+    setPkg(p); setBank(b); setSaved(readSaved(courseId, mapRef.current)); setLastResult(readLastResult(courseId, mapRef.current))
     setPhase(p && b ? 'start' : 'none')
   }, [courseId, mapCreatedAt])
   useEffect(() => { load() }, [load])
@@ -132,8 +152,12 @@ export default function ExamScreen({ ctx, map, onExit }) {
   const finish = (r, { timedOut = false } = {}) => {
     const s = scoreRun(r)
     const res = { kind: r.kind, timeMode: r.opts?.time, usedMs: r.clock?.usedMs || 0, pauses: r.clock?.pauses || 0, timedOut, at: Date.now(), ...s, rows: undefined }
-    platform.kv.setJson(resultKey(courseId), res)
+    // The last result is kept WITH its questions as asked, so the start screen can reopen it and its review (the
+    // run was already this size in the same store while it ran). Keyed to this map: a course started over drops it.
+    const review = { items: r.items, answers: r.answers, struck: r.struck, flags: r.flags }
+    platform.kv.setJson(resultKey(courseId), { ...res, mapCreatedAt: r.mapCreatedAt, review })
     clearSaved(courseId)
+    setDoneRun(r); setReviewing(false); reviewedRef.current = false
     setScore(res); setRun(null); setSaved({}); setPhase('result')
   }
 
@@ -149,8 +173,13 @@ export default function ExamScreen({ ctx, map, onExit }) {
     </Card>
   )
   if (phase === 'run' && run) return <ExamRun ctx={ctx} pkg={pkg} initial={run} saveFailed={saveFailed} onSaveFailed={() => setSaveFailed(true)} onFinish={finish} onLeave={onExit} />
-  if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={score} onBack={onExit} onAgain={() => { setScore(null); load() }} />
-  return <ExamStart t={t} pkg={pkg} bank={bank} saved={saved} onBegin={begin} onResume={resume} onDiscard={discard} onBack={onExit} />
+  if (phase === 'result' && score && reviewing && doneRun) {
+    return <ExamReview t={t} run={doneRun} pkg={pkg} onBack={() => setReviewing(false)}
+      domainName={(d) => { const i = pkg.areas.findIndex((a, k) => domainNo(a, k) === d); return i < 0 ? d : t('lgx_examDomainName', { n: d, title: pkg.areas[i].title }) }} />
+  }
+  if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={score} onBack={onExit} onReview={doneRun ? () => setReviewing(true) : null} returnToReview={reviewedRef.current} onAgain={() => { reviewedRef.current = false; setScore(null); setDoneRun(null); setReviewing(false); load() }} />
+  return <ExamStart t={t} pkg={pkg} bank={bank} saved={saved} last={lastResult}
+    onLast={() => { reviewedRef.current = false; setScore(lastResult); setDoneRun(lastResult.review || null); setReviewing(false); setPhase('result') }} onBegin={begin} onResume={resume} onDiscard={discard} onBack={onExit} />
 }
 
 // The way in, on the course overview (D7: one tap to the card, one to Start; no island needs to be cleared).
@@ -169,7 +198,7 @@ export function ExamEntryCard({ t, onOpen }) {
 const titleStyle = { margin: 0, fontFamily: FONT.display, fontSize: 24, color: C.ink }
 const lineStyle = { margin: 0, fontSize: 14, color: C.inkDim, lineHeight: 1.5 }
 
-function ExamStart({ t, pkg, bank, saved, onBegin, onResume, onDiscard, onBack }) {
+function ExamStart({ t, pkg, bank, saved, last, onLast, onBegin, onResume, onDiscard, onBack }) {
   const [timeMode, setTimeMode] = useState(() => { const v = platform.kv.get(TIME_KEY); return TIME_MODES.some((m) => m.id === v) ? v : 'standard' })
   const pickTime = (v) => { setTimeMode(v); platform.kv.set(TIME_KEY, v) }
   // Composed once per visit, so the counts on screen are the questions Start gives.
@@ -189,6 +218,12 @@ function ExamStart({ t, pkg, bank, saved, onBegin, onResume, onDiscard, onBack }
     <div style={{ maxWidth: 720, margin: '20px auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }} data-exam-start>
       <Card style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 12, padding: 'clamp(12px, 3vw, 18px)' }}>
         <h2 style={titleStyle}>{full ? t('lgx_examTitle') : t('lgx_examPartialTitle')}</h2>
+        {last && (
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', padding: 10, borderRadius: RADIUS.md, border: `1px solid ${C.border}` }} data-exam-last>
+            <span style={{ ...lineStyle, color: C.ink }}>{t('lgx_examLastLine', { right: last.right, total: last.total, date: new Date(last.at).toLocaleDateString() })}</span>
+            <ChunkyButton variant="ghost" color={C.info} onClick={onLast}>{t('lgx_examLastOpen')}</ChunkyButton>
+          </div>
+        )}
         {r && (
           <div role="region" aria-label={t('lgx_examResumeHead')} style={{ display: 'grid', gap: 10, padding: 12, borderRadius: RADIUS.md, border: `2px solid ${C.info}` }} data-exam-resume>
             <strong style={{ color: C.ink }}>{t('lgx_examResumeHead')}</strong>
@@ -276,6 +311,10 @@ function ExamRun({ ctx, pkg, initial, saveFailed, onSaveFailed, onFinish, onLeav
   const [gridOpen, setGridOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [hideTime, setHideTime] = useState(false)
+  const [peek, setPeek] = useState(false)
+  const peekTimer = useRef(null)
+  useEffect(() => () => clearTimeout(peekTimer.current), [])
+  const peekTime = () => { setPeek(true); clearTimeout(peekTimer.current); peekTimer.current = setTimeout(() => setPeek(false), PEEK_MS) }
   const [warn, setWarn] = useState('')
   const [announce, setAnnounce] = useState('')
   const doneRef = useRef(false)
@@ -423,8 +462,17 @@ function ExamRun({ ctx, pkg, initial, saveFailed, onSaveFailed, onFinish, onLeav
           reader, and the counter shortens to "2/18". */}
       <div ref={barRef} style={{ position: 'sticky', top: 0, zIndex: 2, background: C.bg, display: 'flex', gap: compact ? 6 : 8, alignItems: 'center', padding: '6px 0', borderBottom: `1px solid ${C.border}`, boxShadow: `0 -40px 0 ${C.bg}` }} data-exam-bar>
         {/* The shadow paints the page colour ABOVE the stuck bar too, so no question text shows over it. */}
-        <span style={{ fontWeight: 800, color: C.ink, minWidth: compact ? 0 : 64, whiteSpace: 'nowrap' }} data-exam-time
-          aria-label={!timed ? t('lgx_examNoTimer') : hideTime ? t('lgx_examTimerHidden') : undefined}>{!timed ? (compact ? '∞' : t('lgx_examNoTimer')) : hideTime ? (compact ? '⏱' : t('lgx_examTimerHidden')) : clockText(left)}</span>
+        {timed && hideTime ? (
+          // Timer hidden: one tap shows the time left for a few seconds, then it hides again (D7.10 item 3).
+          <button type="button" onClick={() => { peekTime(); setAnnounce(t('lgx_examTimeLeftIs', { time: clockText(left) })) }} data-exam-time data-exam-peek
+            aria-label={peek ? t('lgx_examTimeLeftIs', { time: clockText(left) }) : t('lgx_examTimeLeft')}
+            style={{ ...barBtn, fontWeight: 800, whiteSpace: 'nowrap', minWidth: compact ? 0 : 64 }}>
+            {peek ? clockText(left) : (compact ? '⏱' : t('lgx_examTimeLeft'))}
+          </button>
+        ) : (
+          <span style={{ fontWeight: 800, color: C.ink, minWidth: compact ? 0 : 64, whiteSpace: 'nowrap' }} data-exam-time
+            aria-label={!timed ? t('lgx_examNoTimer') : undefined}>{!timed ? (compact ? '∞' : t('lgx_examNoTimer')) : clockText(left)}</span>
+        )}
         <span style={{ color: C.inkDim, fontWeight: 700, flex: '1 1 auto', whiteSpace: 'nowrap' }} aria-label={t('lgx_examQOf', { n: i + 1, total: run.items.length })}>{compact ? `${i + 1}/${run.items.length}` : t('lgx_examQOf', { n: i + 1, total: run.items.length })}</span>
         <button type="button" style={{ ...barBtn, borderColor: run.flags[i] ? C.warning : C.border, color: run.flags[i] ? C.warning : C.ink }} aria-pressed={!!run.flags[i]} aria-label={t('lgx_examFlag')} onClick={() => act({ type: 'flag', index: i })}>⚑{compact ? '' : ` ${t('lgx_examFlag')}`}</button>
         <button type="button" style={barBtn} aria-label={t('lgx_examGrid')} onClick={() => setGridOpen(true)}>▦{compact ? '' : ` ${t('lgx_examGrid')}`}</button>
@@ -579,14 +627,21 @@ function ExamGrid({ t, open, run, onClose, onGo, onSubmit }) {
 
 const band = (pct) => (pct >= 80 ? 'high' : pct >= 60 ? 'mid' : 'low')
 
-function ExamResult({ t, pkg, score, onBack, onAgain }) {
+function ExamResult({ t, pkg, score, onBack, onAgain, onReview, returnToReview = false }) {
   const pct = score.total ? Math.round((score.right / score.total) * 100) : 0
   const headRef = useRef(null)
-  useEffect(() => { scrollBoxTop(headRef.current); headRef.current?.focus({ preventScroll: true }) }, [])
+  const reviewBtnRef = useRef(null)
+  // Back from the review lands on the button the learner left from; a fresh result starts at its heading.
+  useEffect(() => {
+    const btn = returnToReview ? reviewBtnRef.current?.querySelector('button') : null
+    if (btn) btn.focus()
+    else { scrollBoxTop(headRef.current); headRef.current?.focus({ preventScroll: true }) }
+  }, [])
   const domains = pkg.areas.map((a, i) => {
     const d = score.byDomain[domainNo(a, i)] || { asked: 0, right: 0 }
     return { a, i, ...d, pct: d.asked ? Math.round((d.right / d.asked) * 100) : null }
   }).filter((d) => d.asked).sort((x, y) => x.pct - y.pct)
+  const byObjective = objectiveBreakdown(score.byObj, pkg)
   // What to study next (D7.6): the weakest objectives with a miss, named as the course names them, at most 3.
   const objName = new Map(pkg.areas.flatMap((a) => (a.sections || []).map((s) => [String(s.id), s.short || s.title])))
   const studyNext = Object.entries(score.byObj || {})
@@ -607,6 +662,7 @@ function ExamResult({ t, pkg, score, onBack, onAgain }) {
           <li>{tCount(t, 'lgx_resFlagged', score.flagged)}</li>
         </ul>
         <p style={{ ...lineStyle, color: C.ink }}>{t(`lgx_resBand_${band(pct)}`)} {t('lgx_examHonesty')}</p>
+        {onReview && <div ref={reviewBtnRef}><ChunkyButton color={C.info} onClick={onReview}>{t('lgx_revOpen')}</ChunkyButton></div>}
       </Card>
       <Card style={{ display: 'grid', gap: 8 }}>
         <div style={{ overflowX: 'auto' }}><table style={{ borderCollapse: 'collapse', fontSize: 13, color: C.ink, width: '100%', overflowWrap: 'break-word' }} data-exam-result-domains>
@@ -622,6 +678,23 @@ function ExamResult({ t, pkg, score, onBack, onAgain }) {
             ))}
           </tbody>
         </table></div>
+        {/* Each domain opens to its objectives (D7.6); under TOO_FEW questions says so and shows no percentage. */}
+        <div style={{ display: 'grid', gap: 6 }} data-exam-result-objectives>
+          {domains.map((d) => {
+            const rows = byObjective[domainNo(d.a, d.i)] || []
+            if (!rows.length) return null
+            return (
+              <details key={d.a.id} style={{ border: `1px solid ${C.border}`, borderRadius: RADIUS.sm, padding: '6px 10px' }}>
+                <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 700, color: C.ink }}>{t('lgx_resObjToggle', { n: domainNo(d.a, d.i), title: d.a.title })}</summary>
+                <ul style={{ margin: '6px 0 2px', paddingLeft: 18, color: C.ink, fontSize: 13, display: 'grid', gap: 3, lineHeight: 1.45 }}>
+                  {rows.map((o) => (
+                    <li key={o.id}>{t(o.tooFew ? 'lgx_resObjRowFew' : 'lgx_resObjRow', { id: o.id, name: o.short, right: o.right, asked: o.asked, pct: o.pct })}</li>
+                  ))}
+                </ul>
+              </details>
+            )
+          })}
+        </div>
         {score.kind !== 'full' && <p style={lineStyle}>{t('lgx_resPartialNote')}</p>}
       </Card>
       {studyNext.length > 0 && (
