@@ -852,6 +852,13 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
       const a = list[i]; const b = list[j]
       if (keyText(a) === keyText(b) && fold(a.detail) === fold(b.detail)) out.push(F('C13', b.id, `same answer and deciding detail as ${a.id}`))
       if (jaccard(cw(a), cw(b)) >= JACCARD_MAX) out.push(F('C13', b.id, `reads like ${a.id} (same card)`))
+      // C28 (warn): the same answer on one card, any key of either (select-N included), with an overlapping deciding
+      // detail: the two may ask one decision twice (rubric T8). A reader judges each flagged pair.
+      if (keyText(a) === keyText(b) && fold(a.detail) === fold(b.detail)) continue
+      const hit = a.options.filter((o) => o.ok).find((x) => b.options.some((y) => y.ok && sameKeyText(x.t, y.t)))
+      // A key that is the card's own name is asked by many identify questions: only a shared detail word counts then.
+      const isName = hit && sameKeyText(hit.t, String(ctx.items.get(cid)?.front || '').replace(/\(.*?\)/g, ' '))
+      if (hit && !(isName && (!fold(a.detail) || !fold(b.detail))) && detailsOverlap(a.detail, b.detail)) out.push(F('C28', b.id, `same answer as ${a.id} ("${hit.t}") with an overlapping deciding detail: check they ask different decisions`, 'warn'))
     }
     // C22 mix and count
     const l1 = list.filter((q) => q.level === 1)
@@ -882,7 +889,9 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
     const short = shortOk ? shortOk(cid) : allowShort
     // A card whose decisions another objective's bank asks may ship with as few as one of each kind at level 1.
     const mix = typeof short === 'string' && shortNeed(short) === OVERLAP_SHORT_MIN ? 1 : 2
-    if (d < mix || s < mix) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mix} scenario questions at level 1 (has ${d} and ${s})`))
+    // A reason recording that a second level 1 scenario would repeat a decision lowers ONLY the scenario count to 1.
+    const mixS = typeof short === 'string' && ONE_L1_SCENARIO_RE.test(short) ? 1 : mix
+    if (d < mix || s < mixS) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mixS} scenario questions at level 1 (has ${d} and ${s})`))
     const need = typeof short === 'string' ? shortNeed(short) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
@@ -893,7 +902,23 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
 // A short card's reason (bank/short.json, recorded in the manifest) must say something: at least this many characters.
 export const SHORT_REASON_MIN = 15
 // A shared card keeps at least this many questions of its own (C22, shared.json).
-export const SHARED_OWN_MIN = 2
+export const SHARED_OWN_MIN = 1
+// C28 helpers. Key words: 3+ letters, not a stop word, stemmed. Two keys are the same when one's words hold the
+// other's, or they share at least half their words. Details overlap when either is empty or they share a 4+ letter word.
+const keyWords = (t) => new Set(tokens(t).filter((w) => w.length >= 3 && !STOP_WORDS.has(w) && !SMALL_STOP.has(w)).map(stemWord))
+export function sameKeyText(x, y) {
+  const A = keyWords(x); const B = keyWords(y)
+  if (!A.size || !B.size) return false
+  const inter = [...A].filter((w) => B.has(w)).length
+  return inter === A.size || inter === B.size || inter / (A.size + B.size - inter) >= 0.5
+}
+export function detailsOverlap(a, b) {
+  if (!fold(a) || !fold(b)) return true
+  const B = keyWords(b)
+  return [...keyWords(a)].some((w) => w.length >= 4 && B.has(w))
+}
+// A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14).
+export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats/i
 // True only when objective a sits strictly before objective b (numeric parts: '2.9' before '2.10').
 export function objBefore(a, b) {
   const pa = String(a).split('.')

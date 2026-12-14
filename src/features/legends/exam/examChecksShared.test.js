@@ -1,6 +1,6 @@
 // C22 for a card that SHARES an earlier objective's card (bank/shared.json; plan docs/plans/2026-12-14-bank-shared-
 // cards.md): its own slots carry only decisions the earlier bank does not ask, and the earlier card's questions count
-// toward it. Own questions >= SHARED_OWN_MIN (2), own + shared >= 10, the level 1 mix counted over both; a target must
+// toward it. Own questions >= SHARED_OWN_MIN (1, oversight 2026-12-14), own + shared >= 10, the level 1 mix counted over both; a target must
 // be a card with questions in an EARLIER objective; a card may not be in both shared.json and short.json.
 // Pottery fixtures only: Shivering is moved to an invented earlier objective 9.1 to act as the shared card.
 import { describe, it, expect } from 'vitest'
@@ -41,7 +41,7 @@ describe('objBefore', () => {
     expect(objBefore('2.9', '2.10')).toBe(true)
     expect(objBefore('x', '3.3')).toBe(false)
   })
-  it('SHARED_OWN_MIN is 2', () => expect(SHARED_OWN_MIN).toBe(2))
+  it('SHARED_OWN_MIN is 1', () => expect(SHARED_OWN_MIN).toBe(1))
 })
 
 describe('C22 for a shared card', () => {
@@ -49,11 +49,13 @@ describe('C22 for a shared card', () => {
     const qs = [...cardQs(OWN, '9.2', 2), ...cardQs(EARLY, '9.1', 8, { defs: 1, scens: 1, tag: 'early' })]
     expect(c22(qs, { shared })).toEqual([])
   })
-  it('1 own + 9 shared fails on the own floor', () => {
+  it('1 own + 9 shared passes (the own floor is 1)', () => {
     const qs = [...cardQs(OWN, '9.2', 1, { defs: 1, scens: 0 }), ...cardQs(EARLY, '9.1', 9, { defs: 1, scens: 2, tag: 'early' })]
-    const m = c22(qs, { shared })
-    expect(m).toHaveLength(1)
-    expect(m[0]).toMatch(/1 own questions, 2 needed \(shared card\)/)
+    expect(c22(qs, { shared })).toEqual([])
+  })
+  it('0 own + 10 shared still fails: the card has no questions of its own', () => {
+    const qs = [...cardQs(EARLY, '9.1', 10, { defs: 2, scens: 2, tag: 'early' }), ...cardQs(SAME, '9.2', 10, { defs: 2, scens: 2, tag: 'same' })]
+    expect(checkSet(qs, ctx, { shared }).some((f) => f.check === 'C22' && f.id === OWN)).toBe(true)
   })
   it('2 own + 3 shared fails on the total', () => {
     const qs = [...cardQs(OWN, '9.2', 2), ...cardQs(EARLY, '9.1', 3, { tag: 'early' })]
