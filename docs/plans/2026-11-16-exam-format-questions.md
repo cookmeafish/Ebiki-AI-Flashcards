@@ -865,7 +865,9 @@ boss 40% level 1 and 60% level 2, later regions 20 / 80, raids and the final rai
 format the learner has met (D4.5) plus at most ONE not met yet (free on a miss).
 
 W16 in a fight, decided: (a) `revealsAnother(a, b)` checks only what is on screen BEFORE an answer: a question's
-stem, bullets, artifact and option texts must not contain the key text (4 or more letters, `fold`, whole phrase) of
+stem, bullets, artifact and option texts must not contain the key text (4 or more letters and digits, or a short
+ALL-CAPS single word that is not a plain word like IT, since an acronym named in a stem gives its answer away; `fold`,
+whole phrase; built in `exam/reveals.js`, an own option equal to the key after a leading "the/a/an" allowed) of
 another question of the fight, except as one of its own options; a clash replaces the later question. (b)
 `orderForFight` puts a card's own question before any question that lists that card as a wrong option. (c)
 Explanations teach: after an answer, a why line may make a later question easier. That is accepted in fights and
