@@ -60,3 +60,26 @@ describe('C22 count with the short floor', () => {
     expect(countFails(card(4), withReason(PLAIN))[0].msg).toMatch(/4 questions, 6 needed/)
   })
 })
+
+// The level 1 mix (oversight, 2026-12-14): a card at the overlap floor needs 1 definition and 1 scenario at level 1,
+// under the overlap reason only; every other card keeps 2 and 2.
+describe('C22 level 1 mix with the short floor', () => {
+  const mk = (spec) => spec.map(([kind, level], i) => ({ ...potteryLevel1(), cardSig: cardSig(POTTERY_CARDS.crazing), id: `i9-2-4be07a13.${i}`, slot: i, kind, level, stem: `Batch ${'abcdefghij'[i]} stem words${'x'.repeat(i)}.` }))
+  const mixFails = (qs, opts) => checkSet(qs, ctx, opts).filter((f) => f.check === 'C22' && f.id === POTTERY_CARDS.crazing.id && /needs at least/.test(f.msg))
+  const oneAndOne = [['definition', 1], ['scenario', 1], ['scenario', 2], ['artifact', 2]]
+  const oneAndOneSix = [['definition', 1], ['scenario', 1], ['scenario', 2], ['scenario', 2], ['artifact', 2], ['definition', 2]]
+  it('an overlap card with 1 definition and 1 scenario at level 1 passes', () => {
+    expect(mixFails(mk(oneAndOne), { shortOk: () => OVERLAP })).toEqual([])
+  })
+  it('an overlap card with no level 1 scenario fails, naming 1 and 1', () => {
+    const r = mixFails(mk([['definition', 1], ['scenario', 2], ['scenario', 2], ['artifact', 2]]), { shortOk: () => OVERLAP })
+    expect(r).toHaveLength(1)
+    expect(r[0].msg).toMatch(/at least 1 definition and 1 scenario/)
+  })
+  it('a non-overlap card with 1 and 1 fails, plain reason or none', () => {
+    expect(mixFails(mk(oneAndOneSix), { shortOk: () => PLAIN })).toHaveLength(1)
+    expect(mixFails(mk(oneAndOneSix), { shortOk: () => PLAIN })[0].msg).toMatch(/at least 2 definition and 2 scenario/)
+    expect(mixFails(mk(oneAndOneSix), { shortOk: () => true })).toHaveLength(1)
+    expect(mixFails(mk(oneAndOneSix), {})).toHaveLength(1)
+  })
+})

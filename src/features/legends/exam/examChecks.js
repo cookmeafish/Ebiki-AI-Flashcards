@@ -658,6 +658,45 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
     else if (!holders[0].ok) out.push(F('C10', id, `"${w}" from the stem appears only in the wrong option "${holders[0].t}" (look at it in pass 3)`, 'warn'))
   }
 
+  // C26 an option that names a course card with a qualifier but has no item (warn): C3 cannot check the option against
+  // a card it does not point at, so an option like "crazing on the rim" slips past every other check. namedCard already
+  // covers an option that IS a card name (or a card name with one added word); this catches a qualifier after the name.
+  for (const o of q.options) {
+    if (o.item !== null || namedCard(o.t, ctx.cardByName)) continue
+    const words = singular(fold(o.t).replace(/^(a|an|the) /, '')).split(' ')
+    for (let k = words.length - 1; k >= 2; k--) {
+      const cardId = words.slice(0, k).join(' ')
+      if (ctx.cardByName?.has(cardId) && QUALIFIER_WORDS.has(words[k])) {
+        out.push(F('C26', id, `option "${o.t}" names the course card ${ctx.cardByName.get(cardId)} with a qualifier: set its item`, 'warn'))
+        break
+      }
+    }
+  }
+
+  // C27 near-form tells (warn): the stem uses a word whose stem family ("unusual"/"usual") lives only in the answer,
+  // so a reader who knows the family can pick the answer without knowing the card. nb() maps a word to its base:
+  // stemWord, then ONE trailing "e" removed, then one un/non/in prefix stripped.
+  if (q.pick === 1) {
+    const nb = (w) => {
+      const s = stemWord(w).replace(/e$/, '')
+      const m = s.match(/^(un|non|in)(.{4,})$/)
+      return m ? m[2] : s
+    }
+    const own = new Set(tokens(cardName(ctx.items?.get(q.item)?.front)).map(nb))
+    const rests = new Set()
+    for (const o of q.options) for (const t of tokens(o.t)) { const m = t.match(/^(un|non|in)(.{4,})$/); if (m) rests.add(m[2]) }
+    const candidates = new Set(contentWords(rawShown))
+    for (const t of tokens(rawShown)) if (rests.has(t)) candidates.add(t)
+    const seenB = new Set()
+    for (const w of candidates) {
+      const b = nb(w)
+      if (b.length < 4 || seenB.has(b) || own.has(b)) continue
+      seenB.add(b)
+      const holders = q.options.filter((o) => tokens(o.t).some((t) => nb(t) === b))
+      if (holders.length === 1 && holders[0].ok && !tokens(holders[0].t).includes(w)) out.push(F('C27', id, `"${w}" from the stem has a near form (${b}) only in the answer "${holders[0].t}"`, 'warn'))
+    }
+  }
+
   // C11 length tell (single question)
   if (q.pick === 1) {
     const lens = q.options.map((o) => o.t.length)
@@ -817,10 +856,12 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
     const l1 = list.filter((q) => q.level === 1)
     const d = l1.filter((q) => q.kind === 'definition').length
     const s = l1.filter((q) => q.kind === 'scenario').length
-    if (d < 2 || s < 2) out.push(F('C22', cid, `card ${cid}: needs at least 2 definition and 2 scenario questions at level 1 (has ${d} and ${s})`))
     if (list.filter((q) => q.kind === 'artifact').length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 artifact questions`))
     if (list.filter((q) => q.pick > 1).length > 2) out.push(F('C22', cid, `card ${cid}: at most 2 select-N questions`))
     const short = shortOk ? shortOk(cid) : allowShort
+    // A card whose decisions another objective's bank asks may ship with as few as one of each kind at level 1.
+    const mix = typeof short === 'string' && shortNeed(short) === OVERLAP_SHORT_MIN ? 1 : 2
+    if (d < mix || s < mix) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mix} scenario questions at level 1 (has ${d} and ${s})`))
     const need = typeof short === 'string' ? shortNeed(short) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
@@ -830,6 +871,8 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null } 
 
 // A short card's reason (bank/short.json, recorded in the manifest) must say something: at least this many characters.
 export const SHORT_REASON_MIN = 15
+// Words that can qualify a card name in an option ("key escrow for backup"): the card they hang on still counts (C26).
+export const QUALIFIER_WORDS = new Set(['on', 'of', 'for', 'at', 'in', 'across', 'between', 'with', 'after', 'before', 'to', 'from', 'by', 'around', 'inside', 'per'])
 export const shortReasonOk = (r) => typeof r === 'string' && r.trim().length >= SHORT_REASON_MIN
 
 // A card may ship with 4 or 5 questions only when its recorded reason says another objective's bank asks its
