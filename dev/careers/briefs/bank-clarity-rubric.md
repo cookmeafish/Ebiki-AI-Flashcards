@@ -42,8 +42,12 @@ data", "Segmentation of the folder") carries that card's id in `item`. Never nul
 - FAIL: an option describing data sovereignty has `item: null` while the card exists.
 - PASS: the same option with `item` set to the sovereignty card, used only where that card is taught at or before
   the question's level.
+- Scope (oversight, 2026-12-14): an id is required only when the option IS a course card's own front (or a plain
+  paraphrase of it). A concept from inside a card ("expired certificate", a step of a procedure) may stay null. The
+  build's C26 warning finds the card-name-plus-qualifier form.
 
 ## T5. The key echoes the stem, or alone differs in form
+(The build's C27 warning finds a near form of a stem word in the key alone; C10 and C25 find the rest.)
 Rule: no distinctive stem or ask word, or a near form of it (usual/unusual, add/adding, approve/approving), may appear
 in the key alone. The key must be built like the decoys (same opening, grammar and kind of thing).
 - FAIL: the stem says payments run "outside the usual pay run days" and the key alone says "alerting on unusual use".
@@ -68,12 +72,20 @@ preventive controls).
 - PASS: single-use tokens for pay station references that must not link one driver's visits, with decoys a hash and
   a masked number: both real methods, and both repeat for the same card, which only a knowing reader sees.
 
+- FAIL (oversight, 2026-12-14): one decoy is off scene (it answers a situation the stem never shows) while the others
+  stay plausible; that decoy is dead weight, so the choice is really among three.
+- FAIL (oversight, 2026-12-14): the key is hedged ("can", "may", "mainly") and every decoy is a definite claim; the
+  qualified option is usually right. It passes only when at least one decoy carries a comparable qualifier, or the
+  decoys are wrong on substance in a way no hedge would rescue.
+
 ## T8. The same decision twice inside one card
 Rule: each question of a card tests a different decision (identify, choose a control, read an artifact, compare with
 a neighbor, spot the sign, order steps).
 - FAIL: two tokenization questions that both ask which token kind lets a merchant recognize a returning card.
 - PASS: one asks for multi-use tokens to recognize a returning card, another for single-use tokens so visits cannot be
   linked: opposite requirements, so different decisions.
+- Allowed (oversight, 2026-12-14): one question's decoy may be another question's deciding point inside the same card,
+  as long as it is clearly wrong in this question's scene.
 
 ## NOT a fail (do not fail these)
 - Describing a mechanism and asking for its name: that is the skill under test.
