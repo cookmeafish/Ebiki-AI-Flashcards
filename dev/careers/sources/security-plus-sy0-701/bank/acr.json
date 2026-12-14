@@ -129,8 +129,8 @@
    "answer": "Certificate Authority",
    "context": "",
    "wrong": [
-    "Certificate Agent",
-    "Credential Agent",
+    "Certificate Annex",
+    "Credential Annex",
     "Credential Administrator"
    ],
    "sig": "cehyqt"
@@ -1449,8 +1449,8 @@
    "answer": "Return on Investment",
    "context": "",
    "wrong": [
-    "Reward on Investment",
-    "Reward on Inventory",
+    "Ranking on Investment",
+    "Ranking on Inventory",
     "Recovery on Inventory"
    ],
    "sig": "6o21fx"
@@ -3455,7 +3455,7 @@
    "wrong": [
     "Waiver Order",
     "Waiver Outline",
-    "Wager Outline"
+    "Wiring Outline"
    ],
    "sig": "zcd7tk"
   },
