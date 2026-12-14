@@ -17,7 +17,8 @@ The first question for every item: could a reader who knows NO security pick the
 
 ## T1. Retells a chapter scenario
 Rule: list the chapter section's **Scenario:** paragraphs, examples, listed uses and common confusions first. The
-rows of a decision table in the chapter ("choosing a method by goal") count as listed uses (oversight, 2026-12-14). A
+rows of a decision table in the chapter ("choosing a method by goal") count as listed uses (oversight, 2026-12-14),
+and so do "why it matters" examples. A
 question that keeps one's situation AND decision, changing only names, places or numbers, fails.
 Ruling (oversight, 2026-12-14): T1 fails only when a CONCRETE chapter situation (a Scenario paragraph, a worked
 example, an example inside a listed use or table cell) is kept together with its decision. A generic decision-table
@@ -30,6 +31,9 @@ kept with a DIFFERENT decision passes.
   different situation, so the same knowledge decides a new case.
 
 ## T2. Reuses a decision another objective's bank already asks
+Inside one objective too (oversight, 2026-12-14): two cards of the same objective asking the same deciding fact fail
+T2. Every question carries a `t2` note (the closest lookup-list row, or "none close", and one sentence on how its
+deciding fact differs). Pass 3 judges that sentence. A question whose note names no real difference is dropped.
 Lookup list: `dev/careers/briefs/decisions-<earlier obj>-for-<this obj>.md` (made by `node dev/careers/bank-decisions.mjs`)
 lists the key and deciding detail of every earlier question on the overlapping cards. Check every question against
 it; a row with the same DECIDING FACT is a T2 fail, whether the earlier question asked the cause and this one the fix
@@ -49,7 +53,7 @@ decisions are asked by the N.N bank").
   set of possible inputs can be found by guessing: no earlier bank asks that decision.
 
 ## T3. A rewrite not read whole
-Also T3 (oversight, 2026-12-14): an ask or stem that points at the course material itself ("Which channels does the
+Also T3 (oversight, 2026-12-14): a why that refers to "the stem" or "the question". Also T3: an ask or stem that points at the course material itself ("Which channels does the
 card name") instead of the scene.
 Rule: after any rewrite, read the ask, every option, every why and the explain against the NEW stem and artifact. A
 noun, person or place the new scene no longer has fails, and so does an option or why written for the old scene.
@@ -108,6 +112,8 @@ preventive controls).
 - PASS: single-use tokens for pay station references that must not link one driver's visits, with decoys a hash and
   a masked number: both real methods, and both repeat for the same card, which only a knowing reader sees.
 
+- MUST (oversight, 2026-12-14): a decoy that means the same as another option ("data in storage" beside "data at
+  rest"): a reader removes both or neither, whatever they know.
 - MUST: a decoy the stem itself contradicts or rules out, an absurd claim, an invented non-term, or an ask only the
   key can answer. SHOULD: an off-scene or unrealistic decoy that is still not ruled out by the text.
 - FAIL, SHOULD (oversight, 2026-12-14): one decoy is off scene (it answers a situation the stem never shows) while the
@@ -133,6 +139,11 @@ a neighbor, spot the sign, order steps).
 - Ruling (oversight, 2026-12-14): a repeat needs the same DECIDING FACT. The same key with a different deciding fact
   (a definition, then correcting a misconception about the term) passes. A select-two whose keys are the deciding
   facts of two sibling questions repeats them.
+
+## T9. Two options fit (MUST)
+A knowing reader can defend a second option as fully right in this scene, or the classification is one reputable
+sources split on (carried or shipped media as "at rest" or "in transit"). Fix: change the scene so one fits, or drop
+it. The blind solver's twoFit flags go here (oversight, 2026-12-14).
 
 ## NOT a fail (do not fail these)
 - Describing a mechanism and asking for its name: that is the skill under test.
