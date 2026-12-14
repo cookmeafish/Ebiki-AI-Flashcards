@@ -13,14 +13,14 @@ export function objectiveOf(itemId) {
 }
 
 // How many lessons the learner has finished: nodes with kind 'learn' and status 'done' across all of map.areas.
-// A null (or area-less) map counts 0.
+// Acronym-track sets (kind 'learn' with a `track` field) are NOT lessons. A null (or area-less) map counts 0.
 export function completedLessons(map) {
   const areas = Array.isArray(map?.areas) ? map.areas : []
   let n = 0
   for (const area of areas) {
     const nodes = Array.isArray(area?.nodes) ? area.nodes : []
     for (const node of nodes)
-      if (node && node.kind === 'learn' && node.status === 'done') n += 1
+      if (node && node.kind === 'learn' && node.status === 'done' && node.track == null) n += 1
   }
   return n
 }
@@ -32,7 +32,8 @@ const isCard = (it) => it.kind !== 'brief' && it.kind !== 'acronym'
 // Failure: { bank: false, reason, obj, items: [] } with reason 'notLesson' | 'empty' | 'notShipped' | 'stale' |
 // 'noSlot'. A review card that is stale, has no manifest entry or no eligible slot is SKIPPED (the lesson stays
 // bank); a NEW card in that state fails the whole lesson.
-export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale = [], completed = 0, rand = Math.random } = {}) {
+export function planLessonQuiz(area, node, opts = {}) {
+  const { manifest, pick, reports = {}, stale = [], completed = 0, rand = Math.random } = opts || {}
   if (!node || node.kind !== 'learn') return { bank: false, reason: 'notLesson', obj: null, items: [] }
 
   // The objective: the node's own section when it has one, else the objective of its first item id.
@@ -78,7 +79,7 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
 
   // REVIEW cards: items of the nodes BEFORE this one that are done 'learn' nodes of the SAME objective (a node's
   // objective = its section, else objectiveOf its first item id; two missing sections are never equal), not among
-  // the new cards, no duplicates; shakiest first (seen ? right/seen : 0.5, ascending; ties keep first-seen order);
+  // the new cards, no duplicates; shakiest first (seen ? right/seen : 0.5, ascending; ties: fewer seen first, like weakItems);
   // the first 4 that are USABLE (a stale/slot-less review card is skipped, the lesson stays bank).
   const newIds = new Set(newCards.map((it) => it.id))
   const nodes = Array.isArray(area?.nodes) ? area.nodes : []
@@ -102,7 +103,7 @@ export function planLessonQuiz(area, node, { manifest, pick, reports = {}, stale
     }
   }
   const shaky = (it) => (it.seen ? (it.right || 0) / it.seen : 0.5)
-  candidates.sort((a, b) => shaky(a) - shaky(b))
+  candidates.sort((a, b) => shaky(a) - shaky(b) || (a.seen || 0) - (b.seen || 0))
   let used = 0
   for (const it of candidates) {
     if (used >= 4) break
