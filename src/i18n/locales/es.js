@@ -1540,6 +1540,8 @@ export default {
   lg_careerOwnMap: "Crear mi propio mapa",
   lg_careerNoEdit: "Ebi no puede cambiar el mapa de un curso: sus tarjetas son contenido revisado. Empieza de nuevo para crear tu propio mapa.",
   lg_acronymsDrill: "Repaso ({q} preguntas)",
+  lg_acrAsk: "¿Qué significa {acronym}?",
+  lg_acrStands: "{acronym} significa {meaning}.",
   lg_acronymsHide: "Ocultar los grupos",
   lg_acronymsLearn: "Aprender los grupos",
   lg_acronymsSets: "{i}/{n} grupos",

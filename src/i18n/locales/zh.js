@@ -1540,6 +1540,8 @@ export default {
   lg_careerOwnMap: "改为创建我自己的地图",
   lg_careerNoEdit: "Ebi 不能修改课程地图：它的卡片是经过检查的课程内容。要创建自己的地图，请重新开始。",
   lg_acronymsDrill: "操练（{q} 题）",
+  lg_acrAsk: "{acronym} 是什么的缩写？",
+  lg_acrStands: "{acronym} 是 {meaning} 的缩写。",
   lg_acronymsHide: "隐藏各组",
   lg_acronymsLearn: "学习各组",
   lg_acronymsSets: "{i}/{n} 组",

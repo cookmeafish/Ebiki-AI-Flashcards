@@ -1540,6 +1540,8 @@ export default {
   lg_careerOwnMap: "自分の地図を作る",
   lg_careerNoEdit: "コースの地図はEbiが変更できません。カードは確認済みのコース内容です。自分の地図を作るには最初からやり直してください。",
   lg_acronymsDrill: "ドリル（{q} 問）",
+  lg_acrAsk: "{acronym} は何の略？",
+  lg_acrStands: "{acronym} は {meaning} の略です。",
   lg_acronymsHide: "セットを隠す",
   lg_acronymsLearn: "セットで覚える",
   lg_acronymsSets: "{i}/{n} セット",
