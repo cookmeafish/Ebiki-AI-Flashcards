@@ -93,6 +93,39 @@ describe('notePicksOnce', () => {
     const s = makePickStore({ store: mem })
     await expect(notePicksOnce(s, new Map(), { modeId: 7, domain: 2, onceKey: 'q', picks: { c1: [1] } })).resolves.toBeUndefined()
   })
+  it('one quiz over several domains saves each domain (once per quiz AND file)', async () => {
+    const mem = memStore()
+    const s = makePickStore({ store: mem })
+    const once = new Map()
+    await notePicksOnce(s, once, { modeId: 7, domain: 2, onceKey: 'final', picks: { c1: [1] } })
+    await notePicksOnce(s, once, { modeId: 7, domain: 3, onceKey: 'final', picks: { c9: [2] } })
+    expect(mem.data.get('xq-pick-7-d2').cards.c1).toBe('1')
+    expect(mem.data.get('xq-pick-7-d3').cards.c9).toBe('2')
+  })
+  it('a save that failed (a data switch) is tried again by the next call with the same key', async () => {
+    const mem = memStore()
+    let switching = true
+    const s = makePickStore({ store: mem, isDataSwitching: () => switching })
+    const once = new Map()
+    const args = { modeId: 7, domain: 2, onceKey: 'q', picks: { c1: [3] } }
+    expect(await notePicksOnce(s, once, args)).toBeUndefined()
+    switching = false
+    await notePicksOnce(s, once, args)
+    expect(mem.data.get('xq-pick-7-d2').cards.c1).toBe('3')
+  })
+  it('a missing onceKey or an invalid domain saves nothing', async () => {
+    const mem = memStore()
+    const s = makePickStore({ store: mem })
+    for (const bad of [{ onceKey: undefined, domain: 2 }, { onceKey: '', domain: 2 }, { onceKey: 'q', domain: 0 }]) {
+      expect(await notePicksOnce(s, new Map(), { modeId: 7, picks: { c1: [1] }, ...bad })).toBeUndefined()
+    }
+    expect(mem.log).toEqual([])
+  })
+  it('pickKey refuses a domain too big for a key', () => {
+    expect(pickKey(1, 1e21)).toBeNull()
+    expect(pickKey(1, '9'.repeat(70))).toBeNull()
+    expect(pickKey(1, 9999)).toBe('xq-pick-1-d9999')
+  })
   it('no picks: no read, no write', async () => {
     const mem = memStore()
     const s = makePickStore({ store: mem })

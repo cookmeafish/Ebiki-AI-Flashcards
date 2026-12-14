@@ -8,12 +8,12 @@ import { fnv } from '../hash.js'
 // The storage key of a mode/domain pick file: `xq-pick-<mode>-d<domain>`.
 // `mode` is modeId as lower-case alphanumerics and dashes (empty -> 'default').
 // `domain` must be a positive integer (a number or a numeric string like '2');
-// anything else (0, 'x', 2.5, ...) -> null.
+// anything else (0, 'x', 2.5, over 9999, ...) -> null.
 export function pickKey(modeId, domain) {
   let mode = String(modeId ?? 'default').toLowerCase().replace(/[^a-z0-9-]/g, '')
   if (mode === '') mode = 'default'
   const n = typeof domain === 'string' && /^\d+$/.test(domain) ? Number(domain) : domain
-  if (!Number.isInteger(n) || n < 1) return null
+  if (!Number.isInteger(n) || n < 1 || n > 9999) return null // a key must stay short and valid
   const tail = `-d${n}`
   if (`xq-pick-${mode}${tail}`.length <= 64) return `xq-pick-${mode}${tail}`
   // Too long: shorten the mode part and append a short hash of the FULL
