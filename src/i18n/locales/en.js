@@ -1592,6 +1592,8 @@ export default {
   lg_careerOwnMap: "Build my own map instead",
   lg_careerNoEdit: "A course map can't be changed by Ebi: its cards are checked course content. Start over to build your own map instead.",
   lg_acronymsDrill: "Drill ({q} questions)",
+  lg_acrAsk: "What does {acronym} stand for?",
+  lg_acrStands: "{acronym} stands for {meaning}.",
   lg_acronymsHide: "Hide the sets",
   lg_acronymsLearn: "Learn the sets",
   lg_acronymsSets: "{i}/{n} sets",
