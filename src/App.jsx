@@ -698,7 +698,9 @@ export default function App() {
     const item = { ...d, resolve }
     if (appConfirmRef.current) confirmQueueRef.current.push(item); else showDialog(item)
   })
-  const confirmDialog = (message) => openDialog({ message })
+  // opts: { tone: 'neutral' } styles OK as a plain go-ahead (info blue) instead of the brand red, for a confirm
+  // that ends nothing (submit, start); { okLabel } names the OK button. Without opts: unchanged.
+  const confirmDialog = (message, opts) => openDialog({ message, ...(opts && typeof opts === 'object' ? { tone: opts.tone, okLabel: opts.okLabel } : {}) })
   // Same modal with a text field: resolves the typed string, or null on cancel. window.prompt is
   // not an option: Electron does not implement it (it throws), so in the app window it did nothing.
   const promptDialog = (message) => openDialog({ message, input: true, value: '' })
@@ -20194,7 +20196,8 @@ ${PALETTE_CSS}
                 </button>
               )}
               <button onClick={() => resolveConfirm(true)} autoFocus={!appConfirm.input} className="btn-press"
-                style={{ ...S.captureBtn, borderRadius: 8, fontSize: 12, padding: '7px 18px' }}>
+                style={{ ...S.captureBtn, ...(appConfirm.tone === 'neutral' ? { background: C.infoFill, boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.25)' } : {}), borderRadius: 8, fontSize: 12, padding: '7px 18px' }}
+                data-tone={appConfirm.tone === 'neutral' ? 'neutral' : undefined}>
                 {appConfirm.okLabel || 'OK'}
               </button>
             </div>

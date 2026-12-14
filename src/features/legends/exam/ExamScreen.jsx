@@ -354,7 +354,8 @@ function ExamRun({ ctx, pkg, initial, saveFailed, onSaveFailed, onFinish, onLeav
     const text = [t('lgx_examSubmitAsk'), tCount(t, 'lgx_examSubmitUnanswered', s.unanswered), tCount(t, 'lgx_examSubmitFlagged', s.flagged)].join(' ')
     const fromGrid = gridOpen
     setGridOpen(false)
-    if (await ctx.confirm(text)) submit(runRef.current)
+    // Submitting ends nothing badly: a neutral go-ahead named for what it does, never the red OK.
+    if (await ctx.confirm(text, { tone: 'neutral', okLabel: t('lgx_examSubmit') })) submit(runRef.current)
     else if (fromGrid && !doneRef.current) setGridOpen(true) // Cancel goes back to where Submit was pressed
   }
   const askLeave = async () => {

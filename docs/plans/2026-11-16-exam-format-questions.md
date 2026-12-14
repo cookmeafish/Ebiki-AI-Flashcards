@@ -1356,6 +1356,25 @@ Returning learner with saved data:
 - G-R10: a run write that fails mid-exam shows a quiet in-flow note: "This exam can no longer be resumed if you
   close it."
 
+#### D7.10 Build order after the first screen (2026-12-14)
+The first screen shipped in 1.85.0 (start, run, grid, result). What its journey walk and judge left open, in the
+order it gets built (most useful to a learner first):
+1. Review (D7.7): every question with the learner's answer, the right answer and the explanation block; filters
+   missed, unanswered, flagged, one domain. Pure parts: `examReview.js` (entries, filters, counts).
+2. Per-objective breakdown inside each domain on the result (D7.6): a domain opens to its objectives; under 3
+   questions says "too few questions to judge". Pure part: `examBreakdown.js`.
+3. A "Time left" button for a learner who hid the timer: shows the time for a few seconds, then hides it again.
+4. Result links (D7.6 `nextSteps`): the weakest objective's first unfinished lesson, the retest, the acronyms behind
+   the misses, and "Add the cards behind your misses to your deck (N cards)".
+5. A start-screen note when fewer than 20% of the course's lessons are done: the score will mostly measure what was
+   not taught yet (never a block).
+6. The other-window notice in its final words, and each mismatch with its own cause (G-R1, G-R9).
+7. The bar on a phone: 56 CSS px is 76 real px at the default zoom; measure on a small phone and trim it to the
+   plan's height.
+8. Up and Down in the option list say the row they land on (screen readers).
+Done since 1.85.0: the Submit confirm is a neutral go-ahead named "Submit answers" (the shared confirm got a `tone`
+option; every other confirm is unchanged).
+
 ### D8. Saved data and migration
 #### D8.1 Old saved lesson and checkpoint sets: kept, not converted, never mixed
 Decision: KEEP every old `step-<hash>.json` file exactly as it is, and never read it into an exam-format quiz.
