@@ -163,6 +163,19 @@ export function checkAcrQuestions(questions, acronyms) {
           if (Math.abs(wordCount(w) - wordCount(answer)) > 1) add('A4', id, `"${w}" word count`)
           if (Math.abs(w.length - answer.length) > 0.4 * answer.length) add('A4', id, `"${w}" length ${w.length} vs ${answer.length}`)
         }
+        // A4 case tell: at a word position, no option may be the only one capitalised, or the only one lower case, while
+        // the other three agree. Only words starting with a letter count; options of different word counts are left to
+        // the word-count rule (their positions shift).
+        const opts = [answer, ...wrong]
+        if (wrong.length === 3 && wrong.every((w) => typeof w === 'string')) {
+          const ws = opts.map((s) => s.split(/[\s\-]+/).filter(Boolean))
+          for (let i = 0; ws.every((w) => w.length === ws[0].length) && i < ws[0].length; i++) {
+            const shape = ws.map((w) => (/^\p{Lu}/u.test(w[i]) ? 'U' : /^\p{Ll}/u.test(w[i]) ? 'L' : ''))
+            if (shape.includes('')) continue
+            const odd = shape.findIndex((s, k) => shape.filter((t, j) => j !== k && t !== s).length === 3)
+            if (odd >= 0) add('A4', id, `"${opts[odd]}" is the only option ${shape[odd] === 'U' ? 'capitalised' : 'lower case'} at word ${i + 1}`)
+          }
+        }
       }
       // A6 sig
       if (q?.sig !== acrSig(entry)) add('A6', id, `sig must equal the package entry's (${acrSig(entry)})`)

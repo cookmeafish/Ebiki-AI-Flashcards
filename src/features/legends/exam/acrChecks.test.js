@@ -1,6 +1,7 @@
 // The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4,
 // A6 and A7). Invented acronyms, plus two real course acronyms for the per-item A7 case.
 import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
 import { spellsAcronym, acrSig, checkAcrQuestions, wordShareLeak, ACR_LEAK_MAX } from './acrChecks.js'
 
 const ACRS = [
@@ -89,6 +90,34 @@ describe('checkAcrQuestions', () => {
   it('A4 parallel: word count within 1 and length within 40% of the answer', () => {
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Quite Unusually Long Query Protocol'] })])).toContain('A4')
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Z Q Pro'] })])).toContain('A4')
+  })
+  it('A4 case tell: no option is the only one with a capitalised word where the others are lower case', () => {
+    // the answer alone capitalised at word 2
+    expect(codes([q({ wrong: ['Zonal quota Protocol', 'Zone quarry Protocol', 'Zonal query Profile'] })])).toContain('A4')
+    // a wrong option alone capitalised at word 2 (an answer with a lower-case word: "Pre-keyed Exchange")
+    const pkx = { id: 'acr-pkx.0', acr: 'acr-pkx', answer: 'Pre-keyed Exchange', context: '', sig: acrSig(ACRS[4]),
+      wrong: ['Pre-Keyed Exchequer', 'Pre-keyed Expanse', 'Pro-keyed Exchange'] }
+    expect(checkAcrQuestions([pkx], ACRS).some((f) => f.code === 'A4' && f.msg.includes('Pre-Keyed Exchequer'))).toBe(true)
+    expect(checkAcrQuestions([{ ...pkx, wrong: ['Pre-kept Exchequer', 'Pre-keyed Expanse', 'Pro-keyed Exchange'] }], ACRS).map((f) => f.code)).not.toContain('A4')
+    // two capitalised at a position: no single tell
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone query Protocol', 'Zonal query Profile'] })])).not.toContain('A4')
+    // the reverse: the only LOWER-case option where the other three are capitalised (review 2026-12-14)
+    expect(codes([q({ wrong: ['Zonal quota Protocol', 'Zone Query Protocol', 'Zonal Query Profile'] })])).toContain('A4')
+    // only letters count: words starting with a digit or a symbol are no tell (review 2026-12-14)
+    const caseTell = (x) => checkAcrQuestions([x], ACRS).filter((f) => f.code === 'A4' && / at word \d/.test(f.msg))
+    expect(caseTell(q({ wrong: ['Zonal 3 Protocol', 'Zone & Protocol', 'Zonal ( Protocol'] }))).toEqual([])
+    // options of different word counts shift the positions: not judged by case (word count has its own A4 rule)
+    expect(caseTell(q({ wrong: ['Zonal and quota Protocol', 'Zone and query Protocol', 'Zonal and query Profile'] }))).toEqual([])
+    // a malformed question (not exactly 3 wrong options) gets A1, never extra case findings
+    expect(caseTell(q({ wrong: [] }))).toEqual([])
+    expect(caseTell(q({ wrong: ['zonal quota protocol'] }))).toEqual([])
+  })
+  it('the shipped Security+ bank passes every check (the build runs these same checks)', () => {
+    const read = (p) => JSON.parse(fs.readFileSync(new URL(`../../../../public/careers/${p}`, import.meta.url), 'utf8'))
+    const acronyms = read('security-plus-sy0-701.json').areas.flatMap((a) => a.acronyms || [])
+    const { questions } = read('security-plus-sy0-701/bank/acr.json')
+    expect(questions.length).toBeGreaterThan(300)
+    expect(checkAcrQuestions(questions, acronyms)).toEqual([])
   })
   it('A6 sig: must equal acrSig of the package entry (a changed list drops the question)', () => {
     expect(codes([q({ sig: 'zzz' })])).toContain('A6')
