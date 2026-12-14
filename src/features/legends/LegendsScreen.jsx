@@ -35,6 +35,7 @@ import EditPanel from './EditPanel'
 import NeedKey from './NeedKey'
 import AssetView from './AssetView'
 import RaidRun from './RaidRun'
+import ExamScreen from './exam/ExamScreen'
 import { BossArt, LegendsArt } from './art'
 import { BossStyle } from './BossArena'
 import { cheatsOn } from './CheatUI'
@@ -231,7 +232,7 @@ const RUNNING_VIEWS = new Set(['node', 'placement', 'raid'])
 // The history entry a view belongs to: the map, the asset view, the edit panel, or 'activity' (a step, fight, raid,
 // test, questionnaire or a result screen, which cannot be reopened later).
 const navPage = (view) => (view === 'map' || view === 'intro' ? 'map' : view === 'assets' || view === 'edit' ? view : 'activity')
-const BUSY_VIEWS = new Set(['node', 'placement', 'inferring', 'questionnaire', 'raid', 'edit', 'result', 'placed'])
+const BUSY_VIEWS = new Set(['node', 'placement', 'inferring', 'questionnaire', 'raid', 'edit', 'result', 'placed', 'exam'])
 export default function LegendsScreen() {
   const rawCtx = useFeatureCtx()
   const modeId = rawCtx?.subject?.modeId
@@ -414,6 +415,8 @@ export default function LegendsScreen() {
       if (to === 'assets' && !cheatsOn(ctx)) return 'skip'
       if (view === 'inferring') return false // a level is being worked out: it finishes by itself
       // A raid (and a test fight in the asset view) reports what it is doing: only a fight or its aftermath asks.
+      // A mock exam asks with its own words: the answers stay saved in this window and it can be resumed.
+      if (view === 'exam') return activityBusyNow() ? !!(await ctx.confirm(ctx.t('lgx_examLeaveAsk'))) : true
       if (view === 'raid' || view === 'assets' ? activityBusyNow() : RUNNING_VIEWS.has(view)) return !!(await ctx.confirm(ctx.t('nav_leaveRun')))
       return true
     },
@@ -831,6 +834,7 @@ export default function LegendsScreen() {
       )
     }
     if (view === 'raid') return <RaidRun key={modeId} ctx={ctx} onExit={() => setView('map')} />
+    if (view === 'exam' && isCareerMap(map)) return <ExamScreen key={`${modeId}:${map.career?.id}`} ctx={ctx} map={map} onExit={() => setView('map')} />
     // Cheat mode only: every stage's drawings (AssetView.jsx). Turning cheats off while it is open goes back to the map.
     if (view === 'assets' && cheatsOn(ctx)) return <AssetView ctx={ctx} onBack={() => setView('map')} />
     if (view === 'edit') {
@@ -931,6 +935,7 @@ export default function LegendsScreen() {
           // "Show on Domain N": that island's page at the step; the final raid is on the overview.
           onShow: (step) => { const to = stepIsland(step); if (to) goIsland(to, { mode: 'show', step: step.node.id }); else setFocusReq({ on: 'overview', final: true, smooth: true }) },
           onUpNext: (step) => openStepNow(step.area, step.node),
+          onExam: () => setView('exam'),
           focus: focusReq,
           onFocusDone: () => setFocusReq(null),
           scrollMemo: overviewScrollRef,

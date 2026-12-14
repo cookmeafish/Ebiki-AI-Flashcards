@@ -14,6 +14,7 @@ import { CheatButton, CheatRow, useCheatToggle } from './CheatUI'
 import { AreaExtras, Journey, PassportModal } from './Extras'
 import { CourseOverview, IslandPage, ContinueCard, useNarrow } from './CareerMap'
 import { isCareerMap } from './career'
+import { ExamEntryCard } from './exam/ExamScreen'
 
 export const KIND_ICON = { learn: '📘', practice: '✏️', scene: '📖', rule: '📐', talk: '💬', adventure: '🧭', checkpoint: '🚩', weak: '🎯', boss: '👑' }
 const NODE = { size: 66, boss: 88, swing: 72, gap: 26 }  // px: step button, boss button, sideways swing, vertical gap
@@ -252,6 +253,7 @@ export default function MapView({ ctx, map, learner, busy, error, onRetry, onOpe
         {!career && <UpNextCard t={t} map={map} onOpen={onOpen} onShow={showStep} preparing={!!busy} />}
         {/* A course's Up next sits here too, before the buttons: the first Tab stop, and on the first phone screen. */}
         {career && course && <ContinueCard t={t} map={map} onContinue={course.onContinue} onShow={course.onShow} />}
+        {career && course?.onExam && <ExamEntryCard t={t} onOpen={course.onExam} />}
         {!career && (
           <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <Journey t={t} days={map.days} />
