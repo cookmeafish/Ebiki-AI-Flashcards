@@ -272,8 +272,8 @@
    "answer": "Recovery Agent",
    "context": "for regaining lost encryption keys",
    "wrong": [
-    "Recovery Authority",
-    "Restore Agent",
+    "Recovery Annex",
+    "Reserve Agent",
     "Recovery Archive"
    ],
    "sig": "1tss456"
@@ -1916,7 +1916,7 @@
    "answer": "Managed Security Service Provider",
    "context": "",
    "wrong": [
-    "Monitored Security Service Provider",
+    "Metered Security Service Provider",
     "Managed Scheduling Service Provider",
     "Managed Security Support Provider"
    ],
@@ -2672,9 +2672,9 @@
    "answer": "Access Point",
    "context": "",
    "wrong": [
-    "Atlas Point",
-    "Atlas Pivot",
-    "Atlas Pulse"
+    "Alert Point",
+    "Alert Pivot",
+    "Alert Pulse"
    ],
    "sig": "1c7e0fh"
   },
@@ -2780,7 +2780,7 @@
    "answer": "Role-based Access Control",
    "context": "when permissions follow job titles",
    "wrong": [
-    "Rank-based Access Control",
+    "Ratio-based Access Control",
     "Role-based Access Cluster",
     "Rota-based Access Control"
    ],
@@ -3417,7 +3417,7 @@
    "context": "",
    "wrong": [
     "Statement of Warranty",
-    "Sequence of Work",
+    "Sample of Work",
     "Statement of Worth"
    ],
    "sig": "ov3ff8"
