@@ -127,3 +127,16 @@ const scope = `islands ${[...new Set(questions.map((q) => q.island))].join(', ')
 fs.writeFileSync(out, JSON.stringify({ course: COURSE, format: 1, scope, skipped: SKIPPED,
   questions: questions.map(({ shape, island, ...q }) => q) }, null, 1) + '\n')
 console.log(questions.length, 'questions ->', out)
+
+// THE SHIPPING GATE: only questions whose every stamp (acrStamp.mjs) equals the hash of the text being shipped go to
+// public/. A stamp on older text does not count.
+const { acrStamped, acrPaths } = await import(root + '/dev/careers/acrStamp.mjs')
+const P = acrPaths(COURSE)
+const stamps = fs.existsSync(P.stamps) ? JSON.parse(fs.readFileSync(P.stamps, 'utf8')) : {}
+const ship = questions.map(({ shape, island, ...q }) => q).filter((q) => acrStamped(q, stamps[q.id]))
+if (ship.length) {
+  const rev = fnv(JSON.stringify(ship))
+  fs.mkdirSync(path.dirname(P.out), { recursive: true })
+  fs.writeFileSync(P.out, JSON.stringify({ course: COURSE, format: 1, rev, questions: ship }) + '\n')
+} else if (fs.existsSync(P.out)) fs.rmSync(P.out)
+console.log(`shipped ${ship.length} of ${questions.length} (the rest lack a stamp on this exact text) -> ${ship.length ? P.out : 'nothing'}`)
