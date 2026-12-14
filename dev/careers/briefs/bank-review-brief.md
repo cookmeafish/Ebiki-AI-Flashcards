@@ -49,6 +49,9 @@ Every fact in the key, every why line, the explain and the edge. CONTESTED = any
 differently from the key (a distractor that ALSO fairly describes the scene) = FAIL. An absolute ("always", "never",
 "only") a source contradicts = FAIL. Name the source and section for each FAIL.
 
+A why, edge or explain that states as always true what holds only in some cases (a VM snapshot "copies memory": some
+default checkpoints do not) is a Pass 1 FAIL; the fix names the condition or softens the claim (oversight, 2026-12-14).
+
 ## Pass 3 (clarity, objectivity, format)
 Exactly one defensible answer (N for select-N); every scenario names a role and the stem says the same role/organization
 throughout; wrong options are real neighboring terms with the right card id in `item`; a partly true option's why names

@@ -30,6 +30,8 @@ or stem, or alone differing in form, length or timing. An artifact shows evidenc
 revoked"), and its `mark` never highlights only the line that is the answer. Before handing back, re-read every
 question as a non-knower.
 
+**Before writing on a card an earlier bank covers, read its decision list (`decisions-<earlier>-for-<this>.md`, for 3.3: `decisions-1-4-for-3-3.md`) and ask only decisions that are not in it (rubric T2).**
+
 **Read `dev/careers/briefs/bank-clarity-rubric.md` first: the clarity bar every reviewer judges by (types T1 to T8, a fail and a pass example each).**
 
 ## The five failures that sank half of the 3.3 pilot (oversight, 2026-12-14): check every question for each

@@ -67,3 +67,6 @@ saying why), in your report, and never pad.
 A private source copy in your scratch folder (copy `dev/careers/sources/security-plus-sy0-701` there). Write ONLY
 `<your src>/bank/3-3.json`. Never edit anything in the repo. Ignore C21 lines (stamps come later). Return the path,
 the count per card, short cards with reasons, and every fact you were unsure of with the source you checked.
+
+**Before writing on a card an earlier bank covers, read its decision list (`decisions-<earlier>-for-<this>.md`, for 3.3: `decisions-1-4-for-3-3.md`) and ask only decisions that are not in it (rubric T2).**
+

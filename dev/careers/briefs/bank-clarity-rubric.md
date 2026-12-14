@@ -9,7 +9,8 @@ judgments in `docs/reviews/bank-3-3-pilot-round2-review-a.md`), described in wor
 The first question for every item: could a reader who knows NO security pick the key from wording or option shapes?
 
 ## T1. Retells a chapter scenario
-Rule: list the chapter section's **Scenario:** paragraphs, examples, listed uses and common confusions first. A
+Rule: list the chapter section's **Scenario:** paragraphs, examples, listed uses and common confusions first. The
+rows of a decision table in the chapter ("choosing a method by goal") count as listed uses (oversight, 2026-12-14). A
 question that keeps one's situation AND decision, changing only names, places or numbers, fails.
 - FAIL: a field app opens records only inside a named depot area. The chapter's own geofencing example is a device
   that opens data only inside a hospital campus; renaming the area keeps the retelling.
@@ -18,6 +19,9 @@ question that keeps one's situation AND decision, changing only names, places or
   different situation, so the same knowledge decides a new case.
 
 ## T2. Reuses a decision another objective's bank already asks
+Lookup list: `dev/careers/briefs/decisions-<earlier obj>-for-<this obj>.md` (made by `node dev/careers/bank-decisions.mjs`)
+lists the key and deciding detail of every earlier question on the overlapping cards. Check every question against
+it; a row with the same key AND the same deciding fact is a T2 fail.
 Rule: grep `bank/1-*.json`, `bank/2-*.json` and the rest of the objective for the card's key words before writing. The
 same deciding property (not merely the same topic) already asked elsewhere fails. Ask a different decision, or leave
 the card short with a reason (a card whose decisions are asked by another bank may go to 4 or 5 with the reason "its
@@ -84,6 +88,8 @@ a neighbor, spot the sign, order steps).
 - FAIL: two tokenization questions that both ask which token kind lets a merchant recognize a returning card.
 - PASS: one asks for multi-use tokens to recognize a returning card, another for single-use tokens so visits cannot be
   linked: opposite requirements, so different decisions.
+- FAIL (oversight, 2026-12-14): the same key and the same deciding fact in a different format (a scene, then an
+  artifact showing the same thing) is still the same decision.
 - Allowed (oversight, 2026-12-14): one question's decoy may be another question's deciding point inside the same card,
   as long as it is clearly wrong in this question's scene.
 
