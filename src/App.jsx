@@ -61,7 +61,7 @@ import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
-import DeckSwitch, { ChooseDeckButton, openHeaderDeckPicker } from './components/DeckSwitch'
+import DeckSwitch, { openHeaderDeckPicker } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
@@ -13444,6 +13444,38 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // kept, never replaced), then records linked to no deck. A deck list not read yet (or Anki closed) is UNKNOWN, never
   // "no decks": nothing is marked missing then. The first-render [] is that unread list (`ankiDecksUnreadRef`).
   const ankiDecksUnreadRef = useRef(ankiDecks)
+  // THE DECK ON A SCREEN IS A BUTTON TOO (the owner, 2026-12-14: plain text "just looks weird without no button but
+  // remember to sync"): the same picker as the header, the same options and the same onChange (selectDeck /
+  // switchActiveMode), so it is a VIEW of the one selected deck, never a second selection: a pick here moves the
+  // header and every screen and window, and they move it. `style` matches the screen's other controls.
+  const screenDeckPicker = (style = {}) => {
+    const p = deckPicker()
+    // Same colour rule as the header: settings with no deck read in the warning colour, a chosen deck in ink.
+    const picked = p.options.find((o) => o.value === p.value)
+    // Anki closed: still pickable (the decks Ebiki knows), dimmed and named offline, exactly like the header.
+    const offline = ankiConnected === false
+    const color = offline || !p.value ? 'var(--c-ink-dim)' : picked?.color === 'var(--c-warning)' ? 'var(--c-warning)' : 'var(--c-ink)'
+    // No deck list (Anki closed, nothing read yet): like the header, a disabled control naming the deck, never an
+    // enabled picker that opens an empty list.
+    if (!p.options.length) {
+      const name = activeMode.ankiDeck || t('hdr_deckOffline')
+      return (
+        <span data-screen-deck="" data-screen-deck-picker="" style={{ display: 'inline-flex', minWidth: 0, maxWidth: '100%' }}>
+          <button type="button" disabled aria-label={`${name} (${t('hdr_deckOffline')})`}
+            style={{ ...S.select, fontSize: 12, fontWeight: 700, minWidth: 0, maxWidth: 320, color: 'var(--c-ink-dim)', opacity: 0.6, cursor: 'default', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...style }}>{name}</button>
+        </span>
+      )
+    }
+    return (
+      <span data-screen-deck="" data-screen-deck-picker="" style={{ display: 'inline-flex', minWidth: 0, maxWidth: '100%' }}>
+        <Dropdown filterable value={p.value} options={p.options} onChange={p.onChange} getZoom={getZoom}
+          placeholder={t('deck_chooseTarget')} ariaLabel={`${p.value ? t('hdr_deckLabelNamed', { deck: activeMode.ankiDeck || t('deck_noDeckLabel') }) : t('hdr_deckLabel')}${offline ? ` (${t('hdr_deckOffline')})` : ''}`}
+          wrapStyle={{ display: 'flex', minWidth: 0, maxWidth: '100%' }}
+          style={{ ...S.select, fontSize: 12, fontWeight: 700, minWidth: 150, maxWidth: 320, color, ...style }} />
+      </span>
+    )
+  }
+
   const deckPicker = () => {
     const known = ankiConnected === true && Array.isArray(ankiDecks) && ankiDecks !== ankiDecksUnreadRef.current
     const records = modes.filter((m) => m !== defaultMode)
@@ -16539,14 +16571,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             <div className="dk-sticky">
             {/* Deck picker + search */}
             <div style={{ display: 'flex', gap: 8, marginBottom: deckBrowserDeck ? 10 : 0, flexWrap: 'wrap', alignItems: 'center' }}>
-              {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
-              {deckBrowserDeck
-                ? <strong data-screen-deck="" style={{ fontSize: 14, color: 'var(--c-ink)', overflowWrap: 'anywhere' }}>{deckBrowserDeck}</strong>
-                // A selected deck missing from Anki shows as itself, "(missing)", like the header and Study; no deck
-                // at all = "Choose a deck".
-                : activeMode.ankiDeck
-                  ? <strong data-screen-deck="" style={{ fontSize: 14, color: selectedDeckGone() ? 'var(--c-warning)' : 'var(--c-ink)', overflowWrap: 'anywhere' }}>{selectedDeckGone() ? t('deck_notFound', { deck: activeMode.ankiDeck }) : activeMode.ankiDeck}</strong>
-                  : <ChooseDeckButton label={t('deck_chooseTarget')} />}
+              {/* The selected deck as a picker: the SAME selection as the header (screenDeckPicker). */}
+              {screenDeckPicker()}
               {/* The deck's own settings (the selected deck: this browser shows no other). */}
               {deckBrowserDeck && (
                 <button type="button" onClick={openDeckSettings}
@@ -17429,6 +17455,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               ledger={discoverLedger}
               deck={ankiDeck || ''} // the selected deck: what Discover reads, profiles and saves to
               deckMissing={selectedDeckGone()}
+              deckControl={screenDeckPicker({ fontSize: 11, padding: '3px 26px 3px 8px', minWidth: 120 })}
               customKinds={(activeMode.type || 'general') !== 'language' ? (activeMode.discoverKinds || null) : null}
               apiKey={apiKey}
               ankiConnected={ankiConnected}
@@ -18050,11 +18077,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   {/* ── What to study ── */}
                   {section(t('studySecWhat'), row(<>
                     {field(t('deck'), t('studyDeckDesc'), (
-                      // The selected deck, read only (2026-12-13: the header picker is the one place to change it). A
-                      // missing selected deck shows as itself, "(not found)"; no deck = "Choose a deck".
-                      activeMode.ankiDeck
-                        ? <strong data-screen-deck="" style={{ fontSize: 14, color: selectedDeckGone() ? 'var(--c-warning)' : 'var(--c-ink)', overflowWrap: 'anywhere' }}>{selectedDeckGone() ? t('deck_notFound', { deck: activeMode.ankiDeck }) : (studyDeck || activeMode.ankiDeck)}</strong>
-                        : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ alignSelf: 'flex-start' }} />
+                      // The selected deck as a picker: the SAME selection as the header (screenDeckPicker).
+                      <div style={{ alignSelf: 'flex-start', maxWidth: '100%' }}>{screenDeckPicker({ fontSize: 13 })}</div>
                     ))}
                   </>), true)}
 
@@ -19512,10 +19536,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   </div>
                   <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span>{t('pic_deckLabel')}</span>
-                    {/* The selected deck, read only (2026-12-13: the header picker is the one place to change it). */}
-                    {pictureDeck()
-                      ? <strong data-screen-deck="" style={{ color: 'var(--c-brand-text)', overflowWrap: 'anywhere' }}>{pictureDeck()}</strong>
-                      : <ChooseDeckButton label={t('deck_chooseTarget')} style={{ fontSize: 10, padding: '2px 8px' }} />}
+                    {/* The selected deck as a picker: the SAME selection as the header (screenDeckPicker). */}
+                    {screenDeckPicker({ fontSize: 11, padding: '3px 26px 3px 8px', minWidth: 120 })}
                     {ankiConnected === false && <span style={{ color: 'var(--c-warning)' }}>{t('pic_offline')}</span>}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

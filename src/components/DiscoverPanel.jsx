@@ -51,7 +51,7 @@ export default function DiscoverPanel(props) {
     webVerify, setWebVerify, card, cardLoading, cardSaving, ledger, deck, apiKey,
     ankiConnected, onReanalyze, onMakeCard, onSaveCard, onCancelCard, onKnow, onSkip,
     onNext, setCard,
-    started, config, setConfig, onStart, onAdjust, isLanguage, deckMissing = false,
+    started, config, setConfig, onStart, onAdjust, isLanguage, deckMissing = false, deckControl = null,
     customKinds = null,
     legendsLevel = null, useLegendsLevel = false, onUseLegendsLevel,
   } = props
@@ -101,11 +101,10 @@ export default function DiscoverPanel(props) {
             <LevelBadge profile={profile} t={t} />
             <span style={{ fontSize: 11, color: C.dim, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               {t('deck')}:
-              {/* The selected deck, read only: the header picker is the one place to change it (2026-12-13). */}
-              {/* One "Choose a deck" button per screen: it sits by Start below. A deck missing from Anki says so,
-                  like the header. */}
-              {deck ? <strong data-screen-deck="" style={{ color: deckMissing ? C.orange : C.text, overflowWrap: 'anywhere' }}>{deckMissing ? t('deck_notFound', { deck }) : deck}</strong>
-                : <span style={{ color: C.text }}>{t('deck_noDeckEntry')}</span>}
+              {/* The selected deck as a picker (deckControl: the SAME selection as the header, 2026-12-14); text
+                  only when the app passes none. */}
+              {deckControl || (deck ? <strong data-screen-deck="" style={{ color: deckMissing ? C.orange : C.text, overflowWrap: 'anywhere' }}>{deckMissing ? t('deck_notFound', { deck }) : deck}</strong>
+                : <span style={{ color: C.text }}>{t('deck_noDeckEntry')}</span>)}
             </span>
             <span style={{ fontSize: 11, color: C.dim }}>{cardedCount} {t('d_made')} · {knownCount} {t('d_known')}</span>
           </div>
@@ -161,7 +160,7 @@ export default function DiscoverPanel(props) {
           {!deck ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 13, color: C.dim }}>{t('deck_chooseFirst')}</span>
-              <ChooseDeckButton label={t('deck_chooseTarget')} />
+              {!deckControl && <ChooseDeckButton label={t('deck_chooseTarget')} />}
             </div>
           ) : (
           <button onClick={onStart} disabled={profileLoading} className="duo-cta btn-press"

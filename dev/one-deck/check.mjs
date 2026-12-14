@@ -109,13 +109,13 @@ async function screenCheck(page, label, expected) {
       const main = document.querySelector('main') || document.body
       const isDeck = (s) => decks.some((d) => String(s || '').includes(d))
       const sel = [...main.querySelectorAll('select')].filter((s) => !s.closest('[data-deck-target]') && [...s.options].some((o) => isDeck(o.textContent)))
-      const dd = [...main.querySelectorAll('button[aria-haspopup="listbox"]')].filter((b) => !b.closest('[data-header-deck],[data-deck-target]')
+      const dd = [...main.querySelectorAll('button[aria-haspopup="listbox"]')].filter((b) => !b.closest('[data-header-deck],[data-deck-target],[data-screen-deck-picker]')
         && (isDeck(b.textContent) || /deck/i.test(b.getAttribute('aria-label') || '')))
       return [...sel, ...dd].map((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40))
     }, DECKS)
     const bad = shown.filter((s) => !s.includes(expected))
     check(!bad.length, `${label} ${id}: every deck shown is "${expected}"${bad.length ? ` (saw ${JSON.stringify(bad)})` : ''}`)
-    check(!own.length, `${label} ${id}: no deck picker of its own${own.length ? ` (saw ${JSON.stringify(own)})` : ''}`)
+    check(!own.length, `${label} ${id}: no deck picker of its own (only views of the one selection)${own.length ? ` (saw ${JSON.stringify(own)})` : ''}`)
     const leaked = await page.evaluate((names) => names.filter((n) => document.body.innerText.toLowerCase().includes(n.toLowerCase())), RECORD_NAMES)
     check(!leaked.length, `${label} ${id}: no internal record name on screen${leaked.length ? ` (saw ${leaked.join(', ')})` : ''}`)
     // The owner: no page shows the deck twice. Besides the header, a screen names its deck at most once (explicit
@@ -152,6 +152,30 @@ try {
     check(await waitFor(async () => (await page.$eval('[data-header-deck] [role="status"]', (e) => e.textContent).catch(() => '')).includes('Star Charts'), 3000), `${vp}: the switch is announced to screen readers`)
     await screenCheck(page, `${vp}-switched`, 'Star Charts')
 
+    if (vp === 'desktop') { // THE DECK SCREEN'S PICKER IS THE SAME SELECTION (the owner, 2026-12-14: "remember to sync")
+      const watcher = await openPage(browser, viewport, ctx)
+      // Picture shows its deck line only inside a made card (same screenDeckPicker); the others always show it.
+      for (const id of ['deck', 'study-start', 'discover']) {
+        await goTab(page, id)
+        const want = (await headerDeck(page))?.includes('Tide Pools') ? 'Star Charts' : 'Tide Pools'
+        const sp = await page.$('main [data-screen-deck-picker] button[aria-haspopup]')
+        check(sp, `${id}: the screen shows the deck as a picker`)
+        if (!sp) continue
+        await sp.click()
+        await page.waitForSelector('[role="listbox"] [role="option"]', { timeout: 5000 }).catch(() => {})
+        for (const o of await page.$$('[role="listbox"] [role="option"]')) if ((await o.textContent()).includes(want)) { await o.click(); break }
+        check(await waitFor(async () => (await headerDeck(page))?.includes(want), 8000), `${id}: picking "${want}" on the screen moves the header`)
+        check(await waitFor(async () => (await headerDeck(watcher.page))?.includes(want), 8000), `${id}: ... and the other window`)
+        await page.screenshot({ path: path.join(OUT, `sync-from-${id}.png`) })
+        const back = want === 'Tide Pools' ? 'Star Charts' : 'Tide Pools'
+        await pickHeaderDeck(page, back)
+        await goTab(page, id)
+        const now = await page.$eval('main [data-screen-deck-picker] button[aria-haspopup]', (b) => b.textContent.trim()).catch(() => '')
+        check(now.includes(back), `${id}: picking "${back}" in the header moves the screen's picker (${now})`)
+      }
+      await watcher.page.close()
+      await pickHeaderDeck(page, 'Star Charts') // the checks below start from the switched deck
+    }
     if (vp === 'desktop') { // a second window of the same app follows the switch (same context: one profile)
       const two = await openPage(browser, viewport, ctx)
       check((await headerDeck(two.page))?.includes('Star Charts'), 'second window opens on the switched deck')
@@ -174,8 +198,9 @@ try {
     for (const id of ['discover', 'deck', 'study-start', 'legends', 'practice']) {
       await goTab(page, id)
       const btn = await page.$('main [data-choose-deck]')
-      check(btn, `${vp} ${id}: no deck shows "Choose a deck"`)
-      check((await page.$$('main [data-choose-deck]')).length === 1, `${vp} ${id}: one "Choose a deck" button`)
+      const pickerTxt = await page.$eval('main [data-screen-deck-picker] button[aria-haspopup]', (b) => b.textContent.trim()).catch(() => null)
+      check(btn || /choose a deck|no deck chosen/i.test(pickerTxt || ''), `${vp} ${id}: no deck shows "Choose a deck" (button or the deck picker)`)
+      check((await page.$$('main [data-choose-deck]')).length <= 1, `${vp} ${id}: at most one "Choose a deck" button`)
       const txt = await page.$eval('main', (m) => m.innerText).catch(() => '')
       check(!RECORD_NAMES.some((n) => txt.includes(n)) && !/\b(in|for) no deck chosen/i.test(txt), `${vp} ${id}: no record name, no sentence around "no deck chosen"`)
       if (btn) {
@@ -201,6 +226,10 @@ try {
         await goTab(page, id)
         const shown = await page.$$eval('[data-screen-deck]', (els) => els.filter((e) => e.offsetParent !== null).map((e) => e.textContent.trim()))
         check(shown.every((t) => t.includes('Star Charts')), `Anki closed ${id}: shows only the selected deck (${JSON.stringify(shown)})`)
+        // The screen picker behaves like the header's: pickable exactly when the header is (known decks), named offline.
+        const hdrLive = await page.$eval('[data-header-deck] button[aria-haspopup]', (b) => !b.disabled).catch(() => false)
+        const scr = await page.$eval('main [data-screen-deck-picker] button', (b) => ({ live: !b.disabled, name: b.getAttribute('aria-label') || '' })).catch(() => null)
+        if (scr) check(scr.live === hdrLive && /not connected/i.test(scr.name), `Anki closed ${id}: the screen picker matches the header (live ${scr.live}/${hdrLive}, "${scr.name}")`)
       }
       await page.screenshot({ path: path.join(OUT, 'scenario-anki-closed.png') })
 
