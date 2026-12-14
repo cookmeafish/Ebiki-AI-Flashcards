@@ -57,7 +57,7 @@ const fmt = (f) => `${f.check} ${f.id}: ${f.msg}`
 export function shortRule({ allowShort = false, shortReasons = {}, preview = false } = {}) {
   return (cid) => { if (!allowShort) return false; const r = shortReasons[cid]; if (shortReasonOk(r)) return r; return preview }
 }
-export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL }) {
+export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, shared = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL }) {
   const problems = []
   const warnings = []
   const ctx = { ...courseIndex(pkg), headingsFor: headingsByDomain(chapters) }
@@ -95,7 +95,7 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
     }
   }
   const shortOk = shortRule({ allowShort, shortReasons, preview })
-  const setFindings = checkSet(shaped, ctx, { shortOk })
+  const setFindings = checkSet(shaped, ctx, { shortOk, shared })
   const byId = new Map(shaped.map((q) => [q.id, q]))
   for (const f of setFindings) { const q = byId.get(f.id); if (q) note(q, f); else (f.level === 'fail' ? problems : warnings).push(fmt(f)) }
   for (const fs of results.values()) for (const f of fs) { if (f.level === 'fail') problems.push(fmt(f)); else if (f.level === 'warn') warnings.push(fmt(f)) }
@@ -147,7 +147,8 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
       cards[q.item].slots[q.slot] = slotCode(q)
     }
     for (const [cid, c] of Object.entries(cards)) {
-      if (c.slots.includes('--')) c.short = shortReasons[cid].trim()
+      if (Array.isArray(shared[cid])) c.shared = [...shared[cid]]
+      else if (c.slots.includes('--')) c.short = shortReasons[cid].trim()
       c.slots = c.slots.join('')
     }
     objectives[obj] = { file, rev, cards }
@@ -193,11 +194,12 @@ export function validateShipped({ manifest, files, pkg }) {
       if (!slots[s.q.item]) slots[s.q.item] = Array(10).fill('--')
       slots[s.q.item][s.q.slot] = slotCode(s.q)
     }
-    const want = Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, { sig: cardSig(ctx.items.get(k)), slots: v.join(''), ...(v.includes('--') ? { short: entry.cards?.[k]?.short } : {}) }]))
+    const want = Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, { sig: cardSig(ctx.items.get(k)), slots: v.join(''), ...(Array.isArray(entry.cards?.[k]?.shared) ? { shared: entry.cards[k].shared } : v.includes('--') ? { short: entry.cards?.[k]?.short } : {}) }]))
     if (JSON.stringify(sortKeys(want)) !== JSON.stringify(sortKeys(entry.cards || {}))) problems.push(`${obj}: the manifest's cards (sig, slots) do not match ${entry.file}`)
   }
   const reasons = Object.assign({}, ...Object.values(manifest.objectives || {}).map((e) => Object.fromEntries(Object.entries(e.cards || {}).map(([k, c]) => [k, c.short]))))
-  for (const f of checkSet(all, ctx, { shortOk: shortRule({ allowShort: true, shortReasons: reasons }) })) if (f.level === 'fail' && SHIPPED_CHECKS.has(f.check)) problems.push(`${f.check} ${f.id}: ${f.msg}`)
+  const shared = Object.assign({}, ...Object.values(manifest.objectives || {}).map((e) => Object.fromEntries(Object.entries(e.cards || {}).filter(([, c]) => Array.isArray(c.shared)).map(([k, c]) => [k, c.shared]))))
+  for (const f of checkSet(all, ctx, { shortOk: shortRule({ allowShort: true, shortReasons: reasons }), shared })) if (f.level === 'fail' && SHIPPED_CHECKS.has(f.check)) problems.push(`${f.check} ${f.id}: ${f.msg}`)
   return problems
 }
 const sortKeys = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]))

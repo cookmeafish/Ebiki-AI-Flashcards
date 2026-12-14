@@ -50,6 +50,8 @@ for (const f of fs.existsSync(bankDir) ? fs.readdirSync(bankDir).sort() : []) {
 }
 const shortFile = path.join(bankDir, 'short.json')
 const shortReasons = fs.existsSync(shortFile) ? readJson(shortFile) : {}
+const sharedFile = path.join(bankDir, 'shared.json')
+const shared = fs.existsSync(sharedFile) ? readJson(sharedFile) : {}
 const judgedFile = path.join(bankDir, 'tells-judged.json')
 const tellsJudged = fs.existsSync(judgedFile) ? readJson(judgedFile) : {}
 // Per course policy: { "tellsFail": true } once the course's bank is clean of test-wise tells (bankBuild.mjs).
@@ -84,7 +86,7 @@ if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) {
   else if (f.endsWith('.json')) previous.files[f] = fs.readFileSync(path.join(OUT, f), 'utf8')
 }
 
-const r = buildBank({ courseId: id, pkg, sources, stamps, chapters, findCopies, phrases, allowShort, shortReasons, preview, previous, tellsJudged, tellsFail })
+const r = buildBank({ courseId: id, pkg, sources, stamps, chapters, findCopies, phrases, allowShort, shortReasons, shared, preview, previous, tellsJudged, tellsFail })
 for (const w of r.warnings) console.log(`warn ${w}`)
 for (const p of r.problems) console.log(p)
 const count = Object.values(sources).reduce((n, l) => n + (Array.isArray(l) ? l.length : 0), 0)

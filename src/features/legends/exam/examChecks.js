@@ -747,8 +747,9 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
       if (o.ok && o.item !== null && o.item !== q.item) out.push(F('C16', id, `level 1 answer "${o.t}" must be this card or null`))
       if (!o.ok && o.item !== null) {
         const other = ctx.items.get(o.item)
-        const ok = other && other.section === card.section && other.lesson !== null && card.lesson !== null && other.lesson <= card.lesson
-        if (!ok) out.push(F('C16', id, `level 1 wrong option "${o.t}" is a card not taught by this or an earlier lesson of ${card.section}`))
+        // Taught before = an earlier lesson of this objective, or any card of an EARLIER objective (oversight, 2026-12-14).
+        const ok = other && ((other.section === card.section && other.lesson !== null && card.lesson !== null && other.lesson <= card.lesson) || objBefore(other.section, card.section))
+        if (!ok) out.push(F('C16', id, `level 1 wrong option "${o.t}" is a card not taught by this or an earlier lesson of ${card.section}, nor in an earlier objective`))
       }
     }
   }
