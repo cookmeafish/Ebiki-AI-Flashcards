@@ -98,7 +98,7 @@ function scrollBoxTop(el) {
 }
 const saveState = (run) => platform.kv.setJson(stateKey(run.course), { answers: run.answers, struck: run.struck, flags: run.flags, current: run.current, at: run.at, clock: run.clock })
 
-export default function ExamScreen({ ctx, map, onExit }) {
+export default function ExamScreen({ ctx, map, modeId, onExit }) {
   const t = ctx.t
   const courseId = map?.career?.id
   const [phase, setPhase] = useState('loading') // loading | start | run | result | none
@@ -174,7 +174,7 @@ export default function ExamScreen({ ctx, map, onExit }) {
   )
   if (phase === 'run' && run) return <ExamRun ctx={ctx} pkg={pkg} initial={run} saveFailed={saveFailed} onSaveFailed={() => setSaveFailed(true)} onFinish={finish} onLeave={onExit} />
   if (phase === 'result' && score && reviewing && doneRun) {
-    return <ExamReview t={t} run={doneRun} pkg={pkg} onBack={() => setReviewing(false)}
+    return <ExamReview t={t} ctx={ctx} map={map} modeId={modeId} run={doneRun} pkg={pkg} onBack={() => setReviewing(false)}
       domainName={(d) => { const i = pkg.areas.findIndex((a, k) => domainNo(a, k) === d); return i < 0 ? d : t('lgx_examDomainName', { n: d, title: pkg.areas[i].title }) }} />
   }
   if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={score} onBack={onExit} onReview={doneRun ? () => setReviewing(true) : null} returnToReview={reviewedRef.current} onAgain={() => { reviewedRef.current = false; setScore(null); setDoneRun(null); setReviewing(false); load() }} />

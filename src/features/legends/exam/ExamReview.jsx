@@ -2,11 +2,25 @@
 // exam with the learner's answer, the right answer and the explanation, shown only AFTER Submit (never during the
 // exam). Filters: all, missed, not answered, flagged, and one domain. The entries come from examReview.js (pure);
 // letters are the ones the learner saw (display order), never the stored order.
-// Not built yet (plan D7.10): the lesson link, Learn it, Add to deck and Report on each question.
+// Each question opens the course card it tests in a layer (Back or Esc closes only the layer, focus returns to its
+// button): the lesson card itself, with Learn it, a memory hook and Add to deck. Not built yet: Report (D2.6).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { C, FONT, RADIUS } from '../../../config/tokens'
-import { ChunkyButton, Card } from '../../ui'
+import { ChunkyButton, Card, Modal } from '../../ui'
 import { reviewEntry, reviewIndexes, reviewCounts } from './examReview'
+import { ItemCard } from '../NodeRun'
+import { liveItems } from '../deck'
+import { learnNeighbours } from '../career'
+import { useNarrow } from '../CareerMap'
+
+// The course card a question tests: its area and the card as the map holds it now (with its note id once added).
+function cardFor(map, modeId, itemId) {
+  if (!itemId) return null
+  const area = (map?.areas || []).find((a) => (a.items || []).some((it) => it.id === itemId))
+  if (!area) return null
+  const it = liveItems(modeId, area.id, [itemId])[0] || area.items.find((x) => x.id === itemId)
+  return it ? { area, it } : null
+}
 
 const FILTERS = [
   { id: 'all', key: 'lgx_revFilterAll', count: 'all' },
@@ -17,7 +31,10 @@ const FILTERS = [
 const STATUS_COLOR = { right: C.success, wrong: C.danger, unanswered: C.warning }
 const STATUS_MARK = { right: '✓', wrong: '✗', unanswered: '○' }
 
-export default function ExamReview({ t, run, pkg, domainName, onBack, startShow = 'missed' }) {
+export default function ExamReview({ t, ctx, map, modeId, run, pkg, domainName, onBack, startShow = 'missed' }) {
+  // The card layer (D7.7): one at a time; closing it puts focus back on the button that opened it.
+  const [cardOf, setCardOf] = useState(null) // { area, it, opener }
+  const closeCard = () => { const el = cardOf?.opener; setCardOf(null); setTimeout(() => el?.focus?.(), 0) }
   const counts = useMemo(() => reviewCounts(run), [run])
   // Open on the misses when there are any (what a learner came for), else on everything.
   const [show, setShow] = useState(() => (counts[startShow] ? startShow : 'all'))
@@ -26,16 +43,30 @@ export default function ExamReview({ t, run, pkg, domainName, onBack, startShow 
   const headRef = useRef(null)
   useEffect(() => { headRef.current?.focus({ preventScroll: false }) }, [])
   const domains = Object.keys(counts.byDomain).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  // Phone: the header shrinks to the title, a small Back and two dropdowns, so a question shows on the first screen.
+  const rootRef = useRef(null)
+  const compact = useNarrow(rootRef, 560)
+  const selectStyle = { padding: '6px 8px', borderRadius: RADIUS.sm, border: `1px solid ${C.border}`, background: C.surface, color: C.ink, fontSize: 13, width: '100%', minWidth: 0, maxWidth: 420, textOverflow: 'ellipsis' }
   return (
-    <div style={{ maxWidth: 760, margin: '20px auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }} data-exam-review>
-      <Card style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-          <h2 ref={headRef} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontSize: 24, color: C.ink, outline: 'none' }}>{t('lgx_revTitle')}</h2>
+    <div ref={rootRef} style={{ maxWidth: 760, margin: compact ? '8px auto' : '20px auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: compact ? 10 : 14 }} data-exam-review>
+      <Card style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: compact ? 8 : 10, minWidth: 0, ...(compact ? { padding: 12 } : {}) }}>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: compact ? 'nowrap' : 'wrap' }}>
+          <h2 ref={headRef} tabIndex={-1} style={{ margin: 0, fontFamily: FONT.display, fontSize: compact ? 19 : 24, color: C.ink, outline: 'none', minWidth: 0 }}>{t('lgx_revTitle')}</h2>
           {/* Back at the top too: with many questions shown the bottom one is a long scroll away. */}
-          <ChunkyButton variant="ghost" color={C.info} onClick={onBack}>{t('lgx_revBack')}</ChunkyButton>
+          {compact
+            ? <button type="button" onClick={onBack} aria-label={t('lgx_revBack')} style={{ minHeight: 44, padding: '0 12px', borderRadius: RADIUS.md, border: `2px solid ${C.border}`, background: C.surface, color: C.info, fontWeight: 800, whiteSpace: 'nowrap', cursor: 'pointer' }}>← {t('lgx_revBackShort')}</button>
+            : <ChunkyButton variant="ghost" color={C.info} onClick={onBack}>{t('lgx_revBack')}</ChunkyButton>}
         </div>
-        <p style={{ margin: 0, fontSize: 14, color: C.inkDim, lineHeight: 1.5 }}>{t('lgx_revIntro')}</p>
-        <div role="group" aria-label={t('lgx_revFilterLabel')} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        {!compact && <p style={{ margin: 0, fontSize: 14, color: C.inkDim, lineHeight: 1.5 }}>{t('lgx_revIntro')}</p>}
+        {compact && (
+          <label style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 13, color: C.inkDim }}>
+            {t('lgx_revFilterLabel')}
+            <select value={show} onChange={(e) => setShow(e.target.value)} style={selectStyle}>
+              {FILTERS.map((f) => <option key={f.id} value={f.id}>{t(f.key, { n: counts[f.count] })}</option>)}
+            </select>
+          </label>
+        )}
+        {!compact && <div role="group" aria-label={t('lgx_revFilterLabel')} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {FILTERS.map((f) => {
             const on = show === f.id
             return (
@@ -46,12 +77,11 @@ export default function ExamReview({ t, run, pkg, domainName, onBack, startShow 
               </button>
             )
           })}
-        </div>
+        </div>}
         {domains.length > 1 && (
           <label style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 13, color: C.inkDim }}>
             {t('lgx_revDomainLabel')}
-            <select value={domain} onChange={(e) => setDomain(e.target.value)}
-              style={{ padding: '6px 8px', borderRadius: RADIUS.sm, border: `1px solid ${C.border}`, background: C.surface, color: C.ink, fontSize: 13, width: '100%', minWidth: 0, maxWidth: 420, textOverflow: 'ellipsis' }}>
+            <select value={domain} onChange={(e) => setDomain(e.target.value)} style={selectStyle}>
               <option value="">{t('lgx_revDomainAll')}</option>
               {domains.map((d) => <option key={d} value={d}>{domainName(d)} ({counts.byDomain[d]})</option>)}
             </select>
@@ -60,7 +90,21 @@ export default function ExamReview({ t, run, pkg, domainName, onBack, startShow 
         <p role="status" style={{ margin: 0, fontSize: 13, color: C.inkDim }}>{t('lgx_revShowing', { n: list.length, total: counts.all })}</p>
       </Card>
       {list.length === 0 && <Card><p style={{ margin: 0, color: C.inkDim }}>{t('lgx_examFilterEmpty')}</p></Card>}
-      {list.map((i) => <ReviewQuestion key={i} t={t} e={reviewEntry(run, i)} total={counts.all} pkg={pkg} />)}
+      {list.map((i) => (
+        <ReviewQuestion key={i} t={t} e={reviewEntry(run, i)} total={counts.all} pkg={pkg}
+          card={ctx ? cardFor(map, modeId, run.items[i]?.q?.item) : null}
+          onOpenCard={(c, opener) => setCardOf({ ...c, opener })} />
+      ))}
+      <Modal open={!!cardOf} onClose={closeCard} label={cardOf ? cardOf.it.front : ''}>
+        {cardOf && (
+          <div style={{ display: 'grid', gap: 12 }} data-exam-review-card>
+            <ItemCard it={cardOf.it} t={t} ctx={ctx} modeId={modeId} areaId={cardOf.area.id} startOpen related={learnNeighbours(cardOf.area, cardOf.it)} />
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <ChunkyButton color={C.info} onClick={closeCard}>{t('lgx_revCardClose')}</ChunkyButton>
+            </div>
+          </div>
+        )}
+      </Modal>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <ChunkyButton color={C.info} onClick={onBack}>{t('lgx_revBack')}</ChunkyButton>
       </div>
@@ -68,7 +112,7 @@ export default function ExamReview({ t, run, pkg, domainName, onBack, startShow 
   )
 }
 
-function ReviewQuestion({ t, e, total, pkg }) {
+function ReviewQuestion({ t, e, total, pkg, card, onOpenCard }) {
   if (!e) return null
   const color = STATUS_COLOR[e.status]
   const right = e.options.filter((o) => o.ok)
@@ -133,6 +177,14 @@ function ReviewQuestion({ t, e, total, pkg }) {
             </div>
           )}
           {e.obj && <p style={{ margin: 0, fontSize: 12, color: C.inkDim }}>{t('lgx_revWhere', { id: e.obj, name: objTitle })}</p>}
+          {card && (
+            // The card this question tests, with Learn it, a memory hook and Add to deck (the lesson card itself).
+            <div>
+              <ChunkyButton variant="ghost" color={C.brandText} onClick={(ev) => onOpenCard(card, ev.currentTarget)}>
+                📖 {t('lgx_revOpenCard', { front: card.it.front })}
+              </ChunkyButton>
+            </div>
+          )}
         </div>
       </section>
     </Card>

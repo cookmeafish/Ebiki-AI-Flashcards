@@ -834,7 +834,7 @@ export default function LegendsScreen() {
       )
     }
     if (view === 'raid') return <RaidRun key={modeId} ctx={ctx} onExit={() => setView('map')} />
-    if (view === 'exam' && isCareerMap(map)) return <ExamScreen key={`${modeId}:${map.career?.id}`} ctx={ctx} map={map} onExit={() => setView('map')} />
+    if (view === 'exam' && isCareerMap(map)) return <ExamScreen key={`${modeId}:${map.career?.id}`} ctx={ctx} map={map} modeId={modeId} onExit={() => setView('map')} />
     // Cheat mode only: every stage's drawings (AssetView.jsx). Turning cheats off while it is open goes back to the map.
     if (view === 'assets' && cheatsOn(ctx)) return <AssetView ctx={ctx} onBack={() => setView('map')} />
     if (view === 'edit') {
