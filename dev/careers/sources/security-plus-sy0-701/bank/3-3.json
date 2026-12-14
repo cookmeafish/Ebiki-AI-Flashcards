@@ -1,0 +1,2644 @@
+[
+  {
+    "id": "i3-3-ce081e9d.0",
+    "item": "i3-3-ce081e9d",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 3,
+    "cardSig": "1pr1y78",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes data states?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Whether data is stored, moving or being processed",
+        "ok": true,
+        "item": "i3-3-ce081e9d",
+        "why": "Data is stored (at rest), moving across a network (in transit) or held in memory while it is processed (in use)."
+      },
+      {
+        "t": "Labels for how much harm disclosure would cause",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "Labels for sensitivity are data classifications; they say how to handle data, not where it is."
+      },
+      {
+        "t": "Categories of data by what the data is about",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "Grouping data by content, such as health or legal records, describes data types."
+      },
+      {
+        "t": "Whether people or only machines can read the data",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Whether data can be read directly by people or needs a machine to interpret it is the human-readable versus non-human-readable split, a data type distinction."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The three data states are at rest (stored), in transit (moving across a network) and in use (being processed in memory). Each state needs its own protections.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-ce081e9d.2",
+    "item": "i3-3-ce081e9d",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1pr1y78",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A new analyst at a ferry operator watches the booking system read a passenger record from its disk so a clerk can change a seat. She asks whether the record can be in two states at the same moment.",
+    "bullets": [],
+    "ask": "Which of the following answers the analyst?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "No: the record leaves the disk while it is processed",
+        "ok": false,
+        "item": null,
+        "why": "Reading a record copies it into memory; the stored record stays on the disk, at rest."
+      },
+      {
+        "t": "Yes: the disk copy stays at rest while a copy is in use",
+        "ok": true,
+        "item": "i3-3-ce081e9d",
+        "why": "Reading copies the record into memory, where it is in use, while the stored copy on the disk is still at rest."
+      },
+      {
+        "t": "No: a record's state is fixed when it is first saved",
+        "ok": false,
+        "item": null,
+        "why": "A record moves between states in normal use; nothing fixes its state when it is saved."
+      },
+      {
+        "t": "Yes: the disk copy is also in transit inside the server",
+        "ok": false,
+        "item": null,
+        "why": "In transit means moving across a network; reading from a local disk into memory is not network transit."
+      }
+    ],
+    "detail": "read a passenger record from its disk so a clerk can change a seat",
+    "runner": null,
+    "edge": null,
+    "explain": "Copies of one record can be in different states at once: the stored copy at rest on disk, and the copy the program works on in use in memory. Each copy needs the protection for its state.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-ce081e9d.4",
+    "item": "i3-3-ce081e9d",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1pr1y78",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A data protection analyst at a regional airline reviews the data state labels another team entered in its data inventory.",
+    "bullets": [],
+    "ask": "Which line has the wrong data state?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "Loyalty exports in the cloud storage bucket | at rest",
+        "Booking records replicated between data centers | in transit",
+        "Fare tables in the pricing server's CPU cache | at rest",
+        "Crew rosters on the USB drive in the office safe | at rest"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Files kept in cloud storage are stored data, so at rest is the right label."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Replication sends records across a network between sites, so in transit is the right label."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Data in CPU caches and registers is being processed, which is data in use, not data at rest."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "A USB drive is removable media, which counts as data at rest."
+      }
+    ],
+    "detail": "Fare tables in the pricing server's CPU cache | at rest",
+    "runner": null,
+    "edge": null,
+    "explain": "Memory, CPU caches and registers hold data in use. Cloud storage and removable drives hold data at rest, and replication between sites is data in transit.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-ce081e9d.6",
+    "item": "i3-3-ce081e9d",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "1pr1y78",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A risk analyst at a water utility sorts recent threats to customer billing data for a report on data states.",
+    "bullets": [],
+    "ask": "Which TWO threats target data at rest? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A backup drive lost during an office move",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "A backup drive holds stored data, which stays data at rest even while it is carried."
+      },
+      {
+        "t": "Malware scraping the billing server's memory",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "Memory scraping takes data while it is processed, which is data in use."
+      },
+      {
+        "t": "A device intercepting the link to a branch",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Intercepting a link takes data while it crosses a network, which is data in transit."
+      },
+      {
+        "t": "Old server disks sold without being wiped",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "Data left on disks is stored data, so selling them unwiped exposes data at rest."
+      },
+      {
+        "t": "An administrator reading a running process",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "Reading a running process takes data from memory while it is processed, which is data in use."
+      }
+    ],
+    "detail": "threats to customer billing data",
+    "runner": null,
+    "edge": null,
+    "explain": "Threats to data at rest go after storage: lost or stolen drives, backups and media, or storage left exposed. Sniffing and on-path devices target data in transit; memory scraping and privileged reads of running processes target data in use.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-ce081e9d.7",
+    "item": "i3-3-ce081e9d",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 3,
+    "cardSig": "1pr1y78",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A CISO at a payroll services company ranks the three data states by how hard each is to protect, for a board briefing on next year's spending.",
+    "bullets": [],
+    "ask": "Which state should she rank hardest, and why?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In use, since it is usually decrypted to be processed",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "A program normally works on plaintext in memory, so anyone who can read that memory can read the data."
+      },
+      {
+        "t": "At rest, since drives and backups are often carried off",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Stored data can be stolen, but encryption at rest keeps it unreadable while the key stays safe."
+      },
+      {
+        "t": "In transit, since links often cross outside networks",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data on outside networks is well covered by transport encryption such as TLS or IPSec."
+      },
+      {
+        "t": "At rest, since copies pile up in many storage places",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Many copies add work, but each stored copy can be encrypted; that is not what makes a state hardest."
+      }
+    ],
+    "detail": "ranks the three data states by how hard each is to protect",
+    "runner": null,
+    "edge": null,
+    "explain": "Data in use is the hardest state to protect because it is usually in plaintext in memory while a program works on it. Trusted execution environments, memory protection and strict access limits help.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-009bbb13.0",
+    "item": "i3-3-009bbb13",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "vivzqe",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following is an example of data at rest?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Payroll files copied to a cloud backup over a link",
+        "ok": false,
+        "item": null,
+        "why": "Files moving over a link to a backup service are in transit while they cross the network."
+      },
+      {
+        "t": "Payroll files open in a spreadsheet program",
+        "ok": false,
+        "item": null,
+        "why": "Files a program has open are held in memory while processed, which is data in use."
+      },
+      {
+        "t": "Payroll files crossing a VPN to the bank",
+        "ok": false,
+        "item": null,
+        "why": "Files crossing a VPN are moving across a network, which is data in transit."
+      },
+      {
+        "t": "Payroll files on a backup drive in a cabinet",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "Files stored on a drive are data at rest, and backups count as data at rest."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data at rest is stored data: drives, solid state drives, databases, backups, removable media and cloud storage.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-009bbb13.1",
+    "item": "i3-3-009bbb13",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "vivzqe",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which pair of protections fits data at rest?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "TLS on every link plus a VPN for staff",
+        "ok": false,
+        "item": null,
+        "why": "TLS and VPNs protect data crossing networks, which is data in transit."
+      },
+      {
+        "t": "Encryption plus access permissions",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "Stored data is protected by full-disk, volume, file or database encryption together with permissions."
+      },
+      {
+        "t": "Secure enclaves plus memory protection",
+        "ok": false,
+        "item": null,
+        "why": "Enclaves and memory protection guard data while it is processed, which is data in use."
+      },
+      {
+        "t": "Masking on screens plus code obfuscation",
+        "ok": false,
+        "item": null,
+        "why": "Masking limits what viewers see and obfuscation slows readers; neither protects stored media."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data at rest is protected by encryption (full disk, volume, file or database) together with access permissions. Encryption covers stolen media; permissions decide who may open the data on the running system.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-009bbb13.3",
+    "item": "i3-3-009bbb13",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "vivzqe",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance officer at a bakery chain lists where its recipe files are kept: the office file server, a cloud storage account and backup tapes in a vault.",
+    "bullets": [],
+    "ask": "Which statement about these places is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The cloud storage copy is data in transit",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Files kept in cloud storage are stored data at rest; they are in transit only while they cross a network."
+      },
+      {
+        "t": "The file server copy is data in use",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "Files sitting on the server's disk are stored; in use means loaded into memory and processed."
+      },
+      {
+        "t": "The copies in all three locations are data at rest",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "A file server, cloud storage and backup tapes all hold stored data, so every copy is data at rest."
+      },
+      {
+        "t": "The tapes are archives outside the data states",
+        "ok": false,
+        "item": null,
+        "why": "Backups and removable media count as data at rest, so the tapes need protection like other stored data."
+      }
+    ],
+    "detail": "the office file server, a cloud storage account and backup tapes in a vault",
+    "runner": null,
+    "edge": null,
+    "explain": "Data at rest covers every stored copy: servers, databases, cloud storage, backups and removable media. Each copy needs its own protection.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-009bbb13.6",
+    "item": "i3-3-009bbb13",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 3,
+    "cardSig": "vivzqe",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An auditor at a game studio finds image files of virtual machines that were shut down last month, stored on a shared storage array.",
+    "bullets": [],
+    "ask": "Which data state are the virtual machine images in?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In use, since a virtual machine runs programs",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "The machines are shut down; their images are files on the array, not data a program is processing."
+      },
+      {
+        "t": "In transit, since images can move between hosts",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Images are in transit only while they cross a network; here they sit on the array."
+      },
+      {
+        "t": "At rest, since each image is a file on a disk",
+        "ok": true,
+        "item": "i3-3-009bbb13",
+        "why": "An image of a shut down machine is a stored file, and stored data is data at rest."
+      },
+      {
+        "t": "At rest only after each image is encrypted",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Encryption protects stored data; it is not what makes data stored. An image file on a disk is at rest whether or not it is encrypted."
+      }
+    ],
+    "detail": "virtual machines that were shut down last month",
+    "runner": null,
+    "edge": null,
+    "explain": "A stored virtual machine image is data at rest, like any other file on a disk or array, and needs encryption and permissions. It becomes data in use only when the machine runs and its data is processed in memory.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-c9e2e81c.0",
+    "item": "i3-3-c9e2e81c",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 2,
+    "cardSig": "1vctjhk",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which other term do security policies use for data in transit?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data in motion",
+        "ok": true,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data in motion is the other name for data in transit: data moving across a network."
+      },
+      {
+        "t": "Data at rest",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Data at rest is stored data, the opposite of data moving across a network."
+      },
+      {
+        "t": "Data in use",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "Data in use is data being processed in memory, not data moving across a network."
+      },
+      {
+        "t": "Regulated data",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Regulated data is data a law or industry rule governs, a data type, not a data state."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data in transit is also called data in motion. It is data moving across a network between systems or locations.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-c9e2e81c.3",
+    "item": "i3-3-c9e2e81c",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "1vctjhk",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A storage engineer at a broadcaster copies the video archive from one storage array to a second array in the same server room. The copy runs over the room's network.",
+    "bullets": [],
+    "ask": "Which data state is the archive in while it is copied?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In transit, since it crosses a network link",
+        "ok": true,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data moving across any network, internal links included, is data in transit."
+      },
+      {
+        "t": "At rest, since the network stays inside the building",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Staying inside the building does not make data stored; it is moving across a network during the copy."
+      },
+      {
+        "t": "In use, since the arrays are processing it",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "The arrays send and receive the archive; nothing here processes its content."
+      },
+      {
+        "t": "At rest, since both ends are storage arrays",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "The archive is at rest on each array, but during the copy it is crossing the network between them."
+      }
+    ],
+    "detail": "The copy runs over the room's network",
+    "runner": null,
+    "edge": null,
+    "explain": "Data in transit includes traffic on internal networks, not only the internet. Links inside a building can be sniffed too, so they may need transport encryption.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-c9e2e81c.6",
+    "item": "i3-3-c9e2e81c",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 2,
+    "cardSig": "1vctjhk",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A product security engineer at a sports brand reviews a fitness band that measures heart rate every second and stores it. Every few minutes, the band sends the readings it has stored to the wearer's phone over Bluetooth.",
+    "bullets": [],
+    "ask": "Which data state are the readings in while the band sends them to the phone?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In use, since the band is measuring the wearer",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "Measuring makes new readings; the ones being sent are crossing a wireless link."
+      },
+      {
+        "t": "In transit, since they cross a wireless link",
+        "ok": true,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data crossing any wired or wireless link, Bluetooth included, is data in transit."
+      },
+      {
+        "t": "At rest, since the band stores its readings",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "The readings were at rest in the band, but while they are sent they are crossing a link."
+      },
+      {
+        "t": "In use, since the phone app will display them",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "The phone works on the readings after they arrive; while they are sent they are in transit."
+      }
+    ],
+    "detail": "sends the readings it has stored to the wearer's phone over Bluetooth",
+    "runner": null,
+    "edge": null,
+    "explain": "The moment named decides the state. While the band sends them, the readings are data in transit across a wireless link; before that they are at rest in the band, and on the phone they are in use when the app processes them.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.0",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 2,
+    "cardSig": "13p2tra",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes data in use?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data on removable media while someone carries it",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Removable media holds stored data, which stays data at rest even while it is carried."
+      },
+      {
+        "t": "Data stored on a disk or a backup",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Stored data is data at rest."
+      },
+      {
+        "t": "Data crossing a network between systems",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data crossing a network is data in transit."
+      },
+      {
+        "t": "Data held in memory while a program works on it",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Data in use is data being processed, held in memory, CPU caches or registers."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data in use is data actively being processed in memory. It is usually unencrypted at that moment, which makes it the hardest state to protect.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data in use and trusted execution environments (secure enclaves)"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.1",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "13p2tra",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which attack is the classic threat to data in use?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Stealing a backup drive",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "A backup drive holds stored data, so stealing it targets data at rest."
+      },
+      {
+        "t": "Sniffing a network link",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Sniffing captures data crossing a network, which is data in transit."
+      },
+      {
+        "t": "Memory scraping",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Memory scraping copies data from memory while it is processed, the classic attack on data in use."
+      },
+      {
+        "t": "Copying an exposed storage bucket",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "An exposed bucket gives access to stored files, which is data at rest."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Memory (RAM) scraping is the classic attack on data in use: malware reads data such as card numbers from memory while a program processes it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.2",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "13p2tra",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An investment firm runs its portfolio models on rented cloud servers. Its risk officer worries that a provider administrator could copy client holdings out of a server's memory while the models are calculating.",
+    "bullets": [],
+    "ask": "Which data state is the risk officer's concern about?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In use, since the holdings are being processed",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Data in memory while a program calculates with it is data in use, which a privileged operator can try to read."
+      },
+      {
+        "t": "In transit, since the cloud is reached over the internet",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "The concern is a copy taken from memory during the calculation, not traffic on the way to the cloud."
+      },
+      {
+        "t": "At rest, since the provider stores the holdings",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Stored holdings are at rest, but the concern is data taken from memory while the models run."
+      },
+      {
+        "t": "In transit, since the copy goes to the administrator",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Anything sent afterward would be in transit, but the data is first taken from memory during processing."
+      }
+    ],
+    "detail": "copy client holdings out of a server's memory while the models are calculating",
+    "runner": null,
+    "edge": null,
+    "explain": "A malicious administrator reading memory is a threat to data in use. Encryption at rest and in transit does not cover it; a trusted execution environment does.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data in use and trusted execution environments (secure enclaves)"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.3",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 3,
+    "cardSig": "13p2tra",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Two banks want to train one fraud model on their combined customer transactions. The data architect must make sure neither bank, nor the cloud provider, can see the other bank's records while the model trains.",
+    "bullets": [],
+    "ask": "Which protection meets this requirement?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encrypting the records on the cloud servers' disks",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "Encryption at rest protects stored copies; while the model trains, the records sit decrypted in memory."
+      },
+      {
+        "t": "Encrypting the records on their way to the cloud",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Encryption in transit protects the records on the way in, not while the model trains on them."
+      },
+      {
+        "t": "Labeling the combined records as restricted",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "A classification label says how carefully to handle the records; it does not stop anyone who can read the servers' memory."
+      },
+      {
+        "t": "Processing the records in a trusted execution environment",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "A trusted execution environment (secure enclave) keeps data decrypted only inside hardware-isolated memory that operators cannot read."
+      }
+    ],
+    "detail": "can see the other bank's records while the model trains",
+    "runner": null,
+    "edge": null,
+    "explain": "When data must stay hidden from every party while it is processed together, the protection is a trusted execution environment: the records are decrypted only inside isolated memory, and attestation proves the expected training code runs there.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data in use and trusted execution environments (secure enclaves)"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.4",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 3,
+    "cardSig": "13p2tra",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A cloud architect at a bank sets up a key service that releases a decryption key to a fraud model running in a cloud enclave. Before it does, the key service runs one check on the enclave.",
+    "bullets": [],
+    "ask": "What does that check confirm?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "That the enclave sits in an approved country",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Location rules are about where data is kept; the check before releasing secrets is about genuine hardware and code."
+      },
+      {
+        "t": "That genuine hardware runs the expected code",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Attestation proves to a remote party that real enclave hardware is running the expected code before secrets are released."
+      },
+      {
+        "t": "That the enclave's disk is encrypted at rest",
+        "ok": false,
+        "item": null,
+        "why": "Disk encryption covers stored data; the check before a key is released confirms real enclave hardware running the expected code."
+      },
+      {
+        "t": "That the cloud administrator holds read rights",
+        "ok": false,
+        "item": null,
+        "why": "The point of the enclave is that administrators cannot read it; their rights are not what is checked."
+      }
+    ],
+    "detail": "Before it does, the key service runs one check on the enclave",
+    "runner": null,
+    "edge": null,
+    "explain": "Attestation lets a remote party confirm that genuine trusted execution hardware is running the expected code before it sends keys or data in. It is part of how secure enclaves protect data in use.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data in use and trusted execution environments (secure enclaves)"
+    }
+  },
+  {
+    "id": "i3-3-08b20131.6",
+    "item": "i3-3-08b20131",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 3,
+    "cardSig": "13p2tra",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "An architect at a genomics lab wants protection for sample data while the analysis software works on it.",
+    "bullets": [],
+    "ask": "Which TWO controls address this? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A trusted execution environment",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "An enclave keeps data decrypted only inside isolated memory while it is processed."
+      },
+      {
+        "t": "Masking sample names on analysts' screens",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking changes what a viewer sees; the data is still in plain text in the program's memory."
+      },
+      {
+        "t": "Strict limits on who can read process memory",
+        "ok": true,
+        "item": "i3-3-08b20131",
+        "why": "Limiting which accounts can debug or read memory narrows who can reach data in use."
+      },
+      {
+        "t": "Geographic restrictions on the analysis servers",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Location rules decide where access comes from; they do not protect data inside a running program."
+      },
+      {
+        "t": "Hashing the samples before analysis",
+        "ok": false,
+        "item": "i1-4-6f84eadd",
+        "why": "A digest cannot be analyzed in place of the samples, so hashing does not protect the work."
+      }
+    ],
+    "detail": "while the analysis software works on it",
+    "runner": null,
+    "edge": null,
+    "explain": "Data in use is protected by trusted execution environments (secure enclaves), memory protection and strict limits on who can reach the running system. Disk and link encryption cover the other two states.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.0",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 4,
+    "cardSig": "aas29k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes geographic restrictions?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Allowing or blocking access based on location",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "Geographic restrictions allow or block access by country, region or a defined area."
+      },
+      {
+        "t": "Finding where a device or user physically is",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Working out a physical location is geolocation; it supplies the fact a restriction acts on."
+      },
+      {
+        "t": "Laws that apply where data is stored or collected",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "The laws of the place where data is stored or collected are data sovereignty."
+      },
+      {
+        "t": "Comparing two sign-in places with the time between them",
+        "ok": false,
+        "item": "i2-4-fb7f69a2",
+        "why": "Comparing sign-in places over time is impossible travel detection; it flags an account, it does not allow or block by place."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Geographic restrictions are a method to secure data: access is allowed or blocked by country, region or a defined area (geofencing), based on geolocation.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.1",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 5,
+    "cardSig": "aas29k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following is a known weakness of geographic restrictions?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They need a GPS reading from each device that signs in",
+        "ok": false,
+        "item": null,
+        "why": "Location can also come from IP address ranges, Wi-Fi or cell data, which is how sign-ins from laptops are placed."
+      },
+      {
+        "t": "They apply to stored files, not to sign-ins",
+        "ok": false,
+        "item": null,
+        "why": "Blocking sign-ins by country is one of their main uses."
+      },
+      {
+        "t": "They are fooled by a VPN or proxy that looks local",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "IP-based location is easy to fake with a VPN, a proxy or an anonymity network, so they are one layer among others."
+      },
+      {
+        "t": "They depend on a data sovereignty law being in force",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "They are a technical control an organization can switch on for any reason; sovereignty is the law, which may or may not exist."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Geographic restrictions can be bypassed: a VPN, a proxy or a server rented inside an allowed country makes an attacker look local. They should be combined with other controls.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.5",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 5,
+    "cardSig": "aas29k",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A cloud engineer at a gas utility reads these entries about the meter readings service.",
+    "bullets": [],
+    "ask": "Which line puts a geographic restriction in place?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "geoip lookup: 198.51.100.7 -> country BR",
+        "policy: /readings requests allowed from country US; all others get 403",
+        "compliance note: state privacy act covers readings collected in the state",
+        "audit log: 403 sent to 198.51.100.7"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Working out the country of an address is geolocation; it supplies the fact a restriction acts on."
+      },
+      {
+        "t": "Line 2",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "Allowing requests from one country and refusing the rest is a geographic restriction."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "A law that covers data collected in a place is data sovereignty, a legal principle, not a control."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": null,
+        "why": "The log records the refusal the policy made; it sets no rule of its own."
+      }
+    ],
+    "detail": "policy: /readings requests allowed from country US; all others get 403",
+    "runner": null,
+    "edge": null,
+    "explain": "Sovereignty states the legal requirement, geolocation supplies the location, and a geographic restriction allows or blocks access based on that location. A log only records what the policy did.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data sovereignty vs geolocation vs geographic restrictions (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.6",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 2,
+    "cardSig": "aas29k",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A new contract term at a design firm says contractors may open one project folder only while they are in the country where the contract was signed. The project lead must put the term in place.",
+    "bullets": [],
+    "ask": "Which method adds what the new term asks for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data sovereignty",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Sovereignty is the law that follows where data is stored or collected; it does not enforce where a person opens a folder."
+      },
+      {
+        "t": "Segmentation of the folder",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation decides where data is kept; the folder is not moving, the access condition is changing."
+      },
+      {
+        "t": "Masking of the folder's files",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking hides part of what an allowed user sees; it does not depend on where the user is."
+      },
+      {
+        "t": "Geographic restrictions",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "The new term limits access by location, which is what a geographic restriction enforces."
+      }
+    ],
+    "detail": "may open one project folder only while they are in the country where the contract was signed",
+    "runner": null,
+    "edge": null,
+    "explain": "Geographic restrictions enforce a condition on where data may be opened from; data sovereignty is the legal principle about where data is kept.",
+    "source": {
+      "card": "definition",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.7",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 2,
+    "cardSig": "aas29k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A hotel booking site refuses sign-ins from every country except its own. Its logs later show a password-spraying run against staff accounts, sent from servers at a cloud hosting firm inside its own country.",
+    "bullets": [],
+    "ask": "Which reason explains why the country block let the run through?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The block checks the account's country, not the request's",
+        "ok": false,
+        "item": null,
+        "why": "A location block acts on where each request comes from; these requests came from inside the allowed country."
+      },
+      {
+        "t": "The attackers hired machines in the permitted country",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "A country block judges only where a request appears to come from, and a server hired inside an allowed country passes it."
+      },
+      {
+        "t": "Spraying tries too few passwords to set the block off",
+        "ok": false,
+        "item": null,
+        "why": "A country block refuses by location, whatever the number of tries; these requests came from an allowed country."
+      },
+      {
+        "t": "Staff accounts are exempt from the country block",
+        "ok": false,
+        "item": null,
+        "why": "Nothing exempts staff accounts; the requests passed because they came from inside the allowed country."
+      }
+    ],
+    "detail": "sent from servers at a cloud hosting firm inside its own country",
+    "runner": null,
+    "edge": null,
+    "explain": "A country block judges a request only by where its address appears to be. An attacker who rents a server in an allowed country passes it, so location rules are one layer among others.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-413e22f2.8",
+    "item": "i3-3-413e22f2",
+    "obj": "3.3",
+    "slot": 8,
+    "rev": 1,
+    "cardSig": "aas29k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A law firm's client portal refuses every sign-in from outside its home country, which has stopped most automated attacks. Its partners now visit clients in other countries every month, and the portal refuses them too.",
+    "bullets": [],
+    "ask": "Which change keeps a location check while letting the partners work?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Impossible travel alerts instead of the country block",
+        "ok": false,
+        "item": "i2-4-fb7f69a2",
+        "why": "Those alerts compare sign-ins after they succeed and stop none of them, so the automated attacks the block was stopping get in again."
+      },
+      {
+        "t": "Geolocating each sign-in and logging the country",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation only finds where a sign-in comes from; with nothing acting on that location, the check no longer stops anyone."
+      },
+      {
+        "t": "Extra verification for sign-ins made abroad",
+        "ok": true,
+        "item": "i3-3-413e22f2",
+        "why": "A geographic restriction can ask for more proof from unusual places instead of refusing them, so travelling partners get in and the location check still acts."
+      },
+      {
+        "t": "Encrypting the client files and dropping the block",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Anyone who signs in gets the files decrypted for them, so the location check is simply gone."
+      }
+    ],
+    "detail": "refuses every sign-in from outside its home country",
+    "runner": null,
+    "edge": null,
+    "explain": "A geographic restriction does not have to block: it can ask for extra verification from unusual places. That keeps location as a check while letting real staff work from abroad.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-e4630a19.3",
+    "item": "i3-3-e4630a19",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "4qip94",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A manager at an insurer proposes keeping customer records in a data center abroad, since the records will be encrypted. A national law requires these records to be stored on servers inside the country. The privacy officer must answer.",
+    "bullets": [],
+    "ask": "Which response should the privacy officer give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption makes the records anonymous under the law",
+        "ok": false,
+        "item": null,
+        "why": "Encrypted personal data is still personal data; anyone with the key can read it."
+      },
+      {
+        "t": "Encryption places the records under the insurer's home law",
+        "ok": false,
+        "item": null,
+        "why": "Encryption does not change which laws apply; the law follows where data is stored or collected."
+      },
+      {
+        "t": "Encrypted records may go abroad if logins are geolocated",
+        "ok": false,
+        "item": null,
+        "why": "Geolocating logins finds where users are; it does not meet the rules on where records may be kept."
+      },
+      {
+        "t": "Encrypting data leaves the location duty in place",
+        "ok": true,
+        "item": "i3-3-e4630a19",
+        "why": "The law requires storage inside the country, and encrypting the records does not change where they are stored."
+      }
+    ],
+    "detail": "A national law requires these records to be stored on servers inside the country",
+    "runner": null,
+    "edge": null,
+    "explain": "Encryption protects confidentiality, but it does not lift a legal requirement about where data must be stored. Where records may be kept is a legal question that encryption does not answer.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-a017f61f.7",
+    "item": "i3-3-a017f61f",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 2,
+    "cardSig": "ffeo41",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A marketing manager at a shoe retailer plans to send an ad partner SHA-256 digests of customers' phone numbers, so the partner can match them to its own users. She says the numbers are protected because a digest cannot be turned back. The retailer's privacy officer reviews the plan.",
+    "bullets": [],
+    "ask": "Which concern should the privacy officer raise?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The partner can decrypt the digests with a shared key",
+        "ok": false,
+        "item": null,
+        "why": "A digest has no key and nothing decrypts it; the risk is guessing the inputs, not decryption."
+      },
+      {
+        "t": "SHA-256 collisions let the partner forge numbers",
+        "ok": false,
+        "item": null,
+        "why": "No practical SHA-256 collisions are known; the risk is that the inputs are few enough to try them all."
+      },
+      {
+        "t": "The digests show each number's last four digits",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "A digest shows no part of its input; showing some digits is masking."
+      },
+      {
+        "t": "Anyone can hash every possible number to find them",
+        "ok": true,
+        "item": "i3-3-a017f61f",
+        "why": "Phone numbers come from a small set, so hashing each candidate and comparing digests recovers them."
+      }
+    ],
+    "detail": "digests of customers' phone numbers",
+    "runner": null,
+    "edge": null,
+    "explain": "A digest cannot be turned back directly, but when the inputs come from a small set, such as phone numbers, anyone can hash every candidate and look for matches. Hashed identifiers like these still identify people.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hashing as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-5cffdf3b.1",
+    "item": "i3-3-5cffdf3b",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "1532qbz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which risk does masking mainly reduce?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Thieves reading a stolen copy of the database",
+        "ok": false,
+        "item": null,
+        "why": "Masking does not protect the stored original, so a stolen database stays readable."
+      },
+      {
+        "t": "Staff and onlookers seeing full numbers they do not need",
+        "ok": true,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking cuts how many people see full card or identity numbers, which shrinks insider risk and shoulder surfing."
+      },
+      {
+        "t": "Attackers sniffing records on the network",
+        "ok": false,
+        "item": null,
+        "why": "Protecting records on the network is the job of transport encryption."
+      },
+      {
+        "t": "Malware reading values from memory",
+        "ok": false,
+        "item": null,
+        "why": "Memory scraping targets data in use; masking a display does nothing against it."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Most staff need to confirm a value, not read it. Masking limits what viewers see, which reduces insider risk and shoulder surfing; it does not protect the stored original or data on the network.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data masking as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-5cffdf3b.2",
+    "item": "i3-3-5cffdf3b",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 4,
+    "cardSig": "1532qbz",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A billing system at a clinic masks patient ID numbers on every screen. The billing supervisor asks for all twelve clerks to get the right to see full numbers to save time, although clerks only confirm the last four digits with callers.",
+    "bullets": [],
+    "ask": "Which response follows masking practice?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Grant it, since masking also protects the stored numbers",
+        "ok": false,
+        "item": null,
+        "why": "Screen masking changes what is shown, not what is stored; giving everyone full view removes its benefit."
+      },
+      {
+        "t": "Grant it, but log every full number view",
+        "ok": false,
+        "item": null,
+        "why": "Logging records misuse after the fact; the clerks still see numbers they do not need."
+      },
+      {
+        "t": "Keep the unmask right for the few roles that need it",
+        "ok": true,
+        "item": "i3-3-5cffdf3b",
+        "why": "The unmask right goes to as few roles as possible; clerks who only confirm digits do not need it."
+      },
+      {
+        "t": "Replace masking with tokens on the clerks' screens",
+        "ok": false,
+        "item": "i3-3-4e539371",
+        "why": "Tokens change what systems store; they do not answer the request, which is about who may see full numbers."
+      }
+    ],
+    "detail": "clerks only confirm the last four digits with callers",
+    "runner": null,
+    "edge": null,
+    "explain": "Masking cuts how many people see full values. The right to unmask is given to as few roles as possible, and other controls (permissions, logging, encryption) stay in place.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data masking as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-4e539371.1",
+    "item": "i3-3-4e539371",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "18452gd",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which kind of token lets a merchant recognize a returning customer's card?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A single-use token",
+        "ok": false,
+        "item": null,
+        "why": "A single-use token stands for one transaction, so the next purchase gets a different one."
+      },
+      {
+        "t": "A multi-use token",
+        "ok": true,
+        "item": "i3-3-4e539371",
+        "why": "A multi-use token always maps the same card to the same token, so the merchant can recognize it."
+      },
+      {
+        "t": "A masked card number",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "A masked number shows only some digits, which many cards share, so it does not identify one card."
+      },
+      {
+        "t": "A session token",
+        "ok": false,
+        "item": null,
+        "why": "A session token identifies a signed-in session, not a payment card."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A single-use token stands for one transaction. A multi-use token maps the same card to the same token each time, which lets a merchant recognize a returning customer without holding the card number.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Tokenization of sensitive data (token vault)"
+    }
+  },
+  {
+    "id": "i3-3-4e539371.7",
+    "item": "i3-3-4e539371",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 3,
+    "cardSig": "18452gd",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A payments lead at a parking garage chain wants the card reference stored for each pay station sale to differ from one visit to the next, even for the same card, so the chain's records cannot link a driver's visits.",
+    "bullets": [],
+    "ask": "Which kind of token fits this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Multi-use tokens",
+        "ok": false,
+        "item": null,
+        "why": "A multi-use token maps a card to the same token every time, so visits would link."
+      },
+      {
+        "t": "Unsalted hashes of card numbers",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "An unsalted hash gives the same digest for the same card every time, so visits would link."
+      },
+      {
+        "t": "Single-use tokens",
+        "ok": true,
+        "item": "i3-3-4e539371",
+        "why": "A single-use token stands for one transaction, so the same card gets a new token at each visit."
+      },
+      {
+        "t": "Masked card numbers",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "The same last digits show on every visit with that card, so visits could still be linked."
+      }
+    ],
+    "detail": "differ from one visit to the next, even for the same card",
+    "runner": null,
+    "edge": null,
+    "explain": "A single-use token stands for one transaction, so the same card gets a new token each visit. Multi-use tokens, unsalted hashes and masked digits repeat for the same card, which lets records be linked.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Tokenization of sensitive data (token vault)"
+    }
+  },
+  {
+    "id": "i3-3-441adeab.1",
+    "item": "i3-3-441adeab",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "1aijhbi",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following is an example of code obfuscation?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Hashing the code so changes are detected",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "A hash shows whether the code changed; it does not make the code hard to read."
+      },
+      {
+        "t": "Encrypting the program's data files",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encrypting data files protects stored data; it does not make the code harder to follow."
+      },
+      {
+        "t": "Hiding a message inside an image file",
+        "ok": false,
+        "item": "i1-4-7f91bf9e",
+        "why": "Hiding a message inside another file is steganography, not code obfuscation."
+      },
+      {
+        "t": "Renaming variables to meaningless names",
+        "ok": true,
+        "item": "i3-3-441adeab",
+        "why": "Meaningless names, removed structure and confusing logic make code hard to reverse-engineer."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Code obfuscation renames variables to meaningless names, removes structure and adds confusing logic, so software is hard to reverse-engineer while it still runs.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Obfuscation as a method to secure data (with steganography)"
+    }
+  },
+  {
+    "id": "i3-3-441adeab.3",
+    "item": "i3-3-441adeab",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 3,
+    "cardSig": "1aijhbi",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "MOST",
+    "neg": false,
+    "stem": "A malware analyst at a logistics firm opens a script that ran on a staff PC. It is full of meaningless names and junk steps that hide what it does, yet it runs as written.",
+    "bullets": [],
+    "ask": "Which reason MOST likely explains why the attacker obfuscated the script?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "To keep the script from running on analysts' PCs",
+        "ok": false,
+        "partly": true,
+        "item": null,
+        "why": "Some malware also checks for analysis tools, but obfuscation itself does not stop code from running; it only makes it harder to read."
+      },
+      {
+        "t": "To prove the script was not changed on the way",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "Proving no change is the job of hashing or signing, not obfuscation."
+      },
+      {
+        "t": "To slow analysts and get past signature scanners",
+        "ok": true,
+        "item": "i3-3-441adeab",
+        "why": "Meaningless names and junk steps hide what the script does from people and from tools that match known code."
+      },
+      {
+        "t": "To keep the script's code from being copied",
+        "ok": false,
+        "item": null,
+        "why": "Protecting code from copying is a software vendor's reason; an attacker's script gains most from slowing analysts and scanners."
+      }
+    ],
+    "detail": "It is full of meaningless names and junk steps that hide what it does",
+    "runner": 0,
+    "edge": "Obfuscation does not stop code from running; it raises the effort to read it and changes what scanners match.",
+    "explain": "Attackers use obfuscation to hide what malware does from analysts and from tools that match known code. The code still runs.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Obfuscation as a method to secure data (with steganography)"
+    }
+  },
+  {
+    "id": "i3-3-441adeab.5",
+    "item": "i3-3-441adeab",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1aijhbi",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A reviewer at a mapping company checks the JavaScript that ships with its route planner and finds code like this.",
+    "bullets": [],
+    "ask": "Which technique does this code show?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "var _0x4a=[\"\\x72\\x6f\\x75\\x74\\x65\",\"\\x63\\x6f\\x73\\x74\"];",
+        "function _0x1f(a,b){var c=a^0x2f;return b[_0x4a[0]](c)}",
+        "function _0x9c(d){return _0x1f(d*7,this)+0x0}"
+      ],
+      "mark": [
+        0,
+        1,
+        2
+      ]
+    },
+    "options": [
+      {
+        "t": "Steganography",
+        "ok": false,
+        "item": "i1-4-7f91bf9e",
+        "why": "Steganography hides data inside another file so nobody notices it; this code is plainly visible, just hard to read."
+      },
+      {
+        "t": "Obfuscation",
+        "ok": true,
+        "item": "i3-3-441adeab",
+        "why": "Meaningless names, escaped strings and pointless steps make code hard to read while it still runs."
+      },
+      {
+        "t": "Encryption",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encrypted code would be ciphertext a browser cannot run without decrypting; this code runs as it is."
+      },
+      {
+        "t": "Tokenization",
+        "ok": false,
+        "item": "i3-3-4e539371",
+        "why": "Tokenization replaces data values with tokens from a vault; it is not applied to program code."
+      }
+    ],
+    "detail": "function _0x1f(a,b){var c=a^0x2f;return b[_0x4a[0]](c)}",
+    "runner": null,
+    "edge": null,
+    "explain": "Code obfuscation replaces names with meaningless ones, hides strings and adds confusing steps so the code is hard to follow but still runs. It slows reverse engineering but is not strong protection.",
+    "source": {
+      "card": "example",
+      "chapter": "Obfuscation as a method to secure data (with steganography)"
+    }
+  },
+  {
+    "id": "i3-3-441adeab.7",
+    "item": "i3-3-441adeab",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "1aijhbi",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A mail security analyst at a credit union studies a phishing page that got past the web filter. In the page source, the credit union's name and the form's address are split into reversed pieces that a script joins when the page loads.",
+    "bullets": [],
+    "ask": "Which technique did the attacker use to get past the filter?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "No key or cipher is involved; the page's own script rebuilds the text in the browser."
+      },
+      {
+        "t": "Masking",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking hides part of a value from viewers; here the whole name shows on screen."
+      },
+      {
+        "t": "Tokenization",
+        "ok": false,
+        "item": "i3-3-4e539371",
+        "why": "Tokenization swaps a value for a stand-in kept in a vault; nothing here is looked up anywhere."
+      },
+      {
+        "t": "Obfuscation",
+        "ok": true,
+        "item": "i3-3-441adeab",
+        "why": "Splitting and reversing text so a script rebuilds it makes the page hard for filters to recognize while it still works."
+      }
+    ],
+    "detail": "split into reversed pieces that a script joins when the page loads",
+    "runner": null,
+    "edge": null,
+    "explain": "Attackers obfuscate code and text so filters and analysts do not recognize them, while the page still works for the victim. Obfuscation needs no key and can be undone with effort.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Obfuscation as a method to secure data (with steganography)"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.0",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 2,
+    "cardSig": "1iqq9sh",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes segmentation as a method to secure data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Replacing a value with a stand-in kept in a vault",
+        "ok": false,
+        "item": "i3-3-4e539371",
+        "why": "Replacing a value with a stand-in whose original sits in a vault is tokenization."
+      },
+      {
+        "t": "Allowing access only from certain places",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Allowing or blocking access by location is a geographic restriction."
+      },
+      {
+        "t": "Keeping data of different sensitivity apart",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation keeps data of different sensitivity in separate databases, storage or network segments."
+      },
+      {
+        "t": "Hiding part of a value from viewers",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Hiding part of a value from viewers is masking."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data segmentation separates data by sensitivity into different locations, databases or network segments, so a breach of one area does not expose everything.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.1",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 6,
+    "cardSig": "1iqq9sh",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What does data segmentation mainly reduce?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "How much a single breach exposes",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Keeping sensitive data in its own area limits the blast radius: a breach of one area reaches far less of the data."
+      },
+      {
+        "t": "How long a breach goes unnoticed",
+        "ok": false,
+        "item": null,
+        "why": "Spotting a breach is the job of monitoring; segmentation limits how much one breach reaches."
+      },
+      {
+        "t": "How much of a value each viewer sees",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Limiting what a viewer sees of a value is masking."
+      },
+      {
+        "t": "Whether stolen files can be read",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Keeping stolen files unreadable is the job of encryption."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Segmentation limits the blast radius of a breach: keeping sensitive data in its own area keeps one breach from reaching everything.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.2",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 3,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An architect at a toy maker has just labeled its data public, confidential and restricted, but all of it sits in one storage account under one set of access rules. She wants each label's data under controls that fit it.",
+    "bullets": [],
+    "ask": "Which method should she apply?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Masking",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking hides parts of values on screens; the restricted data would still sit beside the public data."
+      },
+      {
+        "t": "Hashing",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "A digest of each file would leave the files themselves in the shared account."
+      },
+      {
+        "t": "Geographic restrictions",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Location rules decide where access comes from; they do not separate the restricted data from the public data."
+      },
+      {
+        "t": "Segmentation",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Keeping each kind of data in its own store, with controls that match it, is segmentation."
+      }
+    ],
+    "detail": "all of it sits in one storage account under one set of access rules",
+    "runner": null,
+    "edge": null,
+    "explain": "Segmentation keeps data of different sensitivity in separate places, each with controls that match it, so a breach of a low-value area does not expose the sensitive data.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.3",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 2,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance lead at a hospital group wants fewer of its systems to fall under its yearly health records audit. Patient records today sit on servers mixed in with billing, email and scheduling systems.",
+    "bullets": [],
+    "ask": "Which method shrinks the audit by changing where the patient records live?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Permission restrictions",
+        "ok": false,
+        "item": "i3-3-00111565",
+        "why": "Permissions decide who opens the data; it would still sit among systems the audit covers."
+      },
+      {
+        "t": "Segmentation",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Moving patient records to an isolated segment means only the systems in or reaching that segment are audited."
+      },
+      {
+        "t": "Masking",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking hides parts of records from viewers but leaves them on the same servers."
+      },
+      {
+        "t": "Geographic restrictions",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Location rules decide where access comes from; the patient records would stay mixed in."
+      }
+    ],
+    "detail": "Patient records today sit on servers mixed in with billing, email and scheduling systems",
+    "runner": null,
+    "edge": null,
+    "explain": "The systems that store, process or reach a regulated data set define an audit's scope. Keeping that data on its own isolated segment shrinks both the audit and the blast radius.",
+    "source": {
+      "card": "example",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.5",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 3,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A network engineer at a clinic moves the lab results database into its own VLAN with deny by default rules. A colleague says this is network work, not data protection.",
+    "bullets": [],
+    "ask": "Which response is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They are two names for the same technique",
+        "ok": false,
+        "item": "i3-1-80f0f7b9",
+        "why": "Data segmentation is about where data is kept; network segmentation is a network technique."
+      },
+      {
+        "t": "Network segmentation removes the need to separate data",
+        "ok": false,
+        "item": "i3-1-80f0f7b9",
+        "why": "Network segments enforce a separation of data; they do not replace deciding what to separate."
+      },
+      {
+        "t": "Network segments enforce what data segmentation decides",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Data segmentation decides where data lives; network segmentation is the technique often used to enforce it."
+      },
+      {
+        "t": "Data segmentation is limited to one database",
+        "ok": false,
+        "item": null,
+        "why": "Data segmentation also uses separate databases, storage accounts, systems and network segments."
+      }
+    ],
+    "detail": "moves the lab results database into its own VLAN with deny by default rules",
+    "runner": null,
+    "edge": null,
+    "explain": "Data segmentation is about where data is kept. Network segmentation (objective 3.1) is the network technique often used to enforce that separation, with deny-by-default rules between segments.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.6",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A payments company keeps cardholder data in its own isolated segment. Developers then copy production card data into three test environments on the general network.",
+    "bullets": [],
+    "ask": "What does this copying do to the protection of the card data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It shrinks the card audit, since tests run elsewhere",
+        "ok": false,
+        "item": null,
+        "why": "Card data on the general network brings those systems into the audit; the scope grows."
+      },
+      {
+        "t": "It puts card data outside the segment's controls",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Copies outside the segment are not covered by its controls, so a breach elsewhere now reaches card data."
+      },
+      {
+        "t": "It has no effect while the segment stays isolated",
+        "ok": false,
+        "item": null,
+        "why": "The segment protects only what is inside it; the copies are outside."
+      },
+      {
+        "t": "It makes the segment's data more available",
+        "ok": false,
+        "item": null,
+        "why": "Extra copies on test systems are not a resilience measure and add exposure."
+      }
+    ],
+    "detail": "copy production card data into three test environments on the general network",
+    "runner": null,
+    "edge": null,
+    "explain": "Spreading copies of the same sensitive data across other segments defeats segmentation. Test systems should get masked or fictional data instead.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.7",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 2,
+    "cardSig": "1iqq9sh",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security architect at a garden center chain checks these entries against the plan to keep card data in an isolated payment segment.",
+    "bullets": [],
+    "ask": "Which line breaks the segmentation plan?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "db-03 | segment: payment | data: card transactions",
+        "fw-11 | allow payment-app -> db-03 tcp/1433",
+        "fw-12 | allow corp any -> db-03 tcp/1433",
+        "fs-04 | segment: hr | data: payroll files"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": null,
+        "why": "Card transactions kept in the payment segment are where the plan puts them."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": null,
+        "why": "Letting only the payment app reach the card store is the narrow allowed flow the plan needs."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Any corporate host can reach the card store, so the segment's deny-by-default boundary is gone."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": null,
+        "why": "Payroll files in their own HR segment follow the same idea of separating data by sensitivity."
+      }
+    ],
+    "detail": "fw-12 | allow corp any -> db-03 tcp/1433",
+    "runner": null,
+    "edge": null,
+    "explain": "A segment protects its data only while flows into it stay narrow and deny by default. A rule letting every corporate host reach the card store brings that whole network into the reach of the card data.",
+    "source": {
+      "card": "example",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.8",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 8,
+    "rev": 3,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A health insurer is moving its claims data into a segment of its own, away from its other systems.",
+    "bullets": [],
+    "ask": "Which TWO steps belong to this segmentation work? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Classifying the data first to decide what to separate",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Classification says which sets need their own store, the first step of segmenting."
+      },
+      {
+        "t": "Showing only claim totals to call center agents",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Hiding parts of claims on screens is masking, a different method."
+      },
+      {
+        "t": "Watching the new segment's boundary closely",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Flows across the boundary are where a breach would spread, so they are monitored."
+      },
+      {
+        "t": "Blocking sign-ins from countries with no staff",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Blocking sign-ins by country is a geographic restriction."
+      },
+      {
+        "t": "Hashing claim numbers before they are stored",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "Hashing claim numbers would make them unrecoverable; it does not separate where the data lives."
+      }
+    ],
+    "detail": "moving its claims data into a segment of its own",
+    "runner": null,
+    "edge": null,
+    "explain": "Segmenting data means moving the sensitive set into its own store, putting that store in its own network segment with deny-by-default rules, giving it its own access groups and watching its boundaries.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.9",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 9,
+    "rev": 4,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security architect at a biotech firm gives its research data segment its own access groups and its own encryption keys.",
+    "bullets": [],
+    "ask": "Which reason supports giving the research segment its own keys?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Its own keys stop staff inside the segment from copying data",
+        "ok": false,
+        "item": null,
+        "why": "Staff with access to the segment use its keys; insiders need permissions and monitoring."
+      },
+      {
+        "t": "Its own keys protect its data while it is processed",
+        "ok": false,
+        "item": null,
+        "why": "Keys protect stored data; data being processed is decrypted in memory whichever key was used."
+      },
+      {
+        "t": "Its own keys let the segment skip permissions",
+        "ok": false,
+        "item": "i3-3-00111565",
+        "why": "Keys do not replace permissions; access groups still decide who may use the data."
+      },
+      {
+        "t": "Its own keys stop a key stolen elsewhere from opening it",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Separate keys keep a breach of one segment, and its keys, from unlocking the research data."
+      }
+    ],
+    "detail": "its own access groups and its own encryption keys",
+    "runner": null,
+    "edge": null,
+    "explain": "Segmentation works best when each segment has its own access groups and, where it makes sense, its own keys. Then a breach in one segment does not carry over to another.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.0",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 2,
+    "cardSig": "1hog5wc",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes permission restrictions?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Keeping sensitive data in separate stores",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Keeping data of different sensitivity apart is segmentation."
+      },
+      {
+        "t": "Allowing or blocking access by country",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Allowing or blocking access by location is a geographic restriction."
+      },
+      {
+        "t": "Limiting who can read, change or delete data",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Permission restrictions use file permissions, ACLs and role-based access to limit who can read, change or delete data."
+      },
+      {
+        "t": "Showing part of a value to staff",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Showing part of a value is masking."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Permission restrictions limit who can read, change or delete data through file permissions, ACLs, database grants and role-based access, following least privilege.",
+    "source": {
+      "card": "definition",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.1",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 2,
+    "cardSig": "1hog5wc",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which limit of permission restrictions should a data protection plan allow for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They do not apply when the storage is read elsewhere",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "The operating system or application enforces permissions, so they do nothing when storage is read outside it."
+      },
+      {
+        "t": "They can be set for individuals but not groups",
+        "ok": false,
+        "item": null,
+        "why": "Permissions can be granted to roles and groups, which is the recommended way."
+      },
+      {
+        "t": "They hide part of each value from viewers",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Hiding part of a value is masking; permissions decide whether someone gets in at all."
+      },
+      {
+        "t": "They encrypt every file they apply to",
+        "ok": false,
+        "item": null,
+        "why": "Permissions control access; they do not encrypt anything, which is why they are paired with encryption."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Permissions are enforced by the operating system or application. They control access on the running system but not what happens if the storage is stolen, so they are paired with encryption.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.2",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 2,
+    "cardSig": "1hog5wc",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Lab technicians at a water testing company must be able to view test results. Only the lab supervisor may change or delete them.",
+    "bullets": [],
+    "ask": "Which method meets this requirement?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Masking of the results",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking changes what a viewer sees; it does not stop anyone from changing the results."
+      },
+      {
+        "t": "Data segmentation",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation decides where data lives, not who may change it."
+      },
+      {
+        "t": "Encryption at rest",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encryption decides who can read the results, not who may change them; it does not split read from change."
+      },
+      {
+        "t": "Permission restrictions",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Read rights for technicians and change and delete rights for the supervisor alone is a permission restriction."
+      }
+    ],
+    "detail": "Only the lab supervisor may change or delete them",
+    "runner": null,
+    "edge": null,
+    "explain": "Permission restrictions grant each role only the level it needs, such as read for most staff and modify for a few, following least privilege and need to know.",
+    "source": {
+      "card": "definition",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.6",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 2,
+    "cardSig": "1hog5wc",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security analyst at a shipping firm reviews the ACL on the fleet maintenance log. Mechanics record repairs in it, auditors check it each quarter, and the fleet manager also removes entries made in error.",
+    "bullets": [],
+    "ask": "Which line should be changed to follow least privilege?",
+    "artifact": {
+      "type": "rule",
+      "lines": [
+        "fleet_maintenance.xlsx",
+        "  GROUP mechanics: read, write",
+        "  GROUP auditors: read, write",
+        "  USER fleet_manager: read, write, delete"
+      ],
+      "mark": [
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": null,
+        "why": "Mechanics record repairs, so read and write is what they need."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Auditors only check the log, so read is enough; write gives them more than they need."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": null,
+        "why": "The fleet manager removes wrong entries, so delete is part of the job."
+      },
+      {
+        "t": "No line; each fits its role",
+        "ok": false,
+        "item": null,
+        "why": "Auditors hold write although they only check the log."
+      }
+    ],
+    "detail": "auditors check it each quarter",
+    "runner": null,
+    "edge": null,
+    "explain": "Least privilege grants each role only the level it needs: read rather than modify where reading is enough. Here auditors need read only.",
+    "source": {
+      "card": "example",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.7",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 7,
+    "rev": 2,
+    "cardSig": "1hog5wc",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A data owner at a law firm sets up a new client matter share following the firm's permission restriction standard.",
+    "bullets": [],
+    "ask": "Which TWO practices belong to that standard? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Granting access to groups rather than to individuals",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Rights go to roles or groups, which makes them easier to manage and review."
+      },
+      {
+        "t": "Copying the rights of the person each new lawyer replaces",
+        "ok": false,
+        "item": null,
+        "why": "Copying a predecessor's rights carries over access the new person may not need; rights go to roles at the lowest level needed."
+      },
+      {
+        "t": "Starting from no access until rights are granted",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Permission restrictions start from deny: nobody has access until it is granted."
+      },
+      {
+        "t": "Showing only the last digits of client numbers",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Showing part of a value is masking, which works after someone already has access."
+      },
+      {
+        "t": "Replacing client numbers with vault tokens",
+        "ok": false,
+        "item": "i3-3-4e539371",
+        "why": "Swapping values for tokens is tokenization, a different method."
+      }
+    ],
+    "detail": "sets up a new client matter share",
+    "runner": null,
+    "edge": null,
+    "explain": "Permission restrictions start from deny, grant access to roles or groups at the lowest level needed, separate duties, are reviewed regularly and log access to sensitive data.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.8",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 8,
+    "rev": 3,
+    "cardSig": "1hog5wc",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An internal auditor at a manufacturer finds that, in the finance system, one clerk can both add a new supplier and approve that supplier's first payment.",
+    "bullets": [],
+    "ask": "Which permission practice should the auditor recommend?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Monthly sampling of payments",
+        "ok": false,
+        "item": null,
+        "why": "A sample check finds some fraud later; the same clerk can still add and pay a fake supplier."
+      },
+      {
+        "t": "Separation of duties",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Separating duties means the person who requests a change is not the one who approves it."
+      },
+      {
+        "t": "Audit logging of supplier changes",
+        "ok": false,
+        "item": null,
+        "why": "Logging records the act after it happens; one person still holds both steps."
+      },
+      {
+        "t": "A second sign in before approval",
+        "ok": false,
+        "item": null,
+        "why": "A second sign in proves who the clerk is; it does not split the steps."
+      }
+    ],
+    "detail": "one clerk can both add a new supplier and approve that supplier's first payment",
+    "runner": null,
+    "edge": null,
+    "explain": "Separating duties is part of permission restrictions: the person who requests or creates a change should not be the one who approves it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  },
+  {
+    "id": "i3-3-00111565.9",
+    "item": "i3-3-00111565",
+    "obj": "3.3",
+    "slot": 9,
+    "rev": 4,
+    "cardSig": "1hog5wc",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Only the payroll group at a dental group can open its salary files. The security lead also wants to know when anyone opens them outside the usual pay run days.",
+    "bullets": [],
+    "ask": "Which practice meets this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Moving the files to their own segment",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation changes where the files live; it does not report who opened them when."
+      },
+      {
+        "t": "Hashing the files each night",
+        "ok": false,
+        "item": "i3-3-a017f61f",
+        "why": "A nightly hash shows whether a file changed; opening a file to read it changes nothing."
+      },
+      {
+        "t": "Scheduled access reviews",
+        "ok": false,
+        "item": "i3-3-00111565",
+        "why": "Reviews check who holds rights, which only the payroll group does; they do not report each opening."
+      },
+      {
+        "t": "Access logging with alert rules",
+        "ok": true,
+        "item": "i3-3-00111565",
+        "why": "Permission restrictions include logging access to sensitive data and alerting on unusual use."
+      }
+    ],
+    "detail": "wants to know when anyone opens them outside the usual pay run days",
+    "runner": null,
+    "edge": null,
+    "explain": "Permission restrictions start from deny, grant groups only what they need, separate duties, are reviewed, and log access to sensitive data with alerts on unusual use.",
+    "source": {
+      "card": "definition",
+      "chapter": "Permission restrictions as a method to secure data"
+    }
+  }
+]
