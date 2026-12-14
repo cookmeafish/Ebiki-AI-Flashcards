@@ -1297,6 +1297,65 @@ Learn it, Add to deck, Report (D2.6: the score is recomputed at once).
   each other, so it is a new case in `game/engine.js`: flat XP whatever the score or time, once a day, with its
   label). An older game engine on another computer pays its generic practice XP each time; that is accepted.
 
+#### D7.9 Journey gaps found before the build (2026-12-14)
+Two fresh agents who had read only this plan, no code, walked D7 from three angles: phone and touch (G-P),
+keyboard, screen reader, low vision and extra time (G-K), and a returning learner with saved data (G-R). Each gap
+below is now part of D7 and wins over earlier D7 text where they differ. The ExamRun journey walk checks every line.
+
+**Not every domain has questions yet (oversight's rule, 2026-12-14).** A full mock exam is offered only when
+`composeExam` for 90 returns `short === 0`. Until then the start screen lists every domain BEFORE Confirm, as plain
+text ("Domain 3: not ready yet, 0 questions"), never only greyed out (G-K8, G-P2), and offers only a practice set
+over the ready domains, kind `partial`, which stores its ready domains. Its per-domain numbers count in that
+domain's trend only; it is never in the full-exam trend. The first time the full exam becomes available, one quiet
+notice says so (G-R5). This replaces D7.1's "offers the largest set it can make".
+
+Phone and touch:
+- G-P1: the bar keeps time, "Question N of M" and Grid; Flag, Time left, Pause, Exit and help fold into a "More"
+  button in that order when the row does not fit (360 px or 200% zoom). "Behind pace" stays as text under the bar.
+- G-P3: the strike toggle sits at least 8 px from its option with a divider between them.
+- G-P4: each tap, strike and flag saves only the changed answer state and the clock; the full run record (with
+  the questions) is written at start and on page hide.
+- G-P5: when time runs out, every open layer and dialog closes first (grid, Submit confirm, a held task chip is
+  dropped), then grading runs.
+- G-P6: "Submit exam" lives in the grid layer and in More, never where Next sits; Next on the last question opens
+  the grid.
+
+Keyboard, screen reader, low vision, extra time:
+- G-K1: shortcuts match the physical key (`e.code`), so layouts that need Shift for digits still pick with 1 to 7
+  and strike with Shift.
+- G-K2: arriving on a question announces its state with its number ("Question 14 of 90, flagged, answered B, C
+  struck out").
+- G-K3: grid cells name task progress ("2 of 5 slots filled"); Home and End jump to the first and last cell; Up and
+  Down announce "row of N" because the column count changes with zoom.
+- G-K4: a named Pause button. The clock pauses while Pause is on and keeps running while the grid is open.
+- G-K5: the time choice (standard, 1.5x, 2x, no timer) applies to every set; with no timer there is no pace text
+  and no half-time warning.
+- G-K6: the per-domain result is a real table with headers that stacks visually on a phone (one row per domain,
+  each cell keeping its header as a label).
+- G-K7: under `forced-colors` the chosen, struck, flagged and current marks keep visible borders or glyphs; a
+  screenshot test in forced colors.
+
+Returning learner with saved data:
+- G-R1, G-R2: each window writes a small marker to the shared store (id, course, count answered, where it waits,
+  no answers), so every window names an unfinished exam or a pending result in another window ("An unfinished exam
+  is waiting in the browser tab"). A pending result is written from whichever window holds it, the next time that
+  window opens the matching map.
+- G-R3: an unfinished run shows its start date. After 14 days it is offered as "Discard or finish (started 16 days
+  ago)", never silently. Discard frees the slots it marked used.
+- G-R4: `xq-exam-<mode>-<id>.json` stores each question as asked. A question since pulled shows "retired since";
+  a reworded one shows the asked text. A past score changes only through Report, and the trend notes that it did.
+  An attempt past the newest 10 says "details no longer kept".
+- G-R6: on a shared folder the pick state merges by union, and pruning past the newest 10 runs after that merge and
+  removes only files this computer wrote.
+- G-R7: a run whose `v` this build does not know is kept untouched: "Update Ebiki to resume this exam", plus
+  Discard.
+- G-R8: runs and history are keyed by course id plus `mapCreatedAt`, not by mode, so moving the course to another
+  mode (`moveCourse`) keeps them.
+- G-R9: each mismatch says its own cause (another data folder; the course was started over; the course is parked).
+  Exam history survives Start over and parking.
+- G-R10: a run write that fails mid-exam shows a quiet in-flow note: "This exam can no longer be resumed if you
+  close it."
+
 ### D8. Saved data and migration
 #### D8.1 Old saved lesson and checkpoint sets: kept, not converted, never mixed
 Decision: KEEP every old `step-<hash>.json` file exactly as it is, and never read it into an exam-format quiz.
