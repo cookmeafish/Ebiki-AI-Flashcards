@@ -1375,7 +1375,8 @@ order it gets built (most useful to a learner first):
 9. Review, per question: the lesson link (a layer; Back returns to the same question), Learn it, Add to deck, Report
    (D7.7). The judge: "a miss is explained but leads nowhere" without them; next after this list's first two.
    Done in 1.87.0: "Open the card" opens the card the question tests (its lesson card, with Learn it, a memory hook
-   and Add to deck) as a layer. Report is next (D2.6: `examReports.js`, the score without reported questions).
+   and Add to deck) as a layer. Done in 1.88.0: Report (four reasons, saved per course in the data folder as
+   `xq-report-<course>`; the question leaves the score at once and is not picked again while its `rev` is unchanged).
 10. Acronym expansion in the review's explanation block (D2.5 item 4, `expandAcronyms` from the package's list).
 11. Review on a phone: the filter header fills the first screen; shrink it so a question shows without scrolling.
     Done in 1.87.0: under 560 px the header is the title, a short Back and two dropdowns; the first question starts

@@ -31,7 +31,7 @@ const FILTERS = [
 const STATUS_COLOR = { right: C.success, wrong: C.danger, unanswered: C.warning }
 const STATUS_MARK = { right: '✓', wrong: '✗', unanswered: '○' }
 
-export default function ExamReview({ t, ctx, map, modeId, run, pkg, domainName, onBack, startShow = 'missed' }) {
+export default function ExamReview({ t, ctx, map, modeId, run, pkg, domainName, onBack, startShow = 'missed', isReported = () => false, onReport = null }) {
   // The card layer (D7.7): one at a time; closing it puts focus back on the button that opened it.
   const [cardOf, setCardOf] = useState(null) // { area, it, opener }
   const closeCard = () => { const el = cardOf?.opener; setCardOf(null); setTimeout(() => el?.focus?.(), 0) }
@@ -93,7 +93,8 @@ export default function ExamReview({ t, ctx, map, modeId, run, pkg, domainName, 
       {list.map((i) => (
         <ReviewQuestion key={i} t={t} e={reviewEntry(run, i)} total={counts.all} pkg={pkg}
           card={ctx ? cardFor(map, modeId, run.items[i]?.q?.item) : null}
-          onOpenCard={(c, opener) => setCardOf({ ...c, opener })} />
+          onOpenCard={(c, opener) => setCardOf({ ...c, opener })}
+          reported={isReported(run.items[i]?.q)} onReport={onReport && run.items[i]?.q?.id ? (reason) => onReport(run.items[i].q, reason) : null} />
       ))}
       <Modal open={!!cardOf} onClose={closeCard} label={cardOf ? cardOf.it.front : ''}>
         {cardOf && (
@@ -112,7 +113,7 @@ export default function ExamReview({ t, ctx, map, modeId, run, pkg, domainName, 
   )
 }
 
-function ReviewQuestion({ t, e, total, pkg, card, onOpenCard }) {
+function ReviewQuestion({ t, e, total, pkg, card, onOpenCard, reported = false, onReport = null }) {
   if (!e) return null
   const color = STATUS_COLOR[e.status]
   const right = e.options.filter((o) => o.ok)
@@ -177,17 +178,72 @@ function ReviewQuestion({ t, e, total, pkg, card, onOpenCard }) {
             </div>
           )}
           {e.obj && <p style={{ margin: 0, fontSize: 12, color: C.inkDim }}>{t('lgx_revWhere', { id: e.obj, name: objTitle })}</p>}
-          {card && (
-            // The card this question tests, with Learn it, a memory hook and Add to deck (the lesson card itself).
-            <div>
-              <ChunkyButton variant="ghost" color={C.brandText} onClick={(ev) => onOpenCard(card, ev.currentTarget)}>
-                📖 {t('lgx_revOpenCard', { front: card.it.front })}
-              </ChunkyButton>
+          {(card || onReport || reported) && (
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              {/* The card this question tests, with Learn it, a memory hook and Add to deck (the lesson card itself). */}
+              {card && (
+                <button type="button" onClick={(ev) => onOpenCard(card, ev.currentTarget)} className="ui-btn"
+                  style={{ ...smallBtn, color: C.brandText, borderColor: C.brandText, textAlign: 'left', maxWidth: '100%' }}>
+                  <span aria-hidden="true">📖 </span>{t('lgx_revOpenCard', { front: card.it.front })}
+                </button>
+              )}
+              {!reported && onReport && <ReportControl t={t} index={e.index} onReport={onReport} />}
             </div>
           )}
+          {reported && <p role="status" style={{ margin: 0, fontSize: 13, color: C.inkDim, fontWeight: 700 }}><span aria-hidden="true">⚑ </span>{t('lgx_revReported')}</p>}
         </div>
       </section>
     </Card>
+  )
+}
+
+// Report a problem with a question (D2.6): a reason, then Send. The question then leaves the score and is never
+// asked again while it is unchanged. Nothing is sent anywhere: the report is kept in the learner's data folder.
+const REASONS = ['wrong-key', 'two-fit', 'unclear', 'other']
+// The per-question actions: small outline buttons in normal case (a chunky all-caps one took four lines on a phone).
+const smallBtn = { minHeight: 40, padding: '6px 12px', borderRadius: RADIUS.md, border: `1.5px solid ${C.border}`, background: 'transparent', fontWeight: 700, fontSize: 13, lineHeight: 1.35, cursor: 'pointer' }
+function ReportControl({ t, index, onReport }) {
+  const [open, setOpen] = useState(false)
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
+  const openerRef = useRef(null)
+  const firstRef = useRef(null)
+  useEffect(() => { if (open) firstRef.current?.focus() }, [open])
+  const close = () => { setOpen(false); setReason(''); setTimeout(() => openerRef.current?.focus(), 0) }
+  const send = async () => {
+    if (!reason || busy) return
+    setBusy(true)
+    const ok = await onReport(reason)
+    setBusy(false)
+    if (!ok) return
+    setOpen(false)
+  }
+  if (!open) {
+    return (
+      <button ref={openerRef} type="button" onClick={() => setOpen(true)} className="ui-btn" style={{ ...smallBtn, color: C.inkDim }}>
+        <span aria-hidden="true">⚑ </span>{t('lgx_revReport')}
+      </button>
+    )
+  }
+  return (
+    <fieldset style={{ margin: 0, padding: 10, border: `1.5px solid ${C.border}`, borderRadius: RADIUS.md, display: 'grid', gap: 6, minWidth: 0, flex: '1 1 260px' }}
+      onKeyDown={(ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close() } }}>
+      <legend style={{ fontSize: 13, fontWeight: 800, color: C.ink, padding: '0 4px' }}>{t('lgx_revReportAsk')}</legend>
+      {REASONS.map((r, k) => (
+        <label key={r} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, color: C.ink, cursor: 'pointer' }}>
+          <input ref={k === 0 ? firstRef : undefined} type="radio" name={`rev-report-${index}`} value={r} checked={reason === r} onChange={() => setReason(r)} />
+          {t(`lgx_revReason_${r.replace('-', '_')}`)}
+        </label>
+      ))}
+      <p style={{ margin: 0, fontSize: 12, color: C.inkDim }}>{t('lgx_revReportNote')}</p>
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+        <button type="button" onClick={close} className="ui-btn" style={{ minHeight: 40, padding: '0 12px', borderRadius: RADIUS.md, border: `1.5px solid ${C.border}`, background: 'transparent', color: C.inkDim, fontWeight: 700, cursor: 'pointer' }}>{t('cancel')}</button>
+        <button type="button" onClick={send} disabled={!reason || busy} className="btn-press"
+          style={{ minHeight: 40, padding: '0 14px', borderRadius: RADIUS.md, border: 'none', background: C.infoFill, color: C.white, fontWeight: 800, cursor: !reason || busy ? 'default' : 'pointer', opacity: !reason || busy ? 0.5 : 1 }}>
+          {busy ? t('lgx_revReportSending') : t('lgx_revReportSend')}
+        </button>
+      </div>
+    </fieldset>
   )
 }
 

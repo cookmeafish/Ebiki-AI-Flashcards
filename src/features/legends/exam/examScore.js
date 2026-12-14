@@ -2,7 +2,10 @@
 // Pure ES module; the run is never mutated. `run.answers[i]` holds DISPLAY positions; each is mapped
 // back through the item's `order` (order[k] = stored index shown at display position k) to grade.
 //
-// scoreRun(run) -> { total, right, wrong, unanswered, flagged, byDomain, byObj, rows }
+// scoreRun(run, { reported } = {}) -> { total, right, wrong, unanswered, flagged, byDomain, byObj, rows, reported }
+// `reported` is an optional array or Set of question ids; every item whose q.id is in `reported` is
+// left out entirely (not counted anywhere, no row pushed; remaining rows keep their original index),
+// and `reported` in the result counts how many items were left out. `total` counts only items NOT left out.
 // rows[i] = { index, qid, obj, answered, correct, flagged, picks } with `picks` the stored
 // option indexes chosen for that question (integers within 0..options.length-1, ascending).
 // byDomain keys are the domain part of `obj` ('2' for '2.1'); byObj keys are the full `obj`.
@@ -11,8 +14,9 @@
 import { gradeExamAnswer } from './examQuestion.js'
 import { isAnswered } from './examRun.js'
 
-export function scoreRun(run) {
+export function scoreRun(run, { reported } = {}) {
   const items = Array.isArray(run.items) ? run.items : []
+  const reportedIds = reported instanceof Set ? reported : Array.isArray(reported) ? new Set(reported) : null
   const rows = []
   const byDomain = {}
   const byObj = {}
@@ -20,10 +24,15 @@ export function scoreRun(run) {
   let wrong = 0
   let unanswered = 0
   let flagged = 0
+  let reportedCount = 0
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i] || {}
     const q = item.q && typeof item.q === 'object' ? item.q : null
+    if (reportedIds && q && q.id !== undefined && q.id !== null && reportedIds.has(q.id)) {
+      reportedCount++
+      continue
+    }
     const options = q && Array.isArray(q.options) ? q.options : []
     const answered = q !== null && isAnswered(run, i)
     const stored = Array.isArray(run.answers?.[i]) ? run.answers[i] : []
@@ -62,5 +71,5 @@ export function scoreRun(run) {
     }
   }
 
-  return { total: items.length, right, wrong, unanswered, flagged, byDomain, byObj, rows }
+  return { total: items.length - reportedCount, right, wrong, unanswered, flagged, byDomain, byObj, rows, reported: reportedCount }
 }

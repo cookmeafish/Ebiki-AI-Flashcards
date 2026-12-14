@@ -20,6 +20,29 @@ import { createExamClock, startClock, tickClock, pauseClock, timeLeft, isTimeUp,
 import { scoreRun } from './examScore'
 import ExamReview from './ExamReview'
 import { objectiveBreakdown } from './examBreakdown'
+import { shapeReports, addReport, isReported, mergeReports } from './examReports'
+import { featureStore } from '../../storage'
+import { LEGENDS_ID } from '../store'
+
+// Reported questions (D2.6), in the shared data folder, keyed by COURSE (question ids belong to the course, and a
+// course moved to another mode keeps them, like its runs: G-R8). Read before every write; a failed read writes nothing.
+const reportKey = (courseId) => `xq-report-${String(courseId || '').toLowerCase().replace(/[^a-z0-9-]/g, '')}`
+let reportStore = null
+const reportsIO = (ctx) => (reportStore ||= featureStore(LEGENDS_ID, { isBlocked: () => !!ctx?.isDataSwitching?.() }))
+async function readReports(ctx, courseId) {
+  const r = await reportsIO(ctx).read(reportKey(courseId))
+  return r.ok ? { ok: true, reports: shapeReports(r.value) } : { ok: false, reports: {} }
+}
+// → the saved reports, or null when the report could not be saved (nothing changed).
+async function saveReport(ctx, courseId, q, reason) {
+  const fresh = await readReports(ctx, courseId)
+  if (!fresh.ok) return null
+  const next = addReport(fresh.reports, q, reason, Date.now())
+  if (next === fresh.reports) return null
+  return (await reportsIO(ctx).write(reportKey(courseId), next)) ? next : null
+}
+// The ids of a run's questions that are reported now (rev unchanged), for the score.
+const reportedIn = (run, reports) => (run?.items || []).map((it) => it?.q).filter((q) => q && isReported(reports, q)).map((q) => q.id)
 
 export const EXAM_SIZE = 90
 const MINUTE = 60_000
@@ -110,6 +133,15 @@ export default function ExamScreen({ ctx, map, modeId, onExit }) {
   // The finished run, kept in memory for the review (D7.7); `reviewing` is a Back step of its own.
   const [doneRun, setDoneRun] = useState(null)
   const [lastResult, setLastResult] = useState(null)
+  const [reports, setReports] = useState({})
+  // A report from the review: saved first, then the score is worked out again without it (D2.6, D7.7).
+  const report = async (q, reason) => {
+    const saved = await saveReport(ctx, courseId, q, reason)
+    if (!alive.current) return false
+    if (!saved) { ctx.notify?.(t('lgx_revReportFailed')); return false }
+    setReports((cur) => mergeReports(cur, saved))
+    return true
+  }
   const [reviewing, setReviewing] = useState(false)
   useNavEntry('legends.examReview', phase === 'result' && reviewing ? 'review' : null, (v) => setReviewing(v === 'review'), { rest: null })
   // Set once the review opens on this result, so the result shown after it puts focus back on its button.
@@ -126,8 +158,9 @@ export default function ExamScreen({ ctx, map, modeId, onExit }) {
   const mapCreatedAt = map?.createdAt
   const load = useCallback(async () => {
     setPhase('loading')
-    const [p, b] = await Promise.all([loadCareer(courseId), loadBank(courseId)])
+    const [p, b, rep] = await Promise.all([loadCareer(courseId), loadBank(courseId), readReports(ctx, courseId)])
     if (!alive.current) return
+    setReports(rep.reports)
     setPkg(p); setBank(b); setSaved(readSaved(courseId, mapRef.current)); setLastResult(readLastResult(courseId, mapRef.current))
     setPhase(p && b ? 'start' : 'none')
   }, [courseId, mapCreatedAt])
@@ -173,12 +206,15 @@ export default function ExamScreen({ ctx, map, modeId, onExit }) {
     </Card>
   )
   if (phase === 'run' && run) return <ExamRun ctx={ctx} pkg={pkg} initial={run} saveFailed={saveFailed} onSaveFailed={() => setSaveFailed(true)} onFinish={finish} onLeave={onExit} />
+  // The score without the questions reported since (D2.6: "the question leaves the score at once").
+  const shownScore = score && doneRun ? { ...score, ...scoreRun(doneRun, { reported: reportedIn(doneRun, reports) }), rows: undefined } : score
   if (phase === 'result' && score && reviewing && doneRun) {
     return <ExamReview t={t} ctx={ctx} map={map} modeId={modeId} run={doneRun} pkg={pkg} onBack={() => setReviewing(false)}
+      isReported={(q) => isReported(reports, q)} onReport={report}
       domainName={(d) => { const i = pkg.areas.findIndex((a, k) => domainNo(a, k) === d); return i < 0 ? d : t('lgx_examDomainName', { n: d, title: pkg.areas[i].title }) }} />
   }
-  if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={score} onBack={onExit} onReview={doneRun ? () => setReviewing(true) : null} returnToReview={reviewedRef.current} onAgain={() => { reviewedRef.current = false; setScore(null); setDoneRun(null); setReviewing(false); load() }} />
-  return <ExamStart t={t} pkg={pkg} bank={bank} saved={saved} last={lastResult}
+  if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={shownScore} onBack={onExit} onReview={doneRun ? () => setReviewing(true) : null} returnToReview={reviewedRef.current} onAgain={() => { reviewedRef.current = false; setScore(null); setDoneRun(null); setReviewing(false); load() }} />
+  return <ExamStart t={t} pkg={pkg} bank={bank} saved={saved} reports={reports} last={lastResult}
     onLast={() => { reviewedRef.current = false; setScore(lastResult); setDoneRun(lastResult.review || null); setReviewing(false); setPhase('result') }} onBegin={begin} onResume={resume} onDiscard={discard} onBack={onExit} />
 }
 
@@ -198,11 +234,12 @@ export function ExamEntryCard({ t, onOpen }) {
 const titleStyle = { margin: 0, fontFamily: FONT.display, fontSize: 24, color: C.ink }
 const lineStyle = { margin: 0, fontSize: 14, color: C.inkDim, lineHeight: 1.5 }
 
-function ExamStart({ t, pkg, bank, saved, last, onLast, onBegin, onResume, onDiscard, onBack }) {
+function ExamStart({ t, pkg, bank, saved, reports, last, onLast, onBegin, onResume, onDiscard, onBack }) {
   const [timeMode, setTimeMode] = useState(() => { const v = platform.kv.get(TIME_KEY); return TIME_MODES.some((m) => m.id === v) ? v : 'standard' })
   const pickTime = (v) => { setTimeMode(v); platform.kv.set(TIME_KEY, v) }
   // Composed once per visit, so the counts on screen are the questions Start gives.
-  const composed = useMemo(() => composeExam({ pkg, questions: bank.questions, size: EXAM_SIZE }), [pkg, bank])
+  // A reported question is never picked again while its rev is unchanged (D2.6).
+  const composed = useMemo(() => composeExam({ pkg, questions: bank.questions.filter((q) => !isReported(reports, q)), size: EXAM_SIZE }), [pkg, bank, reports])
   const full = composed.short === 0 && composed.questions.length === EXAM_SIZE
   const n = composed.questions.length
   const budget = budgetFor(n, timeMode)
@@ -654,6 +691,7 @@ function ExamResult({ t, pkg, score, onBack, onAgain, onReview, returnToReview =
       <Card style={{ display: 'grid', gap: 10 }}>
         <h2 ref={headRef} tabIndex={-1} style={{ ...titleStyle, outline: 'none' }}>{score.kind === 'full' ? t('lgx_resTitleFull') : t('lgx_resTitlePartial')}</h2>
         <div style={{ fontSize: 30, fontWeight: 800, color: C.ink, fontFamily: FONT.display }}>{t('lgx_resScore', { right: score.right, total: score.total, pct })}</div>
+        {score.reported > 0 && <p style={lineStyle}>{tCount(t, 'lgx_resReported', score.reported)}</p>}
         {score.timedOut && <p role="status" style={{ ...lineStyle, color: C.warning, fontWeight: 700 }}>{t('lgx_resTimedOut')}</p>}
         <p style={lineStyle}>{t('lgx_resTime', { time: clockText(score.usedMs), mode: t(`lgx_examTime_${score.timeMode || 'standard'}`) })}{score.pauses ? ` ${tCount(t, 'lgx_resPauses', score.pauses)}` : ''}</p>
         <ul style={{ margin: 0, paddingLeft: 18, color: C.ink, display: 'grid', gap: 2 }}>
