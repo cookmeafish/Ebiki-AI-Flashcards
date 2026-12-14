@@ -44,7 +44,19 @@ function build(answer, alts, h, shapeAt) {
   if (shape === 'center') o = [sub(A, x, x.a[0]), sub(A, y, y.a[0]), z ? sub(A, z, z.a[0]) : sub(A, x, x.a[1])]
   else if (shape === 'hub') { const B = sub(A, x, x.a[0]); o = [B, sub(B, y, y.a[0]), z ? sub(B, z, z.a[0]) : sub(B, y, y.a[1])] }
   else { const B = sub(A, x, x.a[0]); const C = sub(B, y, y.a[0]); o = [B, C, z ? sub(C, z, z.a[0]) : sub(C, x, x.a[1])] }
+  // A CHAIN WITH A TURNED TAIL when the shape left the answer the only option missing a word the other three share
+  // (a one-item giveaway, oversight 2026-12-14): answer, B (x changed), C (y changed too), D (x changed again, the
+  // other way), so x's first replacement sits in two wrong options and no word is in all three. (A square tied every
+  // rule at 25% but lifted the hub rule over its limit across the bank.)
+  if (soleOdd(answer, o.map((t) => t.join('')))) { const B = sub(A, x, x.a[0]); const C = sub(B, y, y.a[0]); o = [B, C, sub(C, x, x.a[1])]; return { shape: 'tail', wrong: o.map((t) => t.join('')) } }
   return { shape, wrong: o.map((t) => t.join('')) }
+}
+// A7 per item: is the answer the ONLY option missing a word that the other three all have?
+const wordSet = (s) => new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))
+function soleOdd(answer, wrong) {
+  const o = [answer, ...wrong].map(wordSet)
+  const odd = o.map((own, i) => { const others = o.filter((_, j) => j !== i); return [...others[0]].some((t) => others.every((s) => s.has(t)) && !own.has(t)) })
+  return odd[0] && odd.filter(Boolean).length === 1
 }
 
 const real = new Map(); for (const e of all) for (const x of [...e.expansions, ...(e.listed || [])]) real.set(expansionKey(x), e.acronym)
@@ -58,11 +70,14 @@ for (const f of files) {
   const D = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
   // shapes in equal thirds per island, dealt in the order of a hash of the question id (never id order): hash % 3
   // alone gave one island 55% answer-in-the-middle questions, which the most-shared rule always finds
-  const ids = Object.entries(D).flatMap(([acr, metas]) => (Array.isArray(metas) ? metas.map((_, i) => `${acr}.${i}`) : []))
+  // An acronym dropped AFTER its island was stamped stays in the file as "skip" (reason in skipped.json): it keeps its
+  // place in this deal, so the other questions keep their shapes and stamps.
+  const ids = Object.entries(D).flatMap(([acr, metas]) => (Array.isArray(metas) ? metas.map((_, i) => `${acr}.${i}`) : metas === 'skip' ? [`${acr}.0`] : []))
   const rank = new Map(ids.map((id) => [id, parseInt(fnv(`shape:${id}`), 36)]).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).map(([id], k) => [id, k % 3]))
   for (const [acr, metas] of Object.entries(D)) {
     const e = byId.get(acr); if (!e) { problems.push(`${f}: unknown acronym id ${acr}`); continue }
     if (islandOf.get(acr) !== n) problems.push(`${acr}: the package puts it in island ${islandOf.get(acr)}, not ${n}`)
+    if (metas === 'skip') { if (!SKIPPED[acr]) problems.push(`${acr}: "skip" needs a reason in skipped.json`); continue }
     if (!Array.isArray(metas) || metas.length !== e.expansions.length) { problems.push(`${acr}: ${e.expansions.length} meanings, ${metas?.length} entries`); continue }
     const sig = fnv(e.expansions.join('\u0001'))
     metas.forEach(([context, alts], i) => {
@@ -76,6 +91,7 @@ for (const f of files) {
         if (aw.some((w) => cw.includes(w))) problems.push(`${id}: context names a word of the answer`)
         if (cw.filter(Boolean).length < 2 || cw.filter(Boolean).length > 6) problems.push(`${id}: context must be 2 to 6 words`)
       }
+      if (soleOdd(answer, built.wrong)) problems.push(`${id}: A7 the answer is the only option missing a word the other three share`)
       const keys = new Set([expansionKey(answer)])
       for (const w of built.wrong) {
         if (!spellsAcronym(e.acronym, w)) problems.push(`${id}: A2 "${w}" cannot spell ${e.acronym}`)

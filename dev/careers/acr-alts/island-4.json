@@ -650,7 +650,7 @@
      "Sealed"
     ],
     [
-     "Stash",
+     "Search",
      "Switch"
     ]
    ]
@@ -666,7 +666,7 @@
     ],
     [
      "Pivot",
-     "Pulse"
+     "Plate"
     ]
    ]
   ]
@@ -818,7 +818,7 @@
    [
     [
      "Ratio",
-     "Rota"
+     "Realm"
     ],
     null,
     null,
@@ -1229,12 +1229,12 @@
      "Proper"
     ],
     [
-     "Grade",
-     "Guarded"
+     "Global",
+     "General"
     ],
     [
-     "Passage",
-     "Pairing"
+     "Permit",
+     "Profile"
     ]
    ]
   ]
@@ -1435,16 +1435,16 @@
    "",
    [
     [
-     "Bound",
-     "Branch"
+     "Basic",
+     "Batch"
     ],
     [
-     "Anchor",
-     "Above"
+     "Access",
+     "Applied"
     ],
     [
-     "Stash",
-     "Sheath"
+     "Switch",
+     "Search"
     ]
    ]
   ]

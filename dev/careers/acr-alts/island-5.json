@@ -214,8 +214,8 @@
      "Behind"
     ],
     [
-     "Flushes",
-     "Forks"
+     "Fixes",
+     "Flags"
     ]
    ]
   ]
@@ -317,7 +317,7 @@
    [
     [
      "Waiver",
-     "Warrant"
+     "Wager"
     ],
     [
      "Outline",
@@ -572,7 +572,7 @@
    "",
    [
     [
-     "Parcel",
+     "Primary",
      "Proxy"
     ],
     [
@@ -650,12 +650,12 @@
    "",
    [
     [
-     "Dashboard",
+     "Databank",
      "Datablock"
     ],
     [
      "Allocator",
-     "Arbiter"
+     "Assessor"
     ]
    ]
   ]
@@ -786,21 +786,6 @@
    ]
   ]
  ],
- "acr-ota": [
-  [
-   "",
-   [
-    [
-     "Off",
-     "Overlay"
-    ],
-    [
-     "Array",
-     "Antenna"
-    ]
-   ]
-  ]
- ],
  "acr-ppp": [
   [
    "",
@@ -910,5 +895,6 @@
     ]
    ]
   ]
- ]
+ ],
+ "acr-ota": "skip"
 }

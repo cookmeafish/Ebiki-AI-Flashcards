@@ -7,5 +7,6 @@
  "acr-av": "Written as one word (\"Antivirus\"), so there are no two words to vary.",
  "acr-sso": "Only two short words carry letters, and every near miss for \"Sign\" read as silly.",
  "acr-ccmp": "Its words are joined by a slash and a nested acronym, so options cannot vary them cleanly.",
- "acr-ftps": "Written with a bracket note that would sit in every option and point to the answer."
+ "acr-ftps": "Written with a bracket note that would sit in every option and point to the answer.",
+ "acr-ota": "Only \"Over\" and \"Air\" can change, and every near miss for them read as silly."
 }

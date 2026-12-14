@@ -1016,7 +1016,7 @@
    "",
    [
     [
-     "Interim",
+     "Indexed",
      "Instant"
     ],
     [
@@ -1024,7 +1024,7 @@
      "Routed"
     ],
     [
-     "Circle",
+     "Center",
      "Console"
     ]
    ]
@@ -1081,11 +1081,11 @@
    "",
    [
     [
-     "Maritime",
-     "Meridian"
+     "Midrange",
+     "Mesh"
     ],
     [
-     "Aggregate",
+     "Array",
      "Axis"
     ],
     [

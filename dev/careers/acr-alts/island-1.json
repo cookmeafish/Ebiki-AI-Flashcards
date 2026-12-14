@@ -27,7 +27,7 @@
      "Attestation"
     ],
     [
-     "Approval",
+     "Allotment",
      "Allocation"
     ],
     [
@@ -462,8 +462,8 @@
      "Signed"
     ],
     [
-     "Alias",
-     "Additional"
+     "Anchor",
+     "Archive"
     ],
     [
      "Node",

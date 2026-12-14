@@ -11,7 +11,8 @@
   "acr-av": "Written as one word (\"Antivirus\"), so there are no two words to vary.",
   "acr-sso": "Only two short words carry letters, and every near miss for \"Sign\" read as silly.",
   "acr-ccmp": "Its words are joined by a slash and a nested acronym, so options cannot vary them cleanly.",
-  "acr-ftps": "Written with a bracket note that would sit in every option and point to the answer."
+  "acr-ftps": "Written with a bracket note that would sit in every option and point to the answer.",
+  "acr-ota": "Only \"Over\" and \"Air\" can change, and every near miss for them read as silly."
  },
  "questions": [
   {
@@ -32,9 +33,9 @@
    "answer": "Authentication, Authorization, and Accounting",
    "context": "",
    "wrong": [
-    "Authentication, Approval, and Accounting",
-    "Authentication, Approval, and Archiving",
-    "Assurance, Approval, and Archiving"
+    "Authentication, Allotment, and Accounting",
+    "Authentication, Allotment, and Archiving",
+    "Assurance, Allotment, and Archiving"
    ],
    "sig": "19xgdu8"
   },
@@ -130,7 +131,7 @@
    "wrong": [
     "Certificate Agent",
     "Credential Agent",
-    "Configuration Agent"
+    "Credential Administrator"
    ],
    "sig": "cehyqt"
   },
@@ -286,7 +287,7 @@
    "wrong": [
     "Registration Accord",
     "Request Accord",
-    "Renewal Accord"
+    "Request Assembly"
    ],
    "sig": "1tss456"
   },
@@ -310,7 +311,7 @@
    "wrong": [
     "Subject Alternative Node",
     "Secondary Alternative Name",
-    "Subject Alias Name"
+    "Subject Anchor Name"
    ],
    "sig": "15foc8e"
   },
@@ -370,7 +371,7 @@
    "wrong": [
     "Integrity Vector",
     "Integrity Variable",
-    "Integrity Verifier"
+    "Identity Variable"
    ],
    "sig": "1n8nm94"
   },
@@ -778,7 +779,7 @@
    "wrong": [
     "Delay of Service",
     "Delay of Session",
-    "Delay of Storage"
+    "Diversion of Session"
    ],
    "sig": "9sgyuk"
   },
@@ -790,7 +791,7 @@
    "wrong": [
     "Cross-shell Scripting",
     "Cross-shell Sequencing",
-    "Cross-shell Stitching"
+    "Cross-stack Sequencing"
    ],
    "sig": "shlemc"
   },
@@ -838,7 +839,7 @@
    "wrong": [
     "Trace-of-check",
     "Trace-of-copy",
-    "Trace-of-claim"
+    "Token-of-copy"
    ],
    "sig": "uzbx17"
   },
@@ -1448,9 +1449,9 @@
    "answer": "Return on Investment",
    "context": "",
    "wrong": [
-    "Ratio on Investment",
-    "Ratio on Intake",
-    "Recovery on Intake"
+    "Reward on Investment",
+    "Reward on Inventory",
+    "Recovery on Inventory"
    ],
    "sig": "6o21fx"
   },
@@ -1522,7 +1523,7 @@
    "wrong": [
     "High Adjacency",
     "Hybrid Adjacency",
-    "Hardware Adjacency"
+    "Hybrid Alignment"
    ],
    "sig": "1cg9f3c"
   },
@@ -1690,7 +1691,7 @@
    "wrong": [
     "Instance as a Service",
     "Instance as a Schema",
-    "Instance as a Session"
+    "Indexing as a Schema"
    ],
    "sig": "1iskk8e"
   },
@@ -1702,7 +1703,7 @@
    "wrong": [
     "Platform as a Server",
     "Profile as a Server",
-    "Portal as a Server"
+    "Profile as a Shell"
    ],
    "sig": "1mu3vea"
   },
@@ -1798,7 +1799,7 @@
    "wrong": [
     "Authentication Hierarchy",
     "Assurance Hierarchy",
-    "Attestation Hierarchy"
+    "Assurance Holder"
    ],
    "sig": "1js241u"
   },
@@ -1966,7 +1967,7 @@
    "wrong": [
     "Wi-Fi Protected Signal",
     "Wi-Fi Paired Signal",
-    "Wi-Fi Primary Signal"
+    "Wi-Fi Paired Session"
    ],
    "sig": "1t7d1ea"
   },
@@ -2050,7 +2051,7 @@
    "wrong": [
     "Contingency Pathway",
     "Cascade Pathway",
-    "Clearance Pathway"
+    "Cascade Profile"
    ],
    "sig": "99lun9"
   },
@@ -2096,9 +2097,9 @@
    "answer": "Internet Relay Chat",
    "context": "",
    "wrong": [
-    "Interim Relay Chat",
-    "Interim Remote Chat",
-    "Interim Relay Circle"
+    "Indexed Relay Chat",
+    "Indexed Remote Chat",
+    "Indexed Relay Center"
    ],
    "sig": "dgw0c1"
   },
@@ -2132,9 +2133,9 @@
    "answer": "Metropolitan Area Network",
    "context": "",
    "wrong": [
-    "Metropolitan Aggregate Network",
-    "Metropolitan Aggregate Nexus",
-    "Maritime Aggregate Nexus"
+    "Metropolitan Array Network",
+    "Metropolitan Array Nexus",
+    "Midrange Array Nexus"
    ],
    "sig": "8r2xay"
   },
@@ -2266,7 +2267,7 @@
    "wrong": [
     "Virtual Partitioned Network",
     "Vaulted Partitioned Network",
-    "Verified Partitioned Network"
+    "Vaulted Pooled Network"
    ],
    "sig": "11gfvwd"
   },
@@ -2314,7 +2315,7 @@
    "wrong": [
     "Directory Name System",
     "Directory Name Switch",
-    "Directory Name Schema"
+    "Dispatch Name Switch"
    ],
    "sig": "9xwrrt"
   },
@@ -2350,7 +2351,7 @@
    "wrong": [
     "Mobile Device Mapping",
     "Modular Device Mapping",
-    "Mirrored Device Mapping"
+    "Modular Device Mediation"
    ],
    "sig": "bhasru"
   },
@@ -2661,8 +2662,8 @@
    "context": "",
    "wrong": [
     "Signed Shell",
-    "Signed Stash",
-    "Signed Switch"
+    "Signed Search",
+    "Sealed Search"
    ],
    "sig": "1dgamzm"
   },
@@ -2674,7 +2675,7 @@
    "wrong": [
     "Alert Point",
     "Alert Pivot",
-    "Alert Pulse"
+    "Aggregate Pivot"
    ],
    "sig": "1c7e0fh"
   },
@@ -2710,7 +2711,7 @@
    "wrong": [
     "Media Access Channel",
     "Mesh Access Channel",
-    "Metric Access Channel"
+    "Mesh Access Cluster"
    ],
    "sig": "1qglk7e"
   },
@@ -2734,7 +2735,7 @@
    "wrong": [
     "Hypertext Translation Protocol",
     "Hypertext Translation Pipeline",
-    "Hypertext Translation Platform"
+    "Hypertext Tunneling Pipeline"
    ],
    "sig": "ybtl7f"
   },
@@ -2746,7 +2747,7 @@
    "wrong": [
     "Virtual Linked Area Network",
     "Vaulted Linked Area Network",
-    "Verified Linked Area Network"
+    "Vaulted Layered Area Network"
    ],
    "sig": "1951b8a"
   },
@@ -2782,7 +2783,7 @@
    "wrong": [
     "Ratio-based Access Control",
     "Role-based Access Cluster",
-    "Rota-based Access Control"
+    "Realm-based Access Control"
    ],
    "sig": "p69va0"
   },
@@ -2866,7 +2867,7 @@
    "wrong": [
     "Deferred Access Control",
     "Deferred Access Cluster",
-    "Deferred Access Catalog"
+    "Docket Access Cluster"
    ],
    "sig": "scw7lq"
   },
@@ -3044,9 +3045,9 @@
    "answer": "Pretty Good Privacy",
    "context": "",
    "wrong": [
-    "Pretty Grade Privacy",
-    "Pretty Grade Passage",
-    "Plain Grade Privacy"
+    "Pretty Global Privacy",
+    "Pretty Global Permit",
+    "Plain Global Privacy"
    ],
    "sig": "11bqc0a"
   },
@@ -3176,9 +3177,9 @@
    "answer": "Bourne Again Shell",
    "context": "",
    "wrong": [
-    "Bourne Anchor Shell",
-    "Bourne Anchor Stash",
-    "Bound Anchor Shell"
+    "Bourne Access Shell",
+    "Bourne Access Switch",
+    "Basic Access Shell"
    ],
    "sig": "cs8w5i"
   },
@@ -3370,7 +3371,7 @@
    "wrong": [
     "Memorandum of Unification",
     "Mandate of Unification",
-    "Manifest of Unification"
+    "Mandate of Upholding"
    ],
    "sig": "pep3it"
   },
@@ -3382,7 +3383,7 @@
    "wrong": [
     "Mean Tally Between Failures",
     "Mean Time Beside Failures",
-    "Mean Time Between Flushes"
+    "Mean Time Between Fixes"
    ],
    "sig": "12gifqw"
   },
@@ -3454,7 +3455,7 @@
    "wrong": [
     "Waiver Order",
     "Waiver Outline",
-    "Waiver Offer"
+    "Wager Outline"
    ],
    "sig": "zcd7tk"
   },
@@ -3609,7 +3610,7 @@
    "context": "",
    "wrong": [
     "Post Office Profile",
-    "Parcel Office Protocol",
+    "Primary Office Protocol",
     "Post Outbox Protocol"
    ],
    "sig": "17g0tqf"
@@ -3657,8 +3658,8 @@
    "context": "",
    "wrong": [
     "Database Allocator",
-    "Dashboard Allocator",
-    "Dashboard Arbiter"
+    "Databank Allocator",
+    "Databank Assessor"
    ],
    "sig": "14plsv9"
   },
@@ -3747,18 +3748,6 @@
    "sig": "1djxhbx"
   },
   {
-   "id": "acr-ota.0",
-   "acr": "acr-ota",
-   "answer": "Over the Air",
-   "context": "",
-   "wrong": [
-    "Over the Array",
-    "Off the Array",
-    "Off the Antenna"
-   ],
-   "sig": "1nc2d54"
-  },
-  {
    "id": "acr-ppp.0",
    "acr": "acr-ppp",
    "answer": "Point-to-Point Protocol",
@@ -3766,7 +3755,7 @@
    "wrong": [
     "Peer-to-Point Protocol",
     "Peer-to-Point Pipeline",
-    "Peer-to-Point Profile"
+    "Port-to-Point Pipeline"
    ],
    "sig": "ifv0ya"
   },

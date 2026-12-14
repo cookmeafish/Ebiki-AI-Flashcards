@@ -107,6 +107,21 @@ describe('checkAcrQuestions', () => {
     // under 20 questions the leak is not judged
     expect(codes(center.slice(0, 5))).not.toContain('A7')
   })
+  it('A7 per item (oversight 2026-12-14): the answer is never the ONLY option missing a word the other three share', () => {
+    // the course's SSH and RA.1 as first built: three wrong options sharing "Signed" / "Accord", the answer without it
+    const acrs = [...ACRS, { id: 'acr-ssh', acronym: 'SSH', expansions: ['Secure Shell'] },
+      { id: 'acr-ra', acronym: 'RA', expansions: ['Recovery Agent', 'Registration Authority'] }]
+    const ssh = { id: 'acr-ssh.0', acr: 'acr-ssh', answer: 'Secure Shell', context: '', sig: acrSig(acrs[5]),
+      wrong: ['Signed Shell', 'Signed Stash', 'Signed Switch'] }
+    const ra1 = { id: 'acr-ra.1', acr: 'acr-ra', answer: 'Registration Authority', context: 'in certificate issuing', sig: acrSig(acrs[6]),
+      wrong: ['Registration Accord', 'Request Accord', 'Renewal Accord'] }
+    const per = (x) => checkAcrQuestions([x], acrs).map((f) => f.code)
+    expect(per(ssh)).toContain('A7')
+    expect(per(ra1)).toContain('A7')
+    // fine when another option is odd too (the far wrong option lacks a shared word as well), or no word is shared by all three
+    expect(per({ ...ssh, wrong: ['Signed Shell', 'Signed Search', 'Sealed Search'] })).not.toContain('A7')
+    expect(codes([q()])).not.toContain('A7')
+  })
   it('ids: "<acr>.<meaning index>", unique; findings carry code, id and a message; inputs are never mutated', () => {
     expect(codes([q({ id: 'acr-zqp.1' })])).toContain('A1')
     expect(codes([q(), q()])).toContain('A1')
