@@ -1,0 +1,368 @@
+[
+ {
+  "id": "i2-2-1c5ae044.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-2-1c5ae044.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.2",
+  "verdict": "REWRITE",
+  "field": "ask + key option why",
+  "phrase": "\"Which defense spots this sequence?\" / \"EDR behavior monitoring spots the telltale remote memory write...\"",
+  "fix": "Hedge to match the card: \"Which defense can spot this sequence?\" and \"EDR behavior monitoring can spot the telltale remote memory write followed by remote thread creation.\""
+ },
+ {
+  "id": "i2-3-61f00942.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-61f00942.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.6",
+  "verdict": "HOLDS",
+  "note": "Optional touch-up only: key why says \"output encoding for the context is the main fix\"; card now names framework protections and output encoding as the main fixes. Still true (frameworks protect mainly by auto-encoding), so no rewrite needed."
+ },
+ {
+  "id": "i2-3-5aa8abf4.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-5aa8abf4.9",
+  "verdict": "HOLDS",
+  "note": "Optional touch-up only: explain \"The fix is output encoding for the context\" could read \"framework protections and output encoding for the context\"; still true as written."
+ },
+ {
+  "id": "i2-3-8784cc77.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.1",
+  "verdict": "REWRITE",
+  "field": "option why (distractor \"Firmware is used only in very old devices\")",
+  "phrase": "\"Firmware is in every device, new or old\"",
+  "fix": "Drop the absolute: \"Firmware is in new devices as well as old ones, and runs below the OS.\" (not every device has firmware)."
+ },
+ {
+  "id": "i2-3-8784cc77.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-8784cc77.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-820fe2b5.7",
+  "verdict": "REWRITE",
+  "field": "key option why",
+  "phrase": "\"Support ending, so that new flaws stay unfixed, is what makes it end-of-life\"",
+  "fix": "Add \"normally\": \"Support ending, so that new flaws normally stay unfixed, is what makes it end-of-life past its end of support.\""
+ },
+ {
+  "id": "i2-3-820fe2b5.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-01cada93.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-1e399052.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-72607afc.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.1",
+  "verdict": "REWRITE",
+  "field": "key option t",
+  "phrase": "\"Device management that detects and blocks them\"",
+  "fix": "\"Device management that can detect and block them\" (card now says MDM can detect and block; the why and explain already hedge)."
+ },
+ {
+  "id": "i2-3-4153d393.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-4153d393.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-602a2706.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-3-0a880ba1.7",
+  "verdict": "HOLDS"
+ }
+]

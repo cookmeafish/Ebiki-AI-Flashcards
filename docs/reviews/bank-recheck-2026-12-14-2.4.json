@@ -1,0 +1,552 @@
+[
+ {
+  "id": "i2-4-cf13f8ad.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-cf13f8ad.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.3",
+  "verdict": "REWRITE",
+  "field": "options[1].why",
+  "phrase": "a Trojan relies on the user who installed it",
+  "fix": "Hedge as the card now does: \"a Trojan usually relies on a user installing or running it\" (droppers and other malware can also install Trojans)."
+ },
+ {
+  "id": "i2-4-96a9b23a.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.6",
+  "verdict": "REWRITE",
+  "field": "explain",
+  "phrase": "Trojans rely on the user installing them",
+  "fix": "Say \"Trojans usually rely on the user installing or running them\", matching the softened card definition."
+ },
+ {
+  "id": "i2-4-96a9b23a.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-96a9b23a.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65272121.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e8724fb2.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-2bbd7772.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-347bdabe.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-018cc75e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-65592187.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-290bfb08.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.4",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-0f55604e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-d1d7e5a4.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-e1e9db1e.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-51bdc35c.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.8",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-c38bb400.9",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.0",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.1",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.2",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.3",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.5",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.6",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.7",
+  "verdict": "HOLDS"
+ },
+ {
+  "id": "i2-4-dde8a1a9.8",
+  "verdict": "HOLDS"
+ }
+]
