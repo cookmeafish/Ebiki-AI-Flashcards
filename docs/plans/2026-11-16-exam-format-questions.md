@@ -817,6 +817,34 @@ and saves the pick state. `makeQuiz` (generate.js) gets one branch at its top: a
      initials (for a two-meaning acronym the question names the context). They pass the same stamps as questions.
 - Legendary: 20 questions, level 2, the course fight profile (D4.3).
 
+#### D4.2a `bank/acr.json`: the acronym choice form (designed 2026-12-14, no owner decision needed)
+Source `dev/careers/sources/<id>/bank/acr.json` + `bank/stamps/acr.json` (same stamp shape and gate as D3.2: `p1`
+author, `p2` blind check, `p3` checklist, `p4` fact check, `oversight`); the build writes the shipped
+`public/careers/<id>/bank/acr.json` = `{ course, format: 1, rev, questions: [...] }` with only stamped questions.
+One question per MEANING: `{ id: "<acr id>.<meaning index>", acr: "<acr id>", answer: "<the expansion>", context: "",
+wrong: [3 strings], sig }`. `context` (required exactly when the acronym has 2+ meanings, else ""): 2 to 6 words in
+the question naming the field, never a word of the answer ("in storage networking"). `sig` = FNV of the entry's
+`expansions` joined, so a changed list drops the question until passed again (C18's rule).
+Checks (pure, `exam/acrChecks.js`, build FAILS on each):
+- A1 shape: 3 wrong, strings, no dash, no `<`; `acr` exists in the package and `answer` is one of its expansions.
+- A2 initials: `initials(w) === initials(answer)` for every wrong option, where `initials` takes the first letter of
+  every word after `expansionKey`-style cleanup (brackets dropped, "and", "of", "the", "for", "to", "in", "on", "a"
+  skipped, hyphenated parts each count, a digit run counts as itself). Options solved by initials are the failure
+  this form avoids, so every option must fit the letters.
+- A3 never right: `expansionKey(w)` differs from the key of EVERY expansion and listed spelling of EVERY acronym in
+  the package (a near miss that is another real term teaches a false fact), from the answer, and from each other.
+- A4 parallel: each wrong has the answer's word count within 1 and length within 40%; no option is the only one
+  with a capitalized word the others lack (a tell).
+- A5 own words: `verbatim.mjs` as C19 (short texts: only the 12-word rule applies).
+- A6 sig: equals the package entry's.
+What code cannot check is a named reviewer line: p2 blind check (a reader who sees only the acronym and the 4 options
+marks every option that is a REAL expansion anywhere in IT or security; any wrong option marked = fail), p4 fact
+check (the answer matches the public objectives' acronym list or the reviewed fix in `acronym-fixes.json`; each wrong
+option is not a recognized meaning of those letters in IT, security or networking, checked by an Opus agent on its
+own knowledge plus a search where unsure; unsure = rewrite). Pilot: domain 1's acronyms first, the rest after
+oversight has looked at it. Wording in the app: the question is `lg_acrPick` ("What does {acronym} stand for?" plus
+the context) and choices are shuffled by the runner; a miss shows the answer like typed recall.
+
 #### D4.3 Fights: region boss (15), island raid (25), final raid (30) (Step 1c)
 Question counts stay (`node.count`). Cards come from `careerQuizItems` as today (shakiest first, spread over the
 objectives), the nemesis share (`NEMESIS_SHARE`, 30%) from `area.nemesis.itemIds` first. Levels: a first region's

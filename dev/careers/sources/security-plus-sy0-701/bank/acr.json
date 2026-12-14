@@ -1,0 +1,731 @@
+{
+ "course": "security-plus-sy0-701",
+ "format": 1,
+ "pilot": "domain 1",
+ "skipped": {
+  "acr-p12": "PKCS #12: no letters to keep",
+  "acr-usb-otg": "On the Go: the initials fall away"
+ },
+ "questions": [
+  {
+   "id": "acr-tls.0",
+   "acr": "acr-tls",
+   "answer": "Transport Layer Security",
+   "context": "",
+   "wrong": [
+    "Transport Link Security",
+    "Transfer Layer Security",
+    "Trusted Layer Security"
+   ],
+   "sig": "14xpoi7"
+  },
+  {
+   "id": "acr-aaa.0",
+   "acr": "acr-aaa",
+   "answer": "Authentication, Authorization, and Accounting",
+   "context": "",
+   "wrong": [
+    "Authentication, Authorization, and Assurance",
+    "Authentication, Authorization, and Archiving",
+    "Assurance, Authorization, and Accountability"
+   ],
+   "sig": "19xgdu8"
+  },
+  {
+   "id": "acr-pki.0",
+   "acr": "acr-pki",
+   "answer": "Public Key Infrastructure",
+   "context": "",
+   "wrong": [
+    "Private Key Infrastructure",
+    "Public Key Integration",
+    "Public Key Identity"
+   ],
+   "sig": "thgvh2"
+  },
+  {
+   "id": "acr-tpm.0",
+   "acr": "acr-tpm",
+   "answer": "Trusted Platform Module",
+   "context": "",
+   "wrong": [
+    "Trusted Protection Module",
+    "Trusted Platform Manager",
+    "Total Platform Module"
+   ],
+   "sig": "6s4v6l"
+  },
+  {
+   "id": "acr-hsm.0",
+   "acr": "acr-hsm",
+   "answer": "Hardware Security Module",
+   "context": "",
+   "wrong": [
+    "Hardware Storage Module",
+    "Hardware Security Manager",
+    "Hybrid Security Module"
+   ],
+   "sig": "1e07dhf"
+  },
+  {
+   "id": "acr-cia.0",
+   "acr": "acr-cia",
+   "answer": "Confidentiality, Integrity, Availability",
+   "context": "",
+   "wrong": [
+    "Confidentiality, Integrity, Authentication",
+    "Confidentiality, Identity, Availability",
+    "Control, Integrity, Availability"
+   ],
+   "sig": "lsp6gr"
+  },
+  {
+   "id": "acr-crl.0",
+   "acr": "acr-crl",
+   "answer": "Certificate Revocation List",
+   "context": "",
+   "wrong": [
+    "Certificate Renewal List",
+    "Certificate Revocation Log",
+    "Credential Revocation List"
+   ],
+   "sig": "kl9lgk"
+  },
+  {
+   "id": "acr-ocsp.0",
+   "acr": "acr-ocsp",
+   "answer": "Online Certificate Status Protocol",
+   "context": "",
+   "wrong": [
+    "Online Certificate Signing Protocol",
+    "Open Certificate Status Protocol",
+    "Online Credential Status Protocol"
+   ],
+   "sig": "73yfqr"
+  },
+  {
+   "id": "acr-csr.0",
+   "acr": "acr-csr",
+   "answer": "Certificate Signing Request",
+   "context": "",
+   "wrong": [
+    "Certificate Submission Record",
+    "Certificate Storage Request",
+    "Credential Signing Request"
+   ],
+   "sig": "k8upe2"
+  },
+  {
+   "id": "acr-ca.0",
+   "acr": "acr-ca",
+   "answer": "Certificate Authority",
+   "context": "",
+   "wrong": [
+    "Certificate Agent",
+    "Credential Authority",
+    "Certificate Administrator"
+   ],
+   "sig": "cehyqt"
+  },
+  {
+   "id": "acr-aes.0",
+   "acr": "acr-aes",
+   "answer": "Advanced Encryption Standard",
+   "context": "",
+   "wrong": [
+    "Advanced Encryption System",
+    "Automated Encryption Standard",
+    "Applied Encryption Standard"
+   ],
+   "sig": "1t6tbxx"
+  },
+  {
+   "id": "acr-sha.0",
+   "acr": "acr-sha",
+   "answer": "Secure Hash Algorithm",
+   "context": "",
+   "wrong": [
+    "Secure Hash Authentication",
+    "Standard Hash Algorithm",
+    "Signed Hash Algorithm"
+   ],
+   "sig": "x7ufrx"
+  },
+  {
+   "id": "acr-rsa.0",
+   "acr": "acr-rsa",
+   "answer": "Rivest, Shamir, & Adleman",
+   "context": "",
+   "wrong": [
+    "Rivest, Shannon, & Adleman",
+    "Rivest, Shamir, & Anderson",
+    "Ritchie, Shamir, & Adleman"
+   ],
+   "sig": "2kevhk"
+  },
+  {
+   "id": "acr-ecc.0",
+   "acr": "acr-ecc",
+   "answer": "Elliptic Curve Cryptography",
+   "context": "",
+   "wrong": [
+    "Elliptic Curve Certificates",
+    "Encrypted Curve Cryptography",
+    "Elliptic Cipher Cryptography"
+   ],
+   "sig": "udryri"
+  },
+  {
+   "id": "acr-psk.0",
+   "acr": "acr-psk",
+   "answer": "Pre-shared Key",
+   "context": "",
+   "wrong": [
+    "Private Shared Key",
+    "Pre-signed Key",
+    "Public Shared Key"
+   ],
+   "sig": "ibdx3j"
+  },
+  {
+   "id": "acr-des.0",
+   "acr": "acr-des",
+   "answer": "Data Encryption Standard",
+   "context": "",
+   "wrong": [
+    "Data Encryption System",
+    "Digital Encoding Standard",
+    "Data Encoding Standard"
+   ],
+   "sig": "q5fmvr"
+  },
+  {
+   "id": "acr-tacacs-.0",
+   "acr": "acr-tacacs-",
+   "answer": "Terminal Access Controller Access-Control System Plus",
+   "context": "",
+   "wrong": [
+    "Terminal Authentication Controller Access-Control System Plus",
+    "Trusted Access Controller Access-Control System Plus",
+    "Terminal Access Controller Authentication-Control System Plus"
+   ],
+   "sig": "zcgg04"
+  },
+  {
+   "id": "acr-irp.0",
+   "acr": "acr-irp",
+   "answer": "Incident Response Plan",
+   "context": "",
+   "wrong": [
+    "Incident Recovery Plan",
+    "Incident Reporting Plan",
+    "Intrusion Response Plan"
+   ],
+   "sig": "119nlk1"
+  },
+  {
+   "id": "acr-nfc.0",
+   "acr": "acr-nfc",
+   "answer": "Near Field Communication",
+   "context": "",
+   "wrong": [
+    "Near Field Connection",
+    "Network Field Communication",
+    "Near Frequency Communication"
+   ],
+   "sig": "14r1re3"
+  },
+  {
+   "id": "acr-rc4.0",
+   "acr": "acr-rc4",
+   "answer": "Rivest Cipher version 4",
+   "context": "",
+   "wrong": [
+    "Rapid Cipher version 4",
+    "Random Cipher version 4",
+    "Rivest Cryptography version 4"
+   ],
+   "sig": "fml4wx"
+  },
+  {
+   "id": "acr-hmac.0",
+   "acr": "acr-hmac",
+   "answer": "Hash-based Message Authentication Code",
+   "context": "",
+   "wrong": [
+    "Hash-based Message Access Code",
+    "Hash-based Message Authentication Cipher",
+    "Hash-based Media Authentication Code"
+   ],
+   "sig": "wdk95p"
+  },
+  {
+   "id": "acr-ra.0",
+   "acr": "acr-ra",
+   "answer": "Recovery Agent",
+   "context": "when lost encryption keys are restored",
+   "wrong": [
+    "Recovery Authority",
+    "Restore Agent",
+    "Retrieval Agent"
+   ],
+   "sig": "1tss456"
+  },
+  {
+   "id": "acr-ra.1",
+   "acr": "acr-ra",
+   "answer": "Registration Authority",
+   "context": "in certificate issuing",
+   "wrong": [
+    "Revocation Authority",
+    "Request Authority",
+    "Renewal Authority"
+   ],
+   "sig": "1tss456"
+  },
+  {
+   "id": "acr-san.0",
+   "acr": "acr-san",
+   "answer": "Storage Area Network",
+   "context": "for shared disk arrays",
+   "wrong": [
+    "Storage Access Network",
+    "Shared Area Network",
+    "Secure Area Network"
+   ],
+   "sig": "15foc8e"
+  },
+  {
+   "id": "acr-san.1",
+   "acr": "acr-san",
+   "answer": "Subject Alternative Name",
+   "context": "in a certificate's fields",
+   "wrong": [
+    "Subject Alias Name",
+    "Secondary Alternative Name",
+    "Signed Alternative Name"
+   ],
+   "sig": "15foc8e"
+  },
+  {
+   "id": "acr-dhe.0",
+   "acr": "acr-dhe",
+   "answer": "Diffie-Hellman Ephemeral",
+   "context": "",
+   "wrong": [
+    "Diffie-Hellman Encryption",
+    "Diffie-Hellman Extended",
+    "Diffie-Hellman Enhanced"
+   ],
+   "sig": "16ahoh3"
+  },
+  {
+   "id": "acr-ecdhe.0",
+   "acr": "acr-ecdhe",
+   "answer": "Elliptic Curve Diffie-Hellman Ephemeral",
+   "context": "",
+   "wrong": [
+    "Elliptic Curve Diffie-Hellman Encryption",
+    "Elliptic Curve Diffie-Hellman Extended",
+    "Elliptic Curve Diffie-Hellman Enhanced"
+   ],
+   "sig": "5gewjm"
+  },
+  {
+   "id": "acr-pfs.0",
+   "acr": "acr-pfs",
+   "answer": "Perfect Forward Secrecy",
+   "context": "",
+   "wrong": [
+    "Perfect Forward Signature",
+    "Public Forward Secrecy",
+    "Perfect Final Secrecy"
+   ],
+   "sig": "ifkq47"
+  },
+  {
+   "id": "acr-gcm.0",
+   "acr": "acr-gcm",
+   "answer": "Galois Counter Mode",
+   "context": "",
+   "wrong": [
+    "Galois Cipher Mode",
+    "Galois Chain Mode",
+    "Generic Counter Mode"
+   ],
+   "sig": "1izcomb"
+  },
+  {
+   "id": "acr-iv.0",
+   "acr": "acr-iv",
+   "answer": "Initialization Vector",
+   "context": "",
+   "wrong": [
+    "Integrity Vector",
+    "Identity Vector",
+    "Isolation Vector"
+   ],
+   "sig": "1n8nm94"
+  },
+  {
+   "id": "acr-bgp.0",
+   "acr": "acr-bgp",
+   "answer": "Border Gateway Protocol",
+   "context": "",
+   "wrong": [
+    "Border Gateway Policy",
+    "Basic Gateway Protocol",
+    "Boundary Gateway Protocol"
+   ],
+   "sig": "1imau27"
+  },
+  {
+   "id": "acr-ecdsa.0",
+   "acr": "acr-ecdsa",
+   "answer": "Elliptic Curve Digital Signature Algorithm",
+   "context": "",
+   "wrong": [
+    "Elliptic Curve Digital Security Algorithm",
+    "Elliptic Curve Data Signature Algorithm",
+    "Encrypted Curve Digital Signature Algorithm"
+   ],
+   "sig": "h6yu3v"
+  },
+  {
+   "id": "acr-mbr.0",
+   "acr": "acr-mbr",
+   "answer": "Master Boot Record",
+   "context": "",
+   "wrong": [
+    "Main Boot Record",
+    "Master Backup Record",
+    "Master Boot Registry"
+   ],
+   "sig": "cakyw2"
+  },
+  {
+   "id": "acr-tgt.0",
+   "acr": "acr-tgt",
+   "answer": "Ticket Granting Ticket",
+   "context": "",
+   "wrong": [
+    "Ticket Generating Ticket",
+    "Token Granting Ticket",
+    "Ticket Granting Token"
+   ],
+   "sig": "ru5lwb"
+  },
+  {
+   "id": "acr-efs.0",
+   "acr": "acr-efs",
+   "answer": "Encrypted File System",
+   "context": "",
+   "wrong": [
+    "Enhanced File System",
+    "Encrypted File Storage",
+    "External File System"
+   ],
+   "sig": "1b8klsk"
+  },
+  {
+   "id": "acr-ntfs.0",
+   "acr": "acr-ntfs",
+   "answer": "New Technology File System",
+   "context": "",
+   "wrong": [
+    "New Technology File Storage",
+    "Network Transfer File System",
+    "New Trusted File System"
+   ],
+   "sig": "81figu"
+  },
+  {
+   "id": "acr-pbkdf2.0",
+   "acr": "acr-pbkdf2",
+   "answer": "Password-based Key Derivation Function 2",
+   "context": "",
+   "wrong": [
+    "Password-based Key Derivation Format 2",
+    "Password-based Key Distribution Function 2",
+    "Password-bound Key Derivation Function 2"
+   ],
+   "sig": "15dslag"
+  },
+  {
+   "id": "acr-cctv.0",
+   "acr": "acr-cctv",
+   "answer": "Closed-circuit Television",
+   "context": "",
+   "wrong": [
+    "Closed-circuit Transmission",
+    "Closed-camera Television",
+    "Central-circuit Television"
+   ],
+   "sig": "4tohv9"
+  },
+  {
+   "id": "acr-cbc.0",
+   "acr": "acr-cbc",
+   "answer": "Cipher Block Chaining",
+   "context": "",
+   "wrong": [
+    "Cipher Byte Chaining",
+    "Cipher Block Coding",
+    "Code Block Chaining"
+   ],
+   "sig": "8im44u"
+  },
+  {
+   "id": "acr-cfb.0",
+   "acr": "acr-cfb",
+   "answer": "Cipher Feedback",
+   "context": "",
+   "wrong": [
+    "Cipher Forwarding",
+    "Code Feedback",
+    "Cipher Filtering"
+   ],
+   "sig": "yhisv9"
+  },
+  {
+   "id": "acr-cto.0",
+   "acr": "acr-cto",
+   "answer": "Chief Technology Officer",
+   "context": "",
+   "wrong": [
+    "Chief Threat Officer",
+    "Chief Testing Officer",
+    "Chief Telemetry Officer"
+   ],
+   "sig": "12jrpci"
+  },
+  {
+   "id": "acr-dsa.0",
+   "acr": "acr-dsa",
+   "answer": "Digital Signature Algorithm",
+   "context": "",
+   "wrong": [
+    "Digital Security Algorithm",
+    "Data Signature Algorithm",
+    "Digital Signing Authority"
+   ],
+   "sig": "cgxj54"
+  },
+  {
+   "id": "acr-esn.0",
+   "acr": "acr-esn",
+   "answer": "Electronic Serial Number",
+   "context": "",
+   "wrong": [
+    "Electronic Security Number",
+    "Encrypted Serial Number",
+    "Embedded Serial Number"
+   ],
+   "sig": "8ageqy"
+  },
+  {
+   "id": "acr-gre.0",
+   "acr": "acr-gre",
+   "answer": "Generic Routing Encapsulation",
+   "context": "",
+   "wrong": [
+    "General Routing Encapsulation",
+    "Generic Routing Encryption",
+    "Generic Relay Encapsulation"
+   ],
+   "sig": "1yc0oos"
+  },
+  {
+   "id": "acr-idf.0",
+   "acr": "acr-idf",
+   "answer": "Intermediate Distribution Frame",
+   "context": "",
+   "wrong": [
+    "Internal Distribution Frame",
+    "Intermediate Data Frame",
+    "Independent Distribution Frame"
+   ],
+   "sig": "13mxrsr"
+  },
+  {
+   "id": "acr-kek.0",
+   "acr": "acr-kek",
+   "answer": "Key Encryption Key",
+   "context": "",
+   "wrong": [
+    "Key Encoding Key",
+    "Key Escrow Key",
+    "Key Expiration Key"
+   ],
+   "sig": "1wrgddi"
+  },
+  {
+   "id": "acr-mdf.0",
+   "acr": "acr-mdf",
+   "answer": "Main Distribution Frame",
+   "context": "",
+   "wrong": [
+    "Main Data Frame",
+    "Main Delivery Frame",
+    "Main Division Frame"
+   ],
+   "sig": "1n6th2n"
+  },
+  {
+   "id": "acr-mschap.0",
+   "acr": "acr-mschap",
+   "answer": "Microsoft Challenge Handshake Authentication Protocol",
+   "context": "",
+   "wrong": [
+    "Microsoft Challenge Handshake Access Protocol",
+    "Microsoft Client Handshake Authentication Protocol",
+    "Microsoft Challenge Hash Authentication Protocol"
+   ],
+   "sig": "1xgphr7"
+  },
+  {
+   "id": "acr-p2p.0",
+   "acr": "acr-p2p",
+   "answer": "Peer to Peer",
+   "context": "",
+   "wrong": [
+    "Pair to Pair",
+    "Peer to Proxy",
+    "Port to Port"
+   ],
+   "sig": "1kq3q1e"
+  },
+  {
+   "id": "acr-pbx.0",
+   "acr": "acr-pbx",
+   "answer": "Private Branch Exchange",
+   "context": "",
+   "wrong": [
+    "Public Branch Exchange",
+    "Private Billing Exchange",
+    "Private Bridge Exchange"
+   ],
+   "sig": "skthkh"
+  },
+  {
+   "id": "acr-ptz.0",
+   "acr": "acr-ptz",
+   "answer": "Pan-tilt-zoom",
+   "context": "",
+   "wrong": [
+    "Pan-track-zoom",
+    "Position-tilt-zoom",
+    "Pan-tilt-zone"
+   ],
+   "sig": "17p9yfo"
+  },
+  {
+   "id": "acr-rtbh.0",
+   "acr": "acr-rtbh",
+   "answer": "Remotely Triggered Black Hole",
+   "context": "",
+   "wrong": [
+    "Routing Triggered Black Hole",
+    "Remotely Tracked Black Hole",
+    "Remotely Triggered Blocking Host"
+   ],
+   "sig": "9uqn90"
+  },
+  {
+   "id": "acr-scep.0",
+   "acr": "acr-scep",
+   "answer": "Simple Certificate Enrollment Protocol",
+   "context": "",
+   "wrong": [
+    "Simple Certificate Exchange Protocol",
+    "Secure Certificate Enrollment Protocol",
+    "Simple Credential Enrollment Protocol"
+   ],
+   "sig": "fsfh8"
+  },
+  {
+   "id": "acr-soc-ulu.0",
+   "acr": "acr-soc-ulu",
+   "answer": "System on Chip",
+   "context": "",
+   "wrong": [
+    "Security on Chip",
+    "System on Card",
+    "Storage on Chip"
+   ],
+   "sig": "dvnwvx"
+  },
+  {
+   "id": "acr-tsig.0",
+   "acr": "acr-tsig",
+   "answer": "Transaction Signature",
+   "context": "",
+   "wrong": [
+    "Transfer Signature",
+    "Transaction Security",
+    "Trusted Signature"
+   ],
+   "sig": "1spgjo1"
+  },
+  {
+   "id": "acr-uav.0",
+   "acr": "acr-uav",
+   "answer": "Unmanned Aerial Vehicle",
+   "context": "",
+   "wrong": [
+    "Unmanned Autonomous Vehicle",
+    "Unattended Aerial Vehicle",
+    "Unmanned Aerial Viewer"
+   ],
+   "sig": "10hc2vx"
+  },
+  {
+   "id": "acr-utp.0",
+   "acr": "acr-utp",
+   "answer": "Unshielded Twisted Pair",
+   "context": "",
+   "wrong": [
+    "Unsecured Twisted Pair",
+    "Unshielded Twin Pair",
+    "Unshielded Twisted Port"
+   ],
+   "sig": "crdptk"
+  },
+  {
+   "id": "acr-vba.0",
+   "acr": "acr-vba",
+   "answer": "Visual Basic for Applications",
+   "context": "",
+   "wrong": [
+    "Visual Basic for Automation",
+    "Virtual Basic for Applications",
+    "Visual Builder for Applications"
+   ],
+   "sig": "1l05a5f"
+  },
+  {
+   "id": "acr-vtc.0",
+   "acr": "acr-vtc",
+   "answer": "Video Teleconferencing",
+   "context": "",
+   "wrong": [
+    "Voice Teleconferencing",
+    "Video Telecasting",
+    "Virtual Teleconferencing"
+   ],
+   "sig": "1sb22el"
+  },
+  {
+   "id": "acr-xor.0",
+   "acr": "acr-xor",
+   "answer": "Exclusive Or",
+   "context": "",
+   "wrong": [
+    "Extended Or",
+    "Exclusive One",
+    "Exclusive Order"
+   ],
+   "sig": "o36huw"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+// The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4 and
+// A6). Invented acronyms only.
+import { describe, it, expect } from 'vitest'
+import { initials, acrSig, checkAcrQuestions } from './acrChecks.js'
+
+const ACRS = [
+  { id: 'acr-zqp', acronym: 'ZQP', expansions: ['Zonal Query Protocol'] },
+  { id: 'acr-mrk', acronym: 'MRK', expansions: ['Managed Relay Key', 'Message Routing Kernel'] },
+  { id: 'acr-dgx', acronym: 'DGX', expansions: ['Data Gate Exchange'], listed: ['Digital Gate Exchange'] },
+  { id: 'acr-qra', acronym: 'QRA', expansions: ['Quill, Reed, & Ash'] },
+  { id: 'acr-pkx', acronym: 'PKX', expansions: ['Pre-keyed Exchange'] },
+]
+const q = (over = {}) => ({ id: 'acr-zqp.0', acr: 'acr-zqp', answer: 'Zonal Query Protocol', context: '',
+  wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Query Profile'], sig: acrSig(ACRS[0]), ...over })
+const codes = (qs) => checkAcrQuestions(qs, ACRS).map((f) => f.code)
+
+describe('initials', () => {
+  it('first letter of each word; "and", "of", "the", "for", "to", "in", "on", "a" and "&" skipped; brackets dropped', () => {
+    expect(initials('Zonal Query Protocol')).toBe('ZQP')
+    expect(initials('Quill, Reed, & Ash')).toBe('QRA')
+    expect(initials('Rule of the Port for a Node')).toBe('RPN')
+    expect(initials('Velvet Tide Shield (VT over Kelp)')).toBe('VTS')
+  })
+  it('each hyphenated part counts, a digit run counts as itself', () => {
+    expect(initials('Pre-keyed Exchange')).toBe('PKE')
+    expect(initials('Kelp Cipher version 4')).toBe('KCV4')
+  })
+})
+
+describe('checkAcrQuestions', () => {
+  it('a clean question passes', () => expect(codes([q()])).toEqual([]))
+  it('A1 shape: exactly 3 non-empty string wrong options, no dash or <, a known acronym, an answer that is one of its expansions', () => {
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol'] })])).toContain('A1')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 7] })])).toContain('A1')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query — Protocol', 'Zonal Query Profile'] })])).toContain('A1')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone <b>Query</b> Protocol', 'Zonal Query Profile'] })])).toContain('A1')
+    expect(codes([q({ acr: 'acr-nope' })])).toContain('A1')
+    expect(codes([q({ answer: 'Zonal Quiet Protocol' })])).toContain('A1')
+  })
+  it('A1 context: required exactly when the acronym has 2+ meanings, and never a word of the answer', () => {
+    const two = { id: 'acr-mrk.0', acr: 'acr-mrk', answer: 'Managed Relay Key', context: 'in courier networks',
+      wrong: ['Managed Relay Kit', 'Mapped Relay Key', 'Managed Route Key'], sig: acrSig(ACRS[1]) }
+    expect(codes([two])).toEqual([])
+    expect(codes([{ ...two, context: '' }])).toContain('A1')
+    expect(codes([{ ...two, context: 'for relay networks' }])).toContain('A1')
+    expect(codes([q({ context: 'in queries' })])).toContain('A1')
+  })
+  it('A2 initials: every wrong option fits the answer\'s letters', () => {
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Request Protocol'] })])).toContain('A2')
+  })
+  it('A3 never right: not the answer, not each other, not any expansion or listed spelling of any acronym (by meaning)', () => {
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'The Zonal Query Protocols', 'Zonal Query Profile'] })])).toContain('A3')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zonal Quota Protocol', 'Zonal Query Profile'] })])).toContain('A3')
+    const dgx = { id: 'acr-dgx.0', acr: 'acr-dgx', answer: 'Data Gate Exchange', context: '', sig: acrSig(ACRS[2]),
+      wrong: ['Digital Gate Exchange', 'Data Grid Exchange', 'Data Gate Export'] }
+    expect(codes([dgx])).toContain('A3')
+    const mrk = { id: 'acr-mrk.0', acr: 'acr-mrk', answer: 'Managed Relay Key', context: 'in courier networks', sig: acrSig(ACRS[1]),
+      wrong: ['Message Routing Kernel', 'Mapped Relay Key', 'Managed Route Key'] }
+    expect(codes([mrk])).toContain('A3')
+  })
+  it('A4 parallel: word count within 1 and length within 40% of the answer', () => {
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Quite Unusually Long Query Protocol'] })])).toContain('A4')
+    expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Z Q Pro'] })])).toContain('A4')
+  })
+  it('A6 sig: must equal acrSig of the package entry (a changed list drops the question)', () => {
+    expect(codes([q({ sig: 'zzz' })])).toContain('A6')
+    expect(acrSig(ACRS[0])).toBe(acrSig({ ...ACRS[0], tier: 'must' }))
+    expect(acrSig(ACRS[0])).not.toBe(acrSig({ ...ACRS[0], expansions: ['Zonal Query Protocols'] }))
+  })
+  it('ids: "<acr>.<meaning index>", unique; findings carry code, id and a message; inputs are never mutated', () => {
+    expect(codes([q({ id: 'acr-zqp.1' })])).toContain('A1')
+    expect(codes([q(), q()])).toContain('A1')
+    const one = q(); const copy = structuredClone(one)
+    const f = checkAcrQuestions([{ ...one, wrong: ['x', 'y', 'z'] }], ACRS)[0]
+    expect(f).toMatchObject({ id: 'acr-zqp.0' }); expect(typeof f.msg).toBe('string')
+    expect(one).toEqual(copy)
+  })
+})
