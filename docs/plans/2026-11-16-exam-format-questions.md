@@ -833,7 +833,7 @@ Checks (pure, `exam/acrChecks.js`, build FAILS on each):
   order, give the acronym's letters: each word its first letter and then any later letters in order (one word may
   carry two, a "Tele-conferencing" kind of word giving T and C), or none (but the first word gives the first
   letter); X may come from a word starting "ex" or "cross"; a digit run from that number or its number word ("to"
-  for 2, "for" for 4); "+" from "Plus". Brackets are dropped. (`dev/careers/acr-spells.mjs` is the preview.)
+  for 2, "for" for 4); "+" from "Plus". Brackets are dropped. (`src/features/legends/exam/acrChecks.js`, which the build also runs.)
 - A3 never right: `expansionKey(w)` differs from the key of EVERY expansion and listed spelling of EVERY acronym in
   the package (a near miss that is another real term teaches a false fact), from the answer, and from each other.
 - A4 parallel: each wrong has the answer's word count within 1 and length within 40%; no option is the only one

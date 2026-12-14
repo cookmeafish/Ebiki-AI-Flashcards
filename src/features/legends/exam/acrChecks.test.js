@@ -1,5 +1,5 @@
-// The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4 and
-// A6). Invented acronyms only.
+// The acronym choice bank's code checks (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a, A1 to A4,
+// A6 and A7). Invented acronyms, plus two real course acronyms for the per-item A7 case.
 import { describe, it, expect } from 'vitest'
 import { spellsAcronym, acrSig, checkAcrQuestions, wordShareLeak, ACR_LEAK_MAX } from './acrChecks.js'
 
@@ -60,6 +60,18 @@ describe('checkAcrQuestions', () => {
     expect(codes([{ ...two, context: 'for relay networks' }])).toContain('A1')
     expect(codes([q({ context: 'in queries' })])).toContain('A1')
   })
+  it('A1 context: 2 to 6 words, and a string (review 2026-12-14: the build checks both, the first port did not)', () => {
+    const two = { id: 'acr-mrk.0', acr: 'acr-mrk', answer: 'Managed Relay Key', context: 'in courier networks',
+      wrong: ['Managed Relay Kit', 'Mapped Relay Key', 'Managed Route Key'], sig: acrSig(ACRS[1]) }
+    expect(codes([{ ...two, context: 'couriers' }])).toContain('A1')
+    expect(codes([{ ...two, context: 'in the field of busy courier networks today' }])).toContain('A1')
+    expect(codes([{ ...two, context: 'in busy courier networks today' }])).toEqual([])
+    expect(codes([q({ context: 5 })])).toContain('A1')
+  })
+  it('wordShareLeak never crashes on a bad question (it skips it)', () => {
+    expect(() => wordShareLeak([null, { answer: 5, wrong: ['a', 'b', 'c'] }, q()])).not.toThrow()
+    expect(wordShareLeak([null, q()])).toEqual(wordShareLeak([q()]))
+  })
   it('A2: every wrong option spells the acronym (spellsAcronym)', () => {
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Request Protocol'] })])).toContain('A2')
     expect(codes([q({ wrong: ['Zonal Quota Protocol', 'Zone Query Protocol', 'Zonal Quarter'] })])).toContain('A2')
@@ -107,8 +119,8 @@ describe('checkAcrQuestions', () => {
     // under 20 questions the leak is not judged
     expect(codes(center.slice(0, 5))).not.toContain('A7')
   })
-  it('A7 per item (oversight 2026-12-14): the answer is never the ONLY option missing a word the other three share', () => {
-    // the course's SSH and RA.1 as first built: three wrong options sharing "Signed" / "Accord", the answer without it
+  it('A7 per item: the answer is never the ONLY option missing a word the other three share', () => {
+    // three wrong options sharing "Signed" / "Accord", the answer without it
     const acrs = [...ACRS, { id: 'acr-ssh', acronym: 'SSH', expansions: ['Secure Shell'] },
       { id: 'acr-ra', acronym: 'RA', expansions: ['Recovery Agent', 'Registration Authority'] }]
     const ssh = { id: 'acr-ssh.0', acr: 'acr-ssh', answer: 'Secure Shell', context: '', sig: acrSig(acrs[5]),
@@ -118,6 +130,7 @@ describe('checkAcrQuestions', () => {
     const per = (x) => checkAcrQuestions([x], acrs).map((f) => f.code)
     expect(per(ssh)).toContain('A7')
     expect(per(ra1)).toContain('A7')
+    expect(checkAcrQuestions([ssh], acrs).find((f) => f.code === 'A7').id).toBe('acr-ssh.0')
     // fine when another option is odd too (the far wrong option lacks a shared word as well), or no word is shared by all three
     expect(per({ ...ssh, wrong: ['Signed Shell', 'Signed Search', 'Sealed Search'] })).not.toContain('A7')
     expect(codes([q()])).not.toContain('A7')

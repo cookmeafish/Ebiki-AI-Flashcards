@@ -1,6 +1,7 @@
 // Builds dev/careers/sources/<id>/bank/acr.json (plan docs/plans/2026-11-16-exam-format-questions.md D4.2a) from the
-// hand-written ALTERNATE WORDS in dev/careers/acr-alts/island-<n>.json, and checks it (a preview of exam/acrChecks.js:
-// A1 shape, A2 spells, A3 never right, A4 parallel, A7 leak). Exit 1 on any failure.
+// hand-written ALTERNATE WORDS in dev/careers/acr-alts/island-<n>.json, and checks it with the app's own
+// src/features/legends/exam/acrChecks.js (A1 shape, A2 spells, A3 never right, A4 parallel, A6 sig, A7 leak).
+// Exit 1 on any failure.
 //   node dev/careers/build-acr.mjs            all islands that have a file
 //   node dev/careers/build-acr.mjs --only 2   check island 2 alone (nothing written)
 //
@@ -16,15 +17,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '')
 const { fnv } = await import(root + '/src/features/legends/hash.js')
-const { expansionKey } = await import(root + '/src/features/legends/exam/acronymQuiz.js')
-const { spellsAcronym } = await import(root + '/dev/careers/acr-spells.mjs')
+const { checkAcrQuestions, wordShareLeak } = await import(root + '/src/features/legends/exam/acrChecks.js')
 const COURSE = 'security-plus-sy0-701'
 const pkg = JSON.parse(fs.readFileSync(`${root}/public/careers/${COURSE}.json`, 'utf8'))
 const all = pkg.areas.flatMap((a) => a.acronyms || [])
 const byId = new Map(all.map((e) => [e.id, e]))
 const islandOf = new Map(pkg.areas.flatMap((a, i) => (a.acronyms || []).map((e) => [e.id, i + 1])))
 const SKIP = new Set(['and', 'of', 'the', 'for', 'to', 'in', 'on', 'a'])
-const LEAK_MAX = 0.35
 const dir = `${root}/dev/careers/acr-alts`
 const only = process.argv.includes('--only') ? Number(process.argv[process.argv.indexOf('--only') + 1]) : null
 const SKIPPED = JSON.parse(fs.readFileSync(`${dir}/skipped.json`, 'utf8'))
@@ -59,9 +58,6 @@ function soleOdd(answer, wrong) {
   return odd[0] && odd.filter(Boolean).length === 1
 }
 
-const real = new Map(); for (const e of all) for (const x of [...e.expansions, ...(e.listed || [])]) real.set(expansionKey(x), e.acronym)
-const words = (s) => String(s).split(/[\s\-]+/).filter(Boolean).length
-const sameLettersOther = (e) => all.some((o) => o.id !== e.id && o.acronym.toLowerCase() === e.acronym.toLowerCase())
 const problems = []
 const questions = []
 const files = fs.readdirSync(dir).filter((f) => /^island-\d+\.json$/.test(f)).sort()
@@ -83,49 +79,15 @@ for (const f of files) {
     metas.forEach(([context, alts], i) => {
       const id = `${acr}.${i}`; const answer = e.expansions[i]
       let built; try { built = build(answer, alts, parseInt(fnv(id), 36), rank.get(id)) } catch (err) { problems.push(`${id}: ${err.message}`); return }
-      const needCtx = e.expansions.length > 1 || sameLettersOther(e)
-      if (needCtx && !context) problems.push(`${id}: needs a context (2+ meanings or another acronym with these letters)`)
-      if (!needCtx && context) problems.push(`${id}: context only for 2+ meanings or a letter clash`)
-      if (context) {
-        const cw = context.toLowerCase().split(/\W+/); const aw = answer.toLowerCase().split(/\W+/).filter((w) => w.length > 2)
-        if (aw.some((w) => cw.includes(w))) problems.push(`${id}: context names a word of the answer`)
-        if (cw.filter(Boolean).length < 2 || cw.filter(Boolean).length > 6) problems.push(`${id}: context must be 2 to 6 words`)
-      }
-      if (soleOdd(answer, built.wrong)) problems.push(`${id}: A7 the answer is the only option missing a word the other three share`)
-      const keys = new Set([expansionKey(answer)])
-      for (const w of built.wrong) {
-        if (!spellsAcronym(e.acronym, w)) problems.push(`${id}: A2 "${w}" cannot spell ${e.acronym}`)
-        const k = expansionKey(w)
-        if (real.has(k)) problems.push(`${id}: A3 "${w}" is a real expansion of ${real.get(k)}`)
-        if (keys.has(k)) problems.push(`${id}: A3 "${w}" repeats an option`); keys.add(k)
-        if (Math.abs(words(w) - words(answer)) > 1) problems.push(`${id}: A4 "${w}" word count`)
-        if (Math.abs(w.length - answer.length) > 0.4 * answer.length) problems.push(`${id}: A4 "${w}" length ${w.length} vs ${answer.length}`)
-        if (/[‐-―<]/.test(w)) problems.push(`${id}: A1 "${w}" has a dash or <`)
-      }
       questions.push({ id, acr, answer, context: context || '', wrong: built.wrong, sig, shape: built.shape, island: n })
     })
   }
 }
 
-// THE WORD-SHARE LEAK (A7): four guessing rules, ties split; each must pick the answer at most LEAK_MAX.
-const fold = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
-function shareRule(q, pickMax) {
-  const opts = [q.answer, ...q.wrong].map((s) => new Set(fold(s)))
-  const sc = opts.map((a, i) => opts.reduce((m, b, j) => (i === j ? m : m + [...a].filter((w) => b.has(w)).length), 0))
-  const best = pickMax ? Math.max(...sc) : Math.min(...sc)
-  const tied = sc.map((s, i) => (s === best ? i : -1)).filter((i) => i >= 0)
-  return tied.includes(0) ? 1 / tied.length : 0
-}
-const oneSwap = (a, b) => { const x = a.split(/[\s,\-&]+/), y = b.split(/[\s,\-&]+/); return x.length === y.length && x.filter((w, i) => w !== y[i]).length === 1 }
-function nbRule(q, pick) {
-  const o = [q.answer, ...q.wrong]; const nb = o.map((a, i) => o.filter((b, j) => i !== j && oneSwap(a, b)).length)
-  const tied = pick === 'hub' ? nb.map((v, i) => (v === Math.max(...nb) ? i : -1)) : nb.map((v, i) => (v === 1 ? i : -1))
-  const t = tied.filter((i) => i >= 0); return t.length ? (t.includes(0) ? 1 / t.length : 0) : 0.25
-}
-const leak = (qs) => {
-  const avg = (fn) => qs.reduce((m, q) => m + fn(q), 0) / qs.length
-  return { most: avg((q) => shareRule(q, true)), least: avg((q) => shareRule(q, false)), hub: avg((q) => nbRule(q, 'hub')), end: avg((q) => nbRule(q, 'end')) }
-}
+// THE CHECKS (A1 to A4, A6, A7 per item and bank-wide) are the APP's own (src/features/legends/exam/acrChecks.js),
+// so the build and the app can never disagree on a question.
+for (const f of checkAcrQuestions(questions, all)) problems.push(`${f.id || 'bank'}: ${f.code} ${f.msg}`)
+const leak = wordShareLeak
 const pct = (l) => Object.entries(l).map(([k, v]) => `${k} ${(100 * v).toFixed(1)}%`).join(', ')
 for (const n of [...new Set(questions.map((q) => q.island))]) {
   const qs = questions.filter((q) => q.island === n)
@@ -133,7 +95,6 @@ for (const n of [...new Set(questions.map((q) => q.island))]) {
 }
 if (questions.length >= 20) {
   const l = leak(questions); console.log(`all: ${questions.length} questions; ${pct(l)} (chance 25%, limit 35%)`)
-  for (const [k, v] of Object.entries(l)) if (v > LEAK_MAX) problems.push(`A7: the ${k} rule picks the answer ${(100 * v).toFixed(1)}%`)
 }
 for (const p of problems) console.log('FAIL', p)
 if (problems.length) { console.log(`${problems.length} problems; nothing written`); process.exit(1) }
