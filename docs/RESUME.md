@@ -11,6 +11,11 @@
 10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
 
 # Where things stand (2026-12-13)
+- **3.4 bank is partial (2026-12-14):** 54 questions on 9 cards stamped by oversight; the hot-site card (i3-4-cd363a96) has 5
+  of its 6 and a full build reports C22 for it until the later pass. Waiting in scratch, not in the repo: load
+  balancing vs clustering, warm site, geographic dispersion, and 8 capacity/testing cards; batch 3 (backups, power) not
+  written. Bank writing paused until the weekly reset. If the owner says yes to shipping before the later pass,
+  oversight decides then whether 3.4 goes out partly or waits.
 - **Queued chapter fix (oversight, 2026-12-14), for the next normal chapter pass:** `d3-knowledge.r11.md` line 1490 says
   NIST "gives resume times only as short, medium and long". SP 800-34 Rev. 1 section 3.4.3 prose gives a warm site
   "several hours to several days" and a cold site "several days to weeks"; quote those (found by the 3.4 final review,
