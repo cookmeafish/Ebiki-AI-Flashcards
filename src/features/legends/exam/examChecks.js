@@ -708,6 +708,23 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
     }
   }
 
+  // C30 sibling scopes (warn): the ask names one group of a family ("staff"), so a wrong option naming another group
+  // ("the cooling fans") is a decoy a reader drops from the ask alone. The key is never checked.
+  if (q.pick === 1) {
+    const askWords = new Set(singular(fold(q.ask)).split(' ').filter(Boolean))
+    for (const family of ctx.scopeFamilies || SCOPE_FAMILIES) {
+      const hits = family.filter((group) => group.some((w) => askWords.has(w)))
+      if (hits.length !== 1) continue
+      const own = hits[0]
+      const scopeWord = own.find((w) => askWords.has(w))
+      for (const o of q.options.filter((x) => !x.ok)) {
+        const oWords = new Set(singular(fold(o.t)).split(' ').filter(Boolean))
+        if (own.some((w) => oWords.has(w))) continue
+        if (family.some((group) => group !== own && group.some((w) => oWords.has(w)))) out.push(F('C30', id, `the ask is about "${scopeWord}" but the wrong option "${o.t}" names another scope: a reader drops it from the ask alone`, 'warn'))
+      }
+    }
+  }
+
   // C11 length tell (single question)
   if (q.pick === 1) {
     const lens = q.options.map((o) => o.t.length)
@@ -944,6 +961,15 @@ export function objBefore(a, b) {
 }
 // Words that can qualify a card name in an option ("key escrow for backup"): the card they hang on still counts (C26).
 export const QUALIFIER_WORDS = new Set(['on', 'of', 'for', 'at', 'in', 'across', 'between', 'with', 'after', 'before', 'to', 'from', 'by', 'around', 'inside', 'per'])
+
+// Sibling scopes (C30): each family is a list of groups of words; an ask naming one group limits the decoys to it.
+export const SCOPE_FAMILIES = [
+  [
+    ['people', 'staff', 'personnel', 'employee', 'roster'],
+    ['technology', 'server', 'software', 'hardware', 'application', 'cpu', 'processor'],
+    ['infrastructure', 'power', 'cooling', 'facility', 'rack'],
+  ],
+]
 
 // The opening of an option (C29): first word, or the first two after a pronoun or small linking word.
 const OPENING_PAIR_WORDS = new Set(['it', 'its', 'they', 'their', 'this', 'these', 'that', 'those', 'to', 'by', 'only', 'each', 'every', 'no'])
