@@ -1,0 +1,2206 @@
+[
+  {
+    "id": "i3-4-8f93d34f.0",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1qy48q3",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes high availability?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding or removing capacity as demand changes",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "Growing and shrinking with demand is scalability; it is about load, not about surviving a failed part."
+      },
+      {
+        "t": "Restoring a system quickly once it has failed",
+        "ok": false,
+        "item": "i3-1-9d816ccd",
+        "why": "How fast a failed system can be restored is ease of recovery; high availability aims to avoid the outage in the first place."
+      },
+      {
+        "t": "Keeping a service up through redundant components",
+        "ok": true,
+        "item": "i3-4-8f93d34f",
+        "why": "High availability keeps systems running nearly all the time by using redundancy, so one failed part does not cause downtime."
+      },
+      {
+        "t": "Splitting a network into separately controlled zones",
+        "ok": false,
+        "item": "i2-5-a7bcfccc",
+        "why": "Dividing a network into zones is segmentation, which limits how far an attacker can move."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "High availability uses redundant servers, power, network links and sites so that one failure does not take a service down. Load balancing and clustering are its two main techniques.",
+    "source": {
+      "card": "definition",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-8f93d34f.1",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1qy48q3",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about high availability is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A higher uptime target usually costs more to reach",
+        "ok": true,
+        "item": "i3-4-8f93d34f",
+        "why": "Each extra nine of uptime needs more redundancy at more levels, so the cost rises."
+      },
+      {
+        "t": "A higher uptime target usually removes the need for backups",
+        "ok": false,
+        "item": null,
+        "why": "Redundant copies take on deletions and corruption too, so backups are still needed."
+      },
+      {
+        "t": "A higher uptime target usually needs one larger server",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "One larger server is still one point of failure; uptime comes from redundancy."
+      },
+      {
+        "t": "A higher uptime target usually needs fewer spare parts",
+        "ok": false,
+        "item": null,
+        "why": "Higher uptime needs more redundant parts, not fewer."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Uptime targets are bought with redundancy, and every extra nine needs more of it, so cost climbs steeply. Redundancy does not replace backups, and one bigger server is still a single point of failure.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-8f93d34f.2",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 2,
+    "cardSig": "1qy48q3",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The IT manager at a regional bus line runs its ticket sales site on one web server. Last month a failed memory module took sales offline for six hours. The manager wants the next hardware fault to leave the site reachable.",
+    "bullets": [],
+    "ask": "Which of the following meets this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Moving the site to one server with more memory",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "Scaling up to a bigger machine still leaves one server whose fault stops sales."
+      },
+      {
+        "t": "Writing a faster procedure to rebuild the server",
+        "ok": false,
+        "item": "i3-1-9d816ccd",
+        "why": "A quicker rebuild shortens the outage but does not keep the site reachable during the fault."
+      },
+      {
+        "t": "Placing the web server in its own network segment",
+        "ok": false,
+        "item": "i2-5-a7bcfccc",
+        "why": "Segmentation limits who can reach the server; it does nothing about hardware faults."
+      },
+      {
+        "t": "Adding a second server that can carry the traffic",
+        "ok": true,
+        "item": "i3-4-8f93d34f",
+        "why": "A redundant server lets the site stay up when one machine fails, which is high availability."
+      }
+    ],
+    "detail": "wants the next hardware fault to leave the site reachable",
+    "runner": null,
+    "edge": null,
+    "explain": "Avoiding an outage from one failed component needs redundancy: a second server, with a load balancer or cluster deciding which one serves. A bigger server or a faster rebuild still leaves a single point of failure.",
+    "source": {
+      "card": "definition",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-8f93d34f.3",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1qy48q3",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An infrastructure architect at a parcel delivery company reviews the design notes for the tracking service, which must keep running if any single component fails.",
+    "bullets": [],
+    "ask": "Which line describes a component that still breaks this requirement?",
+    "artifact": {
+      "type": "config",
+      "lines": [
+        "web tier: 3 servers behind a pair of load balancers",
+        "database: 2-node cluster on a storage array with dual controllers",
+        "network: both racks uplinked through core switch CS-1",
+        "power: two utility feeds, every server with two supplies"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Three web servers behind a pair of load balancers leaves no single device that stops the web tier."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A two-node cluster on an array with two controllers can lose a node or a controller and keep going."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-4-8f93d34f",
+        "why": "Every rack reaches the network through one core switch, so its failure stops the whole service: a single point of failure."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": null,
+        "why": "Two feeds and two supplies per server mean one power failure does not stop anything."
+      }
+    ],
+    "detail": "network: both racks uplinked through core switch CS-1",
+    "runner": null,
+    "edge": null,
+    "explain": "High availability needs redundancy at every level: servers, storage, network and power. One shared switch undoes the redundant servers behind it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-8f93d34f.4",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1qy48q3",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A systems engineer at a law firm runs the document store on a two-node cluster with mirrored disks. A faulty cleanup script deletes a client folder, and the deletion appears on both nodes within seconds. The partners want the folder back as it was yesterday.",
+    "bullets": [],
+    "ask": "Which of the following would have made this possible?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A third node added to the cluster",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Another node would receive the same deletion as the others."
+      },
+      {
+        "t": "A point-in-time backup made each night",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "A backup taken before the script ran still holds the folder, so it can be restored."
+      },
+      {
+        "t": "A load balancer placed in front of the nodes",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer spreads requests; it keeps no older copy of the data."
+      },
+      {
+        "t": "A second set of mirrored disks on each node",
+        "ok": false,
+        "item": null,
+        "why": "Mirroring copies every change, the deletion included, to each disk."
+      }
+    ],
+    "detail": "the deletion appears on both nodes within seconds",
+    "runner": null,
+    "edge": null,
+    "explain": "High availability keeps a service running through component failures, but every redundant copy takes the same deletion or corruption. Going back to an earlier state needs a point-in-time backup.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Resilience and recovery techniques matched to the failure they cover"
+    }
+  },
+  {
+    "id": "i3-4-8f93d34f.5",
+    "item": "i3-4-8f93d34f",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1qy48q3",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The IT lead at a veterinary clinic sets the appointment server to copy itself to a standby machine. If the main machine stops responding, the standby takes over automatically.",
+    "bullets": [],
+    "ask": "Which problem does this setup mainly address?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Staff reading appointment notes they should not see",
+        "ok": false,
+        "item": null,
+        "why": "Who may read the notes is a confidentiality problem; a standby machine does nothing about it."
+      },
+      {
+        "t": "A user deleting appointments by mistake",
+        "ok": false,
+        "item": null,
+        "why": "The standby receives the deletion as well, so a mistake is not undone by it."
+      },
+      {
+        "t": "Appointment booking halting after a hardware fault",
+        "ok": true,
+        "item": "i3-4-8f93d34f",
+        "why": "A standby that takes over keeps the service available through one machine's failure."
+      },
+      {
+        "t": "Appointment data altered on its way to clients",
+        "ok": false,
+        "item": null,
+        "why": "Changes on the network are an integrity problem in transit; a standby server does not detect them."
+      }
+    ],
+    "detail": "If the main machine stops responding, the standby takes over automatically",
+    "runner": null,
+    "edge": null,
+    "explain": "A standby that takes over automatically serves availability: one failed machine no longer stops the service. It does not protect confidentiality, integrity in transit, or data from user mistakes.",
+    "source": {
+      "card": "example",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.0",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes site considerations?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Choosing alternate places to resume work after a disaster",
+        "ok": true,
+        "item": "i3-4-33c884d9",
+        "why": "Site considerations pick an alternate location by how ready it is and how far away it is."
+      },
+      {
+        "t": "Choosing where to place sensors and firewalls on a network",
+        "ok": false,
+        "item": "i3-2-da1d83c4",
+        "why": "Where security devices sit on a network is device placement."
+      },
+      {
+        "t": "Choosing a country whose laws govern stored data",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "The laws that apply to data where it is stored are data sovereignty."
+      },
+      {
+        "t": "Choosing how to group systems into trust zones",
+        "ok": false,
+        "item": "i3-2-9d2affec",
+        "why": "Grouping systems by trust level is the design of security zones."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Site considerations cover alternate locations for resuming operations: how ready they are (hot, warm, cold) and how far away they are (geographic dispersion).",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.1",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which two factors does a planner weigh when comparing recovery sites?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "How ready each site is and how far away it is",
+        "ok": true,
+        "item": "i3-4-33c884d9",
+        "why": "Readiness sets how fast work resumes and what it costs; distance decides whether one disaster can reach both sites."
+      },
+      {
+        "t": "Who owns each site and how long its lease runs",
+        "ok": false,
+        "item": null,
+        "why": "Ownership and lease length are contract details, not the two factors recovery sites are compared by."
+      },
+      {
+        "t": "How many racks each site has and its cooling",
+        "ok": false,
+        "item": null,
+        "why": "Rack space and cooling are part of a site's fit-out, not the main factors for comparing site types."
+      },
+      {
+        "t": "Which security zones and firewall rules each uses",
+        "ok": false,
+        "item": "i3-2-9d2affec",
+        "why": "Zones and rules secure a site once chosen; they do not set its recovery speed or its exposure to the same disaster."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery sites are compared by readiness (hot, warm, cold), which trades cost against recovery speed, and by distance, which keeps one regional event from hitting both the main and the recovery site.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.2",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity planner at a seafood distributor is about to choose between a hot site and a cold site. Before comparing prices, she needs the one figure that shows how ready the site must be.",
+    "bullets": [],
+    "ask": "Which figure should she obtain?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "How long the business can wait for its systems",
+        "ok": true,
+        "item": "i3-4-33c884d9",
+        "why": "The time the business can wait (the recovery time objective) sets how ready the site must be; a long wait allows a cold site."
+      },
+      {
+        "t": "How far the main site's hazards can reach",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "The reach of hazards decides how far away the site must be, not how ready it is."
+      },
+      {
+        "t": "How many people work at the main office",
+        "ok": false,
+        "item": null,
+        "why": "Head count shapes space needs but does not say how fast systems must return."
+      },
+      {
+        "t": "How much data the main site stores today",
+        "ok": false,
+        "item": null,
+        "why": "Data volume affects restore effort, but the readiness choice follows from how long the business can wait."
+      }
+    ],
+    "detail": "the one figure that shows how ready the site must be",
+    "runner": null,
+    "edge": null,
+    "explain": "The recovery time objective, taken from the business impact analysis, decides the site type: pick the cheapest site that can resume work in time. Hazard reach decides distance, a separate factor.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.3",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A recovery planner at an insurance broker lists two systems. Claims intake must be working again within minutes after a disaster. The yearly report archive can stay offline for weeks. The board wants the lowest cost that meets both.",
+    "bullets": [],
+    "ask": "Which plan fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Put both systems on a hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site meets the claims deadline, but paying for instant readiness for the archive wastes money."
+      },
+      {
+        "t": "Put both systems on a cold site",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site is cheap, but it takes days or weeks, far too slow for claims intake."
+      },
+      {
+        "t": "Put claims on a hot site and the archive on a cold one",
+        "ok": true,
+        "item": "i3-4-33c884d9",
+        "why": "Each system gets the cheapest site that meets its own deadline."
+      },
+      {
+        "t": "Put claims on a cold site and the archive on a hot one",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "This gives the slowest site to the system that must return in minutes."
+      }
+    ],
+    "detail": "Claims intake must be working again within minutes after a disaster. The yearly report archive can stay offline for weeks.",
+    "runner": null,
+    "edge": null,
+    "explain": "Site readiness can be chosen per system: critical systems that must return fast go to a hot site, while systems that can wait use a cheaper cold site. One site type for everything either overspends or misses a deadline.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.4",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An emergency planner at a regional water utility wants recovery equipment that can be driven to whichever district office a flood or fire puts out of action, so local staff can keep working near their own pumping stations.",
+    "bullets": [],
+    "ask": "Which type of recovery site fits this need?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A warm site",
+        "ok": false,
+        "item": "i3-4-09c1e446",
+        "why": "A warm site is a fixed location with equipment but data to restore; it cannot travel to the district that is hit."
+      },
+      {
+        "t": "A cold site",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site is a fixed empty facility; it does not move to the district that needs it."
+      },
+      {
+        "t": "A hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site is a fixed, ready location; the need here is equipment that travels."
+      },
+      {
+        "t": "A mobile site",
+        "ok": true,
+        "item": "i3-4-33c884d9",
+        "why": "A mobile site is a transportable unit fitted with equipment that can be delivered where it is needed."
+      }
+    ],
+    "detail": "can be driven to whichever district office a flood or fire puts out of action",
+    "runner": null,
+    "edge": null,
+    "explain": "Beside the fixed hot, warm and cold sites, contingency guidance names variants such as the mobile site: a self-contained, transportable unit delivered to where it is needed, then set up.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-33c884d9.5",
+    "item": "i3-4-33c884d9",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "r8f6ft",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A disaster recovery lead at a coastal shipping agency compares recovery site offers. The agency must resume within two days, cannot afford a hot site, and its main office sits in a hurricane zone.",
+    "bullets": [],
+    "ask": "Which line describes the offer that fits all three needs?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "servers installed, data loaded from backups | 15 km away, same coast",
+        "empty hall with power and network lines | 420 km inland",
+        "servers installed, data loaded from backups | 380 km inland",
+        "running copy kept current by replication | 10 km away, same coast"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-4-09c1e446",
+        "why": "Its readiness meets the deadline, but a hurricane hitting the main office could hit it too."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "It is far from the coast, but bringing in equipment and data usually takes longer than two days."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "Installed servers restored from backups meet a two-day deadline at a mid cost, and it is far from the hurricane zone."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "It is the hot site the agency cannot afford, and it shares the coast with the main office."
+      }
+    ],
+    "detail": "servers installed, data loaded from backups | 380 km inland",
+    "runner": null,
+    "edge": null,
+    "explain": "A recovery site has to meet both measures: readiness that matches the time the business can wait and budget, and enough distance that one regional disaster cannot reach both sites.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.0",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a hot site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A building with power and network lines but no systems",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "Space, power and connectivity without systems or data describe a cold site."
+      },
+      {
+        "t": "A fully equipped site with current data, ready to take over",
+        "ok": true,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site has hardware, software, network and current data, so it can take over within minutes or hours."
+      },
+      {
+        "t": "A standby server in the same room as the main one",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A standby node beside the main one is clustering; it is lost with the room."
+      },
+      {
+        "t": "A pool of servers behind one load balancer",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load-balanced pool spreads requests at one site; it is not an alternate site."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A hot site is a fully equipped alternate site with current data, often kept up to date by replication. It is the fastest and most expensive site type.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.1",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about a hot site is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It costs more to keep than a warm or cold site",
+        "ok": true,
+        "item": "i3-4-cd363a96",
+        "why": "Keeping equipment running with current data makes a hot site the most expensive site type."
+      },
+      {
+        "t": "It needs servers shipped in after a disaster",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "Shipping in equipment after a disaster describes a cold site."
+      },
+      {
+        "t": "It costs less to keep than a warm site",
+        "ok": false,
+        "item": null,
+        "why": "A hot site keeps equipment running with current data, so it costs more than a warm site, not less."
+      },
+      {
+        "t": "It needs its data restored from tapes first",
+        "ok": false,
+        "item": null,
+        "why": "Restoring data from backups before use describes a warm site; a hot site keeps its data current."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A hot site trades the highest cost for the fastest recovery. Cold sites are cheapest and slowest, and any recovery site should be far enough away not to share the main site's disaster.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.2",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The operations director at a card payment processor says merchants lose sales every minute authorizations are down. If the main data center is lost, authorizations must run again elsewhere within minutes, and the budget covers the cost.",
+    "bullets": [],
+    "ask": "Which recovery option fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A mobile site",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "A mobile site must be delivered and set up first, which takes far longer than minutes."
+      },
+      {
+        "t": "A contract to rent space once disaster strikes",
+        "ok": false,
+        "item": null,
+        "why": "Renting space after the event leaves equipment and data still to bring in."
+      },
+      {
+        "t": "A cold site",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site needs equipment and data brought in, which takes days or weeks."
+      },
+      {
+        "t": "A hot site",
+        "ok": true,
+        "item": "i3-4-cd363a96",
+        "why": "Only a site already running with current data can take over within minutes."
+      }
+    ],
+    "detail": "must run again elsewhere within minutes, and the budget covers the cost",
+    "runner": null,
+    "edge": null,
+    "explain": "A very short recovery time needs a hot site: hardware, software and current data are already in place. The budget clue matters because a hot site costs the most.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.3",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity manager at an energy trading firm reads the findings from a drill at the site the firm pays for as its hot site.",
+    "bullets": [],
+    "ask": "Which finding shows the site falls short of a hot site?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "switchover from the main data center completed in 25 minutes",
+        "site located 540 km from the main data center",
+        "two engineers from the main site carried out the switchover",
+        "newest trade records at the site dated 31 days before the drill"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Taking over within minutes to hours is what a hot site is for; 25 minutes fits."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance from the main site is a separate choice; it does not change whether the site is hot."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Who runs the switchover does not decide the site type; the data and equipment do."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site keeps its data current, often by replication; records a month old fall short."
+      }
+    ],
+    "detail": "newest trade records at the site dated 31 days before the drill",
+    "runner": null,
+    "edge": null,
+    "explain": "A hot site needs equipment ready to run and data kept close to the main site's, usually by replication. Equipment with month-old data behaves more like a warm site.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.4",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A storage architect at an online pharmacy sets up the data feed for its hot site. If the main site is lost, the pharmacy may lose at most a few minutes of orders.",
+    "bullets": [],
+    "ask": "Which method should keep the hot site's data current?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Shipping backup tapes to the site each week",
+        "ok": false,
+        "item": null,
+        "why": "Weekly tapes would leave up to a week of orders missing at the site."
+      },
+      {
+        "t": "Restoring the nightly backup at the site each day",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A daily restore still leaves up to a day of orders missing."
+      },
+      {
+        "t": "Taking snapshots on the main site's storage",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots on the main storage are lost along with the main site."
+      },
+      {
+        "t": "Replicating changes to the site as they happen",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Continuous replication keeps the site's copy within minutes of the main site."
+      }
+    ],
+    "detail": "may lose at most a few minutes of orders",
+    "runner": null,
+    "edge": null,
+    "explain": "A hot site pairs with replication, which keeps a near-current copy and supports fast failover. Regular backups suit a warm site and shipped backups a cold one.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-cd363a96.5",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1pn0eav",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An auditor at an online exam provider notes that its exam service runs on a two-node cluster in the company's only data center. A fire in that building would stop exams for weeks.",
+    "bullets": [],
+    "ask": "Which of the following addresses this finding?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding a third node to the cluster",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A third node in the same building burns with the other two."
+      },
+      {
+        "t": "Placing a load balancer in front of the nodes",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer in the same building is lost with it and adds no other location."
+      },
+      {
+        "t": "Moving the service to one larger server",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "A single larger server is lost in the fire just the same."
+      },
+      {
+        "t": "Keeping a hot site at another location",
+        "ok": true,
+        "item": "i3-4-cd363a96",
+        "why": "An equipped site elsewhere with current data lets exams resume when the building is lost."
+      }
+    ],
+    "detail": "A fire in that building would stop exams for weeks",
+    "runner": null,
+    "edge": null,
+    "explain": "Clustering and load balancing cover the loss of a server, not of the whole site. Losing the building needs an alternate site somewhere else; a hot site resumes fastest.",
+    "source": {
+      "card": "definition",
+      "chapter": "Resilience and recovery techniques matched to the failure they cover"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.0",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a cold site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A site with running systems and current data",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Running systems with current data describe a hot site."
+      },
+      {
+        "t": "A server that takes over when its partner fails",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A partner server taking over is clustering at the main site."
+      },
+      {
+        "t": "A space with power and network lines but no systems",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site gives space, power and connectivity; equipment and data must be brought in."
+      },
+      {
+        "t": "A set of servers that share incoming requests",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Servers sharing requests sit behind a load balancer at one site."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A cold site is an empty facility with space, power, cooling and connectivity. It is the cheapest and slowest site type, because equipment and data arrive only after the disaster.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.1",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which time frame usually fits recovery at a cold site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Seconds, as a standby takes over",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Seconds is the takeover time of a cluster at the main site."
+      },
+      {
+        "t": "Minutes, as current data is already waiting",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Minutes with current data describes a hot site."
+      },
+      {
+        "t": "Days to weeks, as equipment comes in",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "Equipment must be acquired, installed and loaded with backups, which takes days or weeks."
+      },
+      {
+        "t": "Hours, as servers wait unconfigured",
+        "ok": false,
+        "item": null,
+        "why": "Hours with equipment already in place describes a warm site; a cold site has no equipment."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A cold site holds no equipment or data, so recovery waits for hardware to arrive, be installed and have backups restored: usually days to weeks.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.2",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A facilities manager at a furniture maker signs a contract for a cold site in another town. The IT director reviews the recovery plan that goes with it.",
+    "bullets": [],
+    "ask": "Which of the following must the plan also arrange?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A link that replicates data to the site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Live replication keeps a hot site current; a cold site holds no systems to receive it."
+      },
+      {
+        "t": "A way to get servers and backup copies to the site",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site has only space, power and lines, so hardware and data must be brought in."
+      },
+      {
+        "t": "A second node at the main site for failover",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A local failover node covers a server failure, not moving work to the cold site."
+      },
+      {
+        "t": "A load balancer that splits users between sites",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A cold site serves no one until it is built up, so there is nothing to split traffic with."
+      }
+    ],
+    "detail": "signs a contract for a cold site",
+    "runner": null,
+    "edge": null,
+    "explain": "A cold site plan must cover getting equipment (bought, leased or shipped) and backup data to the site, then installing and restoring. Without that, the space alone recovers nothing.",
+    "source": {
+      "card": "example",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.3",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records manager at a county assessor's office keeps a parcel history system that staff use a few times a year. If the main building were lost, the office could manage without it for a month, and its recovery budget is small.",
+    "bullets": [],
+    "ask": "Which recovery option fits this system?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site recovers in minutes, a speed this system does not need, at the highest cost."
+      },
+      {
+        "t": "A cold site",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "A month of tolerated downtime and a small budget suit the cheapest, slowest site type."
+      },
+      {
+        "t": "A second clustered server",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A clustered server in the same building is lost along with it."
+      },
+      {
+        "t": "A larger single server",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "A bigger server is still in the lost building."
+      }
+    ],
+    "detail": "could manage without it for a month, and its recovery budget is small",
+    "runner": null,
+    "edge": null,
+    "explain": "A cold site suits systems with a long recovery time objective and a low budget. Paying for a hot site buys speed the business does not need.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.4",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A risk analyst at a textile importer notes that the company already owns a half-empty warehouse in a city 300 km away. It has power, cooling and network lines, but no servers and no copies of company data.",
+    "bullets": [],
+    "ask": "Which recovery role can the warehouse fill as it is?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A warm site",
+        "ok": false,
+        "item": "i3-4-09c1e446",
+        "why": "A warm site already has servers installed; this warehouse has none."
+      },
+      {
+        "t": "A hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site needs running equipment and current data."
+      },
+      {
+        "t": "A mirrored site",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "A mirrored site is a fully equipped twin with real-time copies of the data."
+      },
+      {
+        "t": "A cold site",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "Space with power, cooling and network lines, but no equipment or data, is a cold site."
+      }
+    ],
+    "detail": "It has power, cooling and network lines, but no servers and no copies of company data.",
+    "runner": null,
+    "edge": null,
+    "explain": "Unused space with basic infrastructure can serve as a cold site. Equipment and data would be brought in after a disaster.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-1b23bdb2.5",
+    "item": "i3-4-1b23bdb2",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "h6ru85",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A budget analyst at a regional newspaper reviews the yearly cost of the cold site the paper rents for disaster recovery.",
+    "bullets": [],
+    "ask": "Which item makes up most of that cost?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Keeping its servers patched and running",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Running, patched servers are a cost of a hot or warm site; a cold site has none."
+      },
+      {
+        "t": "Copying data to it as changes are made",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Continuous copying keeps a hot site current and is not part of a cold site."
+      },
+      {
+        "t": "Paying staff to stay on duty at the site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Staff on duty belong to a hot site that runs operations."
+      },
+      {
+        "t": "Leasing the space and keeping its utilities",
+        "ok": true,
+        "item": "i3-4-1b23bdb2",
+        "why": "With no equipment or data, the main cost of a cold site is the space and its power and connectivity."
+      }
+    ],
+    "detail": "the cold site the paper rents",
+    "runner": null,
+    "edge": null,
+    "explain": "A cold site is cheap because its cost is mostly the space and basic utilities. The equipment, data and setup come only after a disaster, which is why recovery is slow.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.0",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes platform diversity?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Several identical servers sharing one function",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Identical servers are redundancy; they share the same flaws."
+      },
+      {
+        "t": "Different products or systems for the same function",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Using different operating systems, vendors or technologies keeps one flaw from hitting everything."
+      },
+      {
+        "t": "Sites placed far apart from each other",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance between sites is geographic dispersion."
+      },
+      {
+        "t": "Networks split into separately controlled zones",
+        "ok": false,
+        "item": "i2-5-a7bcfccc",
+        "why": "Separate network zones are segmentation."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Platform diversity uses different operating systems, vendors or technologies for the same function, so a single vulnerability or faulty update cannot bring the whole function down.",
+    "source": {
+      "card": "definition",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.1",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which failure does platform diversity mainly guard against?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "One storm reaching both of two data centers",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A storm reaching both sites is what geographic dispersion guards against."
+      },
+      {
+        "t": "One server failing in a group of identical ones",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Losing one of several identical servers is handled by redundancy."
+      },
+      {
+        "t": "One user deleting a shared file by mistake",
+        "ok": false,
+        "item": null,
+        "why": "A deleted file is brought back from a backup."
+      },
+      {
+        "t": "One flaw taking down every system of one kind",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Different platforms do not share the same flaw, so one bug or zero-day cannot stop them all."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Platform diversity reduces common-mode failures: a vulnerability or faulty update in one product affects only part of the function.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.2",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "At an online grocer, all four Domain Name System servers run the same name server software. One malformed query triggers a bug in it and crashes all four at once. The network lead wants a repeat of this bug to leave name lookups working.",
+    "bullets": [],
+    "ask": "Which change meets this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding two more servers with the same software",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "More copies of the same software crash on the same query."
+      },
+      {
+        "t": "Moving two of the servers to another DNS product",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "A different product does not share the bug, so its servers keep answering."
+      },
+      {
+        "t": "Moving two servers to a distant region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance does not help when the same query crashes the same software everywhere."
+      },
+      {
+        "t": "Placing the servers behind a load balancer",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer has no healthy server to send lookups to when all four crash."
+      }
+    ],
+    "detail": "crashes all four at once",
+    "runner": null,
+    "edge": null,
+    "explain": "Redundant copies of one product share its flaws. Running the same function on a different product keeps part of the service up when one product fails.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.3",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security manager at a city transit agency proposes filtering inbound email through two services from different vendors, one after the other. The chief information officer asks what the agency will have to take on.",
+    "bullets": [],
+    "ask": "Which cost should the manager plan for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Skills, patching and monitoring for two products",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Each product brings its own training, patch stream and tools, so management effort grows."
+      },
+      {
+        "t": "Less protection from a flaw in either product",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "A flaw in one product can still be caught by the other, so protection rises rather than falls."
+      },
+      {
+        "t": "Data kept in a country the agency does not choose",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Running two filters does not decide where data is stored."
+      },
+      {
+        "t": "A longer wait to restore mail from backups",
+        "ok": false,
+        "item": null,
+        "why": "The number of filtering products does not change how long a mail restore takes."
+      }
+    ],
+    "detail": "two services from different vendors",
+    "runner": null,
+    "edge": null,
+    "explain": "Platform diversity adds complexity: more skills, more patch streams and more monitoring that must understand each product. It is applied where a common failure would hurt most.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.4",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An architect at a university states in a design review that its three domain controllers, identical servers with the same operating system and patches, already give the university platform diversity.",
+    "bullets": [],
+    "ask": "Which correction should the reviewer give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They are redundant but share any flaw of their software",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Identical servers survive a hardware failure, but one software flaw reaches all three."
+      },
+      {
+        "t": "They become diverse once moved to three rooms",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Where servers sit is about location, not about running different technologies."
+      },
+      {
+        "t": "They become diverse once each has its own contract",
+        "ok": false,
+        "item": null,
+        "why": "Separate contracts do not change the software the servers share."
+      },
+      {
+        "t": "They are redundant only if a load balancer fronts them",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Several servers able to do the same job are redundant with or without a load balancer."
+      }
+    ],
+    "detail": "identical servers with the same operating system and patches",
+    "runner": null,
+    "edge": null,
+    "explain": "Redundancy and diversity are different: two identical servers are redundant but not diverse. They work together, because only diverse copies avoid sharing the same flaw.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-fe0bb8ca.5",
+    "item": "i3-4-fe0bb8ca",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1o0ch3v",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A CISO at a freight railway wants to make sure that malware able to take over its Windows production servers cannot also destroy the systems those servers would be restored from.",
+    "bullets": [],
+    "ask": "Which use of platform diversity serves this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Domain controllers on a second operating system",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Diverse domain controllers protect logins, not the copies used to restore production."
+      },
+      {
+        "t": "Web servers bought from two different makers",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Two hardware makers for web servers do not keep the restore source out of reach."
+      },
+      {
+        "t": "Two antivirus products on staff laptops",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Laptop antivirus does not separate production from its backups."
+      },
+      {
+        "t": "Backup servers on another operating system",
+        "ok": true,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Backup servers that do not share production's platform are not reached by malware built for it."
+      }
+    ],
+    "detail": "cannot also destroy the systems those servers would be restored from",
+    "runner": null,
+    "edge": null,
+    "explain": "Diversity is applied where a common failure would hurt most. Backup servers on a different platform from production keep one strain of malware from destroying both production and its recovery source.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Platform diversity (resilience through different technologies)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.0",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a multi-cloud system?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Services from more than one cloud provider",
+        "ok": true,
+        "item": "i3-4-08d9118e",
+        "why": "Using several providers keeps one provider's outage or problem from stopping the business."
+      },
+      {
+        "t": "On-premises systems combined with one cloud",
+        "ok": false,
+        "item": "i3-1-d0a513de",
+        "why": "Mixing on-premises systems with cloud is hybrid cloud."
+      },
+      {
+        "t": "Two regions of a single cloud provider",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Two regions of one provider is geographic dispersion, not multi-cloud."
+      },
+      {
+        "t": "Different operating systems for one function",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Different technologies for the same function is platform diversity."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Multi-cloud means more than one cloud provider. Hybrid cloud mixes on-premises and cloud, and two regions of one provider is geographic dispersion.",
+    "source": {
+      "card": "definition",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.1",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which benefit does a multi-cloud system offer besides surviving one provider's outage?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Less work to manage permissions in each cloud",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "Each provider has its own permission model, so multi-cloud adds this work."
+      },
+      {
+        "t": "Less need to collect logs from each provider",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "Logs from every provider must be collected in one place, which is extra work."
+      },
+      {
+        "t": "Less exposure to data sovereignty rules",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Sovereignty rules apply wherever data is stored, whatever the number of providers."
+      },
+      {
+        "t": "Less dependence on one vendor's platform",
+        "ok": true,
+        "item": "i3-4-08d9118e",
+        "why": "Spreading across providers avoids lock-in to a single vendor."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Multi-cloud avoids vendor lock-in and single-provider outages, but it adds work: separate permission models, tools and logs that must be brought together.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.2",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A billing dispute leads the only cloud provider of a design studio to suspend the studio's account for three days. Every app and every backup copy sits in that account. The IT manager wants a repeat to leave the studio able to work.",
+    "bullets": [],
+    "ask": "Which approach reduces this risk?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Backups in a second region of that provider",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A suspended account loses every region it holds, the second one too."
+      },
+      {
+        "t": "Clustered servers within the same account",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Clustering covers a failed server, not a suspended account."
+      },
+      {
+        "t": "Critical apps and backups on a second provider",
+        "ok": true,
+        "item": "i3-4-08d9118e",
+        "why": "A second provider's account is untouched by a dispute with the first."
+      },
+      {
+        "t": "A second operating system within that account",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "A different operating system in the suspended account is just as unreachable."
+      }
+    ],
+    "detail": "suspend the studio's account for three days",
+    "runner": null,
+    "edge": null,
+    "explain": "A problem with one provider, such as an outage, a contract dispute or a compromised account, reaches everything held there. Keeping critical services and backups with a second provider avoids that single dependence.",
+    "source": {
+      "card": "definition",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.3",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "After moving half its workloads to a second cloud provider, a game studio's security team finds a storage bucket open to the public there. The same setting is closed at the first provider, because each provider has different default settings.",
+    "bullets": [],
+    "ask": "Which step addresses the cause?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "One policy baseline enforced across both providers",
+        "ok": true,
+        "item": "i3-4-08d9118e",
+        "why": "A shared baseline checks each provider's settings against one standard, so a different default is caught."
+      },
+      {
+        "t": "Encryption at rest switched on for that bucket",
+        "ok": false,
+        "item": null,
+        "why": "A public bucket serves its files decrypted to anyone who asks, so encryption at rest does not fix the exposure."
+      },
+      {
+        "t": "A third provider added for the same workloads",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "A third set of defaults adds to the problem."
+      },
+      {
+        "t": "A larger storage tier for the second provider",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "More storage does not change who can read it."
+      }
+    ],
+    "detail": "because each provider has different default settings",
+    "runner": null,
+    "edge": null,
+    "explain": "Each cloud provider has its own permissions, tools and defaults, so misconfiguration risk rises with multi-cloud. One policy baseline applied to every provider keeps settings consistent.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.4",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "At a marketing agency that uses two cloud providers, administrators have a separate account at each one. When an administrator left, IT closed her account at one provider and missed the other.",
+    "bullets": [],
+    "ask": "Which change would prevent this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "One identity source federated to both providers",
+        "ok": true,
+        "item": "i3-4-08d9118e",
+        "why": "Disabling one central account removes access at every provider at once."
+      },
+      {
+        "t": "Multifactor authentication on each provider account",
+        "ok": false,
+        "item": "i4-6-c8d6072b",
+        "why": "Multifactor authentication makes sign-in harder to abuse, but the forgotten account still exists and still works for her."
+      },
+      {
+        "t": "Role-based permissions at each provider",
+        "ok": false,
+        "item": null,
+        "why": "Roles limit what each account can do; they do not remove an account someone forgot to close."
+      },
+      {
+        "t": "Admin passwords for both providers kept in one vault",
+        "ok": false,
+        "item": null,
+        "why": "A vault stores the passwords in one place, but each provider still holds its own account that must be closed separately."
+      }
+    ],
+    "detail": "closed her account at one provider and missed the other",
+    "runner": null,
+    "edge": null,
+    "explain": "Multi-cloud fragments identity unless one identity source is federated to every provider, so joining and leaving happen in one place.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-08d9118e.5",
+    "item": "i3-4-08d9118e",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "slg1gm",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A software firm keeps its customer database in its own data center and runs its web front end with one public cloud provider. A manager describes this setup as multi-cloud.",
+    "bullets": [],
+    "ask": "Which term describes the setup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Multi-cloud system",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "Multi-cloud means more than one cloud provider; this setup uses one."
+      },
+      {
+        "t": "Hybrid cloud",
+        "ok": true,
+        "item": "i3-1-d0a513de",
+        "why": "On-premises systems combined with a cloud provider are hybrid cloud."
+      },
+      {
+        "t": "Geographic dispersion",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Dispersion spreads sites apart against regional disasters; the setup is about where systems are hosted."
+      },
+      {
+        "t": "Platform diversity",
+        "ok": false,
+        "item": "i3-4-fe0bb8ca",
+        "why": "Diversity runs one function on different technologies; here different functions sit in different places."
+      }
+    ],
+    "detail": "keeps its customer database in its own data center and runs its web front end with one public cloud provider",
+    "runner": null,
+    "edge": null,
+    "explain": "Hybrid cloud is on-premises plus cloud; multi-cloud is several cloud providers. A company can be both if it adds a second provider.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Multi-cloud systems (resilience)"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.0",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes fault tolerance?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Staying up nearly always, with a brief failover pause",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Staying up through failover, with a short pause allowed, is high availability."
+      },
+      {
+        "t": "Running on correctly through a part failure with no pause",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Fault tolerance keeps working without interruption while one or more parts fail."
+      },
+      {
+        "t": "Restoring service from backups after a failure",
+        "ok": false,
+        "item": "i3-4-0c39a8dc",
+        "why": "Restoring from backups is recovery, which follows an outage."
+      },
+      {
+        "t": "Spreading requests over servers that work independently",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Spreading requests over servers is load balancing, which drops failed servers."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerance aims for zero interruption when a part fails; high availability is the wider goal of high uptime and may include a brief failover pause.",
+    "source": {
+      "card": "definition",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.1",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement compares fault tolerance and high availability accurately?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Fault tolerance allows a short pause during failover",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "A short pause during failover is allowed under high availability; fault tolerance allows none."
+      },
+      {
+        "t": "High availability costs more than fault tolerance",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Running duplicates at the same time makes fault tolerance the costlier of the two."
+      },
+      {
+        "t": "Fault tolerance costs more than high availability",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Running duplicate parts at once to avoid any pause makes fault tolerance the costlier design."
+      },
+      {
+        "t": "High availability replaces the need for backups",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Redundant copies take on deletions and corruption, so backups are still needed."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Both rely on redundancy. Fault tolerance runs duplicates at the same time to avoid any interruption, which costs the most; high availability accepts a brief failover to cost less. Neither replaces backups.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.3",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The IT manager at a garden center chain picks a design for the staff scheduling app. Staff accept a pause of up to a minute if a server fails, and the budget is tight.",
+    "bullets": [],
+    "ask": "Which design fits these needs?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Two servers running in lockstep on every operation",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Lockstep servers avoid any pause, which the staff do not need, at the highest cost."
+      },
+      {
+        "t": "One larger server with more memory and disks",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "A single server, however large, leaves the app down until it is repaired."
+      },
+      {
+        "t": "A faster procedure to rebuild the server",
+        "ok": false,
+        "item": "i3-1-9d816ccd",
+        "why": "A rebuild still means an outage far longer than a minute."
+      },
+      {
+        "t": "A cluster that moves the app to a standby node",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Detecting the failure and moving the app to a standby meets a one-minute pause at lower cost."
+      }
+    ],
+    "detail": "Staff accept a pause of up to a minute if a server fails, and the budget is tight",
+    "runner": null,
+    "edge": null,
+    "explain": "When a short pause is acceptable, a highly available design that detects a failure and switches costs less than a fault tolerant one that runs duplicates at the same time.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.4",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A reliability engineer at a stock exchange reads two failure events from the same night.",
+    "bullets": [],
+    "ask": "Which event shows fault tolerance at work?",
+    "artifact": {
+      "type": "log",
+      "lines": [
+        "01:12 match-engine-1: CPU module B failed; module A continued",
+        "01:12 match-engine-1: orders matched 01:11 to 01:13: 18,402, rejected: 0",
+        "03:40 market-data: node mdA missed heartbeats; feed moved to node mdB",
+        "03:40 market-data: feed unavailable 03:40:02 to 03:40:21"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "The 01:12 event",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "One module failed and the other went on matching orders with none rejected: no interruption at all."
+      },
+      {
+        "t": "The 03:40 event",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "The feed moved to another node after a gap of about 19 seconds: high availability with a brief failover."
+      },
+      {
+        "t": "Both events",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Only the 01:12 event ran on without a gap; the 03:40 event paused."
+      },
+      {
+        "t": "Neither event",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "The 01:12 event kept matching orders through the failure, which is fault tolerance."
+      }
+    ],
+    "detail": "orders matched 01:11 to 01:13: 18,402, rejected: 0",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerance shows as no interruption when a part fails. A failover that leaves a short gap is high availability.",
+    "source": {
+      "card": "example",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.5",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A vendor promises an online bank 99.999 percent uptime for its loan portal. A product manager tells customers this means the portal will never be down.",
+    "bullets": [],
+    "ask": "Which correction is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Five nines still allows a few minutes down each year",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Five nines leaves roughly five minutes of downtime a year, so short outages can still happen."
+      },
+      {
+        "t": "Five nines allows a few days down each year",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "A few days a year is far below five nines; that is closer to 99 percent."
+      },
+      {
+        "t": "Five nines measures restore time, not uptime",
+        "ok": false,
+        "item": "i3-4-0c39a8dc",
+        "why": "The percentage measures uptime, not how fast restores run."
+      },
+      {
+        "t": "Five nines applies only to fault tolerant designs",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Uptime percentages are how high availability is measured, whatever the design."
+      }
+    ],
+    "detail": "99.999 percent uptime",
+    "runner": null,
+    "edge": null,
+    "explain": "High availability is measured as a percentage of uptime. Five nines leaves a few minutes a year, so it is not the same as no interruption at all.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.6",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A hardware buyer at a radio broadcaster reviews the components of the on-air playout server. The station wants parts that keep the server running, with no interruption, when one of them fails.",
+    "bullets": [],
+    "ask": "Which TWO components give fault tolerance? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A RAID 1 mirror across two disks",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Both disks hold the same data at once, so one can die and the server reads on without a pause."
+      },
+      {
+        "t": "A pair of power supplies feeding the server together",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Both supplies power the server at once, so losing one causes no interruption."
+      },
+      {
+        "t": "A standby server that starts when this one fails",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Starting a standby after a failure leaves a gap while it takes over."
+      },
+      {
+        "t": "A nightly backup of the playout library",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A backup restores data after a loss; the server stops until then."
+      },
+      {
+        "t": "A support contract with four-hour repair",
+        "ok": false,
+        "item": null,
+        "why": "A repair contract shortens an outage but does not prevent one."
+      }
+    ],
+    "detail": "keep the server running, with no interruption, when one of them fails",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerant components run duplicates at the same time, such as mirrored disks and redundant power supplies, so a failure causes no interruption. Standby servers, backups and repair contracts all involve some outage.",
+    "source": {
+      "card": "example",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  }
+]

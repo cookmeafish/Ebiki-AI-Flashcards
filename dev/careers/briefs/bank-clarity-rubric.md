@@ -139,6 +139,8 @@ a neighbor, spot the sign, order steps).
 - Ruling (oversight, 2026-12-14): a repeat needs the same DECIDING FACT. The same key with a different deciding fact
   (a definition, then correcting a misconception about the term) passes. A select-two whose keys are the deciding
   facts of two sibling questions repeats them.
+- FAIL (oversight, 2026-12-14): a definition restaged as a scene that only restates the term's traits, with the same
+  sibling decoys, repeats the definition. PASS: a scene whose decoys test a different confusion than the definition's.
 
 ## T9. Two options fit (MUST)
 A knowing reader can defend a second option as fully right in this scene, or the classification is one reputable
