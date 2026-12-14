@@ -30,6 +30,8 @@ or stem, or alone differing in form, length or timing. An artifact shows evidenc
 revoked"), and its `mark` never highlights only the line that is the answer. Before handing back, re-read every
 question as a non-knower.
 
+**Read `dev/careers/briefs/bank-clarity-rubric.md` first: the clarity bar every reviewer judges by (types T1 to T8, a fail and a pass example each).**
+
 ## The five failures that sank half of the 3.3 pilot (oversight, 2026-12-14): check every question for each
 The first 3.3 draft failed clarity on 47 of 95 questions, almost all for these five. Before handing back, read every
 question once per line below.

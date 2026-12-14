@@ -27,6 +27,8 @@ fair, not a tell; only the term's own word or a synonym in the key alone is. NOT
 knowing reader maps to the key, or a key that is the plain meaning of the term tested. Calibration:
 docs/reviews/2026-11-26-giveaway-calibration.md; rule: B3 "No test-wise tells" in docs/plans/2026-11-16-exam-format-questions.md.
 
+**Pass 3 is judged by `dev/careers/briefs/bank-clarity-rubric.md` (types T1 to T8): every FAIL names its type; a judgment it does not cover goes in a "Rubric gaps" list, never into the fail count.**
+
 You review pre-made Security+ exam questions in `dev/careers/sources/security-plus-sy0-701/bank/1-4.json`
 (repo /data/projects/Ebiki-AI-Flashcards, rules in CLAUDE.md). You did not write them. Do NOT edit the bank or the
 stamps and do not run bank-stamp.mjs: you list verdicts and exact fixes; one writer applies them later.
