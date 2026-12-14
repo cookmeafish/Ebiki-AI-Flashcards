@@ -259,7 +259,7 @@
      "Circle"
     ],
     [
-     "Certificates",
+     "Charting",
      "Checksum"
     ]
    ]
@@ -297,8 +297,8 @@
      "Exchange"
     ],
     [
-     "System",
-     "Scheme"
+     "Sequence",
+     "Seal"
     ]
    ]
   ]
@@ -377,8 +377,8 @@
      "Compression"
     ],
     [
-     "variant",
-     "value"
+     "vector",
+     "volume"
     ],
     null
    ]
@@ -410,7 +410,7 @@
  ],
  "acr-ra": [
   [
-   "when lost encryption keys are restored",
+   "for regaining lost encryption keys",
    [
     [
      "Restore",
@@ -639,7 +639,7 @@
      "Trust"
     ],
     [
-     "Generating",
+     "Gathering",
      "Gateway"
     ],
     [
@@ -662,8 +662,8 @@
      "Folder"
     ],
     [
-     "Storage",
-     "Service"
+     "Sorting",
+     "Snapshot"
     ]
    ]
   ]
@@ -1060,7 +1060,7 @@
    "",
    [
     [
-     "Unattended",
+     "Upward",
      "Unified"
     ],
     [

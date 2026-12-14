@@ -10,7 +10,7 @@
 // words that keep that word's letters for the acronym (A2) and are not real terms. At least two words need alts.
 // `context` ("" unless the acronym has 2+ meanings or another acronym has its letters in another case): 2 to 6 words
 // naming the field, no word of the answer.
-// Each question takes one of three SHAPES picked by a hash of its id: the answer in the middle (three one-word
+// Each question takes one of three SHAPES, an equal third of the island each, dealt by a hash of its id: the answer in the middle (three one-word
 // changes), a wrong option in the middle, or a chain, so no word-sharing rule finds the answer (A7).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -31,7 +31,7 @@ const SKIPPED = JSON.parse(fs.readFileSync(`${dir}/skipped.json`, 'utf8'))
 
 const tokens = (s) => s.split(/([\s,\-&]+)/)
 const slots = (toks) => toks.map((t, i) => (i % 2 === 0 && t && !SKIP.has(t.toLowerCase()) ? i : -1)).filter((i) => i >= 0)
-function build(answer, alts, h) {
+function build(answer, alts, h, shapeAt) {
   const toks = tokens(answer); const pos = slots(toks)
   if (!Array.isArray(alts) || alts.length !== pos.length) throw new Error(`alts for "${answer}": ${alts?.length} given, ${pos.length} words (${pos.map((p) => toks[p]).join(', ')})`)
   const P = pos.map((p, k) => ({ p, a: alts[k] })).filter((x) => x.a)
@@ -39,7 +39,7 @@ function build(answer, alts, h) {
   for (const x of P) if (!Array.isArray(x.a) || x.a.length !== 2) throw new Error(`alts for "${answer}": "${toks[x.p]}" needs exactly 2 alternates`)
   const r = Math.floor(h / 3) % P.length; const [x, y, z] = [P[r], P[(r + 1) % P.length], P.length > 2 ? P[(r + 2) % P.length] : null]
   const sub = (base, at, w) => { const t = [...base]; t[at.p] = w; return t }
-  const A = toks; const shape = ['center', 'hub', 'chain'][h % 3]
+  const A = toks; const shape = ['center', 'hub', 'chain'][shapeAt]
   let o
   if (shape === 'center') o = [sub(A, x, x.a[0]), sub(A, y, y.a[0]), z ? sub(A, z, z.a[0]) : sub(A, x, x.a[1])]
   else if (shape === 'hub') { const B = sub(A, x, x.a[0]); o = [B, sub(B, y, y.a[0]), z ? sub(B, z, z.a[0]) : sub(B, y, y.a[1])] }
@@ -56,6 +56,10 @@ const files = fs.readdirSync(dir).filter((f) => /^island-\d+\.json$/.test(f)).so
 for (const f of files) {
   const n = Number(f.match(/\d+/)[0]); if (only && n !== only) continue
   const D = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+  // shapes in equal thirds per island, dealt in the order of a hash of the question id (never id order): hash % 3
+  // alone gave one island 55% answer-in-the-middle questions, which the most-shared rule always finds
+  const ids = Object.entries(D).flatMap(([acr, metas]) => (Array.isArray(metas) ? metas.map((_, i) => `${acr}.${i}`) : []))
+  const rank = new Map(ids.map((id) => [id, parseInt(fnv(`shape:${id}`), 36)]).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).map(([id], k) => [id, k % 3]))
   for (const [acr, metas] of Object.entries(D)) {
     const e = byId.get(acr); if (!e) { problems.push(`${f}: unknown acronym id ${acr}`); continue }
     if (islandOf.get(acr) !== n) problems.push(`${acr}: the package puts it in island ${islandOf.get(acr)}, not ${n}`)
@@ -63,7 +67,7 @@ for (const f of files) {
     const sig = fnv(e.expansions.join('\u0001'))
     metas.forEach(([context, alts], i) => {
       const id = `${acr}.${i}`; const answer = e.expansions[i]
-      let built; try { built = build(answer, alts, parseInt(fnv(id), 36)) } catch (err) { problems.push(`${id}: ${err.message}`); return }
+      let built; try { built = build(answer, alts, parseInt(fnv(id), 36), rank.get(id)) } catch (err) { problems.push(`${id}: ${err.message}`); return }
       const needCtx = e.expansions.length > 1 || sameLettersOther(e)
       if (needCtx && !context) problems.push(`${id}: needs a context (2+ meanings or another acronym with these letters)`)
       if (!needCtx && context) problems.push(`${id}: context only for 2+ meanings or a letter clash`)
