@@ -697,6 +697,17 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
     }
   }
 
+  // C29 all wrong options open the same way and the answer does not (warn): the shared opening alone gives the answer away.
+  if (q.pick === 1) {
+    const wrong = q.options.filter((o) => !o.ok)
+    const key = q.options.find((o) => o.ok)
+    if (key && wrong.length >= 3) {
+      const openings = wrong.map((o) => optionOpening(o.t))
+      const opening = openings[0]
+      if (opening && openings.every((x) => x === opening) && optionOpening(key.t) !== opening) out.push(F('C29', id, `the wrong options all open with "${opening}" and the answer "${key.t}" does not: reword so no option stands out by its opening`, 'warn'))
+    }
+  }
+
   // C11 length tell (single question)
   if (q.pick === 1) {
     const lens = q.options.map((o) => o.t.length)
@@ -933,6 +944,15 @@ export function objBefore(a, b) {
 }
 // Words that can qualify a card name in an option ("key escrow for backup"): the card they hang on still counts (C26).
 export const QUALIFIER_WORDS = new Set(['on', 'of', 'for', 'at', 'in', 'across', 'between', 'with', 'after', 'before', 'to', 'from', 'by', 'around', 'inside', 'per'])
+
+// The opening of an option (C29): first word, or the first two after a pronoun or small linking word.
+const OPENING_PAIR_WORDS = new Set(['it', 'its', 'they', 'their', 'this', 'these', 'that', 'those', 'to', 'by', 'only', 'each', 'every', 'no'])
+export function optionOpening(t) {
+  const words = singular(fold(t).replace(/^(a|an|the) /, '')).split(' ').filter(Boolean)
+  if (!words.length) return ''
+  if (OPENING_PAIR_WORDS.has(words[0]) && words.length > 1) return `${words[0]} ${words[1]}`
+  return words[0]
+}
 export const shortReasonOk = (r) => typeof r === 'string' && r.trim().length >= SHORT_REASON_MIN
 
 // A card may ship with 4 or 5 questions only when its recorded reason says another objective's bank asks its
