@@ -5,7 +5,10 @@ import { largestRemainder, objectiveShares } from './examCounts.js'
 import { pickExam } from './examPick.js'
 import { balancedOrder } from './examQuestion.js'
 
-export function composeExam({ pkg, questions, used = new Set(), size = 0, rand = Math.random } = {}) {
+// `shared` ({ cardId: [cardId, ...] }, the manifest's `shared`): a listed card's candidates are its own questions plus
+// the listed cards' questions. A shared question counts toward the domain of the slot it filled and is returned as the
+// original question object.
+export function composeExam({ pkg, questions, used = new Set(), size = 0, rand = Math.random, shared = {} } = {}) {
   const areas = Array.isArray(pkg?.areas) ? pkg.areas : null
   if (!areas) return { questions: [], orders: [], domains: [], short: 0 }
   const qs = Array.isArray(questions) ? questions.filter((q) => q && typeof q === 'object') : []
@@ -13,6 +16,7 @@ export function composeExam({ pkg, questions, used = new Set(), size = 0, rand =
   const slots = []
   const areaOf = new Map() // objective id → its area index (for counting the picked questions per domain)
   const seen = new Set() // a section id listed by two areas belongs to the first
+  const slotOfCopy = new Map() // each shared question's copy → { orig, objective }
   areas.forEach((a, d) => {
     const terms = new Set(
       (Array.isArray(a?.items) ? a.items : [])
@@ -34,6 +38,15 @@ export function composeExam({ pkg, questions, used = new Set(), size = 0, rand =
       // The share is by ALL the objective's cards (D7.2), so an objective without questions yet shows as short
       // instead of handing its share to its siblings.
       cardCounts.push((Array.isArray(a?.items) ? a.items : []).filter((it) => it && it.kind !== 'brief' && it.section === s.id).length)
+      for (const [item, list] of byItem) {
+        const targets = Array.isArray(shared?.[item]) ? shared[item] : []
+        for (const q of qs) {
+          if (!targets.includes(q.item)) continue
+          const copy = { ...q }
+          slotOfCopy.set(copy, { orig: q, objective: s.id })
+          list.push(copy)
+        }
+      }
       cardsPerSection.push([...byItem].map(([item, list]) => ({ item, questions: list })))
     }
     const shares = objectiveShares(cardCounts, wanted[d])
@@ -44,11 +57,13 @@ export function composeExam({ pkg, questions, used = new Set(), size = 0, rand =
   })
   const picked = pickExam({ slots, used, rand })
   const got = wanted.map(() => 0)
-  for (const q of picked.questions) {
-    const d = areaOf.get(q?.obj)
+  const chosen = picked.questions.map((q) => {
+    const c = slotOfCopy.get(q)
+    const d = areaOf.get(c ? c.objective : q?.obj)
     if (d !== undefined) got[d] += 1
-  }
-  const shuffled = [...picked.questions]
+    return c ? c.orig : q
+  })
+  const shuffled = [...chosen]
   const next = typeof rand === 'function' ? rand : () => 0
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
     const j = Math.floor(next() * (i + 1))
