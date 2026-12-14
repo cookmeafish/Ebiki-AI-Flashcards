@@ -28,6 +28,12 @@ reviewer (both tiers AND the fact pass), and the next starts only when MUST fail
   in 1.3, the corrective control in 1.1, ransomware recovery in 2.4) and ask only decisions not in it (T2).
 - **Every question carries a t2 note** in `<your src>/bank/t2/3-4.json` (`{ "<qid>": "closest: <row or none close>;
   differs: <one sentence>" }`), never a field on the question (the build refuses it). No real difference = no question.
+- **Lessons from batch 1** (its fresh review failed 14 of 71 on MUST, docs/reviews/bank-3-4-batch1-review.md):
+  - Wrong options come from the SAME decision space as the key (another site type, another COOP part, another
+    control at the same provider), never a topic the ask or stem already rules out ("rather than IT restoration"
+    with three IT restoration decoys; "removing accounts" with a load balancer as a decoy).
+  - No option stands out by its opening: if three options share their first words, the fourth does too, or none do.
+    The build's C29 (warn) flags it; clear it as you clear C26/C27, before any reviewer sees the question.
 
 ## CONTESTED in 3.4: these overlap, and every stem must carry the detail that settles which
 - Hot vs warm vs cold site: the deciding detail is how fast it must run again and what is already there (equipment,
