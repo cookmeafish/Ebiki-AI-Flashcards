@@ -149,31 +149,59 @@ export function isAnswered(run, i) {
   return count === pickCount(q || {})
 }
 
-// { total, answered, unanswered, flagged }; flagged counts the keys in `flags`.
+// { total, answered, unanswered, flagged }; flagged counts the keys in `flags`
+// whose value is `true` and whose key is an integer within `items`.
 export function runSummary(run) {
   const total = run.items.length
   let answered = 0
   for (let i = 0; i < total; i++) if (isAnswered(run, i)) answered++
-  return { total, answered, unanswered: total - answered, flagged: Object.keys(run.flags || {}).length }
+  const flags = run.flags || {}
+  let flagged = 0
+  for (const k of Object.keys(flags)) if (flags[k] === true && hasIndex(run, Number(k))) flagged++
+  return { total, answered, unanswered: total - answered, flagged }
 }
 
 // A stored raw value -> { ok: true, run } or { ok: false, reason }.
 // - not an object, `v` not an integer, or `items` not an array -> 'damaged'
 // - `v` > RUN_VERSION -> 'newer'
-// - v === 2 -> the same object
-// - v === 1 -> a new object without `modeId`, v: 2, current: 0,
-//   startedAt: raw.at
-// - any other v -> 'damaged'
+// - any other v (not 1 or 2) -> 'damaged'
+// For v 1 or 2:
+// - startedAt: raw.startedAt when a finite number, else raw.at; if neither is
+//   finite -> 'damaged'
+// - answers, struck, flags: kept when a plain object (non-null, not an array),
+//   else {}
+// - current: v1 always 0; v2 clamped 0..items.length-1 when an integer, else 0
+// - v2 with nothing to change -> the SAME object; otherwise a NEW object:
+//   raw without modeId, plus v: 2 and the fields above. raw is never mutated.
+function isPlainObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+}
+
 export function upgradeRun(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, reason: 'damaged' }
   if (!Number.isInteger(raw.v) || !Array.isArray(raw.items)) return { ok: false, reason: 'damaged' }
   if (raw.v > RUN_VERSION) return { ok: false, reason: 'newer' }
-  if (raw.v === RUN_VERSION) return { ok: true, run: raw }
-  if (raw.v === 1) {
-    const { modeId, ...rest } = raw
-    return { ok: true, run: { ...rest, v: RUN_VERSION, current: 0, startedAt: raw.at } }
+  if (raw.v !== 1 && raw.v !== RUN_VERSION) return { ok: false, reason: 'damaged' }
+  const startedAt = Number.isFinite(raw.startedAt) ? raw.startedAt : raw.at
+  if (!Number.isFinite(startedAt)) return { ok: false, reason: 'damaged' }
+  const answers = isPlainObject(raw.answers) ? raw.answers : {}
+  const struck = isPlainObject(raw.struck) ? raw.struck : {}
+  const flags = isPlainObject(raw.flags) ? raw.flags : {}
+  let current = 0
+  let currentInRange = true
+  if (raw.v === RUN_VERSION) {
+    if (Number.isInteger(raw.current)) {
+      current = Math.max(0, Math.min(raw.items.length - 1, raw.current))
+      currentInRange = raw.current >= 0 && raw.current < raw.items.length
+    } else {
+      currentInRange = false
+    }
+    if (answers === raw.answers && struck === raw.struck && flags === raw.flags && currentInRange && startedAt === raw.startedAt) {
+      return { ok: true, run: raw } // nothing had to change
+    }
   }
-  return { ok: false, reason: 'damaged' } // any other v
+  const { modeId, ...rest } = raw
+  return { ok: true, run: { ...rest, v: RUN_VERSION, answers, struck, flags, current, startedAt } }
 }
 
 // Whole days since the run started, never negative; 0 when `now` is not finite.

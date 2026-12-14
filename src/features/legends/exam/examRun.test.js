@@ -124,3 +124,32 @@ describe('runAgeDays and isStale (D7.9 G-R3: offered as Discard or finish, never
     expect(runAgeDays(r, 0)).toBe(0) // a clock behind the start is never a negative age
   })
 })
+
+describe('restoring a partial or damaged record (review of 1f0849f64c)', () => {
+  const bare = () => ({ v: 2, items: items() })
+  const dated = () => ({ ...bare(), at: 5 })
+  it('upgradeRun fills missing answers, struck, flags and current, so the reducer and summary never throw', () => {
+    const u = upgradeRun(dated())
+    expect(u.ok).toBe(true)
+    expect(u.run).toMatchObject({ answers: {}, struck: {}, flags: {}, current: 0, startedAt: 5 })
+    expect(() => runReducer(u.run, { type: 'strike', index: 0, option: 1 }, 9)).not.toThrow()
+    expect(runSummary(u.run)).toEqual({ total: 3, answered: 0, unanswered: 3, flagged: 0 })
+    expect(runReducer(u.run, { type: 'next' }, 9).current).toBe(1)
+    expect(upgradeRun({ ...dated(), current: 7 }).run.current).toBe(2)
+    expect(upgradeRun({ ...dated(), answers: [1], flags: 'x', current: 'a' }).run).toMatchObject({ answers: {}, flags: {}, current: 0 })
+    expect(upgradeRun({ v: 1, items: items(), at: 5 }).run).toMatchObject({ answers: {}, struck: {}, flags: {}, current: 0, startedAt: 5 })
+  })
+  it('a whole record passes through as the same object', () => {
+    const r = start()
+    expect(upgradeRun(r).run).toBe(r)
+  })
+  it('a run with no finite startedAt takes `at`; with neither it is damaged', () => {
+    expect(upgradeRun({ ...bare(), at: 4000 }).run.startedAt).toBe(4000)
+    expect(upgradeRun({ ...bare(), startedAt: 'x', at: 4000 }).run.startedAt).toBe(4000)
+    expect(upgradeRun(bare())).toEqual({ ok: false, reason: 'damaged' })
+  })
+  it('flagged counts only true flags on real questions', () => {
+    const r = { ...start(), flags: { 0: false, 1: true, 99: true, x: true } }
+    expect(runSummary(r).flagged).toBe(1)
+  })
+})
