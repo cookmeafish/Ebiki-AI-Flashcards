@@ -274,7 +274,7 @@
    "wrong": [
     "Recovery Annex",
     "Reserve Agent",
-    "Recovery Archive"
+    "Recovery Accord"
    ],
    "sig": "1tss456"
   },
@@ -284,9 +284,9 @@
    "answer": "Registration Authority",
    "context": "in certificate issuing",
    "wrong": [
-    "Registration Archive",
-    "Request Archive",
-    "Renewal Archive"
+    "Registration Accord",
+    "Request Accord",
+    "Renewal Accord"
    ],
    "sig": "1tss456"
   },
@@ -800,8 +800,8 @@
    "answer": "Virtual Machine",
    "context": "",
    "wrong": [
-    "Virtual Module",
-    "Vector Machine",
+    "Virtual Mantle",
+    "Vaulted Machine",
     "Virtual Matrix"
    ],
    "sig": "g7sxbt"
@@ -2662,7 +2662,7 @@
    "wrong": [
     "Signed Shell",
     "Signed Stash",
-    "Signed Sheath"
+    "Signed Switch"
    ],
    "sig": "1dgamzm"
   },
@@ -3753,8 +3753,8 @@
    "context": "",
    "wrong": [
     "Over the Array",
-    "Onto the Array",
-    "Onto the Aisle"
+    "Off the Array",
+    "Off the Antenna"
    ],
    "sig": "1nc2d54"
   },
