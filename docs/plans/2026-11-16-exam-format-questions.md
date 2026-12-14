@@ -1189,7 +1189,13 @@ nothing. P41's "the first question is answerable before all 90 are ready" is dec
 #### D7.2 Composition (`composeExam`)
 - Size 90: 5 task items + 85 choice questions; with tasks off, 90 choice questions. Domain counts by the largest
   remainder method on the package's `weight` values, which are the weights published in the public exam objectives
-  (12, 22, 18, 28, 20): 11, 20, 16, 25, 18. A task item counts toward its domain. Inside a domain, objectives get
+  (12, 22, 18, 28, 20): 11, 20, 16, 25, 18. A task item counts toward its domain.
+  Weights checked 2026-12-14 by an independent pass against CompTIA's own page comparing SY0-601 and SY0-701
+  (comptia.org, blog "CompTIA Security+ 601 vs 701"), one independent non-sponsored breakdown, and the course's
+  outline; all three agree. CompTIA's current Security+ page now recommends the next version and gives SY0-701's
+  English retirement as 2027-06-11: a new exam version means new weights in a new course package. Counts live in
+  `exam/examCounts.js` (`largestRemainder`, tie-break: larger remainder, then larger weight, then earlier index;
+  `objectiveShares`: at least 1 per objective with cards when the count allows, never above its card count). Inside a domain, objectives get
   shares by their card counts, every objective at least 1 when the count allows. The result shows the real counts.
 - Kind targets over the choice questions: about 15% definition, 10% artifact, 8% select-N, the rest scenarios;
   negative stems at most 4. One question per card. Task items come first, then the rest in random order.
