@@ -65,7 +65,7 @@ import DeckSwitch, { openHeaderDeckPicker } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
-import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel } from './utils/choicePool'
+import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel, SMALL_DECK } from './utils/choicePool'
 import { buildDistractorCheckPrompt, parseDistractorCheck, swapFlagged } from './utils/distractorCheck'
 import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
 import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choicePromptFor } from './utils/prefixHint'
@@ -9299,7 +9299,12 @@ Return ONLY a JSON array (no markdown):
     const ai = questionHasChoices(q) ? { choices: q.choices, answerIdx: q.answerIdx } : null
     const shownPrefix = longer && isLanguage ? hintTokens(longerPrefix(answer)) : null
     const hinted = isLanguage && !!prefixHint(answer) && !q.noHint && !opensOnChoices
-    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix }
+    // THE SMALL-DECK RULE (utils/choicePool.js SMALL_DECK): cards IN THE DECK, from the learner context's exact count of
+    // this deck; unknown (no snapshot, another deck) = a big deck, today's behavior.
+    const snapNow = learnerSnapsRef.current.get(String(activeModeIdRef.current ?? '')) || null
+    const deckNowName = studyDeckLiveRef.current || ankiDeck || ''
+    const deckSize = snapNow?.deck?.ok && (!deckNowName || snapNow.deck.name === deckNowName || String(deckNowName).startsWith(`${snapNow.deck.name}::`)) && Number(snapNow.deck.total) > 0 ? Number(snapNow.deck.total) : Infinity
+    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix, deckSize }
     let plan = planChoices(base)
     let noHint = !!q.noHint
     const misses = (p) => !p || p.loose
@@ -9313,6 +9318,8 @@ Return ONLY a JSON array (no markdown):
         plan = planChoices({ ...base, hintSeen: false })
       }
     }
+    // A small deck with no fair set: typed only, hint kept (never the model's invented terms, never a dropped hint).
+    if (!plan && deckSize < SMALL_DECK) return { ...q, choices: null, answerIdx: null, choiceSpare: undefined }
     const marked = noHint && !q.noHint ? { ...q, noHint: true } : q
     if (!plan) return marked
     // Fewer than 2 fair wrong options: none at all (the background options call may bring fair ones), never a coin toss.

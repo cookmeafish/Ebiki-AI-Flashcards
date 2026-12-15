@@ -12,10 +12,13 @@
 //      prefix are preferred when 3 of them do.
 // General modes: deck terms of the same shape when 3 exist, else the model's options (they are often the better kind:
 // "21, 23, 80" for an SSH port), and never a prefix.
+// The small-deck rule: under SMALL_DECK cards in the deck, invented term-shaped model options are never shown.
 // The pool entries come from cards (front/back as plain text); `swap` reads a card whose learned word is on the BACK.
 import { prefixHint, hintTokens, fold } from './prefixHint'
 
 export const MIN_DISTRACTORS = 3
+// Under this many cards IN THE DECK, invented term-shaped model options are never shown (the small-deck rule).
+export const SMALL_DECK = 20
 const str = (v) => String(v ?? '').replace(/\s+/g, ' ').trim()
 // Lines of a card side; the learner context joins a card's lines with " · " (kit/learnerContextGather.js).
 const lines = (s) => String(s ?? '').split(/\r?\n| · /).map((l) => l.trim()).filter(Boolean)
@@ -332,13 +335,16 @@ export function rankMeanings(meaning, entries = [], { pos = '', head = '' } = {}
 // → { kind: 'word'|'meaning'|'ai', choices, answerIdx (0 = the answer first; callers shuffle), word? } or null.
 //   hintSeen    the learner saw the typed question first (default): options must share the shown prefix, no meaning form
 //   shownPrefix the folded tokens of a LONGER prefix the learner saw (a retry hint, a bought Hint), else the hint's own
-export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null } = {}) {
+export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null, deckSize = Infinity } = {}) {
+  const small = Number.isFinite(deckSize) && deckSize < SMALL_DECK
   // Shown as the card writes it ("TPM", not the lowercased accepted answer "tpm"); the others follow its case.
   const a0 = str(answer)
   if (!a0) return null
   const a = head && key(head) === key(a0) ? str(head) : a0
   const acc = [a0, ...(accepted || [])].map(str).filter(Boolean)
-  const aiOk = ai && Array.isArray(ai.choices) && Number.isInteger(ai.answerIdx) && ai.choices[ai.answerIdx] != null
+  const aiOk0 = ai && Array.isArray(ai.choices) && Number.isInteger(ai.answerIdx) && ai.choices[ai.answerIdx] != null
+  const aiOk = aiOk0 && !(small && isLanguage)
+  const smallOut = (c) => small && termShaped(c) && !/^[\p{N}\s.,:/%+-]+$/u.test(str(c))
   const own = (entries || []).filter((e) => e && key(e.word) !== key(head || a))
   // A model option that is a pool card whose meaning overlaps the answer's, or a form of an accepted answer, is out.
   const poolMeaning = new Map(own.map((e) => [compactKey(e.word), e.meaning]))
@@ -356,7 +362,7 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
     // model's set leads (its family first).
     if (aiOk) {
       const right = str(ai.choices[ai.answerIdx])
-      const fair = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && fairAi(c, right, { loose: true }))
+      const fair = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && !smallOut(c) && fairAi(c, right, { loose: true }))
       const fam = fair.filter((c) => sameFamily(c, right))
       if (fam.length && fair.length >= 2) return done('ai', right, [...fam, ...fair.filter((c) => !fam.includes(c))])
     }
@@ -366,7 +372,8 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
     }
     if (!aiOk) return null
     const right = str(ai.choices[ai.answerIdx])
-    const fair = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && fairAi(c, right, { loose: true }))
+    const fair = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && !smallOut(c) && fairAi(c, right, { loose: true }))
+    if (small) return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : null
     // Fewer than 2 fair: the model's set as it is, marked `raw` (Study's buildChoices and the option check judge it;
     // fights keep only the fair ones: fairModelOptions).
     return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : rawSet(ai)
@@ -390,7 +397,7 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
     const ms = rankMeanings(m, own, { pos, head: w })
     return ms.length >= need ? done('meaning', m, ms, { word: w }) : null
   }
-  if (!aiOk) return meaningForm()
+  if (!aiOk) return meaningForm() || (small && picks.length ? done('word', a, picks, { short: true }) : null)
   const right = str(ai.choices[ai.answerIdx])
   const obey = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && sharesPrefix(c, prefix) && fairAi(c, right))
   // The deck's own fitting words first, the model's fitting options to fill up.
