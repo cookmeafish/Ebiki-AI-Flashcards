@@ -28,6 +28,7 @@ export const AI_JOBS = [
   j('study.review', 'qcheck', 'study'),
   j('study.choices', 'study', 'study'),
   j('study.grade', 'study', 'study'),
+  j('study.appeal', 'qcheck', 'study'),
   j('study.hint', 'study', 'study'),
   j('study.fix', 'study', 'study'),
   j('study.lookup', 'study', 'study'),

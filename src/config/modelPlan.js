@@ -12,7 +12,7 @@ import { parseModelId, compareModels, pickUpgrade, freshenPlanId } from './model
 export const TASKS = [
   { id: 'talk', role: 'chat', typical: [3000, 250], jobs: ['chat.reply', 'help.reply', 'modes.studio', 'practice.ebiCall', 'practice.roleplay', 'legends.talk', 'study.feedbackChat'] },
   { id: 'explain', role: 'study', typical: [1500, 300], jobs: ['study.learnIt', 'practice.learnIt', 'study.hooks', 'study.lookup', 'fight.explain', 'study.insights'] },
-  { id: 'grade', role: 'study', typical: [1200, 150], jobs: ['study.grade', 'fight.grade', 'fight.recheck', 'practice.grade', 'legends.talkScore', 'practice.roleplayScore'] },
+  { id: 'grade', role: 'study', typical: [1200, 150], jobs: ['study.grade', 'study.appeal', 'fight.grade', 'fight.recheck', 'practice.grade', 'legends.talkScore', 'practice.roleplayScore'] },
   { id: 'questions', role: 'study', typical: [2000, 400], jobs: ['study.questions', 'study.choices', 'study.hint', 'study.fix', 'study.pbq', 'study.conjugation', 'raid.questions', 'legends.quiz', 'legends.placement', 'legends.scene', 'practice.mistakeGym', 'practice.listenSpeak', 'practice.scenes'] },
   { id: 'review', role: 'qcheck', typical: [1500, 200], jobs: ['study.review', 'raid.check', 'legends.check', 'study.pbqCheck'] },
   { id: 'factcheck', role: 'qcheck', typical: [1500, 120], jobs: ['factcheck.reply'] },

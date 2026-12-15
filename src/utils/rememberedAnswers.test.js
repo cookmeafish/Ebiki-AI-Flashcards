@@ -1,0 +1,75 @@
+import { describe, it, expect } from 'vitest'
+import { shapeRemembered, answerKey, cardKeyFor, remember, rememberedFor, matchesRemembered, forgetRemembered, mergeRemembered, REMEMBER_PER_CARD, REMEMBER_CARDS } from './rememberedAnswers'
+
+// Invented examples only.
+describe('remembered accepted answers', () => {
+  it('shapes anything into the empty store', () => {
+    for (const raw of [null, undefined, 'x', 3, [], { cards: 'no' }]) expect(shapeRemembered(raw)).toEqual({ v: 1, cards: {} })
+    const s = shapeRemembered({ v: 1, cards: { n1: [{ a: 'gato', at: 5, by: 'appeal' }, { a: '', at: 1 }, 'bad', { a: 7 }] } })
+    expect(s.cards.n1).toEqual([{ a: 'gato', at: 5, by: 'appeal' }])
+  })
+  it('drops a card whose list ends up empty, and unknown `by` becomes grader', () => {
+    const s = shapeRemembered({ cards: { n1: [{ a: '  ' }], n2: [{ a: 'casa', at: 2, by: 'robot' }] } })
+    expect(s.cards.n1).toBeUndefined()
+    expect(s.cards.n2).toEqual([{ a: 'casa', at: 2, by: 'grader' }])
+  })
+  it('answerKey folds case, NFC, spacing and edge punctuation but keeps accents', () => {
+    expect(answerKey('  Día   Feliz! ')).toBe('día feliz')
+    expect(answerKey('día')).toBe('día')
+    expect(answerKey('dia')).not.toBe(answerKey('día'))
+    expect(answerKey('«hola»')).toBe('hola')
+    expect(answerKey('¿qué?')).toBe('qué')
+  })
+  it('cardKeyFor prefers the card id, then the note id, else the folded front', () => {
+    expect(cardKeyFor({ cardId: 9, noteId: 123, front: 'X' })).toBe('c:9')
+    expect(cardKeyFor({ noteId: 123, front: 'X' })).toBe('n:123')
+    expect(cardKeyFor({ front: '  Perro ' })).toBe('w:perro')
+    expect(cardKeyFor({})).toBe('')
+  })
+  it('remember adds once per folded answer, newest kept, without touching the input', () => {
+    const s0 = shapeRemembered(null)
+    const s1 = remember(s0, 'n:1', 'Rápido', 'grader', 10)
+    expect(s0.cards).toEqual({})
+    const s2 = remember(s1, 'n:1', 'rápido ', 'appeal', 20)
+    expect(rememberedFor(s2, 'n:1')).toEqual(['rápido '])
+    expect(s2.cards['n:1'][0]).toEqual({ a: 'rápido ', at: 20, by: 'appeal' })
+    expect(remember(s2, '', 'x', 'grader', 1)).toBe(s2)
+    expect(remember(s2, 'n:1', '   ', 'grader', 1)).toBe(s2)
+  })
+  it('caps answers per card and cards overall, dropping the oldest', () => {
+    let s = shapeRemembered(null)
+    for (let i = 0; i < REMEMBER_PER_CARD + 3; i++) s = remember(s, 'n:1', `w${i}`, 'grader', i)
+    expect(rememberedFor(s, 'n:1').length).toBe(REMEMBER_PER_CARD)
+    expect(rememberedFor(s, 'n:1')).not.toContain('w0')
+    let t = shapeRemembered(null)
+    for (let i = 0; i < REMEMBER_CARDS + 5; i++) t = remember(t, `n:${i}`, 'a', 'grader', i)
+    expect(Object.keys(t.cards).length).toBe(REMEMBER_CARDS)
+    expect(t.cards['n:0']).toBeUndefined()
+    expect(t.cards[`n:${REMEMBER_CARDS + 4}`]).toBeDefined()
+  })
+  it('matchesRemembered compares folded answers for that card only', () => {
+    const s = remember(shapeRemembered(null), 'n:1', 'Veloz', 'grader', 1)
+    expect(matchesRemembered(s, 'n:1', ' veloz!')).toBe(true)
+    expect(matchesRemembered(s, 'n:2', 'veloz')).toBe(false)
+    expect(matchesRemembered(s, 'n:1', 'velo')).toBe(false)
+    expect(matchesRemembered(null, 'n:1', 'veloz')).toBe(false)
+  })
+  it('forget removes one answer and an emptied card', () => {
+    let s = remember(shapeRemembered(null), 'n:1', 'a1', 'grader', 1)
+    s = remember(s, 'n:1', 'a2', 'grader', 2)
+    s = forgetRemembered(s, 'n:1', 'A1')
+    expect(rememberedFor(s, 'n:1')).toEqual(['a2'])
+    s = forgetRemembered(s, 'n:1', 'a2')
+    expect(s.cards['n:1']).toBeUndefined()
+  })
+  it('merge unions both sides per card, newest `at` wins a duplicate, caps hold', () => {
+    const a = remember(remember(shapeRemembered(null), 'n:1', 'x', 'grader', 1), 'n:2', 'y', 'grader', 3)
+    const b = remember(remember(shapeRemembered(null), 'n:1', 'X', 'appeal', 5), 'n:3', 'z', 'grader', 2)
+    const m = mergeRemembered(a, b)
+    expect(m.cards['n:1']).toEqual([{ a: 'X', at: 5, by: 'appeal' }])
+    expect(rememberedFor(m, 'n:2')).toEqual(['y'])
+    expect(rememberedFor(m, 'n:3')).toEqual(['z'])
+    expect(mergeRemembered(null, 'junk')).toEqual({ v: 1, cards: {} })
+    expect(mergeRemembered(a, b)).toEqual(mergeRemembered(b, a))
+  })
+})

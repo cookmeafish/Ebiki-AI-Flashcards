@@ -25,7 +25,8 @@ import { resolveJob, pinnedTierFor, speechJobModel, chatModelsOnly } from './con
 import { MODELS as SPEECH_MODELS } from './speech/engines'
 import { LANGS, langFromName, isDistinctSpoken, langDisplayName } from './config/languages'
 import { splitTapTokens, tapClean, tapLongEnough, tapAllowed, splitCueParts } from './utils/tapTokens'
-import { makeT, APP_LANGUAGES, LANGUAGES, langMeta } from './i18n'
+import { makeT, APP_LANGUAGES, LANGUAGES, langMeta, I18N_LANGS, loadLocale } from './i18n'
+import { fieldQuestion } from './utils/fieldQuestion'
 import { useLocale } from './i18n/useLocale'
 import { ADAPTIVE_STRUGGLE_LAPSES } from './config/study'
 import { questionDepthOf, depthPlan as depthPlanFor, rateStudyCard, oneQMissNeedsRequeue, DEFAULT_QUESTION_DEPTH, questionLadderOn, answeredByChoice } from './utils/studyDepth'
@@ -66,6 +67,7 @@ import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
 import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel, SMALL_DECK } from './utils/choicePool'
+import { shapeRemembered, cardKeyFor, remember, rememberedFor, mergeRemembered } from './utils/rememberedAnswers'
 import { buildDistractorCheckPrompt, parseDistractorCheck, swapFlagged } from './utils/distractorCheck'
 import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
 import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choicePromptFor } from './utils/prefixHint'
@@ -5334,6 +5336,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         return out
       }
       if (kind === 'grammar' && Array.isArray(a) && Array.isArray(b)) return mergeGrammarLogs(a, b, grammarSlipKey) // accents kept apart, like addGrammarSlips
+      if (kind === 'accepted') return mergeRemembered(a, b)
       if (kind === 'profile') return ((b?.savedAt || 0) > (a?.savedAt || 0)) ? b : undefined // the newer one
       if (kind === 'ledger' && a && b && typeof a === 'object' && typeof b === 'object') {
         return mergeLedgers(a, b) || undefined
@@ -5346,7 +5349,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     const has = (r) => r.value !== null && r.value !== undefined
     // Returns false when a store could not be read or written (the deck move stops then; renames ignore it).
     let allOk = true
-    for (const kind of ['hooks', 'grammar', 'profile', 'ledger']) {
+    for (const kind of ['hooks', 'grammar', 'profile', 'ledger', 'accepted']) {
       try {
         const from = await readBlobChecked(kind, oldName, { siblings })
         if (!from.ok) { allOk = false; continue }
@@ -8651,9 +8654,33 @@ Return ONLY a JSON array (no markdown):
             <div style={{ color: 'var(--c-ink)', marginBottom: 5 }}><span style={{ fontWeight: 600 }}>{t('study_yourAnswer')}</span> {cs.answers[qi] === '(skipped)' ? t('study_answerSkipped') : cs.answers[qi]}</div>
             <div style={{ color: r.correct ? 'var(--c-success)' : 'var(--c-warning)', fontSize: 12.5 }}>{renderTappableText(r.feedback, r.feedback, src)}</div>
             {renderFeedbackNotes(r, src)}
+            {renderAppeal(cs, ci, qi)}
             {renderWordLookupPopup(src)}
           </div>
         )}
+      </div>
+    )
+  }
+  // The appeal control under a missed TYPED answer of a graded card (appealStudyAnswer), and what it decided.
+  const renderAppeal = (cs, ci, qi) => {
+    const r = cs.results?.[qi] || {}
+    const key = `${studySessionRef.current}:${ci}:${cs.cardId}:${qi}` // the card's index too: a relearn copy is its own
+    const st = studyAppeals[key]
+    const answer = String(cs.answers?.[qi] ?? '').trim()
+    if (st === 'won') {
+      const receipt = studyAppeals[`${key}:receipt`]
+      return <div style={{ marginTop: 6, fontSize: 12, color: 'var(--c-success)' }}>{t('study_appealWon')}{receipt ? ` ${receipt}` : ''}</div>
+    }
+    if (st === 'lost') return <div style={{ marginTop: 6, fontSize: 12, color: 'var(--c-ink-dim)' }}>{t('study_appealLost')}{r.appeal ? ` ${r.appeal}` : ''}</div>
+    if (r.correct || !answer || answer === '(skipped)' || answeredByChoice(cs, qi) || cs.pbq || cs.isConjugation || cs.evaluating || !apiKey) return null
+    const busy = st === 'busy'
+    return (
+      <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" disabled={busy} onClick={(e) => { e.stopPropagation(); appealStudyAnswer(ci, qi) }}
+          style={{ ...S.ghostBtn, fontSize: 11.5, color: 'var(--c-brand)', borderColor: 'rgba(223,37,64,.3)', ...(busy ? { opacity: 0.5, cursor: 'default' } : {}) }}>
+          {busy ? t('study_appealChecking') : t('study_appeal')}
+        </button>
+        {st === 'error' && <span style={{ fontSize: 11.5, color: 'var(--c-warning)' }}>{t('study_appealError')}</span>}
       </div>
     )
   }
@@ -9204,6 +9231,22 @@ Return ONLY a JSON array (no markdown):
     const reviewed = (qs) => (ladderTiers ? reviewAndRepair(card, rules, studyLang, knowledgeContext, wantChoices, qs) : qs)
     const early = typeof onFirst === 'function' && (perCard > 1 || !!ladderTiers)
     const handOver = (qs) => { try { onFirst(ladderTiers ? ladderFinish(qs, ladderTiers, card, isLanguage, !!wantChoices) : qs) } catch { /* the caller's problem, never the generation's */ } }
+    // TIER 0 FROM THE CARD'S OWN FIELDS (utils/fieldQuestion.js; owner 2026-12-15): a never-studied card's one question
+    // is built from its meaning (and its own example) with NO AI call, worded in "Ebi speaks" when that is one of the
+    // app's languages. Only the card's first template (a reversed card's sides are not known here); anything else, or
+    // a card without a usable meaning, is generated as before.
+    if (ladderTiers && ladderTiers.length === 1 && ladderTiers[0] === 0 && !(Number(card?.ord) > 0)) {
+      // langFromName answers OCR codes ('spa'); the app's languages are matched by their English name.
+      const lbl = langFromName(quizLang)?.label
+      const code = lbl ? LANGUAGES.find((l) => l.name === lbl || l.pickerName === lbl)?.code : null
+      if (code && I18N_LANGS.includes(code) && await loadLocale(code)) {
+        const fq = fieldQuestion({ front: getCardFront(card), back: getCardBack(card), isLanguage, learnLang, label: meaningLabel(activeMode.backTemplate), t: makeT(code) })
+        if (fq) {
+          await waitForChoicePool()
+          return ladderFinish([fq], ladderTiers, card, isLanguage, !!wantChoices)
+        }
+      }
+    }
     const out = await withQuestionReuse(card, {
       // A language mode learning the APP language would share a general mode's signature (same languages, no word
       // hints): concept questions without letter cues were asked there. Only that case gets its own kind, so no
@@ -10351,7 +10394,14 @@ Output ONLY raw JSON. No markdown, no backticks.`
     // In non-language modes the student answers in their own words (explaining topics),
     // so we never run the letter-count hint/retry loop — just advance and let the AI grade
     // on understanding. The hint loop only applies to language vocabulary recall.
-    const isCorrect = !isLanguageMode || (!isExplanation && acceptedAnswers.length > 0 && acceptedAnswers.some(matchesAccepted))
+    // A word the grader or an appeal accepted for THIS card before (utils/rememberedAnswers.js) matches at once,
+    // spelled as it was accepted (accents kept). Word questions only, never a conjugation drill (one exact form).
+    // RECALL only: a fill_blank sentence may force a form (gender, number) the remembered word does not have; there the
+    // grader judges it against the sentence (it sees the remembered words as "check the form").
+    const rememberedOk = isLanguageMode && !isExplanation && !cs.isConjugation && acceptedAnswers.length > 0
+      && String(questionObj?.type || 'recall') === 'recall'
+      && rememberedFor(acceptedStoreRef.current, rememberKeyOf(cs)).some(matchesExact)
+    const isCorrect = !isLanguageMode || (!isExplanation && acceptedAnswers.length > 0 && (acceptedAnswers.some(matchesAccepted) || rememberedOk))
 
     // If the answer is right but spelled without the correct accents, briefly surface the
     // properly-accented spelling on the side so the user can practice it on later questions.
@@ -12061,6 +12111,57 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       return capped
     })
   }
+  // ── Remembered accepted answers (utils/rememberedAnswers.js; question design step 7) ──────────
+  // A typed answer the grader or the appeal accepted though no accepted answer listed it is kept per CARD (blob
+  // 'accepted', the grammar log's store rules: never written before a successful read, pending ones merged in), so
+  // the same answer later matches at once with no AI call. Live mirror in a ref: the answer check is a plain function.
+  const acceptedReadyRef = useRef(false)
+  const acceptedPendingRef = useRef(false)
+  const acceptedModeIdRef = useRef(null)
+  const acceptedStoreRef = useRef(shapeRemembered(null))
+  useEffect(() => {
+    if (!configLoaded) return
+    let cancelled = false
+    acceptedStoreRef.current = shapeRemembered(null)
+    acceptedReadyRef.current = false
+    acceptedPendingRef.current = false
+    acceptedModeIdRef.current = activeModeId
+    const modeName = storeOwnerName(activeModeId) || activeMode.name
+    let retry = null
+    const load = () => readBlobChecked('accepted', modeName, { siblings: modesRef.current.map((m) => m.name) }).then(({ ok, value }) => {
+      if (cancelled) return
+      if (!ok) { retry = setTimeout(load, 30000); return }
+      acceptedReadyRef.current = true
+      acceptedStoreRef.current = mergeRemembered(value, acceptedStoreRef.current)
+      if (acceptedPendingRef.current) { acceptedPendingRef.current = false; writeBlob('accepted', storeOwnerName(acceptedModeIdRef.current) || modeName, acceptedStoreRef.current).catch(() => {}) }
+    }).catch(() => { if (!cancelled) retry = setTimeout(load, 30000) })
+    load()
+    return () => { cancelled = true; clearTimeout(retry) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModeId, configLoaded, storesTick])
+  const rememberKeyOf = (cs) => cardKeyFor({ cardId: cs?.cardId, front: cs?.front })
+  // Question qi's TYPED answer, when it is worth remembering: a typed word question (recall/fill_blank) of a
+  // non-conjugation card, short, not given up, not already an accepted answer.
+  const rememberVariant = (cs, qi, by, modeId) => {
+    const q = cs?.questions?.[qi]
+    const answer = String(cs?.answers?.[qi] ?? '').trim()
+    if (!q || typeof q !== 'object' || cs.isConjugation || cs.pbq || answeredByChoice(cs, qi)) return
+    if (!/^(recall|fill_blank)$/.test(String(q.type || 'recall')) || !answer || answer === '(skipped)' || answer.length > 60) return
+    const fold = (s) => String(s ?? '').normalize('NFC').toLowerCase().trim()
+    if ((q.acceptedAnswers || []).some((a) => fold(a) === fold(answer))) return
+    rememberAccepted(cs, answer, by, modeId)
+  }
+  // Only in the mode the card was studied in (a grade landing after a switch remembers nothing).
+  const rememberAccepted = (cs, answer, by, modeId) => {
+    if (modeId != null && String(modeId) !== String(acceptedModeIdRef.current)) return
+    const key = rememberKeyOf(cs)
+    const next = remember(acceptedStoreRef.current, key, answer, by)
+    if (next === acceptedStoreRef.current) return
+    acceptedStoreRef.current = next
+    const owner = storeOwnerName(acceptedModeIdRef.current)
+    if (acceptedReadyRef.current && owner) writeBlob('accepted', owner, next).catch(() => {})
+    else acceptedPendingRef.current = true
+  }
   // Compact digest for prompts: most-frequent first, recency breaks ties.
   const grammarSlipBlock = (limit = 15) => {
     if (activeMode.type !== 'language' || !modeGrammarLog.length) return ''
@@ -12368,10 +12469,19 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const questionsAndAnswers = cs.questions.map((q, i) => {
         const isObj = typeof q === 'object' && q !== null
         const type = isObj ? (q.type || 'recall') : 'recall'
-        const accepted = isObj && Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : []
+        const listed = isObj && Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : []
+        // Words accepted for THIS card before (grader rule (a) or an appeal): accepted again, no new judgement.
+        // Recall: accepted outright. Fill-in-the-blank: named, but judged against THIS sentence's form (a word accepted
+        // for one sentence may not agree with another's).
+        const accepted = listed
+        const before = isLanguage && listed.length && !cs.isConjugation && /^(recall|fill_blank)$/.test(type)
+          ? rememberedFor(acceptedStoreRef.current, rememberKeyOf(cs)).filter((r) => !listed.some((a) => String(a).normalize('NFC').toLowerCase() === r.normalize('NFC').toLowerCase())) : []
+        const beforeLine = !before.length ? '' : type === 'recall'
+          ? `\nAlso accepted for this card before (CORRECT, like the accepted answers): ${before.join(', ')}`
+          : `\nWords accepted for this card in OTHER sentences (CORRECT here only if the form fits this sentence): ${before.join(', ')}`
         const acceptedLine = (type !== 'explanation' && accepted.length > 0)
           ? (isLanguage
-              ? `\nAccepted answers (CORRECT if the student's answer contains one of these, a leading article or extra words are fine; synonyms are WRONG): ${accepted.join(', ')}`
+              ? `\nAccepted answers (CORRECT if the student's answer contains one of these, a leading article or extra words are fine; another word follows the DIFFERENT word rule below): ${accepted.join(', ')}${beforeLine}`
               : `\nReference answer(s) (a guide, not exact-match, accept any answer that shows correct understanding): ${accepted.join(', ')}`)
           : ''
         const tierTag = isObj && Number.isFinite(q.tier) ? ` TIER ${q.tier}` : '' // the question ladder: open tiers grade on use
@@ -12382,7 +12492,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       }).join('\n\n')
 
       const gradingRules = isLanguage
-        ? `Grading rules by question type:\n- recall / fill_blank: mark CORRECT if the student's answer CONTAINS one of the "Accepted answers", ignore a leading article (e.g. "una", "el") and extra function words, so "una huelga" is CORRECT for "huelga". Normalize for case, accents, and minor typos. Synonyms, related words, or different words with the same meaning are INCORRECT: mark them wrong and note the specific word this card tests. If no "Accepted answers" line is given, fall back to the ${learnLang} side of the card.\n- INFLECTION TOLERANCE (fill_blank): a different grammatical FORM of the SAME target word (verb tense/mood/person, or noun/adjective gender/number) is the SAME word, NOT a synonym. If the sentence does NOT contain a clear marker forcing one specific form, a time adverb (ayer, mañana, siempre, ahora), an explicit subject, or grammatical agreement, then accept ANY grammatically correct form of the target lemma that fits the sentence, even if it differs from the accepted list (e.g. present "huye" is CORRECT when the list says preterite "huyó" but nothing in the sentence indicates past tense). Only require the exact inflection when the sentence unambiguously forces it; never invent a tense the sentence does not signal.\n- explanation: grade on conceptual understanding, accept any answer that correctly addresses the question.\n- GENDER/ARTICLE questions: the definite/indefinite article ALREADY encodes the gender (el/un/los/unos = masculine; la/una/las/unas = feminine). So if a question asks for BOTH the gender AND the article and the student gives the correct article (e.g. "el"), that FULLY answers it, treat it as complete and do NOT add a note telling them to also state the gender explicitly (it is redundant). Likewise, giving the correct gender word ("masculine") answers the article implicitly.\n- AGREEMENT WITH NO FIXED REFERENT: when the question or sentence does not fix the gender or number of the person or thing described ("alguien", "a person", a generic "you", a friend never named), ANY form that agrees with a referent the student could mean is fully correct ("eres muy cálido" and "eres muy cálida" both are). Never add a note asking for the other gender or number, and never remind the student to make it agree. Note agreement ONLY when the student's own answer contains a real clash ("ella es muy cálido").\n${grammarOn ? 'ALWAYS note any grammar, spelling, or accent issues in the feedback (e.g. missing accent mark on brújula). These notes are educational, not penalizing.' : 'Grammar feedback is turned off: do not comment on grammar, spelling or accents unless it changes whether the answer is correct.'}`
+        ? `Grading rules by question type:\n- recall / fill_blank: mark CORRECT if the student's answer CONTAINS one of the "Accepted answers", ignore a leading article (e.g. "una", "el") and extra function words, so "una huelga" is CORRECT for "huelga". Normalize for case, accents, and minor typos. A DIFFERENT word is judged against the question's cue, never only against the list: (a) it fits the cue EQUALLY well (same meaning and register, the form the sentence needs, a native speaker would accept it here): CORRECT, set "variant": true, and the feedback names the card's own word ("Right. The card's word is X."); (b) it fits only NEARLY (close meaning but a different nuance, register or usual collocation): CORRECT, with ONE note {"type": "correction", "penalize": true} naming the card's word and the difference in a few words; (c) a related word that does not fit, or another meaning: INCORRECT, and note the specific word this card tests. If no "Accepted answers" line is given, fall back to the ${learnLang} side of the card.\n- INFLECTION TOLERANCE (fill_blank): a different grammatical FORM of the SAME target word (verb tense/mood/person, or noun/adjective gender/number) is the SAME word, NOT a synonym. If the sentence does NOT contain a clear marker forcing one specific form, a time adverb (ayer, mañana, siempre, ahora), an explicit subject, or grammatical agreement, then accept ANY grammatically correct form of the target lemma that fits the sentence, even if it differs from the accepted list (e.g. present "huye" is CORRECT when the list says preterite "huyó" but nothing in the sentence indicates past tense). Only require the exact inflection when the sentence unambiguously forces it; never invent a tense the sentence does not signal.\n- explanation: grade on conceptual understanding, accept any answer that correctly addresses the question.\n- GENDER/ARTICLE questions: the definite/indefinite article ALREADY encodes the gender (el/un/los/unos = masculine; la/una/las/unas = feminine). So if a question asks for BOTH the gender AND the article and the student gives the correct article (e.g. "el"), that FULLY answers it, treat it as complete and do NOT add a note telling them to also state the gender explicitly (it is redundant). Likewise, giving the correct gender word ("masculine") answers the article implicitly.\n- AGREEMENT WITH NO FIXED REFERENT: when the question or sentence does not fix the gender or number of the person or thing described ("alguien", "a person", a generic "you", a friend never named), ANY form that agrees with a referent the student could mean is fully correct ("eres muy cálido" and "eres muy cálida" both are). Never add a note asking for the other gender or number, and never remind the student to make it agree. Note agreement ONLY when the student's own answer contains a real clash ("ella es muy cálido").\n${grammarOn ? 'ALWAYS note any grammar, spelling, or accent issues in the feedback (e.g. missing accent mark on brújula). These notes are educational, not penalizing.' : 'Grammar feedback is turned off: do not comment on grammar, spelling or accents unless it changes whether the answer is correct.'}`
         : `Grading rules:\n- This is NOT a vocabulary test. The student answers in their own words to explain concepts or situations. Grade EVERY question on conceptual understanding: mark CORRECT if the answer demonstrates correct understanding of the topic, even when phrased differently, with extra words, or not matching the reference answer exactly. Only mark WRONG if the answer is factually incorrect, off-topic, or empty. When useful, add a brief note in the feedback about anything they missed.`
 
       // The question ladder's open tiers (shared wording, utils/questionTier.js).
@@ -12393,7 +12503,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         : `\n\nREFERENCE MATERIAL (the user's knowledge base for this subject, authoritative when grading factual accuracy):\n${studyKnowledge.substring(0, KNOWLEDGE_CAP)}`
       // Conjugation drills test ONE exact form, and there an accent is the tense or person, not a typo.
       const conjugationGradeRule = '\n- CONJUGATION DRILL: each question asks for one exact conjugated form (tense and subject are given). An accent that changes the form ("hablé" vs "hable", "habló" vs "hablo") makes it a DIFFERENT form: mark it INCORRECT and name the correct form. Only ignore a difference that does not change which form it is.'
-      const prompt = `Evaluate ALL answers for this flashcard at once.\n\nCard front: "${cs.front}"\nCard back: "${cs.back}"\n\n${modeType}\n\n${questionsAndAnswers}\n\n${gradingRules}${openRule}${cs.isConjugation ? conjugationGradeRule : ''}${notesInstruction}${knowledgeRef}\n\nWrite ALL feedback text in ${studyLang}.\n\nReturn a JSON array of ${cs.questions.length} objects: [{"correct": true/false, "feedback": "one short summary sentence", "notes": [{"type": "praise|correction|grammar|terminology|detail|tip", "text": "...", "penalize": true/false}]}]\n\nOutput ONLY raw JSON. No markdown, no backticks.`
+      const prompt = `Evaluate ALL answers for this flashcard at once.\n\nCard front: "${cs.front}"\nCard back: "${cs.back}"\n\n${modeType}\n\n${questionsAndAnswers}\n\n${gradingRules}${openRule}${cs.isConjugation ? conjugationGradeRule : ''}${notesInstruction}${knowledgeRef}\n\nWrite ALL feedback text in ${studyLang}.\n\nReturn a JSON array of ${cs.questions.length} objects: [{"correct": true/false, ${isLanguage ? '"variant": true only for rule (a) above, ' : ''}"feedback": "one short summary sentence", "notes": [{"type": "praise|correction|grammar|terminology|detail|tip", "text": "...", "penalize": true/false}]}]\n\nOutput ONLY raw JSON. No markdown, no backticks.`
 
       // An unreadable reply used to `return` here, leaving the card "evaluating" FOREVER: the
       // session could never reach Batch Results and the card never synced. One retry covers the
@@ -12434,7 +12544,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         const notes = (Array.isArray(rr.notes) ? rr.notes : typeof rr.notes === 'string' && rr.notes.trim() ? [{ type: 'detail', text: rr.notes }] : [])
           .filter((n) => n && (typeof n === 'string' || typeof n === 'object'))
           .map((n) => (typeof n === 'string' ? { type: 'detail', text: n } : { ...n, type: typeof n.type === 'string' ? n.type : 'detail', text: cardText(n.text), penalize: aiFlag(n.penalize) }))
-        return { ...rr, correct: aiFlag(rr.correct), feedback: cardText(rr.feedback), notes }
+        return { ...rr, correct: aiFlag(rr.correct), variant: aiFlag(rr.variant), feedback: cardText(rr.feedback), notes }
       })
       if (!live()) return
       // "← Back" can undo the last answer of a card while its grade is in flight: that card is no
@@ -12461,6 +12571,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       // Persist grammar slips for later coaching (language modes). The penalize flag is
       // irrelevant here: "knew estan, forgot the tilde" is exactly what this log is FOR.
       try { if (activeMode.type === 'language' && gradeModeId === activeModeIdRef.current) results.forEach((r) => addGrammarSlips(cs.front, r?.notes)) } catch {}
+      // An equally fitting word the grader accepted (rule (a)) is remembered for this card: next time it matches at once.
+      try { if (isLanguage) results.forEach((r, i) => { if (r?.correct && r.variant) rememberVariant(cs, i, 'grader', gradeModeId) }) } catch {}
 
       // (Completion → batchFeedback is handled by an effect below, so there's no transitional flash.)
       console.log('[Study] card evaluated:', cs.front, '→', label)
@@ -14043,6 +14155,187 @@ learner's goals or interests that already exist.`
     for (let i = 0; i < unfinished; i++) pullNewCard()
   }
 
+  // ONE PATH for a grade correction on a graded card (the feedback chat's mark-correct actions, the "I think my answer
+  // is right" appeal): waits out a running sync, re-rates with the graders' own rule, corrects Anki once if the card
+  // already synced, moves the stats, and merges only what changed into the live card. → the Anki receipt or null.
+  const commitGradeCorrection = async ({ cardIdx, updatedStates, feedbackSid, sameCard, stillGraded }) => {
+    let ankiReceipt = null
+    let applied = false // merged into the live card (false: the card moved on, nothing changed)
+    // Still GRADED too, not only the same card: "Back" during an Anki update in the loop above reopened it,
+    // and this wrote the old answers and an Easy onto the unfinished card.
+    if (updatedStates && !(sameCard() && stillGraded())) updatedStates = null
+    if (updatedStates) {
+      // A sync may be running right now (the auto-sync fires on its own timer). Wait for it: it records
+      // cards in the ref and in studySyncedIdsRef first and in state only at the end, so the copy above
+      // could say "not synced" for a card Anki already has, and that sync's final write then replaced
+      // this correction's rating with the one it had sent.
+      // Until the chain stops growing and no running sync holds THIS card: one wait let a sync queued behind
+      // it (Finish, exit) send the old ease over the correction, with no receipt.
+      for (let w = 0; w < 6; w++) {
+        const chain = syncChainRef.current
+        try { await chain } catch { /* a failed sync leaves the card unsynced */ }
+        const cid = updatedStates?.[cardIdx]?.cardId
+        if (chain === syncChainRef.current && !(cid && syncInFlightIdsRef.current.has(cid))) break
+      }
+      if (!(sameCard() && stillGraded())) updatedStates = null // same check after this wait
+    }
+    if (updatedStates) {
+      {
+        const live = studyCardStateRef.current[cardIdx]
+        const id = updatedStates[cardIdx].cardId
+        if ((live && live.synced) || (id && !updatedStates[cardIdx].noSync && studySyncedIdsRef.current.has(id))) {
+          updatedStates[cardIdx] = { ...updatedStates[cardIdx], synced: true }
+        }
+      }
+      const grammarOn = (activeMode.studyRules || defaultStudyRules).grammarFeedback || false
+      // The graders' own rule (rateStudyCard): the count rule with the MC/PBQ and accent caps, or the one-answer rule.
+      const { ease, label } = rateStudyCard(updatedStates[cardIdx], updatedStates[cardIdx].results, grammarOn)
+      // Update stats: remove old rating, add new
+      // From the LIVE card, read after the sync wait: the copy above predates it, and a sync that sent
+      // (and reset the card to) another rating made this skip the Anki correction and lock the card
+      // showing a grade Anki never got.
+      const liveNow = studyCardStateRef.current[cardIdx] || updatedStates[cardIdx]
+      const oldRating = liveNow.rating
+      const oldEase = liveNow.ease
+      updatedStates[cardIdx].ankiCorrected = liveNow.ankiCorrected
+      if (!oldRating) updatedStates[cardIdx].gradedAt = Date.now() // failed grading: its grace window starts now
+      updatedStates[cardIdx].rating = label
+      updatedStates[cardIdx].ease = ease
+      let correctionFailed = false
+      // Grace window (not yet synced): nothing else to do — the pending path syncs the FINAL
+      // rating. ALREADY SYNCED: never flip `synced` back (a synced card can't re-sync, so that
+      // flag only created a forever-pending ghost) — correct Anki explicitly instead, once.
+      if (updatedStates[cardIdx].synced && ease !== oldEase
+          && !updatedStates[cardIdx].noSync && !updatedStates[cardIdx].isConjugation
+          && updatedStates[cardIdx].cardId && !updatedStates[cardIdx].ankiCorrected) {
+        updatedStates[cardIdx].ankiCorrected = true
+        try {
+          const ivl = await correctSyncedRating(updatedStates[cardIdx], ease)
+          { const rating = t(`study_rate${label.charAt(0).toUpperCase()}${label.slice(1)}`) // the same AGAIN/HARD/GOOD/EASY words as the rating buttons
+            ankiReceipt = ivl === 0 ? t('fbr_ankiCorrectedToday', { rating }) : ivl === 1 ? t('fbr_ankiCorrectedOne', { rating }) : t('fbr_ankiCorrectedDays', { rating, n: ivl }) }
+        } catch (e) {
+          updatedStates[cardIdx].ankiCorrected = false
+          ankiReceipt = t('fbr_ankiNotCorrected', { msg: e.message || t('fbr_ankiUnreachable') })
+          // Anki kept the old grade, so the card does too: showing the new one made the next try see "no
+          // change" and skip the correction (and its receipt) for good.
+          updatedStates[cardIdx].rating = oldRating
+          updatedStates[cardIdx].ease = oldEase
+          correctionFailed = true
+        }
+      } else if (updatedStates[cardIdx].synced && ease !== oldEase && updatedStates[cardIdx].ankiCorrected
+          && !updatedStates[cardIdx].noSync && !updatedStates[cardIdx].isConjugation) {
+        // Corrected once already this session: Anki is not changed again, so the card keeps what Anki has
+        // (it showed the new grade on a "Synced" card while Anki kept the first correction).
+        updatedStates[cardIdx].rating = oldRating
+        updatedStates[cardIdx].ease = oldEase
+        correctionFailed = true
+        ankiReceipt = t('fbr_alreadyCorrected')
+      } else if (ease !== oldEase && !updatedStates[cardIdx].noSync && updatedStates[cardIdx].cardId
+          && uncertainSyncRef.current.has(updatedStates[cardIdx].cardId)) {
+        // Its last answer call threw and Anki may have RECORDED it (rateGradedCard and Back refuse it too): a new
+        // grade here was locked as "Synced" by the next run over the answer Anki really kept.
+        updatedStates[cardIdx].rating = oldRating
+        updatedStates[cardIdx].ease = oldEase
+        correctionFailed = true
+        ankiReceipt = t('fbr_ankiPending')
+      }
+      // Stats move only with a rating that really changed. A Learn-it relearn copy is a practice pass of a
+      // card already counted, as in the graders and Back.
+      if (!correctionFailed && !liveNow.relearn) {
+        if (oldRating && oldRating !== label) setStudyStats(prev => ({ ...prev, [oldRating]: Math.max(0, (prev[oldRating] || 0) - 1), [label]: (prev[label] || 0) + 1 }))
+        else if (!oldRating) setStudyStats(prev => ({ ...prev, [label]: (prev[label] || 0) + 1 }))
+      }
+      // A one-question miss overturned: the practice copy its Again re-queued goes with it (the grader's own rule decides).
+      if (!correctionFailed && feedbackSid === studySessionRef.current && oldRating !== label
+          && oneQMissNeedsRequeue(liveNow, oldRating, { learnMoment: (activeMode.studyRules || defaultStudyRules).learnMoment !== false })) {
+        dropPendingRelearn(liveNow.cardId)
+      }
+      // ONE card, merged into the live list. Writing the whole array back (a copy taken when the
+      // message was sent) reverted everything that happened during the reply: grades that landed
+      // (those cards then sat on "Evaluating" forever), cards pulled in, sync flags.
+      if (feedbackSid === studySessionRef.current) {
+        const ch = updatedStates[cardIdx]
+        // Only what this correction changed, onto the LIVE card: writing back the whole copy could
+        // put back a stale `synced:false` (a forever-pending ghost studySyncedIdsRef never syncs).
+        setStudyCardState((prev) => prev.map((c, i) => (i === cardIdx
+          ? { ...c, results: ch.results, answers: ch.answers, rating: ch.rating, ease: ch.ease, ankiCorrected: ch.ankiCorrected, ...(ch.gradedAt && !c.rating ? { gradedAt: ch.gradedAt } : {}), ...(ch.synced ? { synced: true } : {}) }
+          : c)))
+        applied = true
+      }
+    }
+    return { receipt: ankiReceipt, applied }
+  }
+  // "I THINK MY ANSWER IS RIGHT" (question design, owner 2026-12-15): the appeal on a missed TYPED answer. A second,
+  // stricter check of that one answer against the card's meaning; accepted, the answer counts as correct through the
+  // ONE correction path (commitGradeCorrection: re-rate, Anki correction once if synced, stats) and a word question's
+  // answer is remembered for the card. One appeal per question; `studyAppeals[key]` = 'busy' | 'won' | 'lost' | 'error'.
+  const [studyAppeals, setStudyAppeals] = useState({})
+  const studyAppealBusyRef = useRef(new Set())
+  const appealStudyAnswer = async (cardIdx, qi) => {
+    const cs = studyCardStateRef.current[cardIdx]
+    const sid = studySessionRef.current
+    const key = `${sid}:${cardIdx}:${cs?.cardId}:${qi}`
+    if (!cs || !apiKey || studyAppealBusyRef.current.has(key) || ['busy', 'won', 'lost'].includes(studyAppeals[key])) return
+    const answer = String(cs.answers?.[qi] ?? '').trim()
+    // Never on a conjugation drill: one exact form is the test there, and an accent is the tense ("hable"/"hablé").
+    if (!answer || answer === '(skipped)' || cs.isConjugation || cs.results?.[qi]?.correct || answeredByChoice(cs, qi)) return
+    studyAppealBusyRef.current.add(key)
+    setStudyAppeals((p) => ({ ...p, [key]: 'busy' }))
+    const modeId = activeModeIdRef.current
+    const isLanguage = activeMode.type === 'language'
+    const rules = activeMode.studyRules || defaultStudyRules
+    const lang = interactionLangName(rules)
+    const q = cs.questions[qi]
+    const accepted = (q && typeof q === 'object' && Array.isArray(q.acceptedAnswers)) ? q.acceptedAnswers : []
+    let verdict = null
+    try {
+      const prompt = `A learner says this answer was marked wrong unfairly. Check it again, carefully and strictly, but fairly.
+
+Card front: "${cs.front}"
+Card back: "${cs.back}"
+Question: ${getQuestionText(q)}${accepted.length ? `\nThe card's answer(s): ${accepted.join(', ')}` : ''}
+Learner's answer: ${answer}
+
+${isLanguage
+  ? `The learner studies ${learnLangName()}. The answer is CORRECT when it answers the question as asked and a native speaker would accept it HERE: the card's word, another word that fits the question's cue equally well (same meaning, register and the form the sentence needs), or a typo that leaves the word unmistakable. It is WRONG when it is another meaning, a word that does not fit this sentence, or a different form than the sentence needs.`
+  : `The answer is CORRECT when it shows the right understanding of what the question asks, in any wording or language. It is WRONG when it is factually wrong, answers a different question, or misses what was asked.`}
+Never accept an answer only because the learner insists; never reject a correct answer only because the card words it differently.
+
+Reply with ONE JSON object: {"correct": true/false, ${isLanguage ? '"variant": true ONLY when the answer is a DIFFERENT correct word than the card\'s (never for a typo or a spelling slip of the card\'s word), ' : ''}"why": "one short sentence in ${lang}, naming the card's answer"}`
+      const reply = await aiCall(apiKey, 'You re-check one flashcard answer on appeal. Always respond with one valid JSON object.', prompt, resolveJobModel('study.appeal'), { maxTokens: 400 })
+      const obj = parseAiJson(reply)
+      const row = Array.isArray(obj) ? obj[0] : obj
+      const flag = (v) => v === true || /^(true|yes|1|correct)$/i.test(String(v ?? '').trim())
+      if (row && typeof row === 'object' && 'correct' in row) verdict = { correct: flag(row.correct), variant: flag(row.variant), why: stripDashesInline(cardText(row.why || '')) }
+    } catch (e) { console.warn('[Study] appeal check failed:', e.message) }
+    studyAppealBusyRef.current.delete(key)
+    if (sid !== studySessionRef.current) return
+    if (!verdict) { setStudyAppeals((p) => ({ ...p, [key]: 'error' })); return } // a failed check may be tried again
+    if (!verdict.correct) {
+      setStudyAppeals((p) => ({ ...p, [key]: 'lost' }))
+      setStudyCardState((prev) => prev.map((c, i) => (i === cardIdx && c?.cardId === cs.cardId && c.results?.[qi]
+        ? { ...c, results: c.results.map((r, j) => (j === qi ? { ...r, appeal: verdict.why || '' } : r)) } : c)))
+      return
+    }
+    // Accepted: the ONE correction path, guarded like the feedback chat's mark-correct actions.
+    const sameCard = () => sid === studySessionRef.current && studyCardStateRef.current[cardIdx]?.cardId === cs.cardId
+    const stillGraded = () => {
+      const c = studyCardStateRef.current[cardIdx]
+      return !!c && c.done && !c.evaluating && c.rating !== 'deleted' && Array.isArray(c.results) && c.results.length > 0
+        && JSON.stringify(c.answers || []) === JSON.stringify(cs.answers || [])
+    }
+    if (!(sameCard() && stillGraded())) { setStudyAppeals((p) => ({ ...p, [key]: 'error' })); return }
+    const updatedStates = [...studyCardStateRef.current]
+    const cur = updatedStates[cardIdx]
+    const unpenalize = (notes) => (Array.isArray(notes) ? notes.map((n) => (n && n.penalize ? { ...n, penalize: false } : n)) : notes)
+    updatedStates[cardIdx] = { ...cur, results: cur.results.map((r, j) => (j === qi ? { ...r, correct: true, ...(Number.isFinite(r.score) ? { score: 1 } : {}), notes: unpenalize(r.notes), feedback: verdict.why || t('fbr_markedCorrect'), appeal: verdict.why || '' } : r)) }
+    const { receipt, applied } = await commitGradeCorrection({ cardIdx, updatedStates, feedbackSid: sid, sameCard, stillGraded })
+    // Nothing applied (the card moved on during a sync wait): say so, remember nothing.
+    if (!applied) { setStudyAppeals((p) => ({ ...p, [key]: 'error' })); return }
+    setStudyAppeals((p) => ({ ...p, [key]: 'won', [`${key}:receipt`]: receipt || '' }))
+    // Only a DIFFERENT correct word is remembered, never an accepted typo (it would be taught as a right spelling).
+    if (isLanguage && verdict.variant) rememberVariant(cs, qi, 'appeal', modeId)
+  }
   // Chat about feedback for a specific card — can fix typos, re-rate, update card
   const sendStudyFeedbackChat = async (cardIdx) => {
     const chat = studyFeedbackChat[cardIdx] || { messages: [], input: '', loading: false }
@@ -14209,107 +14502,7 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
 
       // Re-rate the card if results were changed
       let ankiReceipt = null
-      // Still GRADED too, not only the same card: "Back" during an Anki update in the loop above reopened it,
-      // and this wrote the old answers and an Easy onto the unfinished card.
-      if (updatedStates && !(sameCard() && stillGraded())) updatedStates = null
-      if (updatedStates) {
-        // A sync may be running right now (the auto-sync fires on its own timer). Wait for it: it records
-        // cards in the ref and in studySyncedIdsRef first and in state only at the end, so the copy above
-        // could say "not synced" for a card Anki already has, and that sync's final write then replaced
-        // this correction's rating with the one it had sent.
-        // Until the chain stops growing and no running sync holds THIS card: one wait let a sync queued behind
-        // it (Finish, exit) send the old ease over the correction, with no receipt.
-        for (let w = 0; w < 6; w++) {
-          const chain = syncChainRef.current
-          try { await chain } catch { /* a failed sync leaves the card unsynced */ }
-          const cid = updatedStates?.[cardIdx]?.cardId
-          if (chain === syncChainRef.current && !(cid && syncInFlightIdsRef.current.has(cid))) break
-        }
-        if (!(sameCard() && stillGraded())) updatedStates = null // same check after this wait
-      }
-      if (updatedStates) {
-        {
-          const live = studyCardStateRef.current[cardIdx]
-          const id = updatedStates[cardIdx].cardId
-          if ((live && live.synced) || (id && !updatedStates[cardIdx].noSync && studySyncedIdsRef.current.has(id))) {
-            updatedStates[cardIdx] = { ...updatedStates[cardIdx], synced: true }
-          }
-        }
-        const grammarOn = (activeMode.studyRules || defaultStudyRules).grammarFeedback || false
-        // The graders' own rule (rateStudyCard): the count rule with the MC/PBQ and accent caps, or the one-answer rule.
-        const { ease, label } = rateStudyCard(updatedStates[cardIdx], updatedStates[cardIdx].results, grammarOn)
-        // Update stats: remove old rating, add new
-        // From the LIVE card, read after the sync wait: the copy above predates it, and a sync that sent
-        // (and reset the card to) another rating made this skip the Anki correction and lock the card
-        // showing a grade Anki never got.
-        const liveNow = studyCardStateRef.current[cardIdx] || updatedStates[cardIdx]
-        const oldRating = liveNow.rating
-        const oldEase = liveNow.ease
-        updatedStates[cardIdx].ankiCorrected = liveNow.ankiCorrected
-        if (!oldRating) updatedStates[cardIdx].gradedAt = Date.now() // failed grading: its grace window starts now
-        updatedStates[cardIdx].rating = label
-        updatedStates[cardIdx].ease = ease
-        let correctionFailed = false
-        // Grace window (not yet synced): nothing else to do — the pending path syncs the FINAL
-        // rating. ALREADY SYNCED: never flip `synced` back (a synced card can't re-sync, so that
-        // flag only created a forever-pending ghost) — correct Anki explicitly instead, once.
-        if (updatedStates[cardIdx].synced && ease !== oldEase
-            && !updatedStates[cardIdx].noSync && !updatedStates[cardIdx].isConjugation
-            && updatedStates[cardIdx].cardId && !updatedStates[cardIdx].ankiCorrected) {
-          updatedStates[cardIdx].ankiCorrected = true
-          try {
-            const ivl = await correctSyncedRating(updatedStates[cardIdx], ease)
-            { const rating = t(`study_rate${label.charAt(0).toUpperCase()}${label.slice(1)}`) // the same AGAIN/HARD/GOOD/EASY words as the rating buttons
-              ankiReceipt = ivl === 0 ? t('fbr_ankiCorrectedToday', { rating }) : ivl === 1 ? t('fbr_ankiCorrectedOne', { rating }) : t('fbr_ankiCorrectedDays', { rating, n: ivl }) }
-          } catch (e) {
-            updatedStates[cardIdx].ankiCorrected = false
-            ankiReceipt = t('fbr_ankiNotCorrected', { msg: e.message || t('fbr_ankiUnreachable') })
-            // Anki kept the old grade, so the card does too: showing the new one made the next try see "no
-            // change" and skip the correction (and its receipt) for good.
-            updatedStates[cardIdx].rating = oldRating
-            updatedStates[cardIdx].ease = oldEase
-            correctionFailed = true
-          }
-        } else if (updatedStates[cardIdx].synced && ease !== oldEase && updatedStates[cardIdx].ankiCorrected
-            && !updatedStates[cardIdx].noSync && !updatedStates[cardIdx].isConjugation) {
-          // Corrected once already this session: Anki is not changed again, so the card keeps what Anki has
-          // (it showed the new grade on a "Synced" card while Anki kept the first correction).
-          updatedStates[cardIdx].rating = oldRating
-          updatedStates[cardIdx].ease = oldEase
-          correctionFailed = true
-          ankiReceipt = t('fbr_alreadyCorrected')
-        } else if (ease !== oldEase && !updatedStates[cardIdx].noSync && updatedStates[cardIdx].cardId
-            && uncertainSyncRef.current.has(updatedStates[cardIdx].cardId)) {
-          // Its last answer call threw and Anki may have RECORDED it (rateGradedCard and Back refuse it too): a new
-          // grade here was locked as "Synced" by the next run over the answer Anki really kept.
-          updatedStates[cardIdx].rating = oldRating
-          updatedStates[cardIdx].ease = oldEase
-          correctionFailed = true
-          ankiReceipt = t('fbr_ankiPending')
-        }
-        // Stats move only with a rating that really changed. A Learn-it relearn copy is a practice pass of a
-        // card already counted, as in the graders and Back.
-        if (!correctionFailed && !liveNow.relearn) {
-          if (oldRating && oldRating !== label) setStudyStats(prev => ({ ...prev, [oldRating]: Math.max(0, (prev[oldRating] || 0) - 1), [label]: (prev[label] || 0) + 1 }))
-          else if (!oldRating) setStudyStats(prev => ({ ...prev, [label]: (prev[label] || 0) + 1 }))
-        }
-        // A one-question miss overturned: the practice copy its Again re-queued goes with it (the grader's own rule decides).
-        if (!correctionFailed && feedbackSid === studySessionRef.current && oldRating !== label
-            && oneQMissNeedsRequeue(liveNow, oldRating, { learnMoment: (activeMode.studyRules || defaultStudyRules).learnMoment !== false })) {
-          dropPendingRelearn(liveNow.cardId)
-        }
-        // ONE card, merged into the live list. Writing the whole array back (a copy taken when the
-        // message was sent) reverted everything that happened during the reply: grades that landed
-        // (those cards then sat on "Evaluating" forever), cards pulled in, sync flags.
-        if (feedbackSid === studySessionRef.current) {
-          const ch = updatedStates[cardIdx]
-          // Only what this correction changed, onto the LIVE card: writing back the whole copy could
-          // put back a stale `synced:false` (a forever-pending ghost studySyncedIdsRef never syncs).
-          setStudyCardState((prev) => prev.map((c, i) => (i === cardIdx
-            ? { ...c, results: ch.results, answers: ch.answers, rating: ch.rating, ease: ch.ease, ankiCorrected: ch.ankiCorrected, ...(ch.gradedAt && !c.rating ? { gradedAt: ch.gradedAt } : {}), ...(ch.synced ? { synced: true } : {}) }
-            : c)))
-        }
-      }
+      ankiReceipt = (await commitGradeCorrection({ cardIdx, updatedStates, feedbackSid, sameCard, stillGraded })).receipt
 
       if (feedbackSid === studySessionRef.current) setStudyFeedbackChat(prev => ({ // not onto a new session's card at this index
         ...prev,
@@ -18839,8 +19032,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                         {/* The whole header is the feedback toggle; only the HEADER highlights on hover
                             (an expanded body below must never tint). Right-side buttons stopPropagation. */}
                         <div className="card-head" onClick={() => { if (!cs.evaluating) setStudyGradedView(p => ({ ...p, [ci]: p[ci] === 'feedback' ? undefined : 'feedback' })) }}
-                          style={{ padding: '8px 12px', background: 'linear-gradient(180deg, var(--c-surface), var(--c-surface-sunken))', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
-                          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--c-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+                          style={{ padding: '8px 12px', background: 'linear-gradient(180deg, var(--c-surface), var(--c-surface-sunken))', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+                          {/* The card's name keeps room (flex basis), like Batch Results: at phone width the buttons squeezed it to nothing; they wrap below instead. */}
+                          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--c-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: '1 1 110px', display: 'flex', alignItems: 'center', gap: 6 }}>
                             <button type="button" className="chev-btn" aria-expanded={view === 'feedback'} aria-label={cs.front} disabled={!!cs.evaluating}
                               onClick={(e) => { e.stopPropagation(); if (!cs.evaluating) setStudyGradedView(p => ({ ...p, [ci]: p[ci] === 'feedback' ? undefined : 'feedback' })) }}
                               style={{ border: 'none', background: 'transparent', padding: 0, margin: 0, font: 'inherit', fontSize: 9, lineHeight: 1, color: 'var(--c-ink-faint)', flexShrink: 0, cursor: cs.evaluating ? 'default' : 'pointer' }}>{view === 'feedback' ? '▾' : '▸'}</button>
@@ -18853,7 +19047,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               </span>
                             )}
                           </span>
-                          <span onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                          <span onClick={(e) => e.stopPropagation()} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center', gap: 8, flexShrink: 0, maxWidth: '100%' }}>
                           {cs.evaluating ? (
                             <span style={{ fontSize: 11, color: 'var(--c-ink-dim)' }}>{t('study_evaluating')}</span>
                           ) : (<>
@@ -18900,7 +19094,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                             ))}
                             {studyFeedbackChat[ci]?.loading && <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', padding: '2px 8px' }}>{t('study_thinking')}</div>}
                             <div style={{ display: 'flex', gap: 4 }}>
-                              <input value={studyFeedbackChat[ci]?.input || ''} onChange={(e) => setStudyFeedbackChat(prev => ({ ...prev, [ci]: { ...(prev[ci] || { messages: [], loading: false }), input: e.target.value } }))} onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) sendStudyFeedbackChat(ci) }} placeholder={t('study_feedbackChatPlaceholder')} style={{ ...S.keyInput, flex: 1, fontSize: 10, padding: '4px 8px' }} />
+                              <input value={studyFeedbackChat[ci]?.input || ''} onChange={(e) => setStudyFeedbackChat(prev => ({ ...prev, [ci]: { ...(prev[ci] || { messages: [], loading: false }), input: e.target.value } }))} onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) sendStudyFeedbackChat(ci) }} placeholder={t('study_feedbackChatPlaceholder')} style={{ ...S.keyInput, flex: 1, minWidth: 0, fontSize: 10, padding: '4px 8px' }} />
                               <button onClick={() => sendStudyFeedbackChat(ci)} disabled={studyFeedbackChat[ci]?.loading || !(studyFeedbackChat[ci]?.input?.trim())} style={{ ...S.ghostBtn, fontSize: 9, padding: '4px 8px', opacity: (studyFeedbackChat[ci]?.loading || !(studyFeedbackChat[ci]?.input?.trim())) ? 0.4 : 1 }}>{t('study_reply')}</button>
                             </div>
                           </div>
@@ -18958,7 +19152,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           {cs.front}
                           {Number.isFinite(cs.tier) && questionLadderOn(activeMode.studyRules) && <TierChip t={t} tier={Number.isFinite(cs.questions?.[0]?.tier) ? cs.questions[0].tier : cs.tier} style={{ flexShrink: 0 }} />}
                         </span>
-                        <span onClick={(e) => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                        <span onClick={(e) => e.stopPropagation()} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center', gap: 8, flexShrink: 0, maxWidth: '100%' }}>
                         {cs.rating !== 'deleted' && (<>
                           {renderMnemonicButton(cs, ci, view === 'mnemonic')}
                         </>)}
@@ -19012,7 +19206,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                             onChange={(e) => setStudyFeedbackChat(prev => ({ ...prev, [ci]: { ...(prev[ci] || { messages: [], loading: false }), input: e.target.value } }))}
                             onKeyDown={(e) => { if (e.key === 'Enter' && !imeActive(e)) sendStudyFeedbackChat(ci) }}
                             placeholder={t('study_feedbackChatPlaceholder')}
-                            style={{ ...S.keyInput, flex: 1, fontSize: 10, padding: '4px 8px' }}
+                            style={{ ...S.keyInput, flex: 1, minWidth: 0, fontSize: 10, padding: '4px 8px' }}
                           />
                           <button onClick={() => sendStudyFeedbackChat(ci)}
                             disabled={studyFeedbackChat[ci]?.loading || !(studyFeedbackChat[ci]?.input?.trim())}

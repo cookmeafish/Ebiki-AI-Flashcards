@@ -63,7 +63,7 @@ export const cardWord = (s) => str(s).replace(/\s*\([^)]*\)\s*$/, '').replace(/^
 //   3. the first line that is not pronunciation, part of speech, synonyms, an example or a note (NOT_MEANING_LABEL),
 //      not IPA-shaped ("/ˈpe.ro/", "[pero]"), not a bare part-of-speech tag and not the headword itself (`head`).
 // "Label:" prefixes dropped, cut at 80 characters. Data tables, never `if (lang === ...)`.
-const MEANING_LABEL = /^(?:translations?|traducci[oó]n|traduction|[uü]bersetzung|traduzione|tradu[cç][aã]o|meanings?|significado|signification|sens|bedeutung|significato|definitions?|definici[oó]n|d[eé]finition|definizione|defini[cç][aã]o|gloss|english|意味|意思|翻译|翻譯|释义|뜻|번역|의미)$/iu
+export const MEANING_LABEL = /^(?:translations?|traducci[oó]n|traduction|[uü]bersetzung|traduzione|tradu[cç][aã]o|meanings?|significado|signification|sens|bedeutung|significato|definitions?|definici[oó]n|d[eé]finition|definizione|defini[cç][aã]o|gloss|english|意味|意思|翻译|翻譯|释义|뜻|번역|의미)$/iu
 const NOT_MEANING_LABEL = /^(?:pronunciations?|pronunciaci[oó]n|prononciation|aussprache|pronuncia|pron[uú]ncia|ipa|phonetics?|fon[eé]tica|reading|lectura|lecture|furigana|pinyin|romaji|发音|發音|読み|発音|발음|part of speech|pos|categor[ií]a gramatical|categor[ií]a|word class|wortart|tipo|classe|synonyms?|sin[oó]nimos?|synonymes?|synonyme|sinonimi|antonyms?|ant[oó]nimos?|examples?|ejemplos?|exemples?|beispiele?|esempio|exemplos?|例句|例文|예문|notes?|notas?|tags?|gender|g[eé]nero|genre|geschlecht|plural|conjugation|conjugaci[oó]n|usage|uso|register|registro|region|regi[oó]n|audio|sound)$/iu
 const IPA_LIKE = /^\s*[/[].{1,60}[/\]]\s*$/u
 const LABELLED = /^[*_\s]*([\p{L}\p{M} ]{1,28})[:：][*_\s]*(.*)$/u

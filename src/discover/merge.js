@@ -1,6 +1,7 @@
 // Merging two copies of a per-mode store (pure, tested in merge.test.js). Every blob writer REPLACES the stored
 // blob, so wherever two copies meet (the local instant-paint cache and the stored ledger, a mode rename finding data
 // under both names) they are merged, never "one wins".
+import { mergeRemembered } from '../utils/rememberedAnswers'
 
 const LEDGER_LISTS = ['offered', 'known', 'declined', 'carded']
 
@@ -86,4 +87,5 @@ export const BLOB_MERGERS = {
   },
   hooks: mergeHooks,
   dupignore: mergeDupIgnore,
+  accepted: (a, b) => mergeRemembered(a, b),
 }
