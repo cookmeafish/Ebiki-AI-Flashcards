@@ -17,6 +17,8 @@
 // Nothing here talks to the network: the loader (`loadCareer`, CareerMap.jsx) fetches the file.
 // Known gap: a started course keeps the card text it started with; a package fix reaches it only after Start over.
 
+import { shapeTeachStyle } from '../../utils/teachStyle.js'
+
 export const CAREER_MAP_VERSION = 2 // a career map: an older build (MAP_VERSION 1) reads it as "newer", never rewrites it
 export const CAREER = {
   lessonMax: 4, checkpointItems: 24, checkpointQuestions: 12, bossItems: 30,
@@ -134,8 +136,14 @@ export function cutRegions(sections, lessons, { target = CAREER.regionTarget } =
 // The courses this build knows. `match`: a mode whose name or description is about it gets the tile first.
 export const CAREERS = [
   // `noticeKey`: the course's trademark line, shown on its screens (we name the exam only to describe it).
-  { id: 'security-plus-sy0-701', titleKey: 'lg_careerSecPlus', noticeKey: 'lg_careerSecPlusNotice', deck: 'Security+', url: '/careers/security-plus-sy0-701.json', match: /security\s*\+|security\s*plus|sy0-?701/i },
+  // `style`: the course's deck teaching style (utils/teachStyle.js), stored on the mode a course creates (source 'course').
+  { id: 'security-plus-sy0-701', titleKey: 'lg_careerSecPlus', noticeKey: 'lg_careerSecPlusNotice', deck: 'Security+', url: '/careers/security-plus-sy0-701.json', match: /security\s*\+|security\s*plus|sy0-?701/i, style: 'scenario' },
 ]
+// The style a course teaches in ({ id, source: 'course', custom: null }), whatever mode holds it.
+export const courseStyle = (career) => {
+  const id = shapeTeachStyle(career?.style)
+  return { id: id && id !== 'language' && id !== 'custom' ? id : 'general', source: 'course', custom: null }
+}
 export const careerFor = (id) => CAREERS.find((c) => c.id === id) || null
 // A course fits a mode about it, and NEVER a language mode (a course in a Spanish mode was quizzed and graded as Spanish).
 export const careerMatches = (career, subject) => !subject?.isLanguage && subject?.type !== 'language' && !!career?.match?.test(`${subject?.name || ''} ${subject?.description || ''}`)
@@ -151,7 +159,7 @@ export function courseCtx(ctx, map) {
   const s = ctx.subject
   const title = map.career?.title || s.name
   const subject = {
-    ...s, name: title, type: 'general', isLanguage: false, description: title,
+    ...s, name: title, type: 'general', isLanguage: false, description: title, deckStyle: courseStyle(careerFor(map.career?.id)),
     learnLang: s.userLang || s.learnLang, learnLangIso: ctx.lang || '', rules: '', accents: false,
     grammarSlips: () => '', grammarSlipList: () => [],
   }

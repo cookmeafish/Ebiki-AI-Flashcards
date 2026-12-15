@@ -39,6 +39,7 @@ import { abilityById } from './abilities'
 import { buildRaidPrompt, buildQuizCheckPrompt, parseQuizCheckWhy, RAID_ROLE, RAID_JOBS, RAID_MAX_TOKENS, ROLE, MAX_TOKENS } from './prompt'
 import { parseRaidQuestions, placeholderFor, reviewPlan, redoOutcome, finalQuestion, startOrder, askableQuestions, REVIEW } from './raidQuestions'
 import { tierOf } from '../../utils/questionTier'
+import { subjectOptionsLine } from '../../utils/teachStyle'
 import { readRaid, updateRaid, LEGENDS_ID } from './store'
 
 const INFO_BATCH = 40
@@ -349,7 +350,7 @@ function RaidRunOne({ ctx: rawCtx, onExit, onAgain, test = null }) {
     // option is swapped for a spare (`fixed`); options left unusable send the question to the rewrite like a bad one.
     const check = async (qs, items) => {
       if (!qs.length) return { bad: new Map(), fixed: new Map() }
-      const options = checkChoices(c.ai, qs, { isLanguage: !!s.isLanguage, learnLang: s.learnLang || '', role: ROLE.quizCheck, job: RAID_JOBS.check })
+      const options = checkChoices(c.ai, qs, { isLanguage: !!s.isLanguage, learnLang: s.learnLang || '', role: ROLE.quizCheck, job: RAID_JOBS.check, styleNote: subjectOptionsLine(s) })
       let bad = null
       try {
         const { system, user } = buildQuizCheckPrompt(s, items.map((x) => ({ kind: 'card', front: x.front, back: x.back, ...(x.tier != null ? { tier: x.tier } : {}) })), qs)

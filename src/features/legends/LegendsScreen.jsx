@@ -456,7 +456,7 @@ export default function LegendsScreen() {
         if (!pkg) { setError(t('lg_careerLoadFailed')); return }
         const deck = (await prepareCourseDeck(ctx, c.deck)) || c.deck
         const description = t(c.titleKey)
-        const id = await rawCtx.modes.createForCourse({ name: c.deck, description, deck, activate: false })
+        const id = await rawCtx.modes.createForCourse({ name: c.deck, description, deck, activate: false, style: c.style })
         if (id == null) { setError(t('lg_errSave')); return }
         const start = { reason: 'school', selfRating: 1, goal: 'normal', path: 'career', placement: null }
         const built = await updateMap(id, (m) => (m && m.areas?.length ? m : buildCareerMap(pkg, { modeId: id, subject: { name: c.deck, description }, start })))
@@ -906,7 +906,7 @@ export default function LegendsScreen() {
               const from = modeId
               // Made WITHOUT switching, the course moved in, THEN the switch (switched first, the new mode opened on an
               // empty map before the move landed).
-              const id = await rawCtx.modes.createForCourse({ name: course.deck, description: t(course.titleKey), deck: course.deck, activate: false })
+              const id = await rawCtx.modes.createForCourse({ name: course.deck, description: t(course.titleKey), deck: course.deck, activate: false, style: course.style })
               const ok = id != null && (await moveCourse(from, id))
               setBusy('')
               if (!ok) { setError(t('lg_errSave')); return }

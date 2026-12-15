@@ -51,7 +51,7 @@ export function applyChoiceCheck(qs, at, verdict) {
 // (choicePool.js optionGuard, with the question's `_guard` meanings) and the same check over the new sets. Only what still has no fair option goes typed only
 // (`typedOnly: true`). ai = ctx.ai ({ call, json }); job/role: the caller's review job. → Map(index in qs → the fixed
 // question, or null = a choice-only question whose options are unusable); empty when nothing changed (fail-soft).
-export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '', role, job, maxTokens = 600, fresh = true } = {}) {
+export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '', role, job, maxTokens = 600, fresh = true, styleNote = '' } = {}) {
   let out = new Map()
   if (!ai?.call || !Array.isArray(qs)) return out
   const { at, items } = choiceCheckItems(qs)
@@ -70,7 +70,7 @@ export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '',
   })
   if (!need.length) return out
   const given = need.map((i) => (out.has(i) ? out.get(i) : qs[i]))
-  const refilled = await freshOptions(ai, given, { isLanguage, learnLang, role, job })
+  const refilled = await freshOptions(ai, given, { isLanguage, learnLang, role, job, styleNote })
   need.forEach((i, k) => {
     const { needChoices: _n, ...q } = given[k]
     out.set(i, refilled[k] || (q.kind === 'choice' ? null : { ...q, typedOnly: true }))
@@ -78,7 +78,7 @@ export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '',
   return out
 }
 // The fresh-options call (one for the batch) → per question the question with its new `alt`, or null.
-async function freshOptions(ai, qs, { isLanguage, learnLang, role, job }) {
+async function freshOptions(ai, qs, { isLanguage, learnLang, role, job, styleNote }) {
   const none = qs.map(() => null)
   const items = qs.map((q) => {
     const answer = String(q.needChoices?.answer || (q.kind === 'choice' && Array.isArray(q.choices) ? q.choices[q.answerIdx] : (q.accepted || [])[0]) || '').trim()
@@ -88,7 +88,7 @@ async function freshOptions(ai, qs, { isLanguage, learnLang, role, job }) {
   })
   let got = null
   try {
-    const { system, user } = buildFreshOptionsPrompt(items, { isLanguage, learnLang })
+    const { system, user } = buildFreshOptionsPrompt(items, { isLanguage, learnLang, styleNote })
     const reply = await ai.call(system, user, { role, job: job, maxTokens: 400 + 120 * items.length, silent: true })
     got = parseFreshOptions(ai.json ? ai.json(reply) : reply, items.length)
   } catch { got = null }

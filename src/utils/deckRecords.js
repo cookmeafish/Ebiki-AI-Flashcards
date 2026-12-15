@@ -1,6 +1,7 @@
 // Each Anki deck owns one teaching record (what used to be a separate "mode"). Pure rules, no app imports, so the
 // header picker, the lazy record on first pick, the server and the migration all read them the same way.
 // A record is the existing mode config: { id, name (internal key, never shown), ankiDeck (the deck), ... }.
+import { descriptionChangePatch } from './teachStyle.js' // pure too (it imports only dashes.js)
 
 const num = (id) => Number(id)
 const byId = (a, b) => num(a.id) - num(b.id)
@@ -78,7 +79,9 @@ export function deckTypePatch(record, type, { language, general } = {}) {
 export function newDeckRecord(records, deck, { id, defaults, description } = {}) {
   const rec = seedRecord(records, deck, { id, defaults })
   const about = String(description || '').trim()
-  return about ? { ...rec, description: about } : rec
+  // A typed purpose names THIS deck: a style Ebi picked for the parent's description is dropped so this one gets its
+  // own pick (the learner's or a course's own pick stays, like a description edit).
+  return about ? { ...rec, description: about, ...(descriptionChangePatch(rec) || {}) } : rec
 }
 
 // The deck list the app shows: Anki's decks with their record, then records whose deck Anki no longer has

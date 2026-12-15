@@ -10,6 +10,7 @@ import { tierOfItem } from '../../utils/questionTier'
 import { ladderOn } from '../kit/fightSettings'
 import { withPoolChoicesAll } from '../kit/fightChoices'
 import { checkChoices } from '../kit/choiceCheck'
+import { subjectOptionsLine } from '../../utils/teachStyle'
 import {
   buildMapPrompt, buildAreaPrompt, buildQuizPrompt, buildMapEditPrompt, buildPlacementPrompt,
   parseQuestions, fitQuestionsToKind, itemIdFor, buildBossNamePrompt, parseBossName, buildQuizCheckPrompt, parseQuizCheck, ROLE, JOB, MAX_TOKENS, QUIZ_SIZE, QUIZ_PER_ITEM_MAX,
@@ -193,7 +194,7 @@ export function makeQuiz(ctx, modeId, area, node, opts = {}) {
     isLanguage,
     t: ctx.t,
   })
-  const checked = async (qs) => applyOptionCheck(qs, await checkChoices(ctx.ai, qs, { isLanguage, learnLang: ctx.subject?.learnLang || '', role: ROLE.quizCheck, job: JOB.quizCheck }))
+  const checked = async (qs) => applyOptionCheck(qs, await checkChoices(ctx.ai, qs, { isLanguage, learnLang: ctx.subject?.learnLang || '', role: ROLE.quizCheck, job: JOB.quizCheck, styleNote: subjectOptionsLine(ctx.subject) }))
   // The pool, the check and the refill run ONCE per quiz too (two callers at once, StrictMode's double mount, made
   // two option checks and two fresh-options calls, each answer landing on a different screen).
   return once(`quizopts:${modeId}:${area.id}:${node.id}`, () => once(`quiz:${modeId}:${area.id}:${node.id}`, () => makeQuizNow(ctx, modeId, area, node, opts))

@@ -34,7 +34,9 @@ const NUMERIC = /^[\p{N}\s.,:/%°$€£¥+\-–]+[\p{L}%°]{0,6}$/u
 
 // What the card asks the learner to reach. input: { isLanguage, front, back, kind (a Legends item's kind: term, rule,
 // skill), aiGoal (the writer's own statement, kept when valid for the mode) } → one of GOALS.
-export function questionGoal({ isLanguage = false, front = '', back = '', kind = '', aiGoal = '' } = {}) {
+// `fallback`: the goal when the card's shape says nothing clearer (the deck style's, utils/teachStyle.js styleGoalFallback:
+// a line of a text learned word for word is a fact to reproduce, never a concept to explain); default 'concept'.
+export function questionGoal({ isLanguage = false, front = '', back = '', kind = '', aiGoal = '', fallback = '' } = {}) {
   const ai = shapeGoal(aiGoal, isLanguage)
   if (ai) return ai
   const f = str(front)
@@ -53,7 +55,7 @@ export function questionGoal({ isLanguage = false, front = '', back = '', kind =
   if (FORMULA.test(f) || (FORMULA.test(firstLine(b)) && /[\p{L}]\s*[=]/u.test(firstLine(b)))) return 'formula'
   const ans = firstLine(b)
   if (NUMERIC.test(ans) || (wordCount(ans) <= 3 && /\?\s*$/.test(f))) return 'fact'
-  return 'concept'
+  return shapeGoal(fallback, false) || 'concept'
 }
 // A goal written by a model ("Concept", " fact. ") → a known goal for this kind of mode, or ''.
 export function shapeGoal(v, isLanguage = null) {
@@ -69,7 +71,7 @@ export const goalAllowsHint = (goal) => LANGUAGE_GOALS.includes(goal)
 const CACHE_MAX = 500
 const cache = new Map()
 export function cardGoal(input = {}) {
-  const key = [input.isLanguage ? 1 : 0, input.kind || '', input.aiGoal || '', str(input.front), str(input.back).slice(0, 400)].join('|')
+  const key = [input.isLanguage ? 1 : 0, input.kind || '', input.aiGoal || '', input.fallback || '', str(input.front), str(input.back).slice(0, 400)].join('|')
   if (cache.has(key)) return cache.get(key)
   const g = questionGoal(input)
   cache.set(key, g)

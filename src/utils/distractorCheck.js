@@ -66,14 +66,14 @@ export function swapFlagged(set, flagged, { min = 2 } = {}) {
 // question was rejected (the code guard: also right, another form of the answer; or the check above), the model is
 // asked ONCE for new ones, told which were rejected and why. The caller runs the same guard over the reply.
 // items: [{ question, answer, accepted: [...], rejected: [{ option, why }] }]
-export function buildFreshOptionsPrompt(items, { isLanguage = false, learnLang = '' } = {}) {
+export function buildFreshOptionsPrompt(items, { isLanguage = false, learnLang = '', styleNote = '' } = {}) {
   const rows = (items || []).map((it, i) => {
     const rej = (it.rejected || []).filter((r) => r && r.option)
     return `${i}. Question: ${clip(it.question, 400)}\n   Correct answer: ${clip(it.answer, 120)}${(it.accepted || []).length > 1 ? `\n   Also accepted: ${it.accepted.filter((a) => a !== it.answer).map((a) => `"${clip(a, 80)}"`).join(', ')}` : ''}${it.prefix ? `\n   The learner sees the hint "${clip(it.prefix, 40)}": every wrong option starts the same way` : ''}${rej.length ? `\n   Rejected options (never again): ${rej.map((r) => `"${clip(r.option, 80)}" (${clip(r.why, 80)})`).join(', ')}` : ''}`
   })
   return {
     system: `You write WRONG options for multiple-choice questions whose earlier wrong options were all rejected. For each question write 3 new options that are CLEARLY WRONG answers to it (no fair teacher would accept them: never a synonym, another form or spelling of the answer, a word the answer contains, or a value that is also right), the same kind of thing as the correct answer${isLanguage ? ` (${learnLang || 'learned-language'} words or phrases with the same number of words and the same part of speech)` : ' (terms or values from the same subject)'}, tempting only to someone who half-knows it. Never repeat a rejected option. Reply with JSON only: {"options": [{"i": <question index>, "wrong": ["...", "...", "..."]}]}. ${NO_DASH}`,
-    user: rows.join('\n'),
+    user: styleNote ? `${rows.join('\n')}\n\n${styleNote}` : rows.join('\n'), // the deck's style (styleOptionsLine)
   }
 }
 // → Map(index → [wrong option texts]) or null when the reply is unusable.

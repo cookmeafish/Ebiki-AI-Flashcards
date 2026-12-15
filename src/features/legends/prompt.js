@@ -6,6 +6,7 @@ import { MOTIFS, PALETTES, AREAS, ITEMS, NODES, LESSONS, PER_LESSON, STORY, CAN_
 import { TIERS } from './placement'
 import { tierInstruction, CLEAR_ANSWER_RULE, QUESTION_CHECK_RULES, TEACHING_STYLE_RULE, clampTier } from '../../utils/questionTier'
 import { cardGoal, goalLine } from '../../utils/questionGoal'
+import { styleLine, stageOf, subjectReviewLine, subjectGoalFallback } from '../../utils/teachStyle'
 import { distractorRule } from '../../utils/choicePool'
 import { canonKeys } from '../../utils/aiJson'
 
@@ -38,7 +39,7 @@ const cueRule = (s) => `A typed answer asks for ONE form: right after the blank 
 
 // THE QUESTION GOAL (utils/questionGoal.js): what each card or item needs the learner to reproduce or understand. Every
 // card line carries its goal; this block says what each goal asks at each tier present.
-const goalOf = (subject, x) => cardGoal({ isLanguage: !!subject.isLanguage, front: x?.front, back: x?.back, kind: x?.kind })
+const goalOf = (subject, x) => cardGoal({ isLanguage: !!subject.isLanguage, front: x?.front, back: x?.back, kind: x?.kind, fallback: subjectGoalFallback(subject) })
 export function goalsBlock(subject, things = []) {
   const seen = new Map()
   for (const x of things || []) {
@@ -51,7 +52,16 @@ export function goalsBlock(subject, things = []) {
   return [
     'THE QUESTION GOAL: every card/item above is marked with its GOAL (what it needs the learner to reproduce or understand). Each question must serve its goal at its tier:',
     ...[...seen.values()].sort((a, b) => a.g.localeCompare(b.g) || a.t - b.t).map(({ g, t }) => `- GOAL ${g}${tiered ? ` at TIER ${t}` : ''}: ${goalLine(g, t)}`),
+    // THE DECK STYLE (utils/teachStyle.js): how this deck frames its questions, once per ladder stage present.
+    ...styleLines(subject, [...seen.values()].map((x) => x.t)),
   ].join('\n')
+}
+const styleLines = (subject, tiers) => {
+  const style = subject?.deckStyle?.id
+  if (!style || style === 'general') return []
+  const byStage = new Map()
+  for (const t of tiers.sort((a, b) => a - b)) if (!byStage.has(stageOf(t))) byStage.set(stageOf(t), t)
+  return [...byStage.values()].map((t) => `- ${byStage.size > 1 ? `TIER ${t} and near: ` : ''}${styleLine(style, '', t, subject.deckStyle.custom)}`).filter((l) => l.length > 4)
 }
 
 const scope = (s) => (s.isLanguage
@@ -313,6 +323,7 @@ export function buildQuizCheckPrompt(subject, items, questions) {
       'Also BAD: a question naming a city, region, country or person that neither the material below nor the learner\'s own context above names.',
       `Learning material (front = back):\n${itemList(items, 600, subject)}`,
       goalsBlock(subject, items),
+      subjectReviewLine(subject), // the deck style's trap (utils/teachStyle.js), like Study's review pass
       `Questions:\n${questions.map(row).join('\n')}`,
     ].filter(Boolean).join('\n'),
   }

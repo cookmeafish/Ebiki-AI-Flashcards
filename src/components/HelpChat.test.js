@@ -57,7 +57,7 @@ describe('Help knows every screen and every action', () => {
     const p = buildSystemPrompt({ activeTab: 'chat', activeMode: { name: 'X' }, legendsAvailable: true })
     const offered = [...p.matchAll(/<action>\{"type":"([a-z_]+)"/g)].map((m) => m[1]).sort()
     // App.jsx onAction branches (Help): keep in sync when adding one (CLAUDE.md: CAPABILITIES text + onAction + receipt).
-    expect(offered).toEqual(['deck_edit', 'legends_edit', 'question_preference', 'set_dialect'])
+    expect(offered).toEqual(['deck_edit', 'legends_edit', 'question_preference', 'set_deck_style', 'set_dialect'])
     const noLegends = buildSystemPrompt({ activeTab: 'chat', activeMode: { name: 'X' } })
     expect(noLegends).not.toMatch(/legends_edit/)
   })

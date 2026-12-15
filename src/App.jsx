@@ -27,6 +27,7 @@ import { LANGS, langFromName, isDistinctSpoken, langDisplayName } from './config
 import { splitTapTokens, tapClean, tapLongEnough, tapAllowed, splitCueParts } from './utils/tapTokens'
 import { makeT, APP_LANGUAGES, LANGUAGES, langMeta, I18N_LANGS, loadLocale } from './i18n'
 import { fieldQuestion } from './utils/fieldQuestion'
+import { exactQuestion, exactText } from './utils/exactQuestion'
 import { useLocale } from './i18n/useLocale'
 import { ADAPTIVE_STRUGGLE_LAPSES } from './config/study'
 import { questionDepthOf, depthPlan as depthPlanFor, rateStudyCard, oneQMissNeedsRequeue, DEFAULT_QUESTION_DEPTH, questionLadderOn, answeredByChoice } from './utils/studyDepth'
@@ -66,10 +67,11 @@ import DeckSwitch, { openHeaderDeckPicker } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
-import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel, SMALL_DECK } from './utils/choicePool'
+import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel, SMALL_DECK, dropOptionsNamedInQuestion } from './utils/choicePool'
 import { shapeRemembered, cardKeyFor, remember, rememberedFor, mergeRemembered } from './utils/rememberedAnswers'
 import { buildDistractorCheckPrompt, parseDistractorCheck, swapFlagged } from './utils/distractorCheck'
 import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
+import { deckStyleInfo, deckTeachStyle, styleCatalogue, creationStylePatch, studioStylePatch, needsStylePick, buildStylePickPrompt, parseStylePick, styleGradingRule, styleAppealRule, styleSignature, teachStylePatch, styleOptionsLine, styleChoiceForm, patchStyle, styleGoalFallback, styleGrading } from './utils/teachStyle'
 import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choicePromptFor } from './utils/prefixHint'
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
 import { flattenConfig, diffConfig } from './utils/configDiff'
@@ -7502,6 +7504,67 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     }
   }
 
+  // THE DECK STYLE PICK (utils/teachStyle.js, design section 4): a subject deck with no stored style, a key and a
+  // description of 4+ words gets ONE cheap background pick (job deck.style), stored as Ebi's pick. Fail-soft: until
+  // then (or with no key) the keyword guess applies. Once per deck and description per page life; the result lands
+  // only on the same deck, still unpicked, with the same description (pinned id, re-read from the live list).
+  const deckStyleTriedRef = useRef(new Set())
+  useEffect(() => {
+    if (!configLoaded || !modesLoadedRef.current || isOverlay || !apiKey || !needsStylePick(activeMode)) return
+    const modeId = activeMode.id
+    const about = String(activeMode.description || '').trim()
+    const key = `${modeId}|${about}`
+    if (deckStyleTriedRef.current.has(key)) return
+    deckStyleTriedRef.current.add(key)
+    // An answer that named no usable style is remembered on this device (by deck and description), so a reload does
+    // not pay for the same call again; a failed CALL is not remembered (it may work next time).
+    const UNUSABLE = 'ebiki-deck-style-unusable'
+    const unusable = platform.kv.getJson(UNUSABLE, [])
+    if (Array.isArray(unusable) && unusable.includes(key)) return
+    ;(async () => {
+      try {
+        const text = await aiCall(apiKey, 'You pick how a study deck\'s quiz questions are framed. Always respond with one valid JSON object.',
+          buildStylePickPrompt({ name: activeMode.ankiDeck || activeMode.name, description: about }), resolveJobModel('deck.style'), { silent: true, maxTokens: 600 })
+        const patch = parseStylePick(parseAiJson(text))
+        if (!patch) {
+          const list = platform.kv.getJson(UNUSABLE, [])
+          platform.kv.setJson(UNUSABLE, [...(Array.isArray(list) ? list : []).filter((k) => k !== key), key].slice(-50))
+          return
+        }
+        const live = modesRef.current.find((m) => m.id === modeId)
+        if (!live || String(live.description || '').trim() !== about || !needsStylePick(live)) return
+        updateModeById(modeId, patch)
+      } catch (err) {
+        console.warn('[Deck style] pick failed (the guess stays):', err.message)
+      }
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [configLoaded, activeMode?.id, activeMode?.description, activeMode?.type, apiKey])
+
+  // "Let Ebi choose" / "Let Ebi design one" (How this deck teaches): a pick by hand, for the active deck (id pinned).
+  // → 'ok' | 'guess' (no key: the stored pick is dropped and the guess applies) | 'failed'.
+  const redoDeckStyle = async ({ custom = false } = {}) => {
+    const modeId = activeModeIdRef.current
+    const rec = modesRef.current.find((m) => m.id === modeId)
+    if (!rec || rec.type === 'language') return 'failed'
+    const clear = { teachStyle: undefined, teachStyleSource: undefined, customStyle: undefined }
+    if (!apiKey) {
+      if (custom) return 'failed'
+      return updateModeById(modeId, clear) ? 'guess' : 'failed'
+    }
+    try {
+      const text = await aiCall(apiKey, 'You pick how a study deck\'s quiz questions are framed. Always respond with one valid JSON object.',
+        buildStylePickPrompt({ name: rec.ankiDeck || rec.name, description: rec.description, custom }), resolveJobModel('deck.style'), { silent: true, maxTokens: 800 })
+      const patch = parseStylePick(parseAiJson(text))
+      if (!patch || (custom && patchStyle(patch) !== 'custom')) return 'failed'
+      if (!modesRef.current.some((m) => m.id === modeId)) return 'failed'
+      return updateModeById(modeId, patch) ? 'ok' : 'failed'
+    } catch (err) {
+      console.warn('[Deck style] pick by hand failed:', err.message)
+      return 'failed'
+    }
+  }
+
   // Bumped when the selected deck changes under Discover (the reset below): work started for the old deck drops.
   const discoverDeckSwitchRef = useRef(0)
   // A stored profile is the deck's only if it was built for the deck selected NOW (older ones carry no deck).
@@ -8866,7 +8929,8 @@ Return ONLY a JSON array (no markdown):
   // miscounted answerIdx marked a wrong option green and graded the right pick as a miss. Exactly one
   // option matching an accepted answer → that one is correct. Two matching → two right answers, so the
   // question goes typed (null). None matching (the options are phrased differently) → the model's pick.
-  const buildChoices = (rawChoices, rawIdx, accepted) => {
+  // `namedIn` (a name-it deck's question): wrong options the question already names are dropped (choicePool.js).
+  const buildChoices = (rawChoices, rawIdx, accepted, namedIn = '') => {
     // An index sent as the string "2" is the index (kit/grade.js reads it the same way), unless a choice IS "2": every
     // question of such a reply lost its options (the ladder's "Show choices" with them).
     if (typeof rawIdx === 'string' && /^\s*\d+\s*$/.test(rawIdx) && Array.isArray(rawChoices) && !rawChoices.some((c) => String(c ?? '').trim() === rawIdx.trim())) rawIdx = Number(rawIdx)
@@ -8892,8 +8956,9 @@ Return ONLY a JSON array (no markdown):
         correctText = hits.includes(correctText) ? correctText : (hits.find((h) => norm(h) !== fold(h)) || hits[0])
       } else if (hits.length === 1) correctText = hits[0]
     }
-    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]] }
-    return { choices: opts, answerIdx: opts.indexOf(correctText) }
+    const shown = namedIn ? dropOptionsNamedInQuestion(opts, correctText, namedIn) : opts
+    for (let i = shown.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shown[i], shown[j]] = [shown[j], shown[i]] }
+    return { choices: shown, answerIdx: shown.indexOf(correctText) }
   }
 
   // `split` (the session's first card only, see beginStudy): { part: 'first' } writes Q1 alone (a small reply, back
@@ -8934,7 +8999,13 @@ Return ONLY a JSON array (no markdown):
     const isLanguage = activeMode.type === 'language'
     // THE QUESTION GOAL (utils/questionGoal.js): what this card needs the learner to reproduce or understand, decided
     // before the question is written; every tier's instruction carries it, and the review pass judges against it.
-    const goal = cardGoal({ isLanguage, front, back })
+    // THE DECK STYLE (utils/teachStyle.js): how this deck's questions are framed; its line follows the goal's, and it
+    // gives the goal a card falls to when its shape says nothing clearer (a word-for-word line is a fact).
+    const deckStyle = deckStyleInfo(activeMode)
+    // A deck learned WORD FOR WORD: every question asks for the card's own words with accepted answers (an open
+    // question would pass a misquote). Read by the deep question, the guard below and the give-up set.
+    const wordingDeck = !isLanguage && styleGrading(deckStyle.id, deckStyle.custom) === 'wording'
+    const goal = cardGoal({ isLanguage, front, back, fallback: isLanguage ? '' : styleGoalFallback(deckStyle.id) })
 
     // Two DISTINCT languages — never conflate them:
     //  learnLang = the language being LEARNED → the answer (and target-language sentences) are in it
@@ -8961,7 +9032,9 @@ Return ONLY a JSON array (no markdown):
     const cueExempt = (qi) => dual && (tierTeaches(tierAt(qi)) || tierOpen(tierAt(qi), isLanguage))
     const needsCueAt = (q, qi) => !cueExempt(qi) && needsLetterCue(q, isLanguage, cueChoices)
 
-    const deepQ = isLanguage
+    const deepQ = wordingDeck
+      ? `Q${n} (WORD FOR WORD): Ask for the card's whole text from its reference alone (type "recall"), with those exact words in acceptedAnswers. Never an open question.`
+      : isLanguage
       ? `Q${n} (USAGE/DEPTH): Test deeper PRACTICAL command of the ${learnLang} word in a way a LEARNER can actually answer, e.g. use it correctly in a short sentence, pick it over a close synonym for a given context, choose the right form for a stated subject/time, give its opposite, or a common collocation. Stay within the everyday/general meaning unless the card explicitly indicates a specialized domain. DO NOT ask the student to EXPLAIN grammar/spelling theory, orthographic or etymological rules, or to use metalinguistic terminology (e.g. NEVER "explica qué cambio ortográfico ocurre / por qué se añade la y / qué regla se aplica"). Test USING the language, not describing its rules. Phrase the question in ${quizLang}.`
       : `Q${n} (DEEP UNDERSTANDING): May freely name the subject. Test HOW, WHY, WHEN, or process. E.g. "Explain how X works" or "What distinguishes X from Y?" Open-ended, student demonstrates conceptual depth.`
 
@@ -8976,12 +9049,14 @@ Return ONLY a JSON array (no markdown):
       part === 'rest'
         ? `Question 1 of this card is already written and will be asked separately${firstAsked ? `: "${firstAsked}"` : ''}. Do NOT repeat it or test the same angle. Generate ONLY the remaining ${count} question${count === 1 ? '' : 's'}, each at the tier given below (the ladder climbs one tier per question):`
         : `Generate exactly ${count} question${count === 1 ? '' : 's'}, each at the tier given below. THE QUESTION LADDER: the tier comes from how well the learner already knows this card (Anki's schedule), so follow it exactly: never easier, never harder.`,
-      ...callTiers.map((tr, i) => `Q${i + 1}: ${tierInstruction(tr, { isLanguage, learnLang, quizLang, goal })}`),
+      ...callTiers.map((tr, i) => `Q${i + 1}: ${tierInstruction(tr, { isLanguage, learnLang, quizLang, goal, style: deckStyle.id, custom: deckStyle.custom })}`),
     ].join('\n')
     // Tiers climbing question by question (thorough mode): each question's own line (tierInstruction above) carries its
     // tier's goal; this block lists the goal line for every tier the set uses (one line when they are all the same).
     const goalTiers = ladderTiers ? [...new Set(ladderTiers)] : [2]
-    const goalText = goalTiers.length > 1 ? goalTiers.map((tr) => `At TIER ${tr}: ${goalLine(goal, tr)}`).join('\n') : goalLine(goal, goalTiers[0])
+    const goalText = goalTiers.length > 1
+      ? goalTiers.map((tr) => `At TIER ${tr}: ${goalLine(goal, tr)}`).join('\n')
+      : goalLine(goal, goalTiers[0]) // the style line rides on each Q line (tierInstruction's `style`), never twice
     const goalBlock = `\n\n${goalText} (Every question serves this goal; state it as "goal" in each question's JSON. If this goal is clearly wrong for the card, use the right one and say so in "goal".)`
     const orderRules = ladderOrder ? ladderOrder : part === 'first'
       ? `Generate ONLY the first question of this card (its other questions are written separately):\n${isLanguage ? q1Language : q1General}`
@@ -9005,7 +9080,10 @@ Return ONLY a JSON array (no markdown):
     // Multiple-choice practice session: every question must be answerable by picking ONE option.
     // The distractor rules replace the inline-cue burden — options only need ONE defensible answer.
     const dualBlock = `\nDUAL QUESTIONS: REQUIRED:\n- Every question is shown TYPED by default, and the learner may switch THAT question to options. Write each question so it reads right both ways: never mention options, never "which of these".\n- For EACH question ALSO return "choices": exactly 4 options, 1 correct + 3 clearly WRONG distractors of the same kind as the answer (same part of speech / category / level of detail) that fit the question grammatically and tempt someone who half-knows it, but are NEVER defensible as correct (no synonyms or alternate spellings of the answer), and "answerIdx": the 0-based index of the correct option.\n- The correct option must be EXACTLY one of the acceptedAnswers. For an open question (type "explanation"), the 4 options are short sentences or statements and exactly ONE is correct (for a sentence task: the only sentence that uses the word correctly with the card's meaning).\n- Write the options in the same language as the expected answer${isLanguage ? ` (${learnLang})` : ''}; keep each SHORT.\n- ${distractorRule(isLanguage, learnLang)}\n- Keep the sense cue; never write letters of the answer (the app adds a hint of its first letters to the typed question and hides it while the options show).\n`
-    const choicesBlock = dual ? dualBlock : !wantChoices ? '' : `\nMULTIPLE-CHOICE SESSION: REQUIRED:\n- Every question will be answered by picking ONE option from a list, never by typing. Do NOT generate open "explain in your own words" questions: where a depth/usage question is called for, ask it as something with ONE selectable answer (e.g. "Which sentence uses the word correctly?", "Which statement about X is true?", "Which option means ...?"). Use type "recall" or "fill_blank" for every question.\n- For EACH question ALSO return:\n  "choices": exactly 4 options, 1 correct + 3 plausible but clearly WRONG distractors. Distractors must be the same kind of thing as the answer (same part of speech / same category / same level of detail), must fit the question grammatically, and must be tempting to someone who half-knows the material, but NEVER defensible as correct. NEVER include two options that could both be argued correct (no synonyms of the answer, no alternate spellings of it).\n  "answerIdx": the 0-based index of the correct option within "choices".\n- The correct option must be EXACTLY one of the acceptedAnswers (same casing rules aside).\n- Write the options in the same language as the expected answer${isLanguage ? ` (${learnLang})` : ''}; keep each option SHORT (a word, phrase, or one short sentence).\n- ${distractorRule(isLanguage, learnLang)}\n- With options visible, first-letter cues would give the answer away, do NOT add "empieza con"-style letter cues to the question text; a sense/nuance cue is still fine.\n`
+    // The deck style's choice-only form and wrong-option rule (utils/teachStyle.js; none for language or general decks).
+    const styleChoice = isLanguage || deckStyle.id === 'general' ? '' : `\n- This deck's style asks, with options only: ${styleChoiceForm(deckStyle.id, deckStyle.custom)}. ${styleOptionsLine(deckStyle.id, deckStyle.custom)}`
+    // Dual questions (the ladder, on by default) carry it too: their options ARE the choice-only form.
+    const choicesBlock = dual ? (styleChoice ? `${dualBlock.trimEnd()}${styleChoice}\n` : dualBlock) : !wantChoices ? '' : `\nMULTIPLE-CHOICE SESSION: REQUIRED:${styleChoice}\n- Every question will be answered by picking ONE option from a list, never by typing. Do NOT generate open "explain in your own words" questions: where a depth/usage question is called for, ask it as something with ONE selectable answer (e.g. "Which sentence uses the word correctly?", "Which statement about X is true?", "Which option means ...?"). Use type "recall" or "fill_blank" for every question.\n- For EACH question ALSO return:\n  "choices": exactly 4 options, 1 correct + 3 plausible but clearly WRONG distractors. Distractors must be the same kind of thing as the answer (same part of speech / same category / same level of detail), must fit the question grammatically, and must be tempting to someone who half-knows the material, but NEVER defensible as correct. NEVER include two options that could both be argued correct (no synonyms of the answer, no alternate spellings of it).\n  "answerIdx": the 0-based index of the correct option within "choices".\n- The correct option must be EXACTLY one of the acceptedAnswers (same casing rules aside).\n- Write the options in the same language as the expected answer${isLanguage ? ` (${learnLang})` : ''}; keep each option SHORT (a word, phrase, or one short sentence).\n- ${distractorRule(isLanguage, learnLang)}\n- With options visible, first-letter cues would give the answer away, do NOT add "empieza con"-style letter cues to the question text; a sense/nuance cue is still fine.\n`
 
     const generalBlock = isLanguage ? '' : `\nGENERAL STUDY MODE: REQUIRED:\n- This is a general study mode for the subject "${activeMode.name}"${activeMode.description ? ` (${activeMode.description})` : ''}. It is NOT a language course.\n- Match the question style to what the subject actually IS: exam-style for certifications, applied "what would you do/use" for practical skills and procedures, notation/theory for music or math, cause/effect for science or history. The card and the subject decide, never force one template onto every subject.\n- Write EVERY question, instruction, and all framing in ${quizLang} (that is the language Ebi speaks to this student).\n- Do NOT generate language-learning questions: never ask the student to translate, never ask "how do you say X in <language>", never ask "in <language>, what word/noun/verb…", and never quiz a word's gender, article, or conjugation. Speaking ${quizLang} does not make this a ${quizLang} course, it is still purely about "${activeMode.name}".\n- Even if a card's term is written in another language, test the underlying CONCEPT, fact, or meaning, not vocabulary translation. The expected answer is the term/concept exactly as it appears on the card (subject terms/proper names stay as-is on the card, untranslated).\n`
     const languageBlock = isLanguage ? `\nLANGUAGE MODE: REQUIRED:\n- The student is LEARNING ${learnLang}. The EXPECTED ANSWER is ALWAYS the ${learnLang} word/phrase on the card, regardless of which side it's on.\n- Identify the ${learnLang} word on the card (the one NOT written in ${userLang}), that is the answer. The ${userLang} side is just the meaning/hint.\n- "acceptedAnswers" MUST contain the ${learnLang} word (lowercase, plus close variants with/without accents). NEVER put the ${userLang} meaning in acceptedAnswers.\n- EBI SPEAKS ${quizLang}: write all instructions, question framing, and feedback in ${quizLang}.${sameLang ? '' : ` EXCEPTION: a fill-in-the-blank/example SENTENCE that must contain the ${learnLang} answer stays in ${learnLang} (you cannot blank a ${learnLang} word out of a ${quizLang} sentence), only the wrapper instruction around it is in ${quizLang}.`}\n- LANGUAGE NAMES = ENDONYMS: whenever a question written in ${quizLang} names a language, use that language's OWN name (its endonym), NEVER the English name. So a Spanish question says "en español" (never "en Spanish"), a French one "en français", Japanese "日本語で", German "auf Deutsch". Do NOT drop English language names into non-English text.\n- Treat the word in its BROADEST everyday meaning. If the card text doesn't pin down a specific domain, do NOT restrict questions to specialized contexts (programming, medicine, law, military, etc.). Example: "puntero" alone could be a clock hand, laser pointer, finger, or mouse cursor, don't assume programming.\n- BUT if the card text explicitly indicates a domain (e.g. back says "Pointer (C/C++)", tag mentions a field), quiz within that domain.\n- PREFERRED-TERM AWARENESS: if the card's back notes that a DIFFERENT ${learnLang} word is more common for one of its meanings (a "Uso:"-style line naming a preferred synonym, e.g. barro's card noting that everyday speech prefers "lodo" for mud), do NOT build questions that present the headword as the default word for THAT meaning, quiz the meanings the headword IS the default term for instead, and let the cue's sense note reflect the word's own core sense.${dialectRule()}${wantHints ? `\n- WORD HINTS: for EACH question, also return a "glosses" object giving a SHORT translation (1-3 words) for EVERY word shown in the question text, INCLUDING short function words (articles, pronouns, prepositions, conjunctions: "se", "el", "que", "y", "no", …) and the words inside any parenthetical (…) cue, EXCEPT ONLY the answer word, the blank, quoted single letters, and any word whose translation would reveal the answer: a ${learnLang} word gets a short ${userLang} meaning, a ${userLang} word gets its ${learnLang} equivalent. Every key must be ONE single word, spelled EXACTLY as it appears in the question (keep accents). Skip bare punctuation and numbers. Missing words leave the learner unable to read that part of the question, cover them ALL.` : ''}\n` : ''
@@ -9021,14 +9099,14 @@ Return ONLY a JSON array (no markdown):
     // parsed set when the final attempt itself fails (a 429): the good questions were thrown away for the
     // give-up set before.
     let lastParsed = null
-    const lastResort = ({ questions, leakExempt, cueTypedFallbacks }) => {
+    const lastResort = ({ questions, leakExempt, cueTypedFallbacks, drop }) => {
       const scrubbed = questions.map((q, qi) => {
         let out = leakExempt(qi) ? q : scrubAnswerFromQuestion(q)
         // Still leaking after the scrub (accents or marks the scrub could not match): dropped, never shipped.
         if (out !== q && ((blankedSubject(out) && !blankedSubject(q)) || questionAnswerLeak(out))) return null // the model's own blank is fine
         if (needsCueAt(out, qi)) out = appendLetterCue(out)
         return out
-      }).filter(Boolean)
+      }).filter((q) => q && !(drop && drop(q)))
       return scrubbed.length ? cueTypedFallbacks(scrubbed) : null
     }
     // Every set handed out: each question tagged with its tier and given its PREFIX HINT (utils/prefixHint.js, as fights do).
@@ -9051,7 +9129,7 @@ Return ONLY a JSON array (no markdown):
         // A question that arrives without usable choices keeps choices:null — the UI falls back to
         // typed input for it and the whole card is then graded by the AI path instead of locally.
         const acceptedAnswers = (q && Array.isArray(q.acceptedAnswers)) ? expandSlashAnswers(q.acceptedAnswers.map(a => String(a).toLowerCase().trim())) : []
-        const built = ((wantChoices || dual) && q && typeof q === 'object') ? buildChoices(q.choices, q.answerIdx, acceptedAnswers) : null
+        const built = ((wantChoices || dual) && q && typeof q === 'object') ? buildChoices(q.choices, q.answerIdx, acceptedAnswers, !isLanguage && deckStyle.id === 'identify' ? String(q.question || '') : '') : null
         const choices = built ? built.choices : null, answerIdx = built ? built.answerIdx : null
         return {
           question: typeof q === 'string' ? q : (q.question || ''),
@@ -9088,15 +9166,22 @@ Return ONLY a JSON array (no markdown):
       // makes sense when options exist). Deterministic skeleton, no regeneration: a retry here would
       // ask for letters on the real multiple-choice questions too.
       const cueTypedFallbacks = (qs) => ((!wantChoices || dual) ? qs : qs.map((q) => (!questionHasChoices(q) && needsLetterCue(q, isLanguage, false)) ? appendLetterCue(q) : q))
-      if (leaked.length === 0 && missingCue.length === 0) return finish(cueTypedFallbacks(questions))
+      // A WORD-FOR-WORD deck (utils/teachStyle.js styleGrading 'wording'): only the exact words count, so an open
+      // question or one with no accepted answer could pass a misquote (a judge caught one). Rewritten like a leak;
+      // still open after the retries = dropped.
+      const notExact = (q) => wordingDeck &&(!q.acceptedAnswers.length || q.type === 'explanation')
+      const openOnExact = questions.map((q, qi) => (notExact(q) ? qi : -1)).filter((i) => i >= 0)
+      if (leaked.length === 0 && missingCue.length === 0 && openOnExact.length === 0) return finish(cueTypedFallbacks(questions))
+      const exactNote = openOnExact.length ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED: question(s) ${openOnExact.map((i) => i + 1).join(', ')} were open or had no accepted answer. This deck is learned WORD FOR WORD: every question asks for the text's own words (type "recall" or "fill_blank") and lists those exact words in acceptedAnswers.` : ''
 
-      lastParsed = { questions, leakExempt, cueTypedFallbacks }
+      // `drop`: an open question on a word-for-word deck goes AFTER the scrub (positions name the tiers there).
+      lastParsed = { questions, leakExempt, cueTypedFallbacks, drop: notExact }
       if (attempt < 2) {
         if (leaked.length) console.warn(`[Study] answer leaked into question text (attempt ${attempt + 1}) for "${front}":`, leaked.join(', '))
         if (missingCue.length) console.warn(`[Study] question(s) missing first-letter cue (attempt ${attempt + 1}) for "${front}":`, missingCue.map((i) => `Q${i + 1}`).join(', '))
         leakRetryNote =
           (leaked.length ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED: the answer itself appeared inside a question's text (${leaked.map((w) => `"${w}"`).join(', ')}). Rewrite the questions from scratch so they read naturally WITHOUT the target word or ANY acceptedAnswers entry anywhere in the question text, not even inside the parenthetical sense cue. Describe the meaning in other words entirely.` : '') +
-          (missingCue.length ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED: question(s) ${missingCue.map((i) => i + 1).join(', ')} do not pin a single word. Their answer is written in Han characters or kana, which the app cannot hint, so inside the question text include a compact parenthetical cue phrased in ${quizLang} with a sense note ruling out the synonyms AND the first sound of the answer's reading in quotes (a kana like 「は」, or a pinyin or romaji initial). Never write the answer itself inside the cue.` : '')
+          (missingCue.length ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED: question(s) ${missingCue.map((i) => i + 1).join(', ')} do not pin a single word. Their answer is written in Han characters or kana, which the app cannot hint, so inside the question text include a compact parenthetical cue phrased in ${quizLang} with a sense note ruling out the synonyms AND the first sound of the answer's reading in quotes (a kana like 「は」, or a pinyin or romaji initial). Never write the answer itself inside the cue.` : '') + exactNote
         continue
       }
       // Last resort after two regenerations: scrub any leak, and GUARANTEE the first-letter cue by
@@ -9127,10 +9212,13 @@ Return ONLY a JSON array (no markdown):
     const fallback = [
       isLanguage
         ? { question: tt('qfb_wordFor', { meaning: backShort }), type: 'recall', hint1: null, hint2: null, acceptedAnswers: forms.length ? forms : [firstForm] }
+        : wordingDeck && exactText(back)
+        // A word-for-word deck: the card's own words, never an open question (it would pass a misquote).
+        ? { question: tt('qfb_exactLine', { front }), type: 'recall', hint1: null, hint2: null, acceptedAnswers: [exactText(back).toLowerCase()] }
         : { question: /[?？]\s*$/.test(front) ? front : tt('qfb_whatKnow', { front }), type: 'explanation', hint1: null, hint2: null, acceptedAnswers: [] },
       { question: tt('qfb_explain'), type: 'explanation', hint1: null, hint2: null, acceptedAnswers: [] },
       { question: tt('qfb_why'), type: 'explanation', hint1: null, hint2: null, acceptedAnswers: [] },
-    ]
+    ].map((q, i, all) => (wordingDeck && exactText(back) && i > 0 ? all[0] : q)) // word for word: no open questions (the count kept)
     // The give-up question quotes the back, which often holds the headword itself ("el paraguas: umbrella"):
     // it is scrubbed like every generated question before it is shown.
     // false, not wantChoices: fallback rows carry no choices, so they are TYPED even in a multiple-choice session.
@@ -9154,7 +9242,8 @@ Return ONLY a JSON array (no markdown):
   // Only the DIALECT invalidates saved questions (it changes their words). Question-style preferences do
   // not: Fix question and the feedback chat add them often, and each one would have thrown away every saved
   // question. "Clear saved questions" (Settings > AI & cost, per deck) applies new preferences.
-  const questionStyleKey = (rules) => String(rules.dialect || '')
+  // + the deck's teaching style (utils/teachStyle.js): '' for general, so saved sets of an unstyled deck stay valid.
+  const questionStyleKey = (rules) => String(rules.dialect || '') + (activeMode.type === 'language' ? '' : styleSignature(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom))
   // Settings > AI & cost > "Clear saved questions" for one deck (and its subdecks), after a confirm.
   const clearSavedQuestions = async (deck) => {
     if (!deck) return
@@ -9175,7 +9264,8 @@ Return ONLY a JSON array (no markdown):
         buildQuestionReviewPrompt({
           front: getCardFront(card), back: getCardBack(card).slice(0, 1500), questions: qs, isLanguage,
           learnLang: isLanguage ? learnLangName() : '', subject: `${activeMode.name}${activeMode.description ? ` (${String(activeMode.description).slice(0, 300)})` : ''}`,
-          goal: cardGoal({ isLanguage, front: getCardFront(card), back: getCardBack(card) }),
+          goal: cardGoal({ isLanguage, front: getCardFront(card), back: getCardBack(card), fallback: isLanguage ? '' : styleGoalFallback(deckTeachStyle(activeMode)) }),
+          style: deckTeachStyle(activeMode), custom: deckStyleInfo(activeMode).custom,
         }), resolveJobModel('study.review'), { silent: true, maxTokens: 500 })
       return parseQuestionReview(parseAiJson(text), qs.length)
     } catch (err) {
@@ -9235,6 +9325,16 @@ Return ONLY a JSON array (no markdown):
     // is built from its meaning (and its own example) with NO AI call, worded in "Ebi speaks" when that is one of the
     // app's languages. Only the card's first template (a reversed card's sides are not known here); anything else, or
     // a card without a usable meaning, is generated as before.
+    // A WORD-FOR-WORD deck (utils/exactQuestion.js, the deck styles design): every tier is built from the card's own
+    // words with NO AI call (judged rounds of model-written ones invented neighbouring lines and echoed shown words as
+    // hints). A card it cannot ask (no reference, a cloze, a long passage) is generated as before, under the guard.
+    if (ladderTiers && !isLanguage && styleGrading(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom) === 'wording') {
+      const xs = ladderTiers.map((tier) => exactQuestion({ front: getCardFront(card), back: getCardBack(card), tier, t: tLiveRef.current }))
+      if (xs.length && xs.every(Boolean)) {
+        await waitForChoicePool()
+        return ladderFinish(xs, ladderTiers, card, isLanguage, !!wantChoices)
+      }
+    }
     if (ladderTiers && ladderTiers.length === 1 && ladderTiers[0] === 0 && !(Number(card?.ord) > 0)) {
       // langFromName answers OCR codes ('spa'); the app's languages are matched by their English name.
       const lbl = langFromName(quizLang)?.label
@@ -9253,7 +9353,7 @@ Return ONLY a JSON array (no markdown):
       // other saved set is retired.
       kind: isLanguage && String(learnLang).toLowerCase() === String(userLangName()).toLowerCase() ? 'flash-lang' : 'flash', front: getCardFront(card), back: getCardBack(card), learnLang, quizLang,
       // THE QUESTION GOAL changes a general mode's questions (understanding, not the name): its sets are its own.
-      choices: !!wantChoices, wordHints: isLanguage && !!rules.wordHints, perCard, style: !isLanguage && cardGoal({ isLanguage, front: getCardFront(card), back: getCardBack(card) }) === 'concept' ? `${questionStyleKey(rules)}|goal:concept` : questionStyleKey(rules), // only a CONCEPT card's saved sets retire once (written before the goal, they asked to name the term); every other card keeps its sets
+      choices: !!wantChoices, wordHints: isLanguage && !!rules.wordHints, perCard, style: !isLanguage && cardGoal({ isLanguage, front: getCardFront(card), back: getCardBack(card), fallback: styleGoalFallback(deckTeachStyle(activeMode)) }) === 'concept' ? `${questionStyleKey(rules)}|goal:concept` : questionStyleKey(rules), // only a CONCEPT card's saved sets retire once (written before the goal, they asked to name the term); every other card keeps its sets
       tier: ladderTiers ? ladderTiers[0] : undefined, // the ladder: a saved easy question never comes back once the card matured
     }, perCard, () => (early
       ? (async () => {
@@ -12503,7 +12603,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         : `\n\nREFERENCE MATERIAL (the user's knowledge base for this subject, authoritative when grading factual accuracy):\n${studyKnowledge.substring(0, KNOWLEDGE_CAP)}`
       // Conjugation drills test ONE exact form, and there an accent is the tense or person, not a typo.
       const conjugationGradeRule = '\n- CONJUGATION DRILL: each question asks for one exact conjugated form (tense and subject are given). An accent that changes the form ("hablé" vs "hable", "habló" vs "hablo") makes it a DIFFERENT form: mark it INCORRECT and name the correct form. Only ignore a difference that does not change which form it is.'
-      const prompt = `Evaluate ALL answers for this flashcard at once.\n\nCard front: "${cs.front}"\nCard back: "${cs.back}"\n\n${modeType}\n\n${questionsAndAnswers}\n\n${gradingRules}${openRule}${cs.isConjugation ? conjugationGradeRule : ''}${notesInstruction}${knowledgeRef}\n\nWrite ALL feedback text in ${studyLang}.\n\nReturn a JSON array of ${cs.questions.length} objects: [{"correct": true/false, ${isLanguage ? '"variant": true only for rule (a) above, ' : ''}"feedback": "one short summary sentence", "notes": [{"type": "praise|correction|grammar|terminology|detail|tip", "text": "...", "penalize": true/false}]}]\n\nOutput ONLY raw JSON. No markdown, no backticks.`
+      // THE DECK STYLE's grading (utils/teachStyle.js): only a word-for-word deck changes it (exact passages).
+      const styleGrade = isLanguage ? '' : styleGradingRule(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom)
+      const prompt = `Evaluate ALL answers for this flashcard at once.\n\nCard front: "${cs.front}"\nCard back: "${cs.back}"\n\n${modeType}\n\n${questionsAndAnswers}\n\n${gradingRules}${styleGrade ? `\n${styleGrade}` : ''}${openRule}${cs.isConjugation ? conjugationGradeRule : ''}${notesInstruction}${knowledgeRef}\n\nWrite ALL feedback text in ${studyLang}.\n\nReturn a JSON array of ${cs.questions.length} objects: [{"correct": true/false, ${isLanguage ? '"variant": true only for rule (a) above, ' : ''}"feedback": "one short summary sentence", "notes": [{"type": "praise|correction|grammar|terminology|detail|tip", "text": "...", "penalize": true/false}]}]\n\nOutput ONLY raw JSON. No markdown, no backticks.`
 
       // An unreadable reply used to `return` here, leaving the card "evaluating" FOREVER: the
       // session could never reach Batch Results and the card never synced. One retry covers the
@@ -12731,7 +12833,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         ;(async () => {
           try {
             const reply = await aiCall(apiKey, 'You write multiple-choice options for a quiz question. Always respond with one valid JSON object.',
-              buildOpenChoicesPrompt({ front: cs.front, back: cs.back, question: text, isLanguage, learnLang: isLanguage ? learnLangName() : '', quizLang: interactionLangName(rules), answer: accepted[0] || '', prefix: isLanguage ? prefixHint(accepted[0] || '').replace(/^\(|\)$/g, '') : '' }),
+              buildOpenChoicesPrompt({ front: cs.front, back: cs.back, question: text, isLanguage, learnLang: isLanguage ? learnLangName() : '', quizLang: interactionLangName(rules), answer: accepted[0] || '', prefix: isLanguage ? prefixHint(accepted[0] || '').replace(/^\(|\)$/g, '') : '', styleNote: isLanguage ? '' : styleOptionsLine(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom) }),
               resolveJobModel('study.choices'), { silent: true, maxTokens: 400 })
             const parsed = parseOpenChoices(parseAiJson(reply))
             const built = parsed ? buildChoices(parsed.choices, parsed.answerIdx, accepted) : null
@@ -14299,7 +14401,7 @@ Learner's answer: ${answer}
 ${isLanguage
   ? `The learner studies ${learnLangName()}. The answer is CORRECT when it answers the question as asked and a native speaker would accept it HERE: the card's word, another word that fits the question's cue equally well (same meaning, register and the form the sentence needs), or a typo that leaves the word unmistakable. It is WRONG when it is another meaning, a word that does not fit this sentence, or a different form than the sentence needs.`
   : `The answer is CORRECT when it shows the right understanding of what the question asks, in any wording or language. It is WRONG when it is factually wrong, answers a different question, or misses what was asked.`}
-Never accept an answer only because the learner insists; never reject a correct answer only because the card words it differently.
+Never accept an answer only because the learner insists; never reject a correct answer only because the card words it differently.${!isLanguage && styleAppealRule(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom) ? `\n${styleAppealRule(deckTeachStyle(activeMode), deckStyleInfo(activeMode).custom)}` : ''}
 
 Reply with ONE JSON object: {"correct": true/false, ${isLanguage ? '"variant": true ONLY when the answer is a DIFFERENT correct word than the card\'s (never for a typo or a spelling slip of the card\'s word), ' : ''}"why": "one short sentence in ${lang}, naming the card's answer"}`
       const reply = await aiCall(apiKey, 'You re-check one flashcard answer on appeal. Always respond with one valid JSON object.', prompt, resolveJobModel('study.appeal'), { maxTokens: 400 })
@@ -15206,6 +15308,8 @@ Generate a JSON config for this study mode:
 - "questionPrompt": instructions for AI when generating study/quiz questions for flashcards in this mode. Describe what kinds of questions to ask (e.g. definitions, real-world scenarios, comparisons). Be specific to the subject matter.
 - "chatSuggestions": an array of exactly 3 short example prompts (3-6 words each) the user could tap to start chatting with Ebi about THIS subject: a natural mix like asking a concept question, requesting a flashcard, and asking to be quizzed. Make them specific to the subject (e.g. for Spanish: "Help me with verb conjugations", "Make a flashcard for 'correr'", "Quiz me on common phrases"; for Security+: "Explain subnetting", "Make a flashcard about DNS", "Quiz me on the OSI model").
 - "mnemonicHints": 2-3 sentences instructing a memory coach what KINDS of memory hooks work best for THIS subject: e.g. for a language: sound-alikes bridging to the learner's language plus vivid imagery, and morphology chunking for compound words; for a certification: acronym expansions, number anchors (ports, sizes), and real-world scenario associations; for music: interval patterns and reference songs. Be concrete and subject-specific.
+- "teachStyle": for a general mode, how this subject's questions are best framed, one of these (for a language mode, ""):
+${styleCatalogue()}
 - "tagCategories": array of 6-12 lowercase tag strings that make USEFUL card filters for this subject: for a LANGUAGE mode, the part-of-speech names in the learned language exactly as the tag rules would produce them; for a general mode, the subject's main category tags (never parts of speech). Then the difficulty-level tags, and the 2-4 most important category tags or prefixes (a prefix ends with "-", e.g. "verbs-").
 
 Output ONLY raw JSON. No markdown, no backticks.`
@@ -15248,6 +15352,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
         mnemonicHints: stripDashes(cardText(config.mnemonicHints)).slice(0, 600), // a list is joined, not dropped
         tagCategories: shapeTagCategories(config.tagCategories),
         ankiDeck: ankiDeckForMode || '',
+        // The deck's teaching style from the same reply (no extra call); a language mode never stores one.
+        ...creationStylePatch({ isLanguage: shapeModeType(config.type) === 'language', reply: config, source: 'ai' }),
       }
       // Frozen for a data-folder switch: saveModes writes nothing, so "created" (and onboarding moving on) lied.
       if (dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return false }
@@ -15285,7 +15391,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
   // (the owner: the Security+ course should land on a Security+ mode and deck; a fresh install had no way in). General
   // mode, the course's deck, made active. → the new id, or null when nothing was saved (the reason already shown).
   // `activate: false` keeps the current mode active (the caller moves a course there first, then switches).
-  const createCourseMode = async ({ name, description, deck, activate = true }) => {
+  const createCourseMode = async ({ name, description, deck, activate = true, style = '' }) => {
     if (!modesLoadedRef.current || dataSwitchingRef.current) { raiseNotice(t('mode_cannotSave')); return null }
     if (modeCreating || modeCreatingRef.current) return null
     modeCreatingRef.current = true
@@ -15306,6 +15412,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
         studyRules: { ...defaultGeneralStudyRules },
         chatSuggestions: [],
         ankiDeck: modeText(deck, ''),
+        // The course's declared teaching style (security course: scenario), stored as the course's pick.
+        ...creationStylePatch({ style, source: 'course' }),
       }
       const listBefore = modesRef.current, activeBefore = activeModeIdRef.current
       // Replacing the placeholder, the new mode is active whatever was asked: the old active id is gone (as createMode).
@@ -15402,6 +15510,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
       tagCategories: spec.tagCategories != null ? shapeTagCategories(spec.tagCategories) : (existing?.tagCategories || []),
       // Text, one per key, never the reserved "both" (the Anything chip), like ensureDiscoverKinds.
       discoverKinds: Array.isArray(spec.discoverKinds) ? shapeDiscoverKinds(spec.discoverKinds, 6, stripAiDashes) : (existing?.discoverKinds || []),
+      // The deck's teaching style (utils/teachStyle.js): a create takes the spec's; an edit keeps it unless renamed.
+      ...studioStylePatch(spec, existing, type === 'language'),
     }
     if (!existing) {
       built.id = mintModeId(modesRef.current)
@@ -16150,6 +16260,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
       // label = what the user reads (the deck); name = the internal key prompts and stores use.
       modeId: activeMode.id, name: activeMode.name, label: activeMode.ankiDeck || t('deck_yourStudies'), type: activeMode.type, isLanguage: activeMode.type === 'language',
       description: activeMode.description || '',
+      // The deck's teaching style ({ id, source, custom }, utils/teachStyle.js): how its questions are framed.
+      deckStyle: deckStyleInfo(activeMode),
       deck: ankiDeck || '', // the selected deck; '' = none chosen (never "the first deck", 2026-12-13)
       modeDeck: ankiDeck, // the same deck (kept: features read either name)
       learnLang: activeMode.type === 'language' ? learnLangName() : userLangName(),
@@ -16665,7 +16777,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           showTokenUsage={showTokenUsage} setShowTokenUsage={setShowTokenUsage} getActiveModeId={() => activeModeIdRef.current} getActiveMode={() => modesRef.current.find((m) => m.id === activeModeIdRef.current)}
           modes={modes} activeModeId={activeModeId} deleteMode={deleteMode}
           openModeStudio={(cfg) => setModeStudio(cfg)}
-          activeMode={activeMode} updateActiveMode={updateActiveMode} setDeckType={setDeckType}
+          activeMode={activeMode} updateActiveMode={updateActiveMode} setDeckType={setDeckType} redoDeckStyle={redoDeckStyle} hasAiKey={!!apiKey}
           defaultStudyRules={defaultStudyRules} defaultGeneralStudyRules={defaultGeneralStudyRules}
           ankiConnected={ankiConnected} refreshAnkiConnection={refreshAnkiConnection} ankiDecks={ankiDecks}
           ankiDeck={ankiDeck} linkToDeck={linkToDeck} ankiFormat={ankiFormat}
@@ -20610,6 +20722,16 @@ ${PALETTE_CSS}
             }
             if (!targetMode) return t('hr_dialectModeGone')
             return t('hr_dialectNotLanguage', { mode: deckLabelOf(targetMode) })
+          } else if (action?.type === 'set_deck_style' && typeof action.style === 'string') {
+            // The deck's question style (utils/teachStyle.js), set as the learner's own pick.
+            const modeId = askedModeId
+            const targetMode = modesRef.current.find((mm) => mm.id === modeId)
+            if (!targetMode) return t('hr_styleModeGone')
+            if (targetMode.type === 'language') return t('hr_styleLanguage', { mode: deckLabelOf(targetMode) })
+            const patch = teachStylePatch(helpText(action.style), 'user')
+            if (!patch || patchStyle(patch) === 'custom') return t('hr_styleUnknown', { style: helpText(action.style).slice(0, 40) })
+            if (!updateModeById(modeId, patch)) return t('hr_styleNotSaved')
+            return t('hr_styleSet', { mode: deckLabelOf(targetMode), style: t(`ts_${patchStyle(patch)}`) })
           } else if (action?.type === 'deck_edit' && typeof action.instruction === 'string' && action.instruction.trim()) {
             // Bulk deck edit requested in chat: hand the instruction to the Deck tab's bulk-edit
             // pipeline. It only produces a PREVIEW — the user accepts/denies each card there.

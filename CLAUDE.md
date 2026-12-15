@@ -2233,7 +2233,13 @@ A deck's `teachStyle` (language, scenario, worked, identify, exact, general, cus
 goal still decides what is tested. Read it ONLY through `deckTeachStyle` (`src/utils/teachStyle.js`); every deck
 creation path is listed in `DECK_CREATION_PATHS` (a scan fails an unlisted `mintModeId(` call). Adding or changing a
 creation path, a style or a question prompt: follow `docs/deck-styles-guide.md`. Design:
-`docs/plans/2026-12-15-deck-styles-design.md` (NOT BUILT YET, 2026-12-15).
+`docs/plans/2026-12-15-deck-styles-design.md` (built 1.91.0). Picker: `DeckStylePicker.jsx` ("How this deck
+teaches"); Help action `set_deck_style`. **A word-for-word deck (`exact`) is asked from the card's own fields, NO AI
+call** (`utils/exactQuestion.js`: less of the text shown as the tier climbs, the missing words AND the whole text
+accepted, the hint = the next unshown word): four judged rounds of model-written ones invented lines and echoed
+shown words. A model-written open question on such a deck is rejected (`wordingDeck`). Name-it decks (`identify`)
+drop a wrong option the question itself names (`dropOptionsNamedInQuestion`). A style spec change is judged on REAL
+generated questions by an independent judge, per style, typed AND choices (runbook step 4).
 
 ### Hints and choices
 The owner (2026-10-10): "the first letter basically gives it away and also the fact that the user knows that the card

@@ -10,6 +10,7 @@
 
 import { clampTier, tierTeaches, tierOpen, TEACHING_STYLE_RULE } from '../../utils/questionTier'
 import { mistakeKindLine } from './mistakeKind'
+import { subjectGradingRule } from '../../utils/teachStyle'
 import { canonKeys } from '../../utils/aiJson'
 
 export const VERDICT_MAX_TOKENS = 120
@@ -35,6 +36,10 @@ const subjectLine = (subject) => `Subject: ${subject?.name || ''}${subject?.desc
 // answer (a sentence the learner wrote, an explanation) is never matched as one exact word, and a teaching question's
 // shown answer is expected (a right answer there is simply right). Shared by every fight grader and judgeAnswer.
 export function tierJudgeLine(q, subject) {
+  // + the deck style's grading rule (a word-for-word deck: utils/teachStyle.js), for every fight grader.
+  return [tierLine(q, subject), subjectGradingRule(subject)].filter(Boolean).join('\n')
+}
+function tierLine(q, subject) {
   if (!q || q.tier == null || !Number.isFinite(Number(q.tier))) return ''
   const tier = clampTier(q.tier)
   const lang = !!subject?.isLanguage

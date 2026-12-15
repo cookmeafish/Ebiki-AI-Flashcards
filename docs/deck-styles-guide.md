@@ -29,7 +29,12 @@ Design: [deck styles](plans/2026-12-15-deck-styles-design.md), within the
    - shaped and capped;
    - never redone per review.
    - A failed call or no key falls back to the guess, then to `general`.
-4. **A prompt that writes questions** calls `styleLine(` wherever it calls `goalLine(`, and passes `style` to `buildQuestionReviewPrompt`. Scans enforce both.
+4. **A prompt that writes questions** carries the style line ONCE per question: it calls `styleLine(` wherever it
+   calls `goalLine(`, or passes `style` to `tierInstruction` (which adds it), never both. It passes `style` to
+   `buildQuestionReviewPrompt`. Scans enforce both. The goal comes from `cardGoal` with the style's `fallback`
+   (`styleGoalFallback`), options prompts take `styleOptionsLine`, fight graders and the Legends/raid review read
+   `subject.deckStyle` (`subjectGradingRule`, `subjectReviewLine`, `subjectOptionsLine`). Language decks get no style
+   line: the ladder and the goal frame them.
 5. **A new style** has all of these:
    - its early, middle and mature question;
    - its hint (never a letter count);

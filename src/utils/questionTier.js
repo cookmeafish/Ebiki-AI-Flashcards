@@ -15,6 +15,7 @@
 //   5 Master     interval 90 days or more
 import { canonKeys } from './aiJson'
 import { GOAL_CHECK_RULES, goalLine, shapeGoal } from './questionGoal'
+import { styleLine, styleReviewLine } from './teachStyle'
 import { distractorRule } from './choicePool'
 
 export const TIERS = [
@@ -88,9 +89,10 @@ export const QUESTION_CHECK_RULES = [
 // What a question at this tier asks. isLanguage: a language course (learned language L, phrasing language Q).
 // Returns one instruction paragraph; callers add their own JSON shape and safety rules.
 // `goal` (utils/questionGoal.js): the card's goal, when the prompt is about ONE card: its line is added.
-export function tierInstruction(tier, { isLanguage = false, learnLang = 'the learned language', quizLang = 'the learner\'s language', goal = '' } = {}) {
+// `style` / `custom` (utils/teachStyle.js): the deck's teaching style; its framing line follows the goal's.
+export function tierInstruction(tier, { isLanguage = false, learnLang = 'the learned language', quizLang = 'the learner\'s language', goal = '', style = '', custom = null } = {}) {
   const t = clampTier(tier)
-  const g = goal ? goalLine(goal, t) : ''
+  const g = [goal ? goalLine(goal, t) : '', style ? styleLine(style, goal, t, custom) : ''].filter(Boolean).join(' ')
   const L = learnLang, Q = quizLang
   const lang = [
     // 0 Meet
@@ -129,7 +131,8 @@ export const tierOpen = (tier, isLanguage) => (isLanguage ? clampTier(tier) === 
 // fails. card: { front, back }; questions: [{ question, type, tier, acceptedAnswers, choices, answerIdx }].
 // `goal`: the card's goal (utils/questionGoal.js), judged per question at its tier; a question's own `goal` (the
 // writer's statement) is shown beside it.
-export function buildQuestionReviewPrompt({ front = '', back = '', questions = [], isLanguage = false, learnLang = '', subject = '', goal = '' } = {}) {
+// `style` / `custom`: the deck's teaching style; its trap joins the rules ('' for general).
+export function buildQuestionReviewPrompt({ front = '', back = '', questions = [], isLanguage = false, learnLang = '', subject = '', goal = '', style = '', custom = null } = {}) {
   const rows = questions.map((q, i) => {
     const choices = Array.isArray(q?.choices) && q.choices.length
       ? `\n   choices: ${q.choices.map((c, ci) => `${ci === q.answerIdx ? '[correct] ' : ''}${c}`).join(' | ')}`
@@ -146,6 +149,7 @@ export function buildQuestionReviewPrompt({ front = '', back = '', questions = [
     '',
     'You did NOT write these questions. Check each one independently, as a strict reviewer.',
     QUESTION_CHECK_RULES,
+    ...(style ? [styleReviewLine(style, custom)].filter(Boolean) : []),
     '',
     'Questions:',
     rows,
@@ -196,7 +200,7 @@ export function openTierGradingRule({ isLanguage = false, grammarOn = false } = 
 // options (a long general-mode term, a small deck): the correct option is that answer, word for word, and the other
 // three are the same kind of term (the caller's buildChoices checks the right one against the accepted answers).
 // `prefix`: the hint the learner saw ("pa…"): the wrong options start the same way (utils/choicePool.js distractorRule).
-export function buildOpenChoicesPrompt({ front = '', back = '', question = '', isLanguage = false, learnLang = '', quizLang = '', answer = '', prefix = '' } = {}) {
+export function buildOpenChoicesPrompt({ front = '', back = '', question = '', isLanguage = false, learnLang = '', quizLang = '', answer = '', prefix = '', styleNote = '' } = {}) {
   const word = String(answer || '').trim()
   return [
     `Card front: "${front}"`,
@@ -209,6 +213,7 @@ export function buildOpenChoicesPrompt({ front = '', back = '', question = '', i
       : isLanguage
       ? `If the question asks for a ${learnLang || 'learned-language'} sentence: the correct option is one short natural ${learnLang || ''} sentence that uses the card's word correctly with the card's meaning; the wrong ones misuse it (wrong meaning or impossible use) or use a different word. Options in ${learnLang || 'the learned language'}.`
       : `Options are short statements in ${quizLang || 'the learner\'s language'}: one states the right idea, three state common misconceptions.`,
+    ...(styleNote ? [styleNote] : []), // the deck's style (utils/teachStyle.js styleOptionsLine): '' for general
     'Return ONLY JSON: {"choices":["...","...","...","..."],"answerIdx":0}',
   ].join('\n')
 }

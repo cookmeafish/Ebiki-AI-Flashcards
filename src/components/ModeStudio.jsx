@@ -4,6 +4,7 @@ import Markdown from './Markdown'
 import { C, RADIUS, SHADOW, FONT } from '../config/tokens'
 import { studioReply } from './studioReply'
 import { imeActive } from '../utils/keys'
+import { deckTeachStyle, styleCatalogue } from '../utils/teachStyle'
 
 // ── Ebi Studio ─────────────────────────────────────────────────────────────
 // One conversational panel for THREE jobs, all with the same shape (chat with
@@ -79,7 +80,7 @@ export default function ModeStudio({ t, kind = 'create', focus = 'all', existing
   const compactExisting = () => {
     if (!existing) return null
     const { name, type, description, fields, frontTemplate, backTemplate, tagRules, studyRules, chatSuggestions, mnemonicHints, tagCategories, discoverKinds } = existing
-    return { name, type, description, fields, frontTemplate, backTemplate, tagRules, studyRules, chatSuggestions, mnemonicHints, tagCategories, discoverKinds }
+    return { name, type, description, fields, frontTemplate, backTemplate, tagRules, studyRules, chatSuggestions, mnemonicHints, tagCategories, discoverKinds, ...(type === 'language' ? {} : { teachStyle: deckTeachStyle(existing) }) }
   }
 
   const systemPrompt = () => {
@@ -111,7 +112,9 @@ Do NOT include the <mode> block while you are still asking questions. Include it
 - name (string, short; when EDITING an existing mode keep its current name exactly unless the user asks to rename it), type ("language" only when learning a human language, otherwise "general"), description (1 to 3 rich sentences capturing the subject, goal and level; this text drives card generation, so make it specific).
 - fields (object of {fieldName: true}), frontTemplate (e.g. "{term}"), backTemplate (the card-back layout using {placeholders} that match the fields), tagRules (one line).
 - studyRules: { questionsPerCard (1 to 5), cardsAtOnce (1 to 6), studyLanguage (the language answers are written in and content is generated in), quizLanguage ("" = same as studyLanguage, else the language Ebi phrases questions in), ${'dialect (language modes only, else omit), '}wordHints (boolean), grammarFeedback (boolean), questionPrompt (a strong, subject-appropriate instruction for how to form quiz questions), questionPreferences (array of short style rules, may be []) }.
-- chatSuggestions (exactly 3 short starter prompts), mnemonicHints (short string or ""), tagCategories (lowercase array), and for GENERAL modes discoverKinds (array of 3 to 6 objects {key, label, rule}).`,
+- chatSuggestions (exactly 3 short starter prompts), mnemonicHints (short string or ""), tagCategories (lowercase array), and for GENERAL modes discoverKinds (array of 3 to 6 objects {key, label, rule}).
+- For GENERAL modes, teachStyle: how this subject's questions are best framed, one of:
+${styleCatalogue()}`,
       isEdit
         ? 'Keep every current value the user did not ask to change EXACTLY as it is. Only alter what the conversation calls for.'
         : 'Choose sensible, subject-appropriate values for everything, tailored to what the user tells you.',

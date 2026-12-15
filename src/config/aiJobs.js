@@ -104,6 +104,7 @@ export const AI_JOBS = [
   // Modes and knowledge
   j('modes.create', 'general', 'modes'),
   j('modes.studio', 'chat', 'modes'),
+  j('deck.style', 'general', 'modes', { base: 'cheap' }), // one-time pick of a deck's question style (utils/teachStyle.js)
   j('modes.knowledgePick', 'general', 'modes'),
   // Mascot
   j('mascot.pose', 'pose', 'mascot'),

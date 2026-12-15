@@ -553,3 +553,15 @@ export function distractorRule(isLanguage, learnLang = 'the learned language') {
     ? `WRONG OPTIONS: real, common ${learnLang} words the learner is likely to have met, the SAME kind as the answer (same part of speech, same number of words) and STARTING WITH THE SAME LETTERS as the answer (the app shows the answer's first letters as a hint: about its first 20%, or each word's first letter for a phrase), so neither that hint nor the word's length picks the right one. Never another form, a synonym or a misspelling of the answer.`
     : 'WRONG OPTIONS: real terms or values of the same subject and the same kind as the answer (same category, same shape), tempting to someone who half-knows it, never defensible as correct.'
 }
+
+// A NAME-IT deck (the identify style) asks for an item's name from its traits; an option the question itself names
+// ("not the river that ...") is already ruled out, so it is no choice at all (an independent judge found such options).
+// Only a whole-word mention of 2+ letters counts; the right option always stays, and nothing is dropped when fewer
+// than 3 options would be left (an "A or B?" question keeps its pair). Pure.
+export function dropOptionsNamedInQuestion(options, correct, question) {
+  const fold = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const q = ` ${fold(question)} `
+  if (!Array.isArray(options) || !q.trim()) return options
+  const kept = options.filter((o) => o === correct || fold(o).length < 2 || !q.includes(` ${fold(o)} `))
+  return kept.length >= 3 && kept.includes(correct) ? kept : options
+}

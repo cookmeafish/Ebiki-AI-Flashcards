@@ -118,3 +118,14 @@ describe('fight settings reach the graders', () => {
     expect(buildRecheckPrompt(s, q, 'x').user).toMatch(/why" in Spanish/)
   })
 })
+
+describe('the deck style reaches every fight grader', () => {
+  const poemQ = { prompt: 'The second line begins "And over the hill". How does it go on?', accepted: ['the lanterns came'], tier: 2 }
+  it('a word-for-word deck gets the wording rule; other decks and language decks do not', () => {
+    const exact = { name: 'Lines for the class play', isLanguage: false, deckStyle: { id: 'exact', source: 'user', custom: null } }
+    expect(buildVerdictPrompt(exact, poemQ, 'the lamps came').user).toMatch(/WORD FOR WORD/)
+    expect(buildVerdictPrompt({ ...exact, deckStyle: { id: 'scenario', source: 'ai', custom: null } }, poemQ, 'x').user).not.toMatch(/WORD FOR WORD/)
+    expect(buildVerdictPrompt({ ...lang, deckStyle: { id: 'exact', source: 'user', custom: null } }, poemQ, 'x').user).not.toMatch(/WORD FOR WORD/)
+    expect(buildVerdictPrompt(comptia, poemQ, 'x').user).not.toMatch(/WORD FOR WORD/)
+  })
+})

@@ -20,6 +20,8 @@ import CourseGuideGroup, { splitCourseFiles } from './CourseGuideGroup'
 import ChatGptSignIn, { SubscriptionNote, companyTabs, companyOf } from './ChatGptSignIn'
 import { UsageDetails } from './TokenUsageMeter'
 import { jobOverridesOf, chatModelsOnly } from '../config/aiJobs'
+import { descriptionChangePatch } from '../utils/teachStyle'
+import DeckStylePicker from './DeckStylePicker'
 
 // ── Data folder (optional shared data directory) ──
 // Self-contained: talks to /api/datadir directly. The data-folder pointer is
@@ -542,7 +544,7 @@ export default function SettingsModal(p) {
     modes, activeModeId, deleteMode,
     openModeStudio,
     // Mode config
-    activeMode, updateActiveMode, setDeckType, defaultStudyRules, defaultGeneralStudyRules,
+    activeMode, updateActiveMode, setDeckType, redoDeckStyle, hasAiKey, defaultStudyRules, defaultGeneralStudyRules,
     ankiConnected, refreshAnkiConnection, ankiDecks, ankiDeck, linkToDeck, ankiFormat,
     // Knowledge
     knowledgeFiles, knowledgeDragging, setKnowledgeDragging, handleKnowledgeDrop,
@@ -685,7 +687,7 @@ export default function SettingsModal(p) {
       </div>
       {/* What the deck is about: editable by hand (no key needed), saved on blur; Ask Ebi can still rewrite it. */}
       <textarea key={`desc-${activeModeId}-${activeMode.description || ''}`} /* a rewrite by Ebi reloads the box: else one blur saved the old text over it */ aria-label={t('deck_aboutLabel')} defaultValue={activeMode.description || ''} placeholder={t('deck_tellEbiAbout')} rows={2}
-        onBlur={(e) => { const v = e.target.value.trim(); if (v !== (activeMode.description || '').trim()) updateActiveMode({ description: v }) }}
+        onBlur={(e) => { const v = e.target.value.trim(); if (v !== (activeMode.description || '').trim()) updateActiveMode({ description: v, ...(descriptionChangePatch(activeMode) || {}) }) }}
         style={{ ...S.keyInput, width: '100%', minWidth: 0, marginTop: 8, fontSize: 12.5, lineHeight: 1.5, resize: 'vertical', fontFamily: 'inherit' }} />
       {/* What KIND of deck it is, first thing in its window, by hand (no key needed). */}
       {setDeckType && (
@@ -705,6 +707,8 @@ export default function SettingsModal(p) {
           )}
         </div>
       )}
+      {/* How this deck's questions are framed (utils/teachStyle.js): the style, its choice-only form, who picked it. */}
+      <DeckStylePicker t={t} mode={activeMode} onPatch={updateActiveMode} onRedo={redoDeckStyle} hasKey={!!hasAiKey} />
       {deckGone && (
         <div style={warnBox} data-deck-gone="">
           {deckName ? t('deck_missingNote', { deck: deckName }) : t('deck_unlinkedNote')}
