@@ -20,10 +20,11 @@ The learner actually learns and wants Ebiki as their main tool; efficiency serve
   questions rule it out or accept it.
 - **Option sources, in order:** (1) the learner's own past wrong answers; (2) studied cards ranked by closeness; (3)
   forms of the answer, only in a sentence that forces one form; (4) the meaning form or the flip (definition to term);
-  (5) model-written TERMS, only with 100+ studied cards.
-- **Grading:** choices at most Good (today); at tier 4+, choices picked before a correct typed answer rate Hard.
+  (5) model-written TERMS, only when the deck holds 20+ cards (owner: counted IN THE DECK, not studied).
+- **Grading:** choices at most Good (today), at every tier. No Hard downgrade for choices (owner 2026-12-15).
 - **The deck's mode sets the style** (one new `style` field), and each card's goal (built) picks the question within it.
-- **Token-optimised path:** one call per card, once, writes 2 variants for each of tiers 1 to 5; they rotate. Options
+- **Token-optimised path:** 2 variants per tier, generated GRADUALLY as cards come up (owner: never all at deck
+  creation); they rotate. Options
   are planned fresh at show time from the live pool; learned variants join the accepted answers.
 
 ## 3. The three problems by deck size and path
@@ -37,8 +38,7 @@ same, and prefix-sharing studied cards are usually there (today's rule). Rotatio
 variant, so later matches are free; the hint rule is code, identical in both paths.
 
 **3. Unseen-card options.** Small: never a model-written term; past errors, studied cards, forced forms, then the
-meaning form. Under 4 studied cards any choice is guessable by elimination, so choices rate at most Hard there. Big:
-studied pool first; model terms from 100 studied, behind the guard and option check. Rotation: options are never
+meaning form. Big: studied pool first; model terms once the deck holds 20+ cards, behind the guard and option check. Rotation: options are never
 stored, so a growing deck gets better options with no new calls.
 
 ## 4. Style per deck type
@@ -62,7 +62,7 @@ deck teaches". It adds one style line to the tier instruction.
   they are the scaffold, not the default; statement quizzes are slow and weak.
 
 ## 6. Rejected alternatives and settled disagreements
-- **B12, Hard for choices on mature cards: kept at tier 4+.** Good stretches a mature card's interval by the full
+- **B12, Hard for choices on mature cards: OVERRULED by the owner (section 9); the judge had kept it at tier 4+.** Good stretches a mature card's interval by the full
   ease; recognising among options is weak evidence of recall. Tiers 0 to 3 keep the Good cap, so the scaffold is not
   punished (critic 2's worry). It matches "Hard = right with a hint". Changes Anki scheduling: owner question 1.
 - **F4, true/fake/misconception statements: rejected as a default.** False statements can be learned as true
@@ -98,17 +98,40 @@ reuse (`sig`), the Mistake Gym miss log.
 2. A `tier` input to `rankDistractors` for closeness.
 3. Past wrong answers (Mistake Gym, by front) as the first option source, through the guard.
 4. Form options allowed only on a context gap that forces one form.
-5. `planChoices`: no model term options under 100 studied; meaning form or flip instead.
+5. `planChoices`: no model term options while the deck holds under 20 cards; meaning form or flip instead.
 6. The flip fallback when no fair set exists.
 7. Grader verdict "fits equally / nearly"; save the variant to accepted answers; feedback lists all.
-8. Choices rate Hard at tier 4+, and at most Hard under 4 studied cards.
+8. (Dropped by the owner: choices keep the Good cap, never Hard.)
 9. The `style` field, guessed at creation, editable, feeding the tier instruction.
 10. Batched Study generation and review, 3 to 5 cards ahead.
-11. Rotation: one call per card, 2 variants per tier 1 to 5, via `questionBank`, options never saved.
+11. Rotation: 2 variants per tier via `questionBank`, written gradually as the card reaches each tier, options never
+    saved.
 12. The "fix your old answer" kind.
 13. Keep the typed attempt visible, greyed, after switching to choices.
 
-## 9. Owner questions
-1. Choices on a mature card (21+ days) would record Hard instead of Good, shortening its next interval. OK?
-2. A different word that fits the question just as well: count it Good with the card's word shown, or ask for the card's word?
-3. Token-optimised path: are 2 variants per tier (10 per card) the right cost against variety?
+## 9. Owner decisions (2026-12-15)
+- **Tier 0 ("instant question")** is the card's FIRST normal review in Study, built from its own fields with no AI
+  call; nothing is asked when a card is added.
+- **Choices never downgrade a rating:** no Hard for choices on mature cards (an ambiguous generated question must not
+  punish the learner). The Good cap stays. B12 is rejected.
+- **A different, equally correct word counts as right**, then the card's own word is shown.
+- **How typed answers are graded (today and kept):** an answer matching an accepted answer is right at once, free.
+  Any other typed answer goes to the AI grader (`evaluateCardAnswers`), the MAIN judge, which must accept a correct
+  answer nobody listed (a synonym that fits the cue, a spelling or accent slip). Choices are a plain comparison.
+- **"I think my answer is right"** is the APPEAL for when the grader gets it wrong: an obvious control on every miss,
+  a second, stricter-prompted check against the card's meaning. If it accepts, the answer counts as correct.
+- **Accepted answers are remembered** per card (from the grader or the appeal), so the same answer later matches at
+  once with no AI call. A correct answer is never marked wrong without a way to contest it.
+- **Small-deck rule counts cards IN THE DECK**, not studied cards. Invented wrong options are allowed from 20 cards in
+  the deck ("some people may never get there" at 100).
+- **2 variants per stage** in the token-optimised mode, written gradually as cards come up for review, never all at
+  once. The dynamic mode's look-ahead is paced the same way.
+- **Deck styles: wanted** ("YESSSS, I NEED THISSS"). A second deliberation covers every kind of study subject; the
+  deck's mode picks the style from what the deck is about at creation, editable in "How this deck teaches", with a
+  runbook and checks so every new deck gets it.
+- **A topic no style fits** (owner): at deck creation the AI gets the style catalogue (docs/plans/2026-12-15-deck-styles-design.md)
+  as examples and designs a best-fit style for that topic, ONCE, saved with the deck and editable in "How this deck
+  teaches". Never per review. A test covers an unknown topic.
+- **The most token-saving mode is multiple choice only** (owner): no typed answers and no AI grading, only a plain
+  comparison, over the 2 pre-made variations per stage written gradually. The small-deck and hint rules still apply to
+  its choices.

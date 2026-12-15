@@ -2228,6 +2228,13 @@ enclave" may still not know what it is.
 - **A new question surface states the goal and lets the review judge it.** Never a template that only asks for the
   name of a thing.
 
+### EVERY DECK GETS ITS QUESTION STYLE (owner 2026-12-15: "MAKE RUNBOOKS AND CHECKS ... IN EACH NEW DECK")
+A deck's `teachStyle` (language, scenario, worked, identify, exact, general, custom) frames its questions; the card's
+goal still decides what is tested. Read it ONLY through `deckTeachStyle` (`src/utils/teachStyle.js`); every deck
+creation path is listed in `DECK_CREATION_PATHS` (a scan fails an unlisted `mintModeId(` call). Adding or changing a
+creation path, a style or a question prompt: follow `docs/deck-styles-guide.md`. Design:
+`docs/plans/2026-12-15-deck-styles-design.md` (NOT BUILT YET, 2026-12-15).
+
 ### Hints and choices
 The owner (2026-10-10): "the first letter basically gives it away and also the fact that the user knows that the card
 is in the deck gives it away".
