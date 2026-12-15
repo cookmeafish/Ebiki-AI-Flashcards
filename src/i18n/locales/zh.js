@@ -2036,7 +2036,7 @@ export default {
   qt_produceTip: '一张成熟的卡：在你自己的回答里用上它。',
   qt_master: '精通',
   qt_masterTip: '已经记住好几个月：细微差别和难题。',
-  qt_meaningPick: '“{w}”是什么意思？', study_checkingOptions: '正在检查选项…', study_hintStartsWith: '以“{p}”开头', qt_showChoices: '🛡 显示选项',
+  qt_meaningPick: '“{w}”是什么意思？', study_checkingOptions: '正在检查选项…', study_youTyped: '你输入的是：{a}', study_hintStartsWith: '以“{p}”开头', qt_showChoices: '🛡 显示选项',
   qt_showChoicesTip: '从4个选项中选择而不是输入（最多算“良好”）。',
   qt_typeInstead: '⌨ 改为输入',
   lg_powMoreOne: '下面还有{n}个',

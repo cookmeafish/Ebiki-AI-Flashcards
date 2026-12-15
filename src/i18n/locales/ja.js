@@ -2036,7 +2036,7 @@ export default {
   qt_produceTip: '成熟したカード。自分の答えの中で使います。',
   qt_master: '熟達',
   qt_masterTip: '何か月も覚えているカード。ニュアンスと難しいケース。',
-  qt_meaningPick: '「{w}」の意味は？', study_checkingOptions: '選択肢を確認中…', study_hintStartsWith: '「{p}」で始まります', qt_showChoices: '🛡 選択肢を表示',
+  qt_meaningPick: '「{w}」の意味は？', study_checkingOptions: '選択肢を確認中…', study_youTyped: '入力した答え：{a}', study_hintStartsWith: '「{p}」で始まります', qt_showChoices: '🛡 選択肢を表示',
   qt_showChoicesTip: '入力の代わりに4つから選びます（評価は最高で「良い」）。',
   qt_typeInstead: '⌨ 入力する',
   lg_powMoreOne: '下にあと{n}個',

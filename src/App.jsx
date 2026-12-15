@@ -18929,12 +18929,22 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
 
                       {questionObj?.type === 'pbq' && questionObj.pbq ? (
                         <PbqQuestion key={`pbq-${cq?.cardIdx}`} pbq={questionObj.pbq} t={t} onSubmit={submitPbqAnswer} />
-                      ) : showChoicesNow ? (
-                        optionHold[optionHoldKey(studySessionRef.current, cs.cardId, cq.questionIdx, questionObj.choices)] ? (<>
+                      ) : showChoicesNow ? (<>
+                        {/* What the learner typed before switching stays in view, greyed (question delivery design step 13):
+                            the options are then a check of their own attempt, not a fresh guess. */}
+                        {(() => {
+                          const tried = [...new Set([...(cs.questionAttempts?.[cq.questionIdx] || []), studyInput].map((a) => String(a ?? '').trim()).filter(Boolean))]
+                          return tried.length ? (
+                            <div data-typed-attempt style={{ fontSize: 12, color: 'var(--c-ink-faint)', textAlign: 'center', marginBottom: 8, overflowWrap: 'anywhere' }}>
+                              {t('study_youTyped', { a: tried.join(', ') })}
+                            </div>
+                          ) : null
+                        })()}
+                        {optionHold[optionHoldKey(studySessionRef.current, cs.cardId, cq.questionIdx, questionObj.choices)] ? (<>
                           {renderChoiceButtons(questionObj.choices, { held: true })}
                           <div role="status" style={{ fontSize: 11, color: 'var(--c-ink-dim)', marginTop: 6, textAlign: 'center' }}>{t('study_checkingOptions')}</div>
-                        </>) : renderChoiceButtons(questionObj.choices, { onPick: submitStudyChoice })
-                      ) : (<>
+                        </>) : renderChoiceButtons(questionObj.choices, { onPick: submitStudyChoice })}
+                      </>) : (<>
                       {/* Accent drill: correct answer, wrong/missing accents — type the accented form once */}
                       {studyAccentRetype && (
                         <div role="status" style={{ fontSize: 12, background: 'color-mix(in srgb, var(--c-warning) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--c-warning) 30%, transparent)', borderRadius: 6, padding: '6px 10px', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>

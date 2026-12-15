@@ -2088,7 +2088,7 @@ export default {
   qt_produceTip: 'A mature card: put it to work in your own answer.',
   qt_master: 'Mastery',
   qt_masterTip: 'Known for months: nuance and tricky cases.',
-  qt_meaningPick: 'What does \"{w}\" mean?', study_checkingOptions: 'Checking the options…', study_hintStartsWith: 'It starts with \"{p}\"', qt_showChoices: '🛡 Show choices',
+  qt_meaningPick: 'What does \"{w}\" mean?', study_checkingOptions: 'Checking the options…', study_youTyped: 'You typed: {a}', study_hintStartsWith: 'It starts with \"{p}\"', qt_showChoices: '🛡 Show choices',
   qt_showChoicesTip: 'Pick from 4 options instead of typing (counts at most Good).',
   qt_typeInstead: '⌨ Type it instead',
   lg_powMoreOne: '1 more below',

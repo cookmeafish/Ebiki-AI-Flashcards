@@ -2036,7 +2036,7 @@ export default {
   qt_produceTip: 'Una tarjeta madura: ponla a trabajar en tu propia respuesta.',
   qt_master: 'Dominio',
   qt_masterTip: 'La conoces desde hace meses: matices y casos difíciles.',
-  qt_meaningPick: '¿Qué significa «{w}»?', study_checkingOptions: 'Revisando las opciones…', study_hintStartsWith: 'Empieza por «{p}»', qt_showChoices: '🛡 Ver opciones',
+  qt_meaningPick: '¿Qué significa «{w}»?', study_checkingOptions: 'Revisando las opciones…', study_youTyped: 'Escribiste: {a}', study_hintStartsWith: 'Empieza por «{p}»', qt_showChoices: '🛡 Ver opciones',
   qt_showChoicesTip: 'Elige entre 4 opciones en vez de escribir (cuenta como Bien como máximo).',
   qt_typeInstead: '⌨ Escribirla',
   lg_powMoreOne: '1 más abajo',
