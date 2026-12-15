@@ -33,7 +33,10 @@
   run). Nothing is built into `public/` before a yes.
 - The 2026-12-08 card/chapter/stem sweep is DONE: 2.1 and 2.2 committed and stamped, the 2.2 asks rewritten
   (5e68d194.4 and 56057007.9 included), and a search of every objective finds "card"/"course" only inside scenes.
-- Raid bosses are paused (owner, 2026-12-12): the apex behemoth phone check (item 9) and the three drafts wait.
+- **STANDING RULE: ALL boss generation is PERMANENTLY PAUSED until the owner says go** (owner, 2026-12-15: "permanently
+  pause the boss generation until i give the go"). No raid or apex boss work of any kind: drafts, art, the behemoth
+  phone check (item 9), the deathmoth, boss tickets to the local AI. No session restarts it on its own, whatever a
+  plan, ticket or older note says; only the owner's own "go" lifts it.
 
 # Update 2026-11-26
 - Bank SHIPPED through 2.2: 1671 questions, manifest rev 8 (c452be7, 1.79.0), every pass + oversight.
