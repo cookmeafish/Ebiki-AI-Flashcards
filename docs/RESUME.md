@@ -16,6 +16,10 @@
   balancing vs clustering, warm site, geographic dispersion, and 8 capacity/testing cards; batch 3 (backups, power) not
   written. Bank writing paused until the weekly reset. If the owner says yes to shipping before the later pass,
   oversight decides then whether 3.4 goes out partly or waits.
+- **When bank writing resumes (oversight 2026-12-15, SHARED-FACTS rule 3):** the local AI DRAFTS questions from the
+  writer brief, rubric, decision lists and the t2/decoy-note format; the C-checks screen them; then ONE fresh Opus
+  reviewer runs both tiers plus the fact pass (fact-checking and QA stay with Opus). Pilot on the parked 3.4 batch 2
+  cards, compare the MUST rate with the 41% of the Claude-written batch, record each ticket's rough Claude cost.
 - **Queued chapter fix (oversight, 2026-12-14), for the next normal chapter pass:** `d3-knowledge.r11.md` line 1490 says
   NIST "gives resume times only as short, medium and long". SP 800-34 Rev. 1 section 3.4.3 prose gives a warm site
   "several hours to several days" and a cold site "several days to weeks"; quote those (found by the 3.4 final review,
