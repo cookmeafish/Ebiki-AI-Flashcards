@@ -169,6 +169,21 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
     - Left as is: item 7's red "could not reach the AI provider" toast (true, and the question underneath is now clean);
       item 8 (decision 7); a second "Send anyway" for an "Add mine too" while AnkiWeb is still unread (it goes in as
       soon as AnkiWeb answers); the AnkiWeb pull counting for 10 minutes (Phase 3 decision, unchanged).
+19. **At-most-once review of the fixes (2026-12-16, `53ecac771..15e9aef4e`; verdict "not yet").** Record:
+    `docs/reviews/2026-12-16-phase3-review-c-at-most-once.md`. Fixed:
+    - 1: "Add mine too" reads the card's schedule ONCE and saves it in the item before the first send
+      (`followUpPre`); a resend after a lost reply steps from it, so the same interval and the same review row. A
+      settle from Anki's log also counts the row under the item's key-derived id (dated at the answer, not the send).
+    - 2: a page hand-off whose reply was lost marks its cards "maybe queued" (`outboxMaybeRef`, kept in the snapshot).
+      They go to the queue again with the same key, even with the switch off since, and never take the direct path
+      while unknown; a refusal clears the mark only when the queue's status holds no answer for the card.
+    - 4 (gap): a correction whose answer is dropped goes too, also one queued after the drop.
+    - 5: a correction of an "Add mine too" answer steps from that answer's reading; the review elsewhere the learner
+      already accepted no longer makes the correction a conflict, and the answer's own follow-up row is known as ours.
+    - 6: a card reading as missing is "deleted" only after the collection is read again and is the same one (a
+      profile switched mid-send made every card read as missing); the follow-up path uses the same test.
+    - 3: already fixed (P1, decision 16): an offline session's `basedOnAt` is the copy's read time.
+    Proof: six drain tests that fail on the old code, outbox-check scenario D (a lost hand-off, then the switch off).
 
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).

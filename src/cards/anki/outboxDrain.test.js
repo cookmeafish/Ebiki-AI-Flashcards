@@ -25,9 +25,9 @@ const put = (...its) => its.forEach((it) => appendItem({ storeDir: dir, item: it
 const items = () => Object.fromEntries(readItems({ storeDir: dir, fs, readUtf8 }).items.map((x) => [x.key, x]))
 
 // A fake Anki: the reviewer presents every card it is asked about that is still due; an answer writes a review row.
-function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearch = false, hidden = false, deleted = [] } = {}) {
+function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearch = false, hidden = false, deleted = [], loseDueReply = 0, ivl = 4 } = {}) {
   const calls = []
-  const state = { due: new Set(due), log, current: null, queue: [] }
+  const state = { due: new Set(due), log, current: null, queue: [], ivl: {} }
   const ask = async (action, params = {}) => {
     calls.push([action, params])
     switch (action) {
@@ -55,8 +55,14 @@ function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearc
         for (const a of params.answers) { state.due.delete(a.cardId); (state.log[a.cardId] ||= []).push({ id: clock++, ease: a.ease }) }
         return [true]
       // deleted: notes removed in Anki; their cards answer {} like AnkiConnect.
-      case 'cardsInfo': return params.cards.map((c) => (deleted.includes(c) ? {} : { cardId: c, interval: 4, factor: 2300 }))
-      case 'setDueDate': return true
+      // The interval is the card's live one: a setDueDate "<n>!" moves it, so a second step from a fresh read steps twice.
+      case 'cardsInfo': return params.cards.map((c) => (deleted.includes(c) ? {} : { cardId: c, interval: state.ivl[c] ?? ivl, factor: 2300 }))
+      case 'setDueDate': {
+        for (const c of params.cards) state.ivl[c] = parseInt(params.days, 10)
+        // loseDueReply: Anki applied it, then the reply was lost.
+        if (loseDueReply) { loseDueReply--; throw new Error('socket hang up') }
+        return true
+      }
       case 'insertReviews': for (const r of params.reviews) (state.log[r[1]] ||= []).push({ id: r[0], ease: r[3] }); return true
       default: throw new Error(`unexpected ${action}`)
     }
@@ -319,6 +325,71 @@ describe('corrections follow their answer (review 2026-12-16)', () => {
     expect(answers(anki.calls)).toHaveLength(2) // the answer, then the correction's one review
     await d.run()
     expect(items().r1).toBeUndefined() // nothing left for the card: now it may go
+  })
+})
+
+describe('at-most-once on the Add mine too and correction paths (review of the fixes, 2026-12-16)', () => {
+  const conflicted = (key, cardId, over = {}) => transition(transition(item(key, cardId, over), { type: 'conflict', review: { id: 1_700_000_300_000, ease: 1 } }, 1), { type: 'recordAnyway' }, 2)
+  const correction = (key, cardId, forKey, over = {}) => item(key, cardId, { kind: 'correctRating', ease: 4, rating: 'easy', forKey, answeredAt: 1_700_000_200_000 + cardId, ...over })
+  const steps = (anki) => anki.calls.filter(([a]) => a === 'setDueDate').map(([, p]) => p.days)
+
+  it('a lost reply after Add mine too moved the card: the resend steps from the same reading, one review row', async () => {
+    const anki = fakeAnki({ loseDueReply: 1, log: { 2: [{ id: 1_700_000_300_000, ease: 1 }] } })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: conflicted('k2', 2) })
+    const d = drainWith(anki)
+    await d.run()
+    expect(items().k2.state).toBe('uncertain')
+    await d.run() // settled: not recorded (no row), resent from the SAVED reading
+    await d.run()
+    expect(items().k2.state).toBe('done')
+    const s = steps(anki)
+    expect(s).toHaveLength(2)
+    expect(s[1]).toBe(s[0]) // the same interval both times, never a second step from the moved card
+    expect(anki.state.log[2].filter((r) => r.id === revlogIdFor('k2', items().k2.answeredAt))).toHaveLength(1)
+  })
+  it('a crash after Add mine too wrote its review row: settled as done from its own row, never sent again', async () => {
+    const anki = fakeAnki()
+    const it0 = { ...conflicted('k3', 3), followUpPre: { interval: 4, factor: 2300 } }
+    const sending = transition(it0, { type: 'send' }, 1_700_000_900_000) // sent long after the answer
+    anki.state.log[3] = [{ id: revlogIdFor('k3', sending.answeredAt), ease: 3 }]
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: sending })
+    await drainWith(anki).run()
+    expect(items().k3.state).toBe('done')
+    expect(steps(anki)).toEqual([])
+  })
+  it('a correction of an Add mine too answer steps from that answer\'s reading, not the session\'s schedule', async () => {
+    const anki = fakeAnki({ ivl: 30, log: { 4: [{ id: 1_700_000_300_000, ease: 1 }] } })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: conflicted('r4', 4, { preSchedule: { interval: 2, factor: 2500 } }) })
+    put(correction('c4', 4, 'r4', { preSchedule: { interval: 2, factor: 2500 } }))
+    const d = drainWith(anki)
+    await d.run(); await d.run()
+    expect([items().r4.state, items().c4.state]).toEqual(['done', 'done'])
+    const ins = anki.calls.filter(([a]) => a === 'insertReviews').map(([, p]) => p.reviews[0])
+    expect(ins).toHaveLength(2)
+    expect(ins[1][5]).toBe(30) // the correction's "last interval" is the live reading (30), not the session's 2
+  })
+  it('a correction queued after its answer was dropped goes with it, never waits forever', async () => {
+    const anki = fakeAnki({ due: [5] })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: transition(transition(item('r5', 5), { type: 'conflict', review: { id: 9, ease: 3 } }, 1), { type: 'drop' }, 2) })
+    put(correction('c5', 5, 'r5'))
+    await drainWith(anki).run()
+    expect(items().c5.state).toBe('dropped')
+    expect(answers(anki.calls)).toEqual([])
+  })
+  it('every card reading as missing because the profile changed mid-send is never refused as deleted', async () => {
+    const anki = fakeAnki({ due: [], deleted: [6] })
+    put(item('k6', 6))
+    let reads = 0
+    await drainWith(anki, { refresh: async () => ({ done: 'unchanged', key: reads++ ? 'profB:1' : KEY }) }).run()
+    expect(items().k6.state).toBe('pending')
+    expect(answers(anki.calls)).toEqual([])
+  })
+  it('Add mine too for a card deleted since: refused as deleted (an empty cardsInfo entry), never retried forever', async () => {
+    const anki = fakeAnki({ deleted: [7] })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: conflicted('k7', 7) })
+    await drainWith(anki).run()
+    expect(items().k7).toMatchObject({ state: 'refused', reason: 'deleted' })
+    expect(steps(anki)).toEqual([])
   })
 })
 

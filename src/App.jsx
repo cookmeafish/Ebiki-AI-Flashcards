@@ -9880,6 +9880,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
     studySyncedIdsRef.current = new Set() // fresh session — reset the once-per-session answer guard
     preSyncInfoRef.current = new Map() // fresh pre-review schedule snapshots (post-lock corrections)
     uncertainSyncRef.current = new Map() // an earlier session's revlog row must not mark this session's card synced
+    outboxMaybeRef.current = new Set()
     glossFetchRef.current = new Map(); glossBusyRef.current = new Set() // fresh word-hint attempt budget
     setStudyMode(mode)
     setStudyLoading(true)
@@ -10352,6 +10353,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         studySyncedIdsRef.current = syncedIds
         try { preSyncInfoRef.current = new Map(Array.isArray(s.preSyncInfo) ? s.preSyncInfo.filter((e) => Array.isArray(e) && e[1] && typeof e[1].interval === 'number') : []) } catch { preSyncInfoRef.current = new Map() }
         try { uncertainSyncRef.current = new Map(Array.isArray(s.uncertainSync) ? s.uncertainSync.filter((e) => Array.isArray(e) && e[0] != null && typeof e[1] === 'number') : []) } catch { uncertainSyncRef.current = new Map() }
+        outboxMaybeRef.current = new Set(Array.isArray(s.outboxMaybe) ? s.outboxMaybe.filter((id) => Number.isInteger(id)) : [])
         // SANITIZE — the page that took this snapshot had AI calls in flight (grading, card
         // pulls) that died with it. Restore into a state that cannot dead-end:
         const now = Date.now()
@@ -10477,6 +10479,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
           // Answers whose call threw (maybe recorded): after a reload the card came back "unsynced" with no
           // revlog check, and the next sync answered it a second time.
           uncertainSync: [...uncertainSyncRef.current],
+          outboxMaybe: [...outboxMaybeRef.current],
           modeId: activeModeIdRef.current, // the mode this session belongs to (see the restore)
           savedAt: Date.now(),
           activeAt: studyActiveAtRef.current, // the restore expires after STUDY_SESSION_MAX_AGE_MS without progress
@@ -13434,12 +13437,17 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // Cleared with studySyncedIdsRef on session start/exit.
   const preSyncInfoRef = useRef(new Map())
   const uncertainSyncRef = useRef(new Map()) // cardId -> when an answer call for it threw (see doSyncRatingsInner)
+  // Cards whose hand-off to the answer queue got no answer (the reply was lost: the queue may hold them). They never
+  // take the direct path, which would record them while the queue sends its copy too (at-most-once review
+  // 2026-12-16). They go to the queue again with the same key (the server answers `existed` or takes them), and leave
+  // this set only on an answer that settles it.
+  const outboxMaybeRef = useRef(new Set())
   // The sync guards written into the stored snapshot AT ONCE (not on the next state change): a run that recorded
   // nothing changed no state, so an uncertain answer was missing after a reload and the card was answered again.
   const persistSyncGuards = (raw) => {
     const snap = JSON.parse(raw ?? localStorage.getItem('ebiki-study-session'))
     if (!snap) return
-    snap.syncedIds = [...studySyncedIdsRef.current]; snap.preSyncInfo = [...preSyncInfoRef.current]; snap.uncertainSync = [...uncertainSyncRef.current]
+    snap.syncedIds = [...studySyncedIdsRef.current]; snap.preSyncInfo = [...preSyncInfoRef.current]; snap.uncertainSync = [...uncertainSyncRef.current]; snap.outboxMaybe = [...outboxMaybeRef.current]
     localStorage.setItem('ebiki-study-session', JSON.stringify(snap))
   }
   const markUncertain = (cardId, at) => {
@@ -13466,7 +13474,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   const doSyncRatingsInner = async (mine) => {
     // Read the latest state from the ref; only push cards rated + not yet synced (the Set is the
     // authority — state/ref flags are for the UI).
-    const ratingsToSync = studyCardStateRef.current.filter(cs => cs.done && cs.ease && !cs.evaluating && cs.rating !== 'deleted' && !cs.synced && !cs.isConjugation && !cs.noSync && !studySyncedIdsRef.current.has(cs.cardId))
+    let ratingsToSync = studyCardStateRef.current.filter(cs => cs.done && cs.ease && !cs.evaluating && cs.rating !== 'deleted' && !cs.synced && !cs.isConjugation && !cs.noSync && !studySyncedIdsRef.current.has(cs.cardId))
     if (ratingsToSync.length === 0) return { synced: 0, failed: 0 }
     for (const cs of ratingsToSync) if (cs.cardId) { syncInFlightIdsRef.current.add(cs.cardId); mine.push(cs.cardId) }
 
@@ -13477,12 +13485,21 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     // answers still go in as before; with Anki closed that path leaves them pending, as it always did.
     // A card whose earlier send is IN DOUBT (uncertainSyncRef: Anki may already have it) never enters the queue as a
     // fresh answer: it keeps the direct path's review-log check, on the next run once the others are handed over.
-    if (outboxOnRef.current) {
-      const sure = ratingsToSync.filter((cs) => !uncertainSyncRef.current.has(cs.cardId))
+    // A card the queue MAY hold (a hand-off whose reply was lost) goes to the queue again even with the switch off
+    // since: the same key answers `existed`. It never takes the direct path while that is unknown.
+    const maybeQueued = (cs) => outboxMaybeRef.current.has(cs.cardId)
+    if (outboxOnRef.current || ratingsToSync.some(maybeQueued)) {
+      const sure = ratingsToSync.filter((cs) => !uncertainSyncRef.current.has(cs.cardId) && (outboxOnRef.current || maybeQueued(cs)))
       if (sure.length) {
         const r = await sendRatingsToOutbox(sure)
-        if (!r.refused) return r
+        if (outboxOnRef.current && !r.refused) return r
+        if (r.notSaved && !ratingsToSync.some((cs) => !maybeQueued(cs))) return r
       }
+    }
+    const directOnly = ratingsToSync.filter((cs) => !maybeQueued(cs) && !studySyncedIdsRef.current.has(cs.cardId))
+    if (directOnly.length < ratingsToSync.length) {
+      if (!directOnly.length) return { synced: 0, failed: 0 }
+      ratingsToSync = directOnly
     }
 
     // Snapshot each card's PRE-REVIEW schedule before anything is recorded (post-lock corrections
@@ -13595,10 +13612,24 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (pre && !preSyncInfoRef.current.has(cs.cardId)) preSyncInfoRef.current.set(cs.cardId, pre)
       return { key: `r-${run}-${cs.cardId}`, kind: 'rating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease: cs.ease, rating: cs.rating, answeredAt: Number(cs.gradedAt) || Date.now(), basedOnAt: Number(studyBasedOnAtRef.current) || Number(studyRunIdRef.current) || 0, preSchedule: pre }
     })
+    // Marked BEFORE the call (like markUncertain): a reply lost after the server wrote them leaves them in the queue.
+    const markedBefore = new Set(list.filter((cs) => outboxMaybeRef.current.has(cs.cardId)).map((cs) => cs.cardId))
+    for (const cs of list) outboxMaybeRef.current.add(cs.cardId)
+    try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { /* the in-memory mark holds for this page */ }
     const body = await srs.queueAppend(items, { collectionKey: studyCollectionKeyRef.current })
     if (!body.ok) {
       // noDeviceId / noCollection: said on the study screen, and the answers take the direct path instead
-      if (body.status === 409 && body.code) { setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code } }
+      if (body.status === 409 && body.code) {
+        // A refusal wrote nothing: this call's own marks go. A card marked by an EARLIER call whose reply was lost
+        // may be in the queue: it leaves the mark only when the queue's status says it holds no answer for it.
+        for (const cs of list) if (!markedBefore.has(cs.cardId)) outboxMaybeRef.current.delete(cs.cardId)
+        if (markedBefore.size) {
+          const s = await srs.queueStatus()
+          if (s?.ok && Array.isArray(s.heldCards)) { const held = new Set(s.heldCards); for (const id of markedBefore) if (!held.has(id)) outboxMaybeRef.current.delete(id) }
+        }
+        try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { /* see above */ }
+        setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code }
+      }
       // Not saved (the queue folder could not be written, the server did not answer): the answers stay on this
       // screen, unsynced, and the screen says so. Never "saved" (the journey walk found that line over a failed save).
       return { synced: 0, failed: 0, offline: true, notSaved: true }
@@ -13609,6 +13640,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     for (const cs of done) {
       studySyncedIdsRef.current.add(cs.cardId)
       uncertainSyncRef.current.delete(cs.cardId)
+      outboxMaybeRef.current.delete(cs.cardId) // the queue answered for it: appended or already there
     }
     try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { try { localStorage.removeItem('ebiki-study-session') } catch {} }
     const ids = new Set(done.map((cs) => cs.cardId))
@@ -14263,6 +14295,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     studySyncedIdsRef.current = new Set()
     preSyncInfoRef.current = new Map()
     uncertainSyncRef.current = new Map()
+    outboxMaybeRef.current = new Set()
     glossFetchRef.current = new Map(); glossBusyRef.current = new Set()
   }
 

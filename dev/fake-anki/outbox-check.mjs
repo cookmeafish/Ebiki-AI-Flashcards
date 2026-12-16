@@ -240,6 +240,41 @@ try {
   await shot(page, 'C-settled-phone-dark')
   await page.setViewportSize({ width: 1400, height: 900 })
   await page.evaluate(() => { document.documentElement.dataset.theme = 'light' })
+
+  // ── D. A hand-off whose reply was lost, then the switch goes off (at-most-once review 2026-12-16) ──────────────
+  // The server writes the answers but the page never hears back ("could not be saved"). The switch is turned off and
+  // Anki opens: the page must not ALSO record them on its direct path while the queue sends its copy.
+  await leaveStudy()
+  await fake.close()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await sleep(2500)
+  let lose = true
+  await page.route('**/api/anki-outbox/append', async (route) => {
+    if (!lose) return route.continue()
+    lose = false
+    await route.fetch().catch(() => {}) // the server writes them
+    return route.abort() // and the reply is lost
+  })
+  const beforeD = new Map([...anki.cards.keys()].map((id) => [id, reviewsOf(id)]))
+  const answeredD = await studyRun('D-lost-reply-closed', 2)
+  check(answeredD === 2, `D: answered ${answeredD} questions with Anki closed`)
+  check(await waitFor(async () => ((await api('status')).counts?.pending || 0) === answeredD, 20000), 'D: the lost hand-off still reached the queue')
+  check(await waitFor(async () => /could not be saved/i.test((await page.locator('main').innerText().catch(() => '')) || ''), 15000), 'D: the page says the answers were not saved')
+  const waitingD = ((await api('status')).waitingList || []).map((w) => w.cardId)
+  check((await api('setting', { on: false })).on === false, 'D: the switch goes off')
+  fake = await startFakeAnki({ port: ANKI_PORT, anki })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await sleep(4000)
+  await dismiss()
+  const syncD = page.getByRole('button', { name: /Sync \d+ to Anki now|Save \d+ for Anki now/ })
+  if (await waitFor(async () => (await syncD.count()) > 0, 20000)) await syncD.first().click()
+  check(await waitFor(async () => { const s = await api('status'); return !(s.counts?.pending || s.counts?.sending || s.counts?.uncertain) }, 60000), 'D: the queue sent them')
+  await sleep(6000)
+  const addedD = waitingD.map((id) => reviewsOf(id) - beforeD.get(id))
+  check(waitingD.length === answeredD && addedD.every((n) => n === 1), `D: each answer went into Anki exactly once (${JSON.stringify(addedD)})`)
+  check(((await api('status')).attention || []).length === 0, 'D: nothing needs the learner (no review of our own read as one elsewhere)')
+  check(!(await page.locator('main').innerText()).includes('could not be saved'), 'D: the "not saved" line is gone once the queue answered')
+  await shot(page, 'D-after')
   check(!errors.length, `no page errors${errors.length ? ` (${errors.join(' | ')})` : ''}`)
 } finally {
   if (browser) await browser.close().catch(() => {})

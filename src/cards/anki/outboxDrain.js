@@ -45,9 +45,11 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
   // Review-log ids of OUR earlier sends of a card (a done or uncertain answer's send window), so they are never
   // mistaken for a review elsewhere.
   const oursFor = (cardId, all, rows) => {
-    const windows = all.filter((i) => i.cardId === cardId && i.sentAt && (i.state === 'done' || i.state === 'uncertain'))
-      .map((i) => [i.sentAt - 1000, (i.changedAt || i.sentAt) + 1000])
-    return rows.map((r) => Number(r.id)).filter((id) => windows.some(([a, b]) => id >= a && id <= b))
+    const sent = all.filter((i) => i.cardId === cardId && i.sentAt && (i.state === 'done' || i.state === 'uncertain'))
+    const windows = sent.map((i) => [i.sentAt - 1000, (i.changedAt || i.sentAt) + 1000])
+    // Plus the row a fallback or follow-up wrote under the item's key-derived id (dated at the answer, outside the window).
+    const own = new Set(sent.map((i) => revlogIdFor(i.key, i.answeredAt)))
+    return rows.map((r) => Number(r.id)).filter((id) => own.has(id) || windows.some(([a, b]) => id >= a && id <= b))
   }
 
   async function runOnce({ sendAnyway = false } = {}) {
@@ -99,10 +101,17 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
     const rows = await reviewsOf([...new Set(todo.map((i) => i.cardId))])
     const ready = []
     for (const it of todo) {
+      // A correction whose answer was dropped (also one queued after the drop) has nothing to correct: it goes too,
+      // instead of waiting forever for an answer that will never be in Anki.
+      const answer = it.kind === 'correctRating' && it.forKey ? items.find((i) => i.key === it.forKey) : null
+      if (answer?.state === 'dropped') { step(it, { type: 'dropWith' }); continue }
       if (correctionHeld(it, items)) continue // its answer is not in Anki yet: the correction waits with it
-      const other = isConflict(it, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
+      // A correction of an answer the learner chose to add ("Add mine too"): the review elsewhere that made it a
+      // conflict was already seen and accepted, so only a review newer than that one asks again.
+      const seen = answer?.recordAnyway && Number(answer.otherReview?.id) > it.basedOnAt ? { ...it, basedOnAt: Number(answer.otherReview.id) } : it
+      const other = isConflict(seen, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
       if (other) { step(it, { type: 'conflict', review: other }); continue }
-      if (it.kind === 'correctRating' && !it.preSchedule) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
+      if (it.kind === 'correctRating' && !it.preSchedule && !answer?.followUpPre) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
       if (it.waitDue) {
         // Kept by the learner for when Anki shows the card again: sent only once Anki lists it as due or new.
         let due = []
@@ -112,12 +121,18 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       ready.push(it)
     }
     if (!ready.length) return { done: 'sent', sent: 0 }
-    if (!lease) return { done: 'sent', sent: await sendReady(ready) }
-    const held = await lease.drainRun(() => sendReady(ready))
+    if (!lease) return { done: 'sent', sent: await sendReady(ready, items) }
+    const held = await lease.drainRun(() => sendReady(ready, items))
     return held.ran ? { done: 'sent', sent: held.value } : { done: 'waiting', reason: 'Anki busy with a review on this computer' }
   }
 
-  async function sendReady(ready) {
+  // A card that reads as missing is "deleted" only while Anki still has the collection this run read: a profile
+  // switched meanwhile makes EVERY card read as missing, and "deleted" offers only Drop (review 2026-12-16).
+  const sameCollection = async () => {
+    try { const r = await refresh(); return !!r && LIVE.has(r.done) && r.key === liveKey } catch { return false }
+  }
+
+  async function sendReady(ready, all) {
     let sent = 0
     // Corrections one by one; answers grouped by deck in answer order (the reviewer runs per deck).
     const groups = []
@@ -130,18 +145,30 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
     for (const g of groups) {
       if (!holdsLock() || switching()) break
       if (g.kind === 'correctRating' || g.kind === 'followUp') {
-        let it = step(g.items[0], { type: 'send' })
-        try {
-          // "Add mine too" (a conflict the learner chose to record): Anki already has the other device's review, so
-          // the reviewer would refuse the card as not due. It goes in as one follow-up review stepped from the card's
-          // schedule NOW (after that review), like a correction, never through the reviewer.
-          let pre = it.preSchedule
-          if (g.kind === 'followUp') {
-            const info = await ask('cardsInfo', { cards: [it.cardId] })
-            const c = Array.isArray(info) ? info[0] : null
-            if (!c || !Number.isFinite(c.interval)) { step(it, c ? { type: 'threw' } : { type: 'refused', reason: 'deleted' }); continue }
-            pre = { interval: c.interval, factor: Number.isFinite(c.factor) && c.factor > 0 ? c.factor : 2500 }
+        let it = g.items[0]
+        // "Add mine too" (a conflict the learner chose to record): Anki already has the other device's review, so the
+        // reviewer would refuse the card as not due. It goes in as one follow-up review stepped from the card's
+        // schedule after that review, like a correction, never through the reviewer. That schedule is read ONCE and
+        // saved in the item BEFORE the first send (`followUpPre`): a resend after a lost reply steps from the same
+        // reading, so it writes the same interval and the same review row instead of stepping twice.
+        if (g.kind === 'followUp' && !it.followUpPre) {
+          let info
+          try { info = await ask('cardsInfo', { cards: [it.cardId] }) } catch (e) { log(`follow-up ${it.key}: card not read (${e?.message}), next run`); continue }
+          const c = Array.isArray(info) ? info[0] : null
+          if (!c || typeof c !== 'object' || !c.cardId) {
+            if (await sameCollection()) step(it, { type: 'refused', reason: 'deleted' })
+            continue
           }
+          if (!Number.isFinite(c.interval)) continue // nothing to step from yet: it stays pending
+          it = { ...it, followUpPre: { interval: c.interval, factor: Number.isFinite(c.factor) && c.factor > 0 ? c.factor : 2500 } }
+          save(it)
+        }
+        // A correction of an answer added with "Add mine too" steps from that answer's reading, not from the session's
+        // (which would undo the other device's review and our follow-up).
+        const answer = it.kind === 'correctRating' && it.forKey ? all.find((i) => i.key === it.forKey) : null
+        const pre = g.kind === 'followUp' ? it.followUpPre : answer?.followUpPre || it.preSchedule
+        it = step(it, { type: 'send' })
+        try {
           await correctRatingWith(ask, { cardId: it.cardId, ease: it.ease, preSchedule: pre }, { revlogId: () => revlogIdFor(it.key, it.answeredAt) })
           step(it, { type: 'recorded', ease: it.ease }); sent++
         } catch (e) {
@@ -156,6 +183,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         const info = await ask('cardsInfo', { cards: g.items.map((it) => it.cardId) })
         if (Array.isArray(info)) g.items.forEach((it, i) => { const c = info[i]; if (!c || typeof c !== 'object' || !c.cardId) gone.add(it.cardId) })
       } catch { /* unknown: the engine's own check decides */ }
+      if (gone.size && !(await sameCollection())) { log('collection changed during the send: next run'); break }
       for (const it of g.items) if (gone.has(it.cardId)) step(it, { type: 'refused', reason: 'deleted' })
       g.items = g.items.filter((it) => !gone.has(it.cardId))
       if (!g.items.length) continue

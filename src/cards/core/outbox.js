@@ -105,9 +105,12 @@ export function mayRemove(item, items, mirrorReadAt) {
   return !items.some((i) => i !== item && i.cardId === item.cardId && i.state !== 'done' && i.state !== 'dropped')
 }
 
-// An uncertain send: recorded when the log holds a real answer from the send time on (1 s grace for clock rounding).
+// An uncertain send: recorded when the log holds a real answer from the send time on (1 s grace for clock rounding),
+// or the row our fallback paths write under the key-derived id (revlogIdFor: dated at the ANSWER, often hours before
+// the send, so the time test alone never found it and a follow-up was resent: at-most-once review 2026-12-16).
 export function settleFromRevlog(item, rows) {
-  const hit = rowsOf(rows).filter((r) => r.ease >= 1 && r.id >= item.sentAt - 1000).sort((a, b) => b.id - a.id)[0]
+  const own = revlogIdFor(item.key, item.answeredAt)
+  const hit = rowsOf(rows).filter((r) => r.ease >= 1 && (r.id >= item.sentAt - 1000 || r.id === own)).sort((a, b) => b.id - a.id)[0]
   return hit ? { recorded: true, ease: hit.ease } : { recorded: false }
 }
 
