@@ -1531,19 +1531,14 @@
   "src": "card definition; chapter d3 section \"Journaling (change logs for crash recovery)\""
  },
  "i3-4-48d966c0.1": {
-  "t2": {
-   "t2": "closest: i3-4-48d966c0.0 (what journaling is); differs: .0 tells journaling from snapshots, replication and encryption, this asks only the order of log and change.",
-   "facts": [],
-   "decoys": {
-    "It applies the change, then logs it": "a learner who thinks a journal records what already happened, like an audit log, picks this",
-    "It logs the change, then applies it at restart": "a learner who thinks journaled changes wait for a recovery to be applied picks this",
-    "It applies the change, then logs it at a checkpoint": "a learner who confuses journaling with periodic checkpoints or backups picks this"
-   },
-   "src": "chapter d3 section \"Journaling (change logs for crash recovery)\" steps 1 to 3 (write-ahead logging: written to the journal first, then applied). NIST SP 800-53 Rev. 5 CP-10 (2) names 'transaction rollback and transaction journaling' but not the order: the order is chapter only (WEAK). Ask no longer contains 'write-ahead' (T5); two options open 'It logs' and two 'It applies' (no odd one out)."
-  },
+  "t2": "closest: i3-4-48d966c0.0 (what journaling is); differs: .0 tells journaling from snapshots, replication and encryption, this asks only the order of log and change.",
   "facts": [],
-  "decoys": {},
-  "src": "Chapter d3 \"Journaling (change logs for crash recovery)\" (unchanged; only option C's why reworded per the round 2 and 3 fact pass)."
+  "decoys": {
+   "It applies the change, then logs it": "a learner who thinks a journal records what already happened, like an audit log, picks this",
+   "It logs the change, then applies it at restart": "a learner who thinks journaled changes wait for a recovery to be applied picks this",
+   "It applies the change, then logs it at a checkpoint": "a learner who confuses journaling with periodic checkpoints or backups picks this"
+  },
+  "src": "chapter d3 section \"Journaling (change logs for crash recovery)\" steps 1 to 3 (write-ahead logging: written to the journal first, then applied). NIST SP 800-53 Rev. 5 CP-10 (2) names 'transaction rollback and transaction journaling' but not the order: the order is chapter only (WEAK). Ask no longer contains 'write-ahead' (T5); two options open 'It logs' and two 'It applies' (no odd one out)."
  },
  "i3-4-48d966c0.2": {
   "t2": "closest: none close; differs: this names journaling from a fast, consistent restart after a crash.",

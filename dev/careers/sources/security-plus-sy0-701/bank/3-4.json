@@ -1678,7 +1678,7 @@
     "item": "i3-4-09c1e446",
     "obj": "3.4",
     "slot": 2,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "5rgr69",
     "kind": "scenario",
     "level": 1,
@@ -1718,7 +1718,7 @@
     "detail": "grown to four times its size",
     "runner": null,
     "edge": null,
-    "explain": "A warm site has its equipment but not current data: backups are restored before it can run. The time to resume therefore grows with the amount of data to restore, which is why a warm site is quoted at hours to days.",
+    "explain": "A warm site has its equipment but not current data: backups are restored before it can run. The time to resume therefore grows with the amount of data to restore, which is one reason a warm site is quoted at hours to days.",
     "source": {
       "card": "definition",
       "chapter": "Hot site, warm site and cold site (recovery site comparison)"
@@ -6427,7 +6427,7 @@
     "item": "i3-4-379545dc",
     "obj": "3.4",
     "slot": 4,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "1ijgzbr",
     "kind": "scenario",
     "level": 1,
@@ -6443,7 +6443,7 @@
         "t": "Locking each copy against change for 30 days",
         "ok": true,
         "item": "i3-4-379545dc",
-        "why": "A copy locked for a set time cannot be changed or erased, even with an administrator login, so it survives the attack."
+        "why": "A copy locked so that no account can lift the lock cannot be changed or erased for the set time, so the stolen login cannot remove it."
       },
       {
         "t": "Keeping 30 days of earlier versions of each copy",
@@ -6467,7 +6467,7 @@
     "detail": "used a stolen administrator login to erase",
     "runner": null,
     "edge": null,
-    "explain": "Ransomware that holds an administrator login erases every copy that login can reach, wherever it is. An immutable copy, locked against change or deletion for a set time, survives it. Earlier versions, encryption and another region all stay within the login's reach.",
+    "explain": "Ransomware that holds an administrator login erases every copy that login can reach, wherever it is. An immutable copy, locked so that no account can change or delete it for a set time, survives it. Earlier versions, encryption and another region all stay within the login's reach.",
     "source": {
       "card": "keyPoints",
       "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
@@ -8022,7 +8022,7 @@
     "item": "i3-4-0c39a8dc",
     "obj": "3.4",
     "slot": 5,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "117gyz",
     "kind": "scenario",
     "level": 2,
@@ -8053,10 +8053,10 @@
         "why": "New servers arrive sooner, but the old disk copies still do not start on them."
       },
       {
-        "t": "A second copy of each disk image offsite",
+        "t": "Disk images checked by checksum after each backup",
         "ok": false,
-        "item": "i3-4-b37aeb7c",
-        "why": "A second copy holds the same image, which still does not start on different hardware."
+        "item": null,
+        "why": "A checksum proves the copy matches the disk, not that it starts on different hardware."
       }
     ],
     "detail": "would not start on the new machines",
