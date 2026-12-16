@@ -1,12 +1,12 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 8,
+ "rev": 9,
  "package": "1",
  "objectives": {
   "1.1": {
    "file": "q-1-1.json",
-   "rev": 2,
+   "rev": 3,
    "cards": {
     "i1-1-02a955cb": {
      "sig": "1inagzs",
@@ -30,7 +30,8 @@
     },
     "i1-1-55fcb3b6": {
      "sig": "1jnc6cw",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1----S1S1A1S2",
+     "short": "Directive versus preventive is asked by .3, .6 and .8 and directive versus deterrent by .2 and .8; scenes pairing a rule with a blocking device, or classifying a door sign, retold the chapter's directive examples."
     },
     "i1-1-6e4e84fd": {
      "sig": "migh7o",
@@ -46,7 +47,8 @@
     },
     "i1-1-88dabb74": {
      "sig": "eqr4j0",
-     "slots": "d1d1s1s1s1S1S1S1A1S2"
+     "slots": "d1d1s1s1s1--S1S1A1S2",
+     "short": "A stated penalty as deterrent is asked by .4 (threat of demotion), and deterrent versus directive is asked on the directive card (.2, .8); every further note scene either matched the chapter's sign example or left the two contested."
     },
     "i1-1-e1ccd45a": {
      "sig": "ehaygs",
@@ -54,13 +56,14 @@
     },
     "i1-1-e28fd41b": {
      "sig": "e4zd51",
-     "slots": "d1d1s1S1s1S1S1S1A1S2"
+     "slots": "d1d1s1S1s1--S1S1A1S2",
+     "short": "What a compensating control does is asked by .0, .8 and .9 (it reduces the same risk as the missing control); a further logging stand-in scene only paraphrased its key."
     }
    }
   },
   "1.2": {
    "file": "q-1-2.json",
-   "rev": 2,
+   "rev": 3,
    "cards": {
     "i1-2-0a8d33e2": {
      "sig": "1cd9wvw",
@@ -72,7 +75,8 @@
     },
     "i1-2-0b9395bf": {
      "sig": "1r5bf87",
-     "slots": "d1d1s1s1S1S1S1S1A1D2"
+     "slots": "d1d1s1s1--S1S1S1A1D2",
+     "short": "Shrinking the zone with an enforcement point near each resource is asked by .1 and .9, .3 compares zone sizes and .8 reads which systems still share a zone; an intruder reaching every server behind one gateway, fixed in line with Zero Trust, retold the chapter's implicit trust zone scenario."
     },
     "i1-2-11f54fd8": {
      "sig": "wvrkaa",
@@ -80,7 +84,8 @@
     },
     "i1-2-1227072e": {
      "sig": "h92jzk",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1s1--s1S1S1A1S1S2",
+     "short": "A pressure sensor for one exact spot is asked by .2 and .9; a single step with people passing close by retold the chapter's display case scenario."
     },
     "i1-2-14edb9e6": {
      "sig": "11eqqls",
@@ -88,7 +93,8 @@
     },
     "i1-2-16c4c6d2": {
      "sig": "1ny6t6i",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1s1s1s1S1S1--S1S2",
+     "short": "Why any contact with a decoy is suspicious is asked by .1 and .9; an alert on a decoy server, investigated at once because no one should touch it, retold the chapter's honeypot example."
     },
     "i1-2-1d176e79": {
      "sig": "w8bsxt",
@@ -96,7 +102,8 @@
     },
     "i1-2-1d27ddab": {
      "sig": "dhmn4j",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1--s1s1S1S1A1S1S2",
+     "short": "Light for unusable night footage is asked by .8 and .9; a dark clip fixed by lighting rather than more cameras retold the chapter's lighting scenario."
     },
     "i1-2-218c54fb": {
      "sig": "c185c5",
@@ -116,7 +123,8 @@
     },
     "i1-2-36635eb8": {
      "sig": "16dgmxj",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1--s1s1S1S1A1S1S2",
+     "short": "What a honeynet shows that a single honeypot cannot (an intruder moving between systems) is asked by .1, and .7 identifies one; a fake network built to record movement retold the chapter's honeynet scenario."
     },
     "i1-2-380bde66": {
      "sig": "12jdsvl",
@@ -148,7 +156,8 @@
     },
     "i1-2-92e8e207": {
      "sig": "1iedpff",
-     "slots": "d1d1s1s1s1S1S2A1S1S2"
+     "slots": "d1d1s1s1s1S1--A1S1S2",
+     "short": "What a sensor does is asked by .0, .1 and .2, pressure for weight by .3 and .7, reflected waves for movement by .4, infrared for heat by .8 (and .5), and active versus passive by .9; a whole-room pick between sensor types was contested and is the single-sensor cards' decision (infrared i1-2-b1e0e898, microwave i1-2-cd158454)."
     },
     "i1-2-a47c7ca5": {
      "sig": "1i3am8l",
@@ -160,7 +169,8 @@
     },
     "i1-2-b241c9e1": {
      "sig": "p9h88t",
-     "slots": "d1d1s1s1S1S1S1S1A1D2"
+     "slots": "d1d1s1s1--S1S1S1A1D2",
+     "short": "The device weighed along with the account is asked by .5 and .8; a same-account, two-device comparison retold the chapter's subject and system scenario and named the only difference in its stem."
     },
     "i1-2-b6050128": {
      "sig": "1w5adcl",
@@ -172,7 +182,8 @@
     },
     "i1-2-bbe3e8cc": {
      "sig": "1j1ip5x",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1s1s1s1S1--A1S1S2",
+     "short": "See-through versus opaque fencing is asked by .1 and .3; keeping people out while observers outside watch the grounds retold the chapter's fencing scenario with the observers renamed."
     },
     "i1-2-bcae1bd8": {
      "sig": "1w71koi",
@@ -180,7 +191,8 @@
     },
     "i1-2-cd158454": {
      "sig": "18mwz6w",
-     "slots": "d1d1s1s1s1S1S1A1S1S2"
+     "slots": "d1d1s1--s1S1S1--S1S2",
+     "short": "A microwave unit sensing through a light wall is asked by .6 and .9; night alarms from people beyond a wall retold the chapter's sensor comparison scenario, and a range-limit fix for yard movement echoed its installer example and comparison fix."
     },
     "i1-2-d12236b3": {
      "sig": "13stnw9",
@@ -210,7 +222,7 @@
   },
   "1.3": {
    "file": "q-1-3.json",
-   "rev": 2,
+   "rev": 3,
    "cards": {
     "i1-3-14ab29d1": {
      "sig": "ay3z8f",
@@ -242,11 +254,13 @@
     },
     "i1-3-734d6e30": {
      "sig": "1k16ehu",
-     "slots": "d1d1s1s1S1S1S2A1S1S1"
+     "slots": "d1d1s1s1S1--S2A1S1S1",
+     "short": "Naming a legacy program as the implication is asked by .2; every other legacy fact is tested once, and a further old-program-breaks-after-an-upgrade scene retold the chapter's example."
     },
     "i1-3-73536b57": {
      "sig": "vdfmd",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1--S1S1S1A1S2",
+     "short": "The owner versus stakeholder contrast is asked by .0 and .3 and on the stakeholders card; a person both accountable and affected retold the chapter's ownership scenario."
     },
     "i1-3-827980ed": {
      "sig": "tk5rzq",
@@ -258,7 +272,8 @@
     },
     "i1-3-a44608df": {
      "sig": "12ehqcq",
-     "slots": "d1d1s1s1S1S1S2A1S1S1"
+     "slots": "d1d1s1s1--S1S2A1S1S1",
+     "short": "A skipped diagram update after a stale drawing misled someone is asked by .3; the diagram versus version control contrast is tested from the other side on the version control card (.4)."
     },
     "i1-3-abc0c1a4": {
      "sig": "t8gte8",
@@ -274,7 +289,7 @@
     },
     "i1-3-ba3703a5": {
      "sig": "436qlz",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1S1S1S2S1A1S2"
     },
     "i1-3-c5ebe818": {
      "sig": "yytcdn",
@@ -290,7 +305,8 @@
     },
     "i1-3-e75812c9": {
      "sig": "1ngp295",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1S1S1S1S1--S2",
+     "short": "A change blocked because a list was not updated is asked by .2 and .7, and list behaviour by .0, .1 and .5; every artifact version retold the chapter's blocked-new-item scenario or printed the list type."
     },
     "i1-3-f9c862ac": {
      "sig": "11iqxcz",
@@ -300,7 +316,7 @@
   },
   "1.4": {
    "file": "q-1-4.json",
-   "rev": 1,
+   "rev": 2,
    "cards": {
     "i1-4-0208d295": {
      "sig": "gp2cje",
@@ -347,7 +363,8 @@
     },
     "i1-4-415b3a42": {
      "sig": "yeb1ny",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1S1S1S1S1A1--",
+     "short": "Record encryption against a valid login that can query is asked by .5, and the pairing of database encryption for copied files with record encryption for queries retold the chapter's two-threat scenario."
     },
     "i1-4-4487277e": {
      "sig": "rgqn9m",
@@ -416,7 +433,8 @@
     },
     "i1-4-84899d00": {
      "sig": "x8943k",
-     "slots": "d1d1s1s1s1S1S1S1A1S2"
+     "slots": "d1d1s1--s1S1S1S1A1S2",
+     "short": "A hardware chip as the root of trust is asked by .1, .5 and .9; a boot chip scene beside .2 repeated the identify-the-root decision."
     },
     "i1-4-87d6f423": {
      "sig": "pi96b9",
@@ -432,12 +450,13 @@
     },
     "i1-4-95a8f79d": {
      "sig": "8c3ejp",
-     "slots": "d1d1--s1s1S1S1S1A1S2",
-     "short": "Every data masking fact in the card and its chapter section is already tested once by the other nine questions."
+     "slots": "d1d1--s1s1--S1S1A1S2",
+     "short": "Every data masking fact in the card and its chapter section is already tested once by the other questions; a partial display with storage unchanged and tokenization beside it is asked by .7, and a version of it retold the chapter's call center scenario."
     },
     "i1-4-9c84aaa9": {
      "sig": "1u4l1uo",
-     "slots": "d1d1s1s1S1S1S1S1A1S2"
+     "slots": "d1d1s1s1S1S1--S1A1S2",
+     "short": "The HSM against a TPM for one laptop's own disk key is asked by .1 and .3; a rewrite of it retold the chapter's TPM scenario and its wording."
     },
     "i1-4-a0b65131": {
      "sig": "16d1azh",
@@ -452,7 +471,7 @@
      "slots": "d1d1s1s1S1S1S1S1A1S2"
     },
     "i1-4-ad6185df": {
-     "sig": "1by6bv3",
+     "sig": "17gbkq5",
      "slots": "d1d1s1s1s1S1S1S1A1S2"
     },
     "i1-4-b7ab40d7": {
@@ -500,7 +519,7 @@
   },
   "2.1": {
    "file": "q-2-1.json",
-   "rev": 1,
+   "rev": 2,
    "cards": {
     "i2-1-065ea13c": {
      "sig": "tq986",
@@ -605,7 +624,7 @@
   },
   "2.2": {
    "file": "q-2-2.json",
-   "rev": 1,
+   "rev": 2,
    "cards": {
     "i2-2-04f1fe75": {
      "sig": "v6vukv",
@@ -628,7 +647,7 @@
      "slots": "d1d1s1s1S1s1S1A1S2s1"
     },
     "i2-2-1c5ae044": {
-     "sig": "1mv5cng",
+     "sig": "9hbb88",
      "slots": "d1d1s1a1S1S1S2s1S1S1"
     },
     "i2-2-27f7e27b": {
@@ -641,11 +660,13 @@
     },
     "i2-2-3508513c": {
      "sig": "1cf3kzz",
-     "slots": "d1d1s1S1S1a1S1s2S1s1"
+     "slots": "d1d1s1S1S1a1S1s2S1--",
+     "short": "Identifying typosquatting is asked by .0, .2, .4, .5 and .8, URL hijacking by .1, look-alike characters by .6, and defenses by .3 and .7; clerks who mistyped the address repeated the identify-by-mistyping decision of .2 and .8."
     },
     "i2-2-3daafe07": {
      "sig": "16snb9y",
-     "slots": "d1d1s1s1S1S1S1A1S2S1"
+     "slots": "d1d1s1s1S1S1--A1S2S1",
+     "short": "Identifying the wired vector from a device on a live port is asked by .2 and its sign by .7; a hidden device found on a network port by its logs retold the chapter's wired scenario."
     },
     "i2-2-4037b670": {
      "sig": "zestuf",
@@ -665,7 +686,8 @@
     },
     "i2-2-5e68d194": {
      "sig": "k40lhw",
-     "slots": "d1d1s1S1s1A1S1s2s1S1"
+     "slots": "d1--s1--s1A1S1s2d1S1",
+     "short": "Attacking through a third party is asked by .0, .2 and .6, exploited trust by .8, vector versus vulnerability by .4, and assessment and least privilege by .5, .7 and .9; the MSP, vendor and supplier trio is asked one by one on their own cards (i2-2-de32c64f, i2-2-7ed0784b, i2-2-65e2fa17), and a contract clause control went past the card."
     },
     "i2-2-5e6ce1db": {
      "sig": "18pke2f",
@@ -681,11 +703,13 @@
     },
     "i2-2-7c218a79": {
      "sig": "1cvcvk7",
-     "slots": "d1d1s1s1s1S1S2a1S1S1"
+     "slots": "d1d1s1s1s1S1S2a1S1--",
+     "short": "Identifying brand impersonation is asked by .0, .2, .4, .7 and .8, the logo against the misspelled address by .1, fake brand downloads by .3, harm to the copied company by .5, and defenses by .6; teaching customers what real notices look like repeated the defense decision of .6."
     },
     "i2-2-7ed0784b": {
      "sig": "1sh31z5",
-     "slots": "d1d1s1s1s1s2S1A1s1Sn"
+     "slots": "d1d1--s1s1s2S1A1s1Sn",
+     "short": "What a vendor path is is asked by .0, .1 and .8, assessing before onboarding by .3 and .9, segmenting by .4, least privilege by .5, .7 and .9, and monitoring by .5 and .6; naming a vendor against an MSP was retired as contested, and the MSP and supplier cards ask their own sides (i2-2-de32c64f .5, i2-2-65e2fa17 .0 and .5)."
     },
     "i2-2-867735a5": {
      "sig": "7vbfnh",
@@ -697,7 +721,8 @@
     },
     "i2-2-8b495cdb": {
      "sig": "1dvhdga",
-     "slots": "d1d1s1s1S1s1a1S2S1s1"
+     "slots": "d1d1s1s1S1s1a1S2S1--",
+     "short": "The chat lure origin question (.9) was retired after failing its last review round; chat-based lures are still asked about by .5 and .6."
     },
     "i2-2-9587385b": {
      "sig": "16iytzd",
@@ -709,7 +734,8 @@
     },
     "i2-2-a91a6faa": {
      "sig": "1lo09v2",
-     "slots": "d1d1s1S1S2A1S1s1s1s1"
+     "slots": "d1d1s1S1S2A1S1s1s1--",
+     "short": "The three channels are asked by .0, .2, .4 and .8, a voicemail lure that is not a message by .3, and filtering and training by .1, .5 and .7; a filter that lowers the odds without closing the channel went past the card, and naming email and SMS lures is the email (i2-2-c4741f77), SMS (i2-2-1c5ae044) and smishing (i2-2-57f77aca) cards' decision."
     },
     "i2-2-ae80dcbc": {
      "sig": "13aq3zv",
@@ -721,7 +747,8 @@
     },
     "i2-2-ca2f801f": {
      "sig": "z0ka7r",
-     "slots": "d1d1s1S1S1s1A1s1S2s1"
+     "slots": "d1d1s1S1S1s1A1s1S2--",
+     "short": "The voice call vector is asked by .0 and .5, vishing by .6 and .8, war dialing by .1, call tampering by .2, SPIT by .3 and no malware needed by .4; why a victim trusts a call they started is the vishing card's callback question (i2-2-ae80dcbc .5), which also asks spoofed caller ID (.1) and calling back a known number (.3)."
     },
     "i2-2-d05d1d80": {
      "sig": "nl7a2l",
@@ -738,6 +765,393 @@
     "i2-2-fb0ca70e": {
      "sig": "hosfwi",
      "slots": "d1d1s1s1S1s1S1A1S2S1"
+    }
+   }
+  },
+  "2.3": {
+   "file": "q-2-3.json",
+   "rev": 1,
+   "cards": {
+    "i2-3-01cada93": {
+     "sig": "1e4d4q6",
+     "slots": "d1d1s1s1s1S2A1S1S1S1"
+    },
+    "i2-3-0a880ba1": {
+     "sig": "sk68rd",
+     "slots": "d1d1s1s1s1--S1S2----",
+     "short": "Each zero-day fact is tested once; the EOL boundary is asked on the EOL card (820fe2b5.7), the unpatched boundary in 0a880ba1.1 and on the EOL card (820fe2b5.3), and a bug bounty question would be trivia."
+    },
+    "i2-3-1e399052": {
+     "sig": "13ilyqh",
+     "slots": "d1d1s2S1s1S1--------",
+     "short": "The three provider types are tested on their own cards; a category question would repeat their identification scenes."
+    },
+    "i2-3-1e85c350": {
+     "sig": "1w9et8g",
+     "slots": "d1d1s1s1s1S1S1A1S2S1"
+    },
+    "i2-3-37a7857a": {
+     "sig": "obv023",
+     "slots": "d1d1s1s1S1S2--------",
+     "short": "Buying from authorized sources and checking on arrival are already asked in 2.2; what is left is tested once."
+    },
+    "i2-3-4153d393": {
+     "sig": "iw1yt9",
+     "slots": "d1d1s1s1S2S1--------",
+     "short": "Both child cards (side loading, jailbreaking) carry the detail; the work-accounts-on-the-phone decision is already asked in 2.2."
+    },
+    "i2-3-5604c2bf": {
+     "sig": "mt84fk",
+     "slots": "d1d1s1S1s1S2S1S1s1A1"
+    },
+    "i2-3-5aa8abf4": {
+     "sig": "1f5q7xc",
+     "slots": "d1d1s1s1S1--S1S2S1S1",
+     "short": "Identifying XSS is asked by .2 and output encoding as the fix by .6; a test string coming back as markup retold the chapter's worked example."
+    },
+    "i2-3-5e42802a": {
+     "sig": "uedhpd",
+     "slots": "d1d1s1s1S1S1S1S2A1s1"
+    },
+    "i2-3-5fd5cff8": {
+     "sig": "5szpxg",
+     "slots": "d1d1s1s1S1A1S2S1S1--",
+     "short": "Every time-of-check fact in the card and chapter is tested once; a tenth question would repeat the check versus use decision."
+    },
+    "i2-3-602a2706": {
+     "sig": "9wgnc4",
+     "slots": "d1d1s1s2S1S1--------",
+     "short": "Each jailbreaking fact in the card and chapter is tested once; the AI meaning of jailbreak is noted only as an unrelated sense, and a question on it needs no security knowledge."
+    },
+    "i2-3-61f00942": {
+     "sig": "np0rnw",
+     "slots": "d1d1s1s1S1S1A1S1S2S1"
+    },
+    "i2-3-61f4ddd4": {
+     "sig": "144rltc",
+     "slots": "d1d1s1s1S1S2--S1A1--",
+     "short": "The card's own facts are the three listed items and isolating what cannot be patched; isolation is asked in 2.2 (52b7c44c.4, .9) and identification on the firmware, end-of-life, legacy and hardware provider cards."
+    },
+    "i2-3-703cc06a": {
+     "sig": "4unprq",
+     "slots": "d1d1s1s1s1--S1S2S1S1",
+     "short": "Identifying an overflow is asked by .6 and its signs by .7; a crash record with the input's own bytes in the return address retold the chapter's login service scenario and printed the verdict."
+    },
+    "i2-3-72607afc": {
+     "sig": "cw3nse",
+     "slots": "d1d1s1s1S1S2--------",
+     "short": "Contract terms, assessments and least privilege for providers are already asked several times in 2.2; more would repeat those decisions."
+    },
+    "i2-3-751d05b0": {
+     "sig": "le7k4r",
+     "slots": "d1d1s1s2S1S1S1A1----",
+     "short": "Every VM escape fact in the card and chapter (definition, defenses, setting-error start, separate hosts, step order, a log reading) is tested once."
+    },
+    "i2-3-75b00eaa": {
+     "sig": "1k7dl6t",
+     "slots": "d1d1s1s1s1S1--A2S1S1",
+     "short": "Naming weak algorithms and keys as cryptographic is asked by .2; the cryptographic versus misconfiguration contrast retold the chapter's audit scenario in every version."
+    },
+    "i2-3-7e2a523e": {
+     "sig": "e0o5vi",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Each side loading fact in the card and chapter is tested once. A report question naming side loading from a tablet's log retold the chapter's company Android scenario after two rewrites; naming the practice in a scene is asked by .2."
+    },
+    "i2-3-820fe2b5": {
+     "sig": "1aqniq7",
+     "slots": "d1d1A1s1--S1S2S1--s1",
+     "short": "Support-end consequences are asked in .3, .6 and .7 and in 2.2 unsupported systems (52b7c44c.2, .3, .7); a ninth question would repeat them."
+    },
+    "i2-3-8784cc77": {
+     "sig": "xkthx4",
+     "slots": "d1d1s1s1S1S1S1A1S2S1"
+    },
+    "i2-3-974dbcd5": {
+     "sig": "bywyu",
+     "slots": "d1d1s1s1a1S1S1S2S1A1"
+    },
+    "i2-3-9e632540": {
+     "sig": "5d397g",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "SBOM, signatures and the zero-day boundary are each tested once; an SBOM reading needs only a version comparison, and a malicious update question would be contested with its own card."
+    },
+    "i2-3-a57c6062": {
+     "sig": "1dx9wrl",
+     "slots": "d1d1S1S1s1s1A1S2S1S1"
+    },
+    "i2-3-ad6a05c1": {
+     "sig": "c9q5cr",
+     "slots": "d1d1s1s1S1S2A1S1----",
+     "short": "Each misconfiguration fact is tested once; default credentials are asked in 2.2, and a second drift scene would repeat the cloud infrastructure as code question."
+    },
+    "i2-3-d7ef2ed9": {
+     "sig": "15e8zit",
+     "slots": "d1d1s1s2S1A1--------",
+     "short": "The overview facts are tested once; more would repeat the VM escape and resource reuse identifications their own cards ask."
+    },
+    "i2-3-e5f1bb9c": {
+     "sig": "1hg7hac",
+     "slots": "d1d1s1--A1s1S2S1----",
+     "short": "The card holds only the definition and the atomic or locking fix, and the fixes are tested on the race condition and time-of-check cards; more would give the answer away in the stem. A use acting on a check made stale in between is asked by .0, .2, .4 and .6; a gate log version gave it away through its timestamps."
+    },
+    "i2-3-e7fa81f3": {
+     "sig": "1436d65",
+     "slots": "d1d1s1s1S2A1--------",
+     "short": "Each legacy fact is tested once; legacy is also a wrong option on the hardware and EOL cards (61f4ddd4.4, 820fe2b5.9), and the segment-it decision is asked twice in 2.2 under unsupported systems."
+    },
+    "i2-3-f980ec9a": {
+     "sig": "1p3m4d0",
+     "slots": "d1d1s1s1S1S1S2------",
+     "short": "Every resource reuse fact is tested once; an artifact version only repeated the identification or the wipe decision."
+    },
+    "i2-3-ffadd305": {
+     "sig": "1dr7akk",
+     "slots": "d1d1s1s1s1S1S2S1S1A1"
+    }
+   }
+  },
+  "2.4": {
+   "file": "q-2-4.json",
+   "rev": 1,
+   "cards": {
+    "i2-4-00db4edb": {
+     "sig": "1m5k0hd",
+     "slots": "d1d1s1s1A1S1S2S1S1--",
+     "short": "Tampering versus a benign gap is asked by .5 and missing logs versus out-of-cycle logging by .2 and the out-of-cycle card; the remaining scene copied the chapter's own scenario."
+    },
+    "i2-4-018cc75e": {
+     "sig": "1y74cly",
+     "slots": "d1d1s1s1S1S1--D1S1S2",
+     "short": "Card data sent from the payment page to an unknown host is asked by .5 and the indicator by .9 (browsers contacting odd hosts during checkout); a log-line version adds only an odd-one-out reading."
+    },
+    "i2-4-0690524d": {
+     "sig": "pj5dtv",
+     "slots": "d1d1s1s1S1S1S1S2S1A1"
+    },
+    "i2-4-0e97f8b5": {
+     "sig": "eoj5wb",
+     "slots": "d1d1s1s1S2A1S1D1S1D2"
+    },
+    "i2-4-0f55604e": {
+     "sig": "bvsdi",
+     "slots": "d1d1s1s1S1A1----S1S1",
+     "short": "Reading dot-dot-slash in logs is asked by .1 and .2, absolute paths by .8 and the failed string filter by .3; a select-two over log lines and a second filter-replacement question would repeat those decisions."
+    },
+    "i2-4-182a478a": {
+     "sig": "1xltbjm",
+     "slots": "d1d1s1s1A1S1--S1S1--",
+     "short": "An overview card; its distinct decisions (the list, what the group targets, sorting a sign into its group, where to look for signs, a traffic line, the replay filing, ARP signs, the defense pairing) are asked; the others repeat the specific cards."
+    },
+    "i2-4-1cc7ed5a": {
+     "sig": "14g2x3f",
+     "slots": "d1d1s1s1S1S1A1S1S2D1"
+    },
+    "i2-4-2110785a": {
+     "sig": "ewsfg0",
+     "slots": "d1d1s1s1S1A2S1S1S1S1"
+    },
+    "i2-4-290bfb08": {
+     "sig": "psb8i9",
+     "slots": "d1d1s1s1S1S1A1S2S1S1"
+    },
+    "i2-4-29c672b8": {
+     "sig": "14djvl3",
+     "slots": "d1d1s1s1--S1S2S1A1S1",
+     "short": "That published data does not show which system leaked is asked by .5; a question on which leaked field ties data to the victim depends on a detail that repeats the ask."
+    },
+    "i2-4-2b3c7b1d": {
+     "sig": "x3r5xt",
+     "slots": "d1d1s1s1A1S1--S2D1A1",
+     "short": "The card's facts are spread by itself (.0, .2, .9), indicators (.1, .4), defenses (.3), its own traffic hurting availability (.5), how it gets code onto a host (.7) and payload separate from spreading (.8). A first infection by an opened file followed by network spread is asked by .9 and by 2.4 018cc75e.4; a tenth would repeat one of these."
+    },
+    "i2-4-2bbd7772": {
+     "sig": "g50c3f",
+     "slots": "d1d1s1s1--S1A1--D2S1",
+     "short": "What reflection hides is asked in .1; tracing back to the reflectors is the same point. Naming a flood reflected and amplified from small forged requests and much larger replies retells the chapter's worked example (forged small queries to many servers, replies far larger, a plain DoS ruled out); the two facts that make an attack both are asked by .8, and the contrasts by .5 (distributed, not reflected) and the amplified card's .5 (reflected, not amplified)."
+    },
+    "i2-4-347bdabe": {
+     "sig": "1t9vrg3",
+     "slots": "d1d1s1s1S1S1A1S1S2S1"
+    },
+    "i2-4-3a55667f": {
+     "sig": "i02i0f",
+     "slots": "d1d1s1s1A1S1S1S1S2S1"
+    },
+    "i2-4-3bd9a87b": {
+     "sig": "1ls14w2",
+     "slots": "d1d1s1s1A1S1S2A1S1S1"
+    },
+    "i2-4-51bdc35c": {
+     "sig": "1y8mpkg",
+     "slots": "d1d1s1s1--S1A1--S1S2",
+     "short": "Identifying beaconing from small regular calls is already tested by .2 and the course scenario, and the botnet's uses by .8 (the botnet is the devices, the DDoS one use); a list of uses has no fair wrong options."
+    },
+    "i2-4-648d087a": {
+     "sig": "glkw8i",
+     "slots": "d1d1s1s1S1----S1S2--",
+     "short": "The listed causes of inaccessibility are asked by .1 and applied by .3, .4 and .8, and effect versus attack by .0 and the blocked content card's .9; a correction over the same line would repeat them. Ransomware as the cause of unreadable files on a share that still answers retells the chapter's worked example and the card's own example; ransomware as a cause is asked by .1, the response to it by .7, and identifying ransomware from mass file changes by the ransomware card."
+    },
+    "i2-4-65272121": {
+     "sig": "h8v64b",
+     "slots": "d1d1s1s1S1S1A1S1S2S1"
+    },
+    "i2-4-65592187": {
+     "sig": "3nvoyd",
+     "slots": "d1d1s1s1S1A1S1S1S2S1"
+    },
+    "i2-4-734702c2": {
+     "sig": "1rj5t58",
+     "slots": "d1d1s1s1A1S2S1S1S1S1"
+    },
+    "i2-4-7f6b3bb0": {
+     "sig": "gadftm",
+     "slots": "d1d1s1s1S1S2S1--A2S1",
+     "short": "The overview card's facts are the three listed attacks (.0, .2, .5), physical access defeating digital controls (.1), environmental filed under physical (.3), cloning (.4, .8), environmental vs force (.6) and tailgating as social engineering (.9). Encrypted drives against stolen hardware are asked in 1-4 75d0df84.7 and 1-1 e1ccd45a.6, and planted devices on live jacks in 2-2 3daafe07; a tenth would repeat one."
+    },
+    "i2-4-82e4104a": {
+     "sig": "xc2gyk",
+     "slots": "d1d1s1s1S2S1A1S1S1S1"
+    },
+    "i2-4-845c48e2": {
+     "sig": "1ov82rt",
+     "slots": "d1d1s1s1S1S1A1S1--S1",
+     "short": "The hijacking indicators are asked by .2 (name servers changed at the registrar) and .7 (a valid certificate for the attacker); a select-two over the same indicators repeats them."
+    },
+    "i2-4-91be0d0b": {
+     "sig": "8l7cvj",
+     "slots": "d1d1s1s1S1S1A1S2S1S1"
+    },
+    "i2-4-96a9b23a": {
+     "sig": "wkjxga",
+     "slots": "d1d1s1s1S1A2S1S1S1S1"
+    },
+    "i2-4-a3fe1e40": {
+     "sig": "t5airb",
+     "slots": "d1d1s1s1S1A1S2S1S1S1"
+    },
+    "i2-4-b842e26b": {
+     "sig": "k6wl6u",
+     "slots": "d1d1s1s1A1--S1S1S1--",
+     "short": "The application attack list is asked in .0 and each attack's clue in .7 and .4; the replay clue is asked in a3fe1e40."
+    },
+    "i2-4-bfab7689": {
+     "sig": "y08mam",
+     "slots": "d1d1s1s1S1S1A1--S1S1",
+     "short": "The forms of a keylogger are asked by .2 and .5 (a hardware device on the keyboard cable) and .6 (a software process); a list question over the same forms is a recall the key words give away."
+    },
+    "i2-4-bfcdba56": {
+     "sig": "biznjz",
+     "slots": "d1d1s1s1--S1A1--S1S1",
+     "short": "Which details make two sessions normal or not is asked by .2 (phone plus laptop) and .6 (the session list); a select-two naming the course's own list repeats them. A response question (which left-out step let the attacker back in) rests on the inference .5 asks (a fresh sign-in means the password is known), and each version let the stem rule out its other options."
+    },
+    "i2-4-c096651a": {
+     "sig": "1qnq0i4",
+     "slots": "d1d1s1s1S1S1A1S1S2S1"
+    },
+    "i2-4-c38bb400": {
+     "sig": "1169r4k",
+     "slots": "d1d1s1s1--S1A2--S1S1",
+     "short": "Defenses against fileless malware are asked by .2 (behavior and memory analysis) and .9; a select-two over the PowerShell controls has only file controls as fair wrong options, which the stem's setting rules out. Naming fileless malware from an encoded PowerShell alert with nothing on disk retells the chapter's own scenario and is asked from evidence by .6 and .9."
+    },
+    "i2-4-c52ec2d9": {
+     "sig": "19zjmmc",
+     "slots": "d1d1s1s1--------S2S1",
+     "short": "Identifying a twin after deauthentication, a staff router as a rogue AP, and a shared password not stopping a twin are asked by the wireless card i2-4-fc7c77b6 (.2, .7, .8) and the 2.2 wireless card; repeats were dropped. Reading which alert line pushed clients off, and the defense that keeps them on, are the deauthentication card's decisions (i2-4-fc7c77b6 .0 and .6)."
+    },
+    "i2-4-cb64fc0e": {
+     "sig": "j1spbh",
+     "slots": "d1d1s1s1S1--A1S1S1--",
+     "short": "Definition, availability, three scenes, the record that points to an environmental attack, MFA, threat versus attack and redundancy cover the card; default passwords and segmentation of building controllers are asked in 2.2, and independent monitoring is a plain-logic choice (a system the attacker turned off cannot warn) that no version kept fair."
+    },
+    "i2-4-cd6298dd": {
+     "sig": "v3ybmm",
+     "slots": "d1d1s1s1S1A1S1S2S1D1"
+    },
+    "i2-4-ceb40b27": {
+     "sig": "k9hk8z",
+     "slots": "d1d1s1s2S1S2S1S1----",
+     "short": "Benign causes, baselines and 'one indicator is evidence, not proof' are asked by .1, .4 and .7 and by the impossible travel and published cards; further questions repeat them."
+    },
+    "i2-4-cf13f8ad": {
+     "sig": "lb6fty",
+     "slots": "d1d1s1s1S1S1A1S1S2S1"
+    },
+    "i2-4-d1d7e5a4": {
+     "sig": "1oh7zhr",
+     "slots": "d1d1S1s1--S1s1S2S1--",
+     "short": "The overview card's decisions on spraying, online and offline brute force and lockout are each asked on the spraying, brute force and lockout cards; the kept eight ask the umbrella's own decisions (definition, defenses, which attack fits, filing offline cracking, what stops a right guess, the online and offline pairing, controls for both, labeling two incidents)."
+    },
+    "i2-4-dae45351": {
+     "sig": "1lg4rn3",
+     "slots": "d1d1s1s1S1S1A1S2S1S1"
+    },
+    "i2-4-dde8a1a9": {
+     "sig": "9vein4",
+     "slots": "d1d1s1s1--A1S2S1S1--",
+     "short": "Stuffing versus spraying is asked by .2 and by the spraying card (.4, .6); banning common passwords by the spraying card (.2); salt against precomputed tables by the 1.4 salting card."
+    },
+    "i2-4-e1e9db1e": {
+     "sig": "hvaxri",
+     "slots": "d1d1s1s1--S1A1S1S1S1",
+     "short": "What slows offline cracking is asked by .1 here, by the password attacks overview and by key stretching in objective 1.4; a select-two on storage would repeat it."
+    },
+    "i2-4-e44962e3": {
+     "sig": "uey94c",
+     "slots": "d1d1s1s1------S1S2S1",
+     "short": "Out-of-cycle logging versus missing logs is asked by .8 and .9, naming the indicator by .2, the change records by .1 and sanctioned work by .3; a log reading or a list of the cycle's parts would repeat them with the cycle stated in the stem."
+    },
+    "i2-4-e8724fb2": {
+     "sig": "1drucff",
+     "slots": "d1d1s1s1S1A1S1S2S1S1"
+    },
+    "i2-4-eb10f97f": {
+     "sig": "1xne27",
+     "slots": "d1d1s1s1S1A1S2S1S1--",
+     "short": "Windows event IDs are asked once, on the account lockout card; a second ID question with the same options would repeat it."
+    },
+    "i2-4-ee21df5e": {
+     "sig": "9iwy8l",
+     "slots": "d1d1s1S2S1--s1S2S1--",
+     "short": "The on-path need is asked on the downgrade card and the fix for SSL 3.0 in objective 1.4; the overview keeps its definition, defense, category, hash target, sorting, pairing, findings and misconception questions."
+    },
+    "i2-4-ef4f3aca": {
+     "sig": "6m0zfg",
+     "slots": "d1d1s1s1----A1S1S1S1",
+     "short": "Capturing a cookie on a shared network and using it later is asked by the on-path card; this card's delivery versus use decision is .2. Naming hijacking from one session used in two places with no sign-in retells the chapter's own scenario and is read from evidence in .6."
+    },
+    "i2-4-f3225132": {
+     "sig": "15twzh0",
+     "slots": "d1d1s1s1--S1--S2S1S1",
+     "short": "The deliberate lockout aim is asked by .7 and .8, the one-account brute force pattern by the brute force card, and the source of the failures by .3 and .5; a mass lockout at the limit fits guessing as well as denial of service, so it cannot carry one answer."
+    },
+    "i2-4-f4fdf530": {
+     "sig": "9kd6ep",
+     "slots": "d1d1s1s1--S1S2--S1S1",
+     "short": "The collision versus birthday naming of a forged certificate is already tested by .6 and .8 and by the birthday card; two blind solves were unsure, so a ninth question is kept instead of a tenth. The collision versus cracking correction (.4) was retired after failing its last review round; .3 and .5 still test what collisions do and do not give an attacker."
+    },
+    "i2-4-f6d365d2": {
+     "sig": "4mdmyq",
+     "slots": "d1d1s1s1A1S1----S1S1",
+     "short": "Blocked content's two patterns are asked by .0, .3 and .4 and policy blocks by .8; a select-two over the same findings would repeat them. Isolating a host that keeps calling a feed domain repeats .2's scene and the published card's .8 decision (isolate and search other hosts)."
+    },
+    "i2-4-f97f4f0b": {
+     "sig": "1xm0kuu",
+     "slots": "d1d1s1s1S1S1A1S2----",
+     "short": "Half-the-output arithmetic is asked by .4 and .6, and method versus result by the collision card's .7 and line A of .7 here; further questions repeat them."
+    },
+    "i2-4-f9828ba1": {
+     "sig": "14qzvbk",
+     "slots": "d1d1s1s1S1A1S1S1S2D1"
+    },
+    "i2-4-fb7f69a2": {
+     "sig": "1cn3gc3",
+     "slots": "d1d1s1s1--A1S2S1S2S1",
+     "short": "Impossible travel versus concurrent sessions after a sign-out is asked by the concurrent card's .9 and retells the chapter's comparison scenario; this card identifies impossible travel in .2."
+    },
+    "i2-4-fc7c77b6": {
+     "sig": "eap95c",
+     "slots": "d1--s1s1d1S1A1S1S1S1",
+     "short": "Protected management frames are asked as the defense in .6; a second question naming the attack 802.11w stops repeats it."
     }
    }
   }

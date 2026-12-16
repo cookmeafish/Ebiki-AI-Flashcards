@@ -14,17 +14,17 @@
     {
       "file": "d2a.md",
       "title": "Domain 2 (part 1): Threat actors, threat vectors and vulnerabilities",
-      "version": "r19-6b5f7a4f"
+      "version": "r23-babc3a80"
     },
     {
       "file": "d2b.md",
       "title": "Domain 2 (part 2): Indicators of attack and mitigations",
-      "version": "r9-4771f8ed"
+      "version": "r12-b452800b"
     },
     {
       "file": "d3.md",
       "title": "Domain 3: Security Architecture",
-      "version": "r9-cbb4cc27"
+      "version": "r11-be085938"
     },
     {
       "file": "d4a.md",

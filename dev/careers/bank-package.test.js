@@ -28,7 +28,7 @@ describe('every shipped bank in public/careers', () => {
       expect(validateShipped({ manifest, files: readDir(dir), pkg })).toEqual([])
       const listed = new Set(Object.values(manifest.objectives).map((o) => o.file))
       expect(Object.keys(readDir(dir)).filter((f) => !listed.has(f))).toEqual([])
-    })
+    }, 60_000) // every check over every shipped question (2,338 in rev 9): about 3 s alone, past 5 s under the full parallel suite
   }
 })
 

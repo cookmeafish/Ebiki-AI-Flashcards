@@ -489,7 +489,7 @@ Social engineering is manipulating people into giving information, access or mon
 How a social engineering attack is built:
 1. Research the target: names, roles, vendors, current events, so the story sounds right.
 2. Pick a channel: email, text, phone, chat, in person, or a website the victim will visit.
-3. Pull a psychological lever: authority (a boss or IT), urgency (act now), fear (account locked), scarcity (limited offer), familiarity and trust (a known colleague or brand), or helpfulness.
+3. Pull a psychological lever: authority (a boss or IT), urgency (act now), fear (account locked), scarcity (limited offer), familiarity and trust (a known colleague or brand), or helpfulness. The previous exam version (SY0-601) listed such levers as principles of social engineering: authority, intimidation, consensus, scarcity, familiarity, trust and urgency. This version's objective names the techniques instead; the principles explain why those techniques work.
 4. Ask for one small action: click, open, read out a code, approve a prompt, change bank details.
 5. Use what was gained for the next step.
 
@@ -741,7 +741,7 @@ How exploitation works:
 3. The extra bytes overwrite nearby memory, such as other variables or the saved address the program returns to.
 4. If the attacker controls that address, execution jumps to code of the attacker's choosing; if not, the program usually crashes.
 
-Defenses, from removing the root cause to added layers: memory-safe languages; bounds checking and input validation; safer copy functions; compiler protections such as stack canaries; address space layout randomization (ASLR), which makes memory locations hard to predict; and data execution prevention, which stops code running from data areas. Each is a layer, not a full cure. Government secure-by-design guidance urges vendors to move new products to memory-safe languages for this reason.
+Defenses, from removing the root cause to added layers: memory-safe languages; bounds checking and input validation; safer copy functions; compiler protections such as stack canaries; address space layout randomization (ASLR), which makes memory locations hard to predict; and data execution prevention, which blocks injected code from running in data areas, though attacks that reuse the program's own code can get around it. Each is a layer, not a full cure. Government secure-by-design guidance urges vendors to move new products to memory-safe languages for this reason.
 
 **Why it matters:** Overflows in network-facing services can let an attacker take over a server remotely, and even a failed attempt can knock a critical service offline.
 
@@ -797,11 +797,11 @@ How OS flaws are handled:
 2. The organization tests patches on representative systems, because a bad patch can break business apps.
 3. Patches are deployed, fastest for flaws known to be exploited.
 4. Hardening removes unneeded OS features and services, so some flaws never apply.
-5. Systems past end of support get no fixes and must be upgraded or isolated.
+5. Systems past end of support normally get no more fixes, apart from paid extended update programs or a rare emergency patch, so they must be upgraded, replaced or isolated; isolating only limits who can reach a flaw.
 
 **Why it matters:** In May 2017 the WannaCry ransomware spread within hours to tens of thousands of systems in more than 150 countries through a Windows file sharing flaw whose patch had been available for two months. An OS flaw on servers, laptops and phones alike can turn a minor foothold into full control of the device.
 
-**Common confusions:** An OS vulnerability is in the platform; an application vulnerability is in a program running on it. Unpatched (a fix exists, not yet applied) differs from unsupported (no fix will come) and from zero-day (no fix exists yet). On phones, OS flaws are one reason mobile management checks OS versions.
+**Common confusions:** An OS vulnerability is in the platform; an application vulnerability is in a program running on it. Unpatched (a fix exists, not yet applied) differs from unsupported (normally no fix will come) and from zero-day (no fix exists yet). On phones, OS flaws are one reason mobile management checks OS versions.
 
 **Scenario:** Clue: a vendor bulletin describes a kernel flaw that lets any logged-in user gain full system rights; the fix has been released. Answer: an OS-based vulnerability (privilege escalation) to be patched after testing. The closest wrong answer, misconfiguration, fails because the weakness is in the OS code, not in settings someone chose.
 
@@ -810,11 +810,11 @@ Structured Query Language injection (SQLi) is a web and application vulnerabilit
 
 How it works:
 1. The application builds a query by joining text, for example "SELECT * FROM users WHERE name = '" + input + "'".
-2. The attacker enters input that closes the quote and adds logic, such as ' OR 1=1 --.
+2. The attacker enters input that closes the quote and adds logic, such as ' OR 1=1 -- followed by a space (MySQL needs that space after the two dashes; most databases do not).
 3. The query now reads "WHERE name = '' OR 1=1", which is true for every row, and the comment marks drop the rest.
 4. The application returns all rows, or treats the attacker as logged in.
 
-Fixes, in order of importance: parameterized queries (prepared statements), which keep the command and the data separate so input can never change the command; allow-list validation for things that cannot be parameters, such as sort order; least privilege for the application's database account; minimal error messages; and a web application firewall as a stopgap. Escaping input by hand is discouraged as error-prone.
+Fixes, in order of importance: parameterized queries (prepared statements), which keep the command and the data separate so input passed as a value cannot change the command; allow-list validation for things that cannot be parameters, such as table names, column names or sort order; least privilege for the application's database account; minimal error messages; and a web application firewall as a stopgap. Escaping input by hand is discouraged as error-prone.
 
 **Why it matters:** Databases hold customer records, payment data and credentials. A single injectable field can expose the entire database and trigger breach notifications and fines.
 
@@ -853,27 +853,27 @@ In practice, organizations also inventory firmware versions, apply vendor update
 
 **Why it matters:** A successful firmware attack can leave a system unusable, sometimes permanently, or require the manufacturer to reprogram it. Firmware flaws on network gear and servers can give attackers persistent, hidden control.
 
-**Common confusions:** Firmware is software, but it is listed under hardware vulnerabilities because it ships in and controls the device, and only the manufacturer can fix it. An OS patch does not update firmware. End-of-life hardware stops getting firmware updates, which turns firmware flaws permanent.
+**Common confusions:** Firmware is software, but it is listed under hardware vulnerabilities because it ships in and controls the device, and its fixes normally come from the manufacturer of the system or the component. An OS patch does not update firmware. End-of-life hardware normally stops getting firmware updates, so firmware flaws found after that usually stay open.
 
 **Scenario:** Clue: a server's remote management controller has a flaw that lets attackers control the machine even when the operating system is freshly reinstalled. Answer: a firmware vulnerability. The closest wrong answer, OS-based vulnerability, fails because the flaw lives below the operating system and survives its reinstallation.
 
 ### End-of-life (EOL) and legacy hardware vulnerabilities
-End-of-life (EOL) hardware is equipment the manufacturer has stopped selling and developing. Support may continue for a set period; once support ends, often called end of service life (EOSL) or end of support, new security flaws are no longer fixed. Vendors label these stages differently (one large network vendor, for example, publishes an end-of-sale date and a last date of support, and calls the whole wind-down the end-of-life process), so read the dates, not only the label. Legacy hardware is old equipment still in use, usually because a critical system depends on it, that may lack modern security features whether or not its support has ended.
+End-of-life (EOL) hardware is equipment the manufacturer has stopped selling and developing. Support may continue for a set period; once support ends, often called end of service life (EOSL) or end of support, new security flaws are normally no longer fixed. Vendors label these stages differently (one large network vendor, for example, publishes an end-of-sale date and a last date of support, and calls the whole wind-down the end-of-life process), so read the dates, not only the label. Legacy hardware is old equipment still in use, usually because a critical system depends on it, that may lack modern security features whether or not its support has ended.
 
 How the lifecycle runs, using a common vendor model:
 1. Full (mainstream) support: security and other updates, new features.
 2. Limited (extended) support: security updates only.
 3. End of support: no more security updates, except through paid extension programs for some products.
-4. After that, every new flaw stays open, and the device must be replaced, isolated or covered by compensating controls.
+4. After that, new flaws normally stay open, so the device must be replaced, isolated or covered by compensating controls; isolation and compensating controls limit who can reach a flaw but do not remove it.
 
 **Why it matters:** EOL and legacy devices often run important processes (medical imaging, factory control, old storage arrays). They cannot always be replaced quickly, so they become permanent weak points. Plan replacement before support ends, segment the network around old devices, restrict who and what can reach them, and monitor them closely.
 
-**Common confusions:** EOL usually announces the end of sales; the security cliff is the end of support, so check both dates. Legacy means old and still in use; it may still be supported. Unsupported systems in objective 2.2 are the same problem seen as an entry path. Unpatched means a fix exists but was not applied; EOL after support means no fix will come.
+**Common confusions:** EOL usually announces the end of sales; the security cliff is the end of support, so check both dates. Legacy means old and still in use; it may still be supported. Unsupported systems in objective 2.2 are the same problem seen as an entry path. Unpatched means a fix exists but was not applied; EOL after support means no fix is normally coming.
 
-**Scenario:** Clue: a hospital keeps a 20-year-old imaging controller because replacing it costs millions; its vendor stopped releasing fixes years ago. Answer: legacy hardware that is also past end of support; isolate it on its own network segment with compensating controls. The closest wrong answer, zero-day, fails because the flaws are known; the issue is that no fixes will be released.
+**Scenario:** Clue: a hospital keeps a 20-year-old imaging controller because replacing it costs millions; its vendor stopped releasing fixes years ago. Answer: legacy hardware that is also past end of support; isolate it on its own network segment with compensating controls. The closest wrong answer, zero-day, fails because the flaws are known; the issue is that the vendor no longer releases fixes.
 
 ### Virtual machine (VM) escape
-Virtual machine (VM) escape is breaking out of a guest virtual machine to run code on, or reach the resources of, the hypervisor or host, and from there other VMs. It defeats the isolation that virtualization promises, where the hypervisor should give each guest access only to its own resources. It is the most serious virtualization vulnerability.
+Virtual machine (VM) escape is breaking out of a guest virtual machine to run code on, or reach the resources of, the hypervisor or host, and from there other VMs. It defeats the isolation that virtualization promises, where the hypervisor should give each guest access only to its own resources. It is one of the most serious virtualization vulnerabilities.
 
 How an escape works:
 1. The attacker gains code execution inside a guest VM, sometimes after first exploiting the guest's own operating system (OS).
@@ -912,11 +912,11 @@ How cloud weaknesses typically arise:
 3. Nobody reviews the settings because "the provider handles security."
 4. Attackers scan for exposed storage and keys, which needs little skill.
 
-A US intelligence agency's cloud guidance from 2020 groups cloud vulnerabilities into four classes: misconfiguration, poor access control, shared tenancy and supply chain. It is widely reported as rating misconfiguration the most prevalent of the four, linked to policy mistakes and misunderstanding of shared responsibility, and shared tenancy and supply chain flaws as the least common, demanding the most attacker skill.
+A US intelligence agency's cloud guidance from 2020 groups cloud vulnerabilities into four classes: misconfiguration, poor access control, shared tenancy and supply chain. It rates misconfiguration the most prevalent of the four, linked to policy mistakes and misunderstanding of shared responsibility, and shared tenancy and supply chain flaws as the least common, demanding the most attacker skill.
 
-**Why it matters:** One public storage container can expose millions of records. Defenses: configuration baselines built with infrastructure as code, automated, continuous configuration checks, least privilege roles, multifactor authentication for every console and API user, keys kept in a secrets manager, and logging of API activity.
+**Why it matters:** One public storage container can expose millions of records. Defenses: configuration baselines built with infrastructure as code, automated, continuous configuration checks, least privilege roles, multifactor authentication for every person who signs in, keys kept in a secrets manager, and logging of API activity.
 
-**Common confusions:** Moving to the cloud does not move all responsibility to the provider; data, identities and configuration stay with the customer in most service models. Breaches caused by a flaw on the provider's side are reported far less often than customer misconfiguration.
+**Common confusions:** Moving to the cloud does not move all responsibility to the provider; data, identities and configuration stay with the customer in most service models. Provider-side flaws, such as shared tenancy flaws, are rated rare; customer misconfiguration is rated widespread.
 
 **Scenario:** Clue: a search engine indexes a company's cloud storage container full of scanned passports; the container was set to public during a test. Answer: a cloud-specific misconfiguration vulnerability. The closest wrong answer, a provider-side resource reuse flaw, fails because the data was exposed by the customer's own setting.
 
@@ -924,7 +924,7 @@ A US intelligence agency's cloud guidance from 2020 groups cloud vulnerabilities
 Supply chain vulnerabilities are weaknesses an organization inherits from the third parties it relies on. The objective names three: service providers (cloud, payroll, managed IT, which hold your data or access), hardware providers (devices that may be counterfeit, tampered with or built on flawed parts) and software providers (products and the libraries inside them, which may contain flaws or malicious code).
 
 How each one bites, with known cases:
-1. Service provider: a breach at a provider exposes every client's data or access; accountability for your data stays with you.
+1. Service provider: a breach at a provider can expose many or all clients' data or access; accountability for your data stays with you.
 2. Hardware provider: in 2020, researchers examined counterfeit enterprise network switches built to bypass the genuine vendor's authentication checks; they were found only when a software update made them stop working.
 3. Software provider: a widely bundled open-source logging library (Log4j) had a critical remote code execution flaw disclosed in December 2021, and many organizations did not know which of their products contained it.
 
@@ -987,7 +987,7 @@ On iOS 17.4 or later, users in the European Union can install apps from approved
 **Scenario:** Clue: an employee installs a game on a company Android phone from a forum link because it is not in the store; the phone then starts sending contacts to an unknown server. Answer: side loading. The closest wrong answer, jailbreaking, fails because the employee did not remove the OS restrictions; they only installed an app from outside the store.
 
 ### Jailbreaking and rooting (removing mobile OS restrictions)
-Jailbreaking is removing the manufacturer's restrictions on an Apple iOS device; rooting is the Android equivalent, gaining root (administrator) access. Both give the user, and any app, full control of the device, which seriously weakens the platform's security model. They are mobile device vulnerabilities.
+Jailbreaking is removing the manufacturer's restrictions on an Apple iOS device; rooting is the Android equivalent, gaining root (administrator) access. Both give the user full control of the device and let apps get around the limits the platform normally sets, which seriously weakens the platform's security model. They are mobile device vulnerabilities.
 
 How it weakens the device:
 1. The user runs a tool that exploits a flaw in the OS or, on some Android devices, unlocks the bootloader, to get around the vendor's built-in security controls.
@@ -1012,9 +1012,9 @@ How a zero-day progresses:
 4. Once a patch is released, the flaw is a known vulnerability, and unpatched systems become the risk.
 Hacking contests and bug bounty programs pay researchers to report such flaws so vendors can fix them before attackers use them.
 
-**Why it matters:** Signature-based tools cannot catch what nobody has described yet. Defense in depth limits the damage: least privilege, segmentation, application allow lists, behavior-based detection, exploit protection, and fast patching the moment a fix appears. Well funded actors such as nation-states buy or develop zero-days, so high-value targets must assume they can be hit.
+**Why it matters:** Signature-based tools often miss what nobody has described yet. Defense in depth limits the damage: least privilege, segmentation, application allow lists, behavior-based detection, exploit protection, and fast patching the moment a fix appears. Well funded actors such as nation-states buy or develop zero-days, so high-value targets must assume they can be hit.
 
-**Common confusions:** A zero-day has no patch yet; a known flaw that was never patched is an unpatched vulnerability. A flaw on an unsupported system that will never get a patch is not a zero-day once it is publicly known. "Zero-day" says nothing about severity.
+**Common confusions:** A zero-day has no patch yet; a known flaw that was never patched is an unpatched vulnerability. A flaw on an unsupported system that is not expected to get a patch is usually not called a zero-day once it is publicly known. "Zero-day" says nothing about severity.
 
 **Scenario:** Clue: attackers exploit a browser flaw for weeks before the vendor learns of it and releases an emergency fix. Answer: a zero-day vulnerability. The closest wrong answer, an operating system (OS)-based vulnerability, fails because the clue is about the lack of any patch, and the flaw was in the browser, not the operating system.
 
@@ -1064,7 +1064,7 @@ Use this table for the pairs that share a category. VM means virtual machine, EO
 |---|---|
 | VM escape vs resource reuse | Escape breaks out to the host; reuse leaks old data between VMs |
 | End-of-life (EOL) vs legacy | EOL is a vendor lifecycle stage; legacy is old and still in use, supported or not |
-| Unsupported vs unpatched | Unsupported will never get fixes; unpatched has fixes not yet applied |
+| Unsupported vs unpatched | Unsupported normally gets no more fixes; unpatched has fixes not yet applied |
 | Zero-day vs unpatched | Zero-day has no fix yet; unpatched has one waiting |
 | Side loading vs jailbreaking or rooting | Side loading installs outside apps; jailbreaking or rooting removes OS limits |
 | Firmware vs OS-based | Firmware lives in the device below the OS; OS flaws are in the operating system |

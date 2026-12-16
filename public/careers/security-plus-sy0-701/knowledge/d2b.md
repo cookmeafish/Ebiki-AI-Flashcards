@@ -14,7 +14,7 @@ How a typical attack unfolds:
 2. Spread inside the network with valid accounts, dumped credentials and admin file shares, so that as many machines as possible are hit at once.
 3. Find and destroy backups and shadow copies, so the victim has no way back except paying.
 4. Copy data out (for double extortion), then encrypt, rename files and drop ransom notes.
-The common wrong idea is that encryption is the first step; it is the last, which is why early indicators (new admin accounts, shadow copy deletion, odd outbound transfers) matter.
+The common wrong idea is that encryption is the first step; it usually comes last, if it comes at all, which is why early indicators (new admin accounts, shadow copy deletion, odd outbound transfers) matter.
 
 Indicators: a burst of file writes with unusual new extensions, a ransom note in every folder, changed desktop wallpaper or login messages, backup and shadow copy deletion commands (vssadmin, wbadmin), and files that suddenly will not open (resource inaccessibility).
 
@@ -28,7 +28,7 @@ Mini-example of the best recovery path: offline, encrypted backups that are test
 
 ### Trojan and remote access Trojan (RAT)
 
-A Trojan (Trojan horse) is a program that appears useful but carries a hidden harmful function. It does not copy itself; it depends on a person choosing to install or run it. A remote access Trojan (RAT) is a Trojan whose hidden function is a backdoor that lets the attacker control the machine remotely.
+A Trojan (Trojan horse) is a program that appears useful but carries a hidden harmful function. It does not copy itself; it usually depends on a person choosing to install or run it. A remote access Trojan (RAT) is a Trojan whose hidden function is a backdoor that lets the attacker control the machine remotely.
 
 How it works:
 1. The attacker disguises the code as something wanted: a free tool, a cracked game, a fake invoice viewer or a fake update.
@@ -149,7 +149,7 @@ How it works:
 
 Indicators: unexplained scheduled tasks or code paths that check dates or account status, destructive actions that start at an exact time across many systems, and damage that follows an employee's departure.
 
-**Why it matters:** It is planted by someone trusted, so it bypasses perimeter defenses, and custom code has no antivirus signature. In March 2013, wiper malware hit South Korean banks and broadcasters at the same set time (reported as 14:00 local time), destroying data on many machines; the timed trigger is why the case is commonly described as a logic bomb.
+**Why it matters:** It is planted by someone trusted, so it bypasses perimeter defenses, and custom code usually has no antivirus signature. In March 2013, wiper malware hit South Korean banks and broadcasters, wiping disks and boot records on many machines; one variant was written to wait for a set date and time before wiping, which is why the case is commonly described as a logic bomb.
 
 **Common confusions:** The trigger is what makes it a logic bomb. A Trojan is defined by disguise, a virus by self-copying. A logic bomb can be delivered inside a Trojan, but if the question stresses "waits until a date or event," the answer is logic bomb.
 
@@ -164,7 +164,7 @@ A rootkit is a set of tools that hides itself and other malware by changing how 
 How it hides:
 1. It gains high privilege, often by exploiting a flaw or abusing a vulnerable signed driver.
 2. It intercepts the system calls that list processes, files and connections and removes its own entries from the answers.
-3. Kernel, firmware and boot-level versions load before or beneath security tools, so those tools cannot see them.
+3. Kernel, firmware and boot-level versions load before or beneath security tools, so those tools may not see them.
 
 Indicators: differences between what the running system reports and what an outside scan shows, unsigned or unexpected kernel drivers, security tools disabled or failing, boot configuration or boot sector changes, and network traffic from a host whose process list shows nothing responsible.
 
@@ -205,7 +205,7 @@ How it works:
 
 Indicators: a host contacting the same unknown domain at regular intervals, DNS queries with long random-looking subdomains, outbound traffic from devices that should not talk to the internet (cameras, printers), and proxy blocks for known malicious domains.
 
-**Why it matters:** Your devices can become someone else's weapon, causing reputational harm, bandwidth costs and a foothold for later attacks. Blocking the C2 domain or address cuts the bots off from orders.
+**Why it matters:** Your devices can become someone else's weapon, causing reputational harm, bandwidth costs and a foothold for later attacks. Blocking the known C2 domains and addresses can cut the bots off from orders, although many botnets keep fallback channels or generate new domains.
 
 **Common confusions:** The botnet is the network of controlled devices; the DDoS is one use of it. Beaconing is a C2 indicator, not an attack on its own. The Mirai botnet (2016) recruited cameras and routers by logging in with a short list of factory default credentials, then used them for record DDoS floods.
 
@@ -306,7 +306,7 @@ Indicators: sudden traffic far above the baseline, many sources hitting one targ
 
 **Why it matters:** Lost sales, missed service levels and sometimes a smokescreen for another intrusion happening at the same time.
 
-**Common confusions:** DoS comes from one source and can be blocked by blocking that source; DDoS comes from many, so blocking single addresses fails. A slow website caused by a legitimate traffic spike (a product launch) is not an attack; compare against expected events. Ransomware also hurts availability, but by encrypting data, not by flooding.
+**Common confusions:** DoS comes from one source and can often be blocked by blocking that source, unless the source addresses are forged; DDoS comes from many, so blocking single addresses fails. A slow website caused by a legitimate traffic spike (a product launch) is not an attack; compare against expected events. Ransomware also hurts availability, but by encrypting data, not by flooding.
 
 **Scenario:** A ticket site goes down minutes after sales open; the logs show 80,000 different addresses each sending a few requests per second to the search page. The answer is a DDoS (application-layer), decided by many sources exhausting one service. A DoS is the closest wrong answer, but a single source would show one or a few addresses.
 
@@ -314,7 +314,7 @@ Defenses: upstream filtering by the internet provider or a DDoS scrubbing servic
 
 ### Reflected and amplified DDoS (reflection amplification)
 
-In a reflected attack, the attacker sends requests to third-party servers (reflectors) with the victim's address forged as the source, so the replies go to the victim. In an amplified attack, the attacker picks requests whose replies are much larger than the requests, multiplying the traffic. Most large floods do both at once.
+In a reflected attack, the attacker sends requests to third-party servers (reflectors) with the victim's address forged as the source, so the replies go to the victim. In an amplified attack, the attacker picks requests whose replies are much larger than the requests, multiplying the traffic. Many large floods do both at once.
 
 How it works:
 1. The attacker finds open services that answer over User Datagram Protocol (UDP), which has no handshake, so the source address is not verified.
@@ -328,7 +328,7 @@ Indicators: a flood of UDP replies (DNS answers, NTP responses) the victim never
 
 **Why it matters:** A small botnet can produce a huge flood, and blocking the reflectors is hard because they are legitimate servers.
 
-**Common confusions:** Reflected means "someone else sends it to you" (spoofed source); amplified means "the reply is bigger than the request." An attack can be reflected without amplification. Spoofing source addresses works for UDP because there is no handshake; Transmission Control Protocol (TCP) must complete a three-way handshake with the real address before a service sends any large reply, so it is far less useful for amplification.
+**Common confusions:** Reflected means "someone else sends it to you" (spoofed source); amplified means "the reply is bigger than the request." An attack can be reflected without amplification. Spoofing source addresses works for UDP because there is no handshake; Transmission Control Protocol (TCP) services normally complete a three-way handshake with the real address before sending a large reply, so TCP is far less useful for amplification (rare exceptions exist, such as some network filtering devices).
 
 **Scenario:** A company receives 200 Gbps of DNS responses from 15,000 open resolvers, though its own servers sent no DNS queries. The answer is a reflected and amplified distributed denial-of-service (DDoS), decided by unsolicited large replies from third parties. A direct DDoS from a botnet is the closest wrong answer, but here the traffic comes from legitimate resolvers answering forged queries.
 
@@ -345,7 +345,7 @@ These four names overlap: one flood can be distributed, reflected and amplified 
 | Reflected | Victim's address forged, third parties reply | Legitimate servers (reflectors) |
 | Amplified | Replies larger than requests | Servers that send big answers to small queries |
 
-**Why it matters:** The response differs. A single-source DoS can be blocked at the firewall; a DDoS needs upstream filtering or scrubbing; reflection is reduced by ingress filtering against spoofing and by closing open reflectors; amplification by limiting response sizes and rates on your own services.
+**Why it matters:** The response differs. A single-source DoS can often be blocked at the firewall (not when the sources are forged or the link is already full); a DDoS needs upstream filtering or scrubbing; reflection is reduced by ingress filtering against spoofing and by closing open reflectors; amplification by limiting response sizes and rates on your own services.
 
 **Common confusions:** "Reflected" says nothing about size, and "amplified" says nothing about spoofing, even though they are usually combined. A DDoS does not have to be reflected; a botnet flooding directly is still distributed.
 
@@ -363,7 +363,7 @@ Main forms:
 
 Indicators: users reaching a phishing look-alike while typing the correct name, DNS records changed without a change ticket, new certificates issued for your domains that you did not request (seen in certificate transparency logs), and hosts sending many long, random-looking DNS queries.
 
-**Why it matters:** Whoever controls name resolution controls where email and web traffic goes, so one change redirects every user.
+**Why it matters:** Whoever controls name resolution controls where email and web traffic goes, so one record change can redirect the domain's users as old cached answers expire.
 
 **Common confusions:** Poisoning corrupts a cache; hijacking changes the authoritative records at their source. DNS Security Extensions (DNSSEC) sign records so resolvers can detect forged answers (origin authentication and integrity), but DNSSEC gives no confidentiality and no DoS protection, and it does not help if the attacker controls your registrar account.
 
@@ -385,7 +385,7 @@ Indicators: many clients disconnecting at once, two APs advertising the same SSI
 
 **Why it matters:** Wireless reaches outside the walls, so an attacker in the car park can deny service or harvest credentials.
 
-**Common confusions:** A rogue AP is defined by being unauthorized; an evil twin by imitating a legitimate network. Deauthentication is often the first step of an evil twin attack. Jamming is noise, not frames, and no password setting stops it. A shared Wi-Fi password (WPA2 or WPA3 Personal) does not stop a twin run by someone who knows the password; 802.1X with server certificate checks does.
+**Common confusions:** A rogue AP is defined by being unauthorized; an evil twin by imitating a legitimate network. Deauthentication is often the first step of an evil twin attack. Jamming is noise, not frames, and no password setting stops it. A shared Wi-Fi password (WPA2 or WPA3 Personal) does not stop a twin run by someone who knows the password; with 802.1X, clients that check the server certificate can reject the twin.
 
 **Scenario:** At a conference, attendees keep dropping off "Expo-WiFi" and rejoin a network of the same name that asks them to sign in with their corporate email password. The answer is an evil twin, preceded by deauthentication. A rogue access point is the closest wrong answer; it is technically a rogue AP too, but imitating the real SSID to trick users is what makes it an evil twin.
 
@@ -446,7 +446,7 @@ Common forms:
 
 Indicators: unexpected changes to scripts on a web server, a payment page loading a script from an unknown domain, browsers contacting odd domains during checkout, and endpoint alerts for script engines launching from email attachments.
 
-**Why it matters:** One altered script on a checkout page can expose every customer who pays during the attack; in 2018 attackers edited a script file on an airline's website so that payment card details typed by customers were also sent to a look-alike domain the attackers controlled, and in 2020 the data protection regulator fined the airline 20 million pounds.
+**Why it matters:** One altered script on a checkout page can expose every customer who pays during the attack.
 
 **Common confusions:** Malicious code is the umbrella; a virus, worm or Trojan is malicious code with a specific behavior. Cross-site scripting (XSS) is one way malicious script ends up running in a victim's browser; for the vulnerability itself, see `### Cross-site scripting (XSS) vulnerability`.
 
@@ -511,7 +511,7 @@ How session hijacking works:
 
 Indicators: the same session used from two different Internet Protocol (IP) addresses or devices at once, a session continuing from a new country without a new login, sudden changes in user agent mid-session, and identity alerts for anomalous tokens.
 
-**Why it matters:** Hijacked sessions bypass passwords and MFA, giving full access to the account until the session ends.
+**Why it matters:** Hijacked sessions bypass passwords and MFA, giving the attacker the user's access until the session ends, except where a sensitive action asks for a fresh login.
 
 **Common confusions:** Replay reuses captured data; on-path is about sitting in the traffic flow live. Credential replay (pass the hash) is the network version; application replay targets sessions and transactions. Defenses that stop replay add freshness: one-time tokens, nonces, timestamps and short expiry.
 
@@ -548,7 +548,7 @@ Request forgery tricks a trusted party into sending a request the attacker wants
 How CSRF works:
 1. The victim is logged in to a site; the browser holds its session cookie.
 2. The victim opens an attacker's page or email, which silently submits a form or request to that site.
-3. The browser automatically attaches the session cookie, so the site processes the request as the victim's.
+3. The browser attaches the session cookie by itself unless the cookie's SameSite setting blocks it, so the site processes the request as the victim's.
 
 How SSRF works:
 1. The application takes a URL from the user (an image to import, a webhook, a preview link).
@@ -671,7 +671,7 @@ Indicators: authentication failures spread across many accounts, each with only 
 
 **Why it matters:** One weak password among thousands is enough for an attacker to get in, and spraying is designed to avoid the lockout alarms.
 
-**Common confusions:** Spraying is few passwords, many accounts. Brute force is many passwords, one account (and triggers lockout online). Credential stuffing uses real username and password pairs leaked elsewhere, one known pair per account. Account lockout as an indicator usually points to brute force, because spraying avoids it.
+**Common confusions:** Spraying is few passwords, many accounts. Brute force is many passwords, one account (and can trigger lockout online). Credential stuffing uses real username and password pairs leaked elsewhere, one known pair per account. Account lockout as an indicator usually points to brute force, because spraying avoids it.
 
 **Scenario:** Sign-in logs show 1,800 accounts each failing once with `Autumn2026!` from one address range over 40 minutes, then the same accounts failing once with `Winter2026!` an hour later. The answer is password spraying, decided by one password per round across many accounts. Brute force is the closest wrong answer, but no single account received many guesses.
 
@@ -690,7 +690,7 @@ Online indicators: many failed logins against one account in a short time, accou
 
 **Why it matters:** Weak passwords fall fast offline, and stolen hashes stay useful until the passwords are changed.
 
-**Common confusions:** Physical brute force is forcing doors; see `### Physical brute force (forced entry)`. Online brute force is stopped by rate limiting and lockout (National Institute of Standards and Technology (NIST) guidance caps consecutive failed attempts at no more than 100 before the authenticator is disabled, and allows lower limits); offline cracking is slowed only by strong storage: a unique salt per password and a deliberately slow password hashing scheme. Pass the hash needs no cracking at all.
+**Common confusions:** Physical brute force is forcing doors; see `### Physical brute force (forced entry)`. Online brute force is held back by rate limiting and lockout (National Institute of Standards and Technology (NIST) guidance caps consecutive failed attempts at no more than 100 before the authenticator is disabled, and allows lower limits); offline cracking meets no lockout, so what slows it is strong storage (a unique salt per password and a deliberately slow password hashing scheme) and long, uncommon passwords. Pass the hash needs no cracking at all.
 
 **Scenario:** The virtual private network (VPN) log shows 9,400 failed logins for the account `jlee` from one address in 20 minutes, then a lockout. The answer is an online brute force attack, decided by many guesses against one account. Password spraying is the closest wrong answer, but spraying spreads few guesses across many accounts.
 
@@ -705,7 +705,7 @@ How each works:
 2. Rainbow table: precompute hashes for huge password sets once, then crack matching stolen hashes almost instantly; useless against salted hashes, because each salt changes the hash.
 3. Credential stuffing: feed breach dumps to a login page, often through botnets or proxies so the attempts come from many addresses; each account gets one known pair.
 
-Indicators: dictionary attacks look like brute force with real words; rainbow tables leave no trace on your systems (they work offline on stolen unsalted hashes); credential stuffing shows a burst of logins to many different accounts, each tried once or twice, with many different usernames, sometimes spread thinly over many addresses, and a higher than normal success rate.
+Indicators: dictionary attacks look like brute force with real words; the rainbow table lookup itself leaves no trace on your systems (it works offline on stolen unsalted hashes, though stealing the hashes may leave traces); credential stuffing shows a burst of logins to many different accounts, each tried once or twice, with many different usernames, sometimes spread thinly over many addresses, and a higher than normal success rate.
 
 **Why it matters:** Stuffing turns someone else's breach into your account takeovers; dictionary and rainbow attacks quickly recover weak or unsalted passwords.
 
@@ -728,7 +728,7 @@ All four guess passwords, but the pattern of attempts differs. Read the log shap
 | Rainbow table | Stolen unsalted hashes | Lookup, not guessing | Precomputed table | Works only on unsalted hashes |
 | Credential stuffing | Many | One known pair each | Real pairs leaked elsewhere | Many usernames, higher success rate |
 
-**Why it matters:** The best control differs. Lockout and rate limiting stop online brute force; multifactor authentication (MFA) and breach checks stop stuffing and spraying; salt and slow hashing defeat rainbow tables and slow cracking.
+**Why it matters:** The best control differs. Lockout and rate limiting largely stop online brute force; multifactor authentication (MFA) and breach checks are the main controls against stuffing and spraying; salt and slow hashing defeat rainbow tables and slow cracking.
 
 **Common confusions:** Lockouts point toward brute force, because spraying and stuffing are built to avoid them. "One password, many accounts" is spraying; "one account, many passwords" is brute force.
 
@@ -755,7 +755,7 @@ Groups to remember:
 
 **Common confusions:** An indicator is evidence, not proof; detection systems produce false positives (benign activity flagged) and false negatives (attacks missed), and tuning trades one against the other. IoCs from threat intelligence (hashes, domains) are checked against your logs; behavioral indicators are found by comparing with your own baseline.
 
-**Scenario:** An analyst sees an admin account sign in from two countries 20 minutes apart and, an hour later, the security log on a server it touched has a two-hour gap. The answer is credential compromise followed by log tampering, decided by two independent indicators (impossible travel plus missing logs). Treating it as a VPN false positive fails because the log gap has no benign explanation.
+**Scenario:** An analyst sees an admin account sign in from two countries 20 minutes apart and, an hour later, the security log on a server it touched has a two-hour gap. The answer is credential compromise followed by log tampering, decided by two independent indicators (impossible travel plus missing logs). Treating it as a VPN false positive fails because a VPN does not explain the log gap on a server the same account touched; the two independent indicators together point to compromise.
 
 ### Account lockout as an attack indicator
 
@@ -911,7 +911,7 @@ How it reaches you:
 
 **Why it matters:** Sometimes this is the first sign of a breach, meaning internal detection failed; legal notification clocks may start once you know.
 
-**Common confusions:** "Documented" also covers public descriptions of attacks (advisories, reports) that let you check whether you were hit. Published data proves a breach happened but not how; investigation still needs internal evidence.
+**Common confusions:** "Documented" also covers public descriptions of attacks (advisories, reports) that let you check whether you were hit. Published data strongly suggests a breach but not how, and leaked passwords may come from another site where users reused them; investigation still needs internal evidence.
 
 **Scenario:** A security researcher emails that a forum is selling a database with 80,000 of your customers' records, including fields only your customer relationship management (CRM) system contains. The answer is a published or documented indicator, decided by your data appearing externally. Missing logs is the closest wrong answer; it may also be present, but the clue given is the external publication.
 
@@ -927,7 +927,7 @@ These three account indicators are easy to mix up. The decisive feature is overl
 | Impossible travel | Two logins too far apart for the time between | Credentials used by someone elsewhere | Virtual private network (VPN) or cloud proxy location |
 | Account lockout | Too many failed logins | Online brute force, or deliberate lockout | Old saved password on a device |
 
-**Why it matters:** The first two show a successful compromise in progress (act fast: end sessions, reset, require multifactor authentication (MFA)). Lockout shows guessing that has not necessarily succeeded.
+**Why it matters:** The first two, once benign causes are ruled out, usually show a successful compromise in progress (act fast: end sessions, reset, require multifactor authentication (MFA)). Lockout shows guessing that has not necessarily succeeded.
 
 **Common confusions:** Spraying and stuffing avoid lockout, so "no lockouts but many failures across accounts" points to spraying. Impossible travel needs two sign-ins; concurrent usage needs overlapping sessions.
 
@@ -969,7 +969,7 @@ Both log indicators point to activity someone does not want noticed, but the evi
 Use this path to turn a scenario's clues into an attack name and a first response. Start from the strongest technical clue, not the story around it.
 
 1. Clue in input or a web log: quotes and `OR 1=1` or `UNION` mean Structured Query Language (SQL) injection; `../` or `%2e%2e%2f` means directory traversal; thousands of one character plus crashes mean buffer overflow; a URL parameter fetching internal or metadata addresses means server-side request forgery (SSRF); a forged state-changing request from another site means cross-site request forgery (CSRF).
-2. Clue in authentication logs: many accounts with one failure each means spraying; one account with thousands means brute force; leaked pairs with a high success rate means credential stuffing; NT LAN Manager (NTLM) logons spreading from one workstation with no failures means pass the hash; one session used in two places means session hijacking.
+2. Clue in authentication logs: many accounts with one failure each means spraying; one account with thousands means brute force; leaked pairs with a high success rate means credential stuffing; NT LAN Manager (NTLM) logons spreading from one workstation with no failures means pass the hash; one session ID used in two places with no new login means session hijacking.
 3. Clue on the local network or Wi-Fi: one hardware (MAC) address for several network addresses means Address Resolution Protocol (ARP) poisoning (on-path); clients dropping and rejoining a same-named network means deauthentication plus evil twin; HTTP where HTTPS is expected means Secure Sockets Layer (SSL) stripping (downgrade).
 4. Clue in traffic volume: many sources flooding one target means distributed denial-of-service (DDoS); unsolicited large User Datagram Protocol (UDP) replies means reflected and amplified DDoS; regular small check-ins means botnet command and control (C2) beaconing; large outbound at night means exfiltration.
 5. Clue on hosts: renamed files and notes mean ransomware; spread with no user action means worm; wanted program with hidden function means Trojan; system tools hiding activity means rootkit; damage at a set time means logic bomb; Office spawning encoded PowerShell means fileless malware.
@@ -1010,7 +1010,7 @@ Web application attacks are told apart by WHERE the attacker's input ends up and
 
 **Why it matters:** Each needs a different fix: parameterized queries, output encoding, anti-CSRF tokens, destination allow lists, path canonicalization.
 
-**Common confusions:** XSS runs code in the browser; CSRF only sends a request and cannot read the reply. SSRF and CSRF are both "forgery," but one forges a server's request and the other a user's. Traversal reads files without running code; injection runs code.
+**Common confusions:** XSS runs code in the browser; CSRF only sends a request and cannot read the reply. SSRF and CSRF are both "forgery," but one forges a server's request and the other a user's. Traversal reaches files through paths and does not run code by itself; injection runs code.
 
 **Scenario:** A comment field stores a script tag that sends every reader's cookie to an external site. The answer is XSS, because input ends up running in other users' browsers. SQL injection fails because nothing was sent to the database interpreter as code.
 
