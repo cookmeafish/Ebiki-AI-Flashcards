@@ -14,6 +14,7 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { stageTree } from '../../scripts/scratchTree.mjs'
+import { hostStoreDir } from '../../src/server/writerLock.js'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const KEEP = process.argv.includes('--keep')
@@ -88,7 +89,7 @@ async function main() {
 
   // ── 2. a copied app folder (the original still running) ────────────────────────────────────────────────────────
   const copyLocal = path.join(WORK, 'copy-local')
-  fs.cpSync(pcLocal, copyLocal, { recursive: true }) // carries store-device.json AND the live .ebiki-store/.writer
+  fs.cpSync(pcLocal, copyLocal, { recursive: true }) // carries identity.json AND the live .ebiki-store/host-<key>/.writer
   const s3 = await start(3023, { data: share, local: copyLocal })
   await sleep(4000)
   const files2 = devicesIn(share)
@@ -96,7 +97,9 @@ async function main() {
   check('a copied app folder mints a new id: two devices/*.json', files2.length === 2 && !!newId, files2.join(','))
   check('the copy records copiedFrom = the original id', newId && readJson(path.join(share, 'devices', `${newId}.json`)).copiedFrom === id)
   check('the copy is the writer for its own id (the carried lock names the old id)', /this server is the writer/.test(s3.log))
-  check('the original keeps its id', readJson(path.join(pcLocal, 'store-device.json')).byHost[os.hostname()].deviceId === id)
+  const idsOn = (local, host = os.hostname()) => { try { return Object.values(readJson(path.join(hostStoreDir(local, host), 'identity.json')).byMachine).map((e) => e.deviceId) } catch { return [] } }
+  check('the original keeps its id', idsOn(pcLocal).includes(id))
+  check('the identity file never holds the raw machine id', (() => { try { const raw = fs.readFileSync('/etc/machine-id', 'utf8').trim(); return !raw || !fs.readFileSync(path.join(hostStoreDir(pcLocal, os.hostname()), 'identity.json'), 'utf8').includes(raw) } catch { return true } })())
   await stop(s2)
 
   // ── 3. the share disappears, then comes back ───────────────────────────────────────────────────────────────────
@@ -141,7 +144,7 @@ async function main() {
   const s5 = await start(3025, { data: share5, local: roLocal })
   await sleep(3000)
   const d5 = await devices(s5)
-  check('read-only app folder: no device id, the server runs and reads', /no device id/.test(s5.log) && d5.status === 200 && d5.body.self === null && devicesIn(share5).length === 0)
+  check('read-only app folder: no writer and no device id, the server runs and reads', /writer lock unavailable/.test(s5.log) && !/this server is the writer/.test(s5.log) && d5.status === 200 && d5.body.self === null && devicesIn(share5).length === 0)
   await stop(s5)
   fs.chmodSync(roLocal, 0o755)
 
@@ -171,10 +174,30 @@ async function main() {
   check('shared app folder: two computers, two ids', ids8.length === 2, ids8.join(','))
   check('shared app folder: BOTH are writers (each its own lock)', /this server is the writer/.test(a.log) && /this server is the writer/.test(b.log))
   const stores = fs.readdirSync(path.join(sharedLocal, '.ebiki-store')).filter((n) => !n.startsWith('.')).sort()
-  check('shared app folder: one store folder per id, each with its own lock', ids8.every((id) => stores.includes(id) && fs.existsSync(path.join(sharedLocal, '.ebiki-store', id, '.writer'))), stores.join(','))
+  const hostDirs = ['fixture-desk-one', 'fixture-desk-two'].map((h) => hostStoreDir(sharedLocal, h))
+  check('shared app folder: one store folder per computer, each with its own lock and identity', stores.length === 2 && hostDirs.every((d) => fs.existsSync(path.join(d, '.writer')) && fs.existsSync(path.join(d, 'identity.json'))), stores.join(','))
+  check('shared app folder: each computer\'s id lives in its own folder', ['fixture-desk-one', 'fixture-desk-two'].map((h) => idsOn(sharedLocal, h)).every((l) => l.length === 1) && new Set(['fixture-desk-one', 'fixture-desk-two'].flatMap((h) => idsOn(sharedLocal, h))).size === 2)
   check('shared app folder: no lock left at the old shared place', !fs.existsSync(path.join(sharedLocal, '.ebiki-store', '.writer')))
   await stop(a)
   await stop(b)
+
+  // ── 7. an OLDER build already running on this computer keeps the writer role (never two writers) ───────────
+  const share9 = dataFolder('share9')
+  const local9 = dir('pc9-local')
+  fs.mkdirSync(path.join(local9, '.ebiki-store'), { recursive: true })
+  const legacy = path.join(local9, '.ebiki-store', '.writer')
+  const beatLegacy = () => fs.writeFileSync(legacy, JSON.stringify({ deviceId: 'olderbuild', pid: process.pid, host: os.hostname(), port: 3000, beatAt: Date.now(), token: 'older-build-token', dir: path.dirname(legacy) }))
+  beatLegacy()
+  const legacyTimer = setInterval(beatLegacy, 5000)
+  const s9 = await start(3030, { data: share9, local: local9 })
+  await sleep(5000)
+  check('older build beside it: this server reads only and signs nothing', !/this server is the writer/.test(s9.log) && devicesIn(share9).length === 0)
+  clearInterval(legacyTimer)
+  fs.rmSync(legacy)
+  let took9 = false
+  for (let i = 0; i < 25 && !took9; i++) { await sleep(1000); took9 = /this server is the writer/.test(s9.log) }
+  check('older build gone: this server becomes the writer and signs', took9 && devicesIn(share9).length === 1)
+  await stop(s9)
 }
 
 try { await main() } catch (e) { check('the run itself', false, e?.stack || String(e)) }

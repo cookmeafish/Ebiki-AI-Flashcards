@@ -85,6 +85,44 @@ the merge. Boss generation stays paused.
 - P4, P7 real-app steps added to `device-registry-check.mjs` (sections 5 and 6; `EBIKI_DEVICE_HOST`, fixture only).
   P5 has a unit test of the copy list only: the join/return switch is not driven by the real-app check.
 
+## Redesign after the two reviews (2026-12-16)
+Reviews: [A](../reviews/2026-12-16-p3prep-review-a.md), [B](../reviews/2026-12-16-p3prep-review-b.md). Both found the
+same root: the lock folder followed the device id (two servers on one computer with two ids = two writers, B H2), the
+shared `store-device.json` was read-modify-write with no lock (A H1), and one entry per host name made two same-name
+machines swap ids forever (A M1, B H1). New ids also stranded whatever sat under the old `<id>/` folder (B M3).
+- **The store folder is per COMPUTER NAME, not per id:** `.ebiki-store/host-<hash of host name>/` holds the writer
+  lock, the Anki mirror and (Phase 3) the outbox. Two servers on one computer always meet the same lock whatever id
+  they think they have; a new id strands nothing. Two same-name machines on one shared app folder share it, so one is
+  the writer and the other reads only (safe, logged), never a churn.
+- **The id is decided only by the lock holder**, inside that folder (`identity.json`, `byMachine: { <machine hash or
+  'none'>: entry }`): no other process writes it, so no lost update; two same-name machines keep one stable entry
+  each. A server that is refused reads its entry and never writes. `store-device.json` stays for older builds and is
+  read once as the source of `copiedFrom`.
+- **Same folder by two paths** (A M2): the copy/move check and the lock's copied-folder rule compare the files
+  themselves (device + inode), never the path string.
+- **An own entry this build cannot read** (A M4): no id this session, nothing written.
+- **A torn or empty identity read** is read again after a short pause before it counts as damaged (B H2.2).
+- **The takeover mutex** carries the taker's own clock time (judged with `Math.abs`, never the file server's mtime) and
+  a mutex moved aside by mistake is put back, falling back to an exclusive create where hard links fail, and kept
+  aside (never deleted) when the place is taken meanwhile (A M3, B M1).
+- **A refused server** reads the lock first and only tries to take it when it looks free or stale, with one token for
+  the whole run (B M2).
+- **Older builds:** a fresh `.ebiki-store/.writer` of an older build on this computer counts as a refusal (A L2, B H2.3).
+- **`reg`** runs from `%SystemRoot%\System32\reg.exe` with `/reg:64`, **`ioreg`** from `/usr/sbin/ioreg` (A L3, B L2).
+- **The machine hash is keyed** (oversight condition 1): HMAC-SHA256 with a fixed app key (like systemd's
+  app-specific machine id), so the stored value cannot be matched against a plain hash of the machine id and is never
+  changed later (a change would re-key every entry: the churn this removes). Built now, before anything is stored.
+- Sweep stray `*.tmp` older than a minute in the store folder (B L4): with Phase 3.
+
+### Gates Phase 3 must pass before it writes a single answer to an outbox (oversight conditions 2 and 3)
+- **A read-only computer never takes an answer and drops it.** Two same-name machines on one shared app folder: one
+  holds the lock, the other reads only. The reader keeps its answers in a per-machine outbox OUTSIDE the shared app
+  folder (machine-local), or refuses to record them and says so in the app; never queued where it cannot be sent.
+  Test: two simulated machines, both answering, every answer accounted for (in Anki, or in an outbox that will send).
+- **An outbox left by a renamed computer is adopted** (a `host-*/` folder whose recorded machine hash is this
+  machine's) and drained, or answers are stranded at the first rename. Phase 2's mirror holds no answers, which is
+  the only reason this can wait until then.
+
 ## Done when
 - [ ] P1 to P7 landed, each with a test that failed first (named in the commit).
 - [ ] vitest green, build ok, smoke ok, device-registry check and mirror check PASS (with the new steps).

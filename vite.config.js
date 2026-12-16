@@ -15,8 +15,8 @@ import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
-import { identityPath, machineFingerprint, loadIdentity, machineHash, readMachineId } from './src/server/deviceIdentity.js'
-import { acquireWriterLock, lockTick, deviceStoreDir, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
+import { identityPath, loadIdentity, machineHash, readMachineId, HOST_IDENTITY_FILE } from './src/server/deviceIdentity.js'
+import { acquireWriterLock, lockTick, hostStoreDir, lockLooksHeld, LOCK_FILE, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
 import { writeHeartbeat, listDevices, activeDevices, carriedEntries, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
@@ -2884,9 +2884,9 @@ function apiPlugin() {
       registerFeatureRoutes(server, { dataPath, readUtf8, writeFileAtomic, appRoot: APP_ROOT, fs, path, crypto })
 
       // ── The device registry (plan docs/plans/2026-12-16-own-card-store.md, Phase 1) ──
-      // This computer's id (src/server/deviceIdentity.js, store-device.json in the app folder or EBIKI_LOCAL_DIR), one
-      // writer per computer (src/server/writerLock.js, .ebiki-store/.writer: a second server here runs and reads, never
-      // signs) and the signature devices/<id>.json in the data folder (src/server/deviceRegistry.js), at start, every
+      // One writer per computer (src/server/writerLock.js, .ebiki-store/host-<key>/.writer in the app folder or
+      // EBIKI_LOCAL_DIR: a second server here runs and reads, never signs), which alone decides this computer's id
+      // (src/server/deviceIdentity.js, identity.json beside the lock) and the signature devices/<id>.json in the data folder (src/server/deviceRegistry.js), at start, every
       // 6 hours and after a folder switch. Only ONLINE: a share that is down or in offline mode is skipped (never
       // written to .local-offline/, never re-created), and so is the 3 s after a folder switch. Off under vitest.
       // GET /api/devices lists every device in the folder (a data route: behind the unreachable-share guard).
@@ -2896,25 +2896,32 @@ function apiPlugin() {
         let refusedSaid = ''
         const failSaid = new Set()
         const localDir = (process.env.EBIKI_LOCAL_DIR || SELF_DIR).replace(/[\\/]+$/, '')
-        // This computer's own store folder, .ebiki-store/<deviceId>/ (writerLock.js deviceStoreDir), set once the id is
-        // known: an app folder shared by two computers gives each its own lock and mirror. No id = no writer.
-        let lockDir = null
         // EBIKI_DEVICE_HOST: for the fixture check only (two "computers" sharing one app folder on one test machine).
         const deviceHost = process.env.EBIKI_DEVICE_HOST || os.hostname()
+        // This computer's OWN store folder, .ebiki-store/host-<key>/ (writerLock.js hostStoreDir), keyed by the computer
+        // NAME, never the device id: two servers here always meet one lock, and a new id strands nothing. It holds the
+        // writer lock, identity.json (decided only by the lock holder) and the Anki mirror.
+        const lockDir = hostStoreDir(localDir, deviceHost)
+        const legacyLock = path.join(localDir, STORE_LOCAL_DIR, LOCK_FILE) // an older build's lock on this computer
+        const deviceOn = !process.env.VITEST
         let appVersion = ''
         try { appVersion = JSON.parse(readUtf8(path.join(SELF_DIR, 'package.json'))).version || '' } catch { /* no declared version */ }
-        if (!process.env.VITEST) {
+        // The machine id joins the identity only as a keyed hash (deviceIdentity.js machineHash); the raw id is never
+        // kept, logged or shown. reg.exe / ioreg by full path, 3 s cap; '' when unreadable.
+        const mh = deviceOn ? machineHash(readMachineId({ platform: process.platform, env: process.env, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) })) : ''
+        const idArgs = { file: path.join(lockDir, HOST_IDENTITY_FILE), dir: localDir, hostname: deviceHost, machineHash: mh, legacyFile: identityPath(SELF_DIR), fs, readUtf8, writeFileAtomic }
+        // Read only until this server holds the lock (a reader never mints); decided again under the lock at every win.
+        const decideIdentity = (write) => {
           try {
-            const hostname = deviceHost
-            // The machine id joins the identity only HASHED (two cloned computers with one host name and path); the raw
-            // id is never kept, logged or shown. 3 s cap; '' when unreadable (the saved id is then kept as is).
-            const mh = machineHash(readMachineId({ platform: process.platform, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) }))
-            identity = loadIdentity({ file: identityPath(SELF_DIR), dir: localDir, hostname, fingerprint: machineFingerprint({ hostname, selfDir: localDir, fs }), machineHash: mh, fs, readUtf8, writeFileAtomic })
-            lockDir = deviceStoreDir(localDir, identity.deviceId)
-            if (identity.minted) console.log('[Devices] this computer is', identity.deviceId + (identity.copiedFrom ? ` (a copied app folder: was ${identity.copiedFrom})` : ''))
-          } catch (e) { console.log('[Devices] no device id (store-device.json could not be read or written):', e?.message || e) }
+            const next = loadIdentity({ ...idArgs, write })
+            if (write && next?.minted) console.log('[Devices] this computer is', next.deviceId + (next.copiedFrom ? ` (was ${next.copiedFrom})` : ''))
+            if (write && !next) console.log('[Devices] no device id this session (this computer\'s entry in identity.json could not be used); signing skipped')
+            identity = next
+          } catch (e) { identity = null; console.log('[Devices] no device id (identity.json could not be read):', e?.code || 'error') }
         }
-        let myToken // kept across a lost lock: acquire takes back a record that still carries our pid and token
+        if (deviceOn) decideIdentity(false)
+        // One token for the whole run: acquire takes back a record carrying it, and a refused retry reuses its names.
+        const myToken = crypto.randomBytes(8).toString('hex')
         const holdLock = () => {
           // Checked ON DISK before each write, never the cached answer: a takeover since the last beat means not ours.
           if (lock?.ok) {
@@ -2922,22 +2929,35 @@ function apiPlugin() {
             console.log('[Devices] the writer lock moved to another server')
             lock = null
           }
+          // A cheap look first: while another holder beats, no acquire (it writes and links files on the app folder).
+          // A reader with no id yet reads the writer's answer (read only, never mints).
+          const held = lockLooksHeld({ dir: lockDir, token: myToken, fs })
+          if (held) {
+            if (!identity) decideIdentity(false)
+            const who = `${held.port || '?'}/${held.pid || '?'}`
+            if (refusedSaid !== who) { refusedSaid = who; console.log(`[Devices] another Ebiki server on this computer (port ${held.port ?? 'unknown'}, pid ${held.pid ?? 'unknown'}) is the writer; this one reads only and does not sign the data folder`) }
+            return false
+          }
           const port = server.httpServer?.address?.()?.port
           try {
-            lock = acquireWriterLock({ dir: lockDir, deviceId: identity.deviceId, host: deviceHost, port, fs, token: myToken })
-            if (lock.ok) myToken = lock.token
-          } catch (e) { lock = null; if (refusedSaid !== 'error') { refusedSaid = 'error'; console.log('[Devices] writer lock unavailable:', e?.message || e) } return false }
-          if (lock.ok) { if (refusedSaid !== 'writer') console.log('[Devices] this server is the writer for', identity.deviceId); refusedSaid = 'writer'; return true }
+            lock = acquireWriterLock({ dir: lockDir, deviceId: identity?.deviceId || '', host: deviceHost, port, fs, token: myToken, legacyFile: legacyLock })
+          } catch (e) { lock = null; if (refusedSaid !== 'error') { refusedSaid = 'error'; console.log('[Devices] writer lock unavailable:', e?.code || e?.message || e) } return false }
+          if (lock.ok) {
+            decideIdentity(true)
+            if (refusedSaid !== 'writer') console.log('[Devices] this server is the writer for', identity?.deviceId || '(no id)')
+            refusedSaid = 'writer'
+            return true
+          }
           const who = `${lock.holder.port || '?'}/${lock.holder.pid || '?'}`
           if (refusedSaid !== who) { refusedSaid = who; console.log(`[Devices] another Ebiki server on this computer (port ${lock.holder.port ?? 'unknown'}, pid ${lock.holder.pid ?? 'unknown'}) is the writer; this one reads only and does not sign the data folder`) }
           return false
         }
         let beating = false
         const heartbeat = async () => {
-          if (!identity || beating) return
+          if (!deviceOn || beating) return
           beating = true
           try {
-            if (!holdLock()) return
+            if (!holdLock() || !identity) return
             const dir = DATA_DIR
             const shared = dir !== APP_ROOT
             const base = { holdsLock: true, offline: offlineActive, switching: datadirSwitching, switchedAt: datadirSwitchedAt, now: Date.now() }
@@ -2953,7 +2973,7 @@ function apiPlugin() {
           } catch (e) { console.log('[Devices] heartbeat failed:', e?.message || e) } finally { beating = false }
         }
         onDataFolderSwitched = () => { const t = setTimeout(() => { heartbeat() }, SWITCH_QUIET_MS + 1000); t.unref?.() }
-        if (identity && server.httpServer) {
+        if (deviceOn && server.httpServer) {
           // EBIKI_DEVICE_BEAT_MS: a shorter period for the fixture check only (dev/data-fixtures/device-registry-check.mjs).
           const every = Number(process.env.EBIKI_DEVICE_BEAT_MS) > 0 ? Number(process.env.EBIKI_DEVICE_BEAT_MS) : HEARTBEAT_MS
           let beatTimer = null
@@ -2981,12 +3001,12 @@ function apiPlugin() {
         })
 
         // ── The Anki mirror, read only, in shadow (plan docs/plans/2026-12-16-card-store-phase2-mirror.md) ──
-        // A machine-local copy of this computer's Anki in .ebiki-store/anki-mirror/ (never on the share), refreshed
+        // A machine-local copy of this computer's Anki in .ebiki-store/host-<key>/anki-mirror/ (never on the share), refreshed
         // only by the writer above (src/cards/anki/mirror.js): at start, and at most every 5 minutes while the page
         // reports reads. /api/anki-mirror compares it with Anki's own answers and logs differences (ids only) to
         // logs/anki-mirror.log. Nothing reads the mirror yet; deleting the folder undoes it. Off under vitest.
         let runMirror = null
-        if (!process.env.VITEST && identity) {
+        if (deviceOn) {
           const ask = createAnkiAsk({ request: http.request, port: ANKI_PORT })
           // pause: between batches of 500, so the user's own Anki calls are never stuck behind a long read.
           const refreshAnkiMirror = createMirrorRefresher({ ask, storeDir: lockDir, fs, readUtf8, writeFileAtomic, pause: 50, holdsLock: () => !!lock?.ok && lock.isOurs(), switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS })
@@ -3003,7 +3023,7 @@ function apiPlugin() {
           const mirrorStart = () => { const t = setTimeout(() => { runMirror().catch(() => {}) }, startMs); t.unref?.() }
           if (server.httpServer?.listening) mirrorStart(); else server.httpServer?.once('listening', mirrorStart)
         }
-        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir || path.join(localDir, STORE_LOCAL_DIR, 'no-device'), logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
+        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
       }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small

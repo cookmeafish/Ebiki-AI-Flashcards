@@ -218,12 +218,16 @@ may answer `{needsChoice, context:'join'|'return', sourceOnly}`; the client re-P
   1.5s. **New data writers must honor `dataSwitchingRef`** (chat delete, knowledge delete/toggle/upload do). The
   server refuses non-GET `DATA_ROUTES` writes for 3s after a switch (`datadirSwitchedAt`).
 - **`devices/<id>.json` = each computer's signature** (id, app version, name, first/last seen; plan
-  `docs/plans/2026-12-16-own-card-store.md` Phase 1): id in machine-local `store-device.json` (`deviceIdentity.js`: a
-  copied app folder mints a new id, `copiedFrom`; the machine id joins it only HASHED, never kept or logged raw),
-  ONE writer per computer (`.ebiki-store/<deviceId>/.writer`, `writerLock.js` `deviceStoreDir`: each computer's OWN
-  store folder, so two computers sharing an app folder each write; a second server on the same computer runs and
-  reads, never signs; a refused one retries every 10 s), written by `deviceRegistry.js` at start, every 6h and after a
-  switch, only online (fresh probe, never offline or within 3s of a switch, never an unreadable own file).
+  `docs/plans/2026-12-16-own-card-store.md` Phase 1, redesign in `docs/plans/2026-12-16-card-store-phase3-prereqs.md`):
+  each computer's OWN store folder is `.ebiki-store/host-<hash of the computer name>/` (`writerLock.js` `hostStoreDir`,
+  NEVER keyed by the device id: two ids on one computer gave two writers). It holds ONE writer lock (`.writer`; a second
+  server on the same computer runs and reads, never signs; a refused one looks every 10 s; an older build's fresh
+  `.ebiki-store/.writer` on this computer counts as held) and `identity.json`, which ONLY the lock holder writes
+  (`deviceIdentity.js`, `write: true`; readers never mint): entries keyed by the machine id as an HMAC with a fixed app
+  key (never raw, never changed), a copied app folder mints a new id (`copiedFrom`), the same folder by another path
+  keeps it (compared as files, device + inode). The old `store-device.json` is read only, for `copiedFrom`. Signatures
+  are written by `deviceRegistry.js` at start, every 6h and after a switch, only online (fresh probe, never offline or
+  within 3s of a switch, never an unreadable own file). Before Phase 3 writes answers: the gates in that plan.
   `GET /api/devices` (`active` = seen in 14 days). `devices/` is never copied or merged by a folder join or return
   (`carriedEntries`). Proof: `dev/data-fixtures/device-registry-check.mjs`.
 

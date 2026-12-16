@@ -1,5 +1,5 @@
 // Desktop file adapter for the Anki mirror (plan docs/plans/2026-12-16-card-store-phase2-mirror.md, Task B). The
-// mirror lives in this computer's `.ebiki-store/anki-mirror/` (machine-local, gitignored, never on the share): one
+// mirror lives in this computer's `.ebiki-store/host-<key>/anki-mirror/` (machine-local, gitignored, never on the share): one
 // folder per collection key, `current.json` naming the one in use. A phone build adds its own adapter with the same
 // functions. `fs`, `readUtf8` and `writeFileAtomic` are passed in.
 // The three files of a mirror carry one GENERATION token: a crash between their writes leaves files of two

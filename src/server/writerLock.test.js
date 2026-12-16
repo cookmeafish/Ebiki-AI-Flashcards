@@ -5,23 +5,107 @@ import os from 'os'
 import path from 'path'
 import { spawn } from 'child_process'
 import { pathToFileURL, fileURLToPath } from 'url'
-import { acquireWriterLock, LOCK_FILE, lockTick, deviceStoreDir, STORE_LOCAL_DIR } from './writerLock.js'
+import { acquireWriterLock, LOCK_FILE, lockTick, hostStoreDir, lockLooksHeld, STORE_LOCAL_DIR } from './writerLock.js'
 
-describe('a store folder per device (an app folder shared by two computers had ONE lock: the second could never write)', () => {
-  it('is .ebiki-store/<deviceId> inside the local folder', () => {
-    expect(deviceStoreDir('/opt/ebiki/', 'k3m9q2x7ab')).toBe(path.join('/opt/ebiki', STORE_LOCAL_DIR, 'k3m9q2x7ab'))
+describe('a store folder per COMPUTER NAME (reviews 2026-12-16: a folder per device id gave two writers on one computer)', () => {
+  it('is .ebiki-store/host-<12 hex> inside the local folder; the host name itself never becomes a path', () => {
+    const d = hostStoreDir('/opt/ebiki/', 'desk-one')
+    expect(path.dirname(d)).toBe(path.join('/opt/ebiki', STORE_LOCAL_DIR))
+    expect(path.basename(d)).toMatch(/^host-[0-9a-f]{12}$/)
+    expect(hostStoreDir('/opt/ebiki', 'desk-one')).toBe(d)
+    expect(hostStoreDir('/opt/ebiki', 'desk-two')).not.toBe(d)
+    expect(hostStoreDir('/opt/ebiki', '../../etc')).toMatch(/host-[0-9a-f]{12}$/)
   })
-  it('refuses an id that is not a device id (never a path built from anything else)', () => {
-    for (const bad of ['', '..', '../x', 'a/b', 'K3M9Q2X7AB', 'short', null, undefined]) expect(() => deviceStoreDir('/opt/ebiki', bad)).toThrow()
+  it('host names differing only in case share one folder (Windows names are case-insensitive)', () => {
+    expect(hostStoreDir('/opt/ebiki', 'DESK-ONE')).toBe(hostStoreDir('/opt/ebiki', 'desk-one'))
   })
-  it('two computers in one app folder each hold their own lock at the same time; a second server on one computer is refused', () => {
+  it('two computers in one app folder each hold their own lock; a second server on one computer is refused, whatever id it holds', () => {
     const local = fs.mkdtempSync(path.join(os.tmpdir(), 'wlock-shared-'))
     alive.add(4100); alive.add(4200); alive.add(4300)
-    const a = acquireWriterLock({ dir: deviceStoreDir(local, 'aaaaaaaaaa'), deviceId: 'aaaaaaaaaa', pid: 4100, host: 'desk-one', port: 3000, now, fs, isPidAlive })
-    const b = acquireWriterLock({ dir: deviceStoreDir(local, 'bbbbbbbbbb'), deviceId: 'bbbbbbbbbb', pid: 4200, host: 'desk-two', port: 3000, now, fs, isPidAlive })
+    const a = acquireWriterLock({ dir: hostStoreDir(local, 'desk-one'), deviceId: 'aaaaaaaaaa', pid: 4100, host: 'desk-one', port: 3000, now, fs, isPidAlive })
+    const b = acquireWriterLock({ dir: hostStoreDir(local, 'desk-two'), deviceId: 'bbbbbbbbbb', pid: 4200, host: 'desk-two', port: 3000, now, fs, isPidAlive })
     expect([a.ok, b.ok]).toEqual([true, true])
-    const a2 = acquireWriterLock({ dir: deviceStoreDir(local, 'aaaaaaaaaa'), deviceId: 'aaaaaaaaaa', pid: 4300, host: 'desk-one', port: 3001, now, fs, isPidAlive })
+    const a2 = acquireWriterLock({ dir: hostStoreDir(local, 'desk-one'), deviceId: 'cccccccccc', pid: 4300, host: 'desk-one', port: 3001, now, fs, isPidAlive })
     expect(a2.ok).toBe(false)
+  })
+})
+
+describe('the lock rules the reviews asked for', () => {
+  it('a live holder that names THIS folder by another path (a link, a second drive letter) is never taken over as a copy', () => {
+    alive.add(4100)
+    fs.mkdirSync(dir, { recursive: true })
+    const alt = dir + '-alt'
+    fs.symlinkSync(dir, alt, 'dir')
+    fs.writeFileSync(path.join(dir, LOCK_FILE), JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 't0', dir: alt }))
+    expect(lock({ pid: 4200, port: 3001 }).ok).toBe(false)
+  })
+  it('a fresh mutex is judged by the time its taker wrote in it, never by the file server\'s mtime (clock skew)', () => {
+    alive.add(4100)
+    fs.mkdirSync(dir, { recursive: true })
+    const f = path.join(dir, LOCK_FILE)
+    fs.writeFileSync(f, JSON.stringify({ deviceId: 'k3m9q2x7ab', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock - 60_000, token: 'dead', dir }))
+    alive.delete(4100)
+    const held = `9999-live|${clock}`
+    fs.writeFileSync(f + '.mutex', held)
+    const old = new Date(Date.now() - 600_000)
+    fs.utimesSync(f + '.mutex', old, old) // the share's clock is far behind: the mtime looks ancient
+    lock({ pid: 4200, port: 3001 })
+    expect(fs.readFileSync(f + '.mutex', 'utf8')).toBe(held)
+  })
+  it('where hard links fail, a fresh mutex moved aside by mistake is put back, never deleted', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const f = path.join(dir, LOCK_FILE)
+    const m = f + '.mutex'
+    fs.writeFileSync(f, JSON.stringify({ deviceId: 'k3m9q2x7ab', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock - 60_000, token: 'dead', dir }))
+    fs.writeFileSync(m, `dead-tag|${clock - 60_000}`)
+    let race = true
+    const racy = {
+      ...fs,
+      linkSync: () => { throw Object.assign(new Error('no links here'), { code: 'EPERM' }) },
+      // the other taker clears the stale mutex and makes its own just before our move-aside
+      renameSync: (a, b) => { if (race && a === m) { race = false; fs.rmSync(m); fs.writeFileSync(m, `other-taker|${clock}`) } return fs.renameSync(a, b) },
+    }
+    lock({ pid: 4200, port: 3001, fs: racy })
+    const left = fs.existsSync(m) ? fs.readFileSync(m, 'utf8') : ''
+    const aside = fs.readdirSync(dir).filter((n) => n.includes('.stale.'))
+    expect(left === `other-taker|${clock}` || aside.length > 0).toBe(true)
+  })
+  it('a fresh lock of an OLDER build (.ebiki-store/.writer) on this computer counts as a refusal; a stale one does not', () => {
+    alive.add(4100)
+    const legacy = path.join(path.dirname(dir), 'legacy-' + path.basename(dir), LOCK_FILE)
+    fs.mkdirSync(path.dirname(legacy), { recursive: true })
+    fs.writeFileSync(legacy, JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 'older', dir: path.dirname(legacy) }))
+    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(false)
+    clock += 60_000
+    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(true)
+  })
+  it('another computer\'s older-build lock in a shared app folder is not ours to respect', () => {
+    alive.add(4100)
+    const legacy = path.join(path.dirname(dir), 'legacy2-' + path.basename(dir), LOCK_FILE)
+    fs.mkdirSync(path.dirname(legacy), { recursive: true })
+    fs.writeFileSync(legacy, JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-nine', port: 3000, beatAt: clock, token: 'older', dir: path.dirname(legacy) }))
+    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(true)
+  })
+  it('lockLooksHeld: a fresh lock of another token is held; ours, a stale one, a missing or torn one are not', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const f = path.join(dir, LOCK_FILE)
+    const ask = (token) => lockLooksHeld({ dir, token, now, fs })
+    expect(ask('mine')).toBe(false)
+    fs.writeFileSync(f, JSON.stringify({ pid: 4100, host: 'desk-one', beatAt: clock, token: 'theirs', dir }))
+    expect(ask('mine')).toBeTruthy()
+    expect(ask('theirs')).toBe(false)
+    clock += 60_000
+    expect(ask('mine')).toBe(false)
+    fs.writeFileSync(f, '{ torn')
+    expect(ask('mine')).toBe(false)
+  })
+  it('lockLooksHeld answers the holder (for the log), and a lock naming ANOTHER folder (carried by a copy) is left to acquire', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const f = path.join(dir, LOCK_FILE)
+    fs.writeFileSync(f, JSON.stringify({ pid: 4100, port: 3000, host: 'desk-one', beatAt: clock, token: 'theirs', dir }))
+    expect(lockLooksHeld({ dir, token: 'mine', now, fs })).toMatchObject({ pid: 4100, port: 3000 })
+    fs.writeFileSync(f, JSON.stringify({ pid: 4100, port: 3000, host: 'desk-one', beatAt: clock, token: 'theirs', dir: '/somewhere/else/.ebiki-store/host-0123456789ab' }))
+    expect(lockLooksHeld({ dir, token: 'mine', now, fs })).toBe(false)
   })
 })
 
