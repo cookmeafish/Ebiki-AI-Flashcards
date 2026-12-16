@@ -90,10 +90,26 @@ export function readItems({ storeDir, fs, readUtf8, now = () => Date.now(), setA
     try {
       fs.mkdirSync(path.join(dir, 'damaged'), { recursive: true })
       fs.renameSync(file, path.join(dir, 'damaged', `${name}.corrupt-${stamp()}`))
-    } catch { /* left in place: counted again next read */ }
+      continue // counted from damaged/ below, on this read and the next week's
+    } catch { /* left in place: counted here, and again next read */ }
     damaged++
   }
-  return { ok: true, items, damaged, busy }
+  return { ok: true, items, damaged: damaged + recentlySetAside(dir, fs, now), busy }
+}
+
+// Answers set aside in the last week still count as damaged, so the learner is told (the walk found the file moved
+// and the count back at 0 on the next read). Older ones are left in damaged/ for good, without a notice.
+export const SET_ASIDE_NOTICE_MS = 7 * 86_400_000
+function recentlySetAside(dir, fs, now) {
+  let names = []
+  try { names = fs.readdirSync(path.join(dir, 'damaged')) } catch { return 0 }
+  let n = 0
+  for (const name of names) {
+    const m = /\.corrupt-(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)-(\d{3})Z$/.exec(name)
+    const at = m ? Date.parse(`${m[1]}T${m[2]}:${m[3]}:${m[4]}.${m[5]}Z`) : NaN
+    if (Number.isFinite(at) && now() - at < SET_ASIDE_NOTICE_MS) n++
+  }
+  return n
 }
 
 // The lock holder's state change (re-read by the caller first). Whole-file atomic write.

@@ -186,6 +186,18 @@ try {
   check(await waitFor(async () => (await page.locator('main').getByText('Waiting for Anki').count()) >= answeredB, 35000), 'B: each graded card says "Waiting for Anki"')
   check(await waitFor(async () => (await page.locator('[data-outbox-counter]').count()) > 0, 40000), 'B: the header counter shows them')
   await shot(page, 'B-counter')
+  // Journey item 2: the counter opens Settings, which names the waiting cards, not only a count.
+  await page.locator('[data-outbox-counter]').first().click()
+  check(await waitFor(async () => (await page.locator('[data-outbox-waiting-list] li').count()) === answeredB, 15000), 'B: Settings lists each waiting card')
+  await page.locator('[data-answer-queue]').first().scrollIntoViewIfNeeded().catch(() => {})
+  await shot(page, 'B-settings-waiting-list')
+  await page.keyboard.press('Escape')
+  // At phone width the counter is a short number, so the deck name keeps its room.
+  const wide = page.viewportSize()
+  await page.setViewportSize({ width: 390, height: 844 })
+  check(await waitFor(async () => /^⏳ \d+$/.test(((await page.locator('[data-outbox-counter]').first().innerText().catch(() => '')) || '').trim()), 10000), 'B: at phone width the counter is a short number')
+  await shot(page, 'B-counter-phone')
+  await page.setViewportSize(wide)
   const waitingB = (await api('status')).waitingCards || []
   check(waitingB.length === answeredB, `B: the waiting cards are known (${waitingB.length})`)
   // The same card reviewed "on the phone" while Anki was closed (it arrives through AnkiWeb as a newer review).

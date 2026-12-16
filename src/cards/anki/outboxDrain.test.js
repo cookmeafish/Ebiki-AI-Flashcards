@@ -25,7 +25,7 @@ const put = (...its) => its.forEach((it) => appendItem({ storeDir: dir, item: it
 const items = () => Object.fromEntries(readItems({ storeDir: dir, fs, readUtf8 }).items.map((x) => [x.key, x]))
 
 // A fake Anki: the reviewer presents every card it is asked about that is still due; an answer writes a review row.
-function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearch = false, hidden = false } = {}) {
+function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearch = false, hidden = false, deleted = [] } = {}) {
   const calls = []
   const state = { due: new Set(due), log, current: null, queue: [] }
   const ask = async (action, params = {}) => {
@@ -54,6 +54,8 @@ function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearc
         if (!hidden) throw new Error('not at top of queue')
         for (const a of params.answers) { state.due.delete(a.cardId); (state.log[a.cardId] ||= []).push({ id: clock++, ease: a.ease }) }
         return [true]
+      // deleted: notes removed in Anki; their cards answer {} like AnkiConnect.
+      case 'cardsInfo': return params.cards.map((c) => (deleted.includes(c) ? {} : { cardId: c, interval: 4, factor: 2300 }))
       case 'setDueDate': return true
       case 'insertReviews': for (const r of params.reviews) (state.log[r[1]] ||= []).push({ id: r[0], ease: r[3] }); return true
       default: throw new Error(`unexpected ${action}`)
@@ -161,12 +163,38 @@ describe('the phone scenario', () => {
     expect(answers(anki.calls)).toHaveLength(2)
     d.resolve('k1', 'drop')
     d.resolve('k2', 'recordAnyway')
-    anki.state.due.add(2)
-    await d.run()
+    await d.run() // the phone's review already moved the card on: Anki is not asking for it, and that is expected
     it = items()
-    expect(it.k1).toBeUndefined() // dropped answers are removed
-    expect(it.k2.state).toBe('done')
+    expect(it.k1.state).toBe('dropped') // kept until the copy is read after it, so the card is not asked again
+    expect(it.k2.state).toBe('done') // "Add mine too": one follow-up review stepped from the card's schedule now
     expect(answers(anki.calls)).toHaveLength(3)
+    expect(anki.calls.filter(([a]) => a === 'setDueDate').at(-1)[1]).toEqual({ cards: [2], days: expect.stringMatching(/!$/) })
+  })
+  it('a run reports how many answers it sent as a number, with or without the lease', async () => {
+    const anki = fakeAnki({ due: [7] })
+    put(item('k7', 7))
+    expect(await drainWith(anki).run()).toMatchObject({ done: 'sent', sent: 1 })
+    const anki2 = fakeAnki({ due: [8] })
+    put(item('k8', 8))
+    const lease = { drainRun: async (fn) => ({ ran: true, value: await fn() }) }
+    expect(await drainWith(anki2, { lease }).run()).toMatchObject({ done: 'sent', sent: 1 })
+  })
+  it('an answer for a deleted card is refused as deleted, never promised to wait for the card', async () => {
+    const anki = fakeAnki({ due: [], deleted: [5] })
+    put(item('k5', 5))
+    await drainWith(anki).run()
+    expect(items().k5).toMatchObject({ state: 'refused', reason: 'deleted' })
+    expect(answers(anki.calls)).toHaveLength(0)
+  })
+  it('a done or dropped answer keeps its card out of sessions until the copy is read well after it', async () => {
+    const { heldCardIds, waitingCardIds } = await import('../core/overlay.js')
+    const its = [{ cardId: 1, state: 'done' }, { cardId: 2, state: 'dropped' }, { cardId: 3, state: 'pending' }]
+    expect([...heldCardIds(its)].sort()).toEqual([1, 2, 3])
+    expect([...waitingCardIds(its)]).toEqual([3])
+    const { mayRemove, COPY_READ_MARGIN_MS } = await import('../core/outbox.js')
+    const done = { cardId: 1, state: 'done', changedAt: 1000 }
+    expect(mayRemove(done, [done], 1000 + COPY_READ_MARGIN_MS)).toBe(false)
+    expect(mayRemove(done, [done], 1001 + COPY_READ_MARGIN_MS)).toBe(true)
   })
   it('only the learner resolves: resolve refuses an answer that is not a conflict or refused, and without the lock', async () => {
     const anki = fakeAnki()

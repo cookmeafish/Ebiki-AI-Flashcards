@@ -134,6 +134,30 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
     - P9: refusal reasons are worded, and "Save now" with the queue unreachable says so and retries.
     - P10: the offline card list is capped with its ids (500).
     - Known limit (P8): the offline day rollover assumes Anki's default 4 am.
+17. **Fixes from the journey walk (2026-12-16; 10 pass, 10 fail, 2 not walked).** Report:
+    `docs/reviews/2026-12-16-phase3-journey-walk.md`.
+    - Most serious: a card Anki already had was asked again offline (Anki took the answers and closed before the copy
+      was read again). A done or dropped answer now stays, and keeps its card out of every session, until the copy
+      is read 10 minutes after it (`heldCardIds`, `COPY_READ_MARGIN_MS`); the status's `waitingCards` (badge, counter)
+      is unchanged, `heldCards` feeds the offline list.
+    - 13: "Add mine too" is one follow-up review stepped from the card's schedule now (`setDueDate !` +
+      `insertReviews`, like a correction), never the reviewer, which refuses a card the other device already moved.
+    - 17: an answer for a deleted card is refused as `deleted` ("was deleted in Anki"), never "not due" with a promise
+      to wait.
+    - 2: the counter separates "waiting" from "need you" and is a short number on phones; Settings lists the waiting
+      cards (front, rating, time).
+    - 3: the start screen says how old the copy is ("as of <time>", status `copyReadAt`).
+    - 7: with no AI, the fallback question uses the card's meaning line, never its whole back with labels.
+    - 12: the badge is looked at again 2.5, 6 and 12 s after a hand-off (it stayed up about 20 s after Anki had it).
+    - 16: the other-profile line names the profile Anki has open (`liveProfile`).
+    - 19: a failed save says it was not saved (`outbox_notSaved`), never "your answers stay saved".
+    - 20: a file set aside as damaged is counted for a week from `damaged/`, so the learner is told.
+    - Also: a dropped answer is marked on the card (it said "Synced" after a reload); the AnkiWeb line shows only
+      while answers wait; the drain's log counted "[object Object] sent".
+    - Not changed, with why: 8 (first-start notice) is moot under decision 7 (off by default, the switch's own text
+      explains it); the "locks into Anki in 4:57" timer with Anki closed is right with the switch on (the timer hands
+      the answers to the queue); the one-second Anki banner flash and the reload that brought an old session back
+      were not reproduced and stay open for the quality judge.
 
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).

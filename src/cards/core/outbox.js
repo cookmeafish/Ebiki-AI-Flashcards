@@ -94,9 +94,14 @@ export function correctionHeld(item, items) {
 
 // A settled answer may leave its file only when nothing else for that card is still on its way: a later correction
 // needs it to know its own review in Anki's log (else its own answer read as a review elsewhere).
+// A done or dropped answer stays (and its card stays out of sessions, overlay.js heldCardIds) until this computer's
+// copy was read well after it: Anki has a review for the card (ours, or the other device's for a dropped conflict)
+// that an older copy does not show, and a session from that copy asked the card again (journey walk 2026-12-16).
+// The margin covers a long read that began before the change and finished after it (readAt is when a read ENDS).
+export const COPY_READ_MARGIN_MS = 10 * 60_000
 export function mayRemove(item, items, mirrorReadAt) {
-  if (item.state === 'dropped') return true
-  if (item.state !== 'done' || !(mirrorReadAt > (item.changedAt || 0))) return false
+  if (item.state !== 'done' && item.state !== 'dropped') return false
+  if (!(mirrorReadAt > (item.changedAt || 0) + COPY_READ_MARGIN_MS)) return false
   return !items.some((i) => i !== item && i.cardId === item.cardId && i.state !== 'done' && i.state !== 'dropped')
 }
 

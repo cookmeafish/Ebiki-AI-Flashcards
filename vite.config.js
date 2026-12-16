@@ -31,7 +31,7 @@ import { createOutboxDrain } from './src/cards/anki/outboxDrain.js' // the answe
 import { createOutboxRoute, recordAnkiDay, outboxEnabled } from './src/cards/anki/outboxRoute.js'
 import { adoptOutboxes, readItems } from './src/cards/core/adapters/outboxFs.js'
 import { readCurrentKey, loadMeta, loadMirror } from './src/cards/core/adapters/fsNode.js'
-import { waitingCardIds } from './src/cards/core/overlay.js'
+import { waitingCardIds, heldCardIds } from './src/cards/core/overlay.js'
 // AnkiConnect's port: 8765 unless EBIKI_ANKI_PORT moves it (a fake AnkiConnect for checks, dev/fake-anki).
 const ANKI_PORT = Number(process.env.EBIKI_ANKI_PORT) > 0 ? Number(process.env.EBIKI_ANKI_PORT) : 8765
 import { mergeUsage } from './src/server/usageMerge.js'
@@ -3059,6 +3059,7 @@ function apiPlugin() {
           if (m.ok && m.mirror) await recordAnkiDay({ ask, storeDir: lockDir, key: r.key, cards: m.mirror.cards, fs, writeFileAtomic })
         }
         const waitingNow = () => { const r = readItems({ storeDir: lockDir, fs, readUtf8, setAside: false }); return r.ok ? waitingCardIds(r.items) : new Set() }
+        const heldNow = () => { const r = readItems({ storeDir: lockDir, fs, readUtf8, setAside: false }); return r.ok ? heldCardIds(r.items) : new Set() }
         let outboxDrain = null
         if (deviceOn && runMirror) {
           outboxDrain = createOutboxDrain({
@@ -3098,7 +3099,7 @@ function apiPlugin() {
           storeDir: lockDir, fs, readUtf8, writeFileAtomic,
           drain: outboxDrain && { run: outboxDrain.runLogged, status: () => outboxDrain.status(), resolve: (k, a) => outboxDrain.resolve(k, a) },
           deviceId: () => identity?.deviceId || null, collectionKey: currentMirrorKey, isWriter: outboxHolds,
-          loadMirror: currentMirror, waiting: waitingNow,
+          loadMirror: currentMirror, waiting: waitingNow, held: heldNow,
           // Switched on: read the copy and Anki's day now, not at the next timer.
           onEnabled: () => { if (runMirror && outboxHolds()) runMirror().catch(() => {}) },
         }))

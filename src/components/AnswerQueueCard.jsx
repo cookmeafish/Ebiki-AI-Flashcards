@@ -6,13 +6,18 @@ import { S } from '../styles/theme'
 
 const when = (ms) => { try { return new Date(ms).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch { return '' } }
 
+// The rating buttons' own word, in sentence case inside a sentence ("GOOD" read as shouting).
+function ratingWord(t, r) {
+  const word = t(`study_rate${String(r || '').charAt(0).toUpperCase()}${String(r || '').slice(1)}`)
+  return word.charAt(0) + word.slice(1).toLowerCase()
+}
+
 function rowText(t, a) {
   const card = a.front ? `"${a.front}"` : t('outbox_thisCard')
-  // The rating buttons' own word, in sentence case inside a sentence ("GOOD" read as shouting).
-  const word = t(`study_rate${String(a.rating || '').charAt(0).toUpperCase()}${String(a.rating || '').slice(1)}`)
-  const rating = word.charAt(0) + word.slice(1).toLowerCase()
+  const rating = ratingWord(t, a.rating)
   if (a.state === 'conflict') return t('outbox_conflictLine', { card, rating, when: when(a.otherReview?.id || a.answeredAt) })
   if (a.reason === 'notDue') return t('outbox_notDueLine', { card, rating })
+  if (a.reason === 'deleted') return t('outbox_deletedLine', { card, rating })
   if (a.reason === 'noPreSchedule') return t('outbox_noPreScheduleLine', { card, rating })
   return t('outbox_refusedLine', { card, rating, reason: a.reason || '' })
 }
@@ -32,21 +37,28 @@ export default function AnswerQueueCard({ t, card, fieldLabel, hint, on, status,
       </label>
       <div style={hint}>{t('outbox_desc')}</div>
       {/* Answers saved before the switch went off still go in (and still need the learner): shown either way. */}
-      {(on || waiting > 0 || attention.length > 0) && (
+      {(on || waiting > 0 || attention.length > 0 || status?.damaged > 0) && (
         <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
           {problem === 'collectionChanged' && <div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_collectionChanged')}</div>}
           {problem === 'noDeviceId' &&<div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_noDeviceId')}</div>}
           <div style={{ fontSize: 12, color: C.ink }}>
             {waiting ? t(waiting === 1 ? 'outbox_waitingOne' : 'outbox_waiting', { n: waiting }) : attention.length ? t(attention.length === 1 ? 'outbox_needsYouListOne' : 'outbox_needsYouList', { n: attention.length }) : t('outbox_none')}
           </div>
+          {waiting > 0 && Array.isArray(status?.waitingList) && status.waitingList.length > 0 && (
+            <ul data-outbox-waiting-list style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: C.inkDim, lineHeight: 1.6, maxHeight: 160, overflowY: 'auto' }}>
+              {status.waitingList.map((w) => (
+                <li key={`${w.cardId}-${w.answeredAt}`}>{t('outbox_waitingItem', { card: w.front ? `"${w.front}"` : t('outbox_thisCard'), rating: ratingWord(t, w.rating), when: when(w.answeredAt) })}</li>
+              ))}
+            </ul>
+          )}
           {waiting > 0 && <div style={hint}>{t('outbox_dontReviewElsewhere')}</div>}
-          {status?.waitingAnkiWeb && (
+          {status?.waitingAnkiWeb && waiting > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 12, color: C.inkDim }}>{t('outbox_waitingAnkiWeb')}</span>
               <button style={btn('var(--c-warning)')} onClick={() => resolve(null, 'sendAnyway')}>{t('outbox_sendAnyway')}</button>
             </div>
           )}
-          {status?.wrongCollection && <div style={{ fontSize: 12, color: C.warning }}>{t('outbox_wrongCollection')}</div>}
+          {status?.wrongCollection && <div style={{ fontSize: 12, color: C.warning }}>{status.liveProfile ? t('outbox_wrongCollectionNamed', { n: status.wrongCollection.waiting, profile: status.liveProfile }) : t('outbox_wrongCollection')}</div>}
           {status?.damaged > 0 && <div style={{ fontSize: 12, color: C.warning }}>{t(status.damaged === 1 ? 'outbox_damagedOne' : 'outbox_damaged', { n: status.damaged })}</div>}
           {attention.map((a) => (
             <div key={a.key} data-outbox-row={a.state} style={{ borderTop: `1px solid ${C.border}`, paddingTop: 8 }}>

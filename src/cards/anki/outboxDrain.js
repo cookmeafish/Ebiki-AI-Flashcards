@@ -123,15 +123,26 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
     const groups = []
     for (const it of ready) {
       const last = groups[groups.length - 1]
-      if (it.kind === 'rating' && last && last.kind === 'rating' && last.deck === it.deck) last.items.push(it)
-      else groups.push({ kind: it.kind, deck: it.deck, items: [it] })
+      const kind = it.kind === 'rating' && it.recordAnyway ? 'followUp' : it.kind
+      if (kind === 'rating' && last && last.kind === 'rating' && last.deck === it.deck) last.items.push(it)
+      else groups.push({ kind, deck: it.deck, items: [it] })
     }
     for (const g of groups) {
       if (!holdsLock() || switching()) break
-      if (g.kind === 'correctRating') {
+      if (g.kind === 'correctRating' || g.kind === 'followUp') {
         let it = step(g.items[0], { type: 'send' })
         try {
-          await correctRatingWith(ask, { cardId: it.cardId, ease: it.ease, preSchedule: it.preSchedule }, { revlogId: () => revlogIdFor(it.key, it.answeredAt) })
+          // "Add mine too" (a conflict the learner chose to record): Anki already has the other device's review, so
+          // the reviewer would refuse the card as not due. It goes in as one follow-up review stepped from the card's
+          // schedule NOW (after that review), like a correction, never through the reviewer.
+          let pre = it.preSchedule
+          if (g.kind === 'followUp') {
+            const info = await ask('cardsInfo', { cards: [it.cardId] })
+            const c = Array.isArray(info) ? info[0] : null
+            if (!c || !Number.isFinite(c.interval)) { step(it, c ? { type: 'threw' } : { type: 'refused', reason: 'deleted' }); continue }
+            pre = { interval: c.interval, factor: Number.isFinite(c.factor) && c.factor > 0 ? c.factor : 2500 }
+          }
+          await correctRatingWith(ask, { cardId: it.cardId, ease: it.ease, preSchedule: pre }, { revlogId: () => revlogIdFor(it.key, it.answeredAt) })
           step(it, { type: 'recorded', ease: it.ease }); sent++
         } catch (e) {
           log(`correction ${it.key} in doubt: ${e?.message}`)
@@ -139,6 +150,15 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         }
         continue
       }
+      // Cards no longer in Anki (the note was deleted): refused as "deleted", never "not due" with a promise to wait.
+      const gone = new Set()
+      try {
+        const info = await ask('cardsInfo', { cards: g.items.map((it) => it.cardId) })
+        if (Array.isArray(info)) g.items.forEach((it, i) => { const c = info[i]; if (!c || typeof c !== 'object' || !c.cardId) gone.add(it.cardId) })
+      } catch { /* unknown: the engine's own check decides */ }
+      for (const it of g.items) if (gone.has(it.cardId)) step(it, { type: 'refused', reason: 'deleted' })
+      g.items = g.items.filter((it) => !gone.has(it.cardId))
+      if (!g.items.length) continue
       const byCard = new Map(g.items.map((it) => [it.cardId, step(it, { type: 'send' })]))
       const notDue = new Set()
       // A failed state write (a full disk) must never throw into the engine: its fallback would answer the card again.
@@ -157,7 +177,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         revlogId: (cs) => { const it = byCard.get(cs.cardId); return revlogIdFor(it?.key || String(cs.cardId), it?.answeredAt || now()) },
         hooks: {
           recorded: (cs) => {
-            if (notDue.has(cs.cardId)) settle(cs.cardId, { type: 'refused', reason: 'notDue' })
+            if (notDue.has(cs.cardId)) settle(cs.cardId, { type: 'refused', reason: gone.has(cs.cardId) ? 'deleted' : 'notDue' })
             else if (settle(cs.cardId, { type: 'recorded', ease: cs.ease })) sent++
           },
           notOurs: (cardId) => notDue.add(cardId),
@@ -170,7 +190,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       for (const cs of out.failed || []) settle(cs.cardId, { type: 'threw' })
       // Anything neither recorded nor failed stays `sending`: the next run settles it from the log.
     }
-    return { done: 'sent', sent }
+    return sent // the count: runOnce wraps it (an object here printed "[object Object] sent" in the log)
   }
 
   return {
@@ -196,6 +216,9 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       return {
         ok: true, counts, damaged: r.damaged, waitingAnkiWeb,
         oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
+        // Which cards wait (the learner asked "which ones?"): the newest 50, answers only (a correction rides with its).
+        waitingList: waiting.filter((i) => i.kind === 'rating').sort((a, b) => b.answeredAt - a.answeredAt).slice(0, 50)
+          .map(({ cardId, front, rating, answeredAt }) => ({ cardId, front: front || '', rating, answeredAt })),
         wrongCollection: other ? { live: liveKey, waiting: other } : null,
         attention: r.items.filter((i) => i.state === 'conflict' || i.state === 'refused')
           .map(({ key, kind, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, kind, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview })),

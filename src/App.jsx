@@ -9271,7 +9271,11 @@ Return ONLY a JSON array (no markdown):
     // "el/la estudiante" a bare "el" (and hinted "2 letters").
     const forms = expandSlashAnswers([String(front || '').replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase()]).filter((f) => f && !f.includes('/'))
     const firstForm = forms[0] || front.toLowerCase().trim()
-    const backShort = back.replace(/\s+/g, ' ').slice(0, 120) + (back.length > 120 ? '...' : '')
+    // The card's MEANING line, never its whole back (with no AI the question read 'the word for: "Translation: x"',
+    // label included, journey walk 2026-12-16); the raw back only when no meaning line is found.
+    const meaningOnly = (() => { try { return cardMeaning(back, { head: front, label: meaningLabel(activeMode.backTemplate) }) } catch { return '' } })()
+    const backSrc = String(meaningOnly || back)
+    const backShort = backSrc.replace(/\s+/g, ' ').slice(0, 120) + (backSrc.length > 120 ? '...' : '')
     // In the app language (always English before, whatever language Ebi speaks).
     const tt = tLiveRef.current
     const fallback = [
@@ -13363,7 +13367,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // null = in Anki (the plain "Synced" badge), 'waiting', or 'dropped' (the learner kept Anki's review or dropped it).
   const outboxBadge = (cs) => {
     if (!cs?.outbox) return null
-    if (outboxDroppedRef.current.has(cs.cardId)) return 'dropped'
+    if (cs.outboxDropped || outboxDroppedRef.current.has(cs.cardId)) return 'dropped'
     const handed = outboxHandedRef.current.get(cs.cardId) || 0
     if (!outboxStatus || !(outboxStatus._askedAt > handed)) return 'waiting'
     if (Array.isArray(outboxStatus.waitingCards) && outboxStatus.waitingCards.includes(cs.cardId)) return 'waiting'
@@ -13413,7 +13417,14 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const r = await srs.queueResolve(key, action)
     // An answer dropped here never reaches Anki: its card in this session says so instead of "Synced".
     const m = /^r-\d+-(\d+)$/.exec(String(key))
-    if (r.ok && action === 'drop' && m) outboxDroppedRef.current.add(Number(m[1]))
+    if (r.ok && action === 'drop' && m) {
+      // Kept on the card itself (the session snapshot holds it): after a reload it said "Synced" (journey walk).
+      const id = Number(m[1])
+      outboxDroppedRef.current.add(id)
+      const mark = (c) => (c.cardId === id && c.outbox ? { ...c, outboxDropped: true } : c)
+      studyCardStateRef.current = studyCardStateRef.current.map(mark)
+      setStudyCardState((prev) => prev.map(mark))
+    }
     refreshOutboxStatus()
     return r.ok
   }, [refreshOutboxStatus])
@@ -13588,7 +13599,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     if (!body.ok) {
       // noDeviceId / noCollection: said on the study screen, and the answers take the direct path instead
       if (body.status === 409 && body.code) { setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code } }
-      return { synced: 0, failed: 0, offline: true }
+      // Not saved (the queue folder could not be written, the server did not answer): the answers stay on this
+      // screen, unsynced, and the screen says so. Never "saved" (the journey walk found that line over a failed save).
+      return { synced: 0, failed: 0, offline: true, notSaved: true }
     }
     setOutboxProblem(null)
     const handed = new Set([...(body.appended || []), ...(body.existed || [])])
@@ -13612,6 +13625,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     studyCardStateRef.current = studyCardStateRef.current.map(mark)
     setStudyCardState((prev) => prev.map(mark))
     refreshOutboxStatus()
+    // With Anki open the drain sends within seconds: look again soon, so "Waiting for Anki" goes when Anki has them
+    // (the 30 s poll left it up about 20 s after Anki had the answers, journey walk 2026-12-16).
+    for (const ms of [2500, 6000, 12000]) setTimeout(refreshOutboxStatus, ms)
     return { synced: done.length, failed: 0, queued: true }
   }
 
@@ -13677,7 +13693,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (r.synced > 0) { setStudySyncNotification(r.queued ? 'queued' : true); setTimeout(() => setStudySyncNotification(false), 4000) }
       // The queue could not be reached with Anki closed: nothing was lost (the answers stay pending), and the timer
       // tries again instead of the button seeming to do nothing.
-      if (r.offline && !r.synced) { setStudySyncError(t('outbox_syncWhenOpen')); setTimeout(() => setStudyPullTick((n) => n + 1), 61000) }
+      if (r.offline && !r.synced) { setStudySyncError(t(r.notSaved ? 'outbox_notSaved' : 'outbox_syncWhenOpen')); setTimeout(() => setStudyPullTick((n) => n + 1), 61000) }
       lastSyncFailAtRef.current = r.failed > 0 ? Date.now() : 0
       if (r.failed > 0) {
         setTimeout(() => setStudyPullTick((n) => n + 1), 61000) // re-arm the auto-sync after the backoff
@@ -16890,7 +16906,18 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             <button data-outbox-counter onClick={() => { setSettingsCategory('anki'); setSettingsOpen(true) }} className="ui-btn tip tip-b"
               data-tip={t('outbox_counterTip')}
               style={{ ...S.ghostBtn, fontSize: 11, color: 'var(--c-warning)', borderColor: 'color-mix(in srgb, var(--c-warning) 35%, transparent)', borderRadius: 999, whiteSpace: 'nowrap' }}>
-              {t(outboxWaitingN(outboxStatus) === 1 ? 'outbox_counterOne' : 'outbox_counter', { n: outboxWaitingN(outboxStatus) })}
+              {/* Waiting and "needs you" are two different things (an answer Anki refused is not on its way). Phone:
+                  the number only, so the deck name keeps its room. */}
+              {(() => {
+                const c = outboxStatus?.counts || {}
+                const waitN = (c.pending || 0) + (c.sending || 0) + (c.uncertain || 0)
+                const needN = (c.conflict || 0) + (c.refused || 0)
+                if (phoneHeader) return `⏳ ${waitN + needN}`
+                return [
+                  waitN ? t(waitN === 1 ? 'outbox_counterOne' : 'outbox_counter', { n: waitN }) : null,
+                  needN ? t(needN === 1 ? 'outbox_counterNeedsOne' : 'outbox_counterNeeds', { n: needN }) : null,
+                ].filter(Boolean).join(' · ')
+              })()}
             </button>
           )}
           {onboarded && <FeatureSlot registry={registry} name={SLOT.HEADER} />}
@@ -18141,7 +18168,11 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               <div data-outbox-nodevice style={{ fontSize: 12, color: 'var(--c-warning)', fontWeight: 600, marginTop: 12, lineHeight: 1.5 }}>{t('outbox_noDeviceId')}</div>
             )}
             {outboxOn && ankiConnected === false && outboxStatus?.hasDeviceId !== false && (
-              <div data-outbox-offline style={{ fontSize: 12, color: 'var(--c-ink-dim)', marginTop: 12, lineHeight: 1.5 }}>{t('outbox_ankiClosedKeepStudying')}</div>
+              <div data-outbox-offline style={{ fontSize: 12, color: 'var(--c-ink-dim)', marginTop: 12, lineHeight: 1.5 }}>
+                {t('outbox_ankiClosedKeepStudying')}
+                {/* How old the copy is: the cards Anki would ask, as of its last read here (journey item 3). */}
+                {Number(outboxStatus?.copyReadAt) > 0 && <> {t('outbox_copyAsOf', { when: (() => { try { return new Date(outboxStatus.copyReadAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch { return '' } })() })}</>}
+              </div>
             )}
             {ankiConnected === false && !outboxOn && renderAnkiOfflineBanner({ marginTop: 14 })}
             {ankiConnected === null && (

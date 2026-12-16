@@ -108,6 +108,9 @@ describe('readItems', () => {
     expect(r.damaged).toBe(1)
     expect(fs.existsSync(bad)).toBe(false)
     expect(fs.readdirSync(path.join(outboxDir(store), 'damaged')).length).toBe(1)
+    // The next reads (the status the page shows) still count it for a week, then stop.
+    expect(readItems({ storeDir: store, fs, readUtf8, setAside: false }).damaged).toBe(1)
+    expect(readItems({ storeDir: store, fs, readUtf8, now: () => Date.now() + 8 * 86_400_000 }).damaged).toBe(0)
   })
   it('a file still being written (fresh and torn) is skipped this time, never set aside', () => {
     fs.mkdirSync(outboxDir(store), { recursive: true })

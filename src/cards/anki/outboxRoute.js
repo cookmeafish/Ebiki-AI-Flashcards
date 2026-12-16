@@ -35,7 +35,9 @@ const ACTIONS = new Set(['drop', 'recordAnyway', 'keepForLater'])
 // The per-computer switch (decision 7): off unless this computer's store says on.
 export const outboxEnabled = ({ storeDir, readUtf8 }) => { try { return JSON.parse(readUtf8(path.join(storeDir, 'outbox-setting.json')))?.on === true } catch { return false } }
 
-export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, loadMirror = () => ({ ok: true, mirror: null }), waiting = () => new Set(), onEnabled = null, maxBody = 1024 * 1024 }) {
+export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, loadMirror = () => ({ ok: true, mirror: null }), waiting = () => new Set(), held = waiting, onEnabled = null, maxBody = 1024 * 1024 }) {
+  // waiting: answers not in Anki yet (the badge and counter). held: those plus answers Anki has that this computer's
+  // copy may not show yet; no session offers a held card (overlay.js heldCardIds).
   const settingFile = path.join(storeDir, 'outbox-setting.json')
   const enabled = () => outboxEnabled({ storeDir, readUtf8 })
   const send = (res, status, json) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(json)) }
@@ -57,7 +59,16 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
     try {
       if (req.method === 'GET' && url === '/status') {
         const s = drain ? drain.status() : { ok: true, counts: {} }
-        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()], collectionKey: collectionKey() || null, readAt: Date.now() })
+        // copyReadAt: when this computer's copy of Anki was last read (an offline session's cards are "as of" then).
+        // liveProfile: the Anki profile the copy was read from, named when answers wait for another one.
+        let copyReadAt = null
+        let liveProfile = null
+        try {
+          const m = loadMirror()
+          copyReadAt = m?.ok && Number(m.mirror?.readAt) > 0 ? Number(m.mirror.readAt) : null
+          liveProfile = m?.ok && typeof m.mirror?.profile === 'string' ? m.mirror.profile.slice(0, 80) : null
+        } catch { copyReadAt = null }
+        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()], heldCards: [...held()], collectionKey: collectionKey() || null, copyReadAt, liveProfile, readAt: Date.now() })
       }
       if (req.method === 'GET' && url === '/setting') return send(res, 200, { on: enabled() })
       if (req.method === 'GET' && url === '/decks') {
@@ -78,7 +89,7 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         if (!m.mirror) return send(res, 200, { ok: false, code: 'noMirror' })
         const day = readAnkiDay({ storeDir, key: m.mirror.key, readUtf8 })
         const now = Date.now()
-        const r = dueFromMirror(m.mirror.cards, { deck, todayNum: dayNumberNow(day, now), dueIds: day?.dueIds, nowSec: Math.floor(now / 1000), newLimit: Number(q.get('newLimit')) || 0, waiting: waiting() })
+        const r = dueFromMirror(m.mirror.cards, { deck, todayNum: dayNumberNow(day, now), dueIds: day?.dueIds, nowSec: Math.floor(now / 1000), newLimit: Number(q.get('newLimit')) || 0, waiting: held() })
         const cards = r.ids.slice(0, 500).map((id) => Object.fromEntries(CARD_FIELDS.filter((f) => f in m.mirror.cards[id]).map((f) => [f, m.mirror.cards[id][f]])))
         // ids are capped with their cards, so the page never picks a card it has no copy of.
         return send(res, 200, { ok: true, ids: r.ids.slice(0, 500), due: r.due.filter((id) => r.ids.indexOf(id) < 500), known: r.known, cards, readAt: m.mirror.readAt ?? null, collectionKey: m.mirror.key ?? null })

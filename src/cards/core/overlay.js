@@ -13,6 +13,16 @@ export function waitingCardIds(items) {
   return out
 }
 
+// Cards no session may offer: those waiting, AND those whose answer Anki has but this computer's copy may not show yet
+// (a done item stays until the copy is read after it, decision 8). Found by the journey walk: Anki took three answers
+// and closed before the copy was read again, and the next offline session asked two of them again, one read as a
+// review "on another device".
+export function heldCardIds(items) {
+  const out = waitingCardIds(items)
+  for (const it of items || []) if (it && (it.state === 'done' || it.state === 'dropped')) out.add(it.cardId)
+  return out
+}
+
 const dayOf = (ms) => { const d = new Date(ms - ROLLOVER_HOUR * 3_600_000); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000 }
 
 // Anki's day number now, from the one read with the mirror ({ dayNumber, at }); null when unknown or the clock went back.
