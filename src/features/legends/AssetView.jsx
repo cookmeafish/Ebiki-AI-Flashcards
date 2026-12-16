@@ -28,6 +28,7 @@ const demoVars = (ability, fx) => ({ n: 2, ...(fxDemoFor(ability, fx)?.fxVars ||
 import { SHRIMP, DEFAULT_SHRIMP, IDLE_SHRIMP, shrimpUrl } from '../../config/shrimp'
 import { S } from '../../styles/theme'
 import { platform } from '../../platform'
+import { EBI_V2_DIR, EBI_V2_EMOTES, EBI_V2_AXES, EBI_V2_PREFIX, shapeEbiV2, localText, ebiV2Url, ebiV2Average } from './ebiV2'
 import { useNavEntry, activityBusyNow } from '../registry'
 import RaidRun from './RaidRun'
 import BossFamilies from './BossFamilies' // EXPERIMENTAL boss families tab (removal list: families.js)
@@ -53,21 +54,21 @@ const EBI_DRAFTS = {
   sizes: [46, 64, 128],
   emotes: ['default', 'happy', 'laughing', 'sad', 'crying', 'surprised', 'confused', 'idea', 'love', 'cool', 'sleep', 'book', 'camera', 'singer'],
   candidates: [
-    { id: 'true-rim', nameKey: 'lg_ebiDraftName_trueRim', descKey: 'lg_ebiDraftDesc_trueRim', tone: 'green' },
-    { id: 'true-gloss', nameKey: 'lg_ebiDraftName_trueGloss', descKey: 'lg_ebiDraftDesc_trueGloss', tone: 'green' },
-    { id: 'true-depth', nameKey: 'lg_ebiDraftName_trueDepth', descKey: 'lg_ebiDraftDesc_trueDepth', tone: 'green' },
-    { id: 'true-warm', nameKey: 'lg_ebiDraftName_trueWarm', descKey: 'lg_ebiDraftDesc_trueWarm', tone: 'green' },
-    { id: 'true-soft', nameKey: 'lg_ebiDraftName_trueSoft', descKey: 'lg_ebiDraftDesc_trueSoft', tone: 'green' },
-    { id: 'ebi-pop', nameKey: 'lg_ebiDraftName_ebiPop', descKey: 'lg_ebiDraftDesc_ebiPop', tone: 'red' },
-    { id: 'ebi-swoop', nameKey: 'lg_ebiDraftName_ebiSwoop', descKey: 'lg_ebiDraftDesc_ebiSwoop', tone: 'red' },
-    { id: 'ebi-bean', nameKey: 'lg_ebiDraftName_ebiBean', descKey: 'lg_ebiDraftDesc_ebiBean', tone: 'red' },
-    { id: 'ebi-arc', nameKey: 'lg_ebiDraftName_ebiArc', descKey: 'lg_ebiDraftDesc_ebiArc', tone: 'red' },
-    { id: 'ebi-spark', nameKey: 'lg_ebiDraftName_ebiSpark', descKey: 'lg_ebiDraftDesc_ebiSpark', tone: 'red' },
-    { id: 'ebi-plum', nameKey: 'lg_ebiDraftName_ebiPlum', descKey: 'lg_ebiDraftDesc_ebiPlum', tone: 'yellow' },
-    { id: 'ebi-comet', nameKey: 'lg_ebiDraftName_ebiComet', descKey: 'lg_ebiDraftDesc_ebiComet', tone: 'yellow' },
-    { id: 'ebi-hop', nameKey: 'lg_ebiDraftName_ebiHop', descKey: 'lg_ebiDraftDesc_ebiHop', tone: 'yellow' },
-    { id: 'ebi-mochi', nameKey: 'lg_ebiDraftName_ebiMochi', descKey: 'lg_ebiDraftDesc_ebiMochi', tone: 'yellow' },
-    { id: 'ebi-knight', nameKey: 'lg_ebiDraftName_ebiKnight', descKey: 'lg_ebiDraftDesc_ebiKnight', tone: 'yellow' },
+    { id: 'true-rim', nameKey: 'lg_ebiDraftName_trueRim', descKey: 'lg_ebiDraftDesc_trueRim' },
+    { id: 'true-gloss', nameKey: 'lg_ebiDraftName_trueGloss', descKey: 'lg_ebiDraftDesc_trueGloss' },
+    { id: 'true-depth', nameKey: 'lg_ebiDraftName_trueDepth', descKey: 'lg_ebiDraftDesc_trueDepth' },
+    { id: 'true-warm', nameKey: 'lg_ebiDraftName_trueWarm', descKey: 'lg_ebiDraftDesc_trueWarm' },
+    { id: 'true-soft', nameKey: 'lg_ebiDraftName_trueSoft', descKey: 'lg_ebiDraftDesc_trueSoft' },
+    { id: 'ebi-pop', nameKey: 'lg_ebiDraftName_ebiPop', descKey: 'lg_ebiDraftDesc_ebiPop' },
+    { id: 'ebi-swoop', nameKey: 'lg_ebiDraftName_ebiSwoop', descKey: 'lg_ebiDraftDesc_ebiSwoop' },
+    { id: 'ebi-bean', nameKey: 'lg_ebiDraftName_ebiBean', descKey: 'lg_ebiDraftDesc_ebiBean' },
+    { id: 'ebi-arc', nameKey: 'lg_ebiDraftName_ebiArc', descKey: 'lg_ebiDraftDesc_ebiArc' },
+    { id: 'ebi-spark', nameKey: 'lg_ebiDraftName_ebiSpark', descKey: 'lg_ebiDraftDesc_ebiSpark' },
+    { id: 'ebi-plum', nameKey: 'lg_ebiDraftName_ebiPlum', descKey: 'lg_ebiDraftDesc_ebiPlum' },
+    { id: 'ebi-comet', nameKey: 'lg_ebiDraftName_ebiComet', descKey: 'lg_ebiDraftDesc_ebiComet' },
+    { id: 'ebi-hop', nameKey: 'lg_ebiDraftName_ebiHop', descKey: 'lg_ebiDraftDesc_ebiHop' },
+    { id: 'ebi-mochi', nameKey: 'lg_ebiDraftName_ebiMochi', descKey: 'lg_ebiDraftDesc_ebiMochi' },
+    { id: 'ebi-knight', nameKey: 'lg_ebiDraftName_ebiKnight', descKey: 'lg_ebiDraftDesc_ebiKnight' },
     { id: 'classic', nameKey: 'lg_ebiDraftName_classic', descKey: 'lg_ebiDraftDesc_classic' },
     { id: 'refined', nameKey: 'lg_ebiDraftName_refined', descKey: 'lg_ebiDraftDesc_refined' },
     { id: 'coral-belly', nameKey: 'lg_ebiDraftName_coralBelly', descKey: 'lg_ebiDraftDesc_coralBelly' },
@@ -114,19 +115,33 @@ const ebiDraftUrl = (c, e) => `${EBI_DRAFTS.dir}/${c}/${e}.svg`
 const EBI_PICK_KEY = 'ebiki-ebi-draft-pick'
 const EBI_CURRENT = 'current'
 const EBI_ALL = 'all'
-const ebiChoices = () => [EBI_CURRENT, ...EBI_DRAFTS.candidates.map((c) => c.id), EBI_ALL]
+// Ebi v2 styles (ebiV2.js) are picked as `v2:<style>`; they load from verdicts.json, so a stored v2 pick is kept
+// while the list loads and falls back to Current only once the loaded list lacks it.
+const ebiChoices = (v2 = []) => [EBI_CURRENT, ...v2.map((s) => EBI_V2_PREFIX + s.id), ...EBI_DRAFTS.candidates.map((c) => c.id), EBI_ALL]
 function readEbiPick() {
   const v = platform.kv.get(EBI_PICK_KEY)
-  return v && ebiChoices().includes(v) ? v : EBI_CURRENT
+  return v && (ebiChoices().includes(v) || v.startsWith(EBI_V2_PREFIX)) ? v : EBI_CURRENT
 }
 function EbiDrafts({ t, stepRef, onPick }) {
   const [pick, setPickState] = useState(readEbiPick)
+  const [v2, setV2] = useState(null) // null = loading; [] = none drawn yet
+  const [olderOpen, setOlderOpen] = useState(() => platform.kv.get('ebiki-ebi-older-open') === '1')
+  useEffect(() => {
+    let live = true
+    fetch(`${EBI_V2_DIR}/verdicts.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((j) => { if (live) setV2(shapeEbiV2(j)) })
+    return () => { live = false }
+  }, [])
+  useEffect(() => {
+    if (v2 && pick.startsWith(EBI_V2_PREFIX) && !v2.some((s) => EBI_V2_PREFIX + s.id === pick)) setPickState(EBI_CURRENT)
+  }, [v2, pick])
+  const lang = (typeof document !== 'undefined' && document.documentElement.lang) || 'en'
   // Ebi's Help hears which variation is on screen.
   useEffect(() => { onPick?.(pick) }, [pick]) // eslint-disable-line react-hooks/exhaustive-deps
   const setPick = (id) => { setPickState(id); platform.kv.set(EBI_PICK_KEY, id) }
   // ← and → in the asset view step through the variations on this tab.
   if (stepRef) stepRef.current = (d) => {
-    const list = ebiChoices()
+    const list = ebiChoices(v2 || [])
     const i = Math.max(0, list.indexOf(pick))
     setPick(list[(i + d + list.length) % list.length])
   }
@@ -189,33 +204,95 @@ function EbiDrafts({ t, stepRef, onPick }) {
       </div>
     </Card>
   )
-  const label = (id) => id === EBI_CURRENT ? t('lg_ebiDraftsCurrent') : id === EBI_ALL ? t('lg_ebiDraftsAll') : t(EBI_DRAFTS.candidates.find((c) => c.id === id).nameKey)
+  // An Ebi v2 style: the same layout as a draft, plus the vision judge's verdict and scores.
+  const v2Card = (st) => {
+    const avg = ebiV2Average(st.scores)
+    const yes = st.verdict === 'yes'
+    const vc = st.verdict ? (yes ? C.success : C.danger) : C.inkDim
+    return (
+      <Card key={EBI_V2_PREFIX + st.id} style={{ display: 'grid', gap: 14, borderColor: C.purple }}>
+        {head(localText(st.name, lang) || st.id, localText(st.idea, lang), `${EBI_V2_DIR}/${st.id}/`)}
+        <div data-ebi-verdict={st.verdict || 'none'} style={{ display: 'grid', gap: 6, padding: 10, borderRadius: RADIUS.md, border: `1.5px solid color-mix(in srgb, ${vc} 45%, transparent)`, background: `color-mix(in srgb, ${vc} 8%, ${C.surface})` }}>
+          <div style={{ fontWeight: 900, color: vc, fontSize: 14 }}>
+            {st.verdict ? t(yes ? 'lg_ebiV2VerdictYes' : 'lg_ebiV2VerdictNo') : t('lg_ebiV2VerdictNone')}
+            {avg != null ? <span style={{ color: C.inkDim, fontWeight: 700 }}>{'  ·  '}{t('lg_ebiV2Average', { n: avg })}</span> : null}
+          </div>
+          {Object.keys(st.scores).length ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {EBI_V2_AXES.filter((a) => st.scores[a] != null).map((a) => (
+                <span key={a} style={{ fontSize: 11.5, fontWeight: 700, color: C.ink, border: `1px solid ${C.border}`, borderRadius: RADIUS.pill, padding: '2px 8px', background: C.surface }}>
+                  {t('lg_ebiV2Axis_' + a)} {st.scores[a]}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          {st.reasons.length ? <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: C.inkDim, display: 'grid', gap: 2 }}>{st.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul> : null}
+        </div>
+        {sizes((px) => <img src={ebiV2Url(st.id, 'default')} alt="" width={px} height={px} draggable={false} style={{ display: 'block', width: px, height: px }} />)}
+        <div style={{ display: 'grid', gap: 8 }}>
+          <div style={h}>{t('lg_ebiDraftsEmotes')}</div>
+          <div style={grid}>
+            {EBI_V2_EMOTES.map((e) => (
+              <div key={e} style={tile}>
+                <img src={ebiV2Url(st.id, e)} alt="" width={EBI_DRAFTS.emote} height={EBI_DRAFTS.emote} draggable={false} style={{ display: 'block', width: EBI_DRAFTS.emote, height: EBI_DRAFTS.emote }} />
+                <span style={file}>{e}.svg</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+    )
+  }
+  const v2Of = (id) => (v2 || []).find((s) => EBI_V2_PREFIX + s.id === id)
+  const label = (id) => v2Of(id) ? (localText(v2Of(id).name, lang) || v2Of(id).id) : id === EBI_CURRENT ? t('lg_ebiDraftsCurrent') : id === EBI_ALL ? t('lg_ebiDraftsAll') : t(EBI_DRAFTS.candidates.find((c) => c.id === id).nameKey)
   const chosen = EBI_DRAFTS.candidates.find((c) => c.id === pick)
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <div style={{ fontSize: 13.5, color: C.inkDim, fontWeight: 600 }}>{t('lg_ebiDraftsIntro')}</div>
-      <div role="radiogroup" aria-label={t('lg_ebiDraftsPick')} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        {ebiChoices().map((id) => {
+      {(() => {
+        // One radio button. Current keeps the brand look, Ebi v2 styles are PURPLE (the owner), every older draft is a
+        // plain dark button like the rest of the app.
+        const btn = (id) => {
           const on = id === pick
-          // Newer drafts carry a tone (green, red, yellow) so they stand out; chosen, they get a stronger tint and a ring.
-          const tone = EBI_DRAFTS.candidates.find((c) => c.id === id)?.tone
-          const fresh = !!tone
-          const accent = tone === 'green' ? C.success : tone === 'yellow' ? C.warning : C.brand
+          const v = id.startsWith(EBI_V2_PREFIX)
+          const tinted = v || id === EBI_CURRENT
+          const accent = v ? C.purple : C.brand
+          const text = v ? C.purple : C.brandText
           return (
-            <button key={id} type="button" role="radio" aria-checked={on} onClick={() => { if (!on) setPick(id) }}
+            <button key={id} type="button" role="radio" aria-checked={on} onClick={() => { if (!on) setPick(id) }} data-ebi-pick={id}
               className={`ui-btn${on ? ' ui-tab-current' : ''}`}
               style={{ ...S.ghostBtn, fontSize: 12, padding: '6px 11px', cursor: on ? 'default' : 'pointer',
-                color: on || fresh ? accent : C.inkDim, borderColor: on || fresh ? accent : C.border, fontWeight: on ? 800 : 700,
-                background: on ? `color-mix(in srgb, ${accent} ${fresh ? 26 : 12}%, ${C.surface})`
-                  : fresh ? `color-mix(in srgb, ${accent} 9%, ${C.surface})` : C.surface,
-                ...(on && fresh ? { boxShadow: `0 0 0 2px ${accent}` } : {}) }}>
+                color: tinted ? text : on ? C.ink : C.inkDim, borderColor: tinted ? accent : on ? C.inkDim : C.border, fontWeight: on ? 800 : 700,
+                background: tinted ? `color-mix(in srgb, ${accent} ${on ? 18 : 8}%, ${C.surface})` : C.surface,
+                ...(on ? { boxShadow: `0 0 0 2px ${tinted ? accent : C.inkDim}` } : {}) }}>
               {label(id)}
             </button>
           )
-        })}
-      </div>
-      {pick === EBI_ALL ? <>{currentCard()}{EBI_DRAFTS.candidates.map((c) => draftCard(c))}</>
-        : chosen ? draftCard(chosen) : currentCard()}
+        }
+        const older = EBI_DRAFTS.candidates.map((c) => c.id)
+        const olderPicked = older.includes(pick)
+        const open = olderOpen || olderPicked
+        return (
+          <div role="radiogroup" aria-label={t('lg_ebiDraftsPick')} style={{ display: 'grid', gap: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+              {btn(EBI_CURRENT)}
+              {(v2 || []).map((st) => btn(EBI_V2_PREFIX + st.id))}
+              {v2 && !v2.length ? <span style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 600 }}>{t('lg_ebiV2Empty')}</span> : null}
+              {btn(EBI_ALL)}
+            </div>
+            <div>
+              <button type="button" aria-expanded={open} disabled={olderPicked} data-ebi-older=""
+                onClick={() => { const n = !olderOpen; setOlderOpen(n); platform.kv.set('ebiki-ebi-older-open', n ? '1' : '0') }}
+                style={{ ...S.ghostBtn, fontSize: 12, padding: '4px 10px', color: C.inkDim, ...(olderPicked ? { cursor: 'default', opacity: 0.5 } : {}) }}>
+                {open ? '▾' : '▸'} {t('lg_ebiDraftsOlder', { n: older.length })}
+              </button>
+            </div>
+            {open ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{older.map(btn)}</div> : null}
+          </div>
+        )
+      })()}
+      {pick === EBI_ALL ? <>{currentCard()}{(v2 || []).map(v2Card)}{EBI_DRAFTS.candidates.map((c) => draftCard(c))}</>
+        : v2Of(pick) ? v2Card(v2Of(pick)) : chosen ? draftCard(chosen) : currentCard()}
     </div>
   )
 }

@@ -12,6 +12,7 @@ import { POWER_IDS, POWERS } from '../features/legends/powers'
 import { POWER_FX, POWER_PROC } from '../features/legends/impact/PowerFx'
 import { NODE_KINDS, CODEX_TIERS } from '../features/legends/map'
 import { ACRONYM_TIERS } from '../features/legends/career'
+import { EBI_V2_AXES } from '../features/legends/ebiV2'
 import { HEADS } from '../features/legends/abilities/chimera'
 import { REASON_KEYS, GOAL_KEYS } from '../features/legends/Questionnaire'
 import { LANGUAGE_BANDS, GENERAL_BANDS } from '../features/kit/learner'
@@ -53,6 +54,7 @@ const FAMILIES = {
     ...['busy', 'noKey', 'fixed', 'listFailed', 'decideFailed', 'superseded', 'rateLimited', 'noCredit'].map((r) => `mp_fail_${r}`),
   ],
   'raid boss names and lore': RAID_ART.flatMap((m) => [`lg_raidBoss_${m}`, `lg_raidLore_${m}`]),
+  'Ebi v2 judge axes': EBI_V2_AXES.map((a) => `lg_ebiV2Axis_${a}`),
   'raid abilities': abilities.flatMap((a) => [`lg_ability_${a}`, `lg_abilityDesc_${a}`, `lg_abilityLine_${a}`]),
   'power names and tips': POWER_IDS.flatMap((id) => [`lg_pow_${id}`, `lg_powDesc_${id}`]),
   // Shield, Sharpen and Ward are the powers that stay armed as `true` (RaidRun's armed line shows lg_powUp_<id>).
