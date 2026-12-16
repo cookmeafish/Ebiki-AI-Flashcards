@@ -8,7 +8,9 @@ const when = (ms) => { try { return new Date(ms).toLocaleString([], { month: 'sh
 
 function rowText(t, a) {
   const card = a.front ? `"${a.front}"` : t('outbox_thisCard')
-  const rating = t(`study_rate${String(a.rating || '').charAt(0).toUpperCase()}${String(a.rating || '').slice(1)}`)
+  // The rating buttons' own word, in sentence case inside a sentence ("GOOD" read as shouting).
+  const word = t(`study_rate${String(a.rating || '').charAt(0).toUpperCase()}${String(a.rating || '').slice(1)}`)
+  const rating = word.charAt(0) + word.slice(1).toLowerCase()
   if (a.state === 'conflict') return t('outbox_conflictLine', { card, rating, when: when(a.otherReview?.id || a.answeredAt) })
   if (a.reason === 'notDue') return t('outbox_notDueLine', { card, rating })
   return t('outbox_refusedLine', { card, rating, reason: a.reason || '' })
@@ -32,7 +34,7 @@ export default function AnswerQueueCard({ t, card, fieldLabel, hint, on, status,
         <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
           {problem === 'noDeviceId' && <div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_noDeviceId')}</div>}
           <div style={{ fontSize: 12, color: C.ink }}>
-            {waiting ? t(waiting === 1 ? 'outbox_waitingOne' : 'outbox_waiting', { n: waiting }) : t('outbox_none')}
+            {waiting ? t(waiting === 1 ? 'outbox_waitingOne' : 'outbox_waiting', { n: waiting }) : attention.length ? t(attention.length === 1 ? 'outbox_needsYouListOne' : 'outbox_needsYouList', { n: attention.length }) : t('outbox_none')}
           </div>
           {waiting > 0 && <div style={hint}>{t('outbox_dontReviewElsewhere')}</div>}
           {status?.waitingAnkiWeb && (

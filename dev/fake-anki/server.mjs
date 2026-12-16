@@ -15,6 +15,7 @@ const SEED = {
   'Shadow Spanish': [
     ['farol', 'Traducción: lantern', 'due'], ['brújula', 'Traducción: compass', 'due'], ['velero', 'Traducción: sailboat', 'new'],
     ['ancla', 'Traducción: anchor', 'new'], ['muelle', 'Traducción: pier', 'new'], ['marea', 'Traducción: tide', 'review'],
+    ['puerto', 'Traducción: harbor', 'today'],
   ],
   'Shadow Spanish::Harbor': [['gaviota', 'Traducción: seagull', 'new'], ['red', 'Traducción: net', 'review']],
   'Star Charts': [['Polaris', 'The north star', 'new'], ['Orion', 'A winter constellation', 'due']],
@@ -41,7 +42,7 @@ export function createFakeAnki({ now = () => Date.now(), profile = 'Invented Pro
       const cardId = ++lastId
       notes.set(noteId, { noteId, modelName: 'Basic', tags: ['invented'], fields: { Front: front, Back: back }, mod: oldMod })
       const c = { cardId, note: noteId, deckName: deck, ord: 0, type: 0, queue: 0, due: noteId % 1000, interval: 0, factor: 0, reps: 0, lapses: 0, left: 0, mod: oldMod }
-      if (state !== 'new') Object.assign(c, { type: 2, queue: 2, interval: 8, factor: 2500, reps: 4, due: state === 'due' ? today() - 1 : today() + 6 })
+      if (state !== 'new') Object.assign(c, { type: 2, queue: 2, interval: 8, factor: 2500, reps: 4, due: state === 'due' ? today() - 1 : state === 'today' ? today() : today() + 6 })
       cards.set(cardId, c)
     }
   }
@@ -106,6 +107,12 @@ export function createFakeAnki({ now = () => Date.now(), profile = 'Invented Pro
     } else if (key === 'rated') { // answered in the last n days (any review-log row)
       const since = crt + (today() - Number(val) + 1) * DAY_MS
       f = (c) => revlog.some((r) => r[1] === c.cardId && r[0] >= since)
+    } else if (key === 'prop') { // prop:due=N / due<=N / due<N / due>=N / due>N: review cards' due day relative to today
+      const pm = /^due(<=|>=|=|<|>)(-?\d+)$/.exec(val)
+      if (!pm) throw new Error(`fake Anki: unknown search term prop:${val}`)
+      const n = Number(pm[2])
+      const cmp = { '=': (d) => d === n, '<=': (d) => d <= n, '>=': (d) => d >= n, '<': (d) => d < n, '>': (d) => d > n }[pm[1]]
+      f = (c) => (c.queue === 2 || c.queue === 3) && cmp(c.due - today())
     } else if (key === 'tag') { const tag = unescape(val).toLowerCase(); f = (c) => notes.get(c.note).tags.some((x) => x.toLowerCase() === tag) }
     else {
       let text = unescape(val)
@@ -256,8 +263,8 @@ export function createFakeAnki({ now = () => Date.now(), profile = 'Invented Pro
   return { act, cards, notes, revlog, today }
 }
 
-export function startFakeAnki({ port, host = '127.0.0.1', log = null } = {}) {
-  const anki = createFakeAnki()
+// `anki`: an existing collection to serve again (Anki closed and reopened keeps its cards and review log).
+export function startFakeAnki({ port, host = '127.0.0.1', log = null, anki = createFakeAnki() } = {}) {
   const server = http.createServer((req, res) => {
     let body = ''
     req.setEncoding('utf8')
@@ -275,7 +282,7 @@ export function startFakeAnki({ port, host = '127.0.0.1', log = null } = {}) {
   })
   return new Promise((resolve, reject) => {
     server.once('error', reject)
-    server.listen(port, host, () => resolve({ server, anki, port: server.address().port, close: () => new Promise((r) => server.close(() => r())) }))
+    server.listen(port, host, () => resolve({ server, anki, port: server.address().port, close: () => new Promise((r) => { server.close(() => r()); server.closeAllConnections?.() }) }))
   })
 }
 

@@ -53,6 +53,7 @@ const DEFAULTS = {
   queueAppend: async () => ({ ok: false, code: 'noQueue' }),
   queueResolve: async () => ({ ok: false, code: 'noQueue' }),
   queueRun: async () => ({ ok: false, code: 'noQueue' }),
+  queueDecks: async () => ({ ok: false, code: 'noQueue' }),
   queueDueCards: async () => ({ ok: false, code: 'noQueue' }),
 }
 

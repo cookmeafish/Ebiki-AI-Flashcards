@@ -9816,7 +9816,13 @@ Output ONLY raw JSON. No markdown, no backticks.`
     setAnkiError(null) // a failure from the last attempt ("nothing due") must not greet a fresh start screen
     setStudyStartError(null)
     // One failed read (Anki busy on a dialog) emptied every deck picker in the app, and Start stayed disabled.
-    const read = await srs.getDecks().catch(() => null)
+    let read = await srs.getDecks().catch(() => null)
+    // Anki closed with the answer queue on: the deck names come from this computer's copy.
+    if (!Array.isArray(read) && outboxOnRef.current && ankiConnected === false) {
+      const r = await srs.queueDecks()
+      if (r.ok && Array.isArray(r.decks)) read = r.decks
+      else if (r.code === 'noMirror') { setStudyStartError(t('outbox_noMirror')); return }
+    }
     if (!Array.isArray(read)) { setStudyStartError(t('anki_errEmpty')); return } // its own state: ankiError is shared with Picture
     const decks = read
     setAnkiDecks(decks)
@@ -9889,8 +9895,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
           const r = await srs.queueDueCards({ deck, newLimit: Number(limits[deck]) || 0 })
           if (!mine()) return
           if (!r?.ok) { setAnkiError(t(r?.code === 'noMirror' ? 'outbox_noMirror' : 'outbox_mirrorUnreadable')); setStudyLoading(false); return }
-          offline = r
-          raiseNotice(t('outbox_studyingOffline'))
+          offline = r // the start screen already said so (outbox_ankiClosedKeepStudying): no toast over the session
         }
       }
       // Pull the latest schedule from AnkiWeb FIRST so reviews done on another device (phone, etc.)
@@ -9916,7 +9921,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
       if (!cardIds || cardIds.length === 0) { mine() && setAnkiError(t('study_nothingDue')); mine() && setStudyLoading(false); return }
 
       // The deck stats and the due list are independent reads: asked together, not one after the other.
-      const statsP = offline ? Promise.resolve({ [deck]: { new_count: offline.ids.length - offline.due.length } }) : srs.deckStats([deck]).catch(() => ({}))
+      const statsP = offline ? Promise.resolve({ [deck]: { new_count: offline.ids.length - offline.due.length, learn_count: 0, review_count: offline.due.length } }) : srs.deckStats([deck]).catch(() => ({}))
       const dueP = offline ? Promise.resolve(offline.due) : srs.findCards({ deck, state: 'due', excludeSuspended: true, excludeBuried: true }).catch(() => null)
       const knowledgeRes = await knowledgeP
       if (!mine()) return
@@ -13330,6 +13335,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   const [outboxStatus, setOutboxStatus] = useState(null)
   const [outboxProblem, setOutboxProblem] = useState(null)
   const outboxSeenRef = useRef({ read: false, waiting: 0, attention: 0 })
+  // A graded card handed to the queue and not in Anki yet shows a grey "waiting for Anki", never "Synced" (journey item 2).
+  const outboxWaitsFor = (cs) => !!cs?.outbox && Array.isArray(outboxStatus?.waitingCards) && outboxStatus.waitingCards.includes(cs.cardId)
   const refreshOutboxStatus = useCallback(() => {
     if (!hasCapability('answerQueue')) return
     srs.queueStatus().then((s) => {
@@ -13414,9 +13421,14 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     // owns it from now on); refused (no device id, no collection read yet) or unreachable = left pending, as offline.
     // A refusal (no device id, the copy not read yet) falls through to the direct path below: with Anki open the
     // answers still go in as before; with Anki closed that path leaves them pending, as it always did.
+    // A card whose earlier send is IN DOUBT (uncertainSyncRef: Anki may already have it) never enters the queue as a
+    // fresh answer: it keeps the direct path's review-log check, on the next run once the others are handed over.
     if (outboxOnRef.current) {
-      const r = await sendRatingsToOutbox(ratingsToSync)
-      if (!r.refused) return r
+      const sure = ratingsToSync.filter((cs) => !uncertainSyncRef.current.has(cs.cardId))
+      if (sure.length) {
+        const r = await sendRatingsToOutbox(sure)
+        if (!r.refused) return r
+      }
     }
 
     // Snapshot each card's PRE-REVIEW schedule before anything is recorded (post-lock corrections
@@ -13547,7 +13559,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     studyCardStateRef.current = studyCardStateRef.current.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c)
     setStudyCardState((prev) => prev.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c))
     refreshOutboxStatus()
-    return { synced: done.length, failed: 0 }
+    return { synced: done.length, failed: 0, queued: true }
   }
 
   // Queue a sync onto the chain — never runs alongside another sync, never skipped. Await it to know
@@ -13606,7 +13618,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     setStudySyncing(true); setStudySyncError(null)
     try {
       const r = await syncRatingsToAnki()
-      if (r.synced > 0) { setStudySyncNotification(true); setTimeout(() => setStudySyncNotification(false), 4000) }
+      if (r.synced > 0) { setStudySyncNotification(r.queued ? 'queued' : true); setTimeout(() => setStudySyncNotification(false), 4000) }
       lastSyncFailAtRef.current = r.failed > 0 ? Date.now() : 0
       if (r.failed > 0) {
         setTimeout(() => setStudyPullTick((n) => n + 1), 61000) // re-arm the auto-sync after the backoff
@@ -18823,10 +18835,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   return (
                     <div style={{ marginBottom: 16 }}>
                       {studySyncError && <div style={{ fontSize: 11, color: 'var(--c-danger)', background: 'rgba(229,57,46,.06)', border: '1px solid rgba(229,57,46,.2)', borderRadius: 6, padding: '6px 12px', marginBottom: 8 }}>{studySyncError}</div>}
-                      {pendingSum.length > 0 && ankiConnected && (
+                      {pendingSum.length > 0 && (ankiConnected || outboxOn) && (
                         <button onClick={() => syncGradedNow()} disabled={studySyncing} className="btn-press"
                           style={{ fontSize: 11, fontWeight: 700, padding: '5px 12px', borderRadius: 8, border: 'none', background: 'var(--c-success-fill)', color: '#fff', cursor: studySyncing ? 'default' : 'pointer', opacity: studySyncing ? 0.6 : 1 }}>
-                          {studySyncing ? t('study_syncing') : t('study_syncNow', { n: pendingSum.length })}
+                          {studySyncing ? t('study_syncing') : t(ankiConnected ? 'study_syncNow' : 'outbox_saveNow', { n: pendingSum.length })}
                         </button>
                       )}
                     </div>
@@ -19374,22 +19386,22 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               ? t('study_gradedHide', { n: graded.length, extra: pending.length > 0 ? t('study_unsyncedSuffix', { n: pending.length }) : '' })
                               : t('study_gradedShow', { n: graded.length, extra: pending.length > 0 ? t('study_unsyncedSuffix', { n: pending.length }) : '' })}
                           </button>
-                          {pending.length > 0 && ankiConnected && (
+                          {pending.length > 0 && (ankiConnected || outboxOn) && (
                             <button onClick={() => syncGradedNow()} disabled={studySyncing} className="btn-press hover-dim"
                               style={{ fontSize: 11, fontWeight: 700, padding: '5px 12px', borderRadius: 8, border: 'none', background: 'var(--c-success-fill)', color: '#fff', cursor: studySyncing ? 'default' : 'pointer', opacity: studySyncing ? 0.6 : 1 }}>
-                              {studySyncing ? t('study_syncing') : t('study_syncNow', { n: pending.length })}
+                              {studySyncing ? t('study_syncing') : t(ankiConnected ? 'study_syncNow' : 'outbox_saveNow', { n: pending.length })}
                             </button>
                           )}
                         </div>
-                        {pending.length > 0 && ankiConnected === false && (
+                        {pending.length > 0 && ankiConnected === false && !outboxOn && (
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, maxWidth: 460, margin: '8px auto 0', padding: '9px 14px', fontSize: 12.5, lineHeight: 1.35, color: 'var(--c-warning)', background: 'rgba(242,169,58,.10)', border: '1px solid rgba(242,169,58,.45)', borderLeft: '3px solid var(--c-warning)', borderRadius: 8, textAlign: 'left' }}>
                             <span style={{ fontSize: 15, flexShrink: 0 }} aria-hidden="true">⏳</span>
                             <span><strong>{t('study_ankiNotOpenBold')}</strong>{t(pending.length === 1 ? 'study_ankiNotOpenRestOne' : 'study_ankiNotOpenRest', { n: pending.length })}</span>
                           </div>
                         )}
-                        {pending.length > 0 && ankiConnected !== false && (
+                        {pending.length > 0 && (ankiConnected !== false || outboxOn) && (
                           <div style={{ textAlign: 'center', fontSize: 10, color: 'var(--c-ink-faint)', marginTop: 5 }}>
-                            {ankiConnected === false ? t('study_ankiReconnectNote')
+                            {ankiConnected === false && !outboxOn ? t('study_ankiReconnectNote')
                               : studyAutoSync ? (() => {
                               const oldest = Math.min(...pending.map(c => c.gradedAt || studyNow))
                               const left = Math.max(0, oldest + STUDY_SYNC_GRACE_MS - studyNow)
@@ -19399,7 +19411,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           </div>
                         )}
                         {studySyncNotification && (
-                          <div style={{ textAlign: 'center', marginTop: 8, fontSize: 11, color: 'var(--c-success)' }}>{t('study_syncedToAnki')}</div>
+                          <div style={{ textAlign: 'center', marginTop: 8, fontSize: 11, color: 'var(--c-success)' }}>{t(studySyncNotification === 'queued' ? 'outbox_savedForAnki' : 'study_syncedToAnki')}</div>
                         )}
                         {studySyncError && (
                           <div style={{ textAlign: 'center', marginTop: 8, fontSize: 11, color: 'var(--c-danger)', background: 'rgba(229,57,46,.06)', border: '1px solid rgba(229,57,46,.2)', borderRadius: 6, padding: '6px 12px' }}>{studySyncError}</div>
@@ -19452,7 +19464,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               // Locked: this rating is committed to Anki and can no longer change (no again→easy lapse).
                               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                                 <span className="rate-chip" style={{ '--tone': ratingColors[cs.rating] || 'var(--c-ink-dim)' }}>{ratingLabel(cs.rating)}</span>
-                                <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>
+                                {outboxWaitsFor(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
+                                : <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>}
                               </span>
                             ) : (
                               <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -19555,7 +19568,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           // Already committed to Anki — locked so a correction can't double-answer (again→easy lapse).
                           <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <span className="rate-chip" style={{ '--tone': ratingColors[cs.rating] || 'var(--c-ink-dim)' }}>{ratingLabel(cs.rating)}</span>
-                            <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>
+                            {outboxWaitsFor(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
+                                : <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>}
                           </span>
                         ) : (
                           // Editable rating — changing it re-answers the card in Anki with the new ease (synced:false).

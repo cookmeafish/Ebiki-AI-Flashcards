@@ -153,6 +153,11 @@ describe('GET /offline-cards', () => {
     expect(r.json.cards[0]).toMatchObject({ cardId: 1, note: 10, interval: 4, factor: 2500, deckName: 'Invented' })
     expect(r.json.readAt).toBe(null) // when the mirror was last read, for the start screen's line
   })
+  it('GET /decks names the copy\'s decks', async () => {
+    const r = await call(route({ loadMirror: () => ({ ok: true, mirror: { ...mirror, decks: { Invented: 1, Default: 2 } } }) }).handler, 'GET', '/decks')
+    expect(r.json).toEqual({ ok: true, decks: ['Default', 'Invented'] })
+    expect((await call(route({ loadMirror: () => ({ ok: true, mirror }) }).handler, 'GET', '/decks')).json.decks).toEqual(['Invented'])
+  })
   it('no mirror, or a failed read, is said plainly (never "nothing due")', async () => {
     expect((await call(route({ loadMirror: () => ({ ok: true, mirror: null }) }).handler, 'GET', '/offline-cards?deck=Invented')).json).toEqual({ ok: false, code: 'noMirror' })
     expect((await call(route({ loadMirror: () => ({ ok: false, error: 'x' }) }).handler, 'GET', '/offline-cards?deck=Invented')).status).toBe(503)

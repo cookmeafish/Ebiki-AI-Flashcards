@@ -107,6 +107,7 @@ export const OPTIONAL_METHODS = {
   queueAppend: 'answerQueue',   // (answers) → { ok, appended, existed } | { ok: false, code }
   queueResolve: 'answerQueue',  // (key, 'drop'|'recordAnyway'|'keepForLater') | (null, 'sendAnyway') → { ok }
   queueRun: 'answerQueue',      // () → { ok }. Send now (the store just came back).
+  queueDecks: 'answerQueue',    // () → { ok, decks } from the local copy (the store closed)
   queueDueCards: 'answerQueue', // ({ deck, newLimit }) → { ok, ids, due, cards, readAt } | { ok: false, code }
 }
 

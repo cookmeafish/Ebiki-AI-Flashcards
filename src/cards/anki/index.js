@@ -6,7 +6,7 @@ import { sanitizeCardHtml } from '../html'
 import { tr as ankiText } from '../i18n'
 import { compileQuery } from './query.js'
 import { recordRatingsWith, correctRatingWith } from './record.js'
-import { queueStatus, queueSetOn, queueAppend, queueResolve, queueRun, queueDueCards } from './queueClient.js'
+import { queueStatus, queueSetOn, queueAppend, queueResolve, queueRun, queueDecks, queueDueCards } from './queueClient.js'
 import { apiFetch, platform } from '../../platform'
 
 // Logged payloads are capped. Every request AND response used to be stringified in full, which for
@@ -484,7 +484,7 @@ export const ankiBackend = {
   id: 'anki',
   label: 'Anki',
   capabilities: { cloudSync: true, files: true, setup: true, suspend: true, answerQueue: true },
-  queueStatus, queueSetOn, queueAppend, queueResolve, queueRun, queueDueCards,
+  queueStatus, queueSetOn, queueAppend, queueResolve, queueRun, queueDecks, queueDueCards,
   ping: ankiPing,
   getDecks: ankiGetDecks,
   createDeck: ankiCreateDeck,

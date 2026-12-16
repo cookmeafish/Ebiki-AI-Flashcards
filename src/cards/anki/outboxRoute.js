@@ -57,6 +57,15 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()] })
       }
       if (req.method === 'GET' && url === '/setting') return send(res, 200, { on: enabled() })
+      if (req.method === 'GET' && url === '/decks') {
+        // The deck names in this computer's copy (the study start's deck check while Anki is closed).
+        const m = loadMirror()
+        if (!m.ok) return send(res, 503, { code: 'mirrorUnreadable' })
+        if (!m.mirror) return send(res, 200, { ok: false, code: 'noMirror' })
+        const names = m.mirror.decks && typeof m.mirror.decks === 'object' && Object.keys(m.mirror.decks).length
+          ? Object.keys(m.mirror.decks) : [...new Set(Object.values(m.mirror.cards || {}).map((c) => c?.deckName).filter(Boolean))]
+        return send(res, 200, { ok: true, decks: names.sort() })
+      }
       if (req.method === 'GET' && url === '/offline-cards') {
         const q = new URLSearchParams((req.url || '').split('?')[1] || '')
         const deck = q.get('deck')
