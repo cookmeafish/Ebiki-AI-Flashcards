@@ -487,7 +487,7 @@
     "src": "card definition; chapter d3 section \"Human-readable vs non-human-readable data\""
   },
   "i3-3-2670b1ac.1": {
-    "t2": "closest: none close; differs: this sorts example forms into human-readable and not, which no other row asks.",
+    "t2": "closest: none close; differs: this sorts example forms into human-readable and not, which no other row asks. The ask names no file, since a printed barcode is not one.",
     "facts": [],
     "decoys": {
       "A barcode printed on a shipping label": "a learner who thinks anything printed on paper is human-readable picks this",
@@ -497,15 +497,15 @@
     "src": "card definition; chapter d3 section \"Human-readable vs non-human-readable data\""
   },
   "i3-3-2670b1ac.2": {
-    "t2": "closest: i1-4-e6e8fe7f.7 (anyone can read Base64 with a common decoder); differs: that asks what tool reads encoded text, this asks whether a machine-only form takes data out of privacy review (both forms can hold sensitive data), with token and obfuscation as the traps.",
+    "t2": "closest: i1-4-e6e8fe7f.7 (anyone can read Base64 with a common decoder); differs: that asks what tool reads encoded text, this asks whether a machine-only form takes personal data out of privacy review (both forms can hold sensitive data), with encryption and obfuscation as the traps; the token decoy the stem contradicted is gone.",
     "facts": [
       "barcode holds the recipient's name and phone number",
       "manager says no review is needed"
     ],
     "decoys": {
       "Details only a machine can read are not exposed": "a learner who equates unreadable by eye with protected picks this",
-      "Turning details into a barcode is strong obfuscation": "a learner who thinks any change of format is protection picks this",
-      "A barcode is a token with no link to the details": "a learner who mixes a code that holds the value with a token that replaces it picks this"
+      "Turning details into a barcode is strong obfuscation": "a learner who thinks any change of format hides data picks this",
+      "Encoding details in a barcode counts as encryption": "a learner who mixes encoding with encryption picks this"
     },
     "src": "card key points (\"Both can contain sensitive data\"); chapter d3 \"Non-human-readable does not mean protected\"; 1.4 obfuscation card (\"not strong protection on its own\")"
   },
@@ -527,26 +527,14 @@
     "t2": "closest: i3-3-2670b1ac.2 (a barcode carries the same personal details); differs: that asks whether a printed code needs a privacy review, this asks what a binary file that looks like noise really is, with encrypted and hashed as the traps.",
     "facts": [
       "database file",
-      "shows only unreadable symbols in a text editor"
+      "shows mostly unreadable symbols in a text editor"
     ],
     "decoys": {
-      "The file holds only hashes, since it shows only symbols": "a learner who reads any gibberish as a hash picks this",
-      "The file is encrypted, since it shows only symbols": "a learner who equates unreadable with encrypted picks this",
+      "The file holds only hashes, since it shows mostly symbols": "a learner who reads any gibberish as a hash picks this",
+      "The file is encrypted, since it shows mostly symbols": "a learner who equates unreadable with encrypted picks this",
       "The file is safe while it keeps its binary form": "a learner who thinks a machine-only form is protection picks this"
     },
     "src": "card definition (\"binary or encoded files\") and key points; chapter d3 (\"database files\"; \"Non-human-readable does not mean protected\")"
-  },
-  "i3-3-2670b1ac.5": {
-    "t2": "closest: i3-3-2670b1ac.3 (unpack archives so the filter can read them); differs: that asks the fix, this asks which forms a text rule misses; other banks ask none of this.",
-    "facts": [
-      "rule matches card numbers written as plain text"
-    ],
-    "decoys": {
-      "A text file that lists card numbers": "a learner who thinks any file escapes a rule picks this",
-      "An email body that lists card numbers": "a learner who thinks mail escapes a file rule picks this",
-      "A typed memo that quotes a card number": "a learner who thinks a quoted number hides it picks this"
-    },
-    "src": "card example (\"decode a QR code or scan an image to find a credit card number that a keyword search on text would miss\"); chapter d3 step 2"
   },
   "i3-3-45097d84.0": {
     "t2": "closest: i3-3-ce081e9d.0 (uses this card as a decoy for data states); differs: this asks what a classification is against a data type and a data form.",
@@ -559,7 +547,7 @@
     "src": "card definition; chapter d3 sections \"Data classification labels\" and \"Data types vs data classifications\""
   },
   "i3-3-45097d84.1": {
-    "t2": "closest: i1-1-3aa6b30b.9 (a classification standard is a managerial control); differs: this asks who assigns a label, not what kind of control the standard is.",
+    "t2": "closest: i1-1-3aa6b30b.9 (a classification standard is a managerial control); differs: this asks who assigns a label, not what kind of control the standard is. Key reworded to the decoys' \"The X who\" form.",
     "facts": [],
     "decoys": {
       "The administrator who runs its server": "a learner who thinks whoever runs the system decides picks this",
@@ -586,7 +574,7 @@
     "decoys": {
       "The cost of storage space for the folder": "a learner who lets budget decide protection picks this",
       "Whether its files can be read without software": "a learner who thinks the data form decides protection picks this",
-      "How often staff open files in the folder": "a learner who thinks busy data needs more protection picks this"
+      "How many staff can open the folder today": "a learner who sizes protection by how widely data is shared now picks this"
     },
     "src": "card key points (\"Classification drives controls (access, encryption, retention)\"); chapter d3 opening paragraph of the labels section"
   },
@@ -601,16 +589,6 @@
       "Identify its type, apply the controls, assign a label": "a learner who skips the label as the link to controls picks this"
     },
     "src": "chapter d3 section \"Data types vs data classifications (comparison)\", \"How they connect\" steps 1 to 3"
-  },
-  "i3-3-45097d84.5": {
-    "t2": "closest: the chapter scenario (a draft policy listing types under the label heading); differs: this is a new scene, setting up two tag lists from scratch, with financial information and intellectual property as the trap types; i3-3-6e60aacd.0 uses a label only as a decoy.",
-    "facts": [],
-    "decoys": {
-      "Regulated": "a learner who thinks regulated is a sensitivity level picks this",
-      "Intellectual property": "a learner who thinks valuable data names a label picks this",
-      "Financial information": "a learner who mixes the two lists picks this"
-    },
-    "src": "card definition (the six labels); chapter d3 section \"Data types vs data classifications (comparison)\" table"
   },
   "i3-3-45097d84.6": {
     "t2": "closest: i3-3-45097d84.1 (who assigns a label); differs: this asks what happens to a label when sensitivity changes (review), with fixed labels and security-team ownership as the traps.",
@@ -652,9 +630,9 @@
       "manager says sensitive is only for personal data"
     ],
     "decoys": {
-      "Sensitive covers personal data only, so relabel them public": "a learner who agrees with the manager picks this",
-      "Sensitive covers only data that laws regulate": "a learner who mixes labels with regulated data picks this",
-      "Sensitive covers personal data only, so they need no label": "a learner who agrees with the manager picks this"
+      "The label fits personal data, so relabel the designs public": "a learner who agrees with the manager picks this",
+      "The label fits data that laws regulate, so legal sets it": "a learner who mixes labels with regulated data picks this",
+      "The label fits trade secrets, so the designs need their own": "a learner who mixes the trade secret data type with a label picks this"
     },
     "src": "card definition (\"such as PII, PHI and intellectual property\") and key points (\"Broad label\"); chapter d3 labels table"
   },
@@ -683,11 +661,11 @@
     "src": "card definition and key points; chapter d3 labels table (Sensitive and Public rows)"
   },
   "i3-3-f1bfd4b1.5": {
-    "t2": "closest: i3-3-0f30e211.0 (confidential is serious harm with approval); differs: that defines confidential against public, critical and restricted, this places a job-need policy with no approval step, so sensitive wins over confidential.",
+    "t2": "closest: i3-3-0f30e211.0 (confidential is serious harm with approval); differs: that defines confidential against public, critical and restricted, this places a job-role access policy with no per-request sign-off, so sensitive wins over confidential.",
     "facts": [
       "leak would harm people",
-      "staff whose jobs need it may open it",
-      "opened at once by staff whose job needs it"
+      "access comes through the job role",
+      "no separate sign-off for each request"
     ],
     "decoys": {
       "Confidential": "a learner who files any personal data under confidential picks this",
@@ -707,7 +685,7 @@
     "src": "card key points (\"usually encrypted and access-logged\")"
   },
   "i3-3-0f30e211.2": {
-    "t2": "closest: i3-3-0f30e211.0 (the definition of confidential); differs: that picks a definition, this picks a typical example against public examples.",
+    "t2": "closest: i3-3-0f30e211.0 (the definition of confidential); differs: that picks a definition, this picks a typical example against public examples. Key follows the card example (unreleased source code), so it does not clash with the designs filed as sensitive in i3-3-f1bfd4b1.2.",
     "facts": [],
     "decoys": {
       "A brochure handed out at a trade show": "a learner who thinks all business documents are confidential picks this",
@@ -716,21 +694,8 @@
     },
     "src": "card example (unreleased product source code); public card example (brochures, published annual report)"
   },
-  "i3-3-0f30e211.3": {
-    "t2": "closest: i3-3-0f30e211.1 (the label calls for encryption and access logging); differs: that names the pair, this picks which of the two answers a question about who read a file.",
-    "facts": [
-      "share records no reads",
-      "partner asks who opened a file"
-    ],
-    "decoys": {
-      "Encryption of the share at rest": "a learner who knows confidential means encryption but not what it gives picks this",
-      "Nightly backups of the share": "a learner who thinks backups hold a history of reads picks this",
-      "A second copy of the share at another site": "a learner who mixes confidential with availability controls picks this"
-    },
-    "src": "card key points (\"usually encrypted and access-logged\")"
-  },
   "i3-3-0f30e211.4": {
-    "t2": "closest: i3-3-45097d84.2 (the three US government levels); differs: that names the levels, this decides that a company label with the same name is not the government level.",
+    "t2": "closest: i3-3-45097d84.2 (the three US government levels); differs: that names the levels, this decides that a company label with the same name is not the government level. The stem now introduces the HR manager the ask names. The unclassified decoy (a later card) became a data type decoy so the question sits at level 1.",
     "facts": [
       "personnel files labelled Confidential",
       "officer expects a government clearance"
@@ -738,12 +703,12 @@
     "decoys": {
       "It matches the government level, so clearance is needed": "a learner who maps the shared name onto the government scheme picks this",
       "It matches the government secret level, one step higher": "a learner who half knows the government levels picks this",
-      "It should become unclassified, the company's term": "a learner who thinks non-government data is unclassified picks this"
+      "It is a data type, so the law sets who reads it": "a learner who mixes classification labels with data types picks this"
     },
     "src": "chapter d3 \"Data types vs data classifications\" common confusions (\"Confidential as a label is not the same as the US government classified level of the same name\"); overview card key points; Executive Order 13526 Sec. 1.2 (levels)"
   },
   "i3-3-0f30e211.5": {
-    "t2": "closest: i3-3-0f30e211.3 (access logging answers who opened a file); differs: that picks logging for an accountability question, this reads a settings list and finds the missing encryption, with versioning as an off setting the label does not need.",
+    "t2": "closest: i3-3-0f30e211.1 (the label calls for encryption and access logging); differs: that names the pair, this reads a settings list and finds the missing encryption, with versioning as an off setting the label does not need.",
     "facts": [],
     "decoys": {
       "Line 2": "a learner who thinks six users is too many picks this",
@@ -772,21 +737,8 @@
     },
     "src": "card definition (\"Also called unclassified\"); chapter d3 labels table (Public row)"
   },
-  "i3-3-d363f9b9.2": {
-    "t2": "closest: i1-2-dddf60a9.2 (detecting alteration of a stored judgment file with hashing); differs: that asks a control for integrity, this decides that a public label still leaves integrity at stake.",
-    "facts": [
-      "fares changed overnight",
-      "labelled public"
-    ],
-    "decoys": {
-      "Confidentiality": "a learner who thinks any incident harms secrecy picks this",
-      "Availability": "a learner who thinks a website incident is an outage picks this",
-      "Non-repudiation": "a learner who thinks of finding who did it picks this"
-    },
-    "src": "card key points (\"integrity still matters (no defacement)\"); chapter d3 labels table (\"Integrity only\")"
-  },
   "i3-3-d363f9b9.3": {
-    "t2": "closest: i3-3-d363f9b9.2 (an altered public timetable harms integrity); differs: that names the goal harmed, this picks the control the label calls for against confidentiality controls.",
+    "t2": "closest: i1-2-dddf60a9.4 (edited stored values harm integrity); differs: that names the goal harmed, this picks the control the public label calls for against confidentiality controls.",
     "facts": [],
     "decoys": {
       "Encrypt the files at rest": "a learner who applies encryption to all data picks this",
@@ -796,15 +748,15 @@
     "src": "card key points (\"No confidentiality controls needed; integrity still matters\")"
   },
   "i3-3-d363f9b9.4": {
-    "t2": "closest: i3-3-45097d84.5 (sorting tags into types and labels); differs: this decides that a public label leaves the data type and its legal protection in place, using the chapter's point that a press release is public but still intellectual property in a new scene.",
+    "t2": "closest: i3-3-45097d84.0 (a classification against a data type); differs: this decides that a public label leaves the data type and its legal protection in place, in a new scene (manuals re-posted by a reseller), not the chapter's press release.",
     "facts": [
-      "rival copied the published brochure text",
-      "colleague says public means no claim"
+      "installer manuals published on an open web page, labelled public",
+      "a reseller re-posts them under its own brand"
     ],
     "decoys": {
-      "Publishing gave up ownership along with secrecy": "a learner who applies the trade secret rule to all data picks this",
-      "Ownership needed a confidential label on the text": "a learner who thinks labels create rights picks this",
-      "Ownership needs the text registered as a patent": "a learner who mixes patents with copyright picks this"
+      "Publishing the manuals gave up ownership with secrecy": "a learner who applies the trade secret rule to all data picks this",
+      "A claim needed a confidential label on the manuals": "a learner who thinks labels create rights picks this",
+      "A claim needs the manuals registered as a patent": "a learner who mixes patents with copyright picks this"
     },
     "src": "chapter d3 \"Data types vs data classifications\" (\"a press release is public (classification) but still intellectual property (type)\"); intellectual property card (\"software code, designs, inventions, brands and written works ... copyrights, trademarks and patents\")"
   },
@@ -867,29 +819,6 @@
       "As the US government's scheme defines it": "a learner who thinks the government scheme is the standard picks this"
     },
     "src": "card key points (\"terms overlap with confidential, so check how each organization defines them\"); overview card (\"each organization defines its own scheme\"); chapter d3 common confusions; Executive Order 13526 Sec. 1.2 (no restricted level)"
-  },
-  "i3-3-2d14d5c2.4": {
-    "t2": "closest: i3-3-2d14d5c2.0 (only named people may read restricted data); differs: that defines the label, this reads an access list in which every entry is approved and finds the group entry, with a write right as a trap.",
-    "facts": [],
-    "decoys": {
-      "Line 2": "a learner who guesses the first entry picks this",
-      "Line 3": "a learner who thinks write access breaks the label picks this",
-      "Line 5": "a learner who thinks the newest approval is suspect picks this"
-    },
-    "src": "card definition (\"access strictly limited to specific, named people\") and key points (\"often individual approval\")"
-  },
-  "i3-3-2d14d5c2.5": {
-    "t2": "closest: i3-3-2d14d5c2.0 (only named people may read restricted data); differs: that defines who may read, this asks the steps taken before a new reader joins (individual approval and an NDA), with group access, a second copy and an integrity check as the traps.",
-    "facts": [
-      "file labelled restricted",
-      "outside lawyer joins next week"
-    ],
-    "decoys": {
-      "Membership in the legal team's group": "a learner who grants access by role picks this",
-      "A copy of the file at a second site": "a learner who mixes restricted with critical picks this",
-      "A check that the file was not altered": "a learner who mixes access with integrity picks this"
-    },
-    "src": "card key points (\"often individual approval or NDA required\")"
   },
   "i3-3-e51fa856.0": {
     "t2": "closest: i3-3-0f30e211.0 (what the confidential label means) and the restricted definition in this batch's sibling writer (i3-3-2d14d5c2.0); differs: this asks what the private label means, extra rights to view and not for release, against restricted, critical and public.",
@@ -1013,22 +942,22 @@
     "src": "card definition (\"Factors that affect how data must be protected wherever it is: its state (at rest, in transit, in use), data sovereignty and geolocation\")"
   },
   "i3-3-261a4576.1": {
-    "t2": "closest: i3-3-ce081e9d.6 (threats to data at rest) and i1-4-e6e8fe7f.3 (stored numbers need encryption at rest as well); differs: this decides which states a protection of stored data leaves uncovered.",
+    "t2": "closest: i3-3-ce081e9d.6 (threats to data at rest) and i1-4-e6e8fe7f.3 (stored numbers need encryption at rest as well); differs: this decides which states a protection of data in transit leaves uncovered; the chapter example is the reverse (encrypted on disk, exposed in memory and on the network).",
     "facts": [
-      "encrypts claim files kept in provider storage",
-      "calls them fully protected",
-      "clients upload from browsers",
-      "provider servers process them"
+      "TLS for every claim upload",
+      "reports the claims fully protected",
+      "provider servers store the files",
+      "provider servers later process them"
     ],
     "decoys": {
-      "In use only": "a learner who forgets the upload picks this",
-      "In transit only": "a learner who forgets the processing picks this",
-      "At rest and in transit": "a learner who thinks encryption at rest misses stored data picks this"
+      "In use only": "a learner who forgets the stored files picks this",
+      "At rest only": "a learner who forgets the processing picks this",
+      "In transit and in use": "a learner who forgets what TLS covers picks this"
     },
-    "src": "card key points (\"Different states need different protections\"); chapter d3 \"Data states\": \"A protection that covers one state does nothing for the others\""
+    "src": "card key points (\"Different states need different protections\"); chapter d3 \"Data states\" table (TLS for in transit)"
   },
   "i3-3-261a4576.2": {
-    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed.",
+    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed. First key reworded to \"Whose laws govern the data\" so no stem word sits in the key alone.",
     "facts": [
       "research data moved from an on-premises server",
       "to a cloud region in another country"
@@ -1129,16 +1058,16 @@
   "i3-3-20391df6.2": {
     "t2": "closest: i3-3-413e22f2.8 (geolocating and logging each sign-in as a decoy beside extra verification abroad); differs: this decides why a lookup alone let foreign sign-ins in, its deciding fact as the key.",
     "facts": [
-      "lookup records the country of every sign-in",
+      "lookup places every sign-in by IP address",
       "hundreds of sign-ins from countries with no staff or customers",
-      "every one let in"
+      "all reached the portal"
     ],
     "decoys": {
-      "It reads only GPS, which web sign-ins do not send": "a learner who thinks geolocation needs GPS picks this",
-      "It only works by comparing two sign-ins over time": "a learner who takes impossible travel for geolocation picks this",
-      "It places users, but not the devices they sign in from": "a learner who thinks geolocation finds people only picks this"
+      "It flags sign-ins only when two are too far apart in time": "a learner who takes impossible travel for geolocation picks this",
+      "It names a country, while a block needs exact GPS positions": "a learner who thinks a block needs GPS precision picks this",
+      "It places IP addresses, and a VPN can fake those places": "a learner who blames VPN spoofing for every location gap picks this"
     },
-    "src": "chapter d3 comparison \"Common confusions\": \"Geolocation alone protects nothing until a policy uses it\"; card definition (\"Used to enforce location-based rules\")"
+    "src": "chapter d3 \"Data sovereignty vs geolocation vs geographic restrictions\" (\"Geolocation alone protects nothing until a policy uses it\"; \"IP-based location is easy to fake with a VPN\")"
   },
   "i3-3-20391df6.3": {
     "t2": "closest: i3-3-413e22f2.5 (a geoip lookup line as a decoy beside a restriction line); differs: this asks which consideration supplies where data copies sit, with sovereignty as the decoy.",
@@ -1174,7 +1103,7 @@
     "src": "card key points (\"pick by whether the original must be recovered\"); chapter d3 comparison \"How to choose\" 1 to 4"
   },
   "i3-3-f3a5ad5d.2": {
-    "t2": "closest: i3-3-e4630a19.3 (encryption leaves a storage-location duty); differs: this decides that one method cannot cover every goal, so methods are combined.",
+    "t2": "closest: i3-3-e4630a19.3 (encryption leaves a storage-location duty); differs: this decides that one method cannot cover every goal, so methods are combined. Key is now a concrete claim like the decoys, not the only general principle.",
     "facts": [
       "parcel locker company",
       "all stored data is encrypted",
@@ -1202,7 +1131,7 @@
     "src": "chapter d3 goal table: \"Show only the last four digits | Masking | The stored value must be protected from theft\" and \"Only payroll staff may open salary files | Permission restrictions | The disk itself may be stolen\"; chapter d3 \"Tokenization\": \"Systems that hold only tokens hold nothing worth stealing\"; chapter d3 \"Encryption\": \"a key stored beside the data protects nothing\""
   },
   "i3-3-a3ea2955.4": {
-    "t2": "closest: i3-3-00111565.9 (access logging with alerts on salary files, permissions card) and i3-3-a3ea2955.9 (a segment's own keys); differs: this decides the limit of segmentation itself, a user with valid access inside the segment, and the controls that cover it.",
+    "t2": "closest: i3-3-00111565.9 (access logging with alerts on salary files, permissions card) and i3-3-a3ea2955.9 (a segment's own keys); differs: this decides the limit of segmentation itself, a user with valid access inside the segment, and the controls that cover it. Key reworded to end \"in the segment\" like the decoys; its why names what permissions and monitoring each do.",
     "facts": [
       "personnel records moved into their own segment",
       "HR clerk whose role gives her access",

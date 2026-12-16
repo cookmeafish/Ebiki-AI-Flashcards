@@ -4544,7 +4544,7 @@
     "item": "i3-3-2670b1ac",
     "obj": "3.3",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1b4hpxc",
     "kind": "definition",
     "level": 1,
@@ -4553,7 +4553,7 @@
     "neg": false,
     "stem": "",
     "bullets": [],
-    "ask": "Which of these files can be read directly by eye?",
+    "ask": "Which of these can a person read directly, without a machine?",
     "artifact": null,
     "options": [
       {
@@ -4595,7 +4595,7 @@
     "item": "i3-3-2670b1ac",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1b4hpxc",
     "kind": "scenario",
     "level": 1,
@@ -4614,10 +4614,10 @@
         "why": "A machine-only form still holds the same details, and anyone with a scanner gets them."
       },
       {
-        "t": "The barcode carries the same personal details",
+        "t": "Anyone with a scanner gets the same details out",
         "ok": true,
         "item": "i3-3-2670b1ac",
-        "why": "Non-human-readable data can hold sensitive data just as a printed list can, so the plan needs the same review."
+        "why": "Non-human-readable data can hold sensitive data just as a printed list can; any scanner or phone decodes the barcode, so the plan needs the same review."
       },
       {
         "t": "Turning details into a barcode is strong obfuscation",
@@ -4626,10 +4626,10 @@
         "why": "Obfuscation slows a reader but is not strong protection on its own, and a barcode is a standard format scanners read."
       },
       {
-        "t": "A barcode is a token with no link to the details",
+        "t": "Encoding details in a barcode counts as encryption",
         "ok": false,
-        "item": "i1-4-27320b93",
-        "why": "A token replaces the value and the real value sits in a vault; this barcode holds the details themselves."
+        "item": "i1-4-e6e8fe7f",
+        "why": "Encoding is not encryption: anyone with a scanner decodes a barcode, with no key."
       }
     ],
     "detail": "nobody can read it by eye",
@@ -4697,20 +4697,20 @@
     "item": "i3-3-2670b1ac",
     "obj": "3.3",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1b4hpxc",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An IT technician at a dental practice copies the appointment database file to a USB stick. Opened in a text editor, the file shows only unreadable symbols, so he treats the stick as holding nothing sensitive.",
+    "stem": "An IT technician at a dental practice copies the appointment database file to a USB stick. Opened in a text editor, the file shows mostly unreadable symbols, so he treats the stick as holding nothing sensitive.",
     "bullets": [],
     "ask": "Which statement about the stick is accurate?",
     "artifact": null,
     "options": [
       {
-        "t": "The file holds only hashes, since it shows only symbols",
+        "t": "The file holds only hashes, since it shows mostly symbols",
         "ok": false,
         "item": "i1-4-6f84eadd",
         "why": "Symbols in a text editor show a binary format, not hashes; database software reads the records back."
@@ -4722,7 +4722,7 @@
         "why": "A database file is non-human-readable: a person needs software to interpret it, and that software shows every record."
       },
       {
-        "t": "The file is encrypted, since it shows only symbols",
+        "t": "The file is encrypted, since it shows mostly symbols",
         "ok": false,
         "item": "i1-4-e6e8fe7f",
         "why": "A binary format looks like noise in a text editor without any encryption; no key is needed to open it in the right program."
@@ -4734,69 +4734,12 @@
         "why": "Non-human-readable data can contain sensitive data; its form protects nothing."
       }
     ],
-    "detail": "shows only unreadable symbols",
+    "detail": "shows mostly unreadable symbols",
     "runner": null,
     "edge": null,
     "explain": "Database and binary files are non-human-readable: a person needs software to interpret them, but they hold the same sensitive data. Looking like noise in a text editor is not encryption.",
     "source": {
       "card": "definition",
-      "chapter": "Human-readable vs non-human-readable data"
-    }
-  },
-  {
-    "id": "i3-3-2670b1ac.5",
-    "item": "i3-3-2670b1ac",
-    "obj": "3.3",
-    "slot": 5,
-    "rev": 1,
-    "cardSig": "1b4hpxc",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "A compliance analyst at a phone retailer tests an outbound rule that looks for card numbers written as plain text in files.",
-    "bullets": [],
-    "ask": "Which TWO files would pass the rule unnoticed unless they are decoded first? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "A text file that lists card numbers",
-        "ok": false,
-        "item": "i3-3-2670b1ac",
-        "why": "Plain text is human-readable, the form the rule matches directly."
-      },
-      {
-        "t": "A screenshot of an order screen with a card number",
-        "ok": true,
-        "item": "i3-3-2670b1ac",
-        "why": "An image is non-human-readable to a text rule; the number must be read out of the picture first."
-      },
-      {
-        "t": "An email body that lists card numbers",
-        "ok": false,
-        "item": "i3-3-2670b1ac",
-        "why": "An email body is plain text, which the rule reads directly."
-      },
-      {
-        "t": "A barcode image that holds a card number",
-        "ok": true,
-        "item": "i3-3-2670b1ac",
-        "why": "A barcode must be decoded before a text rule can see the number inside it."
-      },
-      {
-        "t": "A typed memo that quotes a card number",
-        "ok": false,
-        "item": "i3-3-2670b1ac",
-        "why": "A typed memo is human-readable text, which the rule matches as it is."
-      }
-    ],
-    "detail": "card numbers written as plain text",
-    "runner": null,
-    "edge": null,
-    "explain": "Rules that match patterns in text find human-readable data easily. Images and barcodes are non-human-readable: they must be decoded or read out first, or the same number passes unseen.",
-    "source": {
-      "card": "example",
       "chapter": "Human-readable vs non-human-readable data"
     }
   },
@@ -4856,7 +4799,7 @@
     "item": "i3-3-45097d84",
     "obj": "3.3",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "o7e4vg",
     "kind": "scenario",
     "level": 1,
@@ -4887,7 +4830,7 @@
         "why": "An auditor checks that labels and controls follow the policy; the auditor does not set them."
       },
       {
-        "t": "The data owner accountable for it",
+        "t": "The data owner who answers for it",
         "ok": true,
         "item": "i3-3-45097d84",
         "why": "The data owner, here the director accountable for the dataset, assigns the label when the data is created."
@@ -4958,7 +4901,7 @@
     "item": "i3-3-45097d84",
     "obj": "3.3",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "o7e4vg",
     "kind": "scenario",
     "level": 1,
@@ -4989,10 +4932,10 @@
         "why": "Classification drives controls: the label sets access, encryption and retention."
       },
       {
-        "t": "How often staff open files in the folder",
+        "t": "How many staff can open the folder today",
         "ok": false,
         "item": null,
-        "why": "Use counts say how busy a folder is, not how sensitive its data is."
+        "why": "Current access is what the controls will change; who should have access comes from the label."
       }
     ],
     "detail": "which shared folders get encryption, tighter access groups and longer retention",
@@ -5056,68 +4999,11 @@
     }
   },
   {
-    "id": "i3-3-45097d84.5",
-    "item": "i3-3-45097d84",
-    "obj": "3.3",
-    "slot": 5,
-    "rev": 1,
-    "cardSig": "o7e4vg",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "An information manager at a hotel group sets up a new document system with two tag lists: one for data types and one for classification labels.",
-    "bullets": [],
-    "ask": "Which TWO tags belong on the classification list? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Regulated",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Regulated is a data type: it names the laws or rules that apply to the data."
-      },
-      {
-        "t": "Public",
-        "ok": true,
-        "item": "i3-3-d363f9b9",
-        "why": "Public is a classification label: data meant for anyone, whose disclosure causes no harm."
-      },
-      {
-        "t": "Intellectual property",
-        "ok": false,
-        "item": "i3-3-d6b47324",
-        "why": "Intellectual property is a data type: it says what the data is."
-      },
-      {
-        "t": "Sensitive",
-        "ok": true,
-        "item": "i3-3-f1bfd4b1",
-        "why": "Sensitive is a classification label: data that would cause harm if disclosed."
-      },
-      {
-        "t": "Financial information",
-        "ok": false,
-        "item": "i3-3-c159a912",
-        "why": "Financial information is a data type: it says what the data is about."
-      }
-    ],
-    "detail": "two tag lists",
-    "runner": null,
-    "edge": null,
-    "explain": "Classification labels say how sensitive data is: sensitive, confidential, public, restricted, private and critical. Regulated data, intellectual property and financial information are data types: what the data is and which rules apply.",
-    "source": {
-      "card": "definition",
-      "chapter": "Data types vs data classifications (comparison)"
-    }
-  },
-  {
     "id": "i3-3-45097d84.6",
     "item": "i3-3-45097d84",
     "obj": "3.3",
     "slot": 6,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "o7e4vg",
     "kind": "scenario",
     "level": 2,
@@ -5145,7 +5031,7 @@
         "t": "Keep it, since only the security team may change it",
         "ok": false,
         "item": "i3-3-45097d84",
-        "why": "The data owner assigns and reviews the label, and she owns the sheet."
+        "why": "The data owner assigns and reviews the label, and the product manager owns the sheet."
       },
       {
         "t": "Raise it to restricted, since the specs are now out",
@@ -5270,7 +5156,7 @@
     "item": "i3-3-f1bfd4b1",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1bj2xec",
     "kind": "scenario",
     "level": 1,
@@ -5283,28 +5169,28 @@
     "artifact": null,
     "options": [
       {
-        "t": "Sensitive also covers intellectual property like these",
+        "t": "The label fits any data harmful to disclose, designs too",
         "ok": true,
         "item": "i3-3-f1bfd4b1",
-        "why": "Sensitive is a broad label: PII, PHI and intellectual property all fit it."
+        "why": "Sensitive is a broad label: PII, PHI and intellectual property such as unreleased designs all fit it."
       },
       {
-        "t": "Sensitive covers personal data only, so relabel them public",
+        "t": "The label fits personal data, so relabel the designs public",
         "ok": false,
         "item": "i3-3-d363f9b9",
         "why": "Unreleased designs would cause harm if disclosed, so public does not fit them."
       },
       {
-        "t": "Sensitive covers only data that laws regulate",
+        "t": "The label fits data that laws regulate, so legal sets it",
         "ok": false,
         "item": "i3-3-6e60aacd",
         "why": "Sensitive is the organization's own rating of harm; regulated is a data type set by laws and rules."
       },
       {
-        "t": "Sensitive covers personal data only, so they need no label",
+        "t": "The label fits trade secrets, so the designs need their own",
         "ok": false,
-        "item": "i3-3-f1bfd4b1",
-        "why": "Every set of data gets a label, and harmful-if-disclosed designs fit sensitive."
+        "item": "i3-3-3c9301a3",
+        "why": "A trade secret is a data type, not the scope of a label; sensitive covers any data harmful to disclose, designs included."
       }
     ],
     "detail": "meant only for personal data",
@@ -5437,14 +5323,14 @@
     "item": "i3-3-f1bfd4b1",
     "obj": "3.3",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1bj2xec",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A policy writer at a city library drafts a label for data whose leak would harm people, such as members' home addresses. Any staff member whose job needs the data may open it at once.",
+    "stem": "A policy writer at a city library drafts a label for data whose leak would harm people, such as members' home addresses. Staff gain access through their job role, with no separate sign-off for each request.",
     "bullets": [],
     "ask": "Which label fits this description?",
     "artifact": null,
@@ -5453,7 +5339,7 @@
         "t": "Confidential",
         "ok": false,
         "item": "i3-3-0f30e211",
-        "why": "Confidential data would seriously harm if disclosed, and access needs specific approval, while this draft lets staff open it at once."
+        "why": "Confidential data would seriously harm if disclosed, and access needs specific approval, while this draft grants access with the job role."
       },
       {
         "t": "Sensitive",
@@ -5474,7 +5360,7 @@
         "why": "Public data causes no harm if disclosed, but this data would harm people."
       }
     ],
-    "detail": "may open it at once",
+    "detail": "Staff gain access through their job role",
     "runner": null,
     "edge": null,
     "explain": "Sensitive data would cause harm if disclosed, and access is limited to those who need it. Confidential adds specific approval, and restricted limits access to named people.",
@@ -5539,7 +5425,7 @@
     "item": "i3-3-0f30e211",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "12mjc4k",
     "kind": "definition",
     "level": 1,
@@ -5564,10 +5450,10 @@
         "why": "A published report is meant for anyone, so it is public."
       },
       {
-        "t": "The design files for a product not yet released",
+        "t": "The source code for a product not yet released",
         "ok": true,
         "item": "i3-3-0f30e211",
-        "why": "Disclosure of unreleased product work could seriously harm the company, so it is shared only with approved staff."
+        "why": "Disclosure of unreleased product code could seriously harm the company, so it is shared only with approved staff."
       },
       {
         "t": "The opening hours shown on the company website",
@@ -5579,60 +5465,9 @@
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "Confidential data, such as work on an unreleased product, would seriously harm the organization if disclosed, so access needs specific approval. Brochures, published reports and opening hours are public.",
+    "explain": "Confidential data, such as source code for an unreleased product, would seriously harm the organization if disclosed, so access needs specific approval. Brochures, published reports and opening hours are public.",
     "source": {
       "card": "example",
-      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
-    }
-  },
-  {
-    "id": "i3-3-0f30e211.3",
-    "item": "i3-3-0f30e211",
-    "obj": "3.3",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "12mjc4k",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "An IT lead at a law office keeps files labelled confidential on a share that records no reads. A partner now asks who opened one client's file last week.",
-    "bullets": [],
-    "ask": "Which control the label usually calls for would answer the partner?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Encryption of the share at rest",
-        "ok": false,
-        "item": "i3-3-0f30e211",
-        "why": "Encryption keeps a stolen copy unreadable, but it records nothing about who opened a file."
-      },
-      {
-        "t": "Logging of every access to the share",
-        "ok": true,
-        "item": "i3-3-0f30e211",
-        "why": "Confidential data is usually access-logged, and the log shows who opened each file and when."
-      },
-      {
-        "t": "Nightly backups of the share",
-        "ok": false,
-        "item": null,
-        "why": "Backups keep copies for recovery; they do not record who read a file."
-      },
-      {
-        "t": "A second copy of the share at another site",
-        "ok": false,
-        "item": null,
-        "why": "A second copy keeps the files available; it does not record who read a file."
-      }
-    ],
-    "detail": "who opened one client's file last week",
-    "runner": null,
-    "edge": null,
-    "explain": "Confidential data is usually encrypted and access-logged. Encryption protects a copy that leaves; the access log is what shows who opened which file.",
-    "source": {
-      "card": "keyPoints",
       "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
     }
   },
@@ -5641,14 +5476,14 @@
     "item": "i3-3-0f30e211",
     "obj": "3.3",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "12mjc4k",
     "kind": "scenario",
-    "level": 2,
+    "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A new HR officer at a shipbuilder, who once worked for a US defense agency, sees personnel files labelled Confidential. She says only staff with a government Confidential clearance may read them.",
+    "stem": "A new HR officer at a shipbuilder, who once worked for a US defense agency, sees personnel files labelled Confidential. She tells the HR manager that only staff with a government Confidential clearance may read them.",
     "bullets": [],
     "ask": "Which reply should the HR manager give her?",
     "artifact": null,
@@ -5672,10 +5507,10 @@
         "why": "Secret is a separate US government level; the company label maps onto no government level."
       },
       {
-        "t": "It should become unclassified, the company's term",
+        "t": "It is a data type, so the law sets who reads it",
         "ok": false,
-        "item": "i3-3-d363f9b9",
-        "why": "Unclassified is another name for public data; personnel files would harm people if disclosed."
+        "item": "i3-3-82b44cee",
+        "why": "Confidential here is a classification label set by company policy; a data type says what the data is, and no law sets who reads these files."
       }
     ],
     "detail": "only staff with a government Confidential clearance may read them",
@@ -5856,57 +5691,6 @@
     }
   },
   {
-    "id": "i3-3-d363f9b9.2",
-    "item": "i3-3-d363f9b9",
-    "obj": "3.3",
-    "slot": 2,
-    "rev": 1,
-    "cardSig": "x38s8b",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A web manager at a ferry company finds that someone changed the fares in the timetable on its website overnight. The timetable is labelled public.",
-    "bullets": [],
-    "ask": "Which security goal did the change harm?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Confidentiality",
-        "ok": false,
-        "item": null,
-        "why": "The timetable is meant for anyone, so nothing secret was disclosed."
-      },
-      {
-        "t": "Integrity",
-        "ok": true,
-        "item": "i3-3-d363f9b9",
-        "why": "The fares were altered: public data needs no secrecy, but its integrity still matters."
-      },
-      {
-        "t": "Availability",
-        "ok": false,
-        "item": null,
-        "why": "The timetable stayed online; it was changed, not taken down."
-      },
-      {
-        "t": "Non-repudiation",
-        "ok": false,
-        "item": "i1-2-b6050128",
-        "why": "Non-repudiation is about proving who did something, not about the harm done to the timetable."
-      }
-    ],
-    "detail": "someone changed the fares",
-    "runner": null,
-    "edge": null,
-    "explain": "Public data needs no confidentiality controls, but integrity still matters: a defaced or altered public page misleads everyone who reads it.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
-    }
-  },
-  {
     "id": "i3-3-d363f9b9.3",
     "item": "i3-3-d363f9b9",
     "obj": "3.3",
@@ -5962,47 +5746,47 @@
     "item": "i3-3-d363f9b9",
     "obj": "3.3",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "x38s8b",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A marketing lead at a solar panel maker finds that a rival copied the text of its published brochure word for word. A colleague says the text is labelled public, so the firm has no claim to it.",
+    "stem": "A product team at a solar panel maker publishes its installer manuals on an open web page, labelled public. A reseller re-posts them under its own brand, and the team lead asks whether the maker keeps any claim to them.",
     "bullets": [],
-    "ask": "Which reply should the marketing lead give?",
+    "ask": "What should the team lead be told about the maker's claim to the manuals?",
     "artifact": null,
     "options": [
       {
-        "t": "Publishing gave up ownership along with secrecy",
+        "t": "Publishing the manuals gave up ownership with secrecy",
         "ok": false,
         "item": "i3-3-3c9301a3",
-        "why": "Losing secrecy ends a trade secret's protection, but the brochure text is still the firm's intellectual property."
+        "why": "Losing secrecy ends a trade secret's protection, but the manuals are still the maker's intellectual property."
       },
       {
-        "t": "That label leaves the firm's ownership in place",
+        "t": "The label leaves ownership of the manuals in place",
         "ok": true,
         "item": "i3-3-d363f9b9",
-        "why": "Public is a classification about disclosure; the brochure text is still intellectual property, a data type protected by law."
+        "why": "Public is a classification about disclosure; the manuals are still intellectual property, a data type protected by law."
       },
       {
-        "t": "Ownership needed a confidential label on the text",
+        "t": "A claim needed a confidential label on the manuals",
         "ok": false,
         "item": "i3-3-0f30e211",
-        "why": "A confidential label limits who may read it; it is not what gives the firm a claim to its text."
+        "why": "A confidential label limits who may read data; it is not what gives the maker a claim to its manuals."
       },
       {
-        "t": "Ownership needs the text registered as a patent",
+        "t": "A claim needs the manuals registered as a patent",
         "ok": false,
         "item": "i3-3-d6b47324",
         "why": "Written works are covered by copyright; patents cover inventions."
       }
     ],
-    "detail": "the text is labelled public, so the firm has no claim to it",
+    "detail": "re-posts them under its own brand",
     "runner": null,
     "edge": null,
-    "explain": "A classification says how sensitive data is; a data type says what it is. A brochure is public (classification) but still intellectual property (type), protected by copyright.",
+    "explain": "A classification says how sensitive data is; a data type says what it is. Published manuals are public (classification) but still intellectual property (type), protected by copyright.",
     "source": {
       "card": "definition",
       "chapter": "Data types vs data classifications (comparison)"
@@ -6258,129 +6042,6 @@
     "runner": null,
     "edge": null,
     "explain": "Restricted and confidential overlap, and every organization defines its own labels and the controls for each. The policy of the organization holding the data decides what a label means there.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
-    }
-  },
-  {
-    "id": "i3-3-2d14d5c2.4",
-    "item": "i3-3-2d14d5c2",
-    "obj": "3.3",
-    "slot": 4,
-    "rev": 1,
-    "cardSig": "110ozo9",
-    "kind": "artifact",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "An IT auditor at a mining company reviews the access list of a folder that holds papers for a patent dispute.",
-    "bullets": [],
-    "ask": "Which entry conflicts with the folder's label?",
-    "artifact": {
-      "type": "output",
-      "lines": [
-        "folder: /legal/patent-dispute    label: Restricted",
-        "r.okafor      read         approved 2026-11-02",
-        "j.lindqvist   read, write  approved 2026-11-02",
-        "Finance-All   read         approved 2026-10-14   (group, 64 members)",
-        "m.haddad      read         approved 2026-11-09"
-      ],
-      "mark": [
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    "options": [
-      {
-        "t": "Line 2",
-        "ok": false,
-        "item": null,
-        "why": "A single named reader with approval fits the restricted label."
-      },
-      {
-        "t": "Line 3",
-        "ok": false,
-        "item": null,
-        "why": "A named, approved person may also edit; the label limits who has access, not what a named person may do."
-      },
-      {
-        "t": "Line 4",
-        "ok": true,
-        "item": "i3-3-2d14d5c2",
-        "why": "Restricted data is for specific, named people; a group of 64 lets in everyone who joins it."
-      },
-      {
-        "t": "Line 5",
-        "ok": false,
-        "item": null,
-        "why": "A single named reader with approval fits the restricted label."
-      }
-    ],
-    "detail": "holds papers for a patent dispute",
-    "runner": null,
-    "edge": null,
-    "explain": "Restricted data is limited to specific, named people with individual approval. A whole group entry opens the folder to every member, present and future, which the label does not allow.",
-    "source": {
-      "card": "definition",
-      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
-    }
-  },
-  {
-    "id": "i3-3-2d14d5c2.5",
-    "item": "i3-3-2d14d5c2",
-    "obj": "3.3",
-    "slot": 5,
-    "rev": 1,
-    "cardSig": "110ozo9",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "A general counsel at a satellite operator sets up a file of settlement talks labelled restricted. An outside lawyer will join the talks next week.",
-    "bullets": [],
-    "ask": "Which TWO steps does the label often call for before the lawyer reads the file? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Approval of the new reader by name",
-        "ok": true,
-        "item": "i3-3-2d14d5c2",
-        "why": "Restricted access is limited to specific, named people, often after individual approval."
-      },
-      {
-        "t": "A signed NDA from the new reader",
-        "ok": true,
-        "item": "i3-3-2d14d5c2",
-        "why": "Restricted data is often shared only after the reader signs an NDA."
-      },
-      {
-        "t": "Membership in the legal team's group",
-        "ok": false,
-        "item": null,
-        "why": "A group grants access to everyone in it, not to specific named people."
-      },
-      {
-        "t": "A copy of the file at a second site",
-        "ok": false,
-        "item": null,
-        "why": "A second copy keeps the file available; it does nothing to limit who reads it."
-      },
-      {
-        "t": "A check that the file was not altered",
-        "ok": false,
-        "item": null,
-        "why": "An integrity check shows whether the file changed; it does not decide who may read it."
-      }
-    ],
-    "detail": "An outside lawyer will join the talks next week",
-    "runner": null,
-    "edge": null,
-    "explain": "Restricted data has the tightest access: specific, named people, often with individual approval or a signed NDA. Group access, copies and integrity checks do not limit who reads it.",
     "source": {
       "card": "keyPoints",
       "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
@@ -6916,47 +6577,47 @@
     "item": "i3-3-261a4576",
     "obj": "3.3",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "pun6zf",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A cloud architect at a home insurance broker encrypts the claim files kept in the provider's storage and reports them as fully protected. Clients upload the claim files from their browsers, and the provider's servers process them.",
+    "stem": "A cloud architect at a home insurance broker sets up TLS for every claim upload and reports the claims fully protected. The provider's servers store the files and later process them.",
     "bullets": [],
-    "ask": "Which data states does the storage encryption leave unprotected?",
+    "ask": "Which data states does TLS leave unprotected?",
     "artifact": null,
     "options": [
       {
         "t": "In use only",
         "ok": false,
         "item": "i3-3-08b20131",
-        "why": "The claim files are also uploaded over the internet, so data in transit is left out too."
+        "why": "The provider's servers also store the files, so data at rest is left out too."
+      },
+      {
+        "t": "At rest and in use",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "TLS protects data in transit only; the stored files are data at rest and the processing is data in use, and each needs its own protection."
+      },
+      {
+        "t": "At rest only",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "The servers also process the files in memory, so data in use is left out too."
       },
       {
         "t": "In transit and in use",
-        "ok": true,
-        "item": "i3-3-261a4576",
-        "why": "Encryption of stored data covers data at rest only; the upload is data in transit and the processing is data in use, and each needs its own protection."
-      },
-      {
-        "t": "In transit only",
         "ok": false,
         "item": "i3-3-c9e2e81c",
-        "why": "The provider's servers also process the claim files in memory, so data in use is left out too."
-      },
-      {
-        "t": "At rest and in transit",
-        "ok": false,
-        "item": "i3-3-009bbb13",
-        "why": "The stored claim files are the part the encryption does cover; in use is the other gap."
+        "why": "The uploads are data in transit, the part TLS does cover; at rest is the other gap."
       }
     ],
-    "detail": "Clients upload the claim files from their browsers, and the provider's servers process them",
+    "detail": "The provider's servers store the files and later process them",
     "runner": null,
     "edge": null,
-    "explain": "Different data states need different protections. Encryption of stored data protects data at rest; data in transit needs transport encryption and data in use needs protections such as secure enclaves.",
+    "explain": "Different data states need different protections. TLS protects data in transit; data at rest needs storage encryption and data in use needs protections such as secure enclaves.",
     "source": {
       "card": "keyPoints",
       "chapter": "Data states: at rest, in transit and in use"
@@ -6967,7 +6628,7 @@
     "item": "i3-3-261a4576",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "pun6zf",
     "kind": "scenario",
     "level": 2,
@@ -6980,7 +6641,7 @@
     "artifact": null,
     "options": [
       {
-        "t": "Which country's laws govern the data",
+        "t": "Whose laws govern the data",
         "ok": true,
         "item": "i3-3-261a4576",
         "why": "Data sovereignty: data is subject to the laws of the country where it is stored, so a move abroad changes which laws apply."
@@ -7381,44 +7042,44 @@
     "item": "i3-3-20391df6",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "iir6aa",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security lead at a garden tool maker adds a lookup that records the country of every sign-in to its order portal. A month later, a review shows hundreds of sign-ins from countries where the maker has no staff or customers, and every one was let in.",
+    "stem": "A security lead at a garden tool maker adds a lookup that places every sign-in to its order portal by its IP address. A month later, a review lists hundreds of sign-ins from countries where the maker has no staff or customers, and all of them reached the portal.",
     "bullets": [],
-    "ask": "Which reason explains why the lookup let those sign-ins through?",
+    "ask": "Which reason explains why those sign-ins reached the portal?",
     "artifact": null,
     "options": [
       {
-        "t": "It reads only GPS, which web sign-ins do not send",
+        "t": "It places IP addresses, and a VPN can fake those places",
         "ok": false,
-        "item": null,
-        "why": "Geolocation also works from IP addresses, which every web sign-in has; the lookup did record each country."
+        "item": "i3-3-20391df6",
+        "why": "A VPN would make sign-ins look local; these were placed abroad, so the placement worked."
       },
       {
-        "t": "It only works by comparing two sign-ins over time",
+        "t": "It flags sign-ins only when two are too far apart in time",
         "ok": false,
         "item": "i2-4-fb7f69a2",
-        "why": "Comparing two sign-ins over time is impossible travel; the lookup placed each sign-in on its own."
+        "why": "That is impossible travel; the lookup only places each sign-in."
       },
       {
-        "t": "It places users, but not the devices they sign in from",
+        "t": "It names a country, while a block needs exact GPS positions",
         "ok": false,
         "item": null,
-        "why": "Geolocation can place a device, a user or data; placing the device was not the gap."
+        "why": "A country is enough for a country rule; the gap is that no rule uses it."
       },
       {
-        "t": "It finds the location, and nothing acts on it",
+        "t": "It supplies a location, and no policy acts on it",
         "ok": true,
         "item": "i3-3-20391df6",
         "why": "Geolocation supplies a location; it protects nothing until a policy, such as a geographic restriction, acts on it."
       }
     ],
-    "detail": "records the country of every sign-in",
+    "detail": "all of them reached the portal",
     "runner": null,
     "edge": null,
     "explain": "Geolocation finds where a device, user or data is. It protects nothing by itself: a geographic restriction or another policy must act on the location it supplies.",
@@ -7585,7 +7246,7 @@
     "item": "i3-3-f3a5ad5d",
     "obj": "3.3",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "kh2d8x",
     "kind": "scenario",
     "level": 1,
@@ -7610,10 +7271,10 @@
         "why": "Data in use is usually decrypted in memory, so encryption at rest does not cover it."
       },
       {
-        "t": "No: each method covers one goal well, so designs mix them",
+        "t": "No: data moving or shown on screens calls for other methods",
         "ok": true,
         "item": "i3-3-f3a5ad5d",
-        "why": "Each method covers one goal well and others poorly, so real designs combine methods such as permissions, encryption at rest, TLS and masking."
+        "why": "Each method covers one goal well and others poorly: encryption at rest covers stored data, while data moving needs TLS and data shown to viewers needs masking or permissions, so designs combine them."
       },
       {
         "t": "Yes: encrypted data no longer carries location duties",
@@ -7693,7 +7354,7 @@
     "item": "i3-3-a3ea2955",
     "obj": "3.3",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1iqq9sh",
     "kind": "scenario",
     "level": 2,
@@ -7712,10 +7373,10 @@
         "why": "Separate keys stop a key stolen elsewhere from opening the segment; the clerk's own access decrypts the records for her."
       },
       {
-        "t": "Adding tighter permissions and monitoring inside it",
+        "t": "Adding tighter permissions and monitoring in the segment",
         "ok": true,
         "item": "i3-3-a3ea2955",
-        "why": "Segmentation does not protect data from someone with legitimate access to the segment, so permissions and monitoring still apply inside it."
+        "why": "Segmentation does not stop someone with valid access to the segment: permissions limit her to the records her job needs, and monitoring flags a bulk copy."
       },
       {
         "t": "Adding encryption at rest to the segment's disks",
