@@ -234,14 +234,21 @@ and every 6 hours, only when `dataMode()` is `online`, never within 3 s of a fol
 ### Task 4: Phase 1 QA and release record
 **Files:** change `package.json` (patch bump), `docs/CHANGELOG.md`; review note `docs/reviews/2026-12-16-device-registry.md`.
 **Uses / provides:** uses Tasks 1 to 3. Provides the registry and lock every later phase depends on.
-- [ ] 1. Run `npx vitest run`: all pass. Run `npx vite build`: exits 0. Run `npm run smoke`: every screen PASS.
-- [ ] 2. Run two agent servers against one temp data folder (`EBIKI_DATA_DIR` and `EBIKI_LOCAL_DIR` set, ports 3001
-  and 3002): expect exactly one `devices/*.json`, and the 3002 log line naming port 3001 as writer.
-- [ ] 3. Run `npx vitest run src/server/deviceIdentity.test.js` with a stubbed hostname over a copied local dir:
-  expect a new id with `copiedFrom`.
-- [ ] 4. Independent review (one reviewer, given the diff): writes on a failed read, writes while offline, paths
-  outside `dataPath()`. Findings fixed and re-run.
-- [ ] 5. Patch bump, CHANGELOG line. Reversal: delete `devices/` and `store-device.json`; nothing else reads them.
+- [x] 1. Run `npx vitest run`: all pass. Run `npx vite build`: exits 0. Run `npm run smoke`: every screen PASS.
+  (2026-12-16, on card-store-p2: 5395 passed, build ok, SMOKE PASS.)
+- [x] 2. Run two agent servers against one temp data folder (`EBIKI_DATA_DIR` and `EBIKI_LOCAL_DIR` set, ports 3001
+  and 3002): expect exactly one `devices/*.json`, and the 3002 log line naming port 3001 as writer. (Done by
+  `dev/data-fixtures/device-registry-check.mjs` on ports 3021 and 3022, since 3001 is the agent dev port: 22 PASS,
+  incl. one file, the second server refused naming 3021, takeover, copied folder, share gone and back, read-only.)
+- [x] 3. Run `npx vitest run src/server/deviceIdentity.test.js` with a stubbed hostname over a copied local dir:
+  expect a new id with `copiedFrom`. (16 pass.)
+- [x] 4. Independent review (one reviewer, given the diff): writes on a failed read, writes while offline, paths
+  outside `dataPath()`. Findings fixed and re-run. (`docs/reviews/2026-12-16-device-registry.md`: no high finding.
+  M1, a copy whose original's drive is unplugged read as a move, FIXED with a failing test first. OPEN, due before
+  Phase 3 when the device id starts naming outbox files: M2, a cloned machine with the same host name and path keeps
+  one id (no machine id in the fingerprint), and L1 to L5.)
+- [x] 5. Patch bump, CHANGELOG line. Reversal: delete `devices/` and `store-device.json`; nothing else reads them.
+  (Shipped in 1.103.0; the M1 fix is its own patch bump.)
 
 ### Task 5: Phase 2: the Anki mirror, read only, in shadow
 **Files:** create `src/cards/core/{model,query,stats,mirrorPlan}.js` + tests, `src/cards/core/adapters/fsNode.js`,

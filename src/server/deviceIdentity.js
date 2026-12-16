@@ -106,7 +106,12 @@ export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerp
       try {
         const old = hostMap(JSON.parse(readUtf8(path.join(entry.dir, path.basename(file)))))
         oldStill = old?.[host]?.deviceId === entry.deviceId
-      } catch (err) { oldStill = err?.code !== 'ENOENT' } // unreadable (not missing) old copy: assume it is still in use
+      } catch (err) {
+        // Unreadable (not missing): assume it is still in use. Missing counts as a MOVE only while the folder that held
+        // it is still there: a whole unplugged drive or unmounted share may come back with the original on it.
+        if (err?.code !== 'ENOENT') oldStill = true
+        else { try { fs.statSync(path.dirname(entry.dir)) } catch { oldStill = true } }
+      }
     } else oldStill = true
     if (oldStill) {
       const e = fresh(entry.deviceId)

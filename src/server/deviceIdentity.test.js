@@ -93,6 +93,16 @@ describe('device identity', () => {
     expect(loadIdentity(at(dirA, 'desk-one'))).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
   })
 
+  it('a copy whose original sits on a drive that is not there now (its parent folder gone too) mints a new id', () => {
+    const drive = fs.mkdtempSync(path.join(os.tmpdir(), 'dev-id-drive-'))
+    const onDrive = path.join(drive, 'Ebiki')
+    fs.mkdirSync(onDrive)
+    loadIdentity(at(onDrive, 'desk-one'))
+    fs.copyFileSync(path.join(onDrive, IDENTITY_FILE), path.join(dirB, IDENTITY_FILE))
+    fs.rmSync(drive, { recursive: true, force: true }) // the whole drive unplugged: the original folder may come back
+    expect(loadIdentity(at(dirB, 'desk-one'))).toMatchObject({ deviceId: 'bbbbbbbbbb', minted: true, copiedFrom: 'aaaaaaaaaa' })
+  })
+
   it('a folder MOVED on the same computer (the old path is gone) keeps its id', () => {
     loadIdentity(at(dirA, 'desk-one'))
     fs.copyFileSync(path.join(dirA, IDENTITY_FILE), path.join(dirB, IDENTITY_FILE))
