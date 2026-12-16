@@ -14,8 +14,15 @@
 //     folder still holds it) gets a new one. A restored old folder then also holds the moved id (plan, Watch for 2).
 // The first write CREATES the file exclusively: two servers starting together both minted an id and the last write
 // won, so they ran under two ids. The loser now re-reads and takes the winner's id.
+// A caller that knows the computer's machine id (readMachineId) passes machineHash(raw) as `machineHash`: new entries
+// save it, and this host's entry with the same fingerprint is kept only when the option is '' or the saved entry
+// carries the same hash. A copied app folder (same host name, same path) on another computer then mints a new id
+// with `copiedFrom` = the old one instead of reusing it. The raw machine id never leaves the computer: only its
+// hash is saved, logged or put in an error.
 // A file that cannot be READ (not missing) throws and is left alone (never write back what failed to read); a file
-// that is not JSON is copied aside as `.corrupt-<stamp>` first. Later writes are atomic: a failed one leaves the old
+// that is not JSON, or is JSON that is not an object, is copied aside as `.corrupt-<stamp>` first. A JSON object this
+// build cannot read (an unknown shape, host entries it does not recognise) is KEPT: saving merges into the parsed
+// file, so unknown top-level keys and invalid entries survive. Later writes are atomic: a failed one leaves the old
 // file. The single-record shape written by the first draft of this phase is read as that host's entry.
 import crypto from 'crypto'
 import path from 'path'
@@ -44,31 +51,73 @@ export function machineFingerprint({ hostname, selfDir, fs }) {
   return crypto.createHash('sha256').update(String(hostname || '') + '\n' + p).digest('hex').slice(0, 16)
 }
 
+// The machine id hashed: '' for an empty raw id, else sha256('ebiki-machine\n' + raw), first 16 hex characters.
+// Only the hash is ever saved or logged; the raw id stays on this computer.
+export function machineHash(raw) {
+  if (!raw) return ''
+  return crypto.createHash('sha256').update('ebiki-machine\n' + String(raw)).digest('hex').slice(0, 16)
+}
+
+// This computer's machine id: linux /etc/machine-id (then /var/lib/dbus/machine-id), Windows the MachineGuid
+// registry value, macOS the IOPlatformUUID. Never throws; '' on any failure or an unknown platform.
+export function readMachineId({ platform, readFile, exec } = {}) {
+  const out = (r) => (typeof r === 'string' ? r : String(r?.stdout ?? ''))
+  try {
+    if (platform === 'linux') {
+      for (const p of ['/etc/machine-id', '/var/lib/dbus/machine-id']) {
+        try { const t = String(readFile(p) ?? '').trim(); if (t) return t } catch { /* try the next file */ }
+      }
+      return ''
+    }
+    if (platform === 'win32') {
+      const m = /MachineGuid\s+REG_SZ\s+(\S+)/.exec(out(exec('reg', ['query', 'HKLM\\SOFTWARE\\Microsoft\\Cryptography', '/v', 'MachineGuid'])))
+      return m ? m[1] : ''
+    }
+    if (platform === 'darwin') {
+      const m = /"IOPlatformUUID"\s*=\s*"([^"]+)"/.exec(out(exec('ioreg', ['-rd1', '-c', 'IOPlatformExpertDevice'])))
+      return m ? m[1] : ''
+    }
+    return ''
+  } catch { return '' }
+}
+
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-')
 const validEntry = (e) => e && typeof e === 'object' && ID_RE.test(e.deviceId || '')
 
-// The per-host map from a parsed file, or null when the shape is unusable.
+// The per-host map from a parsed file, or null when the file is not a JSON object (not JSON, an array, a number,
+// null) and is set aside. A JSON object with no byHost that is not a single record gives {} : it is kept, and our
+// own byHost is added to it on save.
 function hostMap(v) {
-  if (!v || typeof v !== 'object') return null
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null
   if (v.byHost && typeof v.byHost === 'object') {
     const out = {}
     for (const [h, e] of Object.entries(v.byHost)) if (validEntry(e)) out[h] = e
     return out
   }
   if (validEntry(v)) return { [String(v.hostname || '')]: v } // first-draft single record
-  return null
+  return {} // a JSON object this build cannot read: keep it
 }
 
-// Returns { deviceId, fingerprint, minted, copiedFrom? }.
-export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerprint, fs, readUtf8, writeFileAtomic, randomId = newDeviceId }) {
+// Whether a parsed top level is a JSON object worth merging our map into on save: any JSON object that is not the
+// first draft's single record (its invalid host entries and unknown top-level keys must survive).
+const keepBase = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && !(validEntry(v) && !(v.byHost && typeof v.byHost === 'object'))
+
+// Returns { deviceId, fingerprint, minted, copiedFrom? }. `machineHash` (machineHash(readMachineId(...)), '' when
+// unknown) is saved with every new entry; a saved entry with another hash is another computer's, not ours.
+export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerprint, fs, readUtf8, writeFileAtomic, randomId = newDeviceId, machineHash = '' }) {
   const host = String(hostname || '')
   const here = { fingerprint, hostname: host, dir: realDir(dir, fs) }
   const fresh = (copiedFrom) => {
     let deviceId = randomId()
     if (!ID_RE.test(deviceId || '') || deviceId === copiedFrom) deviceId = newDeviceId()
-    return { deviceId, ...here, createdAt: new Date().toISOString(), ...(copiedFrom ? { copiedFrom } : {}) }
+    return { deviceId, ...here, createdAt: new Date().toISOString(), ...(copiedFrom ? { copiedFrom } : {}), ...(machineHash ? { machineHash } : {}) }
   }
-  const text = (map) => JSON.stringify({ byHost: map }, null, 2) + '\n'
+  // What the file is written as: `base` is the parsed file when this build must keep what it cannot read, so the
+  // merged byHost keeps the entries hostMap dropped and every unknown top-level key.
+  let base = null
+  const text = (map) => JSON.stringify(
+    base ? { ...base, byHost: { ...(base.byHost && typeof base.byHost === 'object' && !Array.isArray(base.byHost) ? base.byHost : {}), ...map } } : { byHost: map },
+    null, 2) + '\n'
   const answer = (e, minted) => ({ deviceId: e.deviceId, fingerprint, minted, ...(e.copiedFrom ? { copiedFrom: e.copiedFrom } : {}) })
   const read = () => { try { return readUtf8(file) } catch (e) { if (e?.code === 'ENOENT') return null; throw e } }
   // Writes `map` and checks this host's entry really landed (another computer sharing the folder may have written
@@ -80,12 +129,17 @@ export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerp
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const raw = read()
+    base = null
     if (raw === null) {
       const e = fresh()
       try { createExclusive(fs, file, text({ [host]: e })); return answer(e, true) } catch (err) { if (err?.code === 'EEXIST') continue; throw err }
     }
     let map = null
-    try { map = hostMap(JSON.parse(raw)) } catch { /* not JSON */ }
+    try {
+      const v = JSON.parse(raw)
+      map = hostMap(v)
+      if (map !== null && keepBase(v)) base = v
+    } catch { /* not JSON */ }
     if (!map) {
       fs.copyFileSync(file, `${file}.corrupt-${stamp()}`)
       const e = fresh()
@@ -99,10 +153,21 @@ export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerp
       if (save({ ...map, [host]: e }, e)) return answer(e, true)
       continue
     }
-    if (entry.fingerprint === fingerprint) return answer(entry, false)
+    if (entry.fingerprint === fingerprint) {
+      // Same host name and folder path. With a machine hash known, a saved entry saved by another machine (a copied
+      // app folder on a second computer) is not ours: a new id, `copiedFrom` the old one, saved like the other new-id
+      // paths (false = read again and decide again). Without one, the saved entry stays and the file is not rewritten.
+      if (machineHash && entry.machineHash !== machineHash) {
+        const e = fresh(entry.deviceId)
+        if (save({ ...map, [host]: e }, e)) return answer(e, true)
+        continue
+      }
+      return answer(entry, false)
+    }
     // This computer, another folder: a copy when the old folder still holds this id, else a move.
-    let oldStill = false
-    if (entry.dir) {
+    // An entry another machine saved is never ours to move (a copy whose old path does not exist on this machine).
+    let oldStill = !!(machineHash && entry.machineHash && entry.machineHash !== machineHash)
+    if (oldStill) { /* decided */ } else if (entry.dir) {
       try {
         const old = hostMap(JSON.parse(readUtf8(path.join(entry.dir, path.basename(file)))))
         oldStill = old?.[host]?.deviceId === entry.deviceId
@@ -118,7 +183,7 @@ export function loadIdentity({ file, dir = path.dirname(file), hostname, fingerp
       if (save({ ...map, [host]: e }, e)) return answer(e, true)
       continue
     }
-    const moved = { ...entry, ...here, movedFrom: entry.dir }
+    const moved = { ...entry, ...here, movedFrom: entry.dir, ...(machineHash ? { machineHash } : {}) }
     if (save({ ...map, [host]: moved }, moved)) return answer(moved, false)
   }
   throw new Error('store-device.json kept changing while it was read')

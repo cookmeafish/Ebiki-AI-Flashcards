@@ -5,7 +5,7 @@ import path from 'path'
 import http from 'http'
 import crypto from 'crypto'
 import os from 'os'
-import { spawn, execFile } from 'child_process'
+import { spawn, execFile, execFileSync } from 'child_process'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { mergeConfigPatch, lostConfigPatch } from './src/utils/configDiff.js'
 import { applyModePatch, isModePatch } from './src/utils/modePatch.js'
@@ -15,7 +15,7 @@ import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
-import { identityPath, machineFingerprint, loadIdentity } from './src/server/deviceIdentity.js'
+import { identityPath, machineFingerprint, loadIdentity, machineHash, readMachineId } from './src/server/deviceIdentity.js'
 import { acquireWriterLock, lockTick, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
 import { writeHeartbeat, listDevices, activeDevices, carriedEntries, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
@@ -2902,7 +2902,10 @@ function apiPlugin() {
         if (!process.env.VITEST) {
           try {
             const hostname = os.hostname()
-            identity = loadIdentity({ file: identityPath(SELF_DIR), dir: localDir, hostname, fingerprint: machineFingerprint({ hostname, selfDir: localDir, fs }), fs, readUtf8, writeFileAtomic })
+            // The machine id joins the identity only HASHED (two cloned computers with one host name and path); the raw
+            // id is never kept, logged or shown. 3 s cap; '' when unreadable (the saved id is then kept as is).
+            const mh = machineHash(readMachineId({ platform: process.platform, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) }))
+            identity = loadIdentity({ file: identityPath(SELF_DIR), dir: localDir, hostname, fingerprint: machineFingerprint({ hostname, selfDir: localDir, fs }), machineHash: mh, fs, readUtf8, writeFileAtomic })
             if (identity.minted) console.log('[Devices] this computer is', identity.deviceId + (identity.copiedFrom ? ` (a copied app folder: was ${identity.copiedFrom})` : ''))
           } catch (e) { console.log('[Devices] no device id (store-device.json could not be read or written):', e?.message || e) }
         }
