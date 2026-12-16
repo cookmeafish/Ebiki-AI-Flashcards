@@ -1,142 +1,813 @@
 {
-  "i3-4-8f93d34f.0": "closest: none close (no earlier bank asks what high availability is); differs: this asks the definition, with scalability and ease of recovery as neighbors.",
-  "i3-4-8f93d34f.1": "closest: i1-3-14ab29d1.9 (an outage hurts availability); differs: this asks how the cost of high availability grows with the uptime target, which no earlier row asks.",
-  "i3-4-8f93d34f.2": "closest: i1-3-14ab29d1.6 (keep an outage short during a planned upgrade); differs: here an unplanned hardware fault, not a change window, decides that redundancy is needed.",
-  "i3-4-8f93d34f.3": "closest: i1-4-ca308a3c.6 (a clustered HSM so signing survives one device); differs: this reads a whole design for the one remaining single point of failure, a network device.",
-  "i3-4-8f93d34f.4": "closest: i2-4-cf13f8ad.3 (tested offline backups to recover from ransomware); differs: here an accidental deletion copied to every cluster node decides that redundancy cannot undo it.",
-  "i3-4-8f93d34f.5": "closest: i1-2-dddf60a9.1 (pair a CIA goal with a control); differs: this names the failure a standby setup covers, set against user mistakes it copies.",
-  "i3-4-33c884d9.0": "closest: none close; differs: this asks what site considerations are, against device placement and sovereignty.",
-  "i3-4-33c884d9.1": "closest: none close; differs: this asks the two dimensions recovery sites are compared on, not a site type.",
-  "i3-4-33c884d9.2": "closest: none close; differs: this asks which input sets a site's readiness (the wait the business can bear), not which site type to choose.",
-  "i3-4-33c884d9.3": "closest: none close; differs: this decides that site types can be mixed per system to meet each deadline at the least cost.",
-  "i3-4-33c884d9.4": "closest: none close; differs: this asks for the transportable variant of a recovery site, which no earlier bank asks.",
-  "i3-4-33c884d9.5": "closest: none close; differs: this weighs readiness and distance together in one comparison table, not either alone.",
-  "i3-4-cd363a96.0": "closest: none close (no earlier bank defines site types); differs: this asks what a hot site is against a cold site and same-room redundancy.",
-  "i3-4-cd363a96.1": "closest: none close; differs: this asks the cost position of a hot site, which no earlier row asks.",
-  "i3-4-cd363a96.2": "closest: i1-3-14ab29d1.5 (test a failover to a second site before relying on it); differs: here a need to resume within minutes after losing the data center decides the site type.",
-  "i3-4-cd363a96.3": "closest: none close; differs: this reads drill findings for the one that breaks a hot site's current-data property, not which site to choose.",
-  "i3-4-cd363a96.5": "closest: i1-3-14ab29d1.6 (fail over to a second site during planned work); differs: here the risk of losing the only building decides an alternate site over more nodes.",
-  "i3-4-1b23bdb2.0": "closest: none close; differs: this asks what a cold site is against a hot site and clustering.",
-  "i3-4-1b23bdb2.1": "closest: none close; differs: this asks the recovery time of a cold site, which no earlier row asks.",
-  "i3-4-1b23bdb2.2": "closest: none close; differs: this asks what a cold site plan must add (equipment and backups), not which site type fits.",
-  "i3-4-1b23bdb2.3": "closest: none close; differs: a long tolerated outage for one rarely used system decides a cold site, not a hot site or local redundancy.",
-  "i3-4-1b23bdb2.4": "closest: none close; differs: this classifies an existing space by what it already holds, not by a recovery deadline.",
-  "i3-4-1b23bdb2.5": "closest: none close; differs: this asks what a cold site's cost consists of, not its speed or contents.",
-  "i3-4-fe0bb8ca.0": "closest: none close; differs: this asks the definition of platform diversity against redundancy and dispersion.",
-  "i3-4-fe0bb8ca.1": "closest: none close; differs: this asks which failure diversity covers against storms, single servers and deletion.",
-  "i3-4-fe0bb8ca.2": "closest: none close; differs: a software bug that crashes every identical server decides diversity over more servers or distance.",
-  "i3-4-fe0bb8ca.3": "closest: none close; differs: this asks the management cost diversity brings, not where to apply it.",
-  "i3-4-fe0bb8ca.4": "closest: none close; differs: this corrects a claim that identical redundant servers are diverse.",
-  "i3-4-fe0bb8ca.5": "closest: i2-4-cf13f8ad.3 (tested offline backups against ransomware); differs: here a different platform for backup servers, not an offline copy, keeps malware from reaching both.",
-  "i3-4-08d9118e.0": "closest: none close; differs: this asks the definition of multi-cloud against hybrid cloud and two regions of one provider.",
-  "i3-4-08d9118e.1": "closest: none close; differs: this asks the lock-in benefit of multi-cloud against the work it adds.",
-  "i3-4-08d9118e.2": "closest: none close; differs: a dispute that suspends the whole provider account decides multi-cloud over a second region.",
-  "i3-4-08d9118e.3": "closest: none close; differs: this asks how to keep settings consistent across providers, not which design to pick.",
-  "i3-4-08d9118e.4": "closest: none close; differs: identity spread across providers, not settings, decides federation from one source.",
-  "i3-4-08d9118e.5": "closest: none close; differs: this corrects a setup misnamed multi-cloud that uses one provider plus its own data center.",
-  "i3-4-4d012c0f.0": "closest: none close; differs: this asks the definition of fault tolerance against high availability.",
-  "i3-4-4d012c0f.1": "closest: none close; differs: this compares the two by cost, which no earlier row asks.",
-  "i3-4-4d012c0f.3": "closest: i1-4-ca308a3c.6 (a clustered HSM so signing continues); differs: an accepted short pause with a tight budget decides failover over lockstep duplicates.",
-  "i3-4-4d012c0f.4": "closest: none close; differs: this reads failure events to tell no interruption from a brief failover gap.",
-  "i3-4-4d012c0f.5": "closest: i1-3-14ab29d1.0 (what downtime means in change management); differs: this asks what a five nines uptime figure still allows.",
-  "i3-4-4d012c0f.6": "closest: none close; differs: this picks the components that run duplicated at once, not a design goal or a log reading.",
-  "i3-4-9f5839a4.0": "closest: i1-3-f9c862ac.0 (what a backout plan is); differs: this defines continuity of operations, with the backout plan only as a neighbor.",
-  "i3-4-9f5839a4.4": "closest: i1-1-02a955cb.0 (a corrective control restores operations); differs: this separates the continuity plan from disaster recovery while IT is rebuilt.",
-  "i3-4-9f5839a4.5": "closest: none close; differs: this identifies the return to normal operations section, not succession or facilities.",
-  "i3-4-9f5839a4.6": "closest: none close; differs: this identifies the communications plan as the missing continuity element.",
-  "i3-4-9f5839a4.7": {
-    "t2": "closest: i3-4-9f5839a4.0 (what continuity of operations planning is, against other topics); differs: this asks its scope, essential functions in priority order, against the full business and IT-only readings.",
-    "decoys": {
-      "The full set of functions, each at its normal level": "a learner who confuses continuity with full redundancy of the business picks this",
-      "The IT systems, restored at another site": "a learner who confuses continuity of operations with disaster recovery picks this",
-      "The functions that can run on paper alone": "a learner who mistakes the manual processes (a means) for the plan's scope picks this"
-    }
+ "i3-4-8f93d34f.0": "closest: none close (no earlier bank asks what high availability is); differs: this asks the definition, with scalability and ease of recovery as neighbors.",
+ "i3-4-8f93d34f.1": "closest: i1-3-14ab29d1.9 (an outage hurts availability); differs: this asks how the cost of high availability grows with the uptime target, which no earlier row asks.",
+ "i3-4-8f93d34f.2": "closest: i1-3-14ab29d1.6 (keep an outage short during a planned upgrade); differs: here an unplanned hardware fault, not a change window, decides that redundancy is needed.",
+ "i3-4-8f93d34f.3": "closest: i1-4-ca308a3c.6 (a clustered HSM so signing survives one device); differs: this reads a whole design for the one remaining single point of failure, a network device.",
+ "i3-4-8f93d34f.4": "closest: i2-4-cf13f8ad.3 (tested offline backups to recover from ransomware); differs: here an accidental deletion copied to every cluster node decides that redundancy cannot undo it.",
+ "i3-4-8f93d34f.5": "closest: i1-2-dddf60a9.1 (pair a CIA goal with a control); differs: this names the failure a standby setup covers, set against user mistakes it copies.",
+ "i3-4-33c884d9.0": "closest: none close; differs: this asks what site considerations are, against device placement and sovereignty.",
+ "i3-4-33c884d9.1": "closest: none close; differs: this asks the two dimensions recovery sites are compared on, not a site type.",
+ "i3-4-33c884d9.2": "closest: none close; differs: this asks which input sets a site's readiness (the wait the business can bear), not which site type to choose.",
+ "i3-4-33c884d9.3": "closest: none close; differs: this decides that site types can be mixed per system to meet each deadline at the least cost.",
+ "i3-4-33c884d9.4": "closest: none close; differs: this asks for the transportable variant of a recovery site, which no earlier bank asks.",
+ "i3-4-33c884d9.5": "closest: none close; differs: this weighs readiness and distance together in one comparison table, not either alone.",
+ "i3-4-cd363a96.0": "closest: none close (no earlier bank defines site types); differs: this asks what a hot site is against a cold site and same-room redundancy.",
+ "i3-4-cd363a96.1": "closest: none close; differs: this asks the cost position of a hot site, which no earlier row asks.",
+ "i3-4-cd363a96.2": "closest: i1-3-14ab29d1.5 (test a failover to a second site before relying on it); differs: here a need to resume within minutes after losing the data center decides the site type.",
+ "i3-4-cd363a96.3": "closest: none close; differs: this reads drill findings for the one that breaks a hot site's current-data property, not which site to choose.",
+ "i3-4-cd363a96.4": {
+  "t2": "closest: i3-4-cd363a96.3 (month-old data shows a site is not hot); differs: this picks the mechanism that keeps a hot site current (replication) against the warm and cold site feeds.",
+  "facts": [
+   "hot site",
+   "must take over orders as soon as the main site is lost"
+  ],
+  "decoys": {
+   "Shipping backup tapes to the site each week": "a learner who confuses the cold site feed with the hot site feed picks this",
+   "Restoring the nightly backup at the site each day": "a learner who confuses the warm site feed with the hot site feed picks this",
+   "Copying each night's snapshot to the site": "a learner who sees any regular copy to the site as enough for a hot site picks this"
   },
-  "i3-4-9f5839a4.8": {
-    "t2": "closest: i3-4-9f5839a4.9 (delegation of authority for specific decisions); differs: here a whole leadership post is taken over, which is succession, not the power to make one kind of decision.",
-    "decoys": {
-      "A delegation of authority": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
-      "The communications plan": "a learner who thinks naming a spokesperson is naming a leader picks this",
-      "The list of essential functions": "a learner who mixes up what must keep running with who runs it picks this"
-    }
-  },
-  "i3-4-9f5839a4.9": {
-    "t2": "closest: i3-4-9f5839a4.8 (order of succession for a leader's post); differs: here one kind of decision is handed down while the leader stays in post, which is delegation, the opposite case.",
-    "decoys": {
-      "An order of succession": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
-      "An alternate facility": "a learner who reads \"while head office cannot be reached\" as a question of where staff work picks this",
-      "The return to normal operations": "a learner who thinks any rule for an outage belongs to the switch back picks this"
-    }
-  },
-  "i3-4-2c74369a.0": {
-    "t2": "closest: none close; differs: this asks what technology capacity is, against load balancing, redundancy and replication.",
-    "facts": [],
-    "decoys": {
-      "Spreading requests across servers that work alone": "a learner who confuses load balancing with capacity planning picks this",
-      "Keeping a service up through redundant components": "a learner who treats spare servers for uptime and for demand as one thing picks this",
-      "Copying data to a second site as it changes": "a learner who thinks any server-side resilience measure is technology capacity picks this"
-    }
-  },
-  "i3-4-2c74369a.2": {
-    "t2": "closest: i3-4-2c74369a.1 (size for the peak); differs: here a short peak with long idle time decides elasticity over owning peak capacity.",
-    "facts": [
-      "swamped two days per term",
-      "nearly idle the rest of the term"
-    ],
-    "decoys": {
-      "Buying enough servers for the two busy days": "a learner who knows to size for peak but forgets the cost of idle capacity picks this",
-      "Sizing the servers for an average day of the term": "a learner who plans for typical days picks this",
-      "Adding a second site in another region": "a learner who confuses dispersion with capacity picks this"
-    }
-  },
-  "i3-4-2c74369a.3": {
-    "t2": "closest: i3-4-ce262a1d.4 (measure use first); differs: here measurement already exists, and the decision is to forecast from the trend.",
-    "facts": [
-      "4 percent more each month for a year",
-      "peak reached 85 percent last month"
-    ],
-    "decoys": {
-      "Lower the monitoring alert to 70 percent": "a learner who confuses alerting with planning capacity picks this",
-      "Add servers once the peak reaches 100 percent": "a learner who treats capacity work as a reaction to full use picks this",
-      "Replace the servers when their lease ends": "a learner who ties capacity to hardware renewal dates picks this"
-    }
-  },
-  "i3-4-2c74369a.4": {
-    "t2": "closest: i3-4-2c74369a.2 (elasticity for a short peak); differs: this decides limits on elasticity after it grew without bound, the opposite concern.",
-    "facts": [
-      "no upper limit on scaling",
-      "bot flood grew it to 400 servers",
-      "large bill"
-    ],
-    "decoys": {
-      "Turning off scaling and sizing for an average day": "a learner who answers one bad scaling event by giving up elasticity picks this",
-      "Moving the app to a second cloud provider": "a learner who confuses multi-cloud with controlling capacity picks this",
-      "Adding a second region for the web app": "a learner who confuses dispersion with capacity limits picks this"
-    }
-  },
-  "i3-4-2c74369a.5": {
-    "t2": "closest: none close; differs: this asks what scaling out is, against scaling up, a passive standby and floor space.",
-    "facts": [],
-    "decoys": {
-      "Replacing a server with a larger one": "a learner who mixes up scaling up and scaling out picks this",
-      "Adding a standby server that waits idle": "a learner who confuses a passive standby with added capacity picks this",
-      "Moving a server to a larger data hall": "a learner who confuses technology with infrastructure capacity picks this"
-    }
-  },
-  "i3-4-2c74369a.6": {
-    "t2": "closest: i3-4-2c74369a.4 (an autoscaling maximum set to cap runaway cost); differs: the opposite requirement, a maximum set too low for a forecast peak.",
-    "facts": [
-      "peak 4,500 requests a second",
-      "500 requests a second each",
-      "account allows 20 servers",
-      "max 4 servers",
-      "scale at CPU over 70 percent",
-      "grace 300 seconds"
-    ],
-    "decoys": {
-      "Line 1": "a learner who reads the smallest number as the limit picks this",
-      "Line 3": "a learner who blames the trigger delay for a size cap picks this",
-      "Line 4": "a learner who blames any unfamiliar setting picks this"
-    }
+  "src": "chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" step 3 (replication for hot, regular backups for warm, shipped backups for cold); card key points (data kept current, replication)"
+ },
+ "i3-4-cd363a96.5": "closest: i1-3-14ab29d1.6 (fail over to a second site during planned work); differs: here the risk of losing the only building decides an alternate site over more nodes.",
+ "i3-4-1b23bdb2.0": "closest: none close; differs: this asks what a cold site is against a hot site and clustering.",
+ "i3-4-1b23bdb2.1": "closest: none close; differs: this asks the recovery time of a cold site, which no earlier row asks.",
+ "i3-4-1b23bdb2.2": "closest: none close; differs: this asks what a cold site plan must add (equipment and backups), not which site type fits.",
+ "i3-4-1b23bdb2.3": "closest: none close; differs: a long tolerated outage for one rarely used system decides a cold site, not a hot site or local redundancy.",
+ "i3-4-1b23bdb2.4": "closest: none close; differs: this classifies an existing space by what it already holds, not by a recovery deadline.",
+ "i3-4-1b23bdb2.5": "closest: none close; differs: this asks what a cold site's cost consists of, not its speed or contents.",
+ "i3-4-fe0bb8ca.0": "closest: none close; differs: this asks the definition of platform diversity against redundancy and dispersion.",
+ "i3-4-fe0bb8ca.1": "closest: none close; differs: this asks which failure diversity covers against storms, single servers and deletion.",
+ "i3-4-fe0bb8ca.2": "closest: none close; differs: a software bug that crashes every identical server decides diversity over more servers or distance.",
+ "i3-4-fe0bb8ca.3": "closest: none close; differs: this asks the management cost diversity brings, not where to apply it.",
+ "i3-4-fe0bb8ca.4": "closest: none close; differs: this corrects a claim that identical redundant servers are diverse.",
+ "i3-4-fe0bb8ca.5": "closest: i2-4-cf13f8ad.3 (tested offline backups against ransomware); differs: here a different platform for backup servers, not an offline copy, keeps malware from reaching both.",
+ "i3-4-08d9118e.0": "closest: none close; differs: this asks the definition of multi-cloud against hybrid cloud and two regions of one provider.",
+ "i3-4-08d9118e.1": "closest: none close; differs: this asks the lock-in benefit of multi-cloud against the work it adds.",
+ "i3-4-08d9118e.2": "closest: none close; differs: a dispute that suspends the whole provider account decides multi-cloud over a second region.",
+ "i3-4-08d9118e.3": "closest: none close; differs: this asks how to keep settings consistent across providers, not which design to pick.",
+ "i3-4-08d9118e.4": "closest: none close; differs: identity spread across providers, not settings, decides federation from one source.",
+ "i3-4-08d9118e.5": "closest: none close; differs: this corrects a setup misnamed multi-cloud that uses one provider plus its own data center.",
+ "i3-4-9f5839a4.0": "closest: i1-3-f9c862ac.0 (what a backout plan is); differs: this defines continuity of operations, with the backout plan only as a neighbor.",
+ "i3-4-9f5839a4.4": "closest: i1-1-02a955cb.0 (a corrective control restores operations); differs: this separates the continuity plan from disaster recovery while IT is rebuilt.",
+ "i3-4-9f5839a4.5": "closest: none close; differs: this identifies the return to normal operations section, not succession or facilities.",
+ "i3-4-9f5839a4.6": "closest: none close; differs: this identifies the communications plan as the missing continuity element.",
+ "i3-4-9f5839a4.7": {
+  "t2": "closest: i3-4-9f5839a4.0 (what continuity of operations planning is, against other topics); differs: this asks its scope, essential functions in priority order, against the full business and IT-only readings.",
+  "decoys": {
+   "The full set of functions, each at its normal level": "a learner who confuses continuity with full redundancy of the business picks this",
+   "The IT systems, restored at another site": "a learner who confuses continuity of operations with disaster recovery picks this",
+   "The functions that can run on paper alone": "a learner who mistakes the manual processes (a means) for the plan's scope picks this"
   }
+ },
+ "i3-4-9f5839a4.8": {
+  "t2": "closest: i3-4-9f5839a4.9 (delegation of authority for specific decisions); differs: here a whole leadership post is taken over, which is succession, not the power to make one kind of decision.",
+  "decoys": {
+   "A delegation of authority": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
+   "The communications plan": "a learner who thinks naming a spokesperson is naming a leader picks this",
+   "The list of essential functions": "a learner who mixes up what must keep running with who runs it picks this"
+  }
+ },
+ "i3-4-9f5839a4.9": {
+  "t2": "closest: i3-4-9f5839a4.8 (order of succession for a leader's post); differs: here one kind of decision is handed down while the leader stays in post, which is delegation, the opposite case.",
+  "decoys": {
+   "An order of succession": "a learner who confuses who may make specific decisions with who takes over a leader's post picks this",
+   "An alternate facility": "a learner who reads \"while head office cannot be reached\" as a question of where staff work picks this",
+   "The return to normal operations": "a learner who thinks any rule for an outage belongs to the switch back picks this"
+  }
+ },
+ "i3-4-ce262a1d.0": {
+  "t2": "closest: none close (no earlier bank asks about capacity planning); differs: this asks what capacity planning is, against scalability, redundancy and continuity.",
+  "facts": [],
+  "decoys": {
+   "Letting a system grow or shrink as its load changes": "a learner who confuses capacity planning with scalability picks this",
+   "Keeping a service up through redundant components": "a learner who thinks spare capacity and redundancy are the same thing picks this",
+   "Keeping essential functions going through a disruption": "a learner who reads \"keep running during disruptions\" as the whole of continuity planning picks this"
+  },
+  "src": "card definition and key points; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-ce262a1d.1": {
+  "t2": "closest: none close; differs: this asks the three areas of capacity planning, which no other row asks.",
+  "facts": [],
+  "decoys": {
+   "Hardware, software and data": "a learner who thinks capacity planning is only about IT assets picks this",
+   "Confidentiality, integrity and availability": "a learner who matches any security \"three\" to the CIA triad picks this",
+   "Prevention, detection and correction": "a learner who mixes capacity areas with control functions picks this"
+  },
+  "src": "card definition and key points; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-ce262a1d.2": {
+  "t2": "closest: none close; differs: this asks that both under- and over-capacity are failures, against average sizing and one-time planning.",
+  "facts": [],
+  "decoys": {
+   "Sizing for the average load gives enough capacity": "a learner who plans for typical days rather than peaks picks this",
+   "Spare capacity mainly adds cost, not resilience": "a learner who sees spare capacity only as waste picks this",
+   "Reviews follow the hardware lease cycle": "a learner who ties capacity reviews to hardware renewals picks this"
+  },
+  "src": "card definition and key points; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-ce262a1d.3": {
+  "t2": "closest: none close; differs: this decides headroom for a component loss at peak, a step no other row asks.",
+  "facts": [
+   "four web servers",
+   "each at about 90 percent at the holiday peak"
+  ],
+  "decoys": {
+   "Sizing the servers for the yearly average load": "a learner who plans for typical days rather than peaks picks this",
+   "Moving two of the servers to a second region": "a learner who confuses geographic dispersion with having enough capacity picks this",
+   "Replacing the four servers with one larger server": "a learner who thinks scaling up adds resilience picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\", How to do it step 3 (headroom so losing one component still leaves enough); 4 x 90% = 3.6 servers of load"
+ },
+ "i3-4-ce262a1d.4": {
+  "t2": "closest: none close; differs: this asks the first step of the planning process, not what to add.",
+  "facts": [
+   "first capacity plan",
+   "subscription system has grown each year"
+  ],
+  "decoys": {
+   "Order hardware for the next three years of growth": "a learner who equates capacity planning with buying capacity picks this",
+   "Add spare servers to every tier of the system": "a learner who knows headroom matters but not when it comes in the process picks this",
+   "Plan a review after the next major outage": "a learner who knows the review step but not its place in the order picks this"
+  },
+  "src": "card definition and key points; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-ce262a1d.5": {
+  "t2": "closest: none close; differs: this reads a recovery site sheet for the one part sized below the failover load.",
+  "facts": [
+   "recovery site must carry the full production peak",
+   "servers 20 vs peak use 18",
+   "link 10 Gbps vs peak use 6 Gbps",
+   "licenses 8 cores vs peak use 28 cores",
+   "power and cooling for 22 servers, 20 would run"
+  ],
+  "decoys": {
+   "Line 1": "a learner who expects a recovery site to need as many servers as production owns picks this",
+   "Line 2": "a learner who compares the link with production's size instead of its use picks this",
+   "Line 4": "a learner who sees any room smaller than production's as a shortfall picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\" (forecast the load a recovery site must carry after failover; Why it matters: a recovery site sized below the load fails when needed)"
+ },
+ "i3-4-ce262a1d.6": {
+  "t2": "closest: none close; differs: this asks when to review capacity (a major change), not what to measure or add.",
+  "facts": [
+   "takeover next month",
+   "adds about half again to members",
+   "plan last reviewed in the spring"
+  ],
+  "decoys": {
+   "At the next yearly review in the spring": "a learner who thinks capacity reviews follow a fixed calendar only picks this",
+   "After the first slowdown the new members cause": "a learner who treats capacity work as a response to problems picks this",
+   "When the current servers reach the end of their lease": "a learner who ties capacity reviews to hardware renewals picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\", How to do it step 4 (review after every incident and major change)"
+ },
+ "i3-4-00a5e857.0": {
+  "t2": "closest: none close; differs: this asks what the people part is, against succession, awareness training and redundancy.",
+  "facts": [],
+  "decoys": {
+   "Checking staff backgrounds before they are hired": "a learner who reads any staff process as people capacity picks this",
+   "Teaching all staff to spot suspicious emails": "a learner who confuses cross-training with security awareness training picks this",
+   "Giving each employee only the access their job needs": "a learner who reads any staff-related security practice as people capacity picks this"
+  },
+  "src": "card definition; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-00a5e857.1": {
+  "t2": "closest: none close; differs: this asks which risk cross-training addresses, against separation of duties and awareness training.",
+  "facts": [],
+  "decoys": {
+   "A staff member approving their own payments": "a learner who mixes cross-training with separation of duties picks this",
+   "An attacker tricking staff into giving passwords": "a learner who confuses cross-training with security awareness training picks this",
+   "Too few staff on duty for an incident surge": "a learner who thinks cross-training adds staff hours for a surge picks this"
+  },
+  "src": "card key points (single points of failure in people, cross-training); chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-00a5e857.3": {
+  "t2": "closest: i3-4-00a5e857.2 (cross-train a second engineer); differs: here volume, not a single expert, is the gap, so surge staffing wins and cross-training is the decoy.",
+  "facts": [
+   "six staff",
+   "enough for a normal day",
+   "calls rose tenfold in an outage",
+   "customers waited hours"
+  ],
+  "decoys": {
+   "A cross-training plan for the six staff": "a learner who thinks cross-training adds capacity rather than spreading skills picks this",
+   "A second help desk site in another region": "a learner who confuses capacity with dispersion picks this",
+   "A larger phone system with more incoming lines": "a learner who answers a staffing gap with infrastructure picks this"
+  },
+  "src": "card key points (staffing for peak or incident load); chapter d3 section \"Capacity planning: people, technology and infrastructure\" (a plan for surge staffing during incidents)"
+ },
+ "i3-4-00a5e857.4": {
+  "t2": "closest: i3-4-9f5839a4.8 (continuity order of succession); differs: here a planned departure from a skilled role decides people succession planning, with the continuity term as the decoy.",
+  "facts": [
+   "lead retires next year",
+   "nobody else has led a major incident"
+  ],
+  "decoys": {
+   "A continuity plan order of succession": "a learner who confuses continuity succession with succession planning for a key role picks this",
+   "A surge staffing plan for major incidents": "a learner who sees any people gap as a headcount problem picks this",
+   "A delegation of authority for incident spending": "a learner who confuses delegated decisions with a prepared successor picks this"
+  },
+  "src": "card key points (cross-training and succession planning); chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-00a5e857.5": {
+  "t2": "closest: i3-4-00a5e857.3 (surge staffing for incident volume); differs: here the same event that closes the site also stops the whole local team, so staff from elsewhere trained as an alternate team decide, not more hands or more skills.",
+  "facts": [
+   "recovery site 200 km away",
+   "plan triggers on a flood of the main office",
+   "all 40 handlers live in the main office's town"
+  ],
+  "decoys": {
+   "Cross-training the 40 handlers on each other's tasks": "a learner who treats cross-training as the fix for every people gap picks this",
+   "A succession plan for the claims manager role": "a learner who reads any staff continuity gap as succession picks this",
+   "Named backups among the handlers for each key role": "a learner who knows named backups but not that they share the same risk picks this"
+  },
+  "src": "NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) section 3.4.6 (Roles and Responsibilities): a disruption could make some personnel unavailable, so the plan may need personnel from another geographic area of the organization or contractors, coordinated and trained as an alternate team; card key points (backups for key roles)"
+ },
+ "i3-4-00a5e857.6": {
+  "t2": "closest: i3-4-00a5e857.4 (succession plan for a lead who retires); differs: the opposite case, a short absence, where a named alternate steps in and no successor is needed; i3-4-9f5839a4.8 (order of succession) names who takes a company leader's post, not a team role.",
+  "facts": [
+   "response manager in hospital for a week",
+   "two senior analysts each take charge",
+   "containment steps clash"
+  ],
+  "decoys": {
+   "Cross-training the analysts on each other's tools": "a learner who confuses spreading skills with naming who leads picks this",
+   "A surge staffing plan for large incidents": "a learner who sees any incident staffing gap as headcount picks this",
+   "A delegation of authority for incident spending": "a learner who confuses delegating one decision with standing in for a role picks this"
+  },
+  "src": "NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) section 3.4.6 (Roles and Responsibilities): team leaders should have a designated alternate to act as leader if the primary is unavailable; card key points (backups for key roles)"
+ },
+ "i3-4-2c74369a.0": {
+  "t2": "closest: none close; differs: this asks what technology capacity is, against load balancing, redundancy and replication.",
+  "facts": [],
+  "decoys": {
+   "Spreading requests across servers that work alone": "a learner who confuses load balancing with capacity planning picks this",
+   "Keeping a service up through redundant components": "a learner who treats spare servers for uptime and for demand as one thing picks this",
+   "Copying data to a second site as it changes": "a learner who thinks any server-side resilience measure is technology capacity picks this"
+  }
+ },
+ "i3-4-2c74369a.1": {
+  "t2": "closest: i3-4-ce262a1d.2 (both too much and too little fail); differs: this asks which load to size for (peak plus growth), not that both errors matter.",
+  "facts": [],
+  "decoys": {
+   "The average load over the whole year": "a learner who plans for typical days rather than peaks picks this",
+   "The peak of last year, with no growth added": "a learner who knows peaks matter but forgets forecasting growth picks this",
+   "The load the current hardware was bought for": "a learner who sizes from what is already installed picks this"
+  },
+  "src": "card key points (plan for peak load, not average; monitor trends to predict needs); chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-2c74369a.2": {
+  "t2": "closest: i3-4-2c74369a.1 (size for the peak); differs: here a short peak with long idle time decides elasticity over owning peak capacity.",
+  "facts": [
+   "swamped two days per term",
+   "nearly idle the rest of the term"
+  ],
+  "decoys": {
+   "Buying enough servers for the two busy days": "a learner who knows to size for peak but forgets the cost of idle capacity picks this",
+   "Sizing the servers for an average day of the term": "a learner who plans for typical days picks this",
+   "Adding a second site in another region": "a learner who confuses dispersion with capacity picks this"
+  }
+ },
+ "i3-4-2c74369a.3": {
+  "t2": "closest: i3-4-ce262a1d.4 (measure use first); differs: here measurement already exists, and the decision is to forecast from the trend.",
+  "facts": [
+   "4 percent more each month for a year",
+   "peak reached 85 percent last month"
+  ],
+  "decoys": {
+   "Lower the monitoring alert to 70 percent": "a learner who confuses alerting with planning capacity picks this",
+   "Add servers once the peak reaches 100 percent": "a learner who treats capacity work as a reaction to full use picks this",
+   "Replace the servers when their lease ends": "a learner who ties capacity to hardware renewal dates picks this"
+  }
+ },
+ "i3-4-2c74369a.4": {
+  "t2": "closest: i3-4-2c74369a.2 (elasticity for a short peak); differs: this decides limits on elasticity after it grew without bound, the opposite concern.",
+  "facts": [
+   "no upper limit on scaling",
+   "bot flood grew it to 400 servers",
+   "large bill"
+  ],
+  "decoys": {
+   "Turning off scaling and sizing for an average day": "a learner who answers one bad scaling event by giving up elasticity picks this",
+   "Moving the app to a second cloud provider": "a learner who confuses multi-cloud with controlling capacity picks this",
+   "Adding a second region for the web app": "a learner who confuses dispersion with capacity limits picks this"
+  }
+ },
+ "i3-4-2c74369a.5": {
+  "t2": "closest: none close; differs: this asks what scaling out is, against scaling up, a passive standby and floor space.",
+  "facts": [],
+  "decoys": {
+   "Replacing a server with a larger one": "a learner who mixes up scaling up and scaling out picks this",
+   "Adding a standby server that waits idle": "a learner who confuses a passive standby with added capacity picks this",
+   "Moving a server to a larger data hall": "a learner who confuses technology with infrastructure capacity picks this"
+  }
+ },
+ "i3-4-2c74369a.6": {
+  "t2": "closest: i3-4-2c74369a.4 (an autoscaling maximum set to cap runaway cost); differs: the opposite requirement, a maximum set too low for a forecast peak.",
+  "facts": [
+   "peak 4,500 requests a second",
+   "500 requests a second each",
+   "account allows 20 servers",
+   "max 4 servers",
+   "scale at CPU over 70 percent",
+   "grace 300 seconds"
+  ],
+  "decoys": {
+   "Line 1": "a learner who reads the smallest number as the limit picks this",
+   "Line 3": "a learner who blames the trigger delay for a size cap picks this",
+   "Line 4": "a learner who blames any unfamiliar setting picks this"
+  }
+ },
+ "i3-4-2c74369a.7": {
+  "t2": "closest: i3-4-2c74369a.5 (what scaling out is); differs: here a single-instance database in the stem decides scaling up, with scaling out, a load balancer and elasticity as the decoys.",
+  "facts": [
+   "single instance",
+   "one server",
+   "85 percent at the weekly peak"
+  ],
+  "decoys": {
+   "Scaling out to more database servers": "a learner who reaches for scaling out without checking the software picks this",
+   "Placing a load balancer in front of it": "a learner who thinks a load balancer adds capacity by itself picks this",
+   "Adding cloud elasticity to the server pool": "a learner who thinks elasticity helps any workload picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\" (scale up = bigger machines, scale out = more machines); card definition; i3-4-2c74369a.5 why (more machines that work together on the load)"
+ },
+ "i3-4-37be8c67.0": {
+  "t2": "closest: none close; differs: this asks what infrastructure capacity is, against backup power, device placement and segmentation.",
+  "facts": [],
+  "decoys": {
+   "Battery power that bridges a short outage": "a learner who confuses having enough power with backup power picks this",
+   "Security devices placed across the network": "a learner who reads \"infrastructure\" as network security design picks this",
+   "A network divided into separate zones": "a learner who reads \"infrastructure\" as network layout picks this"
+  },
+  "src": "card definition; chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-37be8c67.1": {
+  "t2": "closest: i3-4-37be8c67.0 (what infrastructure capacity is, against other topics); differs: this separates it from its sibling, technology, item by item.",
+  "facts": [],
+  "decoys": {
+   "The number of web servers in the pool": "a learner who treats all hardware as infrastructure picks this",
+   "The licenses for the database software": "a learner who treats anything bought as infrastructure picks this",
+   "The memory in each database server": "a learner who treats any hardware in the room as infrastructure picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\" (common confusions: technology is the computing layer, infrastructure is what it runs on)"
+ },
+ "i3-4-37be8c67.2": {
+  "t2": "closest: i3-4-2c74369a.4 (limits set on autoscaling by the customer); differs: here the provider's account quota, an infrastructure limit, is what could stop scaling.",
+  "facts": [
+   "up to 60 servers at the peak",
+   "tested on 20 servers"
+  ],
+  "decoys": {
+   "The group's maximum size setting": "a learner who confuses the customer's own scaling setting with the provider's account limit picks this",
+   "The processor level that triggers scaling": "a learner who blames the trigger for a limit on server count picks this",
+   "The time new servers take to pass health checks": "a learner who thinks scaling problems come from slow health checks picks this"
+  },
+  "src": "chapter d3 section \"Capacity planning: people, technology and infrastructure\" (cloud quotas are infrastructure; elastic capacity still has quotas)"
+ },
+ "i3-4-37be8c67.3": {
+  "t2": "closest: none close; differs: this asks which part of a build has the longest lead time (physical infrastructure), not which area fell short.",
+  "facts": [
+   "branch opens in six months",
+   "needs its own internet connection",
+   "small server room"
+  ],
+  "decoys": {
+   "Building and testing the branch servers": "a learner who equates the most technical step with the longest one picks this",
+   "Writing the firewall rules for the branch": "a learner who equates security work with long projects picks this",
+   "Training the staff who will work at the branch": "a learner who expects people work to be the slowest part picks this"
+  },
+  "src": "card key points (long lead times for physical upgrades); chapter d3 section \"Capacity planning: people, technology and infrastructure\" (infrastructure includes network bandwidth; physical upgrades have long lead times, ordered well before needed). Scene moved off the card example (power and cooling before new racks), per review SHOULD T1."
+ },
+ "i3-4-37be8c67.4": {
+  "t2": "closest: i3-4-37be8c67.2 (check account quotas before launch); differs: this asks which infrastructure work the provider takes over, with quotas as the part that stays.",
+  "facts": [
+   "moves to a public cloud provider",
+   "from its own data center"
+  ],
+  "decoys": {
+   "Sizing the applications for peak demand": "a learner who thinks the cloud takes over all capacity planning picks this",
+   "Staffing the help desk for incidents": "a learner who thinks moving to cloud moves people capacity too picks this",
+   "Account quotas for the resources it uses": "a learner who thinks cloud capacity is the provider's problem entirely picks this"
+  },
+  "src": "card key points (cloud can shift some of this to the provider); chapter d3 section \"Capacity planning: people, technology and infrastructure\" (elastic cloud capacity still has quotas and costs)"
+ },
+ "i3-4-37be8c67.5": {
+  "t2": "closest: none close; differs: this asks which capacity area limits a growing offsite copy (bandwidth).",
+  "facts": [
+   "nightly backup over internet link",
+   "now takes 11 hours",
+   "runs into the working day"
+  ],
+  "decoys": {
+   "Backup software licenses": "a learner who treats any backup problem as a software issue picks this",
+   "Backup server disk space": "a learner who confuses storage size with transfer speed picks this",
+   "Offsite store's storage quota": "a learner who blames any limit at the offsite store for the overrun picks this"
+  },
+  "src": "card definition (network bandwidth); chapter d3 section \"Capacity planning: people, technology and infrastructure\""
+ },
+ "i3-4-8d6ad6a0.0": {
+  "t2": "closest: none close; differs: this asks what recovery testing is, against security testing, backup job checks and change approval.",
+  "facts": [],
+  "decoys": {
+   "Checking software for flaws an attacker could use": "a learner who reads \"testing\" as security testing picks this",
+   "Checking that backup jobs finished without errors": "a learner who equates successful backup jobs with tested recovery picks this",
+   "Checking that a change was approved before release": "a learner who reads \"testing\" as a change control check picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery tests compared: tabletop vs simulation vs parallel processing vs failover\""
+ },
+ "i3-4-8d6ad6a0.1": {
+  "t2": "closest: none close; differs: this asks why testing matters, against approval, one-time testing and one test fits all.",
+  "facts": [],
+  "decoys": {
+   "Sign-off by management proves a plan works": "a learner who mistakes approval for proof picks this",
+   "Testing is mainly needed when a plan is first written": "a learner who treats testing as a one-time step picks this",
+   "High and low impact plans are usually tested the same way": "a learner who does not know test depth follows impact picks this"
+  },
+  "src": "card key points (untested plans often fail); chapter d3 section \"Recovery testing: tabletop exercises and simulations\" (Why it matters: plans fail on small things); NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.4 (depth and rigor increase with the impact level)"
+ },
+ "i3-4-8d6ad6a0.2": {
+  "t2": "closest: i3-4-ce262a1d (capacity reviewed after a major change; that question was dropped so the decision is asked once, here); differs: none left in 3.4; no earlier bank asks re-testing a recovery plan after a move.",
+  "facts": [
+   "moved to a new data center last month",
+   "plan last tested two years ago on the old setup"
+  ],
+  "decoys": {
+   "Wait for next year's scheduled recovery test": "a learner who thinks tests follow a fixed schedule only picks this",
+   "Run a vulnerability scan of the new data center": "a learner who confuses security testing with recovery testing picks this",
+   "Update the plan's addresses and contacts only": "a learner who thinks revising the plan replaces testing it picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: tabletop exercises and simulations\" (common confusions: testing is repeated on a schedule and after major changes); NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.4"
+ },
+ "i3-4-8d6ad6a0.3": {
+  "t2": "closest: none close; differs: this asks the documentation step of testing, not the choice of test.",
+  "facts": [
+   "test found outdated phone list and missing firewall rule",
+   "test closed as soon as the switch worked",
+   "next test hit both again"
+  ],
+  "decoys": {
+   "Running a tabletop exercise before the failover": "a learner who thinks every test problem means skipping the ladder picks this",
+   "Measuring the switch time against the plan": "a learner who knows timing is a test step but not what it guards against picks this",
+   "Getting the test window approved in advance": "a learner who treats any test step as the missing one picks this"
+  },
+  "src": "card key points (document lessons learned); NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.4 (every test and exercise should provide a mechanism to update and improve the plan)"
+ },
+ "i3-4-8d6ad6a0.4": {
+  "t2": "closest: none close; differs: this asks how test types are sequenced in a program, not which one fits one need.",
+  "facts": [],
+  "decoys": {
+   "Start with a failover and use tabletops if it fails": "a learner who thinks the most realistic test should come first picks this",
+   "Pick one test type and repeat it every year": "a learner who treats any regular test as enough picks this",
+   "Start with simulations, since tabletops prove nothing": "a learner who dismisses discussion tests as worthless picks this"
+  },
+  "src": "chapter d3 section \"Recovery tests compared: tabletop vs simulation vs parallel processing vs failover\" (start with tabletops, move up as confidence grows); NIST SP 800-84 (read this run: a tabletop before a functional exercise)"
+ },
+ "i3-4-8d6ad6a0.5": {
+  "t2": "closest: i3-4-8d6ad6a0.4 (start low and move up); differs: this asks the risk order of the four types, not how a program uses them.",
+  "facts": [],
+  "decoys": {
+   "Tabletop, parallel processing, simulation, failover": "a learner who places parallel processing below simulation picks this",
+   "Tabletop, failover, simulation, parallel processing": "a learner who underrates the risk of a real switchover picks this",
+   "Tabletop, simulation, failover, parallel processing": "a learner who thinks running real workload is riskier than switching picks this"
+  },
+  "src": "chapter d3 section \"Recovery tests compared: tabletop vs simulation vs parallel processing vs failover\" table (risk: none, very low, low, highest); no primary source ranks simulation against parallel processing"
+ },
+ "i3-4-8d6ad6a0.6": {
+  "t2": "closest: i3-4-8d6ad6a0.5 (the risk order of the four types); differs: this asks which types run real work on the recovery systems, a property, not their order by risk.",
+  "facts": [
+   "evidence that the recovery data center processes real transactions correctly"
+  ],
+  "decoys": {
+   "A tabletop exercise with the recovery team": "a learner who thinks involving the recovery team tests the recovery center picks this",
+   "A simulation in an isolated test network": "a learner who thinks any hands-on test runs real work picks this",
+   "A review of the written recovery plan": "a learner who mistakes a plan check for a test picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" (the two higher-realism types put real workload on the recovery system); chapter d3 section \"Recovery tests compared: tabletop vs simulation vs parallel processing vs failover\" table"
+ },
+ "i3-4-596a4f90.0": {
+  "t2": "closest: none close; differs: this asks what a tabletop is, against approval meetings, training and log review.",
+  "facts": [],
+  "decoys": {
+   "A meeting where a board approves a planned change": "a learner who reads any planning meeting as a tabletop picks this",
+   "A class that teaches staff the security policy": "a learner who confuses training with an exercise picks this",
+   "A review of logs after an incident has ended": "a learner who confuses after-action analysis with an exercise picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-596a4f90.1": {
+  "t2": "closest: none close; differs: this asks who runs a tabletop and how, not what it is.",
+  "facts": [],
+  "decoys": {
+   "An auditor": "a learner who confuses an exercise with an audit picks this",
+   "The on-call incident lead": "a learner who mixes up exercises with live response picks this",
+   "The engineer running a switchover": "a learner who confuses a tabletop with a failover test picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: tabletop exercises and simulations\" step 2; NIST SP 800-84 (read this run: a facilitator presents a scenario and asks participants questions)"
+ },
+ "i3-4-596a4f90.2": {
+  "t2": "closest: none close; differs: this asks what kind of finding a discussion can produce, not what a tabletop is.",
+  "facts": [
+   "tabletop exercise",
+   "ransomware scenario",
+   "managers attend"
+  ],
+  "decoys": {
+   "The backup server restores at half the needed speed": "a learner who thinks discussion can measure system performance picks this",
+   "The recovery site link drops when real traffic arrives": "a learner who thinks a tabletop tests the recovery site picks this",
+   "The failover script points at the old database address": "a learner who thinks reading through a plan catches script faults picks this"
+  },
+  "src": "card key points (finds gaps in roles, communication, procedures); chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-596a4f90.3": {
+  "t2": "closest: i3-4-596a4f90.2 (what kind of finding a tabletop produces); differs: this asks who must take part, not what the discussion can find.",
+  "facts": [
+   "tabletop with only the IT team",
+   "plan gives tasks to front desk, facilities, communications"
+  ],
+  "decoys": {
+   "Holding it twice a year with the IT team": "a learner who thinks frequency improves a tabletop more than attendance picks this",
+   "Sending the other groups a summary afterward": "a learner who confuses informing people with exercising them picks this",
+   "Making the scenario harder for the IT team": "a learner who thinks a tabletop is a technical test picks this"
+  },
+  "src": "card definition (key staff talk through a scenario) and key points (finds gaps in roles, communication); chapter d3 section \"Recovery testing: tabletop exercises and simulations\" step 1 (key people meet); NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.4 (the tabletop should include all main points of contact)"
+ },
+ "i3-4-596a4f90.4": {
+  "t2": "closest: i3-4-d282abd1.2 (a real switchover proves name and access changes); differs: here the system's high impact, after years of tabletops only, decides that a failover must be added.",
+  "facts": [
+   "only tabletops for three years",
+   "payment system",
+   "high impact"
+  ],
+  "decoys": {
+   "Quarterly tabletops instead of yearly ones": "a learner who thinks frequency fixes a gap in test type picks this",
+   "An outside facilitator for the tabletops": "a learner who thinks the problem is who runs the tabletop picks this",
+   "A review of the plan by the auditor": "a learner who mistakes a plan review for a test picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" (the highest-impact systems are expected to include a failover to the alternate location); NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.4 (high impact: full-scale functional exercise including failover to the alternate location)"
+ },
+ "i3-4-596a4f90.5": {
+  "t2": "closest: none close; differs: this asks where a tabletop ends, when someone proposes cutting the production primary.",
+  "facts": [
+   "midway through a tabletop",
+   "offer to unplug the production database server",
+   "to see whether the standby takes over"
+  ],
+  "decoys": {
+   "A more detailed tabletop exercise": "a learner who thinks a tabletop can include system actions picks this",
+   "A simulation": "a learner who confuses acting out a response with a real cut picks this",
+   "A parallel processing test": "a learner who thinks any test with real systems is parallel processing picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: tabletop exercises and simulations\" (common confusions: if anyone touches a system it is no longer a tabletop; an actual switch is a failover test); chapter d3 section \"Recovery testing: parallel processing and failover tests\" (failover by cutting the primary)"
+ },
+ "i3-4-596a4f90.6": {
+  "t2": "closest: i3-4-596a4f90.0 (what a tabletop is); differs: this asks its cost and risk properties, with an isolated network and restore proof as decoys.",
+  "facts": [],
+  "decoys": {
+   "They prove that backups can be restored": "a learner who thinks a walk-through proves systems picks this",
+   "They need an isolated network to run in": "a learner who confuses a tabletop with a simulation picks this",
+   "They are mostly held to review a real outage": "a learner who confuses an exercise with an after-action review picks this"
+  },
+  "src": "card key points (cheapest and least disruptive, no systems affected); chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-d282abd1.0": {
+  "t2": "closest: i1-3-14ab29d1.5 (test a failover to a second site only ever pinged); differs: this asks what a failover test is, not when one is needed.",
+  "facts": [],
+  "decoys": {
+   "Spreading requests across servers that share load": "a learner who confuses a failover test with load balancing picks this",
+   "Restoring last night's backup onto a spare server": "a learner who confuses a restore test with a failover test picks this",
+   "Undoing a change that failed during its window": "a learner who confuses switching back with backing out a change picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery testing: parallel processing and failover tests\""
+ },
+ "i3-4-d282abd1.1": {
+  "t2": "closest: none close; differs: this asks the risk property of a failover test, against the other test types.",
+  "facts": [],
+  "decoys": {
+   "They leave production untouched throughout": "a learner who thinks every recovery test spares production picks this",
+   "They are held as a discussion with no systems": "a learner who confuses the test types picks this",
+   "They need little planning when failover is automatic": "a learner who thinks automatic failover removes the need to plan its test picks this"
+  },
+  "src": "card key points (real switchover, carries risk, needs planning); chapter d3 section \"Recovery testing: parallel processing and failover tests\""
+ },
+ "i3-4-d282abd1.2": {
+  "t2": "closest: i1-3-14ab29d1.5 (test a failover to a site only ever pinged); differs: here proving the switch mechanics (names, access rights) for a new standby decides, not an untested site.",
+  "facts": [
+   "new standby database",
+   "must prove name changes and access rights move users"
+  ],
+  "decoys": {
+   "A tabletop exercise on losing the database": "a learner who thinks a walk-through proves mechanics picks this",
+   "A restore of last night's backup to a test server": "a learner who confuses restore testing with switchover testing picks this",
+   "A week of output comparison with production": "a learner who thinks matching results prove the cutover picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" (only a failover proves the switch works, including routing, name resolution and permissions)"
+ },
+ "i3-4-d282abd1.3": {
+  "t2": "closest: none close; differs: this asks what a failover test plan must hold, not which test to choose.",
+  "facts": [
+   "failover test of the order system",
+   "Sunday morning"
+  ],
+  "decoys": {
+   "A script for staff to talk through the scenario": "a learner who confuses failover tests with tabletops picks this",
+   "A copy of live orders to compare outputs": "a learner who confuses failover with parallel processing picks this",
+   "An isolated network so production is untouched": "a learner who confuses failover with simulation picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" failover steps 1 and 4"
+ },
+ "i3-4-d282abd1.4": {
+  "t2": "closest: none close; differs: this reads a failover test result against RTO and RPO, a measurement no other row asks.",
+  "facts": [
+   "took 3 hours",
+   "missing 40 minutes of orders",
+   "RTO 4 hours",
+   "RPO 15 minutes"
+  ],
+  "decoys": {
+   "The RTO was missed; the RPO was met": "a learner who mixes up RTO and RPO picks this",
+   "The RTO and the RPO were both met": "a learner who reads RPO as time to recover picks this",
+   "The RTO and the RPO were both missed": "a learner who treats both objectives as time limits picks this"
+  },
+  "src": "card key points (measure against RTO and RPO); chapter d3 section \"Recovery testing: parallel processing and failover tests\" step 3"
+ },
+ "i3-4-d282abd1.5": {
+  "t2": "closest: i3-4-d282abd1.2 (a real switchover proves names and access rights move); differs: here a timed result against the RTO for an outside provider decides, not the switch mechanics; i1-3-14ab29d1.5 (a second site only pinged) asks about an untested own site.",
+  "facts": [
+   "payroll application",
+   "recovery provider",
+   "must confirm the RTO can be met",
+   "before signing a contract"
+  ],
+  "decoys": {
+   "A tabletop exercise with the provider's staff": "a learner who thinks discussion can measure recovery time picks this",
+   "A walkthrough of the provider's recovery plan": "a learner who confuses a plan review with a test picks this",
+   "A review of the provider's audit reports": "a learner who confuses compliance evidence with proof of recovery time picks this"
+  },
+  "src": "card key points (measure against RTO and RPO); chapter d3 section \"Recovery testing: parallel processing and failover tests\" step 3 (measure the time taken against the RTO). Pilot survivor, rewritten."
+ },
+ "i3-4-d282abd1.6": {
+  "t2": "closest: i3-4-d282abd1.4 (read RTO and RPO from a result); differs: here the log shows data made on the standby lost on the return, a fail back problem.",
+  "facts": [
+   "primary offline 01:00",
+   "standby serving 01:14 with the newest booking",
+   "fail back 03:00",
+   "primary serving 03:25",
+   "41 standby bookings missing on the primary"
+  ],
+  "decoys": {
+   "Takeover by the standby was too slow": "a learner who expects every failover to fail on time picks this",
+   "The standby took over without the newest bookings": "a learner who confuses data lost on the way in with data lost on the way back picks this",
+   "Fail back took longer than the takeover window allowed": "a learner who notices the fail back took 25 minutes and assumes a limit picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" failover step 4 (fail back to the primary and record what broke); card definition (then usually switching back)"
+ },
+ "i3-4-a631748a.0": {
+  "t2": "closest: none close; differs: this asks what a simulation is, against a real activation, a document review and monitoring.",
+  "facts": [],
+  "decoys": {
+   "Sending staff to the recovery site after a disaster": "a learner who confuses a practice run with a real activation picks this",
+   "Reviewing a plan document line by line": "a learner who confuses a document review with an exercise picks this",
+   "Watching live systems for signs of an attack": "a learner who reads \"simulation\" as security monitoring picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-a631748a.1": {
+  "t2": "closest: i3-4-a631748a.0 (what a simulation is, against non-test activities); differs: this contrasts it with its sibling, the tabletop.",
+  "facts": [],
+  "decoys": {
+   "It switches production over to the standby": "a learner who confuses a hands-on test with a failover picks this",
+   "It costs less and disrupts less than a tabletop": "a learner who reverses the order of the test ladder picks this",
+   "It needs no scenario for people to follow": "a learner who thinks only tabletops use scenarios picks this"
+  },
+  "src": "card key points (more hands-on than a tabletop); chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-a631748a.2": {
+  "t2": "closest: none close; differs: this picks a simulated attack to measure behaviour, against training, discussion and log review.",
+  "facts": [
+   "wants to learn how many staff open a fake email",
+   "and whether the filter flags it"
+  ],
+  "decoys": {
+   "A tabletop exercise on email fraud": "a learner who thinks discussion measures behaviour picks this",
+   "A class on spotting fake emails": "a learner who confuses training with testing picks this",
+   "A review of the mail filter's logs": "a learner who thinks past data answers a test question picks this"
+  },
+  "src": "card key points (simulated attacks such as a fake phishing campaign that shows who clicks and whether filters catch it)"
+ },
+ "i3-4-a631748a.3": {
+  "t2": "closest: i3-4-8d6ad6a0.3 (record and fix what a test found); differs: here a timed result misses the goal, and the decision is fix and re-run instead of accepting or jumping to failover.",
+  "facts": [
+   "isolated network",
+   "took 6 hours",
+   "goal 4 hours"
+  ],
+  "decoys": {
+   "Run a failover test next to confirm the time": "a learner who thinks the next rung of the ladder settles a failed test picks this",
+   "Raise the recovery goal to 6 hours to match": "a learner who treats the recovery goal as a number to adjust picks this",
+   "Record the time and wait for next year's test": "a learner who stops at documenting a finding picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: tabletop exercises and simulations\" simulation step 2 (results timed and compared with the recovery objectives); chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" step 1 (RTO from the business impact analysis)"
+ },
+ "i3-4-a631748a.4": {
+  "t2": "closest: none close; differs: this asks the NIST name for a simulation, against other NIST test names.",
+  "facts": [],
+  "decoys": {
+   "A tabletop exercise": "a learner who equates any exercise with a tabletop picks this",
+   "A full-interruption test": "a learner who thinks every hands-on test interrupts production picks this",
+   "A checklist review": "a learner who confuses a document review with an exercise picks this"
+  },
+  "src": "NIST SP 800-34 Rev. 1 (nvlpubs.nist.gov, read this run) 3.5.3 and NIST SP 800-84 (read this run: functional exercises let personnel perform their duties in a simulated operational environment); chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
+ },
+ "i3-4-a631748a.5": {
+  "t2": "closest: i3-4-a631748a.1 (acting versus talking); differs: this asks what acting it out proves beyond a tabletop, with failover and parallel results as decoys.",
+  "facts": [
+   "yearly tabletops so far",
+   "first simulation planned"
+  ],
+  "decoys": {
+   "Whether the switch of users to the standby works": "a learner who confuses simulation with failover picks this",
+   "Whether staff know their roles in the plan": "a learner who thinks only hands-on tests check roles picks this",
+   "Whether its output on live work matches production's": "a learner who confuses simulation with parallel processing picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: tabletop exercises and simulations\" (Why it matters: simulations prove that people, tools and backups actually work); chapter d3 section \"Recovery tests compared: tabletop vs simulation vs parallel processing vs failover\" table"
+ },
+ "i3-4-c30cae00.0": {
+  "t2": "closest: none close; differs: this asks what a parallel test is, against replication, active/active and a hot site.",
+  "facts": [],
+  "decoys": {
+   "Copying each change to a second site as it happens": "a learner who confuses a recovery test with replication picks this",
+   "Spreading user requests over two active sites": "a learner who reads \"parallel\" as two sites sharing users picks this",
+   "Keeping a standby site ready with current data": "a learner who confuses a test with a site type picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery testing: parallel processing and failover tests\""
+ },
+ "i3-4-c30cae00.1": {
+  "t2": "closest: i3-4-c30cae00.0 (what a parallel test is); differs: this asks who stays in charge during it.",
+  "facts": [],
+  "decoys": {
+   "The recovery system, once it is ready": "a learner who confuses parallel processing with failover picks this",
+   "The recovery system, for half the test": "a learner who thinks the test alternates systems picks this",
+   "Both, each serving half the customers": "a learner who reads \"parallel\" as sharing users picks this"
+  },
+  "src": "card definition (production stays in charge the whole time); chapter d3 section \"Recovery testing: parallel processing and failover tests\" step 4"
+ },
+ "i3-4-c30cae00.2": {
+  "t2": "closest: none close; differs: this identifies a parallel test from real work compared side by side, against the three other test types (the definition used non-test decoys).",
+  "facts": [
+   "new standby billing system",
+   "a month",
+   "copies of the day's meter readings",
+   "customers billed from the current system",
+   "bills reconciled"
+  ],
+  "decoys": {
+   "Tabletop exercise": "a learner who thinks any planned test is a tabletop picks this",
+   "Failover testing": "a learner who thinks running the recovery site means failing over picks this",
+   "Simulation exercise": "a learner who confuses practising a response with running real work picks this"
+  },
+  "src": "card definition; chapter d3 section \"Recovery testing: parallel processing and failover tests\". Scene moved off the chapter and card example (a recovery site processing copies of live transactions for a week), per review SHOULD T1."
+ },
+ "i3-4-c30cae00.3": {
+  "t2": "closest: i3-4-a631748a.3 (fix and re-run after a missed time goal); differs: this asks what a result mismatch means in a parallel test (a recovery system fault), not what to do next.",
+  "facts": [
+   "parallel processing test",
+   "monthly bills differ for a few hundred accounts"
+  ],
+  "decoys": {
+   "Production has a billing fault to fix": "a learner who does not know production is the reference in a parallel test picks this",
+   "The test has put production's billing at risk": "a learner who thinks a parallel test touches production picks this",
+   "The switchover to the recovery site has failed": "a learner who confuses parallel processing with failover picks this"
+  },
+  "src": "card key points (compare outputs: any mismatch shows what the recovery system gets wrong; no cutover); chapter d3 section \"Recovery testing: parallel processing and failover tests\" steps 3 and 4"
+ },
+ "i3-4-c30cae00.5": {
+  "t2": "closest: none close; differs: this asks the general computing meaning of the term, not the recovery test.",
+  "facts": [],
+  "decoys": {
+   "Two sites take turns serving users each day": "a learner who reads \"parallel\" as two sites picks this",
+   "One server copies its memory to a standby in lockstep": "a learner who confuses parallel processing with lockstep redundancy picks this",
+   "Requests wait in a queue until a processor is free": "a learner who confuses scheduling with parallel processing picks this"
+  },
+  "src": "card key points (some courses teach the computing sense: several CPUs or processes share the work, a failed one isolated); chapter d3 section \"Recovery testing: parallel processing and failover tests\" (general computing meaning)"
+ },
+ "i3-4-c30cae00.6": {
+  "t2": "closest: i3-4-1b23bdb2.4 (an empty space can serve only as a cold site); differs: this decides that a parallel test needs running systems at the recovery site, which a cold site lacks.",
+  "facts": [
+   "wants a parallel processing test",
+   "recovery site is a cold site"
+  ],
+  "decoys": {
+   "It sits too close to the main site": "a learner who reads any site weakness as the blocker picks this",
+   "Its network link is slower than production's": "a learner who thinks a parallel test fails on bandwidth picks this",
+   "It has no staff on duty at night": "a learner who thinks staffing decides whether a test can run picks this"
+  },
+  "src": "chapter d3 section \"Recovery testing: parallel processing and failover tests\" step 1 (recovery system brought to operational readiness); chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" table (cold: space, power, cooling and communications only; equipment and data brought in)"
+ },
+ "i3-4-4d012c0f.0": "closest: none close; differs: this asks the definition of fault tolerance against high availability.",
+ "i3-4-4d012c0f.1": "closest: none close; differs: this compares the two by cost, which no earlier row asks.",
+ "i3-4-4d012c0f.3": "closest: i1-4-ca308a3c.6 (a clustered HSM so signing continues); differs: an accepted short pause with a tight budget decides failover over lockstep duplicates.",
+ "i3-4-4d012c0f.4": "closest: none close; differs: this reads failure events to tell no interruption from a brief failover gap.",
+ "i3-4-4d012c0f.5": "closest: i1-3-14ab29d1.0 (what downtime means in change management); differs: this asks what a five nines uptime figure still allows.",
+ "i3-4-4d012c0f.6": "closest: none close; differs: this picks the components that run duplicated at once, not a design goal or a log reading."
 }

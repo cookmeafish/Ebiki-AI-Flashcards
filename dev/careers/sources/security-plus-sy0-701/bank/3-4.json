@@ -858,6 +858,57 @@
     }
   },
   {
+    "id": "i3-4-cd363a96.4",
+    "item": "i3-4-cd363a96",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 2,
+    "cardSig": "1pn0eav",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A storage architect at an online pharmacy sets up the data feed for its hot site, which must take over orders as soon as the main site is lost.",
+    "bullets": [],
+    "ask": "Which method should keep the hot site's data in step with the main site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Shipping backup tapes to the site each week",
+        "ok": false,
+        "item": null,
+        "why": "Shipped tapes suit a cold site; a hot site needs data that is already current."
+      },
+      {
+        "t": "Restoring the nightly backup at the site each day",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Restoring backups before use is how a warm site gets its data; a hot site keeps a current copy."
+      },
+      {
+        "t": "Copying each night's snapshot to the site",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A nightly copy leaves the site up to a day behind; a hot site keeps a copy that is close to current."
+      },
+      {
+        "t": "Replicating changes to the site as they happen",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Continuous replication keeps the site's copy within minutes of the main site."
+      }
+    ],
+    "detail": "must take over orders as soon as the main site is lost",
+    "runner": null,
+    "edge": null,
+    "explain": "A hot site pairs with replication, which keeps a near-current copy and supports fast failover. Regular backups suit a warm site and shipped backups a cold one.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
     "id": "i3-4-cd363a96.5",
     "item": "i3-4-cd363a96",
     "obj": "3.4",
@@ -1827,332 +1878,6 @@
     }
   },
   {
-    "id": "i3-4-4d012c0f.0",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 0,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "definition",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "Which of the following describes fault tolerance?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Staying up nearly always, with a brief failover pause",
-        "ok": false,
-        "item": "i3-4-8f93d34f",
-        "why": "Staying up through failover, with a short pause allowed, is high availability."
-      },
-      {
-        "t": "Running on correctly through a part failure with no pause",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Fault tolerance keeps working without interruption while one or more parts fail."
-      },
-      {
-        "t": "Restoring service from backups after a failure",
-        "ok": false,
-        "item": "i3-4-0c39a8dc",
-        "why": "Restoring from backups is recovery, which follows an outage."
-      },
-      {
-        "t": "Spreading requests over servers that work independently",
-        "ok": false,
-        "item": "i3-2-a4a928bb",
-        "why": "Spreading requests over servers is load balancing, which drops failed servers."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Fault tolerance aims for zero interruption when a part fails; high availability is the wider goal of high uptime and may include a brief failover pause.",
-    "source": {
-      "card": "definition",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
-    "id": "i3-4-4d012c0f.1",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "definition",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "Which statement compares fault tolerance and high availability accurately?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Fault tolerance allows a short pause during failover",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "A short pause during failover is allowed under high availability; fault tolerance allows none."
-      },
-      {
-        "t": "High availability costs more than fault tolerance",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "Running duplicates at the same time makes fault tolerance the costlier of the two."
-      },
-      {
-        "t": "Fault tolerance costs more than high availability",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Running duplicate parts at once to avoid any pause makes fault tolerance the costlier design."
-      },
-      {
-        "t": "High availability replaces the need for backups",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "Redundant copies take on deletions and corruption, so backups are still needed."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Both rely on redundancy. Fault tolerance runs duplicates at the same time to avoid any interruption, which costs the most; high availability accepts a brief failover to cost less. Neither replaces backups.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
-    "id": "i3-4-4d012c0f.3",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "The IT manager at a garden center chain picks a design for the staff scheduling app. Staff accept a pause of up to a minute if a server fails, and the budget is tight.",
-    "bullets": [],
-    "ask": "Which design fits these needs?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Two servers running in lockstep on every operation",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "Lockstep servers avoid any pause, which the staff do not need, at the highest cost."
-      },
-      {
-        "t": "One larger server with more memory and disks",
-        "ok": false,
-        "item": "i3-1-3c8bd353",
-        "why": "A single server, however large, leaves the app down until it is repaired."
-      },
-      {
-        "t": "A faster procedure to rebuild the server",
-        "ok": false,
-        "item": "i3-1-9d816ccd",
-        "why": "A rebuild still means an outage far longer than a minute."
-      },
-      {
-        "t": "A cluster that moves the app to a standby node",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Detecting the failure and moving the app to a standby meets a one-minute pause at lower cost."
-      }
-    ],
-    "detail": "Staff accept a pause of up to a minute if a server fails, and the budget is tight",
-    "runner": null,
-    "edge": null,
-    "explain": "When a short pause is acceptable, a highly available design that detects a failure and switches costs less than a fault tolerant one that runs duplicates at the same time.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
-    "id": "i3-4-4d012c0f.4",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 4,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "artifact",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A reliability engineer at a stock exchange reads two failure events from the same night.",
-    "bullets": [],
-    "ask": "Which event shows fault tolerance at work?",
-    "artifact": {
-      "type": "log",
-      "lines": [
-        "01:12 match-engine-1: CPU module B failed; module A continued",
-        "01:12 match-engine-1: orders matched 01:11 to 01:13: 18,402, rejected: 0",
-        "03:40 market-data: node mdA missed heartbeats; feed moved to node mdB",
-        "03:40 market-data: feed unavailable 03:40:02 to 03:40:21"
-      ],
-      "mark": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    "options": [
-      {
-        "t": "The 01:12 event",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "One module failed and the other went on matching orders with none rejected: no interruption at all."
-      },
-      {
-        "t": "The 03:40 event",
-        "ok": false,
-        "item": "i3-4-8f93d34f",
-        "why": "The feed moved to another node after a gap of about 19 seconds: high availability with a brief failover."
-      },
-      {
-        "t": "Both events",
-        "ok": false,
-        "item": "i3-4-8f93d34f",
-        "why": "Only the 01:12 event ran on without a gap; the 03:40 event paused."
-      },
-      {
-        "t": "Neither event",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "The 01:12 event kept matching orders through the failure, which is fault tolerance."
-      }
-    ],
-    "detail": "orders matched 01:11 to 01:13: 18,402, rejected: 0",
-    "runner": null,
-    "edge": null,
-    "explain": "Fault tolerance shows as no interruption when a part fails. A failover that leaves a short gap is high availability.",
-    "source": {
-      "card": "example",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
-    "id": "i3-4-4d012c0f.5",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 5,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A vendor promises an online bank 99.999 percent uptime for its loan portal. A product manager tells customers this means the portal will never be down.",
-    "bullets": [],
-    "ask": "Which correction is accurate?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Five nines still allows a few minutes down each year",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Five nines leaves roughly five minutes of downtime a year, so short outages can still happen."
-      },
-      {
-        "t": "Five nines allows a few days down each year",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "A few days a year is far below five nines; that is closer to 99 percent."
-      },
-      {
-        "t": "Five nines measures restore time, not uptime",
-        "ok": false,
-        "item": "i3-4-0c39a8dc",
-        "why": "The percentage measures uptime, not how fast restores run."
-      },
-      {
-        "t": "Five nines applies only to fault tolerant designs",
-        "ok": false,
-        "item": "i3-4-4d012c0f",
-        "why": "Uptime percentages are how high availability is measured, whatever the design."
-      }
-    ],
-    "detail": "99.999 percent uptime",
-    "runner": null,
-    "edge": null,
-    "explain": "High availability is measured as a percentage of uptime. Five nines leaves a few minutes a year, so it is not the same as no interruption at all.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
-    "id": "i3-4-4d012c0f.6",
-    "item": "i3-4-4d012c0f",
-    "obj": "3.4",
-    "slot": 6,
-    "rev": 1,
-    "cardSig": "1u35ors",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "A hardware buyer at a radio broadcaster reviews the components of the on-air playout server. The station wants parts that keep the server running, with no interruption, when one of them fails.",
-    "bullets": [],
-    "ask": "Which TWO components give fault tolerance? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "A RAID 1 mirror across two disks",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Both disks hold the same data at once, so one can die and the server reads on without a pause."
-      },
-      {
-        "t": "A pair of power supplies feeding the server together",
-        "ok": true,
-        "item": "i3-4-4d012c0f",
-        "why": "Both supplies power the server at once, so losing one causes no interruption."
-      },
-      {
-        "t": "A standby server that starts when this one fails",
-        "ok": false,
-        "item": "i3-4-8f93d34f",
-        "why": "Starting a standby after a failure leaves a gap while it takes over."
-      },
-      {
-        "t": "A nightly backup of the playout library",
-        "ok": false,
-        "item": "i3-4-379545dc",
-        "why": "A backup restores data after a loss; the server stops until then."
-      },
-      {
-        "t": "A support contract with four-hour repair",
-        "ok": false,
-        "item": null,
-        "why": "A repair contract shortens an outage but does not prevent one."
-      }
-    ],
-    "detail": "keep the server running, with no interruption, when one of them fails",
-    "runner": null,
-    "edge": null,
-    "explain": "Fault tolerant components run duplicates at the same time, such as mirrored disks and redundant power supplies, so a failure causes no interruption. Standby servers, backups and repair contracts all involve some outage.",
-    "source": {
-      "card": "example",
-      "chapter": "Fault tolerance vs high availability"
-    }
-  },
-  {
     "id": "i3-4-9f5839a4.0",
     "item": "i3-4-9f5839a4",
     "obj": "3.4",
@@ -2510,6 +2235,683 @@
     }
   },
   {
+    "id": "i3-4-ce262a1d.0",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes capacity planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Letting a system grow or shrink as its load changes",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "Growing and shrinking with load is scalability, a property of a system; capacity planning decides how much is needed."
+      },
+      {
+        "t": "Keeping a service up through redundant components",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Redundancy that keeps a service up is high availability."
+      },
+      {
+        "t": "Having enough staff, systems and facilities for demand",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "Capacity planning makes sure enough people, technology and infrastructure exist for normal load, peaks and disruptions."
+      },
+      {
+        "t": "Keeping essential functions going through a disruption",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "Keeping essential work going through a disruption is continuity of operations."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Capacity planning makes sure enough people, technology and infrastructure exist to meet normal and peak demand and to keep running during disruptions. Scalability is a system property that helps it; redundancy is high availability.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.1",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which three areas does capacity planning cover for resilience?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Hardware, software and data",
+        "ok": false,
+        "item": null,
+        "why": "These are kinds of IT assets; capacity planning also covers people and the facilities underneath."
+      },
+      {
+        "t": "Confidentiality, integrity and availability",
+        "ok": false,
+        "item": "i1-2-dddf60a9",
+        "why": "These are the three security goals of the CIA triad, not the areas capacity planning covers."
+      },
+      {
+        "t": "Prevention, detection and correction",
+        "ok": false,
+        "item": null,
+        "why": "These are what security controls do, not areas of capacity."
+      },
+      {
+        "t": "People, technology and infrastructure",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "Capacity planning covers enough people, enough technology and enough infrastructure underneath it."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "For resilience, capacity planning has three parts: people (staff and skills), technology (applications, servers, services) and infrastructure (power, cooling, bandwidth, space, cloud quotas).",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.2",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about capacity planning is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sizing for the average load gives enough capacity",
+        "ok": false,
+        "item": null,
+        "why": "Systems must be sized for peak load; average sizing fails exactly when demand is highest."
+      },
+      {
+        "t": "Both too little and too much capacity cause problems",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "Too little causes outages and too much wastes money, so both are planning failures."
+      },
+      {
+        "t": "Spare capacity mainly adds cost, not resilience",
+        "ok": false,
+        "item": null,
+        "why": "Headroom is what lets a system keep up when a component fails or demand surges."
+      },
+      {
+        "t": "Reviews follow the hardware lease cycle",
+        "ok": false,
+        "item": null,
+        "why": "Plans are reviewed after incidents and major changes, as use and demand shift, not on a lease date."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Capacity planning aims between two failures: too little causes outages, too much wastes money. It sizes for peaks with headroom and is reviewed after incidents and major changes.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.3",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An online bakery runs its order site on four web servers. At the holiday peak, each server runs at about 90 percent of its limit.",
+    "bullets": [],
+    "ask": "Which capacity planning step addresses the risk if one server fails at the peak?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding headroom to cover the loss of any one machine",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "With headroom, losing one of the four still leaves enough capacity for the peak."
+      },
+      {
+        "t": "Sizing the servers for the yearly average load",
+        "ok": false,
+        "item": null,
+        "why": "Average sizing would leave even less room at the peak."
+      },
+      {
+        "t": "Moving two of the servers to a second region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance protects against regional events; the same four servers would still be overloaded after one fails."
+      },
+      {
+        "t": "Replacing the four servers with one larger server",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "One larger server removes the redundancy entirely: its failure stops the site."
+      }
+    ],
+    "detail": "each server runs at about 90 percent of its limit",
+    "runner": null,
+    "edge": null,
+    "explain": "Capacity planning adds headroom so that losing one component still leaves enough. Four servers at 90 percent leave the other three far over their limit if one fails.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.4",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "FIRST",
+    "neg": false,
+    "stem": "A new infrastructure manager at a regional newspaper must write the first capacity plan for its subscription system, which has grown each year.",
+    "bullets": [],
+    "ask": "What should the manager do FIRST?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Order hardware for the next three years of growth",
+        "ok": false,
+        "item": null,
+        "why": "Buying before measuring guesses at demand and risks both too little and too much."
+      },
+      {
+        "t": "Add spare servers to every tier of the system",
+        "ok": false,
+        "item": null,
+        "why": "Headroom is added after use and peaks are known; added blind it may be wrong for some tiers."
+      },
+      {
+        "t": "Plan a review after the next major outage",
+        "ok": false,
+        "item": null,
+        "why": "Reviews after incidents keep a plan current; they come after the plan exists."
+      },
+      {
+        "t": "Measure current use and its trends",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "Planning starts from measured use and trends, which the forecast of growth and peaks is built on."
+      }
+    ],
+    "detail": "must write the first capacity plan",
+    "runner": null,
+    "edge": null,
+    "explain": "Capacity planning runs in order: measure current use and trends, forecast growth and peaks, add headroom so one failure still leaves enough, then review after incidents and major changes.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.5",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity analyst at an insurance firm reviews the capacity sheet for its recovery site, which must carry the full production peak after a failover.",
+    "bullets": [],
+    "ask": "Which line shows a limit the recovery site would hit after a failover?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "application servers: 20 (production: 24, production peak use: 18)",
+        "network link: 10 Gbps (production: 40 Gbps, production peak use: 6 Gbps)",
+        "database licenses: 8 cores (production: 32 cores, production peak use: 28 cores)",
+        "power and cooling: rated for 22 servers (production room: 40 servers)"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-4-ce262a1d",
+        "why": "Twenty servers cover the 18 production uses at its peak."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-4-ce262a1d",
+        "why": "Ten Gbps is a quarter of production's link but more than the 6 Gbps it uses at the peak."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "Eight licensed cores cannot run the 28 cores of database work production uses at the peak."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-4-ce262a1d",
+        "why": "Power and cooling for 22 servers covers the 20 that would run."
+      }
+    ],
+    "detail": "production peak use: 28 cores",
+    "runner": null,
+    "edge": null,
+    "explain": "A capacity forecast includes the load a recovery site must carry after failover. Any part sized below production, here the database licenses, limits the whole site exactly when it is needed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-ce262a1d.6",
+    "item": "i3-4-ce262a1d",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "5f65lj",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A health insurer will take over a smaller insurer next month, adding about half again to its members. Its capacity plan was last reviewed in the spring.",
+    "bullets": [],
+    "ask": "When should the capacity plan be reviewed again?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "At the next yearly review in the spring",
+        "ok": false,
+        "item": null,
+        "why": "A fixed yearly date can miss a change this large by months."
+      },
+      {
+        "t": "Now, ahead of the merger",
+        "ok": true,
+        "item": "i3-4-ce262a1d",
+        "why": "A major change such as a merger is a trigger for reviewing capacity before it lands."
+      },
+      {
+        "t": "After the first slowdown the new members cause",
+        "ok": false,
+        "item": null,
+        "why": "Waiting for a slowdown turns planning into reacting to an outage."
+      },
+      {
+        "t": "When the current servers reach the end of their lease",
+        "ok": false,
+        "item": null,
+        "why": "Lease dates follow contracts, not demand."
+      }
+    ],
+    "detail": "will take over a smaller insurer next month",
+    "runner": null,
+    "edge": null,
+    "explain": "Capacity plans are reviewed after every incident and major change, not only on a schedule. A takeover that adds half again to the member count is such a change.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.0",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the people part of capacity planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Checking staff backgrounds before they are hired",
+        "ok": false,
+        "item": null,
+        "why": "Background checks screen people for trust; they do not make sure there are enough of them."
+      },
+      {
+        "t": "Enough skilled, cross-trained staff for all the work",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "The people part makes sure enough staff with the right skills and cross-training exist for normal and incident workloads."
+      },
+      {
+        "t": "Teaching all staff to spot suspicious emails",
+        "ok": false,
+        "item": null,
+        "why": "Teaching staff to spot fake emails is security awareness training, not staffing capacity."
+      },
+      {
+        "t": "Giving each employee only the access their job needs",
+        "ok": false,
+        "item": "i2-5-7397fe38",
+        "why": "Limiting access to what a job needs is least privilege; it says nothing about having enough staff."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The people part of capacity planning covers enough staff with the right skills, cross-training so no task depends on one person, named backups for key roles, and staffing for peaks and incidents.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.1",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which risk does cross-training mainly address in people capacity planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A staff member approving their own payments",
+        "ok": false,
+        "item": null,
+        "why": "Stopping one person from approving their own payments is separation of duties."
+      },
+      {
+        "t": "Too few staff on duty for an incident surge",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "A surge of incident work is met by surge staffing; cross-training spreads skills among the staff already there."
+      },
+      {
+        "t": "An attacker tricking staff into giving passwords",
+        "ok": false,
+        "item": null,
+        "why": "Phishing staff for passwords is addressed by awareness training, not cross-training."
+      },
+      {
+        "t": "One administrator being the only one who knows a system",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "A single person who alone knows a system is a single point of failure that cross-training removes."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Cross-training means more than one person can do each critical task, so one absence does not stop the work. A single administrator who alone knows a system is a single point of failure.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.3",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An internet provider's help desk has six staff, enough for a normal day. During last winter's regional outage, calls rose tenfold and customers waited for hours.",
+    "bullets": [],
+    "ask": "Which capacity measure fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A plan to bring in surge staff during incidents",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "Staffing for incident load means a plan to add people fast when calls surge."
+      },
+      {
+        "t": "A cross-training plan for the six staff",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Cross-training spreads skills, but six people still cannot answer ten times the calls."
+      },
+      {
+        "t": "A second help desk site in another region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A second site helps if the first is lost, not when the same few staff face ten times the calls."
+      },
+      {
+        "t": "A larger phone system with more incoming lines",
+        "ok": false,
+        "item": null,
+        "why": "More lines let more callers wait; they add no one to answer them."
+      }
+    ],
+    "detail": "calls rose tenfold and customers waited for hours",
+    "runner": null,
+    "edge": null,
+    "explain": "People capacity plans for peak and incident load, not only a normal day. A surge staffing plan brings in trained extra people when an incident multiplies the work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.4",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The incident response lead at a chemical distributor plans to retire next year. Nobody else on the security team has led a major incident.",
+    "bullets": [],
+    "ask": "Which practice addresses this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A continuity plan order of succession",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "An order of succession names who takes over a leadership post during a disruption, not who grows into a specialist role."
+      },
+      {
+        "t": "A surge staffing plan for major incidents",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Surge staff add hands during an incident; they do not replace the one person able to lead it."
+      },
+      {
+        "t": "A succession plan for the incident lead role",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "Succession planning prepares someone to take over a key role before its holder leaves."
+      },
+      {
+        "t": "A delegation of authority for incident spending",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A delegation lets someone make a specific decision; it does not build the skill to lead."
+      }
+    ],
+    "detail": "plans to retire next year. Nobody else on the security team has led a major incident",
+    "runner": null,
+    "edge": null,
+    "explain": "People capacity planning includes succession planning for key roles, so skills are passed on before someone leaves. Continuity orders of succession and delegations of authority cover who acts during a disruption.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.5",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A claims company's recovery plan moves claims handling to a recovery site 200 km away if its main office floods. All 40 claims handlers live in the same town as the main office.",
+    "bullets": [],
+    "ask": "Which people capacity measure addresses the weakness in this plan?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Training staff in another region as an alternate team",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "Staff based elsewhere and trained to step in can handle claims when one event stops the local team."
+      },
+      {
+        "t": "A succession plan for the claims manager role",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "A succession plan prepares a replacement for one role; the risk here is losing the whole team at once."
+      },
+      {
+        "t": "Cross-training the 40 handlers on each other's tasks",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Cross-training spreads skills among the same 40 people, and a flood in their town can keep all of them from working at once."
+      },
+      {
+        "t": "Named backups among the handlers for each key role",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Backups drawn from the same 40 people are lost to the same flood."
+      }
+    ],
+    "detail": "All 40 claims handlers live in the same town as the main office",
+    "runner": null,
+    "edge": null,
+    "explain": "A disruption can keep the usual staff from working at all. Contingency guidance suggests staff from another area of the organization, or contractors, trained in advance as an alternate team, so people capacity survives the event.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-00a5e857.6",
+    "item": "i3-4-00a5e857",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "8pbx8n",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The manager who directs a logistics firm's security response is in hospital for a week when ransomware hits. Two senior analysts each take charge, and their containment steps clash.",
+    "bullets": [],
+    "ask": "Which people capacity measure would have prevented this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Cross-training the analysts on each other's tools",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "The analysts could already do the work; cross-training spreads skills, not the authority to direct."
+      },
+      {
+        "t": "A surge staffing plan for large incidents",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Extra staff add hands; they do not settle who directs the response."
+      },
+      {
+        "t": "A delegation of authority for incident spending",
+        "ok": false,
+        "item": "i3-4-9f5839a4",
+        "why": "A delegation lets someone approve a specific decision, such as spending; it does not name who directs the whole response."
+      },
+      {
+        "t": "A named alternate for each key role",
+        "ok": true,
+        "item": "i3-4-00a5e857",
+        "why": "A designated alternate leads while the lead is away, so one person directs the response."
+      }
+    ],
+    "detail": "is in hospital for a week",
+    "runner": null,
+    "edge": null,
+    "explain": "Key roles need named backups. Contingency guidance has each team leader designate an alternate who acts as leader when the primary is unavailable, so a short absence leaves one person in charge.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
     "id": "i3-4-2c74369a.0",
     "item": "i3-4-2c74369a",
     "obj": "3.4",
@@ -2557,6 +2959,57 @@
     "explain": "The technology part of capacity planning makes sure applications, servers and services can handle expected demand, scaling up or out as needed. Load balancing and redundancy use that capacity; they do not size it.",
     "source": {
       "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.1",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What load should technology capacity be sized for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The average load over the whole year",
+        "ok": false,
+        "item": null,
+        "why": "Average sizing fails at peaks, when demand matters most."
+      },
+      {
+        "t": "The load the current hardware was bought for",
+        "ok": false,
+        "item": null,
+        "why": "Hardware bought for earlier demand says nothing about the peak to come."
+      },
+      {
+        "t": "The peak load, with room for growth",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Technology is sized for peak demand, not average, with room for expected growth."
+      },
+      {
+        "t": "The peak of last year, with no growth added",
+        "ok": false,
+        "item": null,
+        "why": "Demand that has grown each year will pass last year's peak."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Technology capacity is planned for peak load, not average, and from monitored trends that predict growth.",
+    "source": {
+      "card": "keyPoints",
       "chapter": "Capacity planning: people, technology and infrastructure"
     }
   },
@@ -2828,6 +3281,2400 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-2c74369a.7",
+    "item": "i3-4-2c74369a",
+    "obj": "3.4",
+    "slot": 7,
+    "rev": 1,
+    "cardSig": "uuubnx",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The scheduling database at a clinic runs as a single instance on one server, which reaches 85 percent of its processors at the weekly peak.",
+    "bullets": [],
+    "ask": "Which way of adding technology capacity fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Scaling out to more database servers",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Scaling out needs software that spreads its work over several machines; a single instance cannot."
+      },
+      {
+        "t": "Placing a load balancer in front of it",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer spreads requests over several servers; with one instance there is nothing to spread them to."
+      },
+      {
+        "t": "Scaling up to a larger machine",
+        "ok": true,
+        "item": "i3-4-2c74369a",
+        "why": "Scaling up gives the one instance more processor power, which suits software that runs on a single machine."
+      },
+      {
+        "t": "Adding cloud elasticity to the server pool",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Elasticity adds or removes servers in a pool; a single instance cannot use the extra servers."
+      }
+    ],
+    "detail": "runs as a single instance on one server",
+    "runner": null,
+    "edge": null,
+    "explain": "Technology capacity grows by scaling up (a bigger machine) or out (more machines that share the load). Software that runs as a single instance can grow only by scaling up.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.0",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the infrastructure part of capacity planning?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Power, cooling, bandwidth and space for the load",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "Infrastructure capacity covers the facilities and services underneath: network, power, cooling, space and cloud resources."
+      },
+      {
+        "t": "Battery power that bridges a short outage",
+        "ok": false,
+        "item": null,
+        "why": "A battery bridge for short outages is an uninterruptible power supply, a power resilience control."
+      },
+      {
+        "t": "Security devices placed across the network",
+        "ok": false,
+        "item": "i3-2-da1d83c4",
+        "why": "Where security devices sit is device placement."
+      },
+      {
+        "t": "A network divided into separate zones",
+        "ok": false,
+        "item": "i2-5-a7bcfccc",
+        "why": "Dividing a network into zones is segmentation."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The infrastructure part of capacity planning makes sure network bandwidth, power, cooling, data center space and cloud resources can support the load.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.1",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which item belongs to infrastructure capacity rather than technology capacity?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The number of web servers in the pool",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Servers are technology, the computing layer."
+      },
+      {
+        "t": "The licenses for the database software",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Software licenses limit the computing layer, which is technology."
+      },
+      {
+        "t": "The cooling in the server room",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "Cooling is part of the facilities underneath the computing layer."
+      },
+      {
+        "t": "The memory in each database server",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Server memory is part of the computing layer, which is technology."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Technology is the computing layer: applications, servers, services. Infrastructure is what it runs on and connects through: power, cooling, space, network bandwidth and cloud quotas.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.2",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A ticket seller's launch plan relies on its cloud setup adding up to 60 servers automatically at the peak. The team has tested the app on 20 servers.",
+    "bullets": [],
+    "ask": "What should the plan check with the cloud provider before launch?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The quota on how many servers it can start",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "Cloud accounts have quotas; a quota below 60 servers would stop scaling at the peak."
+      },
+      {
+        "t": "The group's maximum size setting",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "The maximum size is the team's own setting; the provider's limit on how many servers the account may start is separate."
+      },
+      {
+        "t": "The processor level that triggers scaling",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "The trigger decides when servers are added, not how many the account may start."
+      },
+      {
+        "t": "The time new servers take to pass health checks",
+        "ok": false,
+        "item": null,
+        "why": "Health check timing delays when a new server takes traffic; it does not limit how many can start."
+      }
+    ],
+    "detail": "adding up to 60 servers automatically at the peak",
+    "runner": null,
+    "edge": null,
+    "explain": "Elastic cloud capacity still has account quotas. Raising a quota takes a request and time, so it belongs in the plan before the peak.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.3",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT manager at a charity plans a branch office that opens in six months. The branch needs its own internet connection and a small server room.",
+    "bullets": [],
+    "ask": "Which part of the plan usually needs the longest lead time?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Building and testing the branch servers",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Servers can be built and tested in days to weeks once they arrive."
+      },
+      {
+        "t": "Getting a new carrier circuit to the building",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "A new circuit is physical infrastructure work, and physical upgrades have long lead times, so it is ordered early."
+      },
+      {
+        "t": "Writing the firewall rules for the branch",
+        "ok": false,
+        "item": null,
+        "why": "Firewall rules are configuration work, done quickly once the network exists."
+      },
+      {
+        "t": "Training the staff who will work at the branch",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Training takes days to weeks and can run alongside the build."
+      }
+    ],
+    "detail": "needs its own internet connection",
+    "runner": null,
+    "edge": null,
+    "explain": "Infrastructure capacity includes the network connections underneath the systems. Physical work such as a new circuit has a long lead time, so capacity planning orders it well before the date it is needed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.4",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A regional retailer moves its applications from its own data center to a public cloud provider. The IT director asks which capacity work the provider takes on.",
+    "bullets": [],
+    "ask": "Which capacity work moves to the provider?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sizing the applications for peak demand",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "How much the customer's applications need at peak stays with the customer."
+      },
+      {
+        "t": "Power, cooling and floor space for the servers",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "The provider runs the facilities under its services, so these physical capacities move to it."
+      },
+      {
+        "t": "Staffing the help desk for incidents",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "The retailer's staff and incident workload stay with the retailer."
+      },
+      {
+        "t": "Account quotas for the resources it uses",
+        "ok": false,
+        "item": "i3-4-37be8c67",
+        "why": "Quotas are set per account; the customer must watch them and ask for increases."
+      }
+    ],
+    "detail": "moves its applications from its own data center to a public cloud provider",
+    "runner": null,
+    "edge": null,
+    "explain": "In the cloud, the provider runs the hardware, networking and facilities underneath its services, so power, cooling and space move to it. Sizing the applications, account quotas and staffing remain the customer's work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-37be8c67.5",
+    "item": "i3-4-37be8c67",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "14tulvv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A design firm copies its nightly backup to an offsite store over its internet link. As data has grown, the copy now takes 11 hours and runs into the working day.",
+    "bullets": [],
+    "ask": "Which capacity area should the firm look at first?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Backup software licenses",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Licenses limit how many systems can be backed up, not how fast the copy travels."
+      },
+      {
+        "t": "Offsite store's storage quota",
+        "ok": false,
+        "item": "i3-4-37be8c67",
+        "why": "A storage quota limits how much the store can hold, not how long the copy takes to arrive."
+      },
+      {
+        "t": "Network bandwidth",
+        "ok": true,
+        "item": "i3-4-37be8c67",
+        "why": "The copy travels over the link, so its bandwidth is the infrastructure limit to plan for."
+      },
+      {
+        "t": "Backup server disk space",
+        "ok": false,
+        "item": "i3-4-2c74369a",
+        "why": "Disk space decides how much can be stored, not how long sending takes."
+      }
+    ],
+    "detail": "copies its nightly backup to an offsite store over its internet link",
+    "runner": null,
+    "edge": null,
+    "explain": "Network bandwidth is part of infrastructure capacity. As data grows, a link sized for yesterday stretches backup windows past their limit.",
+    "source": {
+      "card": "definition",
+      "chapter": "Capacity planning: people, technology and infrastructure"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.0",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes resilience and recovery testing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Checking software for flaws an attacker could use",
+        "ok": false,
+        "item": null,
+        "why": "Looking for exploitable flaws is vulnerability scanning or penetration testing."
+      },
+      {
+        "t": "Checking that continuity plans work when needed",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "Recovery testing checks that the plans actually work, from discussions to real switchovers."
+      },
+      {
+        "t": "Checking that backup jobs finished without errors",
+        "ok": false,
+        "item": null,
+        "why": "A finished job shows a copy was made, not that recovery works."
+      },
+      {
+        "t": "Checking that a change was approved before release",
+        "ok": false,
+        "item": null,
+        "why": "Confirming approval is part of change management."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery testing checks that recovery and continuity plans work, using tabletop exercises, simulations, parallel processing and failover tests, from low-risk discussions to real switchovers.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.1",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about recovery testing is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Testing finds gaps that a written plan hides",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "Untested plans often fail on small things, such as an old phone number or a backup nobody can open."
+      },
+      {
+        "t": "Sign-off by management proves a plan works",
+        "ok": false,
+        "item": null,
+        "why": "Approval shows agreement with a plan, not that it works."
+      },
+      {
+        "t": "Testing is mainly needed when a plan is first written",
+        "ok": false,
+        "item": null,
+        "why": "Plans are tested on a schedule and after major changes, because systems and people change."
+      },
+      {
+        "t": "High and low impact plans are usually tested the same way",
+        "ok": false,
+        "item": null,
+        "why": "Test types range from discussion to a real switchover, and their depth rises with the system's impact."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Untested plans often fail. Tests are repeated on a schedule and after major changes, matched to the system's importance, and their lessons are recorded.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.2",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A hospital moved its patient records system to a new data center last month. Its recovery plan was last tested two years ago, on the old setup.",
+    "bullets": [],
+    "ask": "What should happen next?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Wait for next year's scheduled recovery test",
+        "ok": false,
+        "item": null,
+        "why": "A major change such as a move is a trigger to test again, not to wait for the calendar."
+      },
+      {
+        "t": "Test the plan again on the new data center",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "A move to a new data center is a major change, so the recovery plan is tested again."
+      },
+      {
+        "t": "Update the plan's addresses and contacts only",
+        "ok": false,
+        "item": null,
+        "why": "Updating the text keeps the plan current on paper; only a test shows it works on the new setup."
+      },
+      {
+        "t": "Run a vulnerability scan of the new data center",
+        "ok": false,
+        "item": null,
+        "why": "A vulnerability scan looks for security flaws, not whether recovery works."
+      }
+    ],
+    "detail": "moved its patient records system to a new data center last month",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery testing is repeated on a schedule and after major changes. A move to a new data center changes addresses, systems and steps, so the old result no longer proves the plan.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.3",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A failover test at a shipping company found an outdated phone list and a missing firewall rule. The team closed the test as soon as the switch worked, and the next test hit both problems again.",
+    "bullets": [],
+    "ask": "Which testing step did the team skip?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Running a tabletop exercise before the failover",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "Starting with a discussion helps, but it would not stop found problems coming back."
+      },
+      {
+        "t": "Measuring the switch time against the plan",
+        "ok": false,
+        "item": null,
+        "why": "Timing the switch matters, but the repeat came from problems found and never fixed."
+      },
+      {
+        "t": "Recording each issue and fixing the plan",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "Lessons from each test are documented and fixed, or the same problems return."
+      },
+      {
+        "t": "Getting the test window approved in advance",
+        "ok": false,
+        "item": null,
+        "why": "Approval of the window governs when the test runs, not whether its findings get fixed."
+      }
+    ],
+    "detail": "the next test hit both problems again",
+    "runner": null,
+    "edge": null,
+    "explain": "Every recovery test ends by documenting lessons learned and updating the plan. A test whose findings are not recorded finds the same problems next time.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.4",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which approach to a recovery testing program follows the usual guidance?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Start with a failover and use tabletops if it fails",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Starting at the riskiest test invites an avoidable outage."
+      },
+      {
+        "t": "Pick one test type and repeat it every year",
+        "ok": false,
+        "item": null,
+        "why": "Each test type finds problems the others miss, so programs use several."
+      },
+      {
+        "t": "Start with tabletops and add riskier tests later",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "The test types form a ladder: cheap discussion first, then hands-on, then real switchovers for critical systems."
+      },
+      {
+        "t": "Start with simulations, since tabletops prove nothing",
+        "ok": false,
+        "item": "i3-4-a631748a",
+        "why": "Tabletops are cheap and find most planning gaps, so programs start there before hands-on tests."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery tests form a ladder from tabletop to simulation, parallel processing and failover. Programs start low and move up, running a real failover on a schedule for the most critical systems.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.5",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which order runs from the least to the most risk to production?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Tabletop, parallel processing, simulation, failover",
+        "ok": false,
+        "item": "i3-4-c30cae00",
+        "why": "A simulation touches only test systems, so it carries less risk than parallel processing on recovery systems."
+      },
+      {
+        "t": "Tabletop, failover, simulation, parallel processing",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "A failover switches production, so it carries the most risk, not the second least."
+      },
+      {
+        "t": "Tabletop, simulation, failover, parallel processing",
+        "ok": false,
+        "item": "i3-4-c30cae00",
+        "why": "Parallel processing leaves production in charge, so it is less risky than a failover."
+      },
+      {
+        "t": "Tabletop, simulation, parallel processing, failover",
+        "ok": true,
+        "item": "i3-4-8d6ad6a0",
+        "why": "Discussion, then a controlled practice, then real workload beside production, then a real switch."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop touches nothing, a simulation touches test systems, parallel processing runs recovery systems beside production, and a failover switches production itself.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-8d6ad6a0.6",
+    "item": "i3-4-8d6ad6a0",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "djc11q",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity manager at a bank must give its regulator evidence that the recovery data center processes real transactions correctly.",
+    "bullets": [],
+    "ask": "Which TWO test types give that evidence? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise with the recovery team",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A tabletop is discussion; no transactions are processed anywhere."
+      },
+      {
+        "t": "A parallel processing test",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "The recovery center processes the same real work beside production, and its results are compared."
+      },
+      {
+        "t": "A simulation in an isolated test network",
+        "ok": false,
+        "item": "i3-4-a631748a",
+        "why": "A simulation acts out the response on test systems, not on real transactions."
+      },
+      {
+        "t": "A failover test to the recovery center",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Operations move to the recovery center, which then processes real transactions."
+      },
+      {
+        "t": "A review of the written recovery plan",
+        "ok": false,
+        "item": null,
+        "why": "Reading the plan proves nothing about how the systems process work."
+      }
+    ],
+    "detail": "processes real transactions correctly",
+    "runner": null,
+    "edge": null,
+    "explain": "Parallel processing and failover are the two tests that put real workload on the recovery systems. A tabletop is discussion only, and a simulation runs in a controlled, isolated setting.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.0",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a tabletop exercise?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A meeting where a board approves a planned change",
+        "ok": false,
+        "item": null,
+        "why": "A board approving a change is change management."
+      },
+      {
+        "t": "A class that teaches staff the security policy",
+        "ok": false,
+        "item": null,
+        "why": "Teaching policy is awareness training; a tabletop works through a scenario."
+      },
+      {
+        "t": "A review of logs after an incident has ended",
+        "ok": false,
+        "item": null,
+        "why": "Reviewing logs after an event is incident analysis, not an exercise."
+      },
+      {
+        "t": "A discussion where staff talk through a scenario",
+        "ok": true,
+        "item": "i3-4-596a4f90",
+        "why": "Key staff talk step by step through how they would respond, without touching any systems."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop exercise is discussion only: key staff walk through a scenario step by step, guided by a facilitator, without touching any systems.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.1",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which role presents the scenario in a tabletop exercise?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A facilitator",
+        "ok": true,
+        "item": "i3-4-596a4f90",
+        "why": "A facilitator presents the scenario and asks questions as it develops."
+      },
+      {
+        "t": "An auditor",
+        "ok": false,
+        "item": null,
+        "why": "An audit judges a plan against requirements; it does not run the scenario."
+      },
+      {
+        "t": "The on-call incident lead",
+        "ok": false,
+        "item": null,
+        "why": "The on-call lead handles real incidents; in a tabletop the facilitator leads."
+      },
+      {
+        "t": "The engineer running a switchover",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Switching systems over is a failover test; a tabletop touches no systems."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "In a tabletop exercise, a facilitator presents a scenario and asks questions as it unfolds; participants discuss roles, decisions and communications.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.2",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A dental chain's managers hold a tabletop exercise on a ransomware outage at head office.",
+    "bullets": [],
+    "ask": "Which finding could this exercise produce?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The backup server restores at half the needed speed",
+        "ok": false,
+        "item": null,
+        "why": "Restore speed shows only when someone actually runs a restore."
+      },
+      {
+        "t": "The two teams each expected the other to call the insurer",
+        "ok": true,
+        "item": "i3-4-596a4f90",
+        "why": "Gaps in roles and communication are what talking a scenario through reveals."
+      },
+      {
+        "t": "The recovery site link drops when real traffic arrives",
+        "ok": false,
+        "item": null,
+        "why": "Link behaviour under load shows only with real traffic."
+      },
+      {
+        "t": "The failover script points at the old database address",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "A broken script shows when it is run, as in a failover test."
+      }
+    ],
+    "detail": "hold a tabletop exercise",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop finds gaps in roles, communication and procedures. Problems that appear only when systems run, such as restore speed or a broken script, need hands-on tests.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.3",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A hotel group holds a tabletop on a fire at its data center with only the IT team in the room. The recovery plan also gives tasks to the front desk managers, the facilities team and the communications office.",
+    "bullets": [],
+    "ask": "Which change would make the next tabletop more useful?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Holding it twice a year with the IT team",
+        "ok": false,
+        "item": null,
+        "why": "More sessions with the same people still leave out the other groups the plan relies on."
+      },
+      {
+        "t": "Sending the other groups a summary afterward",
+        "ok": false,
+        "item": null,
+        "why": "A summary tells them the outcome but never tests how they would act or coordinate."
+      },
+      {
+        "t": "Including the leads of those other groups",
+        "ok": true,
+        "item": "i3-4-596a4f90",
+        "why": "A tabletop tests roles and coordination, so everyone the plan gives a task should take part."
+      },
+      {
+        "t": "Making the scenario harder for the IT team",
+        "ok": false,
+        "item": null,
+        "why": "A harder scenario tests IT more deeply but still leaves the other groups out."
+      }
+    ],
+    "detail": "with only the IT team in the room",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop finds gaps in roles, coordination and communication, so it brings together the key people the plan names. Guidance for tabletops asks that all of the plan's main points of contact take part.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.4",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A bank has run only tabletop exercises for its payment system for three years. Its auditor says this is not enough for a system of such high impact.",
+    "bullets": [],
+    "ask": "What should the bank add?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Quarterly tabletops instead of yearly ones",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "More frequent discussion still never runs the systems."
+      },
+      {
+        "t": "An outside facilitator for the tabletops",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A new facilitator changes who leads the talk, not whether recovery is proven."
+      },
+      {
+        "t": "A review of the plan by the auditor",
+        "ok": false,
+        "item": null,
+        "why": "A plan review is still on paper; it proves nothing about the systems."
+      },
+      {
+        "t": "A failover test to the alternate site",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "High impact systems need exercises that include a failover to the alternate location."
+      }
+    ],
+    "detail": "run only tabletop exercises for its payment system",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop finds gaps in roles and procedures but runs nothing. For the highest impact systems, guidance expects exercises that include a failover to the alternate location.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.5",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Midway through a tabletop on losing the main database, an IT manager offers to unplug the production database server to see whether the standby really takes over.",
+    "bullets": [],
+    "ask": "What would this step turn the exercise into?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A more detailed tabletop exercise",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "Once a system is touched, it is no longer a tabletop."
+      },
+      {
+        "t": "A failover test",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Cutting the primary to see the standby take over is a failover test, with real outage risk."
+      },
+      {
+        "t": "A simulation",
+        "ok": false,
+        "item": "i3-4-a631748a",
+        "why": "A simulation acts out the response on test or isolated systems; unplugging the production server touches production."
+      },
+      {
+        "t": "A parallel processing test",
+        "ok": false,
+        "item": "i3-4-c30cae00",
+        "why": "Parallel processing runs the recovery system beside production without cutting anything."
+      }
+    ],
+    "detail": "unplug the production database server",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop is discussion only; if anyone touches a system it is no longer a tabletop. Cutting the production primary to watch the standby take over is a failover test, which needs its own plan and window.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-596a4f90.6",
+    "item": "i3-4-596a4f90",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "fsnfsv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about tabletop exercises is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They prove that backups can be restored",
+        "ok": false,
+        "item": null,
+        "why": "Proving a restore needs someone to run one; a tabletop only talks."
+      },
+      {
+        "t": "They need an isolated network to run in",
+        "ok": false,
+        "item": null,
+        "why": "An isolated setting is for a simulation, where staff act out steps on systems."
+      },
+      {
+        "t": "They cost little and put no system at risk",
+        "ok": true,
+        "item": "i3-4-596a4f90",
+        "why": "Nothing is touched, so a tabletop is the cheapest test and carries no system risk."
+      },
+      {
+        "t": "They are mostly held to review a real outage",
+        "ok": false,
+        "item": null,
+        "why": "A tabletop is practice on an imagined scenario; a review of a real outage is a lessons learned step."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A tabletop exercise is the cheapest and lowest-risk recovery test, because no system is touched. That is also its limit: it proves nothing about the systems themselves.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.0",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a failover test?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Spreading requests across servers that share load",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Spreading requests over servers is load balancing."
+      },
+      {
+        "t": "Restoring last night's backup onto a spare server",
+        "ok": false,
+        "item": null,
+        "why": "Restoring a backup to a spare proves the backup, not that a standby takes over."
+      },
+      {
+        "t": "Switching operations to the standby to prove it works",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "A failover test actually switches operations to the redundant system or site, then usually switches back."
+      },
+      {
+        "t": "Undoing a change that failed during its window",
+        "ok": false,
+        "item": "i1-3-f9c862ac",
+        "why": "Undoing a failed change is a backout plan."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A failover test actually switches operations from the primary system or site to the redundant one to prove it takes over correctly, then usually switches back.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.1",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about failover tests is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They carry a risk of a real outage",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "A real switchover can go wrong and stop production, so it needs planning and a window."
+      },
+      {
+        "t": "They leave production untouched throughout",
+        "ok": false,
+        "item": null,
+        "why": "Leaving production untouched describes a simulation or parallel test."
+      },
+      {
+        "t": "They are held as a discussion with no systems",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A discussion with no systems is a tabletop exercise."
+      },
+      {
+        "t": "They need little planning when failover is automatic",
+        "ok": false,
+        "item": null,
+        "why": "Even an automatic failover is tested in a planned window with a way back, because the switch can still fail."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Only a failover test proves that the switch itself works, and it is the one test that can cause a real outage. It is planned in a window, with a way back.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.2",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A food distributor's team must prove that its new standby database can take over, including the name changes and access rights that move users to it.",
+    "bullets": [],
+    "ask": "Which test gives this proof?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise on losing the database",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "Talking it through cannot show that names and access rights actually move."
+      },
+      {
+        "t": "A restore of last night's backup to a test server",
+        "ok": false,
+        "item": null,
+        "why": "A restore proves the backup is usable, not that users move to the standby."
+      },
+      {
+        "t": "A week of output comparison with production",
+        "ok": false,
+        "item": null,
+        "why": "Comparing outputs proves the standby computes correctly, not that the switch works."
+      },
+      {
+        "t": "A real switchover between the systems",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Only an actual switchover proves routing, name resolution and permissions all move."
+      }
+    ],
+    "detail": "including the name changes and access rights that move users to it",
+    "runner": null,
+    "edge": null,
+    "explain": "A failover test is the only one that proves the switch itself works, including routing, name resolution and permissions.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.3",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A team schedules a failover test of its order system for a Sunday morning.",
+    "bullets": [],
+    "ask": "Which item must the test plan include?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A script for staff to talk through the scenario",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A discussion script belongs to a tabletop; a failover actually switches systems."
+      },
+      {
+        "t": "Steps and a time window to switch back",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "A real switchover needs a planned window and a way back to the primary."
+      },
+      {
+        "t": "A copy of live orders to compare outputs",
+        "ok": false,
+        "item": null,
+        "why": "Comparing outputs is how parallel processing judges a recovery system."
+      },
+      {
+        "t": "An isolated network so production is untouched",
+        "ok": false,
+        "item": null,
+        "why": "Isolation from production describes a simulation; a failover moves production."
+      }
+    ],
+    "detail": "schedules a failover test",
+    "runner": null,
+    "edge": null,
+    "explain": "A failover test is planned with a window and a way back: switch to the standby, run real work, measure against the recovery objectives, then fail back and record what broke.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.4",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "In a failover test, the standby took 3 hours to take over and was missing the last 40 minutes of orders. The plan sets an RTO of 4 hours and an RPO of 15 minutes.",
+    "bullets": [],
+    "ask": "What does the result show?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The RTO was met; the RPO was missed",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Three hours is within the 4-hour time limit, but 40 minutes of lost orders exceeds the 15-minute data loss limit."
+      },
+      {
+        "t": "The RTO was missed; the RPO was met",
+        "ok": false,
+        "item": "i5-2-b76c1c3b",
+        "why": "This swaps them: RTO is time to recover, RPO is how much data may be lost."
+      },
+      {
+        "t": "The RTO and the RPO were both met",
+        "ok": false,
+        "item": "i5-2-d9427fd8",
+        "why": "The data loss of 40 minutes passes the 15-minute RPO."
+      },
+      {
+        "t": "The RTO and the RPO were both missed",
+        "ok": false,
+        "item": "i5-2-b76c1c3b",
+        "why": "The 3-hour takeover is within the 4-hour RTO."
+      }
+    ],
+    "detail": "took 3 hours to take over and was missing the last 40 minutes of orders",
+    "runner": null,
+    "edge": null,
+    "explain": "Failover tests measure the time taken against the recovery time objective and the data lost against the recovery point objective. Here the time passed and the data loss did not.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.5",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A staffing agency runs its payroll application from a primary data center. Before signing a new contract, its security director wants to confirm that the agency's recovery provider can meet the recovery time objective.",
+    "bullets": [],
+    "ask": "Which test should the director require?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise with the provider's staff",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A discussion finds planning gaps but cannot measure how long a real takeover takes."
+      },
+      {
+        "t": "A real switchover to the provider's standby",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Only an actual switchover measures the time taken against the recovery time objective."
+      },
+      {
+        "t": "A walkthrough of the provider's recovery plan",
+        "ok": false,
+        "item": null,
+        "why": "Reviewing a plan on paper cannot produce a timed result for the recovery time objective."
+      },
+      {
+        "t": "A review of the provider's audit reports",
+        "ok": false,
+        "item": null,
+        "why": "Audit reports show compliance but do not prove the provider can meet the recovery time objective."
+      }
+    ],
+    "detail": "can meet the recovery time objective",
+    "runner": null,
+    "edge": null,
+    "explain": "A failover test switches operations to the standby and measures the time taken against the recovery time objective. Only this test type produces a timed result that proves the provider can meet the target.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-d282abd1.6",
+    "item": "i3-4-d282abd1",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "4g2j3l",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A travel agency's failover test log is reviewed the next morning.",
+    "bullets": [],
+    "ask": "Which problem does the log show?",
+    "artifact": {
+      "type": "log",
+      "lines": [
+        "01:00 primary booking system taken offline",
+        "01:14 standby serving users, newest booking matches the primary's",
+        "03:00 fail back to primary started",
+        "03:25 primary serving users",
+        "03:40 41 bookings made on the standby not found on the primary"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "options": [
+      {
+        "t": "Takeover by the standby was too slow",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "The standby served users 14 minutes after the cut, which the log shows as normal."
+      },
+      {
+        "t": "Work done on the standby was lost on return",
+        "ok": true,
+        "item": "i3-4-d282abd1",
+        "why": "Bookings taken during the test never reached the primary when it took over again."
+      },
+      {
+        "t": "The standby took over without the newest bookings",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Line 2 shows the standby started with the primary's newest booking; the loss came on the way back."
+      },
+      {
+        "t": "Fail back took longer than the takeover window allowed",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "The log sets no takeover window; the problem it shows is the missing bookings after the return."
+      }
+    ],
+    "detail": "41 bookings made on the standby not found on the primary",
+    "runner": null,
+    "edge": null,
+    "explain": "A failover test covers the return as well as the switch. Data changed on the standby must reach the primary on fail back, or the test itself loses work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.0",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a simulation in recovery testing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sending staff to the recovery site after a disaster",
+        "ok": false,
+        "item": null,
+        "why": "Going to the recovery site in a real disaster is the response itself, not practice."
+      },
+      {
+        "t": "Acting out a response for real, away from production",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "People carry out their actions as if the event were real, in a controlled setting that leaves production alone."
+      },
+      {
+        "t": "Reviewing a plan document line by line",
+        "ok": false,
+        "item": null,
+        "why": "Reading the plan through is a checklist review, with no actions performed."
+      },
+      {
+        "t": "Watching live systems for signs of an attack",
+        "ok": false,
+        "item": null,
+        "why": "Watching systems for attacks is monitoring."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A simulation is a realistic practice run: people carry out their duties as if the event were real, but in a controlled way that does not affect production.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.1",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What sets a simulation apart from a tabletop exercise?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It switches production over to the standby",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Switching production is a failover test."
+      },
+      {
+        "t": "It has people carry out actions, not just talk",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "A simulation has people perform their duties; a tabletop only discusses them."
+      },
+      {
+        "t": "It costs less and disrupts less than a tabletop",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A tabletop is the cheapest test; a simulation costs more."
+      },
+      {
+        "t": "It needs no scenario for people to follow",
+        "ok": false,
+        "item": null,
+        "why": "Both are built on a scenario; the difference is acting versus talking."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A simulation is more hands-on than a tabletop and less risky than a failover: people act out their duties in a controlled setting, while production keeps running.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.2",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security manager at an engineering firm wants to learn how many staff open a fake invoice email and whether the mail filter flags it.",
+    "bullets": [],
+    "ask": "Which activity fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise on email fraud",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "Discussing fraud shows what people say they would do, not what they actually click."
+      },
+      {
+        "t": "A class on spotting fake emails",
+        "ok": false,
+        "item": null,
+        "why": "A class teaches staff; it does not measure who clicks or test the filter."
+      },
+      {
+        "t": "A review of the mail filter's logs",
+        "ok": false,
+        "item": null,
+        "why": "Logs show past mail; they do not test staff with a controlled fake message."
+      },
+      {
+        "t": "A simulated phishing campaign",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "Sending a controlled fake email shows who clicks and whether filters catch it."
+      }
+    ],
+    "detail": "how many staff open a fake invoice email and whether the mail filter flags it",
+    "runner": null,
+    "edge": null,
+    "explain": "Simulation also covers simulated attacks: a fake phishing campaign shows who clicks and whether email filters catch it, which training or discussion cannot measure.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.3",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a simulation, staff bring up a magazine publisher's order system in an isolated network. It takes them 6 hours; the plan's recovery goal is 4 hours.",
+    "bullets": [],
+    "ask": "What should the team do with this result?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Fix the slow steps and test again",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "A simulation is timed against the recovery objective; a miss means fixing the plan and testing again."
+      },
+      {
+        "t": "Raise the recovery goal to 6 hours to match",
+        "ok": false,
+        "item": null,
+        "why": "The goal comes from what the business can tolerate; moving it to fit a slow test hides the gap."
+      },
+      {
+        "t": "Run a failover test next to confirm the time",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Moving to the riskiest test before fixing a known gap risks a real outage."
+      },
+      {
+        "t": "Record the time and wait for next year's test",
+        "ok": false,
+        "item": null,
+        "why": "Recording it is a start, but the gap stays until the slow steps are fixed and tested again."
+      }
+    ],
+    "detail": "It takes them 6 hours; the plan's recovery goal is 4 hours",
+    "runner": null,
+    "edge": null,
+    "explain": "Simulations are timed and compared with the recovery objectives. A result that misses the goal is a finding: fix the slow steps and run the simulation again.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.4",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which term does NIST contingency guidance use for a hands-on exercise where staff perform their duties in a simulated environment?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "NIST describes a tabletop as discussion-based only."
+      },
+      {
+        "t": "A full-interruption test",
+        "ok": false,
+        "item": null,
+        "why": "A full-interruption test stops the primary, which is not a simulated environment."
+      },
+      {
+        "t": "A functional exercise",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "NIST calls hands-on exercises in a simulated operational environment functional exercises."
+      },
+      {
+        "t": "A checklist review",
+        "ok": false,
+        "item": null,
+        "why": "A checklist review reads through the plan; nobody performs duties."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "NIST guidance names tabletop exercises (discussion) and functional exercises (staff perform duties in a simulated environment). The course's simulation matches the functional exercise.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-a631748a.5",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A city council has held yearly tabletop exercises on losing its permit system. It now plans its first simulation.",
+    "bullets": [],
+    "ask": "Which TWO can the simulation show that the tabletops could not? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Whether staff can carry out the restore in time",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "Staff perform the restore, so the time it takes is measured."
+      },
+      {
+        "t": "Whether the switch of users to the standby works",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "A simulation leaves production alone, so the switch is proven only by a failover test."
+      },
+      {
+        "t": "Whether staff know their roles in the plan",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "Tabletops already test roles through discussion."
+      },
+      {
+        "t": "Whether the backups can actually be restored",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "Restoring the backups in a test setting proves they are usable."
+      },
+      {
+        "t": "Whether its output on live work matches production's",
+        "ok": false,
+        "item": "i3-4-c30cae00",
+        "why": "Matching production's output on live work is what parallel processing shows."
+      }
+    ],
+    "detail": "It now plans its first simulation",
+    "runner": null,
+    "edge": null,
+    "explain": "A simulation proves that people, procedures and backups work, by acting the response out in a controlled setting. Switchover and matching live output need failover and parallel tests.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: tabletop exercises and simulations"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.0",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a parallel processing test?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Copying each change to a second site as it happens",
+        "ok": false,
+        "item": null,
+        "why": "Copying changes as they happen is replication, a way to keep data current."
+      },
+      {
+        "t": "Comparing a standby's output on live work with production",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "The recovery system processes the same real work, and its results are compared with production's."
+      },
+      {
+        "t": "Spreading user requests over two active sites",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Two sites both serving users is active/active operation."
+      },
+      {
+        "t": "Keeping a standby site ready with current data",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A ready site with current data is a hot site, not a test."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "In a parallel processing test, the recovery system runs alongside production on the same real workload, and its results are compared to prove it works. Production stays in charge throughout.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.1",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which system serves the real work during a parallel processing test?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Production, for the whole test",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "Production stays in charge throughout; nothing is switched over."
+      },
+      {
+        "t": "The recovery system, once it is ready",
+        "ok": false,
+        "item": null,
+        "why": "Handing the work to the recovery system would be a switchover, which a parallel test never does."
+      },
+      {
+        "t": "The recovery system, for half the test",
+        "ok": false,
+        "item": null,
+        "why": "A parallel test never hands real work to the recovery system."
+      },
+      {
+        "t": "Both, each serving half the customers",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Splitting customers between two systems is active/active operation, not a test."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Production stays in charge the whole time in a parallel test, so a problem found in the recovery system never reaches customers.",
+    "source": {
+      "card": "definition",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.2",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An energy retailer has a new standby billing system. For a month, it runs each night's billing on copies of the day's meter readings while customers are still billed from the current system, and analysts reconcile the two sets of bills.",
+    "bullets": [],
+    "ask": "Which recovery test is this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Tabletop exercise",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A tabletop touches no systems; here the recovery site processes real work."
+      },
+      {
+        "t": "Failover testing",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "Nothing is switched: customers are still billed from the current system."
+      },
+      {
+        "t": "Parallel processing",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "The recovery site runs the same real work beside production and its results are compared."
+      },
+      {
+        "t": "Simulation exercise",
+        "ok": false,
+        "item": "i3-4-a631748a",
+        "why": "A simulation practises the response in an isolated setting; here the standby processes copies of real work."
+      }
+    ],
+    "detail": "on copies of the day's meter readings while customers are still billed from the current system",
+    "runner": null,
+    "edge": null,
+    "explain": "Running the same real work on the recovery system and comparing results, while production stays in charge, is a parallel processing test.",
+    "source": {
+      "card": "example",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.3",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a parallel processing test at a water utility, the recovery system's monthly bills differ from production's for a few hundred accounts.",
+    "bullets": [],
+    "ask": "What does the mismatch show?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Production has a billing fault to fix",
+        "ok": false,
+        "item": null,
+        "why": "Production stays in charge and is the reference; a mismatch shows what the recovery system gets wrong."
+      },
+      {
+        "t": "The switchover to the recovery site has failed",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "A parallel test never switches over, so it says nothing about the switch."
+      },
+      {
+        "t": "The test has put production's billing at risk",
+        "ok": false,
+        "item": null,
+        "why": "Production stays in charge throughout, so a fault in the recovery system does not reach customers."
+      },
+      {
+        "t": "The standby would bill customers wrongly after a switch",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "A mismatch shows what the recovery system gets wrong, so it would send wrong bills if it took over."
+      }
+    ],
+    "detail": "differ from production's for a few hundred accounts",
+    "runner": null,
+    "edge": null,
+    "explain": "A parallel test compares the recovery system's results with production's. Any mismatch shows what the recovery system gets wrong, found while production stays in charge.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.5",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What does parallel processing mean in its general computing sense?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Two sites take turns serving users each day",
+        "ok": false,
+        "item": null,
+        "why": "Alternating sites is a scheduling choice, not parallel processing."
+      },
+      {
+        "t": "Many processors share work; a failed one is isolated",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "In the computing sense, several processors or systems share the work at once, and in fault tolerant designs a failed one can be removed while the rest go on."
+      },
+      {
+        "t": "One server copies its memory to a standby in lockstep",
+        "ok": false,
+        "item": null,
+        "why": "Lockstep mirroring is a fault tolerant design, not parallel processing."
+      },
+      {
+        "t": "Requests wait in a queue until a processor is free",
+        "ok": false,
+        "item": null,
+        "why": "Queuing work for one processor is the opposite of processing in parallel."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "In its general computing sense, parallel processing means several processors or systems share the work, so a failed one is removed while the rest carry on. Both meanings are taught for this item.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-c30cae00.6",
+    "item": "i3-4-c30cae00",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "1yxnhea",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A wholesaler wants to run a parallel processing test at its recovery site, which is a cold site.",
+    "bullets": [],
+    "ask": "Which of the following stops that test at this site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It has no equipment to run the work",
+        "ok": true,
+        "item": "i3-4-c30cae00",
+        "why": "A parallel test needs a working recovery system that processes the same work as production; a cold site has none until equipment is brought in."
+      },
+      {
+        "t": "It sits too close to the main site",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance matters for surviving a shared disaster, not for whether a test can run."
+      },
+      {
+        "t": "Its network link is slower than production's",
+        "ok": false,
+        "item": "i3-4-37be8c67",
+        "why": "A slower link can limit how much copied work arrives; it does not stop the test the way an empty site does."
+      },
+      {
+        "t": "It has no staff on duty at night",
+        "ok": false,
+        "item": "i3-4-00a5e857",
+        "why": "Staff can be sent for a test; missing systems cannot be worked around."
+      }
+    ],
+    "detail": "which is a cold site",
+    "runner": null,
+    "edge": null,
+    "explain": "A parallel test runs the recovery system beside production on real work, so the recovery site needs working systems. A cold site has space, power, cooling and communications, with equipment and data brought in only when needed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.0",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes fault tolerance?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Staying up nearly always, with a brief failover pause",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Staying up through failover, with a short pause allowed, is high availability."
+      },
+      {
+        "t": "Running on correctly through a part failure with no pause",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Fault tolerance keeps working without interruption while one or more parts fail."
+      },
+      {
+        "t": "Restoring service from backups after a failure",
+        "ok": false,
+        "item": "i3-4-0c39a8dc",
+        "why": "Restoring from backups is recovery, which follows an outage."
+      },
+      {
+        "t": "Spreading requests over servers that work independently",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Spreading requests over servers is load balancing, which drops failed servers."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerance aims for zero interruption when a part fails; high availability is the wider goal of high uptime and may include a brief failover pause.",
+    "source": {
+      "card": "definition",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.1",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement compares fault tolerance and high availability accurately?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Fault tolerance allows a short pause during failover",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "A short pause during failover is allowed under high availability; fault tolerance allows none."
+      },
+      {
+        "t": "High availability costs more than fault tolerance",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Running duplicates at the same time makes fault tolerance the costlier of the two."
+      },
+      {
+        "t": "Fault tolerance costs more than high availability",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Running duplicate parts at once to avoid any pause makes fault tolerance the costlier design."
+      },
+      {
+        "t": "High availability replaces the need for backups",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Redundant copies take on deletions and corruption, so backups are still needed."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Both rely on redundancy. Fault tolerance runs duplicates at the same time to avoid any interruption, which costs the most; high availability accepts a brief failover to cost less. Neither replaces backups.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.3",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The IT manager at a garden center chain picks a design for the staff scheduling app. Staff accept a pause of up to a minute if a server fails, and the budget is tight.",
+    "bullets": [],
+    "ask": "Which design fits these needs?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Two servers running in lockstep on every operation",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Lockstep servers avoid any pause, which the staff do not need, at the highest cost."
+      },
+      {
+        "t": "One larger server with more memory and disks",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "A single server, however large, leaves the app down until it is repaired."
+      },
+      {
+        "t": "A faster procedure to rebuild the server",
+        "ok": false,
+        "item": "i3-1-9d816ccd",
+        "why": "A rebuild still means an outage far longer than a minute."
+      },
+      {
+        "t": "A cluster that moves the app to a standby node",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Detecting the failure and moving the app to a standby meets a one-minute pause at lower cost."
+      }
+    ],
+    "detail": "Staff accept a pause of up to a minute if a server fails, and the budget is tight",
+    "runner": null,
+    "edge": null,
+    "explain": "When a short pause is acceptable, a highly available design that detects a failure and switches costs less than a fault tolerant one that runs duplicates at the same time.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.4",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A reliability engineer at a stock exchange reads two failure events from the same night.",
+    "bullets": [],
+    "ask": "Which event shows fault tolerance at work?",
+    "artifact": {
+      "type": "log",
+      "lines": [
+        "01:12 match-engine-1: CPU module B failed; module A continued",
+        "01:12 match-engine-1: orders matched 01:11 to 01:13: 18,402, rejected: 0",
+        "03:40 market-data: node mdA missed heartbeats; feed moved to node mdB",
+        "03:40 market-data: feed unavailable 03:40:02 to 03:40:21"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "The 01:12 event",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "One module failed and the other went on matching orders with none rejected: no interruption at all."
+      },
+      {
+        "t": "The 03:40 event",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "The feed moved to another node after a gap of about 19 seconds: high availability with a brief failover."
+      },
+      {
+        "t": "Both events",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Only the 01:12 event ran on without a gap; the 03:40 event paused."
+      },
+      {
+        "t": "Neither event",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "The 01:12 event kept matching orders through the failure, which is fault tolerance."
+      }
+    ],
+    "detail": "orders matched 01:11 to 01:13: 18,402, rejected: 0",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerance shows as no interruption when a part fails. A failover that leaves a short gap is high availability.",
+    "source": {
+      "card": "example",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.5",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A vendor promises an online bank 99.999 percent uptime for its loan portal. A product manager tells customers this means the portal will never be down.",
+    "bullets": [],
+    "ask": "Which correction is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Five nines still allows a few minutes down each year",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Five nines leaves roughly five minutes of downtime a year, so short outages can still happen."
+      },
+      {
+        "t": "Five nines allows a few days down each year",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "A few days a year is far below five nines; that is closer to 99 percent."
+      },
+      {
+        "t": "Five nines measures restore time, not uptime",
+        "ok": false,
+        "item": "i3-4-0c39a8dc",
+        "why": "The percentage measures uptime, not how fast restores run."
+      },
+      {
+        "t": "Five nines applies only to fault tolerant designs",
+        "ok": false,
+        "item": "i3-4-4d012c0f",
+        "why": "Uptime percentages are how high availability is measured, whatever the design."
+      }
+    ],
+    "detail": "99.999 percent uptime",
+    "runner": null,
+    "edge": null,
+    "explain": "High availability is measured as a percentage of uptime. Five nines leaves a few minutes a year, so it is not the same as no interruption at all.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Fault tolerance vs high availability"
+    }
+  },
+  {
+    "id": "i3-4-4d012c0f.6",
+    "item": "i3-4-4d012c0f",
+    "obj": "3.4",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "1u35ors",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A hardware buyer at a radio broadcaster reviews the components of the on-air playout server. The station wants parts that keep the server running, with no interruption, when one of them fails.",
+    "bullets": [],
+    "ask": "Which TWO components give fault tolerance? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A RAID 1 mirror across two disks",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Both disks hold the same data at once, so one can die and the server reads on without a pause."
+      },
+      {
+        "t": "A pair of power supplies feeding the server together",
+        "ok": true,
+        "item": "i3-4-4d012c0f",
+        "why": "Both supplies power the server at once, so losing one causes no interruption."
+      },
+      {
+        "t": "A standby server that starts when this one fails",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Starting a standby after a failure leaves a gap while it takes over."
+      },
+      {
+        "t": "A nightly backup of the playout library",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A backup restores data after a loss; the server stops until then."
+      },
+      {
+        "t": "A support contract with four-hour repair",
+        "ok": false,
+        "item": null,
+        "why": "A repair contract shortens an outage but does not prevent one."
+      }
+    ],
+    "detail": "keep the server running, with no interruption, when one of them fails",
+    "runner": null,
+    "edge": null,
+    "explain": "Fault tolerant components run duplicates at the same time, such as mirrored disks and redundant power supplies, so a failure causes no interruption. Standby servers, backups and repair contracts all involve some outage.",
+    "source": {
+      "card": "example",
+      "chapter": "Fault tolerance vs high availability"
     }
   }
 ]
