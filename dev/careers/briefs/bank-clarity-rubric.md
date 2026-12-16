@@ -99,6 +99,9 @@ C25_GENERIC lists), and not a word of the tested card's own name.
   pattern the key alone lacks ("Static RSA ...", "Static DH ...", "Static RSA ..." beside "ECDHE ..."), a reader picks
   the odd one without knowing why, even when that word is the decision itself. Fix: make at least one decoy break the
   pattern too ("DH with a fixed server key").
+- SHOULD (oversight, 2026-12-16): avoid "what does X show/prove" frames where the true answer is the narrowest
+  claim. Every decoy then claims more than the stem and the key is the one modest option. Use an action frame
+  instead (what should someone do next), with every option a plan of the same form and size.
 
 ## T6. Negation: a sentence whose only job is to rule out an option
 Rule: no stem, bullet or artifact sentence that states what did NOT happen, or what is NOT there, when its only use is

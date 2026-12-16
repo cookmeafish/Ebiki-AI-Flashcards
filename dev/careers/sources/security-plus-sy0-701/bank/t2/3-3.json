@@ -172,16 +172,15 @@
     "src": "card key points (\"PHI (HIPAA)\", \"PII (GDPR, state laws)\", \"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\", Common regimes 1 to 4; 45 CFR 164.404 (govinfo.gov, read this run): a covered entity \"shall, following the discovery of a breach of unsecured protected health information, notify each individual\""
   },
   "i3-3-6e60aacd.4": {
-    "t2": "closest: i1-4-27320b93.7 (tokenizing card numbers shrinks scope but leaves compliance duties); differs: this decides what a passed compliance assessment proves: the required minimum controls, not that the data is secure. Round 2 (reviewer fix): the owners call the work done, and the records hold names and addresses, so neither decoy is ruled out by the stem.",
+    "t2": "closest: i1-4-27320b93.7 (scope cuts); differs: this asks what to do after a passed compliance check, not how to shrink what it covers. Round 7 (oversight): an action frame replaces 'what the pass shows', which made the narrowest claim the key (logs r4 to r6); every option is a plan of the same size.",
     "facts": [
       "passed its yearly assessment against the card industry standard",
-      "customer records hold names, home addresses and card numbers",
-      "the owners say the security work is now done"
+      "the owners want to stop all security spending until next year's assessment"
     ],
     "decoys": {
-      "The florist's card data is safe from current attacks": "a learner who reads compliance as a security guarantee picks this",
-      "Security work past the standard's rules is no longer needed": "a learner who reads a passed check as the end of security work picks this",
-      "The records also meet the privacy laws that apply to them": "a learner who thinks one pass covers every set of rules on the same data picks this"
+      "Pause security spending until the next assessment": "a learner who reads a pass as security being done picks this",
+      "Buy breach insurance in place of new security work": "a learner who thinks insurance replaces controls picks this",
+      "Run the same assessment more often instead": "a learner who thinks more checks add protection picks this"
     },
     "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", Common confusions: \"One record can be regulated under several regimes at once. Compliance sets a minimum; it does not guarantee security.\""
   },
