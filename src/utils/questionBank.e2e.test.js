@@ -89,11 +89,20 @@ describe('question reuse, client + real handler', () => {
   let n = 0
   const gen = () => vi.fn(async () => { n++; return [q(`g${n}a`), q(`g${n}b`), q(`g${n}c`)] })
 
-  it('OFF means off: no folder is ever created', async () => {
+  it('OFF: every generated set is saved on disk (offline mode), and none is asked again', async () => {
     const h = harness({ enabled: false, maxPerCard: 3 })
-    for (let i = 0; i < 3; i++) await h.reuse(card, parts, 3, gen())
-    await settle()
-    expect(fs.existsSync(decksDir())).toBe(false)
+    const g = gen()
+    for (let i = 0; i < 3; i++) { await h.reuse(card, parts, 3, g); await settle() }
+    expect(g).toHaveBeenCalledTimes(3)
+    expect((await load(card.deckName, card.note)).bank.sets).toHaveLength(3)
+  })
+  it('OFF: one stage reviewed many times keeps its newest 6 sets and never pushes out another stage', async () => {
+    const h = harness({ enabled: false, maxPerCard: 3 })
+    const g = gen()
+    await h.reuse(card, { ...parts, tier: 4 }, 3, g); await settle()
+    for (let i = 0; i < 10; i++) { await h.reuse(card, parts, 3, g); await settle() }
+    const sets = (await load(card.deckName, card.note)).bank.sets
+    expect(sets).toHaveLength(7) // 6 of this stage + the other stage's 1
   })
   it('saves sets until the cap, then rotates the saved sets on disk, least recently asked first', async () => {
     const h = harness({ enabled: true, maxPerCard: 6 })

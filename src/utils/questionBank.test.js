@@ -153,12 +153,18 @@ const card = { note: 42, deckName: 'Spanish::Verbs' }
 const gen = (label) => vi.fn(async () => [q(`${label}1`), q(`${label}2`), q(`${label}3`)])
 
 describe('createQuestionReuse', () => {
-  it('OFF means off: no read, no write, a fresh generation every time', async () => {
+  it('OFF: a fresh generation every time, never a saved one asked, but every new set is SAVED (offline mode)', async () => {
     const h = harness({ enabled: false, maxPerCard: 3 })
     const g = gen('f')
     for (let i = 0; i < 3; i++) await h.reuse(card, parts, 3, g)
+    await new Promise((r) => setTimeout(r, 0))
     expect(g).toHaveBeenCalledTimes(3)
-    expect(h.load).not.toHaveBeenCalled()
+    expect(h.save).toHaveBeenCalledTimes(3)
+  })
+  it('OFF: a fallback set, or one written during a data switch, is never saved', async () => {
+    const h = harness({ enabled: false, maxPerCard: 3 })
+    await h.reuse(card, parts, 1, async () => [{ question: 'x', _fallback: true }])
+    await new Promise((r) => setTimeout(r, 0))
     expect(h.save).not.toHaveBeenCalled()
   })
   it('ON: saves until the cap, then asks saved questions with no generation', async () => {

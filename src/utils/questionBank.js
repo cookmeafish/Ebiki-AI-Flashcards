@@ -23,6 +23,7 @@ export const QUESTION_REUSE_DEFAULT = { enabled: false, maxPerCard: 2 }
 export const REUSE_MIN = 1
 export const REUSE_MAX = 50
 const MAX_SETS_PER_CARD = 40 // across every sig, newest kept: a file can't grow without bound
+const KEEP_PER_SIG_OFF = 6 // reuse OFF: the newest sets kept per signature (offline mode has variety, no stage floods)
 
 export function reuseSettings(raw) {
   const r = raw && typeof raw === 'object' ? raw : {}
@@ -226,9 +227,28 @@ export function createQuestionReuse({ getSettings, getEpoch = () => 0, load = lo
     const cfg = reuseSettings(getSettings())
     const noteId = card?.note
     const deck = typeof card?.deckName === 'string' ? card.deckName : ''
-    if (!cfg.enabled || noteId == null || !deck || card?._relearn) return generate()
+    if (noteId == null || !deck || card?._relearn) return generate()
     const key = questionSignature(sigParts)
     const epoch = getEpoch()
+    // EVERY GENERATED QUESTION IS SAVED (the owner, 2026-12-16: "save all generated questions" for offline mode):
+    // with reuse OFF the question is still fresh every review (nothing saved is asked), but the new set is kept,
+    // through the same re-read and the same rules (never a fallback or unreviewed set, never during a data switch).
+    if (!cfg.enabled) {
+      const fresh = await generate()
+      if (!Array.isArray(fresh) || !fresh.length || fresh.some((q) => q?._fallback || q?._unreviewed) || getEpoch() !== epoch) return fresh
+      const isPbqOff = sigParts?.kind === 'pbq'
+      const kept = addSet(null, key, isPbqOff ? fresh : fresh.map(storableQuestion)).sets[0]
+      // At most KEEP_PER_SIG_OFF sets per signature (stage, style...): one stage reviewed many times never pushes
+      // the other stages' sets out of the file.
+      updateBank(deck, noteId, (b) => {
+        if (getEpoch() !== epoch) return null
+        const same = setsOf(b).filter((s) => s.text === key.text)
+        const mine = same.filter((s) => s.sig === kept.sig)
+        const drop = new Set(mine.slice(0, Math.max(0, mine.length - (KEEP_PER_SIG_OFF - 1))).map((s) => s.id))
+        return { v: 2, sets: [...same.filter((s) => !drop.has(s.id)), { ...kept, lastAsked: askStamp(setsOf(b), kept.createdAt) }].slice(-MAX_SETS_PER_CARD) }
+      }, { load, save, allowMissing: true })
+      return fresh.map((q, qi) => ({ ...q, _bank: { noteId, deck, setId: kept.id, qi } }))
+    }
     const mayWrite = () => on() && getEpoch() === epoch
     const isPbq = sigParts?.kind === 'pbq'
     // A saved set from a hand-edited, merged or older file can hold entries with no question text: asked, the

@@ -9253,10 +9253,10 @@ Return ONLY a JSON array (no markdown):
     return finish((part === 'first' ? fallback.slice(0, 1) : part === 'rest' ? fallback.slice(1, n) : fallback.slice(0, n)).map((q) => scrubAnswerFromQuestion(q)).map((q) => (needsLetterCue(q, isLanguage, false) ? appendLetterCue(q) : q))).map((q) => ({ ...q, _fallback: true }))
   }
 
-  // Question reuse (opt-in; utils/questionBank.js). OFF means off: no bank is read or written and every card
-  // gets a fresh generation, as before this feature existed. See createQuestionReuse for the rules.
+  // Question reuse (opt-in; utils/questionBank.js). OFF: every card gets a fresh generation and nothing saved is
+  // asked, but every new set is SAVED (offline mode, owner 2026-12-16), and fixes to a saved question are written
+  // back either way. See createQuestionReuse for the rules.
   const questionBankEpochRef = useRef(0) // bumped by "Clear saved questions"
-  const reuseOn = () => reuseSettings(questionReuseRef.current).enabled
   // The decision itself lives in utils/questionBank.js (createQuestionReuse, unit-tested), fed the LIVE
   // setting and clear counter through refs so a toggle or a clear takes effect immediately.
   const withQuestionReuse = createQuestionReuse({
@@ -10050,10 +10050,10 @@ Output ONLY raw JSON. No markdown, no backticks.`
           // A Fix question on Q1 before this set was saved had no _bank to write through: write it now (same as the split
           // path below), or the next session reusing this set asked the flagged question again.
           const onScreen = live[li].questions?.[0]
-          if (onScreen && handed && onScreen.question !== handed && full[0]?._bank?.deck && reuseOn()) {
+          if (onScreen && handed && onScreen.question !== handed && full[0]?._bank?.deck) {
             const { noteId, deck, setId, qi } = full[0]._bank
             const epoch = questionBankEpochRef.current
-            updateBank(deck, noteId, (bank) => (reuseOn() && !dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion({ ...onScreen, _bank: full[0]._bank })) : null))
+            updateBank(deck, noteId, (bank) => (!dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion({ ...onScreen, _bank: full[0]._bank })) : null))
           }
           const swap = fixed && untouched(live[li])
           setStudyCardState((prev) => prev.map((c) => {
@@ -10097,10 +10097,10 @@ Output ONLY raw JSON. No markdown, no backticks.`
           // reusing this set asked the flawed Q1 again. Same guards as Fix itself.
           const onScreen = li >= 0 ? live[li].questions?.[0] : null
           const saved0 = Array.isArray(full) ? full[0] : null
-          if (onScreen && saved0?._bank?.deck && onScreen.question !== saved0.question && reuseOn()) {
+          if (onScreen && saved0?._bank?.deck && onScreen.question !== saved0.question) {
             const { noteId, deck, setId, qi } = saved0._bank
             const epoch = questionBankEpochRef.current
-            updateBank(deck, noteId, (bank) => (reuseOn() && !dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion({ ...onScreen, _bank: saved0._bank })) : null))
+            updateBank(deck, noteId, (bank) => (!dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion({ ...onScreen, _bank: saved0._bank })) : null))
           }
           setStudyCardState((prev) => prev.map((c) => (isMine(c) ? withRest(c) : c)))
           if (finishNow) { evaluateCard(li, withRest(live[li])); pullNewCard() }
@@ -11416,12 +11416,12 @@ Return ONLY raw JSON:
       if (fixRun !== fixRunRef.current) return
       // Question reuse: the saved copy is fixed too, or the flawed question would come back next time.
       // Pinned to the deck + set it was saved under; a failed read changes nothing.
-      // Only while reuse is ON (off = no reads or writes at all).
-      if (q._bank && q._bank.deck && reuseOn()) {
+      // Reuse on or off: every generated set is saved (offline mode), so the fix is written back either way.
+      if (q._bank && q._bank.deck) {
         newQ = { ...newQ, _bank: q._bank }
         const { noteId, deck, setId, qi } = q._bank
         const epoch = questionBankEpochRef.current
-        updateBank(deck, noteId, (bank) => (reuseOn() && !dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion(newQ)) : null)) // serialized per card with the hint saves
+        updateBank(deck, noteId, (bank) => (!dataSwitchingRef.current && questionBankEpochRef.current === epoch ? replaceQuestion(bank, setId, qi, storableQuestion(newQ)) : null)) // serialized per card with the hint saves
       }
       const landed = stillOnQuestion(sid, cardIdx, questionIdx)
       if (landed) setStudyCardState((prev) => {
@@ -13218,10 +13218,10 @@ Your output keeps: the same method, the same language (${explainLang}), the same
         return updated
       })
       // Question reuse: keep the glosses with the saved question, so reusing it doesn't pay for them again.
-      if (q._bank && q._bank.deck && reuseOn()) {
+      if (q._bank && q._bank.deck) {
         const { noteId, deck, setId, qi } = q._bank
         const epoch = questionBankEpochRef.current
-        updateBank(deck, noteId, (bank) => (reuseOn() && !dataSwitchingRef.current && questionBankEpochRef.current === epoch ? mergeGlosses(bank, setId, qi, qtext, safe) : null))
+        updateBank(deck, noteId, (bank) => (!dataSwitchingRef.current && questionBankEpochRef.current === epoch ? mergeGlosses(bank, setId, qi, qtext, safe) : null))
       }
     } catch (e) {
       console.warn('[Study] gloss fetch failed:', e.message)
