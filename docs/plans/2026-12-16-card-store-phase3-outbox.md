@@ -1,6 +1,6 @@
 # Card store Phase 3: answers through the outbox, studying from the mirror, offline
 
-status: open (sent to oversight for sight before any code)
+status: open (approved by oversight 2026-12-16 with three additions, decisions 7 to 9; building)
 
 Parent: [own card store](2026-12-16-own-card-store.md), Task 6. Built on
 [Phase 2 mirror](2026-12-16-card-store-phase2-mirror.md) and [Phase 3 prerequisites](2026-12-16-card-store-phase3-prereqs.md).
@@ -65,7 +65,17 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
    answers); the due list is worked out from the mirror against today, with waiting answers counted against the deck's
    daily limits.
 7. **Default off behind a switch for one release** (`cardStore.outbox`, machine-local, Settings > Cards & Anki and the
-   cheat card): the shadow period of Phase 2 repeated for writes. The next release turns it on after a clean log.
+   cheat card): the shadow period of Phase 2 repeated for writes. **Turning it on by default is ON ONLY WITH THE
+   OWNER'S OK** (a change the learner sees); after a clean shadow log the plan asks, it never flips itself.
+8. **Settled items do not pile up** (oversight, 2026-12-16): a `done` item is deleted once the mirror refresh after
+   its send shows the card's new state (the revlog settled it); a `dropped` item is deleted at once. Before deleting,
+   one line goes into `outbox-log.jsonl` (key, card, outcome, time; no card text), capped at 2 MB and rotated to
+   `.old` like the mirror log. Test (`outboxStore.test.js` "bounded"): after 500 answers sent and settled, the outbox
+   folder holds 0 item files and the log stays under its cap.
+9. **"Send anyway" skips ONLY the AnkiWeb wait** (oversight, 2026-12-16): the conflict check (decision 5) and the
+   collection-key check (G3) still run on every item. Test (`outboxDrain.test.js` "send anyway still checks"): with
+   AnkiWeb unreachable and a newer phone review already in the local revlog, Send anyway turns that item into a
+   `conflict` and sends nothing for it; an item for another collection stays `pending`.
 
 ## Context (files the tasks touch)
 - `src/cards/anki/index.js` 506-719 (`recordRatings`, `correctRating`), `src/cards/contract.js` (`oneStepInterval`,
