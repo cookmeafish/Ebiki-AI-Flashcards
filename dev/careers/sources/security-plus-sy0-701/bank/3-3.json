@@ -2915,7 +2915,7 @@
     "item": "i3-3-82b44cee",
     "obj": "3.3",
     "slot": 0,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1wlpyu1",
     "kind": "definition",
     "level": 2,
@@ -2924,29 +2924,29 @@
     "neg": false,
     "stem": "",
     "bullets": [],
-    "ask": "Which question does a data type answer?",
+    "ask": "What does knowing a data type decide?",
     "artifact": null,
     "options": [
       {
-        "t": "How carefully must this data be handled?",
+        "t": "How the organization rates the data's sensitivity",
         "ok": false,
         "item": "i3-3-45097d84",
-        "why": "That is what a classification label answers: how sensitive the data is and how to handle it."
+        "why": "The organization rates sensitivity under its own policy, through the label the data owner assigns; a type comes from law, contract and the nature of the data."
       },
       {
-        "t": "Which state is this data in right now?",
+        "t": "Whether the data is stored, moving or being processed",
         "ok": false,
         "item": "i3-3-ce081e9d",
-        "why": "At rest, in transit or in use is the data state, not its type."
+        "why": "Stored, moving or processed is the data state, which changes as data is used; the type stays the same."
       },
       {
-        "t": "Which laws and standards cover this data?",
+        "t": "Which laws and standards apply to the data",
         "ok": true,
         "item": "i3-3-82b44cee",
-        "why": "A data type says what kind of data it is, and that decides which laws and standards cover it."
+        "why": "A data type says what kind of data it is, and that drives which laws and standards apply to it."
       },
       {
-        "t": "Who may read or change this data?",
+        "t": "Which users are granted access to the data",
         "ok": false,
         "item": "i3-3-00111565",
         "why": "Who may reach data is set by permission restrictions, not by its type."
@@ -2955,7 +2955,7 @@
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "A data type says what kind of data something is (regulated, trade secret, intellectual property, legal or financial information), and so which laws and standards cover it. How carefully to handle it is the classification label's question.",
+    "explain": "A data type says what kind of data something is (regulated, trade secret, intellectual property, legal or financial information), and that drives which laws and standards apply. How sensitive the data is, and so how carefully to handle it, is the classification label's question, set by the organization.",
     "source": {
       "card": "definition",
       "chapter": "Data types vs data classifications (comparison)"
@@ -3176,44 +3176,44 @@
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
     "slot": 4,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "11asu3k",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A compliance manager at a dental chain learns that the chain passed its yearly audit against the privacy rules for patient data. The chief executive then tells the board that patient data is now secure.",
+    "stem": "A compliance manager at a dental chain learns that the chain passed its yearly audit against the privacy rules for patient data, and must report what the result shows to the board.",
     "bullets": [],
-    "ask": "Which correction should the compliance manager give the board?",
+    "ask": "What does the passed audit show?",
     "artifact": null,
     "options": [
       {
-        "t": "The rules set every control; passing proves the data safe",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Compliance sets minimum controls, not every control the data needs."
-      },
-      {
-        "t": "The rules cover breach reports only, not data protection",
-        "ok": false,
-        "item": null,
-        "why": "Privacy rules also require controls such as access limits and encryption, not only reporting."
-      },
-      {
-        "t": "The rules set a minimum; meeting it leaves risks to manage",
+        "t": "The chain meets the required minimum controls",
         "ok": true,
         "item": "i3-3-6e60aacd",
         "why": "Compliance requirements set minimum controls; meeting them does not by itself make the data secure."
       },
       {
-        "t": "The rules bind the auditor, not the chain holding the data",
+        "t": "The chain's patient data is safe from current threats",
         "ok": false,
-        "item": null,
-        "why": "The rules bind the organization that holds the data; the auditor checks against them."
+        "item": "i3-3-6e60aacd",
+        "why": "Rules set a minimum; threats the minimum does not cover remain."
+      },
+      {
+        "t": "The chain's patient data is no longer regulated data",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "Passing an audit does not change what the data is or which laws cover it."
+      },
+      {
+        "t": "The chain has no more breach notice duties for the year",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Breach notification duties stay in force whatever an audit found."
       }
     ],
-    "detail": "patient data is now secure",
+    "detail": "passed its yearly audit",
     "runner": null,
     "edge": null,
     "explain": "Regulations set minimum controls. Passing a compliance audit shows the minimum is met; it does not guarantee that the data is secure.",
@@ -3278,7 +3278,7 @@
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
     "slot": 6,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "11asu3k",
     "kind": "scenario",
     "level": 2,
@@ -3303,10 +3303,10 @@
         "why": "Names with dates of birth and policy numbers are personal data under privacy laws, and mishandling regulated data can bring fines."
       },
       {
-        "t": "Finding how the attacker got in",
+        "t": "Assessments under the card industry standard",
         "ok": false,
-        "item": null,
-        "why": "Both breaches need an investigation of how the attacker got in."
+        "item": "i3-3-6e60aacd",
+        "why": "No card data was exposed, and PCI DSS covers cardholder data."
       },
       {
         "t": "Notices to the affected customers",
@@ -3315,10 +3315,10 @@
         "why": "Rules on regulated data can require telling the people affected."
       },
       {
-        "t": "Resetting staff passwords",
+        "t": "Loss of value from plans rivals can now read",
         "ok": false,
-        "item": null,
-        "why": "Resetting passwords is a response step either breach may need."
+        "item": "i3-3-3c9301a3",
+        "why": "That cost comes from the first breach, whose planning notes rivals could use."
       }
     ],
     "detail": "travel insurance policy numbers",
@@ -4216,7 +4216,7 @@
     "item": "i3-3-d41dd4fe",
     "obj": "3.3",
     "slot": 5,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "eryv63",
     "kind": "scenario",
     "level": 2,
@@ -4232,19 +4232,19 @@
         "t": "Released with the rest, since the court asked for all email",
         "ok": false,
         "item": null,
-        "why": "Communications with lawyers seeking advice are often privileged, and privileged material may be withheld from a court request."
+        "why": "Messages seeking a lawyer's advice are often privileged, so they are reviewed before anything is released, not sent with everything else."
       },
       {
         "t": "Held for review as privileged communications",
         "ok": true,
         "item": "i3-3-d41dd4fe",
-        "why": "Communications seeking a lawyer's advice are often privileged, and a party may withhold privileged material if it states the claim."
+        "why": "Communications seeking a lawyer's advice are often privileged, so they are set aside for review rather than released with other records."
       },
       {
-        "t": "Encrypted, then released with the rest",
+        "t": "Deleted before collection, since they are private",
         "ok": false,
-        "item": null,
-        "why": "Encryption protects data on its way; it does not decide whether privileged messages should be released."
+        "item": "i3-3-d41dd4fe",
+        "why": "Records tied to a dispute under way must not be deleted, the duty a legal hold sets; privileged messages are kept and reviewed, not destroyed."
       },
       {
         "t": "Released after the lawyers' names are masked",
@@ -4256,7 +4256,7 @@
     "detail": "asking for advice on the dispute",
     "runner": null,
     "edge": null,
-    "explain": "Communications between a client and its lawyers seeking advice are often privileged legal information. They are held back for review rather than released with other records.",
+    "explain": "Communications between a client and its lawyers seeking advice are often privileged legal information. They are kept and held back for review rather than released with other records, and never deleted while the dispute goes on.",
     "source": {
       "card": "keyPoints",
       "chapter": "Legal information and financial information (data types)"
@@ -4369,7 +4369,7 @@
     "item": "i3-3-c159a912",
     "obj": "3.3",
     "slot": 4,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "13xyyxv",
     "kind": "scenario",
     "level": 1,
@@ -4388,22 +4388,22 @@
         "why": "Public company financial reporting falls under laws such as the Sarbanes-Oxley Act (SOX)."
       },
       {
-        "t": "The card industry's data security standard",
+        "t": "The Payment Card Industry Data Security Standard",
         "ok": false,
         "item": "i3-3-6e60aacd",
-        "why": "The card industry standard (PCI DSS) governs the card payments, not how results are reported."
+        "why": "PCI DSS governs the card payment data, not how results are reported."
       },
       {
-        "t": "The EU's General Data Protection Regulation",
+        "t": "The General Data Protection Regulation",
         "ok": false,
         "item": "i3-3-6e60aacd",
-        "why": "The GDPR governs customers' personal data, not company results."
+        "why": "The GDPR governs EU customers' personal data, not how company results are reported."
       },
       {
-        "t": "US health privacy law for patient records",
+        "t": "The Health Insurance Portability and Accountability Act",
         "ok": false,
         "item": "i3-3-6e60aacd",
-        "why": "Health privacy law (HIPAA) governs health data such as the drivers' medical records, not company results."
+        "why": "HIPAA is a health privacy law; it does not govern how company results are reported."
       }
     ],
     "detail": "listed on a US stock exchange",
@@ -4544,7 +4544,7 @@
     "item": "i3-3-2670b1ac",
     "obj": "3.3",
     "slot": 1,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1b4hpxc",
     "kind": "definition",
     "level": 1,
@@ -4553,7 +4553,7 @@
     "neg": false,
     "stem": "",
     "bullets": [],
-    "ask": "Which of these can a person read directly, without a machine?",
+    "ask": "Which of these can a person read directly?",
     "artifact": null,
     "options": [
       {
@@ -4689,57 +4689,6 @@
     "explain": "Compressed or encoded files are non-human-readable: a filter built for plain text must decode or unpack them first. File type detection and decoding steps close that gap.",
     "source": {
       "card": "keyPoints",
-      "chapter": "Human-readable vs non-human-readable data"
-    }
-  },
-  {
-    "id": "i3-3-2670b1ac.4",
-    "item": "i3-3-2670b1ac",
-    "obj": "3.3",
-    "slot": 4,
-    "rev": 2,
-    "cardSig": "1b4hpxc",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "An IT technician at a dental practice copies the appointment database file to a USB stick. Opened in a text editor, the file shows mostly unreadable symbols, so he treats the stick as holding nothing sensitive.",
-    "bullets": [],
-    "ask": "Which statement about the stick is accurate?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "The file holds only hashes, since it shows mostly symbols",
-        "ok": false,
-        "item": "i1-4-6f84eadd",
-        "why": "Symbols in a text editor show a binary format, not hashes; database software reads the records back."
-      },
-      {
-        "t": "The file shows its records to software that reads it",
-        "ok": true,
-        "item": "i3-3-2670b1ac",
-        "why": "A database file is non-human-readable: a person needs software to interpret it, and that software shows every record."
-      },
-      {
-        "t": "The file is encrypted, since it shows mostly symbols",
-        "ok": false,
-        "item": "i1-4-e6e8fe7f",
-        "why": "A binary format looks like noise in a text editor without any encryption; no key is needed to open it in the right program."
-      },
-      {
-        "t": "The file is safe while it keeps its binary form",
-        "ok": false,
-        "item": "i3-3-2670b1ac",
-        "why": "Non-human-readable data can contain sensitive data; its form protects nothing."
-      }
-    ],
-    "detail": "shows mostly unreadable symbols",
-    "runner": null,
-    "edge": null,
-    "explain": "Database and binary files are non-human-readable: a person needs software to interpret them, but they hold the same sensitive data. Looking like noise in a text editor is not encryption.",
-    "source": {
-      "card": "definition",
       "chapter": "Human-readable vs non-human-readable data"
     }
   },
@@ -5003,44 +4952,44 @@
     "item": "i3-3-45097d84",
     "obj": "3.3",
     "slot": 6,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "o7e4vg",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A product manager at a bicycle maker owns a spec sheet labelled confidential while the new model is being designed. Today the specs are printed in the launch brochure.",
+    "stem": "A product manager at a bicycle maker owns a spec sheet labelled confidential while the new model is being designed. Today every spec on the sheet is printed in the launch brochure.",
     "bullets": [],
     "ask": "What should the product manager do with the sheet's label?",
     "artifact": null,
     "options": [
       {
-        "t": "Keep it, since a label stays for the life of the data",
+        "t": "Lower it to public, since the specs are published",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Labels are reviewed as sensitivity changes; published specs cause no harm if disclosed."
+      },
+      {
+        "t": "Keep it, since the label was set when the sheet was made",
         "ok": false,
         "item": "i3-3-45097d84",
-        "why": "Labels are reviewed, since sensitivity changes over time; a label set before launch may no longer fit."
+        "why": "Labels are reviewed, since sensitivity changes over time."
       },
       {
-        "t": "Review it, since the specs are no longer secret",
-        "ok": true,
-        "item": "i3-3-45097d84",
-        "why": "Labels are reviewed as sensitivity changes; published specs now fit a lower label such as public."
-      },
-      {
-        "t": "Keep it, since only the security team may change it",
+        "t": "Ask the security team to choose the new label",
         "ok": false,
         "item": "i3-3-45097d84",
         "why": "The data owner assigns and reviews the label, and the product manager owns the sheet."
       },
       {
-        "t": "Raise it to restricted, since the specs are now out",
+        "t": "Change it to sensitive, since rivals may still use the specs",
         "ok": false,
-        "item": "i3-3-2d14d5c2",
-        "why": "Restricted is for the tightest secrets; publishing the specs lowers their sensitivity rather than raising it."
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive is for data harmful if disclosed; these specs are already public."
       }
     ],
-    "detail": "Today the specs are printed in the launch brochure",
+    "detail": "every spec on the sheet is printed in the launch brochure",
     "runner": null,
     "edge": null,
     "explain": "The data owner assigns the label, and labels are reviewed because sensitivity changes over time. Specs printed in a brochure no longer need a confidential label.",
@@ -5156,7 +5105,7 @@
     "item": "i3-3-f1bfd4b1",
     "obj": "3.3",
     "slot": 2,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1bj2xec",
     "kind": "scenario",
     "level": 1,
@@ -5169,7 +5118,7 @@
     "artifact": null,
     "options": [
       {
-        "t": "The label fits any data harmful to disclose, designs too",
+        "t": "The label fits any data harmful if leaked, so it stays",
         "ok": true,
         "item": "i3-3-f1bfd4b1",
         "why": "Sensitive is a broad label: PII, PHI and intellectual property such as unreleased designs all fit it."
@@ -6573,62 +6522,11 @@
     }
   },
   {
-    "id": "i3-3-261a4576.1",
-    "item": "i3-3-261a4576",
-    "obj": "3.3",
-    "slot": 1,
-    "rev": 2,
-    "cardSig": "pun6zf",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A cloud architect at a home insurance broker sets up TLS for every claim upload and reports the claims fully protected. The provider's servers store the files and later process them.",
-    "bullets": [],
-    "ask": "Which data states does TLS leave unprotected?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "In use only",
-        "ok": false,
-        "item": "i3-3-08b20131",
-        "why": "The provider's servers also store the files, so data at rest is left out too."
-      },
-      {
-        "t": "At rest and in use",
-        "ok": true,
-        "item": "i3-3-261a4576",
-        "why": "TLS protects data in transit only; the stored files are data at rest and the processing is data in use, and each needs its own protection."
-      },
-      {
-        "t": "At rest only",
-        "ok": false,
-        "item": "i3-3-009bbb13",
-        "why": "The servers also process the files in memory, so data in use is left out too."
-      },
-      {
-        "t": "In transit and in use",
-        "ok": false,
-        "item": "i3-3-c9e2e81c",
-        "why": "The uploads are data in transit, the part TLS does cover; at rest is the other gap."
-      }
-    ],
-    "detail": "The provider's servers store the files and later process them",
-    "runner": null,
-    "edge": null,
-    "explain": "Different data states need different protections. TLS protects data in transit; data at rest needs storage encryption and data in use needs protections such as secure enclaves.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Data states: at rest, in transit and in use"
-    }
-  },
-  {
     "id": "i3-3-261a4576.2",
     "item": "i3-3-261a4576",
     "obj": "3.3",
     "slot": 2,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "pun6zf",
     "kind": "scenario",
     "level": 2,
@@ -6641,40 +6539,40 @@
     "artifact": null,
     "options": [
       {
-        "t": "Whose laws govern the data",
+        "t": "Data sovereignty",
         "ok": true,
         "item": "i3-3-261a4576",
-        "why": "Data sovereignty: data is subject to the laws of the country where it is stored, so a move abroad changes which laws apply."
+        "why": "Data is subject to the laws where it is stored, so a move abroad changes which laws apply."
       },
       {
-        "t": "The data state it is in while stored",
+        "t": "Data classification",
         "ok": false,
-        "item": "i3-3-ce081e9d",
-        "why": "Stored data is at rest in either place; the move does not change its state once it lands."
+        "item": "i3-3-45097d84",
+        "why": "The label rates sensitivity, which a move leaves as it is."
       },
       {
-        "t": "Where the data physically resides",
+        "t": "Geolocation",
         "ok": true,
         "item": "i3-3-261a4576",
         "why": "Geolocation is the physical location of the data, which the move changes."
       },
       {
-        "t": "The classification label the data carries",
-        "ok": false,
-        "item": "i3-3-45097d84",
-        "why": "The label says how sensitive the data is; it does not change because the data moves."
-      },
-      {
-        "t": "The kind of data it is",
+        "t": "Data type",
         "ok": false,
         "item": "i3-3-82b44cee",
-        "why": "The data type is about the content, which stays the same after a move."
+        "why": "The type follows the content, which stays the same."
+      },
+      {
+        "t": "Human-readable form",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Copying data to another region does not change whether people can read it directly."
       }
     ],
     "detail": "to a cloud region in another country",
     "runner": null,
     "edge": null,
-    "explain": "Data sovereignty is legal (whose laws apply) and geolocation is physical (where the data is); both change when data moves to another country, and both affect cloud region choices. The data's type, label and state do not.",
+    "explain": "Data sovereignty is legal (whose laws apply) and geolocation is physical (where the data is); both change when data moves to another country, and both affect cloud region choices. The data's type, label and form do not.",
     "source": {
       "card": "keyPoints",
       "chapter": "Data sovereignty vs geolocation vs geographic restrictions (comparison)"
@@ -7239,57 +7137,6 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Encryption vs hashing vs masking vs tokenization vs obfuscation (comparison)"
-    }
-  },
-  {
-    "id": "i3-3-f3a5ad5d.2",
-    "item": "i3-3-f3a5ad5d",
-    "obj": "3.3",
-    "slot": 2,
-    "rev": 2,
-    "cardSig": "kh2d8x",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A security architect at a parcel locker company hears the chief technology officer say that, since all of the company's stored data is encrypted, no other protection is needed.",
-    "bullets": [],
-    "ask": "Which reply should the security architect give?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "No: geographic restrictions should replace the encryption",
-        "ok": false,
-        "item": "i3-3-413e22f2",
-        "why": "Location limits cover one goal, keeping out sign-ins from some places; dropping encryption would leave stolen storage readable."
-      },
-      {
-        "t": "Yes: stored encryption covers data being processed too",
-        "ok": false,
-        "item": "i3-3-08b20131",
-        "why": "Data in use is usually decrypted in memory, so encryption at rest does not cover it."
-      },
-      {
-        "t": "No: data moving or shown on screens calls for other methods",
-        "ok": true,
-        "item": "i3-3-f3a5ad5d",
-        "why": "Each method covers one goal well and others poorly: encryption at rest covers stored data, while data moving needs TLS and data shown to viewers needs masking or permissions, so designs combine them."
-      },
-      {
-        "t": "Yes: encrypted data no longer carries location duties",
-        "ok": false,
-        "item": "i3-3-d95f8fa0",
-        "why": "Encrypting data does not remove sovereignty duties."
-      }
-    ],
-    "detail": "no other protection is needed",
-    "runner": null,
-    "edge": null,
-    "explain": "Each method to secure data covers one goal well and others poorly, so designs combine them: for example permissions plus encryption at rest plus TLS plus masking for viewers.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Choosing a method to secure data by goal"
     }
   },
   {

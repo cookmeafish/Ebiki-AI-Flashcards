@@ -116,14 +116,14 @@
     "src": "card definition (\"Highly sensitive data whose disclosure could seriously harm ... Access must be specifically approved\"); chapter d3 \"Data classification labels\" table rows Confidential, Restricted, Public, Critical"
   },
   "i3-3-82b44cee.0": {
-    "t2": "closest: i3-3-45097d84.0 (what a classification label is); differs: this asks what a data type answers (which laws and standards cover the data), with the label question as a decoy, which no row asks as the key.",
+    "t2": "closest: i3-3-45097d84.0 (what a classification label is); differs: this asks what a data type drives (which laws and standards apply), with the organization's sensitivity rating as a decoy, which no row asks as the key. Round 3: ask narrowed to the chapter's \"What it drives\" row, and the label decoy names the organization's rating so it no longer reads as a type answer.",
     "facts": [],
     "decoys": {
-      "How carefully must this data be handled?": "a learner who mixes data types with classification labels picks this",
-      "Which state is this data in right now?": "a learner who mixes types with data states picks this",
-      "Who may read or change this data?": "a learner who thinks a type sets access picks this"
+      "How the organization rates the data's sensitivity": "a learner who mixes data types with classification labels picks this",
+      "Whether the data is stored, moving or being processed": "a learner who mixes types with data states picks this",
+      "Which users are granted access to the data": "a learner who thinks a type sets access picks this"
     },
-    "src": "card key points (\"The type drives which laws and protections apply\"); chapter d3 \"Data types vs data classifications (comparison)\" table: \"What it drives: Which laws and standards apply\" against \"How carefully must we handle it?\""
+    "src": "card key points (\"The type drives which laws and protections apply\"); chapter d3 \"Data types vs data classifications (comparison)\" table: \"What it drives: Which laws and standards apply\"; \"Who decides: Law, contract and the nature of the data\" against \"The organization's policy, applied by the data owner\""
   },
   "i3-3-82b44cee.1": {
     "t2": "closest: i3-3-6e60aacd.1 (picks the one regulated line from an inventory); differs: this decides that one data set holds two types at once.",
@@ -172,15 +172,15 @@
     "src": "card key points (\"PHI (HIPAA)\", \"PII (GDPR, state laws)\", \"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\", Common regimes 1 to 4; 45 CFR 164.404 (govinfo.gov, read this run): a covered entity \"shall, following the discovery of a breach of unsecured protected health information, notify each individual\""
   },
   "i3-3-6e60aacd.4": {
-    "t2": "closest: none close (no row asks what compliance proves); differs: this decides that compliance is a minimum, not a guarantee of security.",
+    "t2": "closest: none close (no row asks what compliance proves); differs: this decides that compliance is a minimum, not a guarantee of security. Round 3: reviewer's stem and options taken; key worded \"required minimum controls\" so \"rules\" from the stem is not echoed only in the key.",
     "facts": [
-      "chain passed its yearly audit against the privacy rules",
-      "chief executive says patient data is now secure"
+      "chain passed its yearly audit against the privacy rules for patient data",
+      "must report what the result shows to the board"
     ],
     "decoys": {
-      "The rules set every control; passing proves the data safe": "a learner who equates compliance with security picks this",
-      "The rules cover breach reports only, not data protection": "a learner who knows only the notification side of the rules picks this",
-      "The rules bind the auditor, not the chain holding the data": "a learner who mixes the auditor's role with the data holder's picks this"
+      "The chain's patient data is safe from current threats": "a learner who equates compliance with security picks this",
+      "The chain's patient data is no longer regulated data": "a learner who thinks an audit changes the data type picks this",
+      "The chain has no more breach notice duties for the year": "a learner who thinks a passed audit ends other duties picks this"
     },
     "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", Common confusions: \"Compliance sets a minimum; it does not guarantee security\""
   },
@@ -198,15 +198,15 @@
     "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", How to handle it: \"1. Discover where regulated data lives (data inventories, discovery tools). 2. Map each data set to the rules that apply. 3. Apply the required controls\""
   },
   "i3-3-6e60aacd.6": {
-    "t2": "closest: i3-3-6e60aacd.1 (picks the regulated line, passport numbers, from an inventory); differs: this asks what regulated data adds to a breach's cost, not which data is regulated.",
+    "t2": "closest: i3-3-6e60aacd.1 (picks the regulated line, passport numbers, from an inventory); differs: this asks what regulated data adds to a breach's cost, not which data is regulated. Round 3: reviewer's decoys taken (card standard assessments, value lost from the plans).",
     "facts": [
       "two breaches of the same size",
       "one exposed planning notes; the other customers' names, dates of birth and travel insurance policy numbers"
     ],
     "decoys": {
       "Restoring the affected systems": "a learner who counts every incident cost picks this",
-      "Finding how the attacker got in": "a learner who counts every incident cost picks this",
-      "Resetting staff passwords": "a learner who counts every incident cost picks this"
+      "Assessments under the card industry standard": "a learner who links every regulated cost to card rules picks this",
+      "Loss of value from plans rivals can now read": "a learner who mixes up which breach exposed the plans picks this"
     },
     "src": "card definition (\"Mishandling it can bring fines and legal penalties\") and example (\"report breaches\"); chapter d3 \"Regulated data\", Why it matters: \"the same breach costs far more when the data is regulated, because penalties, notification and audits add to the incident cost\""
   },
@@ -401,9 +401,9 @@
   "i3-3-d41dd4fe.4": {
     "t2": "closest: none close; differs: this decides that some legal information, such as court filings, is public.",
     "facts": [
-      "line 1 advice to the client",
-      "line 2 settlement sealed by agreement",
-      "line 3 filings downloaded from the court's docket",
+      "line 1 advice the firm sent the client",
+      "line 2 settlement terms still being negotiated",
+      "line 3 motions and briefs filed with the court in the case",
       "line 4 hours billed"
     ],
     "decoys": {
@@ -414,17 +414,17 @@
     "src": "card key points (\"some court records are public\"); chapter d3 \"Legal information and financial information\": \"Some legal records, such as many court filings, are public, so not all legal information is secret\""
   },
   "i3-3-d41dd4fe.5": {
-    "t2": "closest: i1-4-6f2d42bd.2 (a court orders encrypted deal files handed over, solved by key escrow); differs: this decides that lawyer advice is privileged legal information, not how to open files.",
+    "t2": "closest: i1-4-6f2d42bd.2 (a court orders encrypted deal files handed over, solved by key escrow); differs: this decides that lawyer advice is privileged legal information, not how to open files. Round 3: the encryption decoy is replaced by deletion (odd-one-out fix); the whys claim only what the card and chapter say (privileged, reviewed, not deleted), not a court rule on withholding.",
     "facts": [
       "gathering email for a court request",
       "messages between managers and outside lawyers asking for advice on the dispute"
     ],
     "decoys": {
       "Released with the rest, since the court asked for all email": "a learner who treats a court request as covering everything picks this",
-      "Encrypted, then released with the rest": "a learner who thinks encryption settles confidentiality duties picks this",
+      "Deleted before collection, since they are private": "a learner who treats privileged messages as something to destroy picks this",
       "Released after the lawyers' names are masked": "a learner who thinks hiding names removes privilege picks this"
     },
-    "src": "card definition (\"attorney-client communications\") and key points (\"Often privileged and confidential\"); chapter d3 \"Legal information and financial information\": \"Legal information is often privileged (attorney-client communications) and confidential\"; Federal Rule of Civil Procedure 26(b)(5)(A) (govinfo, read this run): \"When a party withholds information otherwise discoverable by claiming that the information is privileged ... the party must: (i) expressly make the claim\""
+    "src": "card definition (\"attorney-client communications\") and key points (\"Often privileged and confidential; may be under legal hold (must not be deleted)\"); chapter d3 \"Legal information and financial information\": \"Legal information is often privileged (attorney-client communications) and confidential, and may fall under a legal hold, which forbids deleting or altering it while litigation is expected or under way\""
   },
   "i3-3-c159a912.0": {
     "t2": "closest: i3-3-6e60aacd.0 (card numbers as financial data, as a decoy); differs: this asks what financial information is as the key.",
@@ -447,16 +447,16 @@
     "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"laws such as the US Sarbanes-Oxley Act (SOX), which stress the integrity of financial records\" and \"Integrity is often the leading concern for financial records\""
   },
   "i3-3-c159a912.4": {
-    "t2": "closest: i3-3-6e60aacd.3 (health data under HIPAA); differs: this maps public company reporting to its own laws, a different pairing.",
+    "t2": "closest: i3-3-6e60aacd.3 (health data under HIPAA); differs: this maps public company reporting to its own laws, a different pairing. Round 3: all four options in one form, each law or standard by its full name (the acronyms fail C14 as untaught words); the HIPAA why no longer claims the law covers an employer's driver records.",
     "facts": [
       "listed on a US stock exchange",
       "asks which rules govern how quarterly results are reported",
       "also takes card payments, serves customers in the EU and keeps drivers' medical records"
     ],
     "decoys": {
-      "The card industry's data security standard": "a learner who links every financial rule to card data picks this",
-      "The EU's General Data Protection Regulation": "a learner who maps any privacy law onto any data picks this",
-      "US health privacy law for patient records": "a learner who thinks any data law in the firm covers its results picks this"
+      "The Payment Card Industry Data Security Standard": "a learner who links every financial rule to card data picks this",
+      "The General Data Protection Regulation": "a learner who maps any privacy law onto any data picks this",
+      "The Health Insurance Portability and Accountability Act": "a learner who thinks any data law in the firm covers its results picks this"
     },
     "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"public companies' financial reporting falls under laws such as the US Sarbanes-Oxley Act (SOX)\""
   },
@@ -487,7 +487,7 @@
     "src": "card definition; chapter d3 section \"Human-readable vs non-human-readable data\""
   },
   "i3-3-2670b1ac.1": {
-    "t2": "closest: none close; differs: this sorts example forms into human-readable and not, which no other row asks. The ask names no file, since a printed barcode is not one.",
+    "t2": "closest: none close; differs: this sorts example forms into human-readable and not, which no other row asks. The ask names no file, since a printed barcode is not one. Round 3: ask is \"Which of these can a person read directly?\", the card's own word; \"without a machine\" was dropped, since a spreadsheet is shown by a computer.",
     "facts": [],
     "decoys": {
       "A barcode printed on a shipping label": "a learner who thinks anything printed on paper is human-readable picks this",
@@ -522,19 +522,6 @@
       "Tokenize passport numbers in the booking system": "a learner who picks a protection method rather than a detection fix picks this"
     },
     "src": "card key points (\"harder for ... simple DLP rules to inspect\"); chapter d3 steps 2 and 3 (\"a compressed archive ... can carry the same card number past a simple pattern rule\"; \"file type detection and decoding steps close the gap\")"
-  },
-  "i3-3-2670b1ac.4": {
-    "t2": "closest: i3-3-2670b1ac.2 (a barcode carries the same personal details); differs: that asks whether a printed code needs a privacy review, this asks what a binary file that looks like noise really is, with encrypted and hashed as the traps.",
-    "facts": [
-      "database file",
-      "shows mostly unreadable symbols in a text editor"
-    ],
-    "decoys": {
-      "The file holds only hashes, since it shows mostly symbols": "a learner who reads any gibberish as a hash picks this",
-      "The file is encrypted, since it shows mostly symbols": "a learner who equates unreadable with encrypted picks this",
-      "The file is safe while it keeps its binary form": "a learner who thinks a machine-only form is protection picks this"
-    },
-    "src": "card definition (\"binary or encoded files\") and key points; chapter d3 (\"database files\"; \"Non-human-readable does not mean protected\")"
   },
   "i3-3-45097d84.0": {
     "t2": "closest: i3-3-ce081e9d.0 (uses this card as a decoy for data states); differs: this asks what a classification is against a data type and a data form.",
@@ -591,15 +578,15 @@
     "src": "chapter d3 section \"Data types vs data classifications (comparison)\", \"How they connect\" steps 1 to 3"
   },
   "i3-3-45097d84.6": {
-    "t2": "closest: i3-3-45097d84.1 (who assigns a label); differs: this asks what happens to a label when sensitivity changes (review), with fixed labels and security-team ownership as the traps.",
+    "t2": "closest: i3-3-45097d84.1 (who assigns a label); differs: this asks what happens to a label when sensitivity changes (review), with fixed labels and security-team ownership as the traps. Round 3: reviewer's stem and options taken (no absolutes beside a moderate key).",
     "facts": [
       "labelled confidential while being designed",
-      "printed in the launch brochure"
+      "every spec on the sheet is printed in the launch brochure"
     ],
     "decoys": {
-      "Keep it, since a label stays for the life of the data": "a learner who thinks labels are permanent picks this",
-      "Keep it, since only the security team may change it": "a learner who thinks security staff own labels picks this",
-      "Raise it to restricted, since the specs are now out": "a learner who reacts to exposure by tightening picks this"
+      "Keep it, since the label was set when the sheet was made": "a learner who thinks labels are permanent picks this",
+      "Ask the security team to choose the new label": "a learner who thinks security staff own labels picks this",
+      "Change it to sensitive, since rivals may still use the specs": "a learner who keeps a protective label on published data picks this"
     },
     "src": "chapter d3 \"How labels are used\" steps 1 and 4 (\"Labels are reviewed, since sensitivity changes over time\"); card key points (\"the data owner assigns it\")"
   },
@@ -624,7 +611,7 @@
     "src": "card definition (\"would cause harm if disclosed\"); chapter d3 labels table, \"Main concern\" column"
   },
   "i3-3-f1bfd4b1.2": {
-    "t2": "closest: none close; differs: this asks the scope of the sensitive label (intellectual property as well as personal data), which no other row asks.",
+    "t2": "closest: none close; differs: this asks the scope of the sensitive label (intellectual property as well as personal data), which no other row asks. Round 3: key reworded (\"The label fits any data harmful if leaked, so it stays\") to the decoys' \"The label fits X, so ...\" form.",
     "facts": [
       "drawings for next year's chairs",
       "manager says sensitive is only for personal data"
@@ -941,31 +928,16 @@
     },
     "src": "card definition (\"Factors that affect how data must be protected wherever it is: its state (at rest, in transit, in use), data sovereignty and geolocation\")"
   },
-  "i3-3-261a4576.1": {
-    "t2": "closest: i3-3-ce081e9d.6 (threats to data at rest) and i1-4-e6e8fe7f.3 (stored numbers need encryption at rest as well); differs: this decides which states a protection of data in transit leaves uncovered; the chapter example is the reverse (encrypted on disk, exposed in memory and on the network).",
-    "facts": [
-      "TLS for every claim upload",
-      "reports the claims fully protected",
-      "provider servers store the files",
-      "provider servers later process them"
-    ],
-    "decoys": {
-      "In use only": "a learner who forgets the stored files picks this",
-      "At rest only": "a learner who forgets the processing picks this",
-      "In transit and in use": "a learner who forgets what TLS covers picks this"
-    },
-    "src": "card key points (\"Different states need different protections\"); chapter d3 \"Data states\" table (TLS for in transit)"
-  },
   "i3-3-261a4576.2": {
-    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed. First key reworded to \"Whose laws govern the data\" so no stem word sits in the key alone.",
+    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed. First key reworded to \"Whose laws govern the data\" so no stem word sits in the key alone. Round 3: options are the course names (reviewer's fix), so the learner maps the scene to sovereignty and geolocation.",
     "facts": [
       "research data moved from an on-premises server",
       "to a cloud region in another country"
     ],
     "decoys": {
-      "The data state it is in while stored": "a learner who thinks a new location means a new state picks this",
-      "The classification label the data carries": "a learner who thinks labels follow location picks this",
-      "The kind of data it is": "a learner who thinks the type follows location picks this"
+      "Data classification": "a learner who thinks labels follow location picks this",
+      "Data type": "a learner who thinks the type follows location picks this",
+      "Human-readable form": "a learner who thinks a move changes the data's form picks this"
     },
     "src": "card key points (\"sovereignty is legal, geolocation is physical location; both affect cloud region choices\"); chapter d3 comparison table"
   },
@@ -1101,20 +1073,6 @@
       "Whether people or only machines read the data": "a learner who mixes data forms with protection methods picks this"
     },
     "src": "card key points (\"pick by whether the original must be recovered\"); chapter d3 comparison \"How to choose\" 1 to 4"
-  },
-  "i3-3-f3a5ad5d.2": {
-    "t2": "closest: i3-3-e4630a19.3 (encryption leaves a storage-location duty); differs: this decides that one method cannot cover every goal, so methods are combined. Key is now a concrete claim like the decoys, not the only general principle.",
-    "facts": [
-      "parcel locker company",
-      "all stored data is encrypted",
-      "CTO says no other method is needed"
-    ],
-    "decoys": {
-      "No: geographic restrictions should replace the encryption": "a learner who thinks one method should swap for another picks this",
-      "Yes: stored encryption covers data being processed too": "a learner who thinks encryption follows data into memory picks this",
-      "Yes: encrypted data no longer carries location duties": "a learner who thinks encryption lifts legal duties picks this"
-    },
-    "src": "chapter d3 \"Choosing a method to secure data by goal\", Why it matters: \"each method covers one goal well and others poorly, so real designs combine them: permissions plus encryption at rest plus TLS plus masking for viewers\""
   },
   "i3-3-f3a5ad5d.3": {
     "t2": "closest: i3-3-00111565.1 (permissions do not apply when storage is read elsewhere) and i1-4-27320b93.2 (vault tokens in a breached system); differs: this compares five methods on one property, protecting a stolen copy, and picks the two that change the stored value.",
