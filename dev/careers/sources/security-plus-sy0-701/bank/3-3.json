@@ -2911,57 +2911,6 @@
     }
   },
   {
-    "id": "i3-3-82b44cee.0",
-    "item": "i3-3-82b44cee",
-    "obj": "3.3",
-    "slot": 0,
-    "rev": 4,
-    "cardSig": "1wlpyu1",
-    "kind": "definition",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "What does knowing a data type decide?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Which country the data is stored in",
-        "ok": false,
-        "item": "i3-3-20391df6",
-        "why": "Where data sits is its geolocation, a choice of storage site; the type says what kind of data it is, wherever it is kept."
-      },
-      {
-        "t": "Whether the data is stored, moving or being processed",
-        "ok": false,
-        "item": "i3-3-ce081e9d",
-        "why": "Stored, moving or processed is the data state, which changes as data is used; the type stays the same."
-      },
-      {
-        "t": "Which laws and standards apply to the data",
-        "ok": true,
-        "item": "i3-3-82b44cee",
-        "why": "A data type says what kind of data it is, and that drives which laws and standards apply to it."
-      },
-      {
-        "t": "Which users are granted access to the data",
-        "ok": false,
-        "item": "i3-3-00111565",
-        "why": "Who may reach data is set by permission restrictions, not by its type."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "A data type says what kind of data something is (regulated, trade secret, intellectual property, legal or financial information), and that drives which laws and standards apply. How sensitive the data is, and so how carefully to handle it, is the classification label's question, set by the organization.",
-    "source": {
-      "card": "definition",
-      "chapter": "Data types vs data classifications (comparison)"
-    }
-  },
-  {
     "id": "i3-3-82b44cee.1",
     "item": "i3-3-82b44cee",
     "obj": "3.3",
