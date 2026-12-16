@@ -354,11 +354,15 @@ export async function installIfNeeded(app, cfg, runner = runInstall) {
 export const DEVLOG_ENV = 'EBIKI_DEVLOG'
 export const WIN_DEV_CMD = 'call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"'
 export const SH_DEV_CMD = 'npm run dev >>"$EBIKI_DEVLOG" 2>&1; echo "[ebiki-exit] $?" >>"$EBIKI_DEVLOG"'
-// How to spawn it. Windows: verbatim, so Node adds no quotes of its own (cmd reads the line exactly as launch.ps1's
-// Start-Process passes it: cmd /v:on /d /c <WIN_DEV_CMD>).
+// How to spawn it. Windows: through PowerShell's Start-Process, the SAME call launch.ps1 makes, so cmd gets a hidden
+// console of its own. A cmd Node spawns detached has none, and from one Vite's output never reached dev.log (only the
+// exit line did), on two Windows runs with two different redirect setups; the launcher's start wrote it every time.
+// The script goes in -EncodedCommand (no quoting by Node or PowerShell) and the folder in EBIKI_START_DIR.
+export const START_DIR_ENV = 'EBIKI_START_DIR'
+export const WIN_START_PS = `Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', '${WIN_DEV_CMD}' -WorkingDirectory $env:${START_DIR_ENV} -WindowStyle Hidden`
 export function devServerSpawn(win = WIN) {
   return win
-    ? { file: 'cmd', args: ['/v:on', '/d', '/c', WIN_DEV_CMD], options: { windowsVerbatimArguments: true, windowsHide: true } }
+    ? { file: 'powershell.exe', args: ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(WIN_START_PS, 'utf16le').toString('base64')], options: { windowsHide: true } }
     : { file: 'sh', args: ['-c', SH_DEV_CMD], options: {} }
 }
 
@@ -368,7 +372,7 @@ export function devServerSpawn(win = WIN) {
 export function startServer(app, port, hooks = {}) {
   fs.mkdirSync(path.join(app, 'logs'), { recursive: true })
   const devLog = appPaths(app).devLog
-  const env = { ...process.env, EBIKI_AUTO_EXIT: '1', EBIKI_PORT: String(port), [DEVLOG_ENV]: devLog }
+  const env = { ...process.env, EBIKI_AUTO_EXIT: '1', EBIKI_PORT: String(port), [DEVLOG_ENV]: devLog, [START_DIR_ENV]: app }
   // The start line is written here (one ISO time on every platform: cmd's %date% is locale-shaped), then closed.
   fs.appendFileSync(devLog, `[ebiki-start] ${git(app, ['rev-parse', 'HEAD'])} ${new Date().toISOString()}\n`)
   const how = devServerSpawn(hooks.win ?? WIN)

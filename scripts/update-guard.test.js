@@ -338,12 +338,17 @@ describe('startServer: the guard\'s retry starts the server exactly like the lau
     startServer(app, 3101, { spawn: fake, win })
     return calls[0]
   }
-  it('Windows: cmd itself appends BOTH streams to dev.log by its path (never a handle Node passes down)', () => {
+  it('Windows: started through Start-Process exactly as launch.ps1 does (a hidden console of its own, never Node\'s detached cmd)', () => {
     const c = capture(true)
-    // Node adds no quoting of its own: cmd reads the same line launch.ps1's Start-Process gives it.
-    expect(c.opts.windowsVerbatimArguments).toBe(true)
-    expect([c.file, ...c.args].join(' ')).toBe('cmd /v:on /d /c call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"')
+    // A cmd Node spawns detached has no console, and Vite's output never reached dev.log from one (only the exit line
+    // did), on two Windows runs. launch.ps1's Start-Process start wrote it every time, so the retry uses that one.
+    expect(c.file).toBe('powershell.exe')
+    expect(c.args.slice(0, 4)).toEqual(['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass'])
+    expect(c.args[4]).toBe('-EncodedCommand')
+    const script = Buffer.from(c.args[5], 'base64').toString('utf16le')
+    expect(script).toBe(`Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', '${WIN_DEV_CMD}' -WorkingDirectory $env:EBIKI_START_DIR -WindowStyle Hidden`)
     expect(c.opts.stdio).toBe('ignore')
+    expect(c.opts.env.EBIKI_START_DIR).toBe(app)
     expect(c.opts.env.EBIKI_DEVLOG).toBe(path.join(app, 'logs', 'dev.log'))
     expect(c.opts.env.EBIKI_PORT).toBe('3101')
     expect(fs.readFileSync(path.join(app, 'logs', 'dev.log'), 'utf8')).toMatch(/^\[ebiki-start\] [0-9a-f]{40} /)
