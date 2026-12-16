@@ -24,13 +24,10 @@
   writer brief, rubric, decision lists and the t2/decoy-note format; the C-checks screen them; then ONE fresh Opus
   reviewer runs both tiers plus the fact pass (fact-checking and QA stay with Opus). Pilot on the parked 3.4 batch 2
   cards, compare the MUST rate with the 41% of the Claude-written batch, record each ticket's rough Claude cost.
-- **Queued chapter fix (oversight, 2026-12-14), for the next normal chapter pass:** `d3-knowledge.r11.md` line 1490 says
-  NIST "gives resume times only as short, medium and long". SP 800-34 Rev. 1 section 3.4.3 prose gives a warm site
-  "several hours to several days" and a cold site "several days to weeks"; quote those (found by the 3.4 final review,
-  `docs/reviews/bank-3-4-batch1-final.md`).
-  Same pass: the line saying NIST contingency guidance lists a parallel test (beside checklist, tabletop, simulation
-  and full-interruption tests) is not in SP 800-34 Rev. 1, which names tabletop, functional and full-scale functional
-  exercises; fix or re-source it (`docs/reviews/bank-3-4-batch2-review.md`).
+- **Queued chapter fix: DONE (dde33a8b5, d3-knowledge.r12).** The warm/cold site times and the parallel-test line now match
+  NIST SP 800-34 Rev. 1; verified word for word in `docs/reviews/bank-3-4-batch2-r2-review.md` (5.1.5, Appendix E CP-4, 3.5.3/3.5.4).
+- **3.4 batch 2 (2026-12-16):** 61 questions on the nine capacity/testing cards plus cd363a96.4, through blind solves, p1/p3/p4
+  reviews (r2, r3 logs). Waiting for the oversight verdict before any stamp; dev/ only.
 - **Question bank flag reading: DONE.** All 152 why-cited flags and all 511 single flags (objectives 1.3 to 2.3) read
   by Claude; every STRONG one rewritten, blind solved, reviewed, stamped p1 to p4 and by oversight, or accepted by
   oversight. Record: `docs/reviews/2026-12-13-why-cited-flags.md` (it also records that cf25d8e carried the C4
