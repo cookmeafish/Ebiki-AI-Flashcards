@@ -127,6 +127,12 @@ preventive controls).
 - FAIL, MUST (oversight, 2026-12-14): the key is hedged ("can", "may", "mainly") and every decoy is a definite claim; the
   qualified option is usually right. It passes only when at least one decoy carries a comparable qualifier, or the
   decoys are wrong on substance in a way no hedge would rescue.
+- SHOULD (oversight, 2026-12-16): every option answers the ask literally. If the ask names a category ("Which UPS
+  design"), all four options belong to it; a decoy outside it (a surge protector) is ruled out by the ask alone.
+- SHOULD (oversight, 2026-12-16): all four options come from the key's own area and share its form, level of detail and
+  rough length; the key is never the only vague, general or "make sure" option beside concrete actions.
+- SHOULD (oversight, 2026-12-16): a fact the stem stresses (an entry point not yet found, a time limit) is about at
+  least two options, so only knowing the topic decides; a stem fact only the key touches points at the key.
 
 ## T8. The same decision twice inside one card
 Rule: each question of a card tests a different decision (identify, choose a control, read an artifact, compare with
