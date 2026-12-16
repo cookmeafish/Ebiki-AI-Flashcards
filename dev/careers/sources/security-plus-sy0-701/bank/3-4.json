@@ -4840,7 +4840,7 @@
     "item": "i3-4-a631748a",
     "obj": "3.4",
     "slot": 2,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1r0am93",
     "kind": "scenario",
     "level": 1,
@@ -4871,10 +4871,10 @@
         "why": "Staff carry out the rebuild for real on spare servers while the live system and patient work are left alone."
       },
       {
-        "t": "Mirroring each day's transactions onto the spare servers",
+        "t": "A parallel processing test",
         "ok": false,
-        "item": null,
-        "why": "Feeding real transactions to the spare servers beside the live system is a parallel run, and the spare servers may not take patient work."
+        "item": "i3-4-c30cae00",
+        "why": "A parallel test runs live work on the spare servers beside the live system, and the spare servers may not take patient work."
       }
     ],
     "detail": "can rebuild the appointment system from backups on spare servers",
