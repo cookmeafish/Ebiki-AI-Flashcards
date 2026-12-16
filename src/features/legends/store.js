@@ -52,11 +52,19 @@ export function updateMap(modeId, fn) {
     // page loaded, and writing the whole map from the old copy erased that computer's progress.
     const r = await ensure(key, { fresh: true })
     if (!r.ok) return undefined
-    const next = fn(r.value)
+    let next = fn(r.value)
     if (next === r.value) return r.value
-    // A course with mini guardians written here for the first time (a new course, a rebuilt unplayed one) is one an
-    // older build cannot read either: the conversion's marker names the mode too, so the update rollback knows.
-    if (next?.career?.mids && !r.value?.career?.mids) await markMids(modeId, { at: Date.now(), undone: false, fresh: true }).catch(() => false)
+    // A course with mini guardians written here for the first time (a new course, a rebuilt unplayed one, or a copy
+    // made from a page that still held them). Mini guardians UNDONE, here or on another computer (the map just read
+    // says midsOff, or the marker says undone): they are never put back, the map is written without them. Otherwise
+    // an older build cannot read it either: the marker names the mode first (the update rollback knows), and when the
+    // marker cannot be read or written nothing is written at all.
+    if (next?.career?.mids && !r.value?.career?.mids) {
+      const m = await midsMarkerFor(modeId).catch(() => ({ ok: false }))
+      if (!m.ok) return undefined
+      if (r.value?.career?.midsOff || m.entry?.undone) next = normalizeMap(removeMidBosses(next, null))
+      else if (!(await markMids(modeId, { at: Date.now(), undone: false, fresh: true }).catch(() => false))) return undefined
+    }
     if (!(await store.write(key, next ?? null))) return undefined
     cache.set(key, next ?? null)
     notify()
@@ -163,6 +171,13 @@ export function moveCourse(fromId, toId) {
 export const MIDS_MARKER_KEY = 'career-mids'
 export const midsBackupKey = (modeId) => `${keyFor(modeId)}-pre-mids`
 const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+// The marker's entry for a mode. → { ok, entry: {...} | null } (ok false = the marker could not be read)
+async function midsMarkerFor(modeId) {
+  const r = await store.read(MIDS_MARKER_KEY)
+  if (!r.ok) return { ok: false, entry: null }
+  const e = r.value?.modes && typeof r.value.modes === 'object' ? r.value.modes[String(modeId)] : null
+  return { ok: true, entry: e && typeof e === 'object' ? e : null }
+}
 async function markMids(modeId, patch) {
   const r = await store.read(MIDS_MARKER_KEY)
   if (!r.ok) return false
@@ -180,6 +195,10 @@ export function convertCourseMids(modeId, now = Date.now()) {
     if (!isCareerMap(shaped)) return 'none'
     const added = addMidBosses(shaped)
     if (added === shaped) return 'none'
+    // Undone on another computer whose map write this one has not seen yet: never convert again.
+    const mk = await midsMarkerFor(modeId)
+    if (!mk.ok) return 'failed'
+    if (mk.entry?.undone) return 'none'
     const next = normalizeMap({ ...added, updatedAt: now })
     const bkey = midsBackupKey(modeId)
     const b = await store.read(bkey)
@@ -189,7 +208,7 @@ export function convertCourseMids(modeId, now = Date.now()) {
       const check = await store.read(bkey)
       if (!check.ok || !sameJson(check.value, r.value)) return 'failed'
     }
-    if (!(await markMids(modeId, { at: now, undone: false }))) return 'failed'
+    if (!(await markMids(modeId, { at: now, undone: false, fresh: false }))) return 'failed'
     if (!(await store.write(key, next))) return 'failed'
     cache.set(key, next); failed.delete(key); notify()
     return 'done'
@@ -224,12 +243,14 @@ export function undoCourseMids(modeId, now = Date.now()) {
   chain = run.catch(() => {})
   return run.catch(() => 'failed')
 }
-// The modes the marker names as converted and not undone (Settings shows Undo only then). → { ok, modes: [id] }
+// The modes the marker names as CONVERTED (a saved course that got its minis) and not undone: Settings shows Undo
+// only then. A `fresh` entry (a course started on this build, with its minis from the start) is not offered Undo;
+// it is in the marker only so the update rollback refuses. → { ok, modes: [id] }
 export async function midsConverted() {
   const r = await store.read(MIDS_MARKER_KEY)
   if (!r.ok) return { ok: false, modes: [] }
   const modes = r.value?.modes && typeof r.value.modes === 'object' ? r.value.modes : {}
-  return { ok: true, modes: Object.entries(modes).filter(([, v]) => v && !v.undone).map(([id]) => id) }
+  return { ok: true, modes: Object.entries(modes).filter(([, v]) => v && !v.undone && !v.fresh).map(([id]) => id) }
 }
 
 // ── One-time rewards ────────────────────────────────────────────────────────────────────────────────────────

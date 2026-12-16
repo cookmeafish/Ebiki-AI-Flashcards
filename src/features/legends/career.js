@@ -23,6 +23,8 @@ import { shapeTeachStyle } from '../../utils/teachStyle.js'
 // 'mid'): a build reading only 2 would take a mini for the island boss (any boss not 'region') and clear the island on
 // beating it, so it reads a course with minis as "from a newer build" (never written) until it is updated.
 export const CAREER_MAP_VERSION = 3
+// A course with no mini (every Part short enough) stays at the version before them, so older builds still read it.
+export const CAREER_MAP_VERSION_NO_MIDS = 2
 export const CAREER = {
   lessonMax: 4, checkpointItems: 24, checkpointQuestions: 12, bossItems: 30,
   // THE BOSS LADDER (the owner: a domain is a month or two of study, so one boss per domain was far too slow; Legends
@@ -277,6 +279,9 @@ export function addMidBosses(map) {
     }
     return nodes.length === (area.nodes || []).length && nodes.every((n, i) => n === area.nodes[i]) ? area : { ...area, nodes }
   })
+  // No mini inserted anywhere (no Part long enough): the map is left exactly as it was, version and all, so a build
+  // that reads only version 2 still reads it. Only a course that really gained minis becomes version 3.
+  if (!areas.some((a) => (a.nodes || []).some(isMid))) return map
   return { ...map, version: Math.max(Number(map.version) || 0, CAREER_MAP_VERSION), areas, career: { ...map.career, mids: 1 } }
 }
 // UNDO THE MINIS (Settings > Data & updates, scripts/undo-career-mids.mjs): drops the mini nodes and the lessons' `leg`,
@@ -553,11 +558,12 @@ export function buildCareerMap(pkg, { modeId, subject, start = null }, now = Dat
   }
   // Built with its mini guardians (nothing done yet: every mini is required), then laid out again with them.
   const built = addMidBosses({
-    version: CAREER_MAP_VERSION, modeId, career: { id: pkg.id, title: pkg.title, version: pkg.version, layout: CAREER_LAYOUT, acronyms: true, acronymCount: pkgAcronymCount(pkg), ...(pkg.areas.some((a) => (a.acronyms || []).some((x) => x.tier)) ? { acronymOrder: ACRONYM_ORDER } : {}) },
+    version: CAREER_MAP_VERSION_NO_MIDS, modeId, career: { id: pkg.id, title: pkg.title, version: pkg.version, layout: CAREER_LAYOUT, acronyms: true, acronymCount: pkgAcronymCount(pkg), ...(pkg.areas.some((a) => (a.acronyms || []).some((x) => x.tier)) ? { acronymOrder: ACRONYM_ORDER } : {}) },
     subject: { name: String(subject?.name || ''), description: String(subject?.description || '') },
     createdAt: now, updatedAt: now, start, areas: [...areas, final], helpers: { scroll: 0, shield: 0 }, days: {},
   })
-  return { ...built, version: CAREER_MAP_VERSION, areas: built.areas.map((a) => (isFinalArea(a) ? a : { ...a, nodes: normalizeCareerNodes(a.nodes, 'open') })) }
+  // Version 3 only with minis (addMidBosses), else 2: older builds still read a course without any.
+  return { ...built, areas: built.areas.map((a) => (isFinalArea(a) ? a : { ...a, nodes: normalizeCareerNodes(a.nodes, 'open') })) }
 }
 
 // THE CAREER LADDER (normalizeMap calls it for a career map): islands never lock; inside an island every region is

@@ -67,6 +67,10 @@ export function islandProgress(area, map = null) {
     lessons: lessons.length, lessonsDone: done.length,
     guardians: guardians.length, guardiansBeaten: guardians.filter((n) => n.status === 'done').length,
     minis: minis.length, minisBeaten: minis.filter((n) => n.status === 'done').length,
+    // The minis Exam ready weighs: only beaten ones. Counted unbeaten (a catch-up one past finished lessons, or a
+    // required one in a Part not reached yet) they lowered the percent of work already finished. Nothing is lost:
+    // a Part's guardian (and so its island boss) only opens after its required minis.
+    minisCounted: minis.filter((n) => n.status === 'done').length,
     boss, bossBeaten: !!boss && boss.status === 'done',
     cards: items.length, cardsLearned: learned, cardsInDeck: inDeck,
     weight: Number(area?.weight) || 0, hours: Math.max(1, Math.round(minutes / 60)),
@@ -87,7 +91,7 @@ export function examReady(map) {
     out.lessons += p.lessons; out.lessonsDone += p.lessonsDone
     out.guardians += p.guardians; out.guardiansBeaten += p.guardiansBeaten
     if (p.boss) { out.bosses++; if (p.bossBeaten) out.bossesBeaten++ }
-    const total = p.lessons + p.guardians * GUARDIAN_WEIGHT + p.minis * MID_WEIGHT + (p.boss ? ISLAND_BOSS_WEIGHT : 0)
+    const total = p.lessons + p.guardians * GUARDIAN_WEIGHT + p.minisCounted * MID_WEIGHT + (p.boss ? ISLAND_BOSS_WEIGHT : 0)
     const got = p.lessonsDone + p.guardiansBeaten * GUARDIAN_WEIGHT + p.minisBeaten * MID_WEIGHT + (p.bossBeaten ? ISLAND_BOSS_WEIGHT : 0)
     const w = anyWeight ? Number(a.weight) || 0 : 1
     sumW += w; sum += w * (total ? got / total : 0)

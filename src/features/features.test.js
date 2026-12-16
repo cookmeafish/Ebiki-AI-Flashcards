@@ -118,4 +118,30 @@ describe('feature isolation', () => {
     }
     expect(bad).toEqual([])
   })
+  // A failure told through ctx.notify showed as the green "done" toast. Failures go through ctx.warn (App's
+  // raiseNotice). These keys are failures, never success text.
+  it('failure messages go through ctx.warn, never ctx.notify', async () => {
+    const fs = await import('fs')
+    const path = await import('path')
+    const root = path.resolve(__dirname)
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
+    const FAILURE_KEYS = /'(lg_errSave|lg_guideInstallFailed|lgc_midsNotSaved)'/
+    const bad = []
+    for (const f of walk(root).filter((x) => /\.(js|jsx)$/.test(x) && !/\.test\.js$/.test(x))) {
+      fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+        // a notify( call whose argument names a failure key (on the same line)
+        for (const m of line.matchAll(/\bnotify\??\.?\(([^;]*)/g)) if (FAILURE_KEYS.test(m[1])) bad.push(`${path.relative(root, f)}:${i + 1}`)
+      })
+    }
+    expect(bad).toEqual([])
+  })
+  it('the feature context documents ctx.warn (registry header)', async () => {
+    const fs = await import('fs')
+    const path = await import('path')
+    const head = fs.readFileSync(path.resolve(__dirname, 'registry.jsx'), 'utf8').split('\nimport ')[0]
+    expect(head).toMatch(/ctx\.warn\(msg\)/)
+    const app = fs.readFileSync(path.resolve(__dirname, '../App.jsx'), 'utf8')
+    expect(app).toMatch(/\bwarn: \(msg\) => raiseWarning\(msg\)/)
+    expect(app).toMatch(/const raiseWarning = \(msg\) => \{[^}]*raiseNotice\(msg\)/)
+  })
 })

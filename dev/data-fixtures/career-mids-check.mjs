@@ -157,7 +157,14 @@ for (const [name, fx] of Object.entries(FIXTURES)) {
     let { page, ctx, errors } = await openPage(browser)
     if (fx.expect.failVisible) {
       const seen = await waitFor(async () => NOTICE.test(await page.evaluate(() => document.body.innerText)), 30000)
+      await sleep(900) // the toast's fade-in
+      // The warning toast (ctx.warn), not the green "done" one and not the AI error link to Settings.
+      check(NOTICE.test(await page.evaluate(() => document.querySelector('[data-warn-notice]')?.textContent || '')), 'the notice is not the warning toast')
       await page.screenshot({ path: path.join(OUT, `${name}-1-notice.png`) })
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+      await sleep(300)
+      await page.screenshot({ path: path.join(OUT, `${name}-1-notice-dark.png`) })
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
       check(seen, 'no visible notice when the conversion could not save')
       check(JSON.stringify(hashTree(legends)) === JSON.stringify(startTree), 'something changed in a read-only folder')
       // Writable again: the next open converts.

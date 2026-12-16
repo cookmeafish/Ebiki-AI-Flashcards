@@ -137,15 +137,42 @@ describe('mini guardians conversion', () => {
     expect(now.areas[0].nodes.filter((n) => n.status === 'done' && n.kind === 'learn')).toHaveLength(2)
     expect(await convertCourseMids(41)).toBe('none') // once only
   })
-  it('a new course with minis written by this build names its mode in the marker too (the update rollback knows), and Undo works without a backup', async () => {
+  it('a new course with minis written by this build names its mode in the marker too (the update rollback knows); Undo is not offered for it but works without a backup', async () => {
     const { updateMap: up, undoCourseMids, midsConverted } = await S()
     const { shapePackage, buildCareerMap } = await C()
     await up(47, () => buildCareerMap(shapePackage(PKG), { modeId: 47, subject: { name: 'x' } }, 1000))
     expect(disk.get('career-mids').modes['47']).toMatchObject({ fresh: true, undone: false })
-    expect((await midsConverted()).modes).toContain('47')
+    expect((await midsConverted()).modes).not.toContain('47') // a fresh course: no Undo offered
     expect(await undoCourseMids(47)).toBe('done')
     expect(minis(disk.get('map-47'))).toHaveLength(0)
     expect(disk.get('map-47').areas[0].nodes.find((n) => n.stage === 'region').itemIds).toHaveLength(24)
+  })
+  it('a new course with minis is NOT written when the marker cannot be read or written (the rollback would not know)', async () => {
+    const { updateMap: up } = await S()
+    const { shapePackage, buildCareerMap } = await C()
+    for (const fail of [failReads, failWrites]) {
+      disk.clear(); failReads.clear(); failWrites.clear()
+      fail.add('career-mids')
+      expect(await up(48, () => buildCareerMap(shapePackage(PKG), { modeId: 48, subject: { name: 'x' } }, 1000))).toBeUndefined()
+      expect(disk.has('map-48')).toBe(false)
+    }
+  })
+  it('two computers: after Undo on one, a write from the other never puts the minis back', async () => {
+    const { updateMap: up, convertCourseMids, undoCourseMids } = await S()
+    disk.set('map-49', await oldCourse(49, 1))
+    expect(await convertCourseMids(49)).toBe('done')
+    const stale = disk.get('map-49') // the other computer's page still holds the course with its minis
+    expect(await undoCourseMids(49)).toBe('done')
+    // That page writes its whole (stale) map, e.g. an edit accepted from an old copy.
+    await up(49, () => ({ ...stale, updatedAt: 9 }))
+    expect(minis(disk.get('map-49'))).toHaveLength(0)
+    expect(disk.get('map-49').career.midsOff).toBe(true)
+    expect(disk.get('map-49').version).toBe(2)
+    // The map file lost its midsOff flag somehow: the marker still says undone, so neither path adds them again.
+    const plain = disk.get('map-49'); delete plain.career.midsOff; disk.set('map-49', plain)
+    expect(await convertCourseMids(49)).toBe('none')
+    await up(49, () => ({ ...stale, updatedAt: 10 }))
+    expect(minis(disk.get('map-49'))).toHaveLength(0)
   })
   it('reuses a backup left by a crash (never overwrites it with a half-converted map)', async () => {
     const { convertCourseMids } = await S()

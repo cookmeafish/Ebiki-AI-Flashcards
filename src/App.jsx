@@ -2044,6 +2044,10 @@ export default function App() {
     if (!msg) return
     setAiErrorNotice((prev) => (keepAi && prev && prev === aiCallErrorRef.current ? prev : msg))
   }
+  // A feature's ctx.warn (a save that failed, nothing to do with AI): the same toast, but its text is not the
+  // "open AI settings" link the AI errors get.
+  const warnNoticeRef = useRef(null)
+  const raiseWarning = (msg) => { if (!msg) return; warnNoticeRef.current = msg; raiseNotice(msg) }
 
   // The update rollback (src/components/updateProbation.js): said ONCE, in the app language, then the server is told
   // it was seen (the record goes; the pin stays, Settings > Data & updates offers "Try it again").
@@ -16277,7 +16281,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
     busy: studyActive && studyPhase === 'question', // mid-question: features hold their popups
     isDataSwitching: () => !!dataSwitchingRef.current,
     featureSettings, setFeatureSettings,
-    notify: setSuccessNotice,
+    notify: setSuccessNotice, // a green "done" toast: only for things that WORKED
+    warn: (msg) => raiseWarning(msg), // something failed or could not be saved: the warning toast (raiseNotice, newest wins)
     confirm: confirmDialog,
     prompt: promptDialog, // resolves to the typed text, or null when cancelled
     // Study's tap-a-word lookup (meaning in context, other senses, audio, "Make Anki card", memory hooks), for any
@@ -20825,9 +20830,11 @@ ${PALETTE_CSS}
           <span style={{ fontSize: 15 }}>⚠️</span>
           {/* The body is clickable: most AI errors are a bad/missing key or a model choice, so tapping
               the message jumps to Settings, AI models where the user can fix the key or switch model. */}
-          <span onClick={() => { openAiSettings(); setAiErrorNotice(null) }} className="click-dim toast-msg" role="button" tabIndex={0}
+          {aiErrorNotice === warnNoticeRef.current
+            ? <span className="toast-msg" data-warn-notice="" style={{ flex: 1, lineHeight: 1.45 }}>{aiErrorNotice}</span>
+            : <span onClick={() => { openAiSettings(); setAiErrorNotice(null) }} className="click-dim toast-msg" role="button" tabIndex={0}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAiSettings(); setAiErrorNotice(null) } }}
-            style={{ flex: 1, lineHeight: 1.45, cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'color-mix(in srgb, var(--c-danger) 40%, transparent)' }}>{aiErrorNotice}</span>
+            style={{ flex: 1, lineHeight: 1.45, cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'color-mix(in srgb, var(--c-danger) 40%, transparent)' }}>{aiErrorNotice}</span>}
           <button type="button" className="toast-x" aria-label={t('close')} onClick={() => setAiErrorNotice(null)} style={{ color: C.danger, fontSize: 15, lineHeight: 1 }}>×</button>
         </div>
       )}

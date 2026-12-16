@@ -75,7 +75,7 @@ describe('the built map', () => {
   it('is a fully built career map: per island its regions (lessons, then the region boss), weak spots, the raid; then the final raid', () => {
     const m = map0()
     expect(isCareerMap(m)).toBe(true)
-    expect(m.version).toBe(CAREER_MAP_VERSION)
+    expect(m.version).toBe(2) // no Part long enough for a mini: version 2 (3 only with minis)
     expect(m.career.layout).toBe(CAREER_LAYOUT)
     expect(m.areas.every((a) => a.detailed)).toBe(true)
     expect(m.areas.map((a) => a.id)).toEqual(['d1', 'd2', FINAL_AREA_ID])
@@ -345,7 +345,8 @@ describe('career quiz items', () => {
 describe('stored career maps', () => {
   it('this build reads a career map and keeps its version; a plain map stays version 1', () => {
     const m = map0()
-    expect(shapeMap(JSON.parse(JSON.stringify(m))).version).toBe(CAREER_MAP_VERSION)
+    expect(shapeMap(JSON.parse(JSON.stringify(m))).version).toBe(m.version)
+    expect(shapeMap(JSON.parse(JSON.stringify(midMap()))).version).toBe(CAREER_MAP_VERSION)
     expect(shapeMap({ version: 1, areas: [] }).version).toBe(MAP_VERSION)
   })
   it('a build before career mode (MAP_VERSION 1) treats it as newer and leaves it alone', () => {
@@ -986,6 +987,17 @@ describe('the climb with a mini guardian', () => {
     const items = careerQuizItems(m1(m), g, { max: CAREER.regionItems, rand: () => 0.5 })
     expect(items).toHaveLength(12 + g.mix)
     expect(items.filter((it) => g.mixIds.includes(it.id))).toHaveLength(g.mix)
+  })
+})
+
+describe('a course with no Part long enough for a mini stays version 2 (older builds still read it)', () => {
+  const SHORT_PKG = { ...MID_PKG, id: 'short-course', areas: [MID_PKG.areas[1]] }
+  it('buildCareerMap and addMidBosses leave it at version 2, without the mids flag', () => {
+    const m = normalizeMap(buildCareerMap(shapePackage(SHORT_PKG), { modeId: 6, subject: { name: 'Course' } }, 1000))
+    expect(m.version).toBe(2)
+    expect(m.career.mids).toBeUndefined()
+    expect(m.areas.flatMap((a) => a.nodes).some(isMid)).toBe(false)
+    expect(addMidBosses(m)).toBe(m)
   })
 })
 

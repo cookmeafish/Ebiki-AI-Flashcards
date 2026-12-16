@@ -269,6 +269,14 @@ describe('mini guardians in the course progress', () => {
       expect(examReady(now).pct).toBeGreaterThanOrEqual(examReady(old).pct)
     }
   })
+  it('an optional catch-up mini (lessons done past the split) never lowers Exam ready until it is beaten', () => {
+    const leg1 = lessonsOf(islands(fresh())[0]).filter((n) => n.region === 'r1' && n.leg === 1).length
+    const old = doLessons(legacy(fresh()), 0, leg1 + 2)
+    const now = normalizeMap(addMidBosses(old))
+    const mini = islands(now)[0].nodes.find((n) => isMid(n) && n.region === 'r1')
+    expect(mini).toMatchObject({ optional: true })
+    expect(examReady(now).pct).toBeGreaterThanOrEqual(examReady(old).pct)
+  })
   it('a passed mini counts as beaten; MID_WEIGHT is below a guardian\'s', () => {
     expect(MID_WEIGHT).toBeLessThan(GUARDIAN_WEIGHT)
     const now = normalizeMap(addMidBosses(finishPart(legacy(fresh()), 0, 'r1')))

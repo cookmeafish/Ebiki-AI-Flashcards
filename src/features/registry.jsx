@@ -29,6 +29,9 @@
 //   on            { [EVENTS.X]: (payload, ctx) => void } reactions to app facts
 //
 // Components receive nothing; they read the shared context with useFeatureCtx().
+// Telling the learner something there: ctx.notify(msg) = the green "done" toast, ONLY for something that worked;
+// ctx.warn(msg) = the warning toast (App's raiseNotice: the newest notice wins), for anything that failed or could
+// not be saved. Never a failure through notify (it read as a success). Both take translated text (ctx.t).
 import { createContext, useContext, Fragment, useEffect, useSyncExternalStore, useState, lazy, Suspense } from 'react'
 
 // A slot component loaded ON DEMAND (a whole screen, the raid fight, the asset view): keeps it out of the startup

@@ -28,14 +28,21 @@ function writeAtomic(file, value) {
 
 // → { ok, dataDir, changed: [file], skipped: [{ file, why }], modes: [id], dryRun } | { ok: false, error }
 // `remove(map, backup)` = removeMidBosses; it returns the map itself when there is nothing to remove.
-export function undoCareerMids({ dataDir, remove, dryRun = false, now = new Date() }) {
+// `canRead(map)` = the app's own version check (shapeMap(map) != null): a map this build cannot read (written by a
+// NEWER Ebiki) is skipped and named, never rewritten (that would downgrade it).
+// A mode whose marker entry is `fresh` (a course started with its minis, not a converted one) is skipped and named:
+// the in-app Undo is not offered for it either.
+export function undoCareerMids({ dataDir, remove, canRead, dryRun = false, now = new Date() }) {
   const dir = path.join(dataDir, 'features', 'legends')
   let names
   try { names = fs.readdirSync(dir) } catch (e) { return e.code === 'ENOENT' ? { ok: true, dataDir, changed: [], skipped: [], modes: [], dryRun } : { ok: false, error: `Could not read ${dir}: ${e.message}` } }
   const stamp = now.toISOString().replace(/[:.]/g, '-')
   const changed = [], skipped = [], modes = []
+  let markerNow = null
+  try { markerNow = readJson(path.join(dataDir, MARKER)) } catch { /* none or damaged: no entry is fresh */ }
   for (const name of names.filter((n) => BACKUP_RE.test(n)).sort()) {
     const id = name.match(BACKUP_RE)[1]
+    if (markerNow?.modes?.[id]?.fresh) { skipped.push({ file: name, why: 'this course was started with its mini guardians (not converted), left as it is' }); continue }
     let backup = null
     try { backup = readJson(path.join(dir, name)) } catch (e) { skipped.push({ file: name, why: `backup unreadable (${e.message}); guardians not beaten are rebuilt from the course` }) }
     let touched = false
@@ -44,6 +51,7 @@ export function undoCareerMids({ dataDir, remove, dryRun = false, now = new Date
       if (!fs.existsSync(full)) continue
       let map
       try { map = readJson(full) } catch (e) { skipped.push({ file, why: `unreadable (${e.message}), left as it is` }); continue }
+      if (!canRead(map)) { skipped.push({ file, why: `written by a newer Ebiki (version ${map?.version}), left as it is` }); continue }
       const back = remove(map, backup)
       if (back === map) continue
       touched = true
@@ -73,10 +81,15 @@ async function appRunning(port) {
   } catch { return false }
 }
 
-async function loadRemove(appRoot) {
+// The app's own removeMidBosses and shapeMap (its version check), loaded through Vite (extensionless imports).
+async function loadAppParts(appRoot) {
   const { createServer } = await import('vite')
   const server = await createServer({ root: appRoot, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
-  try { return (await server.ssrLoadModule('/src/features/legends/career.js')).removeMidBosses } finally { await server.close() }
+  try {
+    const { removeMidBosses } = await server.ssrLoadModule('/src/features/legends/career.js')
+    const { shapeMap } = await server.ssrLoadModule('/src/features/legends/map.js')
+    return { remove: removeMidBosses, canRead: (m) => shapeMap(m) != null }
+  } finally { await server.close() }
 }
 
 async function main(argv) {
@@ -86,8 +99,8 @@ async function main(argv) {
     console.error('Ebiki is still running. Close it (and wait a few seconds), then run this again.')
     return 1
   }
-  const remove = await loadRemove(appRoot)
-  const r = undoCareerMids({ dataDir: resolveDataDir(appRoot), remove, dryRun })
+  const { remove, canRead } = await loadAppParts(appRoot)
+  const r = undoCareerMids({ dataDir: resolveDataDir(appRoot), remove, canRead, dryRun })
   if (!r.ok) { console.error(r.error); return 1 }
   for (const s of r.skipped) console.log(`Skipped ${s.file}: ${s.why}`)
   if (!r.changed.length) { console.log(`No course in ${r.dataDir} has mini guardians to remove.`); return 0 }

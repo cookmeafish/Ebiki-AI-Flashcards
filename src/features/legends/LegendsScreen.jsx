@@ -264,7 +264,7 @@ export default function LegendsScreen() {
       midsTriedRef.current.add(checkKey)
       const pinnedMids = modeId
       convertCourseMids(pinnedMids).then((r) => {
-        if (r === 'failed' && pinnedMids === modeIdRef.current && !midsToldRef.current) { midsToldRef.current = true; rawCtx.notify?.(rawCtx.t('lgc_midsNotSaved')) }
+        if (r === 'failed' && pinnedMids === modeIdRef.current && !midsToldRef.current) { midsToldRef.current = true; rawCtx.warn?.(rawCtx.t('lgc_midsNotSaved')) }
       })
     }
     if (!rebuild && current && careerCheckedRef.current.has(checkKey)) return undefined
@@ -274,7 +274,7 @@ export default function LegendsScreen() {
     if (!guideCheckedRef.current.has(checkKey) && rawCtx?.modes?.installCourseKnowledge) {
       guideCheckedRef.current.add(checkKey)
       rawCtx.modes.installCourseKnowledge(modeId, map.career.id).then((r) => {
-        if (r && !r.ok && r.error !== 'no study guide') rawCtx.notify?.(rawCtx.t('lg_guideInstallFailed'))
+        if (r && !r.ok && r.error !== 'no study guide') rawCtx.warn?.(rawCtx.t('lg_guideInstallFailed'))
       })
     }
     careerCheckedRef.current.add(checkKey)
@@ -849,7 +849,7 @@ export default function LegendsScreen() {
       // A fight is written fresh every time and its step file holds the questions already asked (never repeated):
       // it is only reopened, never cleared.
       const fight = node.kind === 'boss' || node.kind === 'legendary'
-      if (!fight && !(await clearStep(modeId, area.id, node.id))) { ctx.notify?.(t('lg_errSave')); return }
+      if (!fight && !(await clearStep(modeId, area.id, node.id))) { ctx.warn?.(t('lg_errSave')); return }
       ctx.notify?.(t('lg_newQuestionsDone'))
       const liveArea = map.areas.find((a) => a.id === area.id) || area
       const liveNode = liveArea.nodes.find((n) => n.id === node.id) || node
@@ -910,7 +910,7 @@ export default function LegendsScreen() {
       busy: !!busy,
       completeStep: (a, n) => saveCheat((m) => cheatCompleteNode(m, a, n)),
       resetStep: (a, n) => saveCheat((m) => cheatResetNode(m, a, n)),
-      newQuestions: async (a, n) => { ctx.notify?.((await clearStep(modeId, a, n)) ? t('lg_cheatNewQsDone') : t('lg_errSave')) },
+      newQuestions: async (a, n) => { if (await clearStep(modeId, a, n)) ctx.notify?.(t('lg_cheatNewQsDone')); else ctx.warn?.(t('lg_errSave')) },
       completeArea: (a) => saveCheat((m) => cheatCompleteArea(m, a)),
       resetArea: (a) => saveCheat((m) => cheatResetArea(m, a)),
       unlockTo: (a) => saveCheat((m) => cheatUnlockTo(m, a)),
