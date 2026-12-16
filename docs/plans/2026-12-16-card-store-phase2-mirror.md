@@ -39,8 +39,11 @@ reports what Anki answered for three read actions, throttled, and the server com
    can compare them and fetch only changed rows. AnkiConnect now has a JSON-RPC "API v1" with `scheduling.answer` (Anki
    2.1.45+ with the v3 scheduler). The legacy root endpoint stays supported; Ebiki keeps it. v1 answering is a candidate
    for Phase 3's outbox, in place of driving the reviewer window: not decided here.
-2. **What `edited:1` and `rated:1` cover** (docs.ankiweb.net/searching.html): edited = note or card changed in the last
-   n days? The full id-list compare catches deletions either way, and a daily full read catches the rest.
+2. **What `edited:1` and `rated:1` cover**: SETTLED by not using them (2026-12-16). The real-app check suspected, and
+   the plan could not rule out, that a card moved, reset, suspended or rescheduled changes only its card `mod`, which a
+   search on note edits and reviews misses until the daily full read. The incremental read now lists every card and
+   note id and their mod times (`cardsModTime`/`notesModTime`, AnkiConnect legacy API, small rows) and reads whole
+   records only for what is new or changed. Deletions still come only from the daily full read.
 
 ## Mirror files (`.ebiki-store/anki-mirror/<key>/`, machine-local, gitignored, never on the share)
 `meta.json` `{ format: 1, key, profile, readAt, fullAt, counts }`, `cards.json` (by card id: the `cardsInfo` fields
@@ -68,7 +71,8 @@ facade test allows Anki search syntax only there, and the page never imports it)
 - `loadMirror(dir)`: an unreadable or damaged file is `{ ok: false }`, and the refresh then does nothing (never
   rebuilds over it until a full read succeeds AND the old files are set aside as `.corrupt-<stamp>`).
 - `refreshMirror({ ask, load, save, now })`: `ask(action, params)` calls AnkiConnect. First `getActiveProfile` (null
-  = failed read). Incremental: `findCards` `edited:1 OR rated:1`, then `cardsInfo`/`notesInfo` in batches of 500.
+  = failed read). Incremental: the id lists plus `cardsModTime`/`notesModTime`, then `cardsInfo`/`notesInfo` for new or changed
+  rows only, in batches of 500 (see open question 2).
   Full (start of day or no mirror): `findCards deck:*` and `findNotes deck:*` for the id lists, `cardsModTime`/
   `notesModTime` over them, then `cardsInfo`/`notesInfo` only for new or changed ids. Any thrown call means the
   whole read failed.

@@ -14,21 +14,25 @@ const cardRow = (cardId, note, over = {}) => ({ cardId, note, deckName: 'Geology
 const noteRow = (noteId, cards) => ({ noteId, modelName: 'Basic', tags: ['rocks'], fields: fld(`rock ${noteId}`), mod: 1700000000, cards })
 
 // A fake AnkiConnect over an invented collection.
-function fakeAnki({ profile = 'Hiker', notes = { 1600000000001: [21, 22], 1600000000002: [23] }, recent = [21], cardOver = {}, failOn = null, shortOn = null } = {}) {
+function fakeAnki({ profile = 'Hiker', notes = { 1600000000001: [21, 22], 1600000000002: [23] }, recent = [21], cardOver = {}, noteOver = {}, failOn = null, shortOn = null } = {}) {
   const cardNote = {}
   for (const [n, cs] of Object.entries(notes)) for (const c of cs) cardNote[c] = Number(n)
   const calls = []
+  const seen = []
   const ask = async (action, params) => {
     calls.push(action)
+    seen.push([action, params])
     if (action === failOn) throw new Error('Anki stopped answering')
     if (action === 'getActiveProfile') return profile
     if (action === 'findCards') return params.query === 'deck:*' ? Object.keys(cardNote).map(Number) : recent
     if (action === 'findNotes') return Object.keys(notes).map(Number)
     if (action === 'cardsInfo') { const rows = params.cards.map((c) => cardRow(c, cardNote[c], cardOver[c])); return action === shortOn ? rows.slice(1) : rows }
-    if (action === 'notesInfo') return params.notes.map((n) => noteRow(n, notes[n]))
+    if (action === 'notesInfo') return params.notes.map((n) => ({ ...noteRow(n, notes[n]), ...noteOver[n] }))
+    if (action === 'cardsModTime') return params.cards.map((c) => (cardNote[c] ? { cardId: c, mod: cardRow(c, cardNote[c], cardOver[c]).mod } : {}))
+    if (action === 'notesModTime') return params.notes.map((n) => (notes[n] ? { noteId: n, mod: (noteOver[n] || {}).mod ?? 1700000000 } : {}))
     throw new Error(`unexpected ${action}`)
   }
-  return { ask, calls }
+  return { ask, calls, seen }
 }
 
 let storeDir
@@ -51,18 +55,51 @@ describe('refreshMirror', () => {
     expect(Object.keys(m.cards).sort()).toEqual(['21', '22', '23'])
     expect(m.fullAt).toBe(1000)
   })
-  it('a later run reads only recent cards', async () => {
+  it('a later run reads whole records only for what changed', async () => {
     await run(fakeAnki().ask)
-    const { ask, calls } = fakeAnki({ cardOver: { 21: { interval: 40 } } })
+    const { ask, seen } = fakeAnki({ cardOver: { 21: { interval: 40, mod: 1700000100 } } })
     expect((await run(ask)).done).toBe('updated')
-    expect(calls).not.toContain('findNotes')
+    expect(seen.filter(([a]) => a === 'cardsInfo').map(([, p]) => p.cards)).toEqual([[21]])
+    expect(seen.some(([a]) => a === 'notesInfo')).toBe(false)
     const m = loadMirror({ storeDir, key: 'Hiker|1600000000001', fs, readUtf8 }).mirror
     expect(m.cards[21].interval).toBe(40)
+  })
+  it('a card-only change nobody edited or rated (moved to another deck) is caught by its mod time', async () => {
+    await run(fakeAnki().ask)
+    const { ask, calls } = fakeAnki({ recent: [], cardOver: { 22: { deckName: 'Volcanoes', mod: 1700000500 } } })
+    expect((await run(ask)).done).toBe('updated')
+    expect(calls).toContain('cardsModTime')
+    const m = loadMirror({ storeDir, key: 'Hiker|1600000000001', fs, readUtf8 }).mirror
+    expect(m.cards[22].deckName).toBe('Volcanoes')
+    expect(m.cards[21].deckName).toBe('Geology')
+  })
+  it('a note-only change (a tag) is caught by the note mod time', async () => {
+    await run(fakeAnki().ask)
+    const { ask } = fakeAnki({ recent: [], noteOver: { 1600000000002: { tags: ['lava'], mod: 1700000900 } } })
+    expect((await run(ask)).done).toBe('updated')
+    expect(loadMirror({ storeDir, key: 'Hiker|1600000000001', fs, readUtf8 }).mirror.notes[1600000000002].tags).toEqual(['lava'])
+  })
+  it('a note edit (card mod unchanged) re-reads that note\'s cards, which carry its fields', async () => {
+    await run(fakeAnki().ask)
+    const edited = { Front: { value: 'pumice', order: 0 }, Back: { value: 'a light rock', order: 1 } }
+    const { ask } = fakeAnki({ recent: [], noteOver: { 1600000000001: { fields: edited, mod: 1700000900 } }, cardOver: { 21: { fields: edited }, 22: { fields: edited } } })
+    expect((await run(ask)).done).toBe('updated')
+    const m = loadMirror({ storeDir, key: 'Hiker|1600000000001', fs, readUtf8 }).mirror
+    expect(m.cards[21].fields.Front.value).toBe('pumice')
+    expect(m.cards[22].fields.Front.value).toBe('pumice')
+    expect(m.cards[23].fields.Front.value).toBe('rock 1600000000002')
+  })
+  it('a card added since the last read is caught without a full read', async () => {
+    await run(fakeAnki().ask)
+    const { ask, seen } = fakeAnki({ recent: [], notes: { 1600000000001: [21, 22], 1600000000002: [23, 24] } })
+    expect((await run(ask)).done).toBe('updated')
+    expect(seen.filter(([a]) => a === 'cardsInfo').map(([, p]) => p.cards)).toEqual([[24]])
+    expect(Object.keys(loadMirror({ storeDir, key: 'Hiker|1600000000001', fs, readUtf8 }).mirror.cards)).toContain('24')
   })
   it('a throw mid-read keeps the mirror byte for byte', async () => {
     await run(fakeAnki().ask)
     const before = snapshot()
-    const r = await run(fakeAnki({ failOn: 'notesInfo', cardOver: { 21: { interval: 99 } } }).ask)
+    const r = await run(fakeAnki({ failOn: 'cardsInfo', cardOver: { 21: { interval: 99, mod: 1700000100 } } }).ask)
     expect(r.done).toBe('kept')
     expect(snapshot()).toEqual(before)
   })

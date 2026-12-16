@@ -10,7 +10,6 @@ import { readCurrentKey, loadMirror, saveMirror, parkMirror } from '../core/adap
 export const BATCH = 500
 export const FULL_EVERY_MS = 24 * 60 * 60 * 1000 // a whole read once a day catches deletions and anything missed
 export const ALL_QUERY = 'deck:*'
-export const RECENT_QUERY = 'edited:1 OR rated:1'
 
 async function inBatches(ask, action, key, ids) {
   const out = []
@@ -23,7 +22,7 @@ async function inBatches(ask, action, key, ids) {
 }
 
 // Reads what one refresh needs. Never throws: a failure comes back as { ok: false, error }.
-export async function readFromAnki({ ask, full, knownKey }) {
+export async function readFromAnki({ ask, full, knownKey, known }) {
   try {
     const profile = await ask('getActiveProfile', {})
     if (typeof profile !== 'string' || !profile) return { ok: false, error: 'no active profile' }
@@ -37,10 +36,20 @@ export async function readFromAnki({ ask, full, knownKey }) {
     }
     // Incremental: only valid for the collection the mirror already holds (same profile); else the caller goes full.
     if (!knownKey || !knownKey.startsWith(`${profile}|`)) return { ok: false, error: 'profile changed', needFull: true }
-    const cardIds = await ask('findCards', { query: RECENT_QUERY })
-    if (!Array.isArray(cardIds)) return { ok: false, error: 'findCards did not return a list' }
+    // Every card's and note's modification time (small rows), then the whole record only for what is new or changed.
+    // "edited:1 OR rated:1" was not enough: a card moved, reset, suspended or rescheduled changes only its own mod.
+    // Deletions still wait for the daily full read (drops come only from a full read).
+    const allCards = await ask('findCards', { query: ALL_QUERY })
+    const allNotes = await ask('findNotes', { query: ALL_QUERY })
+    if (!Array.isArray(allCards) || !Array.isArray(allNotes)) return { ok: false, error: 'id lists missing' }
+    const changed = (rows, idKey, stored) => rows.filter((r) => typeof r?.[idKey] === 'number' && stored?.[r[idKey]]?.mod !== r.mod).map((r) => r[idKey])
+    const noteMods = changed(await inBatches(ask, 'notesModTime', 'notes', allNotes), 'noteId', known?.notes)
+    // A card record carries its note's fields, and a note edit changes only the NOTE's mod: re-read its cards too.
+    const live = new Set(allCards)
+    const ofEditedNotes = noteMods.flatMap((n) => known?.notes?.[n]?.cards || []).filter((c) => live.has(c))
+    const cardIds = [...new Set([...changed(await inBatches(ask, 'cardsModTime', 'cards', allCards), 'cardId', known?.cards), ...ofEditedNotes])]
     const cards = await inBatches(ask, 'cardsInfo', 'cards', cardIds)
-    const noteIds = [...new Set(cards.map((c) => c?.note).filter((n) => typeof n === 'number'))]
+    const noteIds = [...new Set([...noteMods, ...cards.map((c) => c?.note).filter((n) => typeof n === 'number' && !known?.notes?.[n])])]
     const notes = await inBatches(ask, 'notesInfo', 'notes', noteIds)
     return { ok: true, full: false, profile, key: knownKey, asked: { cards: cardIds, notes: noteIds }, cards, notes, ids: null }
   } catch (e) {
@@ -70,7 +79,7 @@ export async function refreshMirror({ ask, storeDir, fs, readUtf8, writeFileAtom
     mirror = loaded.mirror
   }
   const due = !mirror || !(mirror.fullAt >= 0) || now() - mirror.fullAt >= FULL_EVERY_MS
-  let read = await readFromAnki({ ask, full: full || due, knownKey: mirror?.key })
+  let read = await readFromAnki({ ask, full: full || due, knownKey: mirror?.key, known: mirror })
   if (!read.ok && read.needFull) read = await readFromAnki({ ask, full: true })
   if (!read.ok) return { done: 'kept', reason: read.error }
   let plan = planMirrorRefresh(mirror, read, { now: now() })
