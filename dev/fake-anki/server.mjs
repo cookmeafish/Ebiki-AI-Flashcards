@@ -165,6 +165,7 @@ export function createFakeAnki({ now = () => Date.now(), profile = 'Invented Pro
       case 'deckNamesAndIds': return Object.fromEntries(decks)
       case 'createDeck': return deckId(p.deck)
       case 'modelNames': return ['Basic']
+      case 'modelNamesAndIds': return { Basic: 1500000000000 }
       case 'modelFieldNames': return p.modelName === 'Basic' ? ['Front', 'Back'] : []
       case 'findCards': return search(p.query).map((c) => c.cardId)
       case 'findNotes': return [...new Set(search(p.query).map((c) => c.note))]

@@ -56,15 +56,19 @@ async function ankiRequest(action, params = {}) {
 // one per action every 10 s, never awaited: nothing in the study path waits on it or sees it fail.
 const SHADOW_REPORTED = new Set(['cardsInfo', 'notesInfo', 'findCards'])
 const SHADOW_EVERY_MS = 10000
+const SHADOW_MAX_ROWS = 200 // a whole-deck read is skipped: its stringify would cost the page more than it tells us
 const shadowLastAt = {}
 function reportShadow(action, params, result) {
-  if (!SHADOW_REPORTED.has(action) || !Array.isArray(result)) return
+  if (!SHADOW_REPORTED.has(action) || !Array.isArray(result) || result.length > SHADOW_MAX_ROWS) return
   const now = Date.now()
   if (now - (shadowLastAt[action] || 0) < SHADOW_EVERY_MS) return
   shadowLastAt[action] = now
-  try {
-    apiFetch('/api/anki-mirror/shadow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, params, result }) }).catch(() => {})
-  } catch { /* never reaches the caller */ }
+  // Sent after the caller has its answer: the stringify never runs inside the study path's await.
+  setTimeout(() => {
+    try {
+      apiFetch('/api/anki-mirror/shadow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, params, result }) }).catch(() => {})
+    } catch { /* never reaches the caller */ }
+  }, 0)
 }
 
 async function ankiPing() {

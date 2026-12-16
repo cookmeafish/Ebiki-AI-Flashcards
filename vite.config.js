@@ -2977,17 +2977,22 @@ function apiPlugin() {
         let runMirror = null
         if (!process.env.VITEST && identity) {
           const ask = createAnkiAsk({ request: http.request, port: ANKI_PORT })
-          const refreshAnkiMirror = createMirrorRefresher({ ask, storeDir: lockDir, fs, readUtf8, writeFileAtomic, holdsLock: () => !!lock?.ok && lock.isOurs(), switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS })
+          // pause: between batches of 500, so the user's own Anki calls are never stuck behind a long read.
+          const refreshAnkiMirror = createMirrorRefresher({ ask, storeDir: lockDir, fs, readUtf8, writeFileAtomic, pause: 50, holdsLock: () => !!lock?.ok && lock.isOurs(), switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS })
           const said = { last: '' }
           runMirror = () => refreshAnkiMirror().then((r) => {
-            const line = `${r.done}${r.reason ? `: ${r.reason}` : ''}`
+            const bad = r.bad ? ` (${r.bad.cards.length} card and ${r.bad.notes.length} note rows Anki sent in an unexpected shape were left out)` : ''
+            const line = `${r.done}${r.reason ? `: ${r.reason}` : ''}${bad}`
             if (line !== said.last) { said.last = line; console.log('[Anki mirror]', line) }
             return r
           })
-          const mirrorStart = () => { const t = setTimeout(() => { runMirror().catch(() => {}) }, 20000); t.unref?.() }
+          // The first read waits a minute after start (the user is often opening a study session then);
+          // EBIKI_MIRROR_START_MS shortens it for the fake-Anki check only.
+          const startMs = Number(process.env.EBIKI_MIRROR_START_MS) >= 0 && process.env.EBIKI_MIRROR_START_MS !== undefined ? Number(process.env.EBIKI_MIRROR_START_MS) : 60000
+          const mirrorStart = () => { const t = setTimeout(() => { runMirror().catch(() => {}) }, startMs); t.unref?.() }
           if (server.httpServer?.listening) mirrorStart(); else server.httpServer?.once('listening', mirrorStart)
         }
-        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(SELF_DIR, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
+        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
       }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small

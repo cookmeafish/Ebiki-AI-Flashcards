@@ -105,3 +105,36 @@ facade test allows Anki search syntax only there, and the page never imports it)
 ## Local AI
 Tasks A and B are test-checkable whole tickets: I write the failing tests, the local AI writes the code, and I review
 every diff. Tasks C and D touch the live study path and the real app, so I write and check them myself.
+
+## Done (2026-12-16) and what changed after review
+- A to D built and checked: `npx vitest run` 5418 passed, `npx vite build` ok, `node dev/fake-anki/mirror-check.mjs`
+  PASS (0 diff lines; stale 2, skipped 2). Tasks A to D were written directly, not as local-AI tickets: proving the
+  tests passable needed the code itself.
+- The real-app check exposed two misses, both fixed with failing tests first: card-only changes (move, reset,
+  suspend) were missed until the daily read, and an edited note's cards kept old fields.
+- Two independent reviews (data safety: `docs/reviews/2026-12-16-anki-mirror-review-a.md`; correctness and cost:
+  `docs/reviews/2026-12-16-anki-mirror-review-b.md`). No data loss found. Fixed:
+  - forced refresh after a diff: at most once a minute; stale answers are compared again after the next refresh and a
+    real miss is logged as `after-refresh diff` (B H1, B M6, A);
+  - deck and note type renames re-read their rows (`deckNamesAndIds`, `modelNamesAndIds`) (B H2);
+  - every read is id lists + mod times; whole rows only for what changed; rendered HTML and css dropped as each batch
+    lands; a 50 ms pause between batches; the first read a minute after start (B H3);
+  - deletions dropped at every read, since every read has the complete id lists; empty lists from the same profile
+    keep the mirror, so an empty collection can never take over (B M1, A);
+  - filtered decks and Anki's case-insensitive deck search: a card Anki lists that the mirror holds under another deck
+    is `stale`, not `diff` (B M2);
+  - the oldest-note key: no argument spread (200,000 notes tested); the same profile with most notes shared keeps its
+    key, so deleting the oldest note is no rebuild (B M3, B L1);
+  - a malformed row is left out and named, the rest stored (B M4);
+  - a refresh with no change rewrites only `meta.json`; the route reuses the loaded mirror until `meta.json` changes
+    (B M5);
+  - one folder per collection: a profile switch moves the `current.json` pointer, nothing is parked; damaged copies
+    are parked only after a good read, at most 2 kept; at most 3 mirror folders (B M7, A);
+  - a generation token in all three files: an interrupted save loads as damaged, never as a mix (A);
+  - the writer lock and the folder switch are asked again right before the write (A);
+  - error text never quotes file contents; a damaged `current.json` is rewritten after a good read (A, B L2);
+  - the log follows `EBIKI_LOCAL_DIR` (A); the page hook skips answers over 200 rows and posts after the caller has its
+    answer (B L3); a template added to a known note re-reads that note (B L6).
+- Not changed: `writeFileAtomic`'s non-atomic fallback is the app-wide helper (A low; out of this phase); an app folder
+  on a share shares its mirror (A low; the same holds for every machine-local file there); no "Anki reachable again"
+  trigger yet (B L4: a page report or the 5-minute timer starts the next read).

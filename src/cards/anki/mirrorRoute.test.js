@@ -15,7 +15,7 @@ const card = (cardId, over = {}) => ({ cardId, note: 3, deckName: 'Minerals', mo
 let dir, logFile
 beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ebiki-shadow-')); logFile = path.join(dir, 'logs', 'anki-mirror.log') })
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }))
-const put = (cards) => saveMirror({ storeDir: dir, mirror: { format: 1, key: 'Rock|1', profile: 'Rock', readAt: 1_000_000, fullAt: 1_000_000, cards: Object.fromEntries(cards.map((c) => [c.cardId, cardFromInfo(c)])), notes: {} }, fs, writeFileAtomic })
+const put = (cards, readAt = 1_000_000) => saveMirror({ storeDir: dir, mirror: { key: 'Rock|1', profile: 'Rock', readAt, fullAt: readAt, cards: Object.fromEntries(cards.map((c) => [c.cardId, cardFromInfo(c)])), notes: {} }, fs, writeFileAtomic })
 const logText = () => (fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8') : '')
 
 describe('createAnkiMirrorRoute', () => {
@@ -40,6 +40,33 @@ describe('createAnkiMirrorRoute', () => {
     expect((await route.check({ action: 'cardsInfo', result: [card(1, { interval: 30 })] })).status).toBe('ok')
     expect(refreshed).toBe(2)
     expect(logText()).toBe('')
+  })
+  it('a diff forces at most one extra refresh a minute', async () => {
+    put([card(1)])
+    let refreshed = 0
+    let t = 0
+    const route = createAnkiMirrorRoute({ storeDir: dir, logFile, fs, readUtf8, refresh: async () => { refreshed++ }, now: () => t })
+    for (let i = 0; i < 5; i++) { t += 10_000; await route.check({ action: 'cardsInfo', result: [card(1, { interval: 30 })] }) }
+    expect(refreshed).toBeLessThanOrEqual(2) // the first normal refresh plus one forced
+    expect(logText().match(/diff cardsInfo/g)).toHaveLength(5)
+  })
+  it('a stale answer is compared again after the next refresh: still different = logged as missed', async () => {
+    put([card(1)], 1_000_000)
+    const route = createAnkiMirrorRoute({ storeDir: dir, logFile, fs, readUtf8 })
+    const changed = card(1, { interval: 30, mod: 2000 }) // changed after the last refresh (mod in seconds)
+    expect((await route.check({ action: 'cardsInfo', result: [changed] })).status).toBe('stale')
+    put([card(1)], 3_000_000) // a refresh that still missed it
+    await route.check({ action: 'cardsInfo', result: [card(1)] })
+    expect(logText()).toMatch(/after-refresh diff cardsInfo ids=1/)
+  })
+  it('a stale answer the refresh caught up with logs nothing more', async () => {
+    put([card(1)], 1_000_000)
+    const route = createAnkiMirrorRoute({ storeDir: dir, logFile, fs, readUtf8 })
+    const changed = card(1, { interval: 30, mod: 2000 })
+    await route.check({ action: 'cardsInfo', result: [changed] })
+    put([changed], 3_000_000)
+    await route.check({ action: 'cardsInfo', result: [changed] })
+    expect(logText()).not.toMatch(/after-refresh/)
   })
   it('status answers with no mirror at all', async () => {
     const route = createAnkiMirrorRoute({ storeDir: dir, logFile, fs, readUtf8 })

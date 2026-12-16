@@ -39,11 +39,17 @@ export function compareShadow(mirror, { action, params, result }) {
   else {
     const m = DECK_ONLY.exec(String(params?.query || '').trim())
     if (!m) return { status: 'skipped', reason: 'query needs the collection day', diff: [], stale: [] }
-    const deck = unescape(m[1])
-    const mine = new Set(Object.values(mirror.cards).filter((c) => c.deckName === deck || c.deckName.startsWith(`${deck}::`)).map((c) => c.cardId))
+    // Anki's deck search ignores case and also matches a card by its HOME deck while it sits in a filtered deck (where
+    // cardsInfo names the filtered deck). So a card Anki lists that the mirror holds under another deck is not a diff:
+    // it is `unsure` (logged as stale). Only a card the mirror lacks entirely, or one it places in the deck that Anki
+    // does not list, is a diff.
+    const deck = unescape(m[1]).toLowerCase()
+    const inDeck = (name) => { const n = String(name).toLowerCase(); return n === deck || n.startsWith(`${deck}::`) }
+    const mine = new Set(Object.values(mirror.cards).filter((c) => inDeck(c.deckName)).map((c) => c.cardId))
     const theirs = new Set(result.filter((x) => typeof x === 'number'))
-    const diff = [...[...theirs].filter((id) => !mine.has(id)), ...[...mine].filter((id) => !theirs.has(id))]
-    out = { diff, stale: [] }
+    const missing = [...theirs].filter((id) => !mine.has(id))
+    const diff = [...missing.filter((id) => !mirror.cards[id]), ...[...mine].filter((id) => !theirs.has(id))]
+    out = { diff, stale: missing.filter((id) => mirror.cards[id]) }
   }
   return { status: out.diff.length ? 'diff' : out.stale.length ? 'stale' : 'ok', ...out }
 }

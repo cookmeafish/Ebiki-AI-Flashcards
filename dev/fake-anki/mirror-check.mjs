@@ -71,19 +71,19 @@ function aiReply(system, user) {
 }
 
 // ── keep the worktree as it was: the log this run reads, and the app-folder files a server on another data folder writes
-const LOG = path.join(APP, 'logs', 'anki-mirror.log')
-const PARKED = ['.local-sync', '.local-offline', 'player.json', 'logs/anki-mirror.log', 'logs/anki-mirror.log.old', 'logs/token-usage.json'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-mirror-check`) }))
+const PARKED = ['.local-sync', '.local-offline', 'player.json', 'logs/token-usage.json'].map((n) => ({ from: path.join(APP, n), to: path.join(APP, `${n}.before-mirror-check`) }))
 for (const p of PARKED) if (fs.existsSync(p.from)) fs.renameSync(p.from, p.to)
 const restore = () => { for (const p of PARKED) { fs.rmSync(p.from, { recursive: true, force: true }); if (fs.existsSync(p.to)) fs.renameSync(p.to, p.from) } }
 process.on('exit', restore)
 
 const folders = makeFolders()
+const LOG = path.join(folders.local, 'logs', 'anki-mirror.log') // the mirror log follows EBIKI_LOCAL_DIR
 fake = await startFakeAnki({ port: ANKI_PORT })
 console.log(`fake AnkiConnect on ${ANKI_PORT}, ${fake.anki.cards.size} invented cards; app on ${PORT}; shots ${SHOTS}`)
 const serverLog = []
 const server = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(PORT), '--strictPort'], {
   cwd: APP, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
-  env: { ...process.env, EBIKI_DATA_DIR: folders.data, EBIKI_ENV_DIR: folders.env, EBIKI_LOCAL_DIR: folders.local, EBIKI_ANKI_PORT: String(ANKI_PORT), EBIKI_BUILT: '0', BROWSER: 'none' },
+  env: { ...process.env, EBIKI_DATA_DIR: folders.data, EBIKI_ENV_DIR: folders.env, EBIKI_LOCAL_DIR: folders.local, EBIKI_ANKI_PORT: String(ANKI_PORT), EBIKI_MIRROR_START_MS: '3000', EBIKI_BUILT: '0', BROWSER: 'none' },
 })
 server.on('error', () => {})
 for (const s of [server.stdout, server.stderr]) s.on('data', (d) => { for (const line of String(d).split('\n')) if (/Anki mirror/.test(line)) { serverLog.push(line.trim()); console.log('  server:', line.trim()) } })

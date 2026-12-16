@@ -29,6 +29,13 @@ describe('compareShadow', () => {
     expect(compareShadow(mirror, { action: 'findCards', params: { query: 'deck:"Geology"' }, result: [1, 2] }).status).toBe('ok')
     expect(compareShadow(mirror, { action: 'findCards', params: { query: 'deck:"Geology"' }, result: [1, 4] }).diff.sort()).toEqual([2, 4])
   })
+  it('a card Anki lists under its home deck while the mirror has it in a filtered deck is unsure, not a diff', () => {
+    const m = { ...mirror, cards: { ...mirror.cards, 6: cardFromInfo(card(6, { deckName: 'Filtered Deck 1' })) } }
+    expect(compareShadow(m, { action: 'findCards', params: { query: 'deck:"Geology"' }, result: [1, 2, 6] })).toMatchObject({ status: 'stale', diff: [], stale: [6] })
+  })
+  it('deck search ignores case like Anki', () => {
+    expect(compareShadow(mirror, { action: 'findCards', params: { query: 'deck:"geology"' }, result: [1, 2] }).status).toBe('ok')
+  })
   it('a deck name with escaped characters', () => {
     const m = { ...mirror, cards: { 5: cardFromInfo(card(5, { deckName: 'Notes_"A"' })) } }
     expect(compareShadow(m, { action: 'findCards', params: { query: 'deck:"Notes\\_\\"A\\""' }, result: [5] }).status).toBe('ok')
