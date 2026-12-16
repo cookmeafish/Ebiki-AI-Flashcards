@@ -176,7 +176,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
         wrongCollection: other ? { live: liveKey, waiting: other } : null,
         attention: r.items.filter((i) => i.state === 'conflict' || i.state === 'refused')
-          .map(({ key, cardId, deck, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, cardId, deck, ease, rating, answeredAt, state, reason, otherReview })),
+          .map(({ key, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview })),
       }
     },
     // The learner's click on a conflict or a refused answer. Only the lock holder writes.

@@ -100,6 +100,14 @@ export const OPTIONAL_METHODS = {
   // suspend: cards can be suspended (left out of reviews) and brought back.
   suspendedCards: 'suspend',    // (cardIds) → bool[] (same order: true = suspended)
   unsuspendCards: 'suspend',    // (cardIds) → any. Back into reviews, schedule untouched.
+  // answerQueue: answers can wait on this device until the store takes them, and study can read what is due from a
+  // local copy while the store is closed. Each answers plain data, { ok: false, code } on a refusal, never throws.
+  queueStatus: 'answerQueue',   // () → { ok, enabled, counts, attention, waitingCards, hasDeviceId, ... }
+  queueSetOn: 'answerQueue',    // (on) → { ok, on }
+  queueAppend: 'answerQueue',   // (answers) → { ok, appended, existed } | { ok: false, code }
+  queueResolve: 'answerQueue',  // (key, 'drop'|'recordAnyway'|'keepForLater') | (null, 'sendAnyway') → { ok }
+  queueRun: 'answerQueue',      // () → { ok }. Send now (the store just came back).
+  queueDueCards: 'answerQueue', // ({ deck, newLimit }) → { ok, ids, due, cards, readAt } | { ok: false, code }
 }
 
 // Names of REQUIRED methods a candidate backend is missing (empty = usable).

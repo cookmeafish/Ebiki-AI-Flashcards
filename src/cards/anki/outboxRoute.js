@@ -9,12 +9,30 @@
 import path from 'path'
 import { newItem } from '../core/outbox.js'
 import { appendItem } from '../core/adapters/outboxFs.js'
+import { dueFromMirror, dayNumberNow } from '../core/overlay.js'
+
+const DAY_FILE = 'anki-day.json'
+// After each live mirror refresh (the writer): Anki's day number, read from one review card due exactly today, and
+// the due list, so a session started while Anki is closed asks what Anki would (overlay.js dueFromMirror).
+export async function recordAnkiDay({ ask, storeDir, key, cards, now = Date.now(), fs, writeFileAtomic }) {
+  const today = await ask('findCards', { query: 'prop:due=0 is:review' })
+  const dueIds = await ask('findCards', { query: 'is:due' })
+  const first = Array.isArray(today) ? today.find((id) => Number.isFinite(cards?.[id]?.due)) : undefined
+  const rec = { key, dayNumber: first === undefined ? null : cards[first].due, at: now, dueIds: Array.isArray(dueIds) ? dueIds : [] }
+  fs.mkdirSync(storeDir, { recursive: true })
+  writeFileAtomic(path.join(storeDir, DAY_FILE), JSON.stringify(rec))
+  return rec
+}
+export function readAnkiDay({ storeDir, key, readUtf8 }) {
+  try { const r = JSON.parse(readUtf8(path.join(storeDir, DAY_FILE))); return r && r.key === key ? r : null } catch { return null }
+}
+const CARD_FIELDS = ['cardId', 'note', 'type', 'queue', 'due', 'interval', 'factor', 'reps', 'lapses', 'left', 'mod', 'deckName', 'modelName', 'fields']
 
 const KEY_RE = /^[A-Za-z0-9_-]{1,100}$/
 const PAGE_FIELDS = ['key', 'kind', 'cardId', 'deck', 'ease', 'rating', 'answeredAt', 'basedOnAt', 'preSchedule']
 const ACTIONS = new Set(['drop', 'recordAnyway', 'keepForLater'])
 
-export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, maxBody = 1024 * 1024 }) {
+export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, loadMirror = () => ({ ok: true, mirror: null }), waiting = () => new Set(), maxBody = 1024 * 1024 }) {
   const settingFile = path.join(storeDir, 'outbox-setting.json')
   const enabled = () => { try { return JSON.parse(readUtf8(settingFile))?.on === true } catch { return false } }
   const send = (res, status, json) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(json)) }
@@ -36,9 +54,22 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
     try {
       if (req.method === 'GET' && url === '/status') {
         const s = drain ? drain.status() : { ok: true, counts: {} }
-        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId() })
+        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()] })
       }
       if (req.method === 'GET' && url === '/setting') return send(res, 200, { on: enabled() })
+      if (req.method === 'GET' && url === '/offline-cards') {
+        const q = new URLSearchParams((req.url || '').split('?')[1] || '')
+        const deck = q.get('deck')
+        if (!deck) return send(res, 400, { error: 'deck' })
+        const m = loadMirror()
+        if (!m.ok) return send(res, 503, { code: 'mirrorUnreadable' })
+        if (!m.mirror) return send(res, 200, { ok: false, code: 'noMirror' })
+        const day = readAnkiDay({ storeDir, key: m.mirror.key, readUtf8 })
+        const now = Date.now()
+        const r = dueFromMirror(m.mirror.cards, { deck, todayNum: dayNumberNow(day, now), dueIds: day?.dueIds, nowSec: Math.floor(now / 1000), newLimit: Number(q.get('newLimit')) || 0, waiting: waiting() })
+        const cards = r.ids.slice(0, 100).map((id) => Object.fromEntries(CARD_FIELDS.filter((f) => f in m.mirror.cards[id]).map((f) => [f, m.mirror.cards[id][f]])))
+        return send(res, 200, { ok: true, ids: r.ids, due: r.due, known: r.known, cards, readAt: m.mirror.readAt ?? null })
+      }
       if (req.method !== 'POST') return send(res, 405, { error: 'method' })
       const body = await readBody(req)
       if (body.over) return send(res, 413, { error: 'too large' })
@@ -63,6 +94,8 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
           made = b.items.map((a) => {
             if (!a || typeof a !== 'object' || !KEY_RE.test(String(a.key || ''))) throw new Error('bad key')
             const picked = Object.fromEntries(PAGE_FIELDS.filter((f) => f in a).map((f) => [f, a[f]]))
+            // The card's front, short, only so the learner's list can name it ("You also reviewed <front> elsewhere").
+            if (typeof a.front === 'string' && a.front.trim()) picked.front = a.front.trim().slice(0, 120)
             return newItem({ ...picked, deviceId: id, collectionKey: key })
           })
         } catch (e) { return send(res, 400, { error: e?.message || 'bad answer' }) }
@@ -73,6 +106,11 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         return send(res, 200, { ok: true, appended, existed })
       }
 
+      if (url === '/run') {
+        // The page saw Anki come back: send now (journey item 5), never skipping the AnkiWeb wait.
+        if (drain && isWriter()) wake()
+        return send(res, 202, { ok: true })
+      }
       if (url === '/resolve') {
         if (!drain) return send(res, 409, { code: 'notWriter' })
         if (b.action === 'sendAnyway') {

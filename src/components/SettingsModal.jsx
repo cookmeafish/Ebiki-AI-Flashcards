@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { S } from '../styles/theme'
+import AnswerQueueCard from './AnswerQueueCard.jsx'
 import { C, RADIUS, SHADOW, FONT } from '../config/tokens'
 import { LANGS, langFromName, isDistinctSpoken, langDisplayName } from '../config/languages'
 import { langInfo } from '../pronunciation/langcodes'
@@ -552,6 +553,7 @@ export default function SettingsModal(p) {
     planDeciding, runConnectionTest, modelProbe, modelPlans, replanNow, undoReplan, factCheck, setFactCheck, textOnlyIds,
     serverDown,
     studyAutoSync, setStudyAutoSync, studyAutoSyncMinutes, setStudyAutoSyncMinutes, renderFeatureSettings,
+    outboxOn, outboxStatus, outboxProblem, setOutboxOn, resolveOutbox,
     questionReuse, setQuestionReuse, clearSavedQuestions, getActiveModeId, getActiveMode,
     showTokenUsage, setShowTokenUsage,
     // Modes
@@ -1385,6 +1387,7 @@ export default function SettingsModal(p) {
             : t('set_autoSyncOff')}
         </div>
       </div>
+      {setOutboxOn && <AnswerQueueCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} on={outboxOn} status={outboxStatus} problem={outboxProblem} setOn={setOutboxOn} resolve={resolveOutbox} />}
       <div style={{ fontSize: 14, fontWeight: 800, fontFamily: FONT.display, color: C.ink, margin: '20px 0 4px' }}>{t('setAudio')}</div>
       <div style={{ fontSize: 12, color: C.inkDim, marginBottom: 10, lineHeight: 1.5 }}>{t('audioIntro')}</div>
       <div style={card}>

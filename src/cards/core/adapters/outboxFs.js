@@ -51,7 +51,7 @@ export function appendItem({ storeDir, item, fs }) {
 // Every queued answer. { ok: true, items, damaged, busy } or { ok: false, error } (a folder that cannot be listed is a
 // failed read, never an empty outbox). A file that does not parse is set aside into damaged/ and counted, unless it is
 // fresh (a write in progress), which is only skipped this time.
-export function readItems({ storeDir, fs, readUtf8, now = () => Date.now() }) {
+export function readItems({ storeDir, fs, readUtf8, now = () => Date.now(), setAside = true }) {
   const dir = outboxDir(storeDir)
   let names
   try {
@@ -80,6 +80,7 @@ export function readItems({ storeDir, fs, readUtf8, now = () => Date.now() }) {
     let age = Infinity
     try { age = now() - fs.statSync(file).mtimeMs } catch { continue }
     if (age < BUSY_MS) { busy++; continue }
+    if (!setAside) { damaged++; continue } // a reader (not the lock holder) only counts it
     try {
       fs.mkdirSync(path.join(dir, 'damaged'), { recursive: true })
       fs.renameSync(file, path.join(dir, 'damaged', `${name}.corrupt-${stamp()}`))

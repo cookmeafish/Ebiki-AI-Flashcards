@@ -4,7 +4,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { Readable } from 'stream'
-import { createOutboxRoute } from './outboxRoute.js'
+import { createOutboxRoute, recordAnkiDay, readAnkiDay } from './outboxRoute.js'
 import { readItems } from '../core/adapters/outboxFs.js'
 
 const readUtf8 = (f) => fs.readFileSync(f, 'utf8')
@@ -81,9 +81,11 @@ describe('POST /append', () => {
   })
   it('the page never chooses the device, the collection or the state', async () => {
     const { handler } = route()
-    await call(handler, 'POST', '/append', { items: [answer('a1', { deviceId: 'evil', collectionKey: 'other', state: 'done' })] })
+    await call(handler, 'POST', '/append', { items: [answer('a1', { deviceId: 'evil', collectionKey: 'other', state: 'done', front: `  ${'x'.repeat(200)}`, extra: 1 })] })
     const [it] = readItems({ storeDir: dir, fs, readUtf8 }).items
     expect([it.deviceId, it.collectionKey, it.state]).toEqual(['dev-a', 'profA:1', 'pending'])
+    expect(it.front).toBe('x'.repeat(120))
+    expect('extra' in it).toBe(false)
   })
 })
 
@@ -103,10 +105,58 @@ describe('POST /resolve', () => {
     expect(s.status).toBe(200)
     expect(runs.at(-1)).toEqual({ sendAnyway: true })
   })
+  it('POST /run wakes the drain with no options (the AnkiWeb wait still applies)', async () => {
+    const { handler, runs } = route()
+    expect((await call(handler, 'POST', '/run', {})).status).toBe(202)
+    await new Promise((res) => setTimeout(res, 0))
+    expect(runs).toEqual([{}])
+  })
   it('an illegal choice or a reader server is 409', async () => {
     expect((await call(route().handler, 'POST', '/resolve', { key: 'pending1', action: 'drop' })).status).toBe(409)
     expect((await call(route({ isWriter: () => false }).handler, 'POST', '/resolve', { key: 'a1', action: 'drop' })).status).toBe(409)
     expect((await call(route().handler, 'POST', '/resolve', { key: 'a1', action: 'explode' })).status).toBe(400)
+  })
+})
+
+describe('recordAnkiDay', () => {
+  it('stores Anki\'s day number (from a card due today) and the due list, keyed by the collection', async () => {
+    const asked = []
+    const ask = async (action, params) => { asked.push(params.query); return params.query === 'prop:due=0 is:review' ? [7] : [7, 8] }
+    const r = await recordAnkiDay({ ask, storeDir: dir, key: 'profA:1', cards: { 7: { cardId: 7, due: 812 } }, now: 5, fs, writeFileAtomic })
+    expect(r).toEqual({ key: 'profA:1', dayNumber: 812, at: 5, dueIds: [7, 8] })
+    expect(readAnkiDay({ storeDir: dir, key: 'profA:1', readUtf8 })).toEqual(r)
+    expect(readAnkiDay({ storeDir: dir, key: 'other:2', readUtf8 })).toBe(null) // another collection's day is never used
+  })
+  it('no card due exactly today: the day number stays unknown, the due list still counts', async () => {
+    const ask = async (action, params) => (params.query === 'prop:due=0 is:review' ? [] : [8])
+    expect(await recordAnkiDay({ ask, storeDir: dir, key: 'k', cards: {}, now: 5, fs, writeFileAtomic })).toMatchObject({ dayNumber: null, dueIds: [8] })
+  })
+})
+
+describe('GET /offline-cards', () => {
+  const mirror = {
+    key: 'profA:1',
+    cards: {
+      1: { cardId: 1, note: 10, type: 2, queue: 2, due: 99, interval: 4, factor: 2500, deckName: 'Invented', fields: { Front: { value: 'uno', order: 0 } } },
+      2: { cardId: 2, note: 20, type: 2, queue: 2, due: 99, interval: 4, factor: 2500, deckName: 'Invented', fields: {} },
+      3: { cardId: 3, note: 30, type: 0, queue: 0, due: 1, interval: 0, factor: 0, deckName: 'Invented', fields: {} },
+    },
+  }
+  it('answers the deck\'s due cards from the mirror, minus cards with an answer waiting, with the new-card limit the page saw', async () => {
+    fs.writeFileSync(path.join(dir, 'anki-day.json'), JSON.stringify({ key: 'profA:1', dayNumber: 100, at: Date.now(), dueIds: [] }))
+    const { handler } = route({ loadMirror: () => ({ ok: true, mirror }), waiting: () => new Set([2]) })
+    const r = await call(handler, 'GET', '/offline-cards?deck=Invented&newLimit=1')
+    expect(r.json.ok).toBe(true)
+    expect(r.json.ids).toEqual([1, 3])
+    expect(r.json.due).toEqual([1])
+    expect(r.json.cards.map((c) => c.cardId)).toEqual([1, 3])
+    expect(r.json.cards[0]).toMatchObject({ cardId: 1, note: 10, interval: 4, factor: 2500, deckName: 'Invented' })
+    expect(r.json.readAt).toBe(null) // when the mirror was last read, for the start screen's line
+  })
+  it('no mirror, or a failed read, is said plainly (never "nothing due")', async () => {
+    expect((await call(route({ loadMirror: () => ({ ok: true, mirror: null }) }).handler, 'GET', '/offline-cards?deck=Invented')).json).toEqual({ ok: false, code: 'noMirror' })
+    expect((await call(route({ loadMirror: () => ({ ok: false, error: 'x' }) }).handler, 'GET', '/offline-cards?deck=Invented')).status).toBe(503)
+    expect((await call(route({ loadMirror: () => ({ ok: true, mirror }) }).handler, 'GET', '/offline-cards')).status).toBe(400)
   })
 })
 

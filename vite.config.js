@@ -25,9 +25,10 @@ import { createAnkiProxy } from './src/server/ankiProxy.js'
 import { createAnkiAsk, createMirrorRefresher } from './src/cards/anki/mirror.js' // the Anki mirror (card store Phase 2)
 import { createAnkiMirrorRoute } from './src/cards/anki/mirrorRoute.js'
 import { createOutboxDrain } from './src/cards/anki/outboxDrain.js' // the answer outbox (card store Phase 3)
-import { createOutboxRoute } from './src/cards/anki/outboxRoute.js'
-import { adoptOutboxes } from './src/cards/core/adapters/outboxFs.js'
-import { readCurrentKey, loadMeta } from './src/cards/core/adapters/fsNode.js'
+import { createOutboxRoute, recordAnkiDay } from './src/cards/anki/outboxRoute.js'
+import { adoptOutboxes, readItems } from './src/cards/core/adapters/outboxFs.js'
+import { readCurrentKey, loadMeta, loadMirror } from './src/cards/core/adapters/fsNode.js'
+import { waitingCardIds } from './src/cards/core/overlay.js'
 // AnkiConnect's port: 8765 unless EBIKI_ANKI_PORT moves it (a fake AnkiConnect for checks, dev/fake-anki).
 const ANKI_PORT = Number(process.env.EBIKI_ANKI_PORT) > 0 ? Number(process.env.EBIKI_ANKI_PORT) : 8765
 import { mergeUsage } from './src/server/usageMerge.js'
@@ -3018,15 +3019,18 @@ function apiPlugin() {
         // reports reads. /api/anki-mirror compares it with Anki's own answers and logs differences (ids only) to
         // logs/anki-mirror.log. Nothing reads the mirror yet; deleting the folder undoes it. Off under vitest.
         let runMirror = null
+        let afterMirrorRefresh = null
         if (deviceOn) {
           const ask = createAnkiAsk({ request: http.request, port: ANKI_PORT })
           // pause: between batches of 500, so the user's own Anki calls are never stuck behind a long read.
           const refreshAnkiMirror = createMirrorRefresher({ ask, storeDir: lockDir, fs, readUtf8, writeFileAtomic, pause: 50, holdsLock: () => !!lock?.ok && lock.isOurs(), switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS })
           const said = { last: '' }
-          runMirror = () => refreshAnkiMirror().then((r) => {
+          runMirror = () => refreshAnkiMirror().then(async (r) => {
             const bad = r.bad ? ` (${r.bad.cards.length} card and ${r.bad.notes.length} note rows Anki sent in an unexpected shape were left out)` : ''
             const line = `${r.done}${r.reason ? `: ${r.reason}` : ''}${bad}`
             if (line !== said.last) { said.last = line; console.log('[Anki mirror]', line) }
+            // The answer outbox reads Anki's day with each live read (studying while Anki is closed asks what Anki would).
+            if (afterMirrorRefresh) { try { await afterMirrorRefresh(r, ask) } catch { /* the day read is optional */ } }
             return r
           })
           // The first read waits a minute after start (the user is often opening a study session then);
@@ -3044,6 +3048,13 @@ function apiPlugin() {
         const currentMirrorKey = () => { const c = readCurrentKey({ storeDir: lockDir, fs, readUtf8 }); return c.ok ? c.key : null }
         const mirrorReadAt = () => { const k = currentMirrorKey(); if (!k) return 0; const m = loadMeta({ storeDir: lockDir, key: k, fs, readUtf8 }); return m.ok && m.meta ? Number(m.meta.readAt) || 0 : 0 }
         const outboxHolds = () => !!lock?.ok && lock.isOurs()
+        const currentMirror = () => { const k = currentMirrorKey(); return k ? loadMirror({ storeDir: lockDir, key: k, fs, readUtf8 }) : { ok: true, mirror: null } }
+        afterMirrorRefresh = async (r, ask) => {
+          if (!['unchanged', 'updated', 'switched', 'rebuilt'].includes(r?.done) || !r.key || !outboxHolds()) return
+          const m = loadMirror({ storeDir: lockDir, key: r.key, fs, readUtf8 })
+          if (m.ok && m.mirror) await recordAnkiDay({ ask, storeDir: lockDir, key: r.key, cards: m.mirror.cards, fs, writeFileAtomic })
+        }
+        const waitingNow = () => { const r = readItems({ storeDir: lockDir, fs, readUtf8, setAside: false }); return r.ok ? waitingCardIds(r.items) : new Set() }
         let outboxDrain = null
         if (deviceOn && runMirror) {
           outboxDrain = createOutboxDrain({
@@ -3076,6 +3087,7 @@ function apiPlugin() {
           storeDir: lockDir, fs, readUtf8, writeFileAtomic,
           drain: outboxDrain && { run: outboxDrain.runLogged, status: () => outboxDrain.status(), resolve: (k, a) => outboxDrain.resolve(k, a) },
           deviceId: () => identity?.deviceId || null, collectionKey: currentMirrorKey, isWriter: outboxHolds,
+          loadMirror: currentMirror, waiting: waitingNow,
         }))
       }
 

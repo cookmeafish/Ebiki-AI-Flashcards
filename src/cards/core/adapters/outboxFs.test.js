@@ -81,6 +81,20 @@ describe('appendItem', () => {
   }, 20_000)
 })
 
+describe('a reader only counts a damaged file', () => {
+  it('setAside: false leaves it in place', () => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ebiki-ro-'))
+    try {
+      fs.mkdirSync(path.join(d, 'outbox'), { recursive: true })
+      const f = path.join(d, 'outbox', 'bad.json')
+      fs.writeFileSync(f, '{oops')
+      const r = readItems({ storeDir: d, fs, readUtf8: (p) => fs.readFileSync(p, 'utf8'), now: () => Date.now() + 60_000, setAside: false })
+      expect(r).toMatchObject({ ok: true, damaged: 1 })
+      expect(fs.existsSync(f)).toBe(true)
+    } finally { fs.rmSync(d, { recursive: true, force: true }) }
+  })
+})
+
 describe('readItems', () => {
   it('sets a damaged file aside, counts it, and keeps every readable answer', () => {
     appendItem({ storeDir: store, item: item('k1'), fs })

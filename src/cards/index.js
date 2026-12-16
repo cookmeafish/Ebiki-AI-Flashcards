@@ -48,6 +48,12 @@ const DEFAULTS = {
   startApp: async () => ({ ok: false }),
   suspendedCards: async (ids) => (ids || []).map(() => false), // a store that cannot suspend has nothing suspended
   unsuspendCards: async () => { throw new Error('this card store cannot suspend cards') },
+  queueStatus: async () => ({ ok: false, code: 'noQueue' }),
+  queueSetOn: async () => ({ ok: false, code: 'noQueue' }),
+  queueAppend: async () => ({ ok: false, code: 'noQueue' }),
+  queueResolve: async () => ({ ok: false, code: 'noQueue' }),
+  queueRun: async () => ({ ok: false, code: 'noQueue' }),
+  queueDueCards: async () => ({ ok: false, code: 'noQueue' }),
 }
 
 // RATING WRITES ARE SERIALIZED app-wide: Study's sync, a raid's reviews and Ebi Call's drive the store's ONE reviewer

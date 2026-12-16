@@ -384,6 +384,9 @@ const defaultGeneralStudyRules = {
   questionPrompt: 'You are quizzing a student on a flashcard for their studies.\n\nGenerate clear, specific questions that test understanding of this concept. Mix question types:\n- Definition and explanation questions\n- Real-world application or scenario questions\n- Compare/contrast with related concepts\n- Why it matters or when you would use it\n\nRULES:\n- Questions must be precise and have ONE clear correct answer based on the card content\n- Never ask "what is the primary purpose" or "what is the main reason": these are ambiguous\n- Never ask questions where multiple answers from the card could be valid\n- Each question must stand on its own. Do not reference other questions\n- If the card has a list of points, ask about specific items, not "what is the primary one"\n- Questions should be answerable in 1-2 sentences',
   ratingRules: 'All correct = Easy, 1 wrong = AI judges Good or Hard based on answer quality, 2 wrong = Hard, All wrong = Again',
 }
+// Answers in this computer's outbox not yet in Anki (waiting, being sent, in doubt) plus those needing the learner.
+const outboxWaitingN = (s) => { const c = s?.counts || {}; return (c.pending || 0) + (c.sending || 0) + (c.uncertain || 0) + (c.conflict || 0) + (c.refused || 0) }
+
 const defaultMode = {
   id: 1, name: 'Language Learning', type: 'language', description: '', ankiDeck: '', translateMode: 'all',
   fields: { pronunciation: true, translation: true, synonyms: true, definition: true, example: true },
@@ -9807,7 +9810,9 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const startStudySession = async () => {
     // Only a KNOWN-closed Anki: while it is still being checked (null) the click did nothing, and the message
     // surfaced later on the Picture tab.
-    if (ankiConnected === false) { setAnkiError(t('lookup_ankiOff')); return } // translated, like the rest of the start screen
+    if (ankiConnected === false && !outboxOnRef.current) { setAnkiError(t('lookup_ankiOff')); return } // translated, like the rest of the start screen
+    // G2: with the outbox on, a computer with no device id could not keep its answers: said BEFORE a session, never after.
+    if (outboxOnRef.current && ankiConnected === false && outboxStatus?.hasDeviceId === false) { setAnkiError(t('outbox_noDeviceId')); return }
     setAnkiError(null) // a failure from the last attempt ("nothing due") must not greet a fresh start screen
     setStudyStartError(null)
     // One failed read (Anki busy on a dialog) emptied every deck picker in the app, and Start stayed disabled.
@@ -9871,11 +9876,28 @@ Output ONLY raw JSON. No markdown, no backticks.`
     // for all of them first.
     const knowledgeP = apiFetch(`/api/modes/knowledge?mode=${encodeURIComponent(activeMode.name)}`).then(r => r.json()).catch(() => ({ content: null, fileCount: 0 }))
     try {
+      // The answer outbox (switch on): with Anki closed, the cards come from this computer's copy of Anki (what
+      // Anki would ask now), and answers wait in the outbox. Online, a card whose answer is still waiting is never
+      // asked again (two answers for one review). Recording sessions only; a drill reads Anki as before.
+      let offline = null
+      let waitingCards = new Set()
+      if (outboxOnRef.current && mode !== 'conjugations') {
+        const s = await srs.queueStatus()
+        waitingCards = new Set(Array.isArray(s?.waitingCards) ? s.waitingCards : [])
+        if (ankiConnected === false) {
+          const limits = (() => { try { return JSON.parse(localStorage.getItem('ebiki-new-limit') || '{}') } catch { return {} } })()
+          const r = await srs.queueDueCards({ deck, newLimit: Number(limits[deck]) || 0 })
+          if (!mine()) return
+          if (!r?.ok) { setAnkiError(t(r?.code === 'noMirror' ? 'outbox_noMirror' : 'outbox_mirrorUnreadable')); setStudyLoading(false); return }
+          offline = r
+          raiseNotice(t('outbox_studyingOffline'))
+        }
+      }
       // Pull the latest schedule from AnkiWeb FIRST so reviews done on another device (phone, etc.)
       // are reflected in what Anki considers due here — otherwise a fresh session could re-offer
       // cards already studied elsewhere. Fail-soft + time-boxed so a hung or unconfigured sync never
       // blocks studying; on a single machine with no AnkiWeb it's a near-instant no-op.
-      await syncFromAnkiWeb()
+      if (!offline) await syncFromAnkiWeb()
       // After EVERY await below: a start the user left (Exit, a mode switch) and then started again must not
       // write its cards into the NEW session. Exit clears the loading flag at once, so a second Start can run
       // during this one's AnkiWeb sync; the old start then put deck X's cards into deck Y's session, whose
@@ -9888,13 +9910,14 @@ Output ONLY raw JSON. No markdown, no backticks.`
       // buried new cards were quizzed, and the sync's setDueDate fallback then UN-suspended them.
       // Conjugation drills only READ fronts for a word pool and record no reviews: a fully reviewed deck said
       // "nothing due" and the drill could not start.
-      let cardIds = await srs.findCards(mode === 'conjugations' ? { deck, excludeSuspended: true } : { deck, state: 'dueOrNew', excludeSuspended: true, excludeBuried: true })
+      let cardIds = offline ? offline.ids : await srs.findCards(mode === 'conjugations' ? { deck, excludeSuspended: true } : { deck, state: 'dueOrNew', excludeSuspended: true, excludeBuried: true })
       if (!mine()) return
+      if (cardIds && waitingCards.size) cardIds = cardIds.filter((id) => !waitingCards.has(id))
       if (!cardIds || cardIds.length === 0) { mine() && setAnkiError(t('study_nothingDue')); mine() && setStudyLoading(false); return }
 
       // The deck stats and the due list are independent reads: asked together, not one after the other.
-      const statsP = srs.deckStats([deck]).catch(() => ({}))
-      const dueP = srs.findCards({ deck, state: 'due', excludeSuspended: true, excludeBuried: true }).catch(() => null)
+      const statsP = offline ? Promise.resolve({ [deck]: { new_count: offline.ids.length - offline.due.length } }) : srs.deckStats([deck]).catch(() => ({}))
+      const dueP = offline ? Promise.resolve(offline.due) : srs.findCards({ deck, state: 'due', excludeSuspended: true, excludeBuried: true }).catch(() => null)
       const knowledgeRes = await knowledgeP
       if (!mine()) return
       setStudyKnowledge(knowledgeRes.content)
@@ -9904,6 +9927,10 @@ Output ONLY raw JSON. No markdown, no backticks.`
       if (!mine()) return
       const deckStat = Object.values(stats)[0] || { new_count: 0, learn_count: 0, review_count: 0 }
       setStudyDeckStats(deckStat)
+      // Kept for a later start with Anki closed: never more new cards than Anki last allowed for this deck.
+      if (!offline && Number.isFinite(Number(deckStat.new_count))) {
+        try { const m = JSON.parse(localStorage.getItem('ebiki-new-limit') || '{}'); m[deck] = Number(deckStat.new_count); localStorage.setItem('ebiki-new-limit', JSON.stringify(m)) } catch { /* only a hint */ }
+      }
 
       // DUE REVIEWS FIRST, and no more new cards than Anki's own limit for today. One shuffled pool of
       // everything meant a deck with 500 new cards and 20 due reviews reached few of the reviews (each
@@ -9923,7 +9950,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
         ordered = [...shuffle(cardIds.filter((id) => dueSet.has(id))), ...shuffle(cardIds.filter((id) => !dueSet.has(id))).slice(0, newLimit)]
         if (!ordered.length) { mine() && setAnkiError(t('study_nothingDue')); mine() && setStudyLoading(false); return }
       }
-      const cardsRaw = await srs.cardsInfo(ordered.slice(0, 100))
+      const cardsRaw = offline ? ordered.slice(0, 100).map((id) => offline.cards.find((c) => c.cardId === id)).filter(Boolean) : await srs.cardsInfo(ordered.slice(0, 100))
       if (!mine()) return
       // ONE card per note: the two cards of a "Basic (and reversed)" note are read from the note's fields
       // by order, so both asked the identical question and both were rated and synced from one answer.
@@ -13295,6 +13322,51 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   // duplicate sync recorded a real extra review and intervals silently compounded (1d → years).
   // This Set is written only here and cleared only on session start/exit — nothing can clobber it.
   const studySyncedIdsRef = useRef(new Set())
+  // The answer outbox (card store Phase 3): the per-computer switch (off by default), its status (counts, conflicts,
+  // refused answers) and a problem that stops answers being queued (noDeviceId, noCollection). Read at start and every
+  // 30 s while the switch is on and the page is visible; never polled off screen.
+  const outboxOnRef = useRef(false)
+  const [outboxOn, setOutboxOnState] = useState(false)
+  const [outboxStatus, setOutboxStatus] = useState(null)
+  const [outboxProblem, setOutboxProblem] = useState(null)
+  const outboxSeenRef = useRef({ read: false, waiting: 0, attention: 0 })
+  const refreshOutboxStatus = useCallback(() => {
+    if (!hasCapability('answerQueue')) return
+    srs.queueStatus().then((s) => {
+      if (!s || typeof s !== 'object' || !s.ok) return
+      outboxOnRef.current = s.enabled === true
+      setOutboxOnState(s.enabled === true)
+      setOutboxStatus(s)
+      // One toast when answers went in, and one when a new answer needs the learner (journey items 5 and 13).
+      const prev = outboxSeenRef.current
+      const sentNow = s.counts ? (prev.waiting - ((s.counts.pending || 0) + (s.counts.sending || 0) + (s.counts.uncertain || 0))) - Math.max(0, (s.attention?.length || 0) - prev.attention) : 0
+      if (prev.read && s.enabled && sentNow > 0) setSuccessNotice(tLiveRef.current(sentNow === 1 ? 'outbox_sentOne' : 'outbox_sent', { n: sentNow }))
+      if (prev.read && s.enabled && (s.attention?.length || 0) > prev.attention) raiseNotice(tLiveRef.current('outbox_needsYou'))
+      outboxSeenRef.current = { read: true, waiting: (s.counts?.pending || 0) + (s.counts?.sending || 0) + (s.counts?.uncertain || 0), attention: s.attention?.length || 0 }
+    }).catch(() => {})
+  }, [])
+  useEffect(() => {
+    refreshOutboxStatus()
+    const t = setInterval(() => { if (outboxOnRef.current && !platform.isHidden?.()) refreshOutboxStatus() }, 30000)
+    return () => clearInterval(t)
+  }, [refreshOutboxStatus])
+  // Anki came back: the waiting answers go in now, not on the next minute (journey item 5); the status follows.
+  useEffect(() => {
+    if (ankiConnected !== true || !outboxOnRef.current) return
+    srs.queueRun().catch(() => {})
+    const t = setTimeout(refreshOutboxStatus, 8000)
+    return () => clearTimeout(t)
+  }, [ankiConnected, outboxOn, refreshOutboxStatus])
+  const setOutboxOn = useCallback(async (on) => {
+    const r = await srs.queueSetOn(on)
+    if (r.ok) { outboxOnRef.current = !!on; setOutboxOnState(!!on) }
+    refreshOutboxStatus()
+  }, [refreshOutboxStatus])
+  const resolveOutbox = useCallback(async (key, action) => {
+    const r = await srs.queueResolve(key, action)
+    refreshOutboxStatus()
+    return r.ok
+  }, [refreshOutboxStatus])
   // PRE-REVIEW interval/factor per cardId, captured right before a sync records the review — a
   // post-lock correction (feedback chat overturning a grade AFTER the sync locked) needs the
   // interval the card had BEFORE the wrong review to compute the corrected one-step interval.
@@ -13336,6 +13408,16 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const ratingsToSync = studyCardStateRef.current.filter(cs => cs.done && cs.ease && !cs.evaluating && cs.rating !== 'deleted' && !cs.synced && !cs.isConjugation && !cs.noSync && !studySyncedIdsRef.current.has(cs.cardId))
     if (ratingsToSync.length === 0) return { synced: 0, failed: 0 }
     for (const cs of ratingsToSync) if (cs.cardId) { syncInFlightIdsRef.current.add(cs.cardId); mine.push(cs.cardId) }
+
+    // The answer outbox (card store Phase 3, per-computer switch, off by default): the answers are handed to this
+    // computer's outbox, which sends them when Anki is reachable, each once. Handed over = locked here (the outbox
+    // owns it from now on); refused (no device id, no collection read yet) or unreachable = left pending, as offline.
+    // A refusal (no device id, the copy not read yet) falls through to the direct path below: with Anki open the
+    // answers still go in as before; with Anki closed that path leaves them pending, as it always did.
+    if (outboxOnRef.current) {
+      const r = await sendRatingsToOutbox(ratingsToSync)
+      if (!r.refused) return r
+    }
 
     // Snapshot each card's PRE-REVIEW schedule before anything is recorded (post-lock corrections
     // read it later; a failed fetch just means the correction falls back to live card info).
@@ -13435,6 +13517,39 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     return { synced: synced.length, failed: failed.length, ...(failed.length > 0 ? { error: `${failed.length} card(s) failed` } : {}) }
   }
 
+  // Plan docs/plans/2026-12-16-card-store-phase3-outbox.md, Task F. The pre-answer schedule comes from the session's
+  // own card read (no live Anki needed); basedOnAt is the session start, read before any card: a review elsewhere
+  // after it makes the answer a conflict for the learner, never a second review.
+  const sendRatingsToOutbox = async (list) => {
+    const byId = new Map((studyAllCardsRef.current || []).map((c) => [c?.cardId, c]))
+    const run = String(studyRunIdRef.current || Date.now())
+    const items = list.map((cs) => {
+      const c = byId.get(cs.cardId)
+      const pre = c && Number.isFinite(c.interval) && Number.isFinite(c.factor) ? { interval: c.interval, factor: c.factor } : null
+      if (pre && !preSyncInfoRef.current.has(cs.cardId)) preSyncInfoRef.current.set(cs.cardId, pre)
+      return { key: `r-${run}-${cs.cardId}`, kind: 'rating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease: cs.ease, rating: cs.rating, answeredAt: Number(cs.gradedAt) || Date.now(), basedOnAt: Number(studyRunIdRef.current) || 0, preSchedule: pre }
+    })
+    const body = await srs.queueAppend(items)
+    if (!body.ok) {
+      // noDeviceId / noCollection: said on the study screen, and the answers take the direct path instead
+      if (body.status === 409 && body.code) { setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code } }
+      return { synced: 0, failed: 0, offline: true }
+    }
+    setOutboxProblem(null)
+    const handed = new Set([...(body.appended || []), ...(body.existed || [])])
+    const done = list.filter((cs) => handed.has(`r-${run}-${cs.cardId}`))
+    for (const cs of done) {
+      studySyncedIdsRef.current.add(cs.cardId)
+      uncertainSyncRef.current.delete(cs.cardId)
+    }
+    try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { try { localStorage.removeItem('ebiki-study-session') } catch {} }
+    const ids = new Set(done.map((cs) => cs.cardId))
+    studyCardStateRef.current = studyCardStateRef.current.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c)
+    setStudyCardState((prev) => prev.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c))
+    refreshOutboxStatus()
+    return { synced: done.length, failed: 0 }
+  }
+
   // Queue a sync onto the chain — never runs alongside another sync, never skipped. Await it to know
   // the result (the manual finish/exit awaits this so all ratings are pushed before leaving).
   const syncRatingsToAnki = () => {
@@ -13461,6 +13576,13 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       // guessed 1 day (a 300-day card corrected to Good became 3 days). Like the sync fallback: no guessing.
       const src = preSyncInfoRef.current.get(cs.cardId)
       if (!src) throw new Error(tLiveRef.current('fbr_noPreSchedule'))
+      if (cs.outbox) {
+        // Handed to the outbox: the correction queues behind the answer (same card, sent after it, once).
+        const res = await srs.queueAppend([{ key: `c-${String(studyRunIdRef.current || Date.now())}-${cs.cardId}`, kind: 'correctRating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease, rating: ['again', 'hard', 'good', 'easy'][ease - 1], answeredAt: Date.now(), basedOnAt: Date.now(), preSchedule: src }])
+        if (!res.ok) throw new Error(tLiveRef.current('fbr_ankiUnreachable'))
+        refreshOutboxStatus()
+        return { queued: true }
+      }
       return srs.correctRating({ cardId: cs.cardId, ease, preSchedule: src })
     })
     syncChainRef.current = run.catch(() => {})
@@ -13515,7 +13637,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     // Anki is known to be down — attempting would just fail and re-show the error. The reconnect
     // watcher below flips ankiConnected when Anki is back, which re-runs this effect (dep) and
     // flushes the overdue cards immediately (their grace window has long passed).
-    if (ankiConnected === false) return
+    if (ankiConnected === false && !outboxOn) return // with the outbox on, answers go to the outbox (Anki not needed)
     const pending = studyCardState.filter(cs => cs.done && cs.ease && cs.rating !== 'deleted' && !cs.synced && !cs.isConjugation && !cs.noSync && cs.gradedAt)
     if (pending.length === 0) return
     const oldest = Math.min(...pending.map(cs => cs.gradedAt))
@@ -13524,7 +13646,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const fireIn = Math.max(0, oldest + STUDY_SYNC_GRACE_MS - Date.now(), lastSyncFailAtRef.current + 60000 - Date.now())
     const timer = setTimeout(() => { syncGradedNow() }, fireIn)
     return () => clearTimeout(timer)
-  }, [studyCardState, studyActive, studyPhase, studyAutoSync, ankiConnected, STUDY_SYNC_GRACE_MS, studyPullTick]) // a new grace window re-arms the timer (the countdown already showed it)
+  }, [studyCardState, studyActive, studyPhase, studyAutoSync, ankiConnected, outboxOn, STUDY_SYNC_GRACE_MS, studyPullTick]) // a new grace window re-arms the timer (the countdown already showed it)
 
   // Anki reconnect watcher — a study session has unsynced ratings but Anki is unreachable (the
   // sync-failure ping above set ankiConnected=false). Ping AnkiConnect every 10s; when Anki is
@@ -14413,7 +14535,7 @@ learner's goals or interests that already exist.`
         try {
           const ivl = await correctSyncedRating(updatedStates[cardIdx], ease)
           { const rating = t(`study_rate${label.charAt(0).toUpperCase()}${label.slice(1)}`) // the same AGAIN/HARD/GOOD/EASY words as the rating buttons
-            ankiReceipt = ivl === 0 ? t('fbr_ankiCorrectedToday', { rating }) : ivl === 1 ? t('fbr_ankiCorrectedOne', { rating }) : t('fbr_ankiCorrectedDays', { rating, n: ivl }) }
+            ankiReceipt = ivl?.queued ? t('fbr_ankiCorrectionQueued', { rating }) : ivl === 0 ? t('fbr_ankiCorrectedToday', { rating }) : ivl === 1 ? t('fbr_ankiCorrectedOne', { rating }) : t('fbr_ankiCorrectedDays', { rating, n: ivl }) }
         } catch (e) {
           updatedStates[cardIdx].ankiCorrected = false
           ankiReceipt = t('fbr_ankiNotCorrected', { msg: e.message || t('fbr_ankiUnreachable') })
@@ -16693,6 +16815,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               : <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--c-brand)', boxShadow: '0 0 0 3px var(--c-brand-tint)' }} />}
             {!phoneHeader && t('hdr_talkToEbi')}
           </button>
+          {outboxOn && outboxWaitingN(outboxStatus) > 0 && (
+            <button data-outbox-counter onClick={() => { setSettingsCategory('anki'); setSettingsOpen(true) }} className="ui-btn tip tip-b"
+              data-tip={t('outbox_counterTip')}
+              style={{ ...S.ghostBtn, fontSize: 11, color: 'var(--c-warning)', borderColor: 'color-mix(in srgb, var(--c-warning) 35%, transparent)', borderRadius: 999, whiteSpace: 'nowrap' }}>
+              {t(outboxWaitingN(outboxStatus) === 1 ? 'outbox_counterOne' : 'outbox_counter', { n: outboxWaitingN(outboxStatus) })}
+            </button>
+          )}
           {onboarded && <FeatureSlot registry={registry} name={SLOT.HEADER} />}
         </div>
         <div style={phoneHeader ? { display: 'contents' } : S.headerRight}>
@@ -16894,6 +17023,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             <FeatureSlot registry={registry} name={SLOT.SETTINGS} filter={(i) => i.section === section} props={ui} />
           </>)}
           studyAutoSyncMinutes={studyAutoSyncMinutes} setStudyAutoSyncMinutes={setStudyAutoSyncMinutes}
+          outboxOn={outboxOn} outboxStatus={outboxStatus} outboxProblem={outboxProblem} setOutboxOn={setOutboxOn} resolveOutbox={resolveOutbox}
           questionReuse={questionReuse} setQuestionReuse={setQuestionReuse} clearSavedQuestions={clearSavedQuestions}
           showTokenUsage={showTokenUsage} setShowTokenUsage={setShowTokenUsage} getActiveModeId={() => activeModeIdRef.current} getActiveMode={() => modesRef.current.find((m) => m.id === activeModeIdRef.current)}
           modes={modes} activeModeId={activeModeId} deleteMode={deleteMode}
@@ -17929,14 +18059,20 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             <div className="sh-cta" style={{ display: 'flex', gap: 12 }}>
               <button
                 onClick={startStudySession}
-                disabled={studyLoading || ankiConnected === false}
+                disabled={studyLoading || (ankiConnected === false && !outboxOn)}
                 className="duo-cta green btn-press"
                 style={{ minWidth: 'min(220px, 100%)' }}
               >
                 {studyLoading ? t('loading') : t('studyNow')}
               </button>
             </div>
-            {ankiConnected === false && renderAnkiOfflineBanner({ marginTop: 14 })}
+            {outboxOn && outboxStatus && outboxStatus.hasDeviceId === false && (
+              <div data-outbox-nodevice style={{ fontSize: 12, color: 'var(--c-warning)', fontWeight: 600, marginTop: 12, lineHeight: 1.5 }}>{t('outbox_noDeviceId')}</div>
+            )}
+            {outboxOn && ankiConnected === false && outboxStatus?.hasDeviceId !== false && (
+              <div data-outbox-offline style={{ fontSize: 12, color: 'var(--c-ink-dim)', marginTop: 12, lineHeight: 1.5 }}>{t('outbox_ankiClosedKeepStudying')}</div>
+            )}
+            {ankiConnected === false && !outboxOn && renderAnkiOfflineBanner({ marginTop: 14 })}
             {ankiConnected === null && (
               <div style={{ fontSize: 11, color: 'var(--c-ink-dim)', marginTop: 12 }}>{t('checkingAnki')}</div>
             )}
