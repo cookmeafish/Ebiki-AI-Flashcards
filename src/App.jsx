@@ -72,7 +72,7 @@ import DeckSwitch, { openHeaderDeckPicker } from './components/DeckSwitch'
 import { S } from './styles/theme'
 import { ocrLog, ocrLogTable, ocrLogFlush } from './utils/logger'
 import { retryHints, answerShowsPrefix } from './utils/studyHints'
-import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, posOf, distractorRule, meaningLabel, SMALL_DECK, dropOptionsNamedInQuestion } from './utils/choicePool'
+import { planChoices, poolEntry, poolEntries, wordOnBack, cardWord, cardMeaning, fallbackMeaningText, posOf, distractorRule, meaningLabel, SMALL_DECK, dropOptionsNamedInQuestion } from './utils/choicePool'
 import { shapeRemembered, cardKeyFor, remember, rememberedFor, mergeRemembered } from './utils/rememberedAnswers'
 import { buildDistractorCheckPrompt, parseDistractorCheck, swapFlagged } from './utils/distractorCheck'
 import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
@@ -9273,8 +9273,7 @@ Return ONLY a JSON array (no markdown):
     const firstForm = forms[0] || front.toLowerCase().trim()
     // The card's MEANING line, never its whole back (with no AI the question read 'the word for: "Translation: x"',
     // label included, journey walk 2026-12-16); the raw back only when no meaning line is found.
-    const meaningOnly = (() => { try { return cardMeaning(back, { head: front, label: meaningLabel(activeMode.backTemplate) }) } catch { return '' } })()
-    const backSrc = String(meaningOnly || back)
+    const backSrc = fallbackMeaningText(back, { head: front, label: meaningLabel(activeMode.backTemplate) })
     const backShort = backSrc.replace(/\s+/g, ' ').slice(0, 120) + (backSrc.length > 120 ? '...' : '')
     // In the app language (always English before, whatever language Ebi speaks).
     const tt = tLiveRef.current

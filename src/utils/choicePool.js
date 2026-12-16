@@ -103,6 +103,13 @@ export function cardMeaning(s, { head = '', label = '' } = {}) {
   const plain = named || rows.find((r) => !(r.label && NOT_MEANING_LABEL.test(r.label)) && usable(r))
   return plain ? clipMeaning(plain.value) : ''
 }
+// What the no-AI fallback question shows of a card's back: its meaning line, or the WHOLE back (as before the
+// meaning line existed) when no line reads as a meaning, never an empty or invented one.
+export function fallbackMeaningText(back, { head = '', label = '' } = {}) {
+  let m = ''
+  try { m = cardMeaning(back, { head, label }) } catch { m = '' }
+  return String(m || back || '')
+}
 // A card as the pool sees it. `studied`: reviewed at least once (never a new card).
 // `label`: the mode's meaning label (meaningLabel of its back template), when known.
 export function poolEntry({ front = '', back = '', studied = true, swap = false, label = '' } = {}) {

@@ -203,6 +203,44 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).
 
+## Merge record (2026-12-16, oversight OK)
+
+The merge is a fast-forward (no commit message of its own); this is its text.
+
+Card store Phase 3: study with Anki closed (the answer outbox), off by default.
+
+With the switch on (Settings > Anki & audio, per computer), answers wait in this computer's outbox while Anki is closed and go into Anki once each when it opens, after AnkiWeb has brought in reviews from other devices.
+- A review done elsewhere since the session's copy is a conflict for the learner to settle.
+- "Add mine too" adds one follow-up review from the card's schedule then.
+- An answer for a deleted card is refused as deleted.
+- Offline sessions come from this computer's copy of Anki. No card whose answer is waiting, sent recently or dropped is asked again.
+- One driver of Anki's review window at a time (the reviewer lease).
+
+The stricter notDue rule, on the outbox path only: when Anki's reviewer does not present a card and Anki says it is not due, the page's direct path counts it as already recorded and locks it. The drain instead refuses the answer as notDue, records nothing, and lets the learner keep it for when Anki asks for the card again, or drop it. It never marks it done unseen.
+
+With the switch OFF (the default), today's page path is unchanged:
+- Answers are recorded exactly as before. src/cards/anki/record.js is the old recordRatings and correctRating moved unchanged: comments only, and fallback review-log ids are still Date.now()+n. That includes the page's own notDue rule (not due = already recorded, locked).
+- The drain sends nothing unless answers were saved while the switch was on.
+- Anki's day is not read.
+- The reviewer lease never makes a page request wait while no drain runs.
+
+What a learner can still see with the switch off:
+- One status read when the page opens.
+- The switch itself in Settings.
+- Two changes that apply to everyone: the deck chip in a session is hidden until its numbers are read, instead of showing 0 · 0 · 0 after a reload; and with no AI the fallback question uses the card's meaning line instead of its whole back.
+- Answers saved earlier with the switch on still show, wait and go in.
+- Answers whose hand-off to the queue got no reply while the switch was on are sent to the queue again, never also recorded directly.
+
+Reviews, all in docs/reviews:
+- the two code reviews (2026-12-16-phase3-review-a-server.md, -b-page.md);
+- the journey walk;
+- two quality judges (the second says yes);
+- three at-most-once passes over the fixes (2026-12-16-phase3-review-c-at-most-once.md; the last says yes).
+
+Oversight's ruling on the two changes everyone sees: both accepted (judge-found display fixes, recording untouched). The no-AI fallback question shows the WHOLE back, as before, when no line reads as a meaning (`fallbackMeaningText`, `src/utils/fallbackMeaning.test.js`).
+
+Follow-up (judge item 10, not part of this change): the Deck editor's plain-text save drops bold and moves an image after the sound; present before Phase 3.
+
 ## Context (files the tasks touch)
 - `src/cards/anki/index.js` 506-719 (`recordRatings`, `correctRating`), `src/cards/contract.js` (`oneStepInterval`,
   method list), `src/cards/index.js` (facade).
