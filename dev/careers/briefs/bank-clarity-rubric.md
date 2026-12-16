@@ -43,6 +43,10 @@ same deciding property (not merely the same topic) already asked elsewhere fails
 the card short with a reason (a card whose decisions other questions ask, in any bank or a sibling card, may go to 4
 or 5 with the reason "its decisions are asked by <ids>", naming each such question by full id, e.g. i1-3-abc0c1a4.5;
 oversight 2026-12-16: a bank name alone no longer counts, and the build fails a named id that is not in the bank).
+An overview card may go to 3, with no level 1 mix, only with the reason "an overview whose decisions its child cards
+ask: its decisions are asked by <ids>", where EVERY named id is on a card under it in the outline (child or
+grandchild; the build reads the source cards' paths and fails any other id). Never write a 4th question that repeats
+a child card.
 - Definition questions on a card that shares its concept with an earlier objective's card: allowed only when the ask
   differs from the earlier bank's definition ask (oversight, 2026-12-14).
 - Shared from 1.4 (oversight, 2026-12-14): an overlap card's own slots carry ONLY decisions the earlier bank does not

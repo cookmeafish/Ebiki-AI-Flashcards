@@ -52,12 +52,24 @@ const fmt = (f) => `${f.check} ${f.id}: ${f.msg}`
 // `phrases` = the private forbidden phrase list, or null (skipped; the caller prints the warning).
 // `shortReasons` = { cardId: reason } from bank/short.json: a card may ship with 6 to 9 questions only with --allow-short
 // AND its reason, which the manifest records (validateShipped then needs it, so a hand edit down to 6 fails).
+// Card id → outline path, from the course's source cards (cards/<prefix>-cards[.rN].json, the newest pass per prefix).
+// The id formula is build-career.mjs's itemId for outline cards (extras have no path and are skipped). Used by C22's
+// overview exception: a named question must sit on a card under the overview in the outline.
+export function cardPathsFrom(cards) {
+  const out = {}
+  for (const c of cards || []) {
+    if (c.extra || !Array.isArray(c.path) || typeof c.obj !== 'string') continue
+    const key = `${c.obj}|${c.path.map((s) => String(s).trim().toLowerCase()).join(' > ')}`
+    out[`i${c.obj.replace('.', '-')}-${crypto.createHash('sha1').update(key).digest('hex').slice(0, 8)}`] = c.path
+  }
+  return out
+}
 // The short-card gate as one callback: a card may ship short only with --allow-short and a recorded reason; a preview
 // takes the switch alone (its stamps are info, not gates). → shortOk(cid) for checkSet.
 export function shortRule({ allowShort = false, shortReasons = {}, preview = false } = {}) {
   return (cid) => { if (!allowShort) return false; const r = shortReasons[cid]; if (shortReasonOk(r)) return r; return preview }
 }
-export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, shared = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL }) {
+export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, shared = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL, cardPaths = null }) {
   const problems = []
   const warnings = []
   const ctx = { ...courseIndex(pkg), headingsFor: headingsByDomain(chapters) }
@@ -95,7 +107,7 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
     }
   }
   const shortOk = shortRule({ allowShort, shortReasons, preview })
-  const setFindings = checkSet(shaped, ctx, { shortOk, shared })
+  const setFindings = checkSet(shaped, ctx, { shortOk, shared, cardPaths })
   const byId = new Map(shaped.map((q) => [q.id, q]))
   for (const f of setFindings) { const q = byId.get(f.id); if (q) note(q, f); else (f.level === 'fail' ? problems : warnings).push(fmt(f)) }
   for (const fs of results.values()) for (const f of fs) { if (f.level === 'fail') problems.push(fmt(f)); else if (f.level === 'warn') warnings.push(fmt(f)) }
@@ -171,7 +183,7 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
 // its manifest, so a hand edit cannot ship a broken file. `files` = { 'q-N-N.json': text }. → [string] problems.
 export const SHIPPED_CHECKS = new Set(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C22'])
 // A card under 10 passes only when the manifest records its reason (`short`); there is no switch to skip that.
-export function validateShipped({ manifest, files, pkg }) {
+export function validateShipped({ manifest, files, pkg, cardPaths = null }) {
   const problems = []
   if (!manifest || manifest.format !== EXAM_FORMAT) return [`manifest format must be ${EXAM_FORMAT}`]
   if (!(Number.isInteger(manifest.rev) && manifest.rev >= 1)) problems.push('manifest rev must be an integer >= 1')
@@ -199,7 +211,7 @@ export function validateShipped({ manifest, files, pkg }) {
   }
   const reasons = Object.assign({}, ...Object.values(manifest.objectives || {}).map((e) => Object.fromEntries(Object.entries(e.cards || {}).map(([k, c]) => [k, c.short]))))
   const shared = Object.assign({}, ...Object.values(manifest.objectives || {}).map((e) => Object.fromEntries(Object.entries(e.cards || {}).filter(([, c]) => Array.isArray(c.shared)).map(([k, c]) => [k, c.shared]))))
-  for (const f of checkSet(all, ctx, { shortOk: shortRule({ allowShort: true, shortReasons: reasons }), shared })) if (f.level === 'fail' && SHIPPED_CHECKS.has(f.check)) problems.push(`${f.check} ${f.id}: ${f.msg}`)
+  for (const f of checkSet(all, ctx, { shortOk: shortRule({ allowShort: true, shortReasons: reasons }), shared, cardPaths })) if (f.level === 'fail' && SHIPPED_CHECKS.has(f.check)) problems.push(`${f.check} ${f.id}: ${f.msg}`)
   return problems
 }
 const sortKeys = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]))

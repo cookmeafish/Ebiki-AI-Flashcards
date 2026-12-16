@@ -92,14 +92,31 @@ describe('C22 level 1 mix with the short floor', () => {
     expect(r).toHaveLength(1)
     expect(r[0].msg).toMatch(/at least 1 definition and 1 scenario/)
   })
-  it('"no level 1 question fits" with named ids: 3 questions, none at level 1, pass; without ids it fails', () => {
+  // The overview exception (oversight 2026-12-16): 3 questions and no level 1 mix, only when every named question sits
+  // on a card UNDER this one in the outline. Crazing plays the overview; shivering its child; crawling an unrelated card.
+  describe('an overview whose decisions its child cards ask', () => {
+    const C = POTTERY_CARDS
     const three = mk([['scenario', 2], ['definition', 2], ['scenario', 2]])
-    const NOL1 = 'No level 1 question fits: its decoys are taught later; its decisions are asked by i9-2-4be07a13.0.'
-    const all = (qs, r) => checkSet(qs, ctx, { shortOk: () => r }).filter((f) => f.check === 'C22' && f.id === POTTERY_CARDS.crazing.id)
-    expect(all(three, NOL1)).toEqual([])
-    expect(all(mk([['scenario', 2], ['definition', 2]]), NOL1).some((f) => /2 questions, 3 needed/.test(f.msg))).toBe(true)
-    const noIds = 'No level 1 question fits: its decoys are taught later, and the 9.1 bank asks the rest.'
-    expect(all(three, noIds).length).toBeGreaterThan(0)
+    const other = (card, i) => ({ ...potteryLevel1(), item: card.id, cardSig: cardSig(card), id: `${card.id}.${i}`, slot: i, kind: 'definition', level: 1, stem: `Other ${card.front} stem ${'y'.repeat(i + 1)}.`, ask: `Which of the following fits ${card.front} ${'z'.repeat(i + 2)}?` })
+    const set = [...three, other(C.shivering, 0), other(C.crawling, 0)]
+    const cardPaths = { [C.crazing.id]: ['Faults'], [C.shivering.id]: ['Faults', 'After firing'], [C.crawling.id]: ['Records'] }
+    const fails = (r, paths = cardPaths, qs = set) => checkSet(qs, ctx, { shortOk: (cid) => (cid === C.crazing.id ? r : false), cardPaths: paths }).filter((f) => f.check === 'C22' && f.id === C.crazing.id).map((f) => f.msg)
+    const OV = (ids) => `An overview whose decisions its child cards ask: its decisions are asked by ${ids}.`
+    it('3 questions, none at level 1, pass when every named id is on a child card', () => {
+      expect(fails(OV(`${C.shivering.id}.0`))).toEqual([])
+    })
+    it('a named id from an unrelated card fails C22 and the exception does not apply', () => {
+      const m = fails(OV(`${C.shivering.id}.0 and ${C.crawling.id}.0`))
+      expect(m.some((x) => new RegExp(`names ${C.crawling.id}\\.0, not a card under it`).test(x))).toBe(true)
+      expect(m.some((x) => /3 questions, 4 needed/.test(x))).toBe(true)
+    })
+    it('without the outline paths the exception never applies', () => {
+      expect(fails(OV(`${C.shivering.id}.0`), null).some((x) => /3 questions, 4 needed/.test(x))).toBe(true)
+    })
+    it('2 questions still fail at the overview floor of 3', () => {
+      const two = [...mk([['scenario', 2], ['definition', 2]]), other(C.shivering, 0)]
+      expect(fails(OV(`${C.shivering.id}.0`), cardPaths, two).some((x) => /2 questions, 3 needed/.test(x))).toBe(true)
+    })
   })
   it('a non-overlap card with 1 and 1 fails, plain reason or none', () => {
     expect(mixFails(mk(oneAndOneSix), { shortOk: () => PLAIN })).toHaveLength(1)

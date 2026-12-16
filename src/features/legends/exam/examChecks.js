@@ -835,7 +835,7 @@ export function ipv6Candidates(s) {
 // `opts.shortOk(cardId)` decides per card instead; it may return the card's reason string (a short card needs a
 // recorded reason, see SHORT_REASON_MIN and shortNeed).
 // `opts.cards` = the card ids whose questions are being built (every quizzable card of each objective present).
-export function checkSet(questions, ctx, { allowShort = false, shortOk = null, shared = {} } = {}) {
+export function checkSet(questions, ctx, { allowShort = false, shortOk = null, shared = {}, cardPaths = null } = {}) {
   const out = []
   const knownIds = new Set(questions.map((q) => q.id))
   const byObj = groupBy(questions, (q) => q.obj)
@@ -920,12 +920,18 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
     if (missing.length) out.push(F('C22', cid, `card ${cid}: its short reason names ${missing.join(', ')}, not in the bank`))
     // A card whose decisions other questions ask (named by id) may ship with as few as one of each kind at level 1.
     const overlap = typeof short === 'string' && shortNeed(short, knownIds) === OVERLAP_SHORT_MIN
-    const noL1 = overlap && NO_L1_RE.test(short)
+    let noL1 = false
+    if (overlap && OVERVIEW_RE.test(short)) {
+      const paths = cardPaths || {}
+      const outside = shortReasonIds(short).filter((i) => !isUnder(paths[i.replace(/\.\d+$/, '')], paths[cid]))
+      if (outside.length) out.push(F('C22', cid, `card ${cid}: its overview reason names ${outside.join(', ')}, not a card under it in the outline`))
+      else noL1 = true
+    }
     const mix = noL1 ? 0 : overlap ? 1 : 2
     // A reason recording that a second level 1 scenario would repeat a decision lowers ONLY the scenario count to 1.
     const mixS = typeof short === 'string' && ONE_L1_SCENARIO_RE.test(short) ? Math.min(1, mix) : mix
     if (d < mix || s < mixS) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mixS} scenario questions at level 1 (has ${d} and ${s})`))
-    const need = noL1 ? NO_L1_SHORT_MIN : typeof short === 'string' ? shortNeed(short, knownIds) : short ? 6 : 10
+    const need = noL1 ? OVERVIEW_SHORT_MIN : typeof short === 'string' ? shortNeed(short, knownIds) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
   }
@@ -952,11 +958,14 @@ export function detailsOverlap(a, b) {
 }
 // A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14).
 export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats/i
-// An OVERVIEW card whose every decision its child cards ask, and whose decoys are taught only in later lessons, may
-// ship with 3 questions and none at level 1 (oversight, 2026-12-16), only when its reason says "no level 1 question
-// fits" AND names the asking questions by id (the overlap reason). Without both it fails as before.
-export const NO_L1_RE = /no level 1 question fits/i
-export const NO_L1_SHORT_MIN = 3
+// An OVERVIEW card whose every decision its child cards ask may ship with 3 questions and no level 1 mix (oversight,
+// 2026-12-16), only when its reason says "an overview whose decisions its child cards ask", names the asking questions
+// by id (the overlap reason), AND every named question's card sits under this card in the outline (child or
+// grandchild; `cardPaths` = card id → outline path, read by the build from the source cards). Without the paths the
+// exception never applies.
+export const OVERVIEW_RE = /an overview whose decisions its child cards ask/i
+export const OVERVIEW_SHORT_MIN = 3
+const isUnder = (child, parent) => Array.isArray(child) && Array.isArray(parent) && child.length > parent.length && parent.every((p, i) => String(child[i]).trim().toLowerCase() === String(p).trim().toLowerCase())
 // True only when objective a sits strictly before objective b (numeric parts: '2.9' before '2.10').
 export function objBefore(a, b) {
   const pa = String(a).split('.')
