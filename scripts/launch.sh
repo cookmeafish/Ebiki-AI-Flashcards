@@ -13,6 +13,11 @@ set -u
 # -P: the PHYSICAL path, which is what the server's command line holds (through a symlinked folder, or
 # macOS's /tmp -> /private/tmp, stop_stale_server never recognised our own wedged server).
 APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# A launch attempt, for the update rollback's watcher (scripts/update-guard.mjs): FIRST, so even a launcher that
+# breaks on a later line still counts as "tried, and no server came up".
+[ -d "$APP/.update-guard" ] && date > "$APP/.update-guard/attempt" 2>/dev/null
+# The port: 3000, or EBIKI_PORT for a spare copy and the rollback's checks (never the owner's 3000).
+PORT="${EBIKI_PORT:-3000}"
 
 # Messages come from the app's locale files through scripts/launcher-i18n.cjs (the app language, else the system
 # language, else English). Needs node; without it the key itself would show, so the only message that can appear
@@ -90,10 +95,10 @@ open_app() {
     nohup "$electron_bin" "$APP/electron/main.cjs" --class=Ebiki --from-launcher >/dev/null 2>&1 200>&- &
     disown
   elif command -v xdg-open >/dev/null 2>&1; then
-    xdg-open 'http://localhost:3000' >/dev/null 2>&1 &
+    xdg-open "http://localhost:$PORT" >/dev/null 2>&1 &
     disown
   elif [ "$(uname)" = Darwin ] && command -v open >/dev/null 2>&1; then
-    open 'http://localhost:3000' >/dev/null 2>&1   # macOS has no xdg-open (on Linux `open` is openvt)
+    open "http://localhost:$PORT" >/dev/null 2>&1   # macOS has no xdg-open (on Linux `open` is openvt)
   fi
 }
 
@@ -119,6 +124,32 @@ log_update() {
   mkdir -p "$APP/logs" 2>/dev/null
   printf '%s  launcher: %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$1" >> "$APP/logs/update.log" 2>/dev/null || true
 }
+
+# ── The update rollback (scripts/update-guard.mjs, plan docs/plans/2026-12-16-update-rollback.md) ──
+# After an update the guard runs from its known-good copy in .update-guard/ (the new scripts/ may be the broken
+# part); with no copy, from this version's scripts/. Never blocks a launch: any failure is "no answer".
+guard() {
+  local g="$APP/.update-guard/update-guard.mjs"
+  [ -f "$g" ] || g="$APP/scripts/update-guard.mjs"
+  [ -f "$g" ] || return 0
+  # Most calls take a second. --at-start can run a whole rollback: stop the server, a reset (git's own 10-min cap),
+  # then a dependency install (15-min cap), so its limit is longer than those together, never the npm cap alone.
+  local cap=120
+  case " $* " in *" --at-start "*) cap=2400 ;; esac
+  EBIKI_GUARD_APP="$APP" run_with_timeout "$cap" node "$g" "$@" 2>/dev/null
+}
+# A one-time line from the guard (a message key), shown without holding up the launch.
+guard_say() {
+  local msg title ok
+  msg="$(t "$1")"; title="$(t ln_updateDialogTitle)"; ok="$(t ln_ok)"
+  log_update "told the user: $1"
+  if command -v zenity >/dev/null 2>&1; then (zenity --info --title="$title" --text="$msg" --timeout=60 >/dev/null 2>&1 &)
+  elif command -v kdialog >/dev/null 2>&1; then (kdialog --title "$title" --msgbox "$msg" >/dev/null 2>&1 &)
+  elif command -v osascript >/dev/null 2>&1; then (osascript -e "display dialog \"$(as_str "$msg")\" buttons {\"$(as_str "$ok")\"} default button \"$(as_str "$ok")\" with title \"$(as_str "$title")\" giving up after 60" >/dev/null 2>&1 &)
+  fi
+}
+# The release this computer rolled back (.update-skip): not offered again until a newer one ships.
+skipped_sha() { grep -o '"sha": *"[0-9a-f]*"' "$APP/.update-skip" 2>/dev/null | grep -o '[0-9a-f]\{7,\}' | head -n1; }
 
 # One dev server, ever, from the shortcut/desktop entry. flock (not a fixed
 # sleep) so a launch that's mid-boot doesn't race a second one into starting
@@ -166,7 +197,7 @@ release_lock() {
 # localhost, not 127.0.0.1: Vite binds to what localhost resolves to first, which can be IPv6 ::1
 # only (macOS, current Node on Windows). bash tries every address localhost resolves to.
 port_listening() {
-  (exec 3<>/dev/tcp/localhost/3000) 2>/dev/null && { exec 3>&-; return 0; }
+  (exec 3<>"/dev/tcp/localhost/$PORT") 2>/dev/null && { exec 3>&-; return 0; }
   return 1
 }
 
@@ -190,7 +221,7 @@ server_healthy() {
 # skipped: a Yes ran a second npm install in the same node_modules.
 server_updating() {
   (
-    exec 3<>/dev/tcp/localhost/3000 2>/dev/null || exit 1
+    exec 3<>"/dev/tcp/localhost/$PORT" 2>/dev/null || exit 1
     printf 'GET /api/alive HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
     body=''
     IFS= read -r -t 4 -d '' body <&3
@@ -199,7 +230,7 @@ server_updating() {
 }
 server_healthy_once() {
   (
-    exec 3<>/dev/tcp/localhost/3000 2>/dev/null || exit 1
+    exec 3<>"/dev/tcp/localhost/$PORT" 2>/dev/null || exit 1
     printf 'GET /api/alive HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
     IFS= read -r -t 4 status <&3 || exit 1
     # ANY HTTP reply means the process is alive (only no reply is a wedge): a 404 from another app
@@ -215,13 +246,13 @@ server_healthy_once() {
 # the machine.
 stop_stale_server() {
   local pids=""
-  # lsof first: macOS ships a fuser that only takes file paths, so "fuser 3000/tcp" printed nothing
+  # lsof first: macOS ships a fuser that only takes file paths, so "fuser <port>/tcp" printed nothing
   # there and the wedged server was never stopped.
   if command -v lsof >/dev/null 2>&1; then
-    pids="$(lsof -ti tcp:3000 -sTCP:LISTEN 2>/dev/null)"
+    pids="$(lsof -ti "tcp:$PORT" -sTCP:LISTEN 2>/dev/null)"
   fi
   if [ -z "$pids" ] && command -v fuser >/dev/null 2>&1; then
-    pids="$(fuser 3000/tcp 2>/dev/null)"
+    pids="$(fuser "$PORT/tcp" 2>/dev/null)"
   fi
   for pid in $pids; do
     # Only OUR server (its command line names this app folder); another program on 3000 is left alone.
@@ -288,6 +319,11 @@ check_update() {
   remote="$(echo "$line" | awk '{print $1}')"
   [ -z "$remote" ] && return
   [ "$remote" = "$local_head" ] && { log_update "already latest ($local_head)"; return; }   # open normally
+  local skip
+  skip="$(skipped_sha)"
+  if [ -n "$skip" ] && [ "${remote#"$skip"}" != "$remote" ]; then
+    log_update "not offered: release ${remote:0:7} did not start on this computer and was rolled back (Settings > Data & updates can try it again)"; return
+  fi
   # This copy has its own (never published) commits on master: the update is always refused (to keep them), yet
   # every launch asked. Not only when AHEAD: once master moves on the copy has DIVERGED (asked forever). The
   # current origin/master counts as published. A retracted release (HEAD published) still asks.
@@ -327,6 +363,8 @@ check_update() {
     # Where master WAS: a reset only for a checkout on published history (never-published commits are kept).
     local old_origin
     old_origin="$(git -C "$APP" rev-parse -q --verify refs/remotes/origin/master 2>/dev/null)"
+    # The rollback is armed BEFORE HEAD moves, from THIS (working) version, which it copies into .update-guard/.
+    EBIKI_GUARD_APP="$APP" node "$APP/scripts/update-guard.mjs" --arm --old "$local_head" --via launcher >/dev/null 2>&1
     if git -C "$APP" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 fetch origin master >/dev/null 2>&1; then
       if git -C "$APP" merge-base --is-ancestor HEAD FETCH_HEAD >/dev/null 2>&1; then
         git -C "$APP" merge --ff-only FETCH_HEAD >/dev/null 2>&1
@@ -348,6 +386,8 @@ check_update() {
     # hand-edited tracked file, a refused merge) used to run npm install and say nothing.
     local new_head
     new_head="$(git -C "$APP" rev-parse HEAD 2>/dev/null)"
+    # The record gets the new sha (the same sha = nothing moved: the record is dropped).
+    guard --armed-new "${new_head:-$local_head}" >/dev/null
     if [ -n "$new_head" ] && [ "$new_head" != "$local_head" ]; then
       log_update "update applied ($local_head -> $new_head)"
       UPDATED=1
@@ -374,6 +414,20 @@ check_update() {
   # no / timeout -> just open; nothing is recorded, so the next launch asks again,
   # and Settings > Data & updates carries the offer in the meantime
 }
+# The update rollback, at every launch: a new version on probation that failed to start is rolled back here
+# (then the restored launcher runs instead of this one), and a rollback is told once. A follower (WAITED) skips
+# it: the launch it waited for just asked.
+if [ "$WAITED" != 1 ]; then
+  g_out="$(guard --at-start --splash --port "$PORT")"
+  case "$g_out" in
+    relaunch)
+      log_update "rolled back a release that did not start; starting the earlier version"
+      release_lock
+      exec bash "$APP/scripts/launch.sh" ;;
+    show:*) guard_say "${g_out#show:}" ;;
+  esac
+fi
+
 # Already running -> show it. If it's already open as an Electron app window, requestSingleInstanceLock in
 # electron/main.cjs means this just focuses that window instead of opening a second one. The update check
 # runs here too, like launch.ps1 (Check-Update -AlreadyRunning): a server kept alive by the auto-exit grace
@@ -396,7 +450,7 @@ if port_listening; then
   # Listening but not answering: a wedged server from an earlier session, not
   # a working one. Stop it and fall through to the normal fresh-start path
   # below instead of exiting.
-  log_update "port 3000 was listening but not answering - stopped the stale server and starting fresh"
+  log_update "port $PORT was listening but not answering - stopped the stale server and starting fresh"
   stop_stale_server
 fi
 
@@ -411,6 +465,7 @@ fi
 # itself - leaving open:true on would additionally pop a plain browser tab
 # next to it.
 export EBIKI_AUTO_EXIT=1
+export EBIKI_PORT="$PORT"
 # Code that changed WITHOUT an update (a manual git pull, a branch switch, a copy from another computer) runs on
 # the old node_modules: when the dependency lists differ from the last install, install first (through the pending
 # marker below). It compares the code as it is now, so being several updates behind is covered too.
@@ -449,8 +504,21 @@ fi
 # In the app folder, not a shared /tmp path: a second user account on the machine could not write the first
 # one's /tmp/ebiki-dev.log, and bash then never started the server.
 mkdir -p "$APP/logs"
-nohup npm run dev >"$APP/logs/dev.log" 2>&1 200>&- &
+# Wrapped in a start line and an exit line: the update rollback reads which version started and how it ended
+# (a crash = a fatal marker AND a non-zero exit; a kill or a stray logged error alone never counts).
+# APPENDED, never truncated: a start the update guard made just before (its start and exit lines) stays readable. Only
+# the last start line counts, so a separator line is enough; past 5 MB the old log is kept once as dev.log.old.
+if [ -f "$APP/logs/dev.log" ] && [ "$(wc -c <"$APP/logs/dev.log" 2>/dev/null || echo 0)" -gt 5000000 ]; then
+  mv -f "$APP/logs/dev.log" "$APP/logs/dev.log.old" 2>/dev/null
+fi
+printf -- '---------- launcher start ----------\n[ebiki-start] %s %s\n' "$(git -C "$APP" rev-parse HEAD 2>/dev/null)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$APP/logs/dev.log"
+nohup sh -c 'npm run dev; echo "[ebiki-exit] $?"' >>"$APP/logs/dev.log" 2>&1 200>&- &
 disown
+# A version on probation is watched through this start (from the known-good copy), detached from the launcher.
+if [ -f "$APP/.update-previous" ] && [ -f "$APP/.update-guard/update-guard.mjs" ]; then
+  EBIKI_GUARD_APP="$APP" nohup node "$APP/.update-guard/update-guard.mjs" --watch --port "$PORT" >/dev/null 2>&1 200>&- &
+  disown
+fi
 
 deadline=$(( $(date +%s) + 60 ))
 while ! port_listening; do

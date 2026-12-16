@@ -37,6 +37,16 @@ export function verifyOutcome(beforeSha, d) {
   return d.current !== beforeSha ? 'done' : 'available'
 }
 
+// The update rollback (scripts/update-guard.mjs): a release that did not start on this computer was rolled back and
+// is not offered again until a newer one ships. The card says so, naming it, with "Try it again" (which removes the
+// pin). From GET /api/update's `skipped` (the pin) or `rolledBack` (while the notice is due).
+export function rolledBackLine(d) {
+  if (!d || typeof d !== 'object') return null
+  const sha = /^[0-9a-f]{7,}$/.test(d.skipped || '') ? d.skipped.slice(0, 7)
+    : /^[0-9a-f]{7,}$/.test(d.rolledBack?.new || '') ? d.rolledBack.new.slice(0, 7) : ''
+  return sha ? { key: 'updatesRolledBack', vars: { sha }, tryAgain: true } : null
+}
+
 // The restart button: only in the app window, and never when the server said it cannot restart itself
 // (macOS/Linux, a manual npm run dev): the window's own relaunch then reopens the OLD server. Unknown
 // (an older server, a local-only answer) keeps the button; a click still falls back to the right wording.

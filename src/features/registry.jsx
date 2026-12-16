@@ -36,10 +36,16 @@ import { createContext, useContext, Fragment, useEffect, useSyncExternalStore, u
 // of time `prefetchMs` after startup (0 = only when shown) so opening it later is instant. Once loaded it renders
 // synchronously, with no Suspense pass. Its own Suspense boundary (fallback: nothing) means callers that render
 // `<Screen />` need none. Still a plain function, as the slot contract (features.test.js) wants.
-export function lazyComponent(loader, { prefetchMs = 0 } = {}) {
+// Every on-demand chunk, so the update rollback can load each once while a new version is on probation (a broken
+// lazy screen would otherwise fail only when someone opened it; src/components/updateProbation.js).
+const CHUNK_LOADERS = []
+export const allChunkLoaders = () => CHUNK_LOADERS.slice()
+
+export function lazyComponent(loader, { prefetchMs = 0, name = '' } = {}) {
   let Comp = null
   let pending = null
   const load = () => (pending ||= Promise.resolve().then(loader).then((m) => { Comp = m.default; return m }).catch((e) => { pending = null; throw e }))
+  CHUNK_LOADERS.push([name || `chunk-${CHUNK_LOADERS.length + 1}`, load])
   const Lazy = lazy(load)
   function LazyComponent(props) {
     // Fixed per instance: switching between the two trees after the load would remount the screen (lost state).

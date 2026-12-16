@@ -21,6 +21,11 @@ datadir.json
 .local-offline/
 local-data-backup-*/
 .update-snooze
+# The update rollback (scripts/update-guard.mjs): machine-local, never committed
+.update-previous
+.update-skip
+.update-health.json
+.update-guard/
 electron/last-capture.png
 .claude/settings.local.json
 planned-features.md

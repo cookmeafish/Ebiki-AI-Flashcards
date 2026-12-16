@@ -600,6 +600,36 @@ A bug fix (a popup hid UNDER the splash, froze launch, then snoozed a week). Don
   waits up to 20 min, then starts nothing. The app window's revive skips while `.app-status`/`.app-splash` were touched
   in the last 3 min.
 
+**Rollback (a release that does not start is undone by itself; plan `docs/plans/2026-12-16-update-rollback.md`)**
+- **One guard, `scripts/update-guard.mjs`** (pure decisions `scripts/updateRollback.mjs`, both tested). Every update path
+  (`Check-Update`, `check_update`, `/api/update`) ARMS it before HEAD moves (`--arm --old`: record `.update-previous`,
+  marker snapshot, a copy of the guard in `.update-guard/` FROM THE WORKING VERSION) and reports `--armed-new <sha>`
+  after. The new version is on PROBATION until 3 clean starts or a page `ok`; the watcher (`--watch`, started by the
+  launcher with the server, by `/api/update` with `--wait-restart`) and every launch (`--at-start`) run the COPY.
+- **A failure is evidence, never a guess**: an exit with a FATAL marker (`[ebiki-fatal]` from vite.config.js's
+  `uncaughtException`, Vite's startup errors) AND a non-zero `[ebiki-exit]` in `logs/dev.log`; two early page crashes
+  (`/api/update-health`, ErrorBoundary, `index.html`'s boot watchdog: SCRIPT/module failures only, never a font or
+  image); a lazy chunk (sweep, a lazy screen in ErrorBoundary, the boot) failing AFTER `CHUNK_RELOADS` (3) reloads (an
+  optimizer 504 is absorbed; no storage at all = posted `once`, weight 1; the count falls back to `window.name`); a
+  launch with no server at the new sha (`launcherFailed`, counted ONCE and retried by relaunching the launcher) only when
+  the launcher is GONE (2 min) or SILENT past 20 min (status/splash touches, a splash question, its npm install or lock
+  are busy signs) or past an hour. A kill, an intentional exit, a port in use (transparent: never breaks a run), a
+  logged stack that kept running, ENOSPC/EMFILE/EACCES/EPERM or a dead data share are inconclusive. Only evidence from
+  a server STARTED at the new sha counts. Two in a row = roll back: never under the launcher's npm install
+  (postponed); kill only our processes (Windows: the path goes to PowerShell through the ENVIRONMENT, matched with a
+  trailing separator), restore a lone lockfile, keep displaced files in `.update-guard/displaced/`, `reset --hard` old
+  (10-min cap; `.git/index.lock` removed only past 60 s with no git alive in the folder, by command line or working folder; retried; "rollback incomplete"
+  logged), pin `.update-skip`, install. A rollback keeps a study session with answers Anki has not received.
+- **Refused** (state `manual`, a one-time line) when a tracked file is edited, or a data conversion marked
+  `olderBuild: 'refuses'` (`src/server/dataConversions.js`) wrote its marker during probation, or FAILS CLOSED: a
+  marker or the conversion list unreadable (a share down: anything but ENOENT), a shared data folder whose folder and `modes/` are both missing,
+  under 500 MB free, or the deleted files
+  could not be listed. Every conversion
+  declares `olderBuild`. A pinned release is never offered again until a newer one; Settings > Data & updates names it
+  with "Try it again". Gitignored + watch-ignored: `.update-previous`, `.update-skip`, `.update-health.json`,
+  `.update-guard/`. `EBIKI_PORT` moves the port (rollback checks run on 3101+). **The release that SHIPS this is not
+  protected** (the guard arrives with it). Proof: `dev/update-rollback/check.mjs` (scenarios in its README).
+
 **Dependencies**
 - **Checked at every start** (`scripts/deps-fingerprint.mjs` + test): code changes without updates too (manual pull,
   branch switch). Each successful install stamps `.deps-installed` (gitignored) = hash of package.json dependency
@@ -2109,7 +2139,7 @@ Capacitor (web UI in a WebView) or React Native (UI rebuilt, logic reused). Both
   `ankiformat`, `deck-progress`, `discover-store`, `question-bank`, `chats`, `chat-load`, `keys`, `players`,
   `player-local`, `feature-data`, `devices`, `usage`, `log`, `web-search` (CORS-free), `tts`, `anki` (AnkiConnect-like backend
   only). **Desktop-only** ("not available"): `alive`, `alive-ws` (WebSocket), `bye`, `datadir`, `offline`,
-  `sync-backup`, `update`, `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
+  `sync-backup`, `update`, `update-health` (the update rollback), `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
   overlay's XP relay), `ankiconnect`, `anki-focus`, `anki-start`, `chatgpt` (the ChatGPT plan sign-in; a phone
   build needs its own OAuth redirect), `deck-migration` (one-time move to one record per deck; a phone build has no
   older data). Keep this list current when adding a route.

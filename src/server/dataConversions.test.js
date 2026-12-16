@@ -19,6 +19,13 @@ const SOURCES = [...walk('src'), ...walk('scripts'), 'vite.config.js']
 const listed = new Set(DATA_CONVERSIONS.flatMap((c) => [...c.files, c.undo.command]))
 
 describe('every one-time data conversion is listed and ships what the rule asks', () => {
+  it('each conversion says what an older build does with its data (the update rollback reads it)', async () => {
+    for (const c of DATA_CONVERSIONS) expect(['reads', 'refuses'], `${c.id}.olderBuild`).toContain(c.olderBuild)
+    // The guard reads the file as TEXT (it runs from a copy, without importing app code): it must see the same.
+    const { parseConversions } = await import('../../scripts/updateRollback.mjs')
+    const parsed = parseConversions(fs.readFileSync(path.join(ROOT, 'src/server/dataConversions.js'), 'utf8'))
+    expect(parsed.map((c) => [c.id, c.olderBuild, c.marker])).toEqual(DATA_CONVERSIONS.map((c) => [c.id, c.olderBuild, c.marker]))
+  })
   it('each listed conversion names every part, and every part exists', () => {
     for (const c of DATA_CONVERSIONS) {
       for (const k of ['id', 'since', 'what', 'marker', 'fixtureCheck', 'plan']) expect(c[k], `${c.id}.${k}`).toBeTruthy()

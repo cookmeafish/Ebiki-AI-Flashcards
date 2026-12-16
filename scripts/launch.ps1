@@ -9,6 +9,11 @@
 # Path-relative so it works wherever the app is installed; this script lives in
 # scripts/, so the app folder is one level up.
 $app = Split-Path $PSScriptRoot -Parent
+# A launch attempt, for the update rollback's watcher (scripts/update-guard.mjs): FIRST, so even a launcher that
+# breaks on a later line still counts as "tried, and no server came up".
+try { if (Test-Path (Join-Path $app '.update-guard')) { Set-Content -LiteralPath (Join-Path $app '.update-guard\attempt') -Value (Get-Date -Format o) -ErrorAction SilentlyContinue } } catch {}
+# The port: 3000, or EBIKI_PORT for a spare copy and the rollback's checks (never the owner's 3000).
+$port = if ($env:EBIKI_PORT) { [int]$env:EBIKI_PORT } else { 3000 }
 # Every message below comes from the app's locale files (Tr, scripts/launcher-i18n.ps1).
 . (Join-Path $PSScriptRoot 'launcher-i18n.ps1')
 
@@ -200,7 +205,7 @@ function Open-App {
   if ((Get-LaunchMode) -eq 'browser') {
     # -WindowStyle Normal for the same reason as everywhere else in this script:
     # we run hidden, and a child with no style of its own inherits that.
-    Start-Process 'http://localhost:3000' -WindowStyle Normal
+    Start-Process "http://localhost:$port" -WindowStyle Normal
     # No Electron window will report itself on this path, and a browser tab is
     # its own visible feedback, so the splash is retired right here.
     Signal-AppReady
@@ -232,7 +237,7 @@ function Open-App {
     # Nothing writes the ready marker on this path (there is no Electron
     # window to report itself) and a browser tab is its own visible feedback,
     # so the splash is retired right here.
-    Start-Process 'http://localhost:3000' -WindowStyle Normal
+    Start-Process "http://localhost:$port" -WindowStyle Normal
     Signal-AppReady
   }
 }
@@ -251,7 +256,7 @@ $held = $false
 try { $held = $mutex.WaitOne(1200000) } catch [System.Threading.AbandonedMutexException] { $held = $true }
 if (-not $held) {
   # Still busy after 20 minutes: do not update or start anything. Open whatever is serving, if anything.
-  try { if (Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue) { Open-App } } catch {}
+  try { if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { Open-App } } catch {}
   Signal-AppReady
   return
 }
@@ -309,7 +314,7 @@ $hasNode = Ensure-OnPath 'npm' @("$pf\nodejs", "$pfx\nodejs", "$lad\Programs\nod
 function Test-ServerHealthy {
   for ($i = 0; $i -lt 3; $i++) {
     try {
-      $r = Invoke-WebRequest -Uri 'http://localhost:3000/api/alive' -Method Get -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
+      $r = Invoke-WebRequest -Uri "http://localhost:$port/api/alive" -Method Get -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
       if ($r.StatusCode -ge 200 -and $r.StatusCode -lt 500) { return $true }
     } catch {
       # Windows PowerShell THROWS on any 4xx, so the check above never saw one: a server that
@@ -325,7 +330,7 @@ function Test-ServerHealthy {
 # machine. -T sweeps its child tree too (the vite/node process runs under the
 # hidden cmd.exe wrapper this same script started it with).
 function Stop-StaleServer {
-  $owners = Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue |
+  $owners = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue |
     Select-Object -ExpandProperty OwningProcess -Unique
   foreach ($ownerPid in $owners) {
     # Only OUR server: a process whose command line names this app folder. Another program that
@@ -338,7 +343,7 @@ function Stop-StaleServer {
   # Give Windows a moment to actually release the socket before the normal
   # fresh-start path below immediately re-checks this same port.
   $deadline = (Get-Date).AddSeconds(5)
-  while ((Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) {
+  while ((Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) {
     Start-Sleep -Milliseconds 200
   }
 }
@@ -355,6 +360,30 @@ function Write-UpdateLog($text) {
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
     Add-Content -Path (Join-Path $dir 'update.log') -Value ("{0}  {1}" -f (Get-Date).ToString('s'), $text) -Encoding UTF8
   } catch {}
+}
+
+# ── The update rollback (scripts/update-guard.mjs, plan docs/plans/2026-12-16-update-rollback.md) ──
+# After an update the guard runs from its known-good copy in .update-guard\ (the new scripts\ may be the broken
+# part); with no copy, from this version's scripts\. Never blocks a launch: any failure is "no answer".
+function Invoke-Guard {
+  param([string[]]$GuardArgs, [switch]$FromScripts)
+  $g = Join-Path $app '.update-guard\update-guard.mjs'
+  if ($FromScripts -or -not (Test-Path $g)) { $g = Join-Path $app 'scripts\update-guard.mjs' }
+  if (-not (Test-Path $g) -or -not (Get-Command node -ErrorAction SilentlyContinue)) { return '' }
+  $old = $env:EBIKI_GUARD_APP
+  try {
+    $env:EBIKI_GUARD_APP = $app
+    $out = (& node $g @GuardArgs 2>$null | Select-Object -Last 1)
+    return [string]$out
+  } catch { return '' } finally { $env:EBIKI_GUARD_APP = $old }
+}
+# The release this computer rolled back (.update-skip): not offered again until a newer one ships.
+function Get-SkippedSha {
+  try {
+    $s = Get-Content -Raw -LiteralPath (Join-Path $app '.update-skip') -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    if ($s.sha -match '^[0-9a-f]{7,}$') { return [string]$s.sha }
+  } catch {}
+  return ''
 }
 
 # Is HEAD on PUBLISHED history? Published = on ANY value origin/master has had (its reflog): an earlier fetch
@@ -429,6 +458,10 @@ function Check-Update {
   }
   $remote = (($line | Select-Object -First 1) -split '\s+')[0]
   if (-not $remote -or $remote -eq $local) { Write-UpdateLog 'no update: already on the latest release'; return }
+  $skip = Get-SkippedSha
+  if ($skip -and $remote.StartsWith($skip)) {
+    Write-UpdateLog ("launcher: not offered: release {0} did not start on this computer and was rolled back (Settings > Data & updates can try it again)" -f $remote.Substring(0,7)); return
+  }
   # This copy has its own (never published) commits on master: an update can never apply (it is refused to keep
   # them), and every launch asked anyway. Not only when AHEAD: once master moves on, the copy has DIVERGED and was
   # asked on every launch forever. The current origin/master counts as published (an expired reflog). A retracted
@@ -461,6 +494,8 @@ function Check-Update {
     # Where master WAS before this fetch: a reset is only for a checkout that sits on published history
     # (a retracted release). Local commits on master were never published, and a reset threw them away.
     $oldOrigin = (& git -C $app rev-parse -q --verify refs/remotes/origin/master 2>$null)
+    # The rollback is armed BEFORE HEAD moves, from THIS (working) version, which it copies into .update-guard\.
+    [void](Invoke-Guard -FromScripts -GuardArgs @('--arm', '--old', $local, '--via', 'launcher'))
     & git -C $app -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 fetch origin master 2>&1 | Out-Null
     if ($LASTEXITCODE -eq 0) {
       # Ancestor = master moved forward, so fast-forward. Otherwise it was rewound
@@ -480,6 +515,8 @@ function Check-Update {
       Write-UpdateLog 'fetch of origin master failed'
     }
     $now = (& git -C $app rev-parse HEAD 2>$null)
+    # The record gets the new sha (the same sha = nothing moved: the record is dropped).
+    [void](Invoke-Guard -GuardArgs @('--armed-new', $(if ($now) { $now } else { $local })))
     if ($now -eq $local) {
       # Nothing moved: the fetch failed, a hand-edited tracked file blocked matching master, or
       # git refused the merge. Carrying on as if it worked told the user "Update installed" and
@@ -520,14 +557,30 @@ function Check-Update {
 # sat further down, `Check-Update -AlreadyRunning` below threw "not recognized"
 # and the surrounding catch swallowed it: reopening Ebiki while its server was
 # still alive never offered the update and never logged why.
-if (Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue) {
+# The update rollback, at every launch: a new version on probation that failed to start is rolled back here (then
+# the restored launcher runs, from the finally block), and a rollback is told once, in the splash. A follower skips
+# it: the launch it waited for just asked.
+if (-not $follower -and $hasNode) {
+  Set-Status (Tr 'ln_checkingUpdateStart')
+  $guardSays = Invoke-Guard -GuardArgs @('--at-start', '--splash', '--port', "$port")
+  if ($guardSays -eq 'relaunch') {
+    Write-UpdateLog 'launcher: rolled back a release that did not start; starting the earlier version'
+    $script:relaunchAfterRollback = $true
+    return
+  } elseif ($guardSays -like 'show:*') {
+    Write-UpdateLog ("launcher: told the user: {0}" -f $guardSays.Substring(5))
+    Set-Status (Tr ($guardSays.Substring(5)))
+    Start-Sleep -Seconds 6
+  }
+}
+if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
   if (Test-ServerHealthy) {
     # Not in a FOLLOWER (a second click while the first launch was busy): the first launch just asked, and
     # re-asking popped a second "Update now?" right after the user answered "Not now" in the splash.
     # Nor while the running app is updating itself (Settings > Data & updates): a Yes here ran a second
     # npm install in the same node_modules.
     $appUpdating = $false
-    try { $appUpdating = [bool]((Invoke-RestMethod -Uri 'http://localhost:3000/api/alive' -TimeoutSec 4).updateRunning) } catch {}
+    try { $appUpdating = [bool]((Invoke-RestMethod -Uri "http://localhost:$port/api/alive" -TimeoutSec 4).updateRunning) } catch {}
     if ($appUpdating) { Write-UpdateLog 'skipped: the running app is installing an update' }
     elseif (-not $follower) { try { Check-Update -AlreadyRunning } catch {} }
     Wait-AppReady (Open-App)
@@ -539,7 +592,7 @@ if (Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyCont
   # it and fall through to the normal fresh-start path below instead of
   # returning. Logged so this decision is traceable exactly like every other one
   # on this path.
-  Write-UpdateLog 'launcher: port 3000 was listening but not answering - stopped the stale server and starting fresh'
+  Write-UpdateLog 'launcher: the app port was listening but not answering - stopped the stale server and starting fresh'
   Set-Status (Tr 'ln_serverRestart')
   Stop-StaleServer
 }
@@ -568,6 +621,7 @@ if (-not $follower) { try { Check-Update } catch {} } # see the already-running 
 # would additionally pop a plain browser tab next to it. All inherited by the
 # child process via the environment.
 $env:EBIKI_AUTO_EXIT = '1'
+$env:EBIKI_PORT = "$port"
 # An update whose npm install failed (here or from Settings) finishes now, before the server starts.
 $pendingInstall = Join-Path $app '.npm-install-pending'
 # Code that changed WITHOUT an update (a manual git pull, a branch switch, a copy from another computer) runs on
@@ -602,10 +656,31 @@ if ((Test-Path $pendingInstall) -and -not $script:npmTriedThisRun) {
   else { Write-UpdateLog ("launcher: pending npm install failed again (exit {0})" -f $npmExit) }
 }
 Set-Status (Tr 'ln_startingServer')
-Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', 'npm run dev' -WorkingDirectory $app -WindowStyle Hidden
+# Wrapped in a start line and an exit line in logs\dev.log: the update rollback reads which version started and how
+# it ended (a crash = a fatal marker AND a non-zero exit; a kill or a stray logged error alone never counts).
+$devLog = Join-Path $app 'logs\dev.log'
+try {
+  if (-not (Test-Path (Join-Path $app 'logs'))) { New-Item -ItemType Directory -Force -Path (Join-Path $app 'logs') | Out-Null }
+  # APPENDED, never truncated: a start the update guard made just before (its start and exit lines) stays readable.
+  # Only the last start line counts, so a separator line is enough; past 5 MB the old log is kept once as dev.log.old.
+  if ((Test-Path -LiteralPath $devLog) -and ((Get-Item -LiteralPath $devLog).Length -gt 5000000)) { Move-Item -LiteralPath $devLog -Destination ($devLog + '.old') -Force -ErrorAction SilentlyContinue }
+  Add-Content -LiteralPath $devLog -Value '---------- launcher start ----------' -Encoding ASCII
+  Add-Content -LiteralPath $devLog -Value ("[ebiki-start] {0} {1}" -f (& git -C $app rev-parse HEAD 2>$null), (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')) -Encoding ASCII
+} catch {}
+# The log path reaches cmd through the environment and is read with DELAYED expansion (!EBIKI_DEVLOG!): a value
+# expanded that way is never parsed again, so a "!" or "%" in the folder name stays as it is (written into the
+# command text, delayed expansion ate every "!" in it).
+$env:EBIKI_DEVLOG = $devLog
+Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', 'call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"' -WorkingDirectory $app -WindowStyle Hidden
+# A version on probation is watched through this start (from the known-good copy), detached from the launcher.
+$guardCopy = Join-Path $app '.update-guard\update-guard.mjs'
+if ((Test-Path (Join-Path $app '.update-previous')) -and (Test-Path $guardCopy)) {
+  $env:EBIKI_GUARD_APP = $app
+  try { Start-Process -FilePath 'node' -ArgumentList ('"' + $guardCopy + '"'), '--watch', '--port', "$port" -WorkingDirectory $app -WindowStyle Hidden } catch {}
+}
 $deadline = (Get-Date).AddSeconds(60)
 do { Start-Sleep -Milliseconds 800 } until (
-  (Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue) -or ((Get-Date) -gt $deadline)
+  (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) -or ((Get-Date) -gt $deadline)
 )
 Set-Status (Tr 'ln_opening')
 Wait-AppReady (Open-App)
@@ -625,4 +700,8 @@ finally {
   # was waiting sees a listening port rather than deciding to start its own.
   if ($held) { try { $mutex.ReleaseMutex() } catch {} }
   $mutex.Dispose()
+  # The update rollback put the earlier version back: ITS launcher starts the app (this script is the new one).
+  if ($script:relaunchAfterRollback) {
+    try { Start-Process -FilePath 'wscript.exe' -ArgumentList ('"' + (Join-Path $app 'launch-ebiki.vbs') + '"') -WorkingDirectory $app -WindowStyle Normal } catch {}
+  }
 }

@@ -10,7 +10,7 @@ import { LaunchModeCard } from './LaunchModeChoice'
 import { ZOOM, stepZoom, canZoomIn, canZoomOut, isDefaultZoom, formatZoom } from '../config/zoom'
 import { apiFetch } from '../platform'
 import { fileSizeLabel } from '../utils/fileSize'
-import { checkStateFor, updateResultState, verifyOutcome, restartOffered, pollUntilAnswered } from './updatesState'
+import { checkStateFor, updateResultState, verifyOutcome, restartOffered, pollUntilAnswered, rolledBackLine } from './updatesState'
 import { imeActive } from '../utils/keys'
 import { recordForDeck } from '../utils/deckRecords'
 import JobModelSettings from './JobModelSettings'
@@ -286,6 +286,12 @@ function UpdatesCard({ t, card, fieldLabel, hint, serverDown }) {
   // still coming up). That deserves a retry rather than a dead end, and it deserves
   // wording a person can act on: the browser's own "Failed to fetch" was reaching the
   // screen, which names neither what failed nor what to do about it.
+  const rolledBack = rolledBackLine(info)
+  // "Try it again": the pin goes, and the next check offers that release once more.
+  const tryRolledBackAgain = async () => {
+    try { await apiFetch('/api/update-health', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'tryAgain' }) }) } catch { /* the check below says what is true */ }
+    check()
+  }
   const check = async (attempt = 0) => {
     if (attempt === 0) {
       if (checking.current) return
@@ -450,6 +456,13 @@ function UpdatesCard({ t, card, fieldLabel, hint, serverDown }) {
       {state === 'remoteMissing' && <div style={{ fontSize: 11, color: C.warning, marginTop: 8, lineHeight: 1.5 }}>⚠ {t('updatesRemoteMissing')}</div>}
       {state === 'dirty' && <div style={{ fontSize: 11, color: C.warning, marginTop: 8, lineHeight: 1.5 }}>⚠ {t('updatesDirty')}</div>}
       {state === 'localCommits' && <div style={{ fontSize: 11, color: C.warning, marginTop: 8, lineHeight: 1.5 }}>⚠ {t('updatesLocalCommits')}</div>}
+      {/* The update rollback (rolledBackLine, updatesState.js): a release that did not start here was put back. */}
+      {rolledBack && (
+        <div style={{ marginTop: 8 }}>
+          <div style={{ fontSize: 11, color: C.warning, lineHeight: 1.5 }}>⚠ {t(rolledBack.key, rolledBack.vars)}</div>
+          <button onClick={tryRolledBackAgain} style={{ ...S.getKeyLink, fontSize: 11, marginTop: 4 }}>{t('updatesTryAgain')}</button>
+        </div>
+      )}
       {state === 'down' && (
         <div style={{ marginTop: 8 }}>
           <div style={{ fontSize: 11, color: C.warning, lineHeight: 1.5 }}>⚠ {t('updatesServerDown')}</div>

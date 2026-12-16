@@ -28,6 +28,50 @@
       // The page language (fonts pick CJK glyph forms by lang; screen readers pick a voice).
       try { var l = localStorage.getItem('ebiki-app-language'); if (l) document.documentElement.lang = l; } catch (e) {}
     </script>
+    <script>
+      // Boot watchdog for the update rollback (src/components/updateProbation.js; tested by running this very script,
+      // src/components/bootWatchdog.test.js): when the app's own code cannot even load, nothing else can report it.
+      // Only a SCRIPT or module failure, or an uncaught error from the code, before anything rendered counts (a font,
+      // image or stylesheet failing offline never does). 15 s later, on probation only, the page first reloads, up to
+      // CHUNK_RELOADS (3) times (a cold start's optimizer 504 loads on a reload); only then is one crash posted. With
+      // no storage to count reloads in, it posts at once, marked `once` (one event never counts as two).
+      (function () {
+        var failed = false, MAX = 3, TAG = 'ebiki-store:';
+        window.addEventListener('error', function (e) {
+          var t = e && e.target;
+          if (t && t.tagName) { if (t.tagName === 'SCRIPT') failed = true; return; }
+          if (!document.getElementById('root').childElementCount) failed = true;
+        }, true);
+        function readName() { var v = String(window.name || ''); return v.indexOf(TAG) === 0 ? JSON.parse(v.slice(TAG.length)) : {}; }
+        function get(k) {
+          try { return window.sessionStorage.getItem(k); } catch (e) {}
+          var o = readName(); return Object.prototype.hasOwnProperty.call(o, k) ? String(o[k]) : null;
+        }
+        function set(k, v) {
+          try { window.sessionStorage.setItem(k, String(v)); return; } catch (e) {}
+          var o = readName(); o[k] = String(v); window.name = TAG + JSON.stringify(o);
+        }
+        function post(body) {
+          return fetch('/api/update-health', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {});
+        }
+        setTimeout(function () {
+          try {
+            if (!failed || document.getElementById('root').childElementCount) return;
+            if (new URLSearchParams(location.search).has('overlay')) return;
+            fetch('/api/update-health').then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+              if (!h || !h.probation || document.getElementById('root').childElementCount) return;
+              var key = 'ebiki-boot-reload-' + String(h.startSha || '').slice(0, 12), n = null, body = { kind: 'crash', chunk: 'boot', loadedAgoMs: Math.round(performance.now()) };
+              try { n = Number(get(key)) || 0; } catch (e) { n = null; }
+              if (n !== null && n < MAX) {
+                try { set(key, n + 1); location.reload(); return; } catch (e) { n = null; }
+              }
+              if (n === null) body.once = true;
+              post(body);
+            }).catch(function () {});
+          } catch (e) {}
+        }, 15000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

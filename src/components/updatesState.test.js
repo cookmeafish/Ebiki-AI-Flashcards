@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { checkStateFor, updateResultState, verifyOutcome, restartOffered, pollUntilAnswered } from './updatesState'
+import { checkStateFor, updateResultState, verifyOutcome, restartOffered, pollUntilAnswered, rolledBackLine } from './updatesState'
 
 const base = { gitAvailable: true, reachable: true, branch: 'master', onMaster: true, current: 'abc1234' }
 
@@ -84,5 +84,19 @@ describe('pollUntilAnswered', () => {
     let n = 0
     const r = await pollUntilAnswered({ fetchLocal: async () => (++n < 2 ? { ok: true } : { current: 'x' }), ...c })
     expect(r).toEqual({ current: 'x' })
+  })
+})
+
+describe('rolledBackLine', () => {
+  it('a release that was rolled back here: the line names it and offers to try again', () => {
+    expect(rolledBackLine({ ...base, skipped: 'def5678', pinned: true })).toEqual({ key: 'updatesRolledBack', vars: { sha: 'def5678' }, tryAgain: true })
+  })
+  it('the line also shows while the rollback notice is due', () => {
+    expect(rolledBackLine({ ...base, rolledBack: { old: 'abc1234', new: 'def5678' } })).toEqual({ key: 'updatesRolledBack', vars: { sha: 'def5678' }, tryAgain: true })
+  })
+  it('nothing rolled back, or junk: no line', () => {
+    expect(rolledBackLine(base)).toBe(null)
+    expect(rolledBackLine(null)).toBe(null)
+    expect(rolledBackLine({ skipped: 'not a sha!' })).toBe(null)
   })
 })

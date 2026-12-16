@@ -19,6 +19,7 @@ import { identityPath, machineFingerprint, loadIdentity } from './src/server/dev
 import { acquireWriterLock, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
 import { writeHeartbeat, listDevices, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
+import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
 import { mergeUsage } from './src/server/usageMerge.js'
@@ -1826,6 +1827,13 @@ function apiPlugin() {
       if (!globalThis.__ebikiRejectionGuard) {
         globalThis.__ebikiRejectionGuard = true
         process.on('unhandledRejection', (err) => console.error('[Server] unhandled rejection (kept running):', err?.stack || err))
+        // An uncaught exception still ends the server (Node's own behavior), but says so with a FATAL marker first:
+        // the update rollback (scripts/update-guard.mjs) counts a crash only with this line AND a non-zero exit, never
+        // a stack the server logged while it kept running.
+        process.on('uncaughtException', (err) => {
+          try { console.error('[ebiki-fatal]', err?.stack || err) } catch { /* the exit below still happens */ }
+          process.exit(1)
+        })
       }
       // Decode every /api request body as UTF-8 BEFORE any handler reads it. The handlers below
       // build their body with `body += chunk`, which decodes each network chunk on its own, so a
@@ -2064,6 +2072,7 @@ function apiPlugin() {
           if (exiting) return
           exiting = true
           console.log(`[Ebiki] ${why}. Shutting the dev server down (started by the shortcut).`)
+          noteUpdateExit(APP_ROOT, bootSha, why) // an intentional exit is never counted as a failed update start
           // Kill the overlay TREE, never `taskkill /IM electron.exe` - that would
           // take down every other Electron app on the machine.
           try {
@@ -2194,6 +2203,21 @@ function apiPlugin() {
       // indistinguishable from the app being broken.
       const GIT_ENV = { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never', GIT_ASKPASS: 'echo', SSH_ASKPASS: 'echo' }
       const git = (args, cb, timeout = 15000) => execFile('git', args, { cwd: APP_ROOT, timeout, windowsHide: true, env: GIT_ENV }, cb)
+      // ── The update rollback (scripts/update-guard.mjs, plan docs/plans/2026-12-16-update-rollback.md) ──
+      // `skipped`: the release this computer rolled back (short sha); `rolledBack`: { old, new } while its line is due.
+      const rollbackFacts = () => {
+        const out = { skipped: null, rolledBack: null }
+        try { const s = JSON.parse(readUtf8(path.join(APP_ROOT, '.update-skip'))); if (/^[0-9a-f]{7,}$/.test(s?.sha || '')) out.skipped = s.sha.slice(0, 7) } catch { /* no pin */ }
+        try { const r = JSON.parse(readUtf8(path.join(APP_ROOT, '.update-previous'))); if (r?.state === 'rolledBack') out.rolledBack = { old: String(r.old || '').slice(0, 7), new: String(r.new || '').slice(0, 7) } } catch { /* no record */ }
+        return out
+      }
+      // The guard: the known-good copy in .update-guard/ once armed, else this version's scripts/ (which works: it is
+      // the one running). Its arm runs from scripts/ always: that copy is what gets saved.
+      const guardScript = (fromCopy) => {
+        const copy = path.join(APP_ROOT, '.update-guard', 'update-guard.mjs')
+        return fromCopy && fs.existsSync(copy) ? copy : path.join(SELF_DIR, 'scripts', 'update-guard.mjs')
+      }
+      const runGuard = (args, cb, fromCopy = true) => execFile(process.execPath, [guardScript(fromCopy), ...args], { cwd: APP_ROOT, timeout: 60000, windowsHide: true, env: { ...process.env, EBIKI_GUARD_APP: APP_ROOT } }, (e) => { if (e) console.warn('[Update] guard:', String(e.message || e).split('\n')[0]); cb && cb() })
       // Can this machine restart ITSELF after an update? An update only really lands on a
       // restart (the dev server can't reload vite.config.js or new deps live), and "close and
       // reopen it yourself" is exactly the step a non-technical user skips, so the app offers
@@ -2205,6 +2229,9 @@ function apiPlugin() {
       const RELAUNCH_PS1 = path.join(APP_ROOT, 'scripts', 'relaunch.ps1')
       const canSelfRestart = () => process.platform === 'win32' && process.env.EBIKI_AUTO_EXIT === '1' &&
         fs.existsSync(RELAUNCH_VBS) && fs.existsSync(RELAUNCH_PS1)
+      // What the page tells the update rollback (src/server/updateHealth.js, tested): machine-local, desktop only, not a
+      // data route (it must answer with the shared folder down).
+      server.middlewares.use('/api/update-health', createUpdateHealthRoute({ appRoot: APP_ROOT, startSha: () => bootSha }))
       server.middlewares.use('/api/update', (req, res) => {
         res.setHeader('Content-Type', 'application/json')
         const sub = (req.url || '').split('?')[0].replace(/\/+$/, '') || '/'
@@ -2216,6 +2243,8 @@ function apiPlugin() {
         if (sub === '/restart') {
           if (req.method !== 'POST') { res.statusCode = 405; res.end(JSON.stringify({ error: 'method' })); return }
           if (!canSelfRestart()) { res.end(JSON.stringify({ ok: false, error: 'restart not available here' })); return }
+          // A launch attempt, for the update rollback's watcher: a new launcher that never starts a server is a failure.
+          try { if (fs.existsSync(path.join(APP_ROOT, '.update-guard'))) fs.writeFileSync(path.join(APP_ROOT, '.update-guard', 'attempt'), new Date().toISOString()) } catch { /* best effort */ }
           try {
             spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', RELAUNCH_PS1],
               { cwd: APP_ROOT, detached: true, stdio: 'ignore', windowsHide: true }).on('error', (e) => console.warn('[Update] relaunch helper failed:', e.message)).unref()
@@ -2309,8 +2338,11 @@ function apiPlugin() {
                   // Reachable, but master is not there: the branch was renamed or removed.
                   // Reporting "no update" would be a lie that hides it forever.
                   if (!remoteSha) { send({ ok: true, gitAvailable: true, reachable: true, remoteMissing: true, updateAvailable: false, ...base }); return }
-                  const answer = (available, more = {}) => send({ ok: true, gitAvailable: true, reachable: true, updateAvailable: available, ...base, remote: remoteSha.slice(0, 7), canRestart: canSelfRestart(), ...more })
+                  const answer = (available, more = {}) => send({ ok: true, gitAvailable: true, reachable: true, updateAvailable: available, ...base, remote: remoteSha.slice(0, 7), canRestart: canSelfRestart(), ...rollbackFacts(), ...more })
                   if (remoteSha === localSha) { answer(false); return }
+                  // The update rollback pinned this exact release (it did not start here): not offered again until a
+                  // newer one ships; Settings says why and offers "Try it again" (scripts/update-guard.mjs).
+                  if (rollbackFacts().skipped === remoteSha.slice(0, 7)) { answer(false, { pinned: true }); return }
                   // This copy has its own (never published) commits on master: the update is always refused
                   // (localCommits), yet Settings offered it forever. Not only when AHEAD: once master moves on, the
                   // copy has DIVERGED. The current origin/master counts as published. A retracted release is offered.
@@ -2370,6 +2402,22 @@ function apiPlugin() {
                   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
                   fs.appendFileSync(path.join(dir, 'update.log'), `${new Date().toISOString()}  app: update requested from the UI\n`)
                 } catch { /* logging must never break an update */ }
+                // The update rollback: the record gets the new sha, then the known-good guard copy waits (detached) for
+                // this old server to stop and the restart to bring up the new version, and watches it. A new launcher
+                // that cannot even start a server is caught there too (a launch attempt and no new server).
+                git(['rev-parse', 'HEAD'], (eN, newOut) => runGuard(['--armed-new', eN ? '' : String(newOut || '').trim()], () => {
+                  try {
+                    const copy = path.join(APP_ROOT, '.update-guard', 'update-guard.mjs')
+                    if (fs.existsSync(copy) && fs.existsSync(path.join(APP_ROOT, '.update-previous'))) {
+                      spawn(process.execPath, [copy, '--watch', '--wait-restart', '--port', String(process.env.EBIKI_PORT || 3000)], { cwd: APP_ROOT, detached: true, stdio: 'ignore', windowsHide: true, env: { ...process.env, EBIKI_GUARD_APP: APP_ROOT } })
+                        .on('error', (e) => console.warn('[Update] watcher spawn failed:', e.message)).unref()
+                    }
+                  } catch (e) { console.warn('[Update] watcher not started:', e.message) }
+                  // Only now the install (and then the answer): the record must hold the new sha and the watcher must
+                  // be running BEFORE the page is told it may restart, else a restart right after the answer killed
+                  // the guard mid-write and nothing watched the new version.
+                  installDeps()
+                }))
                 // Dependencies may have changed - run npm install (fast if nothing did).
                 // Through cmd on Windows: current Node refuses to spawn a .cmd without a shell (throws
                 // EINVAL synchronously, the CVE-2024-27980 fix). That throw, inside this git callback,
@@ -2400,6 +2448,7 @@ function apiPlugin() {
                 // itself taking it down, the window closed, a reboot) left no marker, HEAD already matched
                 // master, and the new code ran on old dependencies for good.
                 const npmPending = path.join(APP_ROOT, '.npm-install-pending')
+                const installDeps = () => {
                 try { fs.writeFileSync(npmPending, new Date().toISOString()) } catch { /* best effort */ }
                 // Our own timeout that kills the whole TREE: execFile's kills only cmd.exe, npm's node.exe kept
                 // installing, and the next start's pending install then ran beside it (a broken node_modules).
@@ -2415,7 +2464,15 @@ function apiPlugin() {
                 // The install's PID goes into the marker: when it takes this server down it keeps running (an
                 // orphan), and the launcher waits for it before its own pending install (two in one node_modules).
                 try { if (npmChild?.pid) fs.writeFileSync(npmPending, JSON.stringify({ at: new Date().toISOString(), pid: npmChild.pid })) } catch { /* the plain marker stays */ }
+                } // installDeps
               }
+              // The update rollback: armed BEFORE HEAD moves (the record names the version that works, and the guard
+              // copies itself into .update-guard/ from this working version). afterMove adds the new sha and starts
+              // the watcher that sees the restart through (scripts/update-guard.mjs).
+              git(['rev-parse', 'HEAD'], (eH, headOut) => {
+              const beforeSha = eH ? '' : String(headOut || '').trim()
+              const arm = (cb) => (beforeSha ? runGuard(['--arm', '--old', beforeSha, '--via', 'app'], cb, false) : cb())
+              arm(() => {
               // Is our commit an ancestor of the fetched one? Yes = master moved forward
               // and a fast-forward is exactly right. No = it was rewound or rewritten.
               git(['merge-base', '--is-ancestor', 'HEAD', 'FETCH_HEAD'], (eAnc) => {
@@ -2443,6 +2500,8 @@ function apiPlugin() {
                   headPublished(git, oldOrigin, (pub) => { if (pub) doReset(); else finish({ ok: false, localCommits: true }) })
                 })
               })
+              }) // arm
+              }) // rev-parse HEAD
             }, 120000)
             })
           })
@@ -3515,7 +3574,8 @@ const ROOT_GLOB = SELF_DIR.split(path.sep).join('/')
 const APP_ROOT_WATCH_IGNORED = [
   ...DATA_ENTRIES.flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
   ...['logs', 'electron/last-capture.png', 'launchmode.json', 'active-deck.json', 'store-device.json', '.ebiki-store','chatgpt-auth.json', '.deps-installed', '.npm-install-pending', '.update-snooze',
-    '.anki-update-declined', '.app-ready', '.app-status', '.app-splash', '.app-answer', '.launcher.lock.d', '.env.bak', '.env.cleared', '.env.declined']
+    '.anki-update-declined', '.app-ready', '.app-status', '.app-splash', '.app-answer', '.launcher.lock.d', '.env.bak', '.env.cleared', '.env.declined',
+    '.update-previous', '.update-skip', '.update-health.json', '.update-guard']
     .flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
 ]
 
@@ -3545,7 +3605,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
+    port: Number(process.env.EBIKI_PORT) || 3000, // EBIKI_PORT: the rollback's checks and a spare copy never use 3000
     // Never auto-open a tab: test and screenshot runs start many dev servers (each opened a real tab in the
     // owner's browser), and a shortcut launch opens its own window. EBIKI_OPEN=1 opts back in.
     open: process.env.EBIKI_OPEN === '1',

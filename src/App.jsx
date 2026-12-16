@@ -113,6 +113,7 @@ const RAIL_KV = 'ebiki-rail-collapsed'
 import { nav } from './nav'
 import { useNavEntry } from './nav/react'
 import { imeActive, choiceIndex } from './utils/keys'
+import { takeRollbackNotice } from './components/updateProbation'
 
 // App-language code → English name, for prompting the AI to reply in the user's language.
 // App language code -> its English name for prompts (from the one list, src/i18n/languages.js).
@@ -2042,6 +2043,17 @@ export default function App() {
     if (!msg) return
     setAiErrorNotice((prev) => (keepAi && prev && prev === aiCallErrorRef.current ? prev : msg))
   }
+
+  // The update rollback (src/components/updateProbation.js): said ONCE, in the app language, then the server is told
+  // it was seen (the record goes; the pin stays, Settings > Data & updates offers "Try it again").
+  useEffect(() => {
+    if (!configLoaded || isOverlay) return
+    const n = takeRollbackNotice()
+    if (!n) return
+    if (n === 'manual') raiseNotice(t('updateRollbackManual'))
+    else setSuccessNotice(t('updateRolledBackNotice'))
+    apiFetch('/api/update-health', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'seen' }) }).catch(() => {})
+  }, [configLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // On a retired-model error, find a current model, persist it as the role's
   // override, toast the user, and return it so the caller can retry.

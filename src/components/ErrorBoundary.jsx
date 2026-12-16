@@ -1,6 +1,7 @@
 import React from 'react'
 import { isLocaleLoaded, loadLocale, makeT } from '../i18n'
 import { apiFetch, platform } from '../platform'
+import { onRenderCrash, pageStore } from './updateProbation'
 
 // The last language this browser used (App keeps it in localStorage): the crash screen has no App state to read.
 // Locales load on demand, so a crash before the chosen one arrived would show English: fetch it, then re-render.
@@ -31,6 +32,20 @@ export default class ErrorBoundary extends React.Component {
     // The screen that crashed is the saved activeTab, so the next load would open it and crash again, every reload.
     // App reads this mark once and opens Study instead (CRASH_TAB_FALLBACK_MS).
     try { localStorage.setItem('ebiki-crash-at', String(Date.now())) } catch { /* storage unavailable */ }
+    // A new version on probation (the update rollback): the crash is reported, and the first one reloads once without
+    // the saved session (updateProbation.js; a second crash stays on this screen and the guard decides).
+    try {
+      // A lazy screen whose chunk failed to load goes through the chunk budget (quiet reloads first), never as a
+      // plain crash.
+      onRenderCrash({
+        error,
+        post: (body) => apiFetch('/api/update-health', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {}),
+        session: pageStore(() => window.sessionStorage, { get: () => window.name, set: (v) => { window.name = v } }),
+        local: window.localStorage,
+        reload: () => setTimeout(() => window.location.reload(), 300),
+        loadedAgoMs: () => Math.round(performance.now()),
+      })
+    } catch { /* never in the way of this screen */ }
     try {
       const lang = crashLang()
       if (!isLocaleLoaded(lang)) loadLocale(lang).then((ok) => { if (ok && this.state.error) this.forceUpdate() }).catch(() => {})

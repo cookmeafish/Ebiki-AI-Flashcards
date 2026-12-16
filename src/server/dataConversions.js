@@ -14,6 +14,11 @@ export const DATA_CONVERSIONS = [
     since: '1.83.0',
     what: 'one teaching record per deck',
     marker: 'modes/.deck-records.json',
+    // What an OLDER build does with converted data (the update rollback, scripts/update-guard.mjs): 'reads' = it
+    // still works on it (rolling back over it is safe), 'refuses' = it would misread it (no automatic rollback once
+    // this marker was written during probation). Every entry says which. Here the storage shape is unchanged
+    // (modes/<folder>/config.json, the same fields; only duplicate records were merged), so older builds read it.
+    olderBuild: 'reads',
     files: ['src/utils/deckMigration.js', 'src/server/deckMigrationRoute.js', 'src/server/deckRestore.js'],
     tests: ['src/utils/deckMigration.test.js', 'src/server/deckMigrationRoute.test.js', 'scripts/restore-deck-records.test.js', 'src/keys/deck-one-record.test.js'],
     undo: { settings: 'src/components/SettingsModal.jsx', command: 'scripts/restore-deck-records.mjs' },
