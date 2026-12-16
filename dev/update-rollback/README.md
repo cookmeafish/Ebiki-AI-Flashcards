@@ -38,6 +38,8 @@ server and a real page in Playwright's bundled Chromium (muted). It prints `PASS
 | O | in-app update whose new launcher is busy (status updates) for 27 s, past the 20 s quiet limit | never "launcher failed", probation passes |
 | P | fonts blocked (offline) and the entry module answering 504 once | the boot watchdog reloads, nothing posted, probation passes |
 
+What to do when a rollback happens or its code changes: `docs/update-rollback-runbook.md`.
+
 Windows (`launch.ps1`, the splash, `launch-ebiki.vbs`, Electron) is not covered by `check.mjs`: run
 `windows-check.ps1` below on a Windows PC.
 

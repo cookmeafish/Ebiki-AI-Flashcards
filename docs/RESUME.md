@@ -11,6 +11,10 @@
 10. **Three apex drafts** (Deathmoth, Final Curtain, Arena Mammoth; asset view, "Draft" tag): approve each to go live, or say what to change. Recommend: look at Final Curtain's phase 3 edge first (a part may be clipped).
 
 # Where things stand (2026-12-13)
+- **Update rollback: DONE (2026-12-16, 1.105.1).** Linux `check.mjs` ALL PASS; the Windows check through the real
+  launch.ps1 and the Windows smoke PASS on the owner's PC (both folders, a "!" in one). Runbook:
+  `docs/update-rollback-runbook.md`. Still on the owner's list: the plan's remaining Windows items (a slow healthy
+  release, a case-clash lazy chunk, two Windows restarts during probation, an antivirus scan).
 - **3.4 bank is partial (2026-12-14):** 54 questions on 9 cards stamped by oversight; the hot-site card (i3-4-cd363a96) has 5
   of its 6 and a full build reports C22 for it until the later pass. Waiting in scratch, not in the repo: load
   balancing vs clustering, warm site, geographic dispersion, and 8 capacity/testing cards; batch 3 (backups, power) not
