@@ -5,6 +5,9 @@
 // (`pastWrongFor`): planning options never waits for a read. Platform-neutral, no I/O of its own.
 
 import { closeForm } from '../../utils/choicePool'
+import { questionAnswerLeak } from '../../utils/leak'
+
+const MAX_ANSWER_WORDS = 6
 
 const sources = new Map() // id -> async (modeId) => [{ front, answer, at }]
 const rows = new Map()    // modeId -> the last rows read
@@ -67,13 +70,18 @@ const DAY_MS = 24 * 60 * 60 * 1000
 export function lastMiss(list, front, { now = Date.now() } = {}) {
   const f = norm(front)
   if (!f || !Array.isArray(list)) return null
-  const fresh = list.filter((r) => r && norm(r.front) === f && (!Number(r.at) || now - Number(r.at) <= FIX_OLD.maxAgeDays * DAY_MS))
+  // Dated and recent only (an undated row would never expire), and not already worked off in the gym (`cleared`).
+  const fresh = list.filter((r) => r && norm(r.front) === f && Number(r.at) > 0 && now - Number(r.at) <= FIX_OLD.maxAgeDays * DAY_MS && !(Number(r.cleared) > 0))
     .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
   for (const r of fresh) {
     const answer = String(r.answer ?? '').replace(/\s+/g, ' ').trim()
     const question = String(r.question ?? '').trim()
     const accepted = String(r.expected ?? '').split(' / ').map((a) => a.trim()).filter(Boolean)
     if (!question || !accepted.length || !answer || answer.length > MAX_LEN || NOT_AN_ANSWER.test(norm(answer))) continue
+    // A sentence-long expected answer (an explanation) is no exact answer to type back.
+    if (accepted.some((a) => a.split(/\s+/).length > MAX_ANSWER_WORDS)) continue
+    // A teaching question (tier 0) shows its own answer: replayed later it would give it away.
+    if (questionAnswerLeak({ question, acceptedAnswers: accepted, type: 'recall' })) continue
     // Not a miss after all, or so near one (an accent slip, one letter off) that showing it would show the answer.
     if (accepted.some((a) => norm(a) === norm(answer) || closeForm(a, answer))) continue
     return { question, answer, accepted }

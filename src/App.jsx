@@ -9339,8 +9339,9 @@ Return ONLY a JSON array (no markdown):
     // "FIX YOUR OLD ANSWER" (kit/pastWrong.js): a matured card missed before gets, on about one day in three, its old
     // question again beside what the learner wrote then. No AI call; it cannot leak (the learner wrote it).
     if (ladderTiers && ladderTiers.length === 1 && ladderTiers[0] >= FIX_OLD.minTier && fixOldDue(card?.cardId ?? getCardFront(card), new Date().toLocaleDateString('en-CA'))) {
-      await readyPastWrong(activeModeIdRef.current)
-      const miss = lastMissFor(activeModeIdRef.current, getCardFront(card))
+      const fixModeId = activeModeIdRef.current // pinned: a mode switch during the read never looks in the other mode
+      await readyPastWrong(fixModeId)
+      const miss = activeModeIdRef.current === fixModeId ? lastMissFor(fixModeId, getCardFront(card)) : null
       if (miss) {
         const fq = fixOldQuestion(miss, { t: tLiveRef.current, tier: ladderTiers[0] })
         if (fq) { await waitForChoicePool(); return ladderFinish([fq], ladderTiers, card, isLanguage, !!wantChoices) }

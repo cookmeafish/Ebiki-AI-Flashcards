@@ -16,6 +16,11 @@ describe('fix your old answer', () => {
     expect(lastMiss(list, 'el techo', { now })).toBe(null)
     expect(lastMiss([{ front: 'x', question: 'Q', answer: 'ventána', expected: 'ventana', at: now }], 'x', { now })).toBe(null)
     expect(lastMiss([{ front: 'x', question: 'Q', answer: 'ventanas', expected: 'ventana', at: now }], 'x', { now })).toBe(null)
+    // a teaching question that shows its answer, an undated row, one worked off in the gym, a sentence answer
+    expect(lastMiss([{ front: 'x', question: '"ventana" means window. What is window?', answer: 'puerta', expected: 'ventana', at: now }], 'x', { now })).toBe(null)
+    expect(lastMiss([{ front: 'x', question: 'Q ___', answer: 'puerta', expected: 'ventana' }], 'x', { now })).toBe(null)
+    expect(lastMiss([{ front: 'x', question: 'Q ___', answer: 'puerta', expected: 'ventana', at: now, cleared: 1 }], 'x', { now })).toBe(null)
+    expect(lastMiss([{ front: 'x', question: 'Why?', answer: 'no idea really', expected: 'because the light passes through the glass pane', at: now }], 'x', { now })).toBe(null)
     expect(lastMiss(list, 'el suelo', { now })).toBe(null)
     expect(lastMiss(list, 'la mesa', { now })).toBe(null)
   })
