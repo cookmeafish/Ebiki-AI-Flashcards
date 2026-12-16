@@ -52,8 +52,24 @@ export function withPoolChoices(q, { card = null, pool = [], isLanguage = false,
   // perro"); two options are still a choice. The question then shows no hint, so they cannot beat one. Only when no
   // wrong option is fair at all does the question go typed-only (an option that is also right marks a right answer wrong).
   if (!plan || plan.raw || plan.choices.length < 3) {
-    if (!q.alt) return guarded(bare)
-    const fair = fairModelOptions({ ai, accepted, meaning, entries, head, isLanguage })
+    // No options came with the question (the model's set was empty or all one answer): still 4 choices. The deck's
+    // fitting words, else fresh made-up ones (`needChoices`, kit/choiceCheck.js).
+    if (!q.alt) {
+      const deck = planChoices({ ...base, ai: null, need: 1, ...(noHint ? { hintSeen: false } : {}) })
+      const wrong = deck && deck.kind === 'word' ? [...deck.choices.slice(1), ...(deck.spare || [])].slice(0, 3) : []
+      if (!wrong.length) return guarded({ ...bare, needChoices: { answer: accepted[0], rejected: [] } })
+      const sh = shuffleChoices([accepted[0], ...wrong], 0, rnd)
+      return guarded({ ...bare, alt: { choices: sh.choices, answerIdx: sh.answerIdx, from: 'word', spare: [] } })
+    }
+    // THE DECK FIRST, then the model's fair options (the owner, 2026-12-16: "prioritize own deck cards if possible"):
+    // a deck word the plan found stays ahead of the made-up ones. A set still short of 4 is topped up by
+    // kit/choiceCheck.js (fresh made-up options), at any deck size.
+    // The deck's fitting words even when they are too few for a set of their own (`need: 1`, no model options).
+    const deckOnly = planChoices({ ...base, ai: null, need: 1, ...(noHint ? { hintSeen: false } : {}) })
+    const deckWrong = deckOnly && deckOnly.kind === 'word' ? [...deckOnly.choices.slice(1), ...(deckOnly.spare || [])] : []
+    const k = (s) => String(s ?? '').normalize('NFC').toLowerCase().trim()
+    const modelFair = fairModelOptions({ ai, accepted, meaning, entries, head, isLanguage })
+    const fair = [...deckWrong, ...modelFair.filter((c) => !deckWrong.some((d) => k(d) === k(c)))].slice(0, 3)
     const hide = isLanguage && !!prefixHint(accepted[0])
     const out = hide ? { ...q, noHint: true, prompt: choicePromptText(String(q.prompt || ''), accepted) } : q
     // No fair wrong option: typed for now, marked `needChoices` so THE OPTION CHECK (kit/choiceCheck.js checkChoices)
@@ -65,7 +81,7 @@ export function withPoolChoices(q, { card = null, pool = [], isLanguage = false,
       return guarded({ ...typed, needChoices: { answer: right || accepted[0], rejected } })
     }
     const sh = shuffleChoices([String(ai.choices[ai.answerIdx]).trim(), ...fair], 0, rnd)
-    return guarded({ ...out, alt: { ...q.alt, choices: sh.choices, answerIdx: sh.answerIdx, from: 'ai', spare: [] } })
+    return guarded({ ...out, alt: { ...q.alt, choices: sh.choices, answerIdx: sh.answerIdx, from: deckWrong.length ? 'word' : 'ai', spare: [] } })
   }
   const sh = shuffleChoices(plan.choices, plan.answerIdx, rnd)
   return guarded({ ...bare, alt: { choices: sh.choices, answerIdx: sh.answerIdx, from: plan.kind, spare: plan.spare || [] } })

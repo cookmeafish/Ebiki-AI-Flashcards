@@ -51,7 +51,12 @@ export function applyChoiceCheck(qs, at, verdict) {
 // (choicePool.js optionGuard, with the question's `_guard` meanings) and the same check over the new sets. Only what still has no fair option goes typed only
 // (`typedOnly: true`). ai = ctx.ai ({ call, json }); job/role: the caller's review job. → Map(index in qs → the fixed
 // question, or null = a choice-only question whose options are unusable); empty when nothing changed (fail-soft).
-export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '', role, job, maxTokens = 600, fresh = true, styleNote = '' } = {}) {
+// `fill`: top up every set short of FULL_SET options (default on; the check over fresh sets passes `fresh: false`).
+export const FULL_SET = 4
+// A true/false (yes/no) pair is two options by nature: never topped up.
+const TWO_WAY = /^(true|false|yes|no|verdadero|falso|cierto|s[ií]|正确|错误|对|错|是|否|はい|いいえ|正しい|誤り|〇|×)$/iu
+const twoWay = (choices) => choices.length === 2 && choices.every((c) => TWO_WAY.test(String(c ?? '').trim().replace(/[.!。]$/, '')))
+export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '', role, job, maxTokens = 600, fresh = true, fill = true, styleNote = '' } = {}) {
   let out = new Map()
   if (!ai?.call || !Array.isArray(qs)) return out
   const { at, items } = choiceCheckItems(qs)
@@ -66,13 +71,20 @@ export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '',
   const need = []
   qs.forEach((q, i) => {
     const cur = out.has(i) ? out.get(i) : q
-    if (cur && typeof cur === 'object' && cur.needChoices && !cur.alt && !cur.open) need.push(i)
+    if (!cur || typeof cur !== 'object' || cur.open) return
+    if (cur.needChoices && !cur.alt) need.push(i)
+    // ALWAYS 4 CHOICES (the owner, 2026-12-16: "Always 4 choices ... if none make sense to make all 4 then make them
+    // up"): a set with fewer (the deck had too few fitting words, or a flagged option was dropped) is topped up with
+    // made-up options in the same call, its own options kept first.
+    else if (fill) { const set = setOf(cur); if (set && set.choices.length >= 2 && set.choices.length < FULL_SET && !twoWay(set.choices)) need.push(i) }
   })
   if (!need.length) return out
   const given = need.map((i) => (out.has(i) ? out.get(i) : qs[i]))
   const refilled = await freshOptions(ai, given, { isLanguage, learnLang, role, job, styleNote })
   need.forEach((i, k) => {
-    const { needChoices: _n, ...q } = given[k]
+    const g = given[k]
+    if (!g.needChoices) { if (refilled[k]) out.set(i, refilled[k]); return } // a short set no top-up reached stays as it is
+    const { needChoices: _n, ...q } = g
     out.set(i, refilled[k] || (q.kind === 'choice' ? null : { ...q, typedOnly: true }))
   })
   return out
@@ -81,10 +93,13 @@ export async function checkChoices(ai, qs, { isLanguage = false, learnLang = '',
 async function freshOptions(ai, qs, { isLanguage, learnLang, role, job, styleNote }) {
   const none = qs.map(() => null)
   const items = qs.map((q) => {
-    const answer = String(q.needChoices?.answer || (q.kind === 'choice' && Array.isArray(q.choices) ? q.choices[q.answerIdx] : (q.accepted || [])[0]) || '').trim()
+    // A short set being topped up keeps its own wrong options (`have`, deck words first) and asks only for the rest.
+    const own = q.needChoices ? null : setOf(q)
+    const answer = String(q.needChoices?.answer || (own ? own.choices[own.answerIdx] : '') || (q.kind === 'choice' && Array.isArray(q.choices) ? q.choices[q.answerIdx] : (q.accepted || [])[0]) || '').trim()
+    const have = own ? own.choices.filter((c, j) => j !== own.answerIdx).map(String) : []
     // The prefix hint a typed language question shows first: the new wrong options must start the same way.
     const hint = isLanguage && q.kind !== 'choice' && !q.noHint ? prefixHint(answer) : ''
-    return { question: q.prompt || '', answer, accepted: (q.accepted || []).map(String), rejected: q.needChoices?.rejected || [], prefix: hint ? hint.replace(/^\(|\)$/g, '') : '' }
+    return { question: q.prompt || '', answer, accepted: (q.accepted || []).map(String), rejected: q.needChoices?.rejected || [], have, prefix: hint ? hint.replace(/^\(|\)$/g, '') : '' }
   })
   let got = null
   try {
@@ -103,7 +118,8 @@ async function freshOptions(ai, qs, { isLanguage, learnLang, role, job, styleNot
     // pool's meanings the question carries (`_guard`, kit/fightChoices.js).
     const g = q._guard || {}
     const fairOne = optionGuard({ answer: it.answer, accepted: it.accepted, meaning: g.meaning || '', entries: g.entries || [], head: g.head || '', isLanguage })
-    const fair = (got.get(k) || []).filter((c) => !!key(c) && !rejected.has(key(c)) && fairOne(c))
+    const haveKeys = new Set(it.have.map(key))
+    const fair = (got.get(k) || []).filter((c) => !!key(c) && !rejected.has(key(c)) && !haveKeys.has(key(c)) && fairOne(c))
     // In a language mode the answer's number of words where enough keep it (a lone two-word option stands out).
     const shaped = isLanguage ? fair.filter((c) => words(c) === words(it.answer)) : fair
     const fit = shaped.length >= 2 ? shaped : fair
@@ -112,13 +128,13 @@ async function freshOptions(ai, qs, { isLanguage, learnLang, role, job, styleNot
     const tokens = it.prefix ? hintTokens(it.prefix) : null
     const keep = tokens ? fit.filter((c) => sharesPrefix(c, tokens)) : fit
     const hide = !!tokens && !keep.length
-    const pick = (hide ? fit : keep).slice(0, 3)
+    const pick = (hide ? fit : keep).slice(0, Math.max(0, 3 - it.have.length))
     if (!pick.length) return null
     const { needChoices: _n, ...q0 } = q
     const rest = hide ? { ...q0, noHint: true, prompt: choicePromptText(String(q0.prompt || ''), [it.answer, ...it.accepted]) } : q0
-    const sh = shuffleChoices([it.answer, ...pick], 0)
+    const sh = shuffleChoices([it.answer, ...it.have, ...pick], 0)
     if (q.kind === 'choice') return { ...rest, choices: sh.choices, answerIdx: sh.answerIdx, spare: [], from: 'fresh' }
-    return { ...rest, alt: { choices: sh.choices, answerIdx: sh.answerIdx, from: 'fresh', spare: [] } }
+    return { ...rest, alt: { ...(q.alt || {}), choices: sh.choices, answerIdx: sh.answerIdx, from: it.have.length ? 'filled' : 'fresh', spare: [] } }
   })
   // The same check over the new sets (no second fresh round): a flagged one is dropped while 1 wrong one remains.
   const sets = built.filter(Boolean)

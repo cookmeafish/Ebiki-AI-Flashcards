@@ -40,7 +40,7 @@ describe('fresh options: a fight question never goes typed only on the first ans
       calls,
       json,
       call: async (system, user) => {
-        if (/earlier wrong options were all rejected/.test(system)) { calls.push({ kind: 'fresh', user }); return JSON.stringify(fresh(user)) }
+        if (/You write WRONG options/.test(system)) { calls.push({ kind: 'fresh', user }); return JSON.stringify(fresh(user)) }
         calls.push({ kind: 'check', user })
         const rows = [...user.matchAll(/^(\d+)\. Question:[\s\S]*?Wrong options: (.+)$/gm)].map((m) => ({ i: +m[1], opts: [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]) }))
         return JSON.stringify({ flagged: rows.map((r) => ({ i: r.i, options: r.opts.filter(flag) })).filter((r) => r.options.length) })
@@ -91,11 +91,11 @@ describe('fresh options: a fight question never goes typed only on the first ans
 describe('fresh options for a choice-only question (Legends lessons)', () => {
   const json = JSON.parse
   it('gets new options, or is unusable (null) when none come back fair', async () => {
-    const ok = { json, call: async (system, user) => (/earlier wrong options were all rejected/.test(system) ? JSON.stringify({ options: [{ i: 0, wrong: ['25', '110', '443'] }] }) : /Wrong options: "21", "23", "80"/.test(user) ? JSON.stringify({ flagged: [{ i: 0, options: ['21', '23', '80'] }] }) : JSON.stringify({ flagged: [] })) }
+    const ok = { json, call: async (system, user) => (/You write WRONG options/.test(system) ? JSON.stringify({ options: [{ i: 0, wrong: ['25', '110', '443'] }] }) : /Wrong options: "21", "23", "80"/.test(user) ? JSON.stringify({ flagged: [{ i: 0, options: ['21', '23', '80'] }] }) : JSON.stringify({ flagged: [] })) }
     const got = (await checkChoices(ok, [choice])).get(0)
     expect([...got.choices].sort()).toEqual(['110', '22', '25', '443'])
     expect(got.choices[got.answerIdx]).toBe('22')
-    const bad = { json, call: async (system) => (/earlier wrong options were all rejected/.test(system) ? JSON.stringify({ options: [{ i: 0, wrong: ['22', '21'] }] }) : JSON.stringify({ flagged: [{ i: 0, options: ['21', '23', '80'] }] })) }
+    const bad = { json, call: async (system) => (/You write WRONG options/.test(system) ? JSON.stringify({ options: [{ i: 0, wrong: ['22', '21'] }] }) : JSON.stringify({ flagged: [{ i: 0, options: ['21', '23', '80'] }] })) }
     expect((await checkChoices(bad, [choice])).get(0)).toBe(null)
   })
 })
@@ -106,7 +106,7 @@ describe('fresh options keep to the prefix hint the question shows', () => {
   const ai = (wrong) => {
     let checks = 0
     return { json, call: async (system, user) => {
-      if (/earlier wrong options were all rejected/.test(system)) { expect(user).toMatch(/sees the hint "n…"/); return JSON.stringify({ options: [{ i: 0, wrong }] }) }
+      if (/You write WRONG options/.test(system)) { expect(user).toMatch(/sees the hint "n…"/); return JSON.stringify({ options: [{ i: 0, wrong }] }) }
       checks++
       return JSON.stringify({ flagged: checks === 1 ? [{ i: 0, options: ['nieve', 'neblina', 'nube'] }] : [] })
     } }
@@ -128,7 +128,7 @@ describe('round 3 review: the fresh options run the SAME guard', () => {
   const flagAllOnce = (wrong) => {
     let checks = 0
     return { json, call: async (system) => {
-      if (/earlier wrong options were all rejected/.test(system)) return JSON.stringify({ options: [{ i: 0, wrong }] })
+      if (/You write WRONG options/.test(system)) return JSON.stringify({ options: [{ i: 0, wrong }] })
       checks++
       return JSON.stringify({ flagged: checks === 1 ? [{ i: 0, options: ['bello día', 'buena dama', 'bajo dos'] }] : [] })
     } }
