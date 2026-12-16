@@ -114,7 +114,35 @@ machines swap ids forever (A M1, B H1). New ids also stranded whatever sat under
   changed later (a change would re-key every entry: the churn this removes). Built now, before anything is stored.
 - Sweep stray `*.tmp` older than a minute in the store folder (B L4): with Phase 3.
 
+### Second round, after the second reviews (A2, B2)
+[A2](../reviews/2026-12-16-p3prep-review-a2.md), [B2](../reviews/2026-12-16-p3prep-review-b2.md). Keying the folder by
+host name made two same-name machines share one lock they could not tell apart (B2 N-H1, A2 M1), a Mac's changing
+host name a new folder each time (B2 N-M2), and one folder reached by two mounts a new id on every tick (A2 H1).
+- **The store folder is per MACHINE:** `.ebiki-store/machine-<keyed hash>/` (`storeDirFor`), the host folder only when
+  the machine id cannot be read.
+- **The lock record carries the machine hash.** The dead-pid and copied-folder rules apply only to the SAME machine;
+  another machine's lock counts only by its beat.
+- **"Same folder" is proven** by path, then device + inode, then a probe file made here and looked for through the
+  other path (lock and identity both).
+- **Sibling store folders of this computer** (an older build's `.writer`, a server that read the machine id
+  differently) holding a fresh live lock make this server read only.
+- **An unreadable machine id = no device id that session, nothing saved** (A2 M2, B2 N-M1: every guess could hand one
+  machine another's id). The data folder is not signed; the mirror still refreshes.
+- **An upgrade keeps the Phase 1 id** for this host and this folder unless another machine's store folder here holds it
+  (A2 L2), so the owner's computer keeps its signature.
+- Accepted as low, written down: the stale-mutex put-back window (two takers within one rename, then the lock file
+  itself is still judged under it; leaves a `*.stale.tmp` at worst); an older build started AFTER this one still also
+  writes (its files are separate: its own id and the old mirror path; no answers in those builds); a failing beat keeps
+  the lock until the next tick; a crashed holder delays the other server here by up to 30 s; the lock record's
+  `deviceId` is written before the id is decided (nothing reads it); a reader keeps the id it read until it wins; no
+  back-off for a refused server (one small read every 10 s); the old `.ebiki-store/anki-mirror/` is left for older
+  builds (rebuildable, deletable).
+
 ### Gates Phase 3 must pass before it writes a single answer to an outbox (oversight conditions 2 and 3)
+- **A server with no device id (machine id unreadable) records no answer to an outbox**, and says so in the app.
+- **A server that only reads never treats the store folder's mirror as its own Anki** (B2 N-M3): with per-machine
+  folders this needs two servers of one machine; the reader must not answer from the writer's mirror without the same
+  Anki behind it.
 - **A read-only computer never takes an answer and drops it.** Two same-name machines on one shared app folder: one
   holds the lock, the other reads only. The reader keeps its answers in a per-machine outbox OUTSIDE the shared app
   folder (machine-local), or refuses to record them and says so in the app; never queued where it cannot be sent.

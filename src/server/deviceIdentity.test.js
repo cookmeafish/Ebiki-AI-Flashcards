@@ -93,36 +93,37 @@ describe('the writer decides the id', () => {
     load()
     expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
   })
-  it('the older builds\' store-device.json entry for this host is named as copiedFrom, and never written', () => {
+  it('an UPGRADE keeps the older builds\' id for this host and this folder (store-device.json never written)', () => {
     const legacy = path.join(app, IDENTITY_FILE)
-    const before = JSON.stringify({ byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', fingerprint: 'f', hostname: 'lab-box' } } })
+    const before = JSON.stringify({ byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', fingerprint: 'f', hostname: 'lab-box', dir: fs.realpathSync(app) } } })
     fs.writeFileSync(legacy, before)
-    expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })
+    expect(load()).toMatchObject({ deviceId: 'zzzzzzzzzz', minted: false })
+    expect(saved().byMachine[MA]).toMatchObject({ deviceId: 'zzzzzzzzzz', upgradedFrom: IDENTITY_FILE })
     expect(fs.readFileSync(legacy, 'utf8')).toBe(before)
   })
-  it('two same-name machines sharing this folder alternate many times: exactly two ids, never a churn', () => {
+  it('the older id already held by ANOTHER machine\'s store folder here (a same-name machine upgraded first): a new id, copiedFrom', () => {
+    fs.writeFileSync(path.join(app, IDENTITY_FILE), JSON.stringify({ byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', hostname: 'lab-box', dir: fs.realpathSync(app) } } }))
+    const other = path.join(app, '.ebiki-store', 'machine-' + MB)
+    fs.mkdirSync(other, { recursive: true })
+    fs.writeFileSync(path.join(other, HOST_IDENTITY_FILE), JSON.stringify({ byMachine: { [MB]: { deviceId: 'zzzzzzzzzz' } } }))
+    expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })
+  })
+  it('the older entry for another folder (a copy that carried store-device.json) is only copiedFrom', () => {
+    fs.writeFileSync(path.join(app, IDENTITY_FILE), JSON.stringify({ byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', hostname: 'lab-box', dir: '/somewhere/else/ebiki' } } }))
+    expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })
+  })
+  it('two same-name machines sharing this file alternate many times: exactly two ids, never a churn', () => {
     const got = new Set()
     for (let i = 0; i < 6; i++) got.add(load({ machineHash: i % 2 ? MB : MA }).deviceId)
     expect([...got].sort()).toEqual(['aaaaaaaaaa', 'bbbbbbbbbb'])
   })
-  it('a machine id that cannot be read this time: the one saved entry is used, nothing rewritten', () => {
-    load()
-    const before = readUtf8(idFile())
-    expect(load({ machineHash: '' })).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
-    expect(readUtf8(idFile())).toBe(before)
-  })
-  it('a machine id that cannot be read with TWO machines saved: no id this session (never a guess), nothing written', () => {
-    load({ machineHash: MA }); load({ machineHash: MB })
+  it('a machine id that cannot be read: no id this session and nothing written (reviews A2 M2, B2 N-M1: a guess took another machine\'s id)', () => {
+    expect(load({ machineHash: '' })).toBeNull()
+    expect(fs.existsSync(idFile())).toBe(false)
+    load({ machineHash: MB })
     const before = readUtf8(idFile())
     expect(load({ machineHash: '' })).toBeNull()
     expect(readUtf8(idFile())).toBe(before)
-  })
-  it('an entry saved while the machine id was unreadable is adopted once the id reads (same id)', () => {
-    load({ machineHash: '' })
-    expect(saved().byMachine.none.deviceId).toBe('aaaaaaaaaa')
-    expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
-    expect(saved().byMachine[MA].deviceId).toBe('aaaaaaaaaa')
-    expect(saved().byMachine.none).toBeUndefined()
   })
   it('an own entry this build cannot read: no id this session, the file untouched', () => {
     fs.mkdirSync(store(), { recursive: true })
@@ -193,6 +194,16 @@ describe('copies and moves of the app folder', () => {
     const seen = new Set()
     for (let i = 0; i < 4; i++) seen.add(load({ dir: i % 2 ? alt : app, realDir: (d) => path.resolve(d) }).deviceId)
     expect([...seen]).toEqual(['aaaaaaaaaa'])
+  })
+  it('the SAME folder by a second mount with no inode to compare is proven by a probe: the id is kept, nothing written', () => {
+    load()
+    const alt = app + '-mount2'
+    fs.symlinkSync(app, alt, 'dir')
+    const noInode = { ...fs, statSync: (p, ...r) => { const s = fs.statSync(p, ...r); return Object.assign(Object.create(Object.getPrototypeOf(s)), s, { ino: 0 }) } }
+    const before = readUtf8(idFile())
+    for (let i = 0; i < 3; i++) expect(load({ dir: alt, realDir: (d) => path.resolve(d), fs: noInode })).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
+    expect(readUtf8(idFile())).toBe(before)
+    expect(fs.readdirSync(store()).filter((n) => n.includes('probe'))).toEqual([])
   })
   it('a copy whose original sits on a drive that is not there now (parent gone too) mints a new id', () => {
     fs.mkdirSync(store(), { recursive: true })

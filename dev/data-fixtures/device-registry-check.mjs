@@ -14,7 +14,6 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { stageTree } from '../../scripts/scratchTree.mjs'
-import { hostStoreDir } from '../../src/server/writerLock.js'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const KEEP = process.argv.includes('--keep')
@@ -37,9 +36,9 @@ const dir = (name) => { const d = path.join(WORK, name); fs.mkdirSync(d, { recur
 const devicesIn = (d) => { try { return fs.readdirSync(path.join(d, 'devices')).filter((n) => n.endsWith('.json')).sort() } catch { return [] } }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 
-async function start(port, { data, local, host, beatMs = '1500' }) {
-  const env = { ...process.env, EBIKI_DATA_DIR: data, EBIKI_LOCAL_DIR: local, EBIKI_ENV_DIR: dir(`env-${port}`), ...(beatMs ? { EBIKI_DEVICE_BEAT_MS: beatMs } : {}), ...(host ? { EBIKI_DEVICE_HOST: host } : {}) }
-  for (const k of ['EBIKI_AUTO_EXIT', 'EBIKI_OPEN', 'EBIKI_EXTRA_HOSTS', 'EBIKI_BUILT', 'VITEST', ...(beatMs ? [] : ['EBIKI_DEVICE_BEAT_MS']), ...(host ? [] : ['EBIKI_DEVICE_HOST'])]) delete env[k]
+async function start(port, { data, local, host, machine, beatMs = '1500' }) {
+  const env = { ...process.env, EBIKI_DATA_DIR: data, EBIKI_LOCAL_DIR: local, EBIKI_ENV_DIR: dir(`env-${port}`), ...(beatMs ? { EBIKI_DEVICE_BEAT_MS: beatMs } : {}), ...(host ? { EBIKI_DEVICE_HOST: host } : {}), ...(machine ? { EBIKI_DEVICE_MACHINE: machine } : {}) }
+  for (const k of ['EBIKI_AUTO_EXIT', 'EBIKI_OPEN', 'EBIKI_EXTRA_HOSTS', 'EBIKI_BUILT', 'VITEST', ...(beatMs ? [] : ['EBIKI_DEVICE_BEAT_MS']), ...(host ? [] : ['EBIKI_DEVICE_HOST']), ...(machine ? [] : ['EBIKI_DEVICE_MACHINE'])]) delete env[k]
   env.EBIKI_BUILT = '0'
   const s = { port, log: '', child: null }
   s.child = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(port), '--strictPort'], { cwd: APP, env, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -97,9 +96,11 @@ async function main() {
   check('a copied app folder mints a new id: two devices/*.json', files2.length === 2 && !!newId, files2.join(','))
   check('the copy records copiedFrom = the original id', newId && readJson(path.join(share, 'devices', `${newId}.json`)).copiedFrom === id)
   check('the copy is the writer for its own id (the carried lock names the old id)', /this server is the writer/.test(s3.log))
-  const idsOn = (local, host = os.hostname()) => { try { return Object.values(readJson(path.join(hostStoreDir(local, host), 'identity.json')).byMachine).map((e) => e.deviceId) } catch { return [] } }
+  // Every identity.json under a local folder's store (whatever the folder is named).
+  const identityFiles = (local) => { const root = path.join(local, '.ebiki-store'); try { return fs.readdirSync(root).map((n) => path.join(root, n, 'identity.json')).filter((f) => fs.existsSync(f)) } catch { return [] } }
+  const idsOn = (local) => identityFiles(local).flatMap((f) => Object.values(readJson(f).byMachine || {}).map((e) => e.deviceId))
   check('the original keeps its id', idsOn(pcLocal).includes(id))
-  check('the identity file never holds the raw machine id', (() => { try { const raw = fs.readFileSync('/etc/machine-id', 'utf8').trim(); return !raw || !fs.readFileSync(path.join(hostStoreDir(pcLocal, os.hostname()), 'identity.json'), 'utf8').includes(raw) } catch { return true } })())
+  check('the identity file never holds the raw machine id', (() => { let raw = ''; try { raw = fs.readFileSync('/etc/machine-id', 'utf8').trim() } catch { /* none */ } return identityFiles(pcLocal).length > 0 && (!raw || identityFiles(pcLocal).every((f) => !fs.readFileSync(f, 'utf8').includes(raw))) })())
   await stop(s2)
 
   // ── 3. the share disappears, then comes back ───────────────────────────────────────────────────────────────────
@@ -164,22 +165,39 @@ async function main() {
   check('normal heartbeat: and signs right away', Date.now() - Date.parse(sig7.lastSeen) < 30000)
   await stop(s7)
 
-  // ── 6. two computers sharing ONE app folder each write their own store folder ───────────────────────────────
+  // ── 6. two machines with the SAME host name share ONE app folder, reached by two mount paths ────────────────────
+  // (reviews A2 M1, B2 N-H1: they took each other's lock in turn.) Invented machine ids stand in through EBIKI_DEVICE_MACHINE.
   const share8 = dataFolder('share8')
   const sharedLocal = dir('shared-app-folder')
-  const a = await start(3028, { data: share8, local: sharedLocal, host: 'fixture-desk-one' })
-  const b = await start(3029, { data: share8, local: sharedLocal, host: 'fixture-desk-two' })
+  const mount2 = path.join(WORK, 'shared-app-folder-mount2')
+  fs.symlinkSync(sharedLocal, mount2, 'dir')
+  const a = await start(3028, { data: share8, local: sharedLocal, host: 'fixture-desk', machine: 'fixture-machine-one' })
+  const b = await start(3029, { data: share8, local: mount2, host: 'fixture-desk', machine: 'fixture-machine-two' })
   await sleep(5000)
   const ids8 = devicesIn(share8).map((f) => f.slice(0, -5))
-  check('shared app folder: two computers, two ids', ids8.length === 2, ids8.join(','))
-  check('shared app folder: BOTH are writers (each its own lock)', /this server is the writer/.test(a.log) && /this server is the writer/.test(b.log))
+  check('same-name machines, one app folder: two ids', ids8.length === 2, ids8.join(','))
+  check('same-name machines: BOTH are writers (each its own store folder)', /this server is the writer/.test(a.log) && /this server is the writer/.test(b.log))
   const stores = fs.readdirSync(path.join(sharedLocal, '.ebiki-store')).filter((n) => !n.startsWith('.')).sort()
-  const hostDirs = ['fixture-desk-one', 'fixture-desk-two'].map((h) => hostStoreDir(sharedLocal, h))
-  check('shared app folder: one store folder per computer, each with its own lock and identity', stores.length === 2 && hostDirs.every((d) => fs.existsSync(path.join(d, '.writer')) && fs.existsSync(path.join(d, 'identity.json'))), stores.join(','))
-  check('shared app folder: each computer\'s id lives in its own folder', ['fixture-desk-one', 'fixture-desk-two'].map((h) => idsOn(sharedLocal, h)).every((l) => l.length === 1) && new Set(['fixture-desk-one', 'fixture-desk-two'].flatMap((h) => idsOn(sharedLocal, h))).size === 2)
-  check('shared app folder: no lock left at the old shared place', !fs.existsSync(path.join(sharedLocal, '.ebiki-store', '.writer')))
+  check('same-name machines: one machine-<hash> folder each, with its own lock and identity', stores.length === 2 && stores.every((n) => /^machine-[0-9a-f]{16}$/.test(n) && fs.existsSync(path.join(sharedLocal, '.ebiki-store', n, '.writer')) && fs.existsSync(path.join(sharedLocal, '.ebiki-store', n, 'identity.json'))), stores.join(','))
+  await sleep(25000)
+  check('same-name machines: still the same two ids after 25 s, no lock taken from the other', devicesIn(share8).join() === ids8.map((x) => x + '.json').join() && !/lost the writer lock|moved to another server/.test(a.log + b.log))
+  check('same-name machines: no lock left at the old shared place', !fs.existsSync(path.join(sharedLocal, '.ebiki-store', '.writer')))
   await stop(a)
   await stop(b)
+
+  // ── 6b. ONE machine reaching one app folder by two mount paths (review A2 H1: an id minted on every tick) ────────
+  const share10 = dataFolder('share10')
+  const one = dir('one-machine-folder')
+  const oneMount = path.join(WORK, 'one-machine-folder-mount2')
+  fs.symlinkSync(one, oneMount, 'dir')
+  const m1 = await start(3031, { data: share10, local: one })
+  await sleep(3000)
+  const m2 = await start(3032, { data: share10, local: oneMount })
+  await sleep(25000)
+  check('one machine, two mounts: one writer, one id, after 25 s', devicesIn(share10).length === 1 && (/this server is the writer/.test(m1.log) !== /this server is the writer/.test(m2.log)), devicesIn(share10).join(','))
+  check('one machine, two mounts: no takeover back and forth', !/lost the writer lock|moved to another server/.test(m1.log + m2.log))
+  await stop(m1)
+  await stop(m2)
 
   // ── 7. an OLDER build already running on this computer keeps the writer role (never two writers) ───────────
   const share9 = dataFolder('share9')

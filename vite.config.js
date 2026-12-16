@@ -16,7 +16,7 @@ import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
 import { identityPath, loadIdentity, machineHash, readMachineId, HOST_IDENTITY_FILE } from './src/server/deviceIdentity.js'
-import { acquireWriterLock, lockTick, hostStoreDir, lockLooksHeld, LOCK_FILE, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
+import { acquireWriterLock, lockTick, storeDirFor, lockLooksHeld, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
 import { writeHeartbeat, listDevices, activeDevices, carriedEntries, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
@@ -2898,24 +2898,28 @@ function apiPlugin() {
         const localDir = (process.env.EBIKI_LOCAL_DIR || SELF_DIR).replace(/[\\/]+$/, '')
         // EBIKI_DEVICE_HOST: for the fixture check only (two "computers" sharing one app folder on one test machine).
         const deviceHost = process.env.EBIKI_DEVICE_HOST || os.hostname()
-        // This computer's OWN store folder, .ebiki-store/host-<key>/ (writerLock.js hostStoreDir), keyed by the computer
-        // NAME, never the device id: two servers here always meet one lock, and a new id strands nothing. It holds the
-        // writer lock, identity.json (decided only by the lock holder) and the Anki mirror.
-        const lockDir = hostStoreDir(localDir, deviceHost)
-        const legacyLock = path.join(localDir, STORE_LOCAL_DIR, LOCK_FILE) // an older build's lock on this computer
         const deviceOn = !process.env.VITEST
         let appVersion = ''
         try { appVersion = JSON.parse(readUtf8(path.join(SELF_DIR, 'package.json'))).version || '' } catch { /* no declared version */ }
         // The machine id joins the identity only as a keyed hash (deviceIdentity.js machineHash); the raw id is never
-        // kept, logged or shown. reg.exe / ioreg by full path, 3 s cap; '' when unreadable.
-        const mh = deviceOn ? machineHash(readMachineId({ platform: process.platform, env: process.env, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) })) : ''
+        // kept, logged or shown. reg.exe / ioreg by full path, 3 s cap; '' when unreadable. EBIKI_DEVICE_MACHINE stands in
+        // for it in the fixture check only (two "machines" on one test computer).
+        const mh = !deviceOn ? '' : machineHash(process.env.EBIKI_DEVICE_MACHINE || readMachineId({ platform: process.platform, env: process.env, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) }))
+        // This computer's OWN store folder (writerLock.js storeDirFor): .ebiki-store/machine-<hash>/, or host-<key>/ when
+        // the machine id is unreadable; never keyed by the device id (two servers here always meet one lock, a new id
+        // strands nothing) nor by the host name alone (it changes on a Mac; two same-name machines differ). It holds the
+        // writer lock, identity.json (decided only by the lock holder) and the Anki mirror. storeRoot: the other store
+        // folders of this computer (an older build's .writer, a server that read the machine id differently) are looked at.
+        const lockDir = storeDirFor(localDir, { machineHash: mh, host: deviceHost })
+        const storeRoot = path.join(localDir, STORE_LOCAL_DIR)
+        if (deviceOn && !mh) console.log('[Devices] this computer\'s machine id could not be read: no device id this session (the data folder is not signed)')
         const idArgs = { file: path.join(lockDir, HOST_IDENTITY_FILE), dir: localDir, hostname: deviceHost, machineHash: mh, legacyFile: identityPath(SELF_DIR), fs, readUtf8, writeFileAtomic }
         // Read only until this server holds the lock (a reader never mints); decided again under the lock at every win.
         const decideIdentity = (write) => {
           try {
             const next = loadIdentity({ ...idArgs, write })
             if (write && next?.minted) console.log('[Devices] this computer is', next.deviceId + (next.copiedFrom ? ` (was ${next.copiedFrom})` : ''))
-            if (write && !next) console.log('[Devices] no device id this session (this computer\'s entry in identity.json could not be used); signing skipped')
+            if (write && !next && mh) console.log('[Devices] no device id this session (this computer\'s entry in identity.json could not be used); signing skipped')
             identity = next
           } catch (e) { identity = null; console.log('[Devices] no device id (identity.json could not be read):', e?.code || 'error') }
         }
@@ -2940,7 +2944,7 @@ function apiPlugin() {
           }
           const port = server.httpServer?.address?.()?.port
           try {
-            lock = acquireWriterLock({ dir: lockDir, deviceId: identity?.deviceId || '', host: deviceHost, port, fs, token: myToken, legacyFile: legacyLock })
+            lock = acquireWriterLock({ dir: lockDir, deviceId: identity?.deviceId || '', host: deviceHost, port, fs, token: myToken, storeRoot, machineHash: mh })
           } catch (e) { lock = null; if (refusedSaid !== 'error') { refusedSaid = 'error'; console.log('[Devices] writer lock unavailable:', e?.code || e?.message || e) } return false }
           if (lock.ok) {
             decideIdentity(true)

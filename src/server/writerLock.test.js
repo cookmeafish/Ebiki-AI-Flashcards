@@ -5,9 +5,21 @@ import os from 'os'
 import path from 'path'
 import { spawn } from 'child_process'
 import { pathToFileURL, fileURLToPath } from 'url'
-import { acquireWriterLock, LOCK_FILE, lockTick, hostStoreDir, lockLooksHeld, STORE_LOCAL_DIR } from './writerLock.js'
+import { acquireWriterLock, LOCK_FILE, lockTick, hostStoreDir, storeDirFor, sameFolder, lockLooksHeld, STORE_LOCAL_DIR } from './writerLock.js'
 
-describe('a store folder per COMPUTER NAME (reviews 2026-12-16: a folder per device id gave two writers on one computer)', () => {
+describe('a store folder per MACHINE (review B2 N-M2: a Mac host name changes with the network)', () => {
+  it('is .ebiki-store/machine-<hash> when the machine id reads, whatever the host name', () => {
+    const a = storeDirFor('/opt/ebiki', { machineHash: '0123456789abcdef', host: 'desk-one' })
+    expect(a).toBe(path.join('/opt/ebiki', STORE_LOCAL_DIR, 'machine-0123456789abcdef'))
+    expect(storeDirFor('/opt/ebiki', { machineHash: '0123456789abcdef', host: 'desk-one.local' })).toBe(a)
+    expect(storeDirFor('/opt/ebiki', { machineHash: 'fedcba9876543210', host: 'desk-one' })).not.toBe(a)
+  })
+  it('falls back to the host folder when the machine id is unreadable or not a hash (never a path from it)', () => {
+    for (const bad of ['', null, undefined, '../../etc', 'ABCDEF0123456789', 'short']) expect(storeDirFor('/opt/ebiki', { machineHash: bad, host: 'desk-one' })).toBe(hostStoreDir('/opt/ebiki', 'desk-one'))
+  })
+})
+
+describe('the host fallback folder (reviews 2026-12-16: a folder per device id gave two writers on one computer)', () => {
   it('is .ebiki-store/host-<12 hex> inside the local folder; the host name itself never becomes a path', () => {
     const d = hostStoreDir('/opt/ebiki/', 'desk-one')
     expect(path.dirname(d)).toBe(path.join('/opt/ebiki', STORE_LOCAL_DIR))
@@ -70,21 +82,76 @@ describe('the lock rules the reviews asked for', () => {
     const aside = fs.readdirSync(dir).filter((n) => n.includes('.stale.'))
     expect(left === `other-taker|${clock}` || aside.length > 0).toBe(true)
   })
-  it('a fresh lock of an OLDER build (.ebiki-store/.writer) on this computer counts as a refusal; a stale one does not', () => {
+  // storeRoot = the folder holding every store folder (and an older build's own `.writer`); `dir` is one of them.
+  const root = () => path.dirname(dir)
+  const sibling = (name, rec) => {
+    const d = name ? path.join(root(), name) : root()
+    fs.mkdirSync(d, { recursive: true })
+    fs.writeFileSync(path.join(d, LOCK_FILE), JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 'other', dir: d, ...rec }))
+  }
+  it('a fresh lock of an OLDER build (storeRoot/.writer) on this computer counts as a refusal; a stale one does not', () => {
     alive.add(4100)
-    const legacy = path.join(path.dirname(dir), 'legacy-' + path.basename(dir), LOCK_FILE)
-    fs.mkdirSync(path.dirname(legacy), { recursive: true })
-    fs.writeFileSync(legacy, JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 'older', dir: path.dirname(legacy) }))
-    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(false)
+    sibling('', {})
+    expect(lock({ pid: 4200, port: 3001, storeRoot: root() }).ok).toBe(false)
     clock += 60_000
-    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(true)
+    expect(lock({ pid: 4200, port: 3001, storeRoot: root() }).ok).toBe(true)
   })
-  it('another computer\'s older-build lock in a shared app folder is not ours to respect', () => {
+  it('another computer\'s lock beside ours (another host name) is not ours to respect', () => {
     alive.add(4100)
-    const legacy = path.join(path.dirname(dir), 'legacy2-' + path.basename(dir), LOCK_FILE)
-    fs.mkdirSync(path.dirname(legacy), { recursive: true })
-    fs.writeFileSync(legacy, JSON.stringify({ deviceId: 'old0000000', pid: 4100, host: 'desk-nine', port: 3000, beatAt: clock, token: 'older', dir: path.dirname(legacy) }))
-    expect(lock({ pid: 4200, port: 3001, legacyFile: legacy }).ok).toBe(true)
+    sibling('host-aaaaaaaaaaaa', { host: 'desk-nine' })
+    expect(lock({ pid: 4200, port: 3001, storeRoot: root() }).ok).toBe(true)
+  })
+  it('a fresh live lock in a SIBLING store folder of this same machine (a server that read the machine id differently) refuses', () => {
+    alive.add(4100)
+    sibling('host-bbbbbbbbbbbb', { machineHash: '' })
+    expect(lock({ pid: 4200, port: 3001, storeRoot: root(), machineHash: 'aaaaaaaaaaaaaaaa' }).ok).toBe(false)
+  })
+  it('a sibling lock of ANOTHER machine with the same host name (both hashes known, different) is not ours', () => {
+    alive.add(4100)
+    sibling('machine-bbbbbbbbbbbbbbbb', { machineHash: 'bbbbbbbbbbbbbbbb' })
+    expect(lock({ pid: 4200, port: 3001, storeRoot: root(), machineHash: 'aaaaaaaaaaaaaaaa' }).ok).toBe(true)
+  })
+})
+
+describe('same host name, another machine (reviews A2 M1, B2 N-H1: the pid and copy rules belong to ONE machine)', () => {
+  it('a fresh lock of another machine with our host name is never taken on a "dead" pid', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, LOCK_FILE), JSON.stringify({ deviceId: 'otherxxxxx', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 't0', dir, machineHash: 'bbbbbbbbbbbbbbbb' }))
+    expect(lock({ pid: 4200, port: 3001, machineHash: 'aaaaaaaaaaaaaaaa' }).ok).toBe(false)
+    clock += 60_000
+    expect(lock({ pid: 4200, port: 3001, machineHash: 'aaaaaaaaaaaaaaaa' }).ok).toBe(true)
+  })
+  it('a fresh lock of another machine naming another mount path is never taken as a copy', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, LOCK_FILE), JSON.stringify({ deviceId: 'otherxxxxx', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 't0', dir: '/mnt/elsewhere/.ebiki-store/x', machineHash: 'bbbbbbbbbbbbbbbb' }))
+    expect(lock({ pid: 4200, port: 3001, machineHash: 'aaaaaaaaaaaaaaaa' }).ok).toBe(false)
+  })
+  it('the record carries our machine hash', () => {
+    lock({ machineHash: 'aaaaaaaaaaaaaaaa' })
+    expect(onDisk().machineHash).toBe('aaaaaaaaaaaaaaaa')
+  })
+})
+
+describe('the same folder by two mounts (review A2 H1: no inode match across mounts)', () => {
+  it('a probe file seen through the holder\'s path proves the same folder: never taken as a copy', () => {
+    alive.add(4100)
+    fs.mkdirSync(dir, { recursive: true })
+    const alt = dir + '-mount2'
+    fs.symlinkSync(dir, alt, 'dir')
+    fs.writeFileSync(path.join(dir, LOCK_FILE), JSON.stringify({ deviceId: 'k3m9q2x7ab', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock, token: 't0', dir: alt }))
+    const noInode = { ...fs, statSync: (p, ...r) => { const s = fs.statSync(p, ...r); return Object.assign(Object.create(Object.getPrototypeOf(s)), s, { ino: 0 }) } }
+    expect(lock({ pid: 4200, port: 3001, fs: noInode }).ok).toBe(false)
+    expect(fs.readdirSync(dir).filter((n) => n.includes('probe'))).toEqual([])
+  })
+  it('sameFolder: equal paths, a link, a probe; another folder or a missing one is not the same', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const other = dir + '-copy'
+    fs.mkdirSync(other)
+    fs.symlinkSync(dir, dir + '-link', 'dir')
+    expect(sameFolder(fs, dir, dir)).toBe(true)
+    expect(sameFolder(fs, dir, dir + '-link')).toBe(true)
+    expect(sameFolder(fs, dir, other)).toBe(false)
+    expect(sameFolder(fs, dir, '/no-such-place-q/x')).toBe(false)
   })
   it('lockLooksHeld: a fresh lock of another token is held; ours, a stale one, a missing or torn one are not', () => {
     fs.mkdirSync(dir, { recursive: true })

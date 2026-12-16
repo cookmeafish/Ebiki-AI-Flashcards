@@ -9,30 +9,30 @@
 // written by every server on every computer lost updates (review A H1). Older builds' `store-device.json` is read
 // once, only as the source of `copiedFrom`, and never written.
 //
-// SHAPE: { byMachine: { <machine hash, or 'none' when unreadable>: { deviceId, dir, hostname, createdAt,
-// copiedFrom?, movedFrom? } }, ...unknown keys kept }. Keyed by the machine hash, so two cloned machines with one host
-// name sharing an app folder keep one stable entry EACH (one entry per host name made them swap ids at every start:
-// reviews A M1, B H1). The machine id is kept only as an HMAC with a fixed app key (like systemd's app-specific machine
-// id): never raw, never a plain hash that could be matched; never changed later (that would re-key every entry).
+// SHAPE: { byMachine: { <machine hash>: { deviceId, dir, hostname, createdAt, copiedFrom?, movedFrom?,
+// upgradedFrom? } }, ...unknown keys kept }. Keyed by the machine hash, so two cloned machines with one host name keep
+// one stable entry EACH (one entry per host name made them swap ids at every start: reviews A M1, B H1). The machine
+// id is kept only as an HMAC with a fixed app key (like systemd's app-specific machine id): never raw, never a plain
+// hash that could be matched; never changed later (that would re-key every entry).
+//   - the machine id unreadable: NO id this session, nothing read or written (a guess handed one machine another's id);
 //   - this machine's entry, this folder: its id;
-//   - this machine's entry naming another folder: the SAME folder by another path (compared as files, never path
-//     strings: review A M2) keeps the id; a MOVE (the old folder's file is gone, its parent still there) keeps it and
-//     re-saves the new folder; a COPY (the old file still there, or its drive missing) mints a new id, `copiedFrom`;
-//   - no entry for this machine: an entry saved while the machine id was unreadable ('none') is adopted; else a new id;
-//   - the machine id unreadable now: the 'none' entry, or the ONE entry there is; several = no id (never a guess);
+//   - this machine's entry naming another folder: the SAME folder by another path (compared as files, then by a probe
+//     file: reviews A M2, A2 H1) keeps the id; a MOVE (the old folder's file is gone, its parent still there) keeps it
+//     and re-saves the new folder; a COPY (the old file still there, or its drive missing) mints a new id, `copiedFrom`;
+//   - no entry for this machine: an upgrade keeps the older builds' id (below); else a new id;
 //   - an own entry this build cannot read (a newer build's shape): no id this session, nothing written (review A M4).
 // A file that cannot be READ (not missing) throws and is left alone. A torn or non-JSON read is read again after a
 // pause (another server mid-write on Windows: review B H2); still not JSON, or JSON that is not an object, is copied
 // aside as `.corrupt-<stamp>` and a new id is minted. A JSON object of an unknown shape is kept and added to.
 import crypto from 'crypto'
 import path from 'path'
+import { sameFolder } from './writerLock.js'
 
 export const IDENTITY_FILE = 'store-device.json' // older builds (Phase 1), read only
 export const HOST_IDENTITY_FILE = 'identity.json'
 const ID_RE = /^[0-9a-z]{10}$/
 const ALPHABET = '0123456789abcdefghjkmnpqrstvwxyz' // base32 without i, l, o, u (never misread)
 const MACHINE_KEY = 'ebiki-device-machine-v1' // fixed app key of the HMAC: never change it (it would re-key every entry)
-const NONE = 'none'
 
 export const identityPath = (selfDir, env = process.env) => (env.EBIKI_LOCAL_DIR || selfDir).replace(/[\\/]+$/, '') + '/' + IDENTITY_FILE
 
@@ -80,9 +80,6 @@ const defaultRealDir = (fs) => (dir) => {
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-')
 const validEntry = (e) => !!e && typeof e === 'object' && ID_RE.test(e.deviceId || '')
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
-const sameFile = (fs, a, b) => {
-  try { const x = fs.statSync(a), y = fs.statSync(b); return !!x.ino && x.ino === y.ino && x.dev === y.dev } catch { return false }
-}
 const waitMs = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms) } catch { /* no wait */ } }
 
 // Returns { deviceId, minted, copiedFrom? }, or null when this server has no id this session (a reader with no entry,
@@ -91,11 +88,26 @@ export function loadIdentity({ file, dir, hostname, machineHash: mh = '', legacy
   const real = realDir || defaultRealDir(fs)
   const host = String(hostname || '')
   const here = real(dir)
-  const key = mh || NONE
+  // The machine id unreadable: no id this session, nothing read or written (reviews A2 M2, B2 N-M1: every fallback
+  // guess could hand one machine another's id, and later its answers).
+  if (!mh) return null
+  const key = mh
   const answer = (e, minted) => ({ deviceId: e.deviceId, minted, ...(e.copiedFrom ? { copiedFrom: e.copiedFrom } : {}) })
-  const legacyId = () => {
-    if (!legacyFile) return undefined
-    try { const v = JSON.parse(readUtf8(legacyFile)); const e = v?.byHost?.[host] ?? (v?.hostname === host ? v : null); return validEntry(e) ? e.deviceId : undefined } catch { return undefined }
+  const legacyEntry = () => {
+    if (!legacyFile) return null
+    try { const v = JSON.parse(readUtf8(legacyFile)); const e = v?.byHost?.[host] ?? (v?.hostname === host ? v : null); return validEntry(e) ? e : null } catch { return null }
+  }
+  // An id held by another store folder beside ours (another machine sharing this app folder).
+  const heldBySibling = (id) => {
+    const own = path.dirname(path.resolve(file))
+    const root = path.dirname(own)
+    let names = []
+    try { names = fs.readdirSync(root) } catch { return false }
+    return names.some((n) => {
+      const d = path.join(root, n)
+      if (d === own) return false
+      try { return Object.values(JSON.parse(readUtf8(path.join(d, path.basename(file))))?.byMachine || {}).some((e) => e?.deviceId === id) } catch { return false }
+    })
   }
   const fresh = (copiedFrom) => {
     let deviceId = randomId()
@@ -129,34 +141,34 @@ export function loadIdentity({ file, dir, hostname, machineHash: mh = '', legacy
     writeFileAtomic(file, JSON.stringify({ ...base, byMachine: next }, null, 2) + '\n')
   }
 
-  // Which entry is ours.
-  let k = key
-  if (!mh) {
-    const keys = Object.keys(map)
-    if (keys.includes(NONE)) k = NONE
-    else if (keys.length === 1) k = keys[0]
-    else if (keys.length > 1) return null // several machines saved and ours unreadable: never a guess
-  }
+  const k = key
   let entry = map[k]
   if (entry !== undefined && !validEntry(entry)) return null // a newer build's own entry: no id, nothing written
-  if (entry === undefined && mh && validEntry(map[NONE])) {
-    // Saved while this machine's id was unreadable: adopt it under the hash (same id).
-    if (!write) return answer(map[NONE], false)
-    entry = map[NONE]
-    save({ [key]: entry }, [NONE])
-    return answer(entry, false)
-  }
   if (entry === undefined) {
     if (!write) return null
-    const e = fresh(legacyId())
+    // An UPGRADE from the older builds' store-device.json: its entry for this host AND this folder keeps its id (a new
+    // id on every upgrade left the old signature looking like a second computer: review A2 L2), unless another
+    // machine's store folder here already holds that id (a same-name machine sharing this app folder upgraded first).
+    // Any other older entry (another folder: a copy that carried the file along) is only named as copiedFrom.
+    const old = legacyEntry()
+    if (old && old.dir && (old.dir === here || sameFolder(fs, here, old.dir)) && !heldBySibling(old.deviceId)) {
+      const e = { deviceId: old.deviceId, dir: here, hostname: host, createdAt: old.createdAt || new Date().toISOString(), upgradedFrom: IDENTITY_FILE }
+      save({ [key]: e })
+      return answer(e, false)
+    }
+    const e = fresh(old?.deviceId)
     save({ [key]: e })
     return answer(e, true)
   }
 
   // Our entry: same folder, or a move, or a copy.
   if (!entry.dir || entry.dir === here) return answer(entry, false)
-  const oldFile = path.join(entry.dir, path.relative(path.resolve(dir), path.resolve(file)))
-  if (sameFile(fs, oldFile, file)) return answer(entry, false) // this folder by another path
+  const storeHere = path.dirname(path.resolve(file))
+  const storeThere = path.join(entry.dir, path.relative(path.resolve(dir), storeHere))
+  const oldFile = path.join(storeThere, path.basename(file))
+  // This folder by another path (a link, a drive letter, a second mount: compared as files, then by a probe; review
+  // A2 H1 minted a new id on every tick for two mounts of one share).
+  if (sameFolder(fs, storeHere, storeThere)) return answer(entry, false)
   if (!write) return null
   let copy = false
   try {

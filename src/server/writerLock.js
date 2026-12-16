@@ -39,6 +39,14 @@ export function hostStoreDir(localDir, host) {
   return path.join(String(localDir).replace(/[\\/]+$/, ''), STORE_LOCAL_DIR, `host-${key}`)
 }
 
+// Each computer's store folder (review B2 N-M2: a Mac's host name changes with the network, and two same-name
+// machines shared a host folder): `.ebiki-store/machine-<keyed machine hash>/` whenever the machine id reads, else the
+// host folder above. Only a real 16-hex hash ever becomes a path.
+export function storeDirFor(localDir, { machineHash, host } = {}) {
+  if (/^[0-9a-f]{16}$/.test(String(machineHash ?? ''))) return path.join(String(localDir).replace(/[\\/]+$/, ''), STORE_LOCAL_DIR, `machine-${machineHash}`)
+  return hostStoreDir(localDir, host)
+}
+
 // True when `a` and `b` are the same file reached by any path (device + inode); false when either cannot be read or
 // the file system gives no inode (never guessed equal).
 function sameFile(fs, a, b) {
@@ -47,6 +55,23 @@ function sameFile(fs, a, b) {
     return !!x.ino && x.ino === y.ino && x.dev === y.dev
   } catch { return false }
 }
+
+// True when the folders `mine` and `other` are one folder by any path. Path string, then device + inode, then a PROBE:
+// a file only we name, made in `mine` and looked for through `other` (two mounts of one share have different devices
+// and may report no inode: review A2 H1 took the lock and minted an id on every tick). A missing or unreadable
+// `other`, or a probe that cannot be made, is NOT the same folder.
+export function sameFolder(fs, mine, other) {
+  if (typeof other !== 'string' || !other) return false
+  if (path.resolve(mine) === path.resolve(other)) return true
+  if (sameFile(fs, mine, other)) return true
+  const name = `.same-${crypto.randomBytes(6).toString('hex')}.probe`
+  try { createExclusive(fs, path.join(mine, name), 'probe', name) } catch { return false }
+  try { return fs.existsSync(path.join(other, name)) } catch { return false } finally { try { fs.rmSync(path.join(mine, name), { force: true }) } catch { /* harmless */ } }
+}
+
+// The same MACHINE as us: same host name and the same machine hash (two records without one, both from a server that
+// could not read it, count as the same). Only then does a holder's pid mean anything here.
+const sameMachine = (h, host, machineHash) => h.host === host && (h.machineHash || '') === (machineHash || '')
 
 // A cheap look before a refused server tries again: the holder record while another holder's beat is fresh AND it names
 // this folder (by path or as the same file). Ours, stale, missing, unreadable, or carried along by a copied app folder
@@ -98,12 +123,12 @@ export function lockTick({ lock, holdLock, onWon, onLost }) {
   return 'won'
 }
 
-export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port, now = () => Date.now(), fs, isPidAlive = defaultIsPidAlive, staleMs = LOCK_STALE_MS, token: given, legacyFile = null }) {
+export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port, now = () => Date.now(), fs, isPidAlive = defaultIsPidAlive, staleMs = LOCK_STALE_MS, token: given, storeRoot = null, machineHash = '' }) {
   const file = path.join(dir, LOCK_FILE)
   const here = path.resolve(dir)
   const token = given || crypto.randomBytes(8).toString('hex')
   const tag = `${pid}-${token}`
-  const record = () => JSON.stringify({ deviceId, pid, host, port, beatAt: now(), token, dir: here })
+  const record = () => JSON.stringify({ deviceId, pid, host, port, beatAt: now(), token, dir: here, ...(machineHash ? { machineHash } : {}) })
   const parse = (text) => { try { const v = JSON.parse(String(text).replace(/^﻿/, '')); return v && typeof v === 'object' ? v : null } catch { return null } }
   const readRaw = (f) => { try { return fs.readFileSync(f, 'utf8') } catch { return null } }
   const ours = () => parse(readRaw(file))?.token === token
@@ -180,12 +205,22 @@ export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port
   }
   const refused = (h) => ({ ok: false, holder: { pid: h?.pid ?? null, host: h?.host ?? null, port: h?.port ?? null, beatAt: h?.beatAt ?? null } })
 
-  // An OLDER build on this computer locks `.ebiki-store/.writer` (`legacyFile`) and never looks here: while its lock is
-  // fresh and its process alive, this server reads only (else both would write). Another computer's older lock in a
-  // shared app folder is that computer's, not ours.
-  if (legacyFile) {
-    const old = parse(readRaw(legacyFile))
-    if (old && old.host === host && old.token !== token && isPidAlive(old.pid) && Number.isFinite(old.beatAt) && Math.abs(now() - old.beatAt) < staleMs) return refused(old)
+  // Other store folders of THIS computer (`storeRoot`): an older build's `.ebiki-store/.writer`, or a sibling folder of a
+  // server that read the machine id differently (one read it, one could not). While such a lock is fresh, its process
+  // alive and it is this machine's (same host; a missing hash on either side counts as ours: the safe side is to read
+  // only), this server reads only, else both would write. Another machine's lock (another host, or both hashes known
+  // and different) is not ours.
+  if (storeRoot) {
+    const own = path.resolve(file)
+    let names = []
+    try { names = fs.readdirSync(storeRoot) } catch { /* no store yet */ }
+    for (const f of [path.join(storeRoot, LOCK_FILE), ...names.map((n) => path.join(storeRoot, n, LOCK_FILE))]) {
+      if (path.resolve(f) === own) continue
+      const o = parse(readRaw(f))
+      if (!o || o.token === token || o.host !== host) continue
+      if (o.machineHash && machineHash && o.machineHash !== machineHash) continue
+      if (isPidAlive(o.pid) && Number.isFinite(o.beatAt) && Math.abs(now() - o.beatAt) < staleMs) return refused(o)
+    }
   }
   let last = null
   for (let attempt = 0; attempt < 12; attempt++) {
@@ -201,13 +236,14 @@ export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port
       takeOver = age >= staleMs
     } else {
       const fresh = Number.isFinite(h.beatAt) && Math.abs(now() - h.beatAt) < staleMs
-      const sameFolder = !h.dir || h.dir === here
       if (h.pid === pid && h.host === host && h.token === token) takeOver = true // our own record: take it back
-      // Carried along by a copied app folder: it names another folder that is not THIS one by another path (a link, a
-      // second drive letter: compared as files, never as path strings).
-      else if (!sameFolder && !sameFile(fs, path.join(h.dir, LOCK_FILE), file)) takeOver = true
-      else if (h.host === host) takeOver = !(isPidAlive(h.pid) && fresh)
-      else takeOver = !fresh
+      // Another machine (another host, or our host name with another machine hash): only its beat counts. Its pid
+      // means nothing here, and a lock naming another mount path is that machine's view of this folder, not a copy.
+      else if (!sameMachine(h, host, machineHash)) takeOver = !fresh
+      // This machine: carried along by a copied app folder = it names a folder that is not THIS one by any path (a
+      // link, a second drive letter, a second mount: sameFolder compares as files, then by a probe).
+      else if (h.dir && h.dir !== here && !sameFolder(fs, dir, h.dir)) takeOver = true
+      else takeOver = !(isPidAlive(h.pid) && fresh)
     }
     if (!takeOver) return refused(h)
     // Removed only under the mutex and only if it is still exactly what we judged (another taker may have replaced
