@@ -1,0 +1,185 @@
+// The outbox drain (plan docs/plans/2026-12-16-card-store-phase3-outbox.md, Task D). Server side, run ONLY by the
+// server holding this computer's writer lock. Sends queued answers to Anki through the same engine the page uses
+// (record.js), so every at-most-once rule holds; the outbox file itself is the "in doubt" mark (written `sending`
+// BEFORE each call). One run, in order:
+//   1. lock held and no data-folder switch, else nothing;
+//   2. settled answers leave (dropped at once, done once the mirror was read after them);
+//   3. a mirror refresh reads the LIVE Anki and names its collection (G3): no live read, nothing is sent;
+//   4. AnkiWeb pulled first (phone reviews must be in Anki before we compare), at most every PULL_EVERY_MS; an
+//      unreachable AnkiWeb waits unless the learner pressed Send anyway, which skips ONLY this step;
+//   5. answers left `sending` by a crash and `uncertain` ones are settled from Anki's review log, never resent blindly;
+//   6. per card, oldest answer first: a review elsewhere newer than the card state the question was built from is a
+//      CONFLICT (kept for the learner); else `sending` is written, then the engine answers it.
+import { recordRatingsWith, correctRatingWith } from './record.js'
+import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor } from '../core/outbox.js'
+import { readItems, writeItem, removeItem } from '../core/adapters/outboxFs.js'
+
+export const PULL_EVERY_MS = 10 * 60 * 1000
+const LIVE = new Set(['unchanged', 'updated', 'switched', 'rebuilt']) // refresh outcomes that read the live Anki
+const signedOut = (e) => /auth not configured/i.test(String(e?.message || e || ''))
+
+export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic, holdsLock, switching, refresh, mirrorReadAt = () => 0, now = () => Date.now(), sleep, log = () => {} }) {
+  let lastPullAt = -Infinity
+  let waitingAnkiWeb = false
+  let liveKey = null
+  let running = null
+
+  const load = () => {
+    const r = readItems({ storeDir, fs, readUtf8, now })
+    if (!r.ok) throw new Error(`outbox unreadable: ${r.error}`)
+    return r
+  }
+  const save = (item) => writeItem({ storeDir, item, fs, writeFileAtomic })
+  const step = (item, ev) => { const next = transition(item, ev, now()); save(next); return next }
+  const reviewsOf = async (cardIds) => {
+    if (!cardIds.length) return {}
+    const r = (await ask('getReviewsOfCards', { cards: cardIds })) || {}
+    const out = {}
+    for (const id of cardIds) out[id] = Array.isArray(r[id]) ? r[id] : Array.isArray(r[String(id)]) ? r[String(id)] : []
+    return out
+  }
+  // Review-log ids of OUR earlier sends of a card (a done or uncertain answer's send window), so they are never
+  // mistaken for a review elsewhere.
+  const oursFor = (cardId, all, rows) => {
+    const windows = all.filter((i) => i.cardId === cardId && i.sentAt && (i.state === 'done' || i.state === 'uncertain'))
+      .map((i) => [i.sentAt - 1000, (i.changedAt || i.sentAt) + 1000])
+    return rows.map((r) => Number(r.id)).filter((id) => windows.some(([a, b]) => id >= a && id <= b))
+  }
+
+  async function runOnce({ sendAnyway = false } = {}) {
+    if (!holdsLock()) return { done: 'skipped', reason: 'not the writer' }
+    if (switching()) return { done: 'skipped', reason: 'data folder switching' }
+    let { items } = load()
+
+    // 2. settled answers leave
+    const readAt = mirrorReadAt() || 0
+    for (const it of items) {
+      if (it.state === 'dropped' || (it.state === 'done' && readAt > (it.changedAt || 0))) removeItem({ storeDir, item: it, fs, now })
+    }
+    items = load().items
+    if (!items.some((i) => i.state === 'pending' || i.state === 'sending' || i.state === 'uncertain')) return { done: 'idle' }
+
+    // 3. the live collection
+    let r
+    try { r = await refresh() } catch (e) { r = { done: 'kept', reason: e?.message } }
+    if (!r || !LIVE.has(r.done) || !r.key) return { done: 'waiting', reason: r?.reason || 'Anki not read' }
+    liveKey = r.key
+    if (!holdsLock() || switching()) return { done: 'skipped', reason: 'lost the writer lock' }
+
+    // 4. AnkiWeb first
+    if (now() - lastPullAt >= PULL_EVERY_MS) {
+      try {
+        await ask('sync', {})
+        lastPullAt = now()
+        waitingAnkiWeb = false
+      } catch (e) {
+        if (signedOut(e)) { lastPullAt = now(); waitingAnkiWeb = false } else if (!sendAnyway) {
+          waitingAnkiWeb = true
+          return { done: 'waiting', reason: 'AnkiWeb' }
+        }
+      }
+    }
+
+    // 5. answers in doubt (this collection only)
+    const unsure = items.filter((i) => (i.state === 'sending' || i.state === 'uncertain') && i.collectionKey === liveKey)
+    if (unsure.length) {
+      const rows = await reviewsOf([...new Set(unsure.map((i) => i.cardId))])
+      for (let it of unsure) {
+        if (it.state === 'sending') it = step(it, { type: 'threw' }) // a crash between the mark and the outcome
+        step(it, { type: 'settled', ...settleFromRevlog(it, rows[it.cardId]) })
+      }
+      items = load().items
+    }
+
+    // 6. send
+    const todo = nextToSend(items, { collectionKey: liveKey })
+    if (!todo.length) return { done: 'sent', sent: 0 }
+    const rows = await reviewsOf([...new Set(todo.map((i) => i.cardId))])
+    const ready = []
+    for (const it of todo) {
+      const other = isConflict(it, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
+      if (other) { step(it, { type: 'conflict', review: other }); continue }
+      if (it.kind === 'correctRating' && !it.preSchedule) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
+      ready.push(it)
+    }
+    let sent = 0
+    // Corrections one by one; answers grouped by deck in answer order (the reviewer runs per deck).
+    const groups = []
+    for (const it of ready) {
+      const last = groups[groups.length - 1]
+      if (it.kind === 'rating' && last && last.kind === 'rating' && last.deck === it.deck) last.items.push(it)
+      else groups.push({ kind: it.kind, deck: it.deck, items: [it] })
+    }
+    for (const g of groups) {
+      if (!holdsLock() || switching()) break
+      if (g.kind === 'correctRating') {
+        let it = step(g.items[0], { type: 'send' })
+        try {
+          await correctRatingWith(ask, { cardId: it.cardId, ease: it.ease, preSchedule: it.preSchedule }, { revlogId: () => revlogIdFor(it.key, it.answeredAt) })
+          step(it, { type: 'recorded', ease: it.ease }); sent++
+        } catch (e) {
+          log(`correction ${it.key} in doubt: ${e?.message}`)
+          step(it, { type: 'threw' })
+        }
+        continue
+      }
+      const byCard = new Map(g.items.map((it) => [it.cardId, step(it, { type: 'send' })]))
+      const notDue = new Set()
+      const settle = (cardId, ev) => { const it = byCard.get(cardId); if (it) { byCard.delete(cardId); step(it, ev) } }
+      const out = await recordRatingsWith(ask, {
+        deck: g.deck,
+        ratings: g.items.map((it) => ({ cardId: it.cardId, ease: it.ease, rating: it.rating, front: `card ${it.cardId}` })),
+        preSchedule: (cardId) => byCard.get(cardId)?.preSchedule || undefined,
+        sleep,
+        revlogId: (cs) => { const it = byCard.get(cs.cardId); return revlogIdFor(it?.key || String(cs.cardId), it?.answeredAt || now()) },
+        hooks: {
+          recorded: (cs) => {
+            if (notDue.has(cs.cardId)) settle(cs.cardId, { type: 'refused', reason: 'notDue' })
+            else { settle(cs.cardId, { type: 'recorded', ease: cs.ease }); sent++ }
+          },
+          notOurs: (cardId) => notDue.add(cardId),
+          markUncertain: () => {}, // the item's own `sending` state is the mark
+          clearUncertain: () => {},
+          uncertainSince: () => undefined, // settled above from the log, before this run's sends
+          forgetUncertain: () => {},
+        },
+      })
+      for (const cs of out.failed || []) settle(cs.cardId, { type: 'threw' })
+      // Anything neither recorded nor failed stays `sending`: the next run settles it from the log.
+    }
+    return { done: 'sent', sent }
+  }
+
+  return {
+    // One run at a time; a run asked for while one runs waits for it and then runs.
+    run(opts) {
+      const go = () => runOnce(opts).catch((e) => { log(`drain failed: ${e?.message || e}`); return { done: 'failed', reason: e?.message } })
+      running = (running || Promise.resolve()).then(go, go)
+      return running
+    },
+    status() {
+      const r = readItems({ storeDir, fs, readUtf8, now })
+      if (!r.ok) return { ok: false, error: r.error }
+      const counts = {}
+      for (const i of r.items) counts[i.state] = (counts[i.state] || 0) + 1
+      const waiting = r.items.filter((i) => i.state === 'pending' || i.state === 'sending' || i.state === 'uncertain')
+      const other = liveKey ? waiting.filter((i) => i.collectionKey !== liveKey).length : 0
+      return {
+        ok: true, counts, damaged: r.damaged, waitingAnkiWeb,
+        oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
+        wrongCollection: other ? { live: liveKey, waiting: other } : null,
+        attention: r.items.filter((i) => i.state === 'conflict' || i.state === 'refused')
+          .map(({ key, cardId, deck, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, cardId, deck, ease, rating, answeredAt, state, reason, otherReview })),
+      }
+    },
+    // The learner's click on a conflict or a refused answer. Only the lock holder writes.
+    resolve(key, action) {
+      if (!holdsLock()) throw new Error('only the writer resolves outbox answers')
+      const it = load().items.find((i) => i.key === key)
+      if (!it) throw new Error(`no outbox answer ${key}`)
+      if (action === 'drop') return step(it, { type: 'drop' })
+      if (action === 'recordAnyway') return step(it, { type: 'recordAnyway' })
+      throw new Error(`unknown action ${action}`)
+    },
+  }
+}
