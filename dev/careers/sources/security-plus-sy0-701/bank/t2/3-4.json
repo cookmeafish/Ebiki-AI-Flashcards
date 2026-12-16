@@ -997,9 +997,9 @@
    "law: health records stay in the country"
   ],
   "decoys": {
-   "Latency over long distances": "a learner who knows the technical limit on distance but not the legal one picks this",
-   "The cost of a second data center": "a learner who thinks cost decides every site question picks this",
-   "The time staff need to travel there": "a learner who thinks of staffing first picks this"
+   "Geographic access restrictions": "a learner who confuses limits on where users may connect from with limits on where data may be stored picks this",
+   "Data classification rules": "a learner who thinks the records’ sensitivity label is what binds them to the country picks this",
+   "Permission restrictions": "a learner who confuses who may read the records with where they may sit picks this"
   },
   "src": "card key points (too far can add legal sovereignty issues); chapter d3 section \"Geographic dispersion of sites and backups\" step 4"
  },
@@ -1164,7 +1164,7 @@
    "Line 2": "a learner who thinks a protected vault counts as offsite picks this",
    "Line 3": "a learner who thinks a different floor counts as another location picks this"
   },
-  "src": "card definition (offsite = another location or the cloud); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\""
+  "src": "card definition (offsite = another location or the cloud); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\"; NIST SP 800-34 Rev. 1 section 3.3 (read this run) lists heat-resistant and waterproof containers for backup media apart from offsite storage, so the ask is about location, not survival"
  },
  "i3-4-b37aeb7c.5": {
   "t2": "closest: i3-4-51b563e0.4 (data lost since the last backup after a crash); differs: here nightly onsite copies exist, and the site disaster leaves only the weekly offsite copy, so the offsite schedule decides.",
@@ -1437,7 +1437,7 @@
    "way in not yet found"
   ],
   "decoys": {
-   "Restore the Sunday backups at once": "a learner who thinks clean backups are enough picks this",
+   "Copy the Sunday backups onto new disks": "a learner who thinks protecting the clean copy comes first picks this",
    "Take snapshots of the encrypted servers": "a learner who reaches for any copy picks this",
    "Replicate the backups to another site": "a learner who confuses spreading copies with containment picks this"
   },
@@ -1495,8 +1495,8 @@
   ],
   "decoys": {
    "Asynchronous replication": "a learner who confuses the two modes picks this",
-   "Nightly snapshot copies": "a learner who thinks any copy meets a zero-loss need picks this",
-   "Weekly offsite backups": "a learner who confuses survival with zero loss picks this"
+   "Snapshots copied to the second site every minute": "a learner who thinks a very frequent copy equals no loss picks this",
+   "Logs shipped to the second site every five minutes": "a learner who knows log replay rebuilds data but forgets the unsent logs picks this"
   },
   "src": "card key points (sync vs async); chapter d3 section \"Replication (synchronous and asynchronous)\" table; NIST SP 800-209 (read this run) (synchronous replication is real time)"
  },
@@ -1650,9 +1650,9 @@
    "breaker tripped"
   ],
   "decoys": {
-   "A larger UPS for the storage system": "a learner who reaches for a UPS for any power gap picks this",
+   "A surge protector on that circuit": "a learner who treats every power protection device as a backup source picks this",
    "A generator for the whole building": "a learner who links every power fault with generators picks this",
-   "A third supply on the same circuit": "a learner who thinks more supplies fix a shared circuit picks this"
+   "Both supplies on one circuit with a higher-rated breaker": "a learner who blames the breaker rather than the shared circuit picks this"
   },
   "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\" (dual power supplies on separate circuits); NIST SP 800-53 Rev. 5 (read this run) PE-9 (1) (redundant, physically separated power cabling paths)"
  },
@@ -1816,7 +1816,7 @@
   "t2": "closest: none close; differs: no other question asks the UPS design choice.",
   "facts": [
    "instrument restarts on any interruption",
-   "even the switch to battery of a standby UPS"
+   "even a few milliseconds"
   ],
   "decoys": {
    "Standby UPS": "a learner who thinks every UPS is seamless picks this",

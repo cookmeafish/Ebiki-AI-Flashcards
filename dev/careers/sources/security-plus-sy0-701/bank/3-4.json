@@ -2035,7 +2035,7 @@
     "item": "i3-4-381665e2",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "115rmmb",
     "kind": "scenario",
     "level": 1,
@@ -2044,20 +2044,20 @@
     "neg": false,
     "stem": "A health insurer wants its recovery data center as far from headquarters as possible and plans to rent one in another country. National law requires member health records to stay inside the country.",
     "bullets": [],
-    "ask": "Which limit decides against this plan?",
+    "ask": "Which kind of rule decides against this plan?",
     "artifact": null,
     "options": [
       {
-        "t": "Latency over long distances",
+        "t": "Geographic access restrictions",
         "ok": false,
-        "item": "i3-4-381665e2",
-        "why": "Distance can slow some replication, but the law here forbids the site outright."
+        "item": "i3-3-413e22f2",
+        "why": "Geographic restrictions allow or block access by where a user is; they do not decide which country may store the records."
       },
       {
-        "t": "The cost of a second data center",
+        "t": "Data classification rules",
         "ok": false,
-        "item": "i3-4-33c884d9",
-        "why": "The insurer plans to pay for a site either way; the law is what rules this one out."
+        "item": "i3-3-45097d84",
+        "why": "Classification labels how sensitive the records are; it does not say which country may hold them."
       },
       {
         "t": "Data sovereignty rules",
@@ -2066,10 +2066,10 @@
         "why": "Laws on where data may be kept can require the distant site to stay inside the same country."
       },
       {
-        "t": "The time staff need to travel there",
+        "t": "Permission restrictions",
         "ok": false,
-        "item": "i3-4-33c884d9",
-        "why": "Travel time matters, but the law forbids moving the records abroad at all."
+        "item": "i3-3-00111565",
+        "why": "Permissions decide who may open the records, not where they may be stored."
       }
     ],
     "detail": "National law requires member health records to stay inside the country",
@@ -6784,7 +6784,7 @@
     "item": "i3-4-b37aeb7c",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "ep9wlm",
     "kind": "artifact",
     "level": 2,
@@ -6793,7 +6793,7 @@
     "neg": false,
     "stem": "An auditor reviews the backup inventory of a law firm whose offices fill one building.",
     "bullets": [],
-    "ask": "Which line describes a copy that would survive a fire destroying that building?",
+    "ask": "Which line describes the firm’s only offsite copy?",
     "artifact": {
       "type": "output",
       "lines": [
@@ -6820,7 +6820,7 @@
         "t": "Line 2",
         "ok": false,
         "item": "i3-4-b37aeb7c",
-        "why": "A vault in the basement of the same building is still onsite, however protected the room is."
+        "why": "A fire safe in the same building protects the tape, but it is still onsite."
       },
       {
         "t": "Line 3",
@@ -6838,7 +6838,7 @@
     "detail": "whose offices fill one building",
     "runner": null,
     "edge": null,
-    "explain": "Offsite means another location, away from the site's disasters. Another room, floor or basement vault in the same building is still onsite.",
+    "explain": "Offsite means another location. A fire safe or another floor in the same building is still onsite, however well it protects the media.",
     "source": {
       "card": "keyPoints",
       "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
@@ -7971,7 +7971,7 @@
     "item": "i3-4-0c39a8dc",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "117gyz",
     "kind": "scenario",
     "level": 1,
@@ -7984,10 +7984,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Restore the Sunday backups at once",
+        "t": "Copy the Sunday backups onto new disks",
         "ok": false,
         "item": "i3-4-0c39a8dc",
-        "why": "Restoring while the attackers still have a way in lets them encrypt the restored servers again."
+        "why": "New disks hold the same clean data; the attackers’ way in stays open, so the restored servers can be hit again."
       },
       {
         "t": "Make sure the cause is contained",
@@ -8226,7 +8226,7 @@
     "item": "i3-4-f4565630",
     "obj": "3.4",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "lt9vtt",
     "kind": "scenario",
     "level": 1,
@@ -8251,16 +8251,16 @@
         "why": "Asynchronous replication confirms writes first and copies them later, so the newest ones can be lost."
       },
       {
-        "t": "Nightly snapshot copies",
+        "t": "Snapshots copied to the second site every minute",
         "ok": false,
         "item": "i3-4-4a34f17a",
-        "why": "A nightly copy could lose a whole day of transactions."
+        "why": "Anything confirmed since the last snapshot copy is lost when the first site fails."
       },
       {
-        "t": "Weekly offsite backups",
+        "t": "Logs shipped to the second site every five minutes",
         "ok": false,
-        "item": "i3-4-b37aeb7c",
-        "why": "A weekly copy could lose days of transactions."
+        "item": "i3-4-48d966c0",
+        "why": "Anything confirmed since the last log shipment is lost when the first site fails."
       }
     ],
     "detail": "may not lose a single confirmed transaction",
@@ -8889,7 +8889,7 @@
     "item": "i3-4-627a7b0d",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "9jf102",
     "kind": "scenario",
     "level": 1,
@@ -8902,10 +8902,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "A larger UPS for the storage system",
+        "t": "A surge protector on that circuit",
         "ok": false,
-        "item": "i3-4-adfa5a90",
-        "why": "A UPS behind the tripped circuit loses its input too; a bigger one only lasts longer before it runs out."
+        "item": null,
+        "why": "A surge protector only passes on the power its circuit gives; with the breaker tripped it has none."
       },
       {
         "t": "A generator for the whole building",
@@ -8920,10 +8920,10 @@
         "why": "Supplies on separate circuits let one circuit fail while the other keeps the system up."
       },
       {
-        "t": "A third supply on the same circuit",
+        "t": "Both supplies on one circuit with a higher-rated breaker",
         "ok": false,
         "item": "i3-4-627a7b0d",
-        "why": "A third supply on the same circuit goes down with the other two."
+        "why": "One circuit is still a single point of failure, whatever its breaker."
       }
     ],
     "detail": "both are plugged into the same circuit",
@@ -9603,14 +9603,14 @@
     "item": "i3-4-adfa5a90",
     "obj": "3.4",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1wey3sz",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A laboratory instrument restarts its run whenever its power is interrupted, even for the moment a standby UPS takes to switch to battery.",
+    "stem": "A laboratory instrument restarts its run whenever its power is interrupted, even for a few milliseconds.",
     "bullets": [],
     "ask": "Which UPS design fits this instrument?",
     "artifact": null,
@@ -9640,7 +9640,7 @@
         "why": "A surge protector stores no energy and cannot carry the load at all."
       }
     ],
-    "detail": "even for the moment a standby UPS takes to switch to battery",
+    "detail": "even for a few milliseconds",
     "runner": null,
     "edge": null,
     "explain": "In an online (double conversion) UPS the load is always fed through the inverter, so a power failure needs no switch and causes no gap.",
