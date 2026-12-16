@@ -40,6 +40,8 @@ export default function AnswerQueueCard({ t, card, fieldLabel, hint, on, status,
       {(on || waiting > 0 || attention.length > 0 || status?.damaged > 0) && (
         <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
           {problem === 'collectionChanged' && <div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_collectionChanged')}</div>}
+          {/* Above the count, so it never reads as one of the answers that need the learner. */}
+          {status?.damaged > 0 && <div style={{ fontSize: 12, color: C.warning }}>{t(status.damaged === 1 ? 'outbox_damagedOne' : 'outbox_damaged', { n: status.damaged })}</div>}
           {problem === 'noDeviceId' &&<div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_noDeviceId')}</div>}
           <div style={{ fontSize: 12, color: C.ink }}>
             {waiting ? t(waiting === 1 ? 'outbox_waitingOne' : 'outbox_waiting', { n: waiting }) : attention.length ? t(attention.length === 1 ? 'outbox_needsYouListOne' : 'outbox_needsYouList', { n: attention.length }) : t('outbox_none')}
@@ -59,7 +61,6 @@ export default function AnswerQueueCard({ t, card, fieldLabel, hint, on, status,
             </div>
           )}
           {status?.wrongCollection && <div style={{ fontSize: 12, color: C.warning }}>{status.liveProfile ? t('outbox_wrongCollectionNamed', { n: status.wrongCollection.waiting, profile: status.liveProfile }) : t('outbox_wrongCollection')}</div>}
-          {status?.damaged > 0 && <div style={{ fontSize: 12, color: C.warning }}>{t(status.damaged === 1 ? 'outbox_damagedOne' : 'outbox_damaged', { n: status.damaged })}</div>}
           {attention.map((a) => (
             <div key={a.key} data-outbox-row={a.state} style={{ borderTop: `1px solid ${C.border}`, paddingTop: 8 }}>
               <div style={{ fontSize: 12, color: C.ink, lineHeight: 1.5 }}>{rowText(t, a)}</div>

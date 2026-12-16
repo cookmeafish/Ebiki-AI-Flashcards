@@ -130,6 +130,13 @@ try {
     const now = page.getByRole('button', { name: /study now/i })
     if (await now.count()) await now.first().click()
     await sleep(1500)
+    // The session setup screen: with the queue on and Anki closed, a calm line, never the "needs setting up" banner.
+    if (label.includes('closed')) {
+      await sleep(2500)
+      const main = (await page.locator('main').innerText().catch(() => '')) || ''
+      check(!/needs setting up/i.test(main) && /Anki is closed/i.test(main), `${label}: the setup screen is calm (no setup banner)`)
+      await shot(page, `${label}-setup`)
+    }
     const start = page.getByRole('button', { name: /^(▶\s*)?start/i })
     if (await start.count()) await start.first().click()
     const started = await waitFor(async () => !!(await box()), 40000)

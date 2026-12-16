@@ -158,6 +158,17 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
       explains it); the "locks into Anki in 4:57" timer with Anki closed is right with the switch on (the timer hands
       the answers to the queue); the one-second Anki banner flash and the reload that brought an old session back
       were not reproduced and stay open for the quality judge.
+18. **Quality judge (2026-12-16): 17 pass, 3 fail, 2 not walked; "not yet".** It confirmed the decision 17 fixes in the
+    real app (no card asked twice over three offline sessions; Add mine too = one review row). Fixed after it:
+    - 1 (the blocker): the Study Session setup screen showed the full "Anki needs setting up" banner before every
+      offline session (the walk's "one-second flash"). With the switch on it shows the calm line; outbox-check checks it.
+    - The countdown with Anki closed says the ratings are "saved here for Anki", never "lock into Anki".
+    - The deck chip is hidden until its numbers are read (a reload showed 0 · 0 · 0); Help says nothing then too.
+    - The counter tooltip covers answers that need the learner; on a phone those show as ⚠ beside ⏳; the damaged line
+      sits above the count.
+    - Left as is: item 7's red "could not reach the AI provider" toast (true, and the question underneath is now clean);
+      item 8 (decision 7); a second "Send anyway" for an "Add mine too" while AnkiWeb is still unread (it goes in as
+      soon as AnkiWeb answers); the AnkiWeb pull counting for 10 minutes (Phase 3 decision, unchanged).
 
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).

@@ -1277,7 +1277,7 @@ export default function App() {
   const [studyStats, setStudyStats] = useState({ easy: 0, good: 0, hard: 0, again: 0 })
   const studyStatsRef = useRef(studyStats) // live: exitStudy records history after awaiting a sync
   studyStatsRef.current = studyStats
-  const [studyDeckStats, setStudyDeckStats] = useState({ new_count: 0, learn_count: 0, review_count: 0 })
+  const [studyDeckStats, setStudyDeckStats] = useState({}) // {} = not read (after a reload): the chip and Help say nothing, never 0 · 0 · 0
   const [studyKnowledge, setStudyKnowledge] = useState(null)
   const [studyKnowledgeCount, setStudyKnowledgeCount] = useState(0)
   const [knowledgeFiles, setKnowledgeFiles] = useState([])
@@ -16912,7 +16912,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 const c = outboxStatus?.counts || {}
                 const waitN = (c.pending || 0) + (c.sending || 0) + (c.uncertain || 0)
                 const needN = (c.conflict || 0) + (c.refused || 0)
-                if (phoneHeader) return `⏳ ${waitN + needN}`
+                if (phoneHeader) return [waitN ? `⏳ ${waitN}` : null, needN ? `⚠ ${needN}` : null].filter(Boolean).join(' ')
                 return [
                   waitN ? t(waitN === 1 ? 'outbox_counterOne' : 'outbox_counter', { n: waitN }) : null,
                   needN ? t(needN === 1 ? 'outbox_counterNeedsOne' : 'outbox_counterNeeds', { n: needN }) : null,
@@ -18743,8 +18743,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                   </div>
                 </div>
                 {/* Anki can go down between Study-home and here — without this the deck dropdown is just empty */}
-                {ankiConnected === false && (
+                {/* With the answer queue on, a closed Anki is expected: the calm line, never the setup banner (the judge
+                    found the full "needs setting up" banner here before every offline session). */}
+                {ankiConnected === false && !outboxOn && (
                   <div style={{ maxWidth: 520, margin: '0 auto 10px' }}>{renderAnkiOfflineBanner()}</div>
+                )}
+                {ankiConnected === false && outboxOn && (
+                  <div data-outbox-offline-setup style={{ maxWidth: 520, margin: '0 auto 10px', fontSize: 12, color: 'var(--c-ink-dim)', lineHeight: 1.5 }}>{t('outbox_ankiClosedKeepStudying')}</div>
                 )}
                 {renderDeckGoneNote({ marginBottom: 12 })}
 
@@ -18988,7 +18993,11 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                       <div className="st-meta">
                         <span className="st-pill ink"><b>{completedCount}<span className="st-of">/{totalCards}</span></b>{t('cardsLabel')}</span>
                         <span className="st-pill"><b style={{ color: 'var(--c-brand)' }}>{activeCount}</b>{t('active')}</span>
-                        <span className="st-pill">{studyDeckStats.new_count || 0} {t('new')} · {studyDeckStats.learn_count || 0} {t('learn')} · {studyDeckStats.review_count || 0} {t('due')}</span>
+                        {/* Only numbers really read: after a reload with Anki closed they are unknown, and "0 · 0 · 0" beside
+                            cards still being asked read as wrong (quality judge 2026-12-16). */}
+                        {['new_count', 'learn_count', 'review_count'].some((k) => typeof studyDeckStats?.[k] === 'number') && (
+                          <span className="st-pill">{studyDeckStats.new_count || 0} {t('new')} · {studyDeckStats.learn_count || 0} {t('learn')} · {studyDeckStats.review_count || 0} {t('due')}</span>
+                        )}
                       </div>
                       <div className="st-actions">
                         {!studyWrappingUp && (
@@ -19496,7 +19505,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               const oldest = Math.min(...pending.map(c => c.gradedAt || studyNow))
                               const left = Math.max(0, oldest + STUDY_SYNC_GRACE_MS - studyNow)
                               const mm = Math.floor(left / 60000), ssn = Math.floor((left % 60000) / 1000)
-                              return t('study_lockCountdown', { time: `${mm}:${String(ssn).padStart(2, '0')}` })
+                              // Anki closed, queue on: they are saved here for Anki at the deadline, not "locked into Anki".
+                              return t(ankiConnected === false ? 'outbox_saveCountdown' : 'study_lockCountdown', { time: `${mm}:${String(ssn).padStart(2, '0')}` })
                             })() : t('study_autoSyncOff')}
                           </div>
                         )}

@@ -185,7 +185,7 @@ export function buildSystemPrompt(appContext) {
     if (ss.learning || ss.ebiSpeaks) parts.push(`Learning: ${ss.learning || 'not set'} · Ebi speaks: ${ss.ebiSpeaks || ss.learning || 'not set'}`)
     if (ss.questionDepth) parts.push(depthLine(ss))
     parts.push(`Session ratings so far: easy=${appContext.studyStats?.easy}, good=${appContext.studyStats?.good}, hard=${appContext.studyStats?.hard}, again=${appContext.studyStats?.again}`)
-    if (appContext.studyDeckStats) parts.push(`Deck queue: new=${appContext.studyDeckStats.new_count}, learning=${appContext.studyDeckStats.learn_count}, review=${appContext.studyDeckStats.review_count}`)
+    if (appContext.studyDeckStats && typeof appContext.studyDeckStats.new_count === 'number') parts.push(`Deck queue: new=${appContext.studyDeckStats.new_count}, learning=${appContext.studyDeckStats.learn_count}, review=${appContext.studyDeckStats.review_count}`)
     if (appContext.currentQuestion) {
       const cq = appContext.currentQuestion
       parts.push(`\nQUESTION CURRENTLY ON SCREEN (question ${cq.number}/${cq.of}, type ${cq.type}):\n"${cq.question}"`)
