@@ -8,6 +8,7 @@ import { planMirrorRefresh, applyChanges, collectionKey, emptyMirror } from '../
 import { readCurrentKey, loadMirror, saveMirror, parkMirror } from '../core/adapters/fsNode.js'
 
 export const BATCH = 500
+export const FULL_EVERY_MS = 24 * 60 * 60 * 1000 // a whole read once a day catches deletions and anything missed
 export const ALL_QUERY = 'deck:*'
 export const RECENT_QUERY = 'edited:1 OR rated:1'
 
@@ -68,7 +69,8 @@ export async function refreshMirror({ ask, storeDir, fs, readUtf8, writeFileAtom
     }
     mirror = loaded.mirror
   }
-  let read = await readFromAnki({ ask, full: full || !mirror, knownKey: mirror?.key })
+  const due = !mirror || !(mirror.fullAt >= 0) || now() - mirror.fullAt >= FULL_EVERY_MS
+  let read = await readFromAnki({ ask, full: full || due, knownKey: mirror?.key })
   if (!read.ok && read.needFull) read = await readFromAnki({ ask, full: true })
   if (!read.ok) return { done: 'kept', reason: read.error }
   let plan = planMirrorRefresh(mirror, read, { now: now() })
@@ -85,6 +87,30 @@ export async function refreshMirror({ ask, storeDir, fs, readUtf8, writeFileAtom
   if (plan.keep) return { done: 'kept', reason: plan.reason }
   saveMirror({ storeDir, mirror: applyChanges(mirror, plan), fs, writeFileAtomic })
   return { done: 'updated', key: read.key }
+}
+
+// The server's `ask`: one AnkiConnect (version 6) call over plain HTTP to this computer's Anki, with a time limit.
+// `request` is Node's http.request (passed in). Throws on any error, which makes the whole read a failed one.
+export function createAnkiAsk({ request, hostname = '127.0.0.1', port = 8765, limitMs = 120000 }) {
+  return (action, params = {}) => new Promise((resolve, reject) => {
+    const body = JSON.stringify({ action, version: 6, params })
+    const req = request({ hostname, port, path: '/', method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, (res) => {
+      let text = ''
+      res.setEncoding('utf8')
+      res.on('data', (c) => { text += c })
+      res.on('end', () => {
+        let data
+        try { data = JSON.parse(text) } catch { reject(new Error(`${action}: reply is not JSON`)); return }
+        if (!data || typeof data !== 'object' || !('result' in data)) { reject(new Error(`${action}: reply has no result`)); return }
+        if (data.error) { reject(new Error(`${action}: ${data.error}`)); return }
+        resolve(data.result)
+      })
+      res.on('error', reject)
+    })
+    req.setTimeout(limitMs, () => req.destroy(new Error(`${action}: timed out`)))
+    req.on('error', reject)
+    req.end(body)
+  })
 }
 
 // Serializes refreshes: a call while one runs joins it instead of starting a second.

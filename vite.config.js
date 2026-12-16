@@ -22,6 +22,10 @@ import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
+import { createAnkiAsk, createMirrorRefresher } from './src/cards/anki/mirror.js' // the Anki mirror (card store Phase 2)
+import { createAnkiMirrorRoute } from './src/cards/anki/mirrorRoute.js'
+// AnkiConnect's port: 8765 unless EBIKI_ANKI_PORT moves it (a fake AnkiConnect for checks, dev/fake-anki).
+const ANKI_PORT = Number(process.env.EBIKI_ANKI_PORT) > 0 ? Number(process.env.EBIKI_ANKI_PORT) : 8765
 import { mergeUsage } from './src/server/usageMerge.js'
 import { createTtsRoute } from './src/server/ttsRoute.js'
 import { createChatgptAuth, createChatgptRoute } from './src/server/chatgptAuth.js'
@@ -2818,7 +2822,7 @@ function apiPlugin() {
       })
 
       // AnkiConnect proxy: src/server/ankiProxy.js (timeouts, notRunning/timeout/timeoutChange/closed codes; tested).
-      server.middlewares.use('/api/anki', createAnkiProxy({ request: http.request }))
+      server.middlewares.use('/api/anki', createAnkiProxy({ request: http.request, port: ANKI_PORT }))
 
 
       // ── Offline-share guard for every data-backed endpoint ──────────────────
@@ -2964,6 +2968,26 @@ function apiPlugin() {
             res.end(JSON.stringify({ devices: listDevices({ dataDir: dataPath(), fs, readUtf8 }), self: identity?.deviceId || null, writer: !!lock?.ok }))
           } catch (e) { res.statusCode = 500; res.end(JSON.stringify({ error: 'could not read the device list' })) }
         })
+
+        // ── The Anki mirror, read only, in shadow (plan docs/plans/2026-12-16-card-store-phase2-mirror.md) ──
+        // A machine-local copy of this computer's Anki in .ebiki-store/anki-mirror/ (never on the share), refreshed
+        // only by the writer above (src/cards/anki/mirror.js): at start, and at most every 5 minutes while the page
+        // reports reads. /api/anki-mirror compares it with Anki's own answers and logs differences (ids only) to
+        // logs/anki-mirror.log. Nothing reads the mirror yet; deleting the folder undoes it. Off under vitest.
+        let runMirror = null
+        if (!process.env.VITEST && identity) {
+          const ask = createAnkiAsk({ request: http.request, port: ANKI_PORT })
+          const refreshAnkiMirror = createMirrorRefresher({ ask, storeDir: lockDir, fs, readUtf8, writeFileAtomic, holdsLock: () => !!lock?.ok && lock.isOurs(), switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS })
+          const said = { last: '' }
+          runMirror = () => refreshAnkiMirror().then((r) => {
+            const line = `${r.done}${r.reason ? `: ${r.reason}` : ''}`
+            if (line !== said.last) { said.last = line; console.log('[Anki mirror]', line) }
+            return r
+          })
+          const mirrorStart = () => { const t = setTimeout(() => { runMirror().catch(() => {}) }, 20000); t.unref?.() }
+          if (server.httpServer?.listening) mirrorStart(); else server.httpServer?.once('listening', mirrorStart)
+        }
+        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(SELF_DIR, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
       }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small

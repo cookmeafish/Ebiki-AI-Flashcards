@@ -84,7 +84,8 @@ facade test allows Anki search syntax only there, and the page never imports it)
   needs the collection's day. A card whose `mod` is newer than `readAt` is `stale`, not `diff`.
 - `logs/anki-mirror.log` lines: `diff`, `stale`, `skipped`, with ids only (never field text).
 - Client: after a successful answer to one of those three actions, `apiFetch` posts it, fire and forget, at most one
-  per action per 10 s. Never in the overlay. No await anywhere in the study path.
+  per action per 10 s (the overlay's reads count too: a read compare is harmless there). No await anywhere in the
+  study path.
 - `GET /api/anki-mirror/status` `{ key, readAt, counts, lastDiffAt }` for Help and debugging; not in `DATA_ROUTES`
   (machine-local).
 - Tests: route answers and the log lines, through `createAnkiMirrorRoute` with a temp folder.

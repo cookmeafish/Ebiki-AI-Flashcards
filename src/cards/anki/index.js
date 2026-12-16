@@ -47,7 +47,24 @@ async function ankiRequest(action, params = {}) {
   // AnkiConnect (version 6) always sends a `result` key, null for actions that return nothing. A reply without one is
   // not AnkiConnect (a proxy or stand-in answering something else): callers reading `result.length` threw engine text.
   if (!data || typeof data !== 'object' || !('result' in data)) throw new Error(ankiText('anki_errEmpty', 'Anki sent an empty reply. Check that Anki is open, then try again.'))
+  reportShadow(action, params, data.result)
   return data.result
+}
+
+// The card store's Phase 2 shadow check (docs/plans/2026-12-16-card-store-phase2-mirror.md): a few reads Anki just
+// answered go to the server, which compares the local mirror's answer and logs differences. Fire and forget, at most
+// one per action every 10 s, never awaited: nothing in the study path waits on it or sees it fail.
+const SHADOW_REPORTED = new Set(['cardsInfo', 'notesInfo', 'findCards'])
+const SHADOW_EVERY_MS = 10000
+const shadowLastAt = {}
+function reportShadow(action, params, result) {
+  if (!SHADOW_REPORTED.has(action) || !Array.isArray(result)) return
+  const now = Date.now()
+  if (now - (shadowLastAt[action] || 0) < SHADOW_EVERY_MS) return
+  shadowLastAt[action] = now
+  try {
+    apiFetch('/api/anki-mirror/shadow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, params, result }) }).catch(() => {})
+  } catch { /* never reaches the caller */ }
 }
 
 async function ankiPing() {
