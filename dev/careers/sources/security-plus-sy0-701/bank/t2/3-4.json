@@ -844,18 +844,18 @@
   "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" (Why it matters: stateless web servers scale best behind a load balancer); card example"
  },
  "i3-4-61e60577.3": {
-  "t2": "closest: i3-4-4d012c0f.3 (a cluster where a short pause is accepted, against fault tolerance); differs: here one shared data set that must never split decides clustering over load balancing.",
+  "t2": "closest: i3-4-61e60577.2 (stateless web servers that must grow: load balancing) and i3-4-4d012c0f.3 (a cluster moving an app to a standby, chosen by how long a pause is accepted); differs: here one shared data set that must never split into versions decides clustering over load balancing.",
   "facts": [
-   "two servers on one storage array",
-   "other must carry on with the same data at once",
-   "must never hold different versions of an order"
+   "order database",
+   "must keep running if its server fails",
+   "exactly one current version of every order"
   ],
   "decoys": {
-   "Two independent servers behind a load balancer": "a learner who applies the web server answer to a database picks this",
-   "A load balancer with health checks on both": "a learner who thinks detecting a failure is the same as taking over a role picks this",
-   "A nightly copy of the database to the other": "a learner who confuses a backup with a standby that carries on picks this"
+   "Two servers behind a load balancer, each with its own copy": "a learner who treats load balancing and clustering as the same availability design picks this",
+   "One larger server with spare disks and memory": "a learner who thinks a stronger single server removes the failure risk picks this",
+   "A standby server started by hand after a failure": "a learner who counts any spare server as high availability picks this"
   },
-  "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" (a database needs clustering because two independent copies would disagree; storage often shared)"
+  "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" (table rows Storage and Typical use; Why it matters: a database needs clustering because two independent copies would disagree). No NIST source read this run states it: chapter and card only (WEAK). T1: the chapter Scenario (two servers on one array) is not kept; the stem gives only the business need."
  },
  "i3-4-61e60577.4": {
   "t2": "closest: none close; differs: no other 3.4 question asks what keeps a split cluster from running as two halves.",
@@ -873,18 +873,18 @@
   "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" failover cluster step 3 (a quorum prevents a split cluster from running as two conflicting halves)"
  },
  "i3-4-61e60577.5": {
-  "t2": "closest: none close; differs: this decides active/active against an idle standby, a choice no other 3.4 question asks.",
+  "t2": "closest: i3-4-61e60577.3 (one data set: cluster over load balancing); differs: here the cluster stays and the decision is the cluster's mode, active/active against an idle standby.",
   "facts": [
-   "two costly servers",
+   "two costly servers in a database cluster",
    "one does no work unless the other fails",
-   "keep the cluster"
+   "concern is idle hardware"
   ],
   "decoys": {
-   "Adding a third cluster node that also waits": "a learner who thinks more nodes always improve a cluster picks this",
-   "Replacing the nodes with one server": "a learner who removes the idle node without seeing the lost cover picks this",
-   "Moving the standby to another site": "a learner who confuses the standby's place with its mode picks this"
+   "Powering the standby off until it is needed": "a learner who reads the concern as running cost rather than unused hardware picks this",
+   "Replacing both nodes with a load-balanced pair": "a learner who knows load balancing keeps every server busy but forgets a database needs one shared state picks this",
+   "Moving the standby to another site": "a learner who thinks a remote standby earns its keep as a recovery site picks this"
   },
-  "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" failover cluster step 4 (active/active: every node carries load; active/passive: standby waits idle, leaving hardware unused)"
+  "src": "chapter d3 section \"Load balancing vs clustering (high availability)\" step 4 (active/active: every node carries load; active/passive: standby waits idle). No NIST source read this run states it: chapter only (WEAK). Rewrite per review: ask no longer says 'while keeping the cluster'; the idle-node decoy and the separate-copies decoy replaced."
  },
  "i3-4-09c1e446.0": {
   "t2": "closest: i3-4-cd363a96.0 and i3-4-1b23bdb2.0 (what hot and cold sites are); differs: this asks the warm site itself.",
@@ -896,67 +896,68 @@
   "src": "card definition; chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" table"
  },
  "i3-4-09c1e446.1": {
-  "t2": "closest: i3-4-cd363a96.1 (a hot site costs the most); differs: this asks what a warm site still needs before use.",
+  "facts": [],
   "decoys": {
-   "It takes over the work within seconds of a failure": "a learner who overrates a warm site's readiness picks this",
-   "It needs its servers delivered before recovery starts": "a learner who underrates it as a cold site picks this",
-   "It costs more to keep than a hot site": "a learner who reverses the cost order picks this"
+   "Costlier than a hot site, ready sooner than a hot one": "a learner who confuses a warm site with the top of the range (hot or mirrored) picks this",
+   "Cheaper than a cold site, ready later than a cold one": "a learner who ranks warm below cold picks this",
+   "Cheaper than a cold site, ready sooner than a hot one": "a learner who thinks the middle option wins on both cost and speed picks this"
   },
-  "src": "card definition and key points; chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\""
+  "src": "SP 800-34 Rev. 1 3.4.3: \"Cold sites are the least expensive to maintain ... Partially equipped sites, such as warm sites, fall in the middle of the spectrum.\" 5.1.5: \"A warm site is more expensive than a cold site\"; \"Recovery to a warm site can take several hours to several days\"; cold \"could take several days to weeks\".",
+  "t2": "closest: i3-4-cd363a96.1 (a hot site costs more than warm or cold); differs: here the decision is the warm site's middle place on both cost and speed, not which site costs most."
  },
  "i3-4-09c1e446.2": {
-  "t2": "closest: i3-4-33c884d9.5 (picking a warm site from three needs, distance among them); differs: here the site type is named from what is installed and how data arrives, with no deadline or distance.",
   "facts": [
-   "servers and network gear already installed",
-   "staff load the most recent backup tapes after a disaster"
+   "plan rebuilds from the firm's own nightly copies",
+   "site is a warm site"
   ],
   "decoys": {
-   "A hot site": "a learner who sees installed servers and assumes hot picks this",
-   "A cold site": "a learner who sees data loaded at recovery time and assumes cold picks this",
-   "A mobile site": "a learner who is unsure of the variants picks this"
+   "Servers that hold the firm's current data": "a learner who confuses a warm site with a hot site picks this",
+   "Equipment set up to take over within minutes": "a learner who expects every recovery site to take over at once picks this",
+   "Staff who run the firm's systems every day": "a learner who confuses a warm site with a staffed hot site picks this"
   },
-  "src": "card example; chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" table"
+  "src": "SP 800-34 Rev. 1 5.1.5: \"Warm sites should have backup media readers that are compatible with the system's backup strategy.\" and \"the equipment is not loaded with the software or data required to operate the system.\"",
+  "t2": "closest: i3-4-09c1e446.0 (what a warm site is); differs: here the decision is the backup media readers a warm site needs to restore, which no other question asks."
  },
  "i3-4-09c1e446.3": {
-  "t2": "closest: none close; differs: this asks the data loss a warm site implies, which no site question asks.",
   "facts": [
-   "warm site restored from the nightly backup",
-   "main office destroyed in the afternoon"
+   "servers for order and payment systems",
+   "none for training portal or archive search",
+   "those can wait"
   ],
   "decoys": {
-   "Nothing at all": "a learner who thinks a warm site is kept current picks this",
-   "Every record the firm holds": "a learner who forgets the backups are restored there picks this",
-   "Only the last few minutes of work": "a learner who expects replication at every recovery site picks this"
+   "Acceptable: a warm site holds no systems until needed": "a learner who confuses a warm site with a cold site picks this, right verdict for the wrong reason",
+   "A gap: a warm site must run every system at once": "a learner who thinks a recovery site mirrors all of production picks this",
+   "A gap: the missing systems make it a cold site": "a learner who thinks partial equipment means a cold site picks this"
   },
-  "src": "chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" (warm: data not current, restored from backups; match backups to site: regular backups for warm)"
+  "src": "SP 800-34 Rev. 1 5.1.5: \"Warm sites may not have equipment to run all systems or all components of a system, but rather only enough to operate critical mission/business processes.\"",
+  "t2": "closest: i3-4-33c884d9.3 (claims on a hot site, archive on a cold one); differs: there systems are matched to site types, here the decision is that one warm site may cover only the critical systems."
  },
  "i3-4-09c1e446.4": {
-  "t2": "closest: i3-4-cd363a96.3 (a drill finding that a site is not hot); differs: here the drill shows the waiting equipment fell behind production, so the decision is upkeep of the warm site.",
   "facts": [
    "yearly drill",
-   "servers missed a year of OS and database updates",
-   "production received them"
+   "restore ran but application would not start",
+   "site OS and database versions a year behind production"
   ],
   "decoys": {
-   "Replicate the sales data to the warm site as it changes": "a learner who thinks data currency is every site's problem picks this",
-   "Move the warm site farther from the main office": "a learner who reaches for distance as the general site fix picks this",
-   "Restore the backups more often during the year": "a learner who blames the backups for a server mismatch picks this"
+   "Replace the site's servers with the newest hardware": "a learner who blames the hardware for a software mismatch picks this",
+   "Restore backups at the site more often": "a learner who thinks practice restores keep a site current picks this",
+   "Replicate production data to the site as it changes": "a learner who thinks data currency is every site's problem picks this"
   },
-  "src": "chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" (warm: partly configured; How to choose step 4: an untested site often lacks something essential); NIST SP 800-34 Rev. 1 5.2.1 (recovery is faster when hardware and software are standardized and compatible)"
+  "src": "Chapter d3 \"Hot site, warm site and cold site\" (warm: partly configured; How to choose step 4: an untested site often lacks something essential). SP 800-34 Rev. 1 5.1.5 (test site example): \"would require reverting to the current production level of the software\". 5.2.1: recovery is faster when hardware and software are standardized and compatible.",
+  "t2": "closest: i3-4-4a34f17a.4 (a reverted VM needs missed patches); differs: there a one-time patch after a rollback, here keeping a standby site's servers in the production change process."
  },
  "i3-4-09c1e446.5": {
-  "t2": "closest: i3-4-1b23bdb2.2 (a cold site plan must arrange getting servers and backups there); differs: here the warm site has servers, and the gap is backups kept only at the site that may be lost.",
   "facts": [
-   "warm site 200 km away",
-   "nightly backups on a backup server in the main office",
-   "nowhere else"
+   "warm site servers idle all year",
+   "network pays to maintain them"
   ],
   "decoys": {
-   "The warm site has no servers kept running": "a learner who thinks every recovery site must run constantly picks this",
-   "The warm site is too far from the main office": "a learner who worries about distance by habit picks this",
-   "The nightly backups run too rarely": "a learner who sees backups and thinks of frequency picks this"
+   "Run the critical systems' live work on it every day": "a learner who confuses a warm site with an active second production site picks this",
+   "Run other firms' work on it for a fee until a disaster": "a learner who confuses cost offset with shared or commercial sites picks this",
+   "Run a mirror of the main site's databases on it": "a learner who thinks keeping data current is the best use of idle servers picks this"
   },
-  "src": "chapter d3 section \"Hot site, warm site and cold site (recovery site comparison)\" (warm: data restored from backups); NIST SP 800-34 Rev. 1 5.2.1 (backup media stored offsite or at an alternate site)"
+  "src": "SP 800-34 Rev. 1 5.1.5: \"A warm site is more expensive than a cold site, as equipment is purchased and maintained at the warm site ... Some costs may be offset by using equipment for noncritical functions or for testing.\" Also: \"available equipment at an alternate facility that is running noncritical systems and that could be transitioned to run a critical system\".",
+  "t2": "closest: i3-4-1b23bdb2.5 (what makes up a cold site's cost); differs: there the cost is named, here the decision is how to offset a warm site's cost with testing and noncritical work."
  },
  "i3-4-381665e2.0": {
   "t2": "closest: i3-4-33c884d9.1 (readiness and distance as site factors); differs: this asks what dispersion itself is.",
@@ -968,26 +969,29 @@
   "src": "card definition; chapter d3 section \"Geographic dispersion of sites and backups\""
  },
  "i3-4-381665e2.1": {
-  "t2": "closest: i3-4-8f93d34f.4 (a deletion copied to both cluster nodes); differs: this asks the limit of distance as a protection, with no cluster and no backup choice.",
+  "facts": [],
   "decoys": {
-   "More distance between sites is always better": "a learner who has not met the latency and sovereignty limits picks this",
-   "Two zones of one region survive a regional disaster": "a learner who confuses zones with regions picks this",
-   "It removes the need for point-in-time backups": "a learner who thinks copies at many places replace backups picks this"
+   "The distance needed is a fixed figure set by standards": "a learner who expects a rule of thumb distance picks this",
+   "The distance needed is whatever crosses a national border": "a learner who equates far with abroad picks this",
+   "The distance needed is the farthest the budget allows": "a learner who thinks more distance is always better picks this"
   },
-  "src": "chapter d3 section \"Geographic dispersion of sites and backups\" (Common confusions: dispersion addresses disasters, not data corruption, which replicates everywhere; more distance is not always better; zones vs regions)"
+  "src": "SP 800-34 Rev. 1 3.4.3: \"the fixed site should be in a geographic area that is unlikely to be negatively affected by the same hazard as the organization's primary site.\" Chapter d3 dispersion steps 1 and 2, and \"More distance is not always better\".",
+  "t2": "closest: i3-4-381665e2.0 (what dispersion is); differs: here the decision is that the needed distance depends on the main site's hazards, not a fixed figure or a border."
  },
  "i3-4-381665e2.2": {
-  "t2": "closest: i3-4-33c884d9.5 (an offer on the same hurricane coast is rejected among three needs); differs: here the only question is the shared hazard of an existing pair of sites.",
   "facts": [
-   "main data center and hot site 6 km apart",
-   "both on the same active earthquake fault"
+   "main office on hurricane coast",
+   "recovery site 600 km inland",
+   "tapes 3 km from main office",
+   "site restores from those tapes"
   ],
   "decoys": {
-   "The hot site costs more than the credit union needs": "a learner who reads any hot site as overspending picks this",
-   "The hot site cannot keep its data current": "a learner who links distance with stale data picks this",
-   "The hot site's building is not earthquake rated": "a learner who hardens the building instead of moving the site picks this"
+   "The recovery site shares the main office's hurricane risk": "a learner who checks only the site, not the backups, picks this",
+   "The recovery site is too far from the main office": "a learner who recalls that too much distance can hurt picks this",
+   "The vault's tapes are offline, out of the network's reach": "a learner who thinks offline copies are a weakness picks this"
   },
-  "src": "card key points (protects against regional disasters); chapter d3 section \"Geographic dispersion of sites and backups\" steps 1 and 2"
+  "src": "Chapter d3 dispersion step 2: \"Place the alternate site and at least one backup copy outside the area those hazards could affect.\" SP 800-34 Rev. 1 3.4.3 (same hazard sentence).",
+  "t2": "closest: i3-4-b37aeb7c.3 (backups in the same room burned); differs: there the copy was onsite, here it is offsite but shares the main site's regional hazard."
  },
  "i3-4-381665e2.3": {
   "t2": "closest: i3-4-08d9118e.3 (one policy across providers); differs: this asks the legal limit on how far data may be dispersed.",
@@ -1004,31 +1008,31 @@
   "src": "card key points (too far can add legal sovereignty issues); chapter d3 section \"Geographic dispersion of sites and backups\" step 4"
  },
  "i3-4-381665e2.4": {
-  "t2": "closest: i3-4-f4565630.2 (zero data loss between close sites picks synchronous replication); differs: here the mode is set, and the decision is the latency cost that distance brings to it.",
   "facts": [
-   "no committed trades may be lost",
-   "every write confirmed at the second site first",
+   "zero committed trade loss",
+   "synchronous replication",
    "second site 3,000 km away"
   ],
   "decoys": {
-   "The distant site will share the main site's disasters": "a learner who misses that distance solves the shared disaster picks this",
-   "The distant site will lose the latest trades on failover": "a learner who confuses synchronous with asynchronous copies picks this",
-   "Data sovereignty will forbid the second site": "a learner who links any long distance with legal limits picks this"
+   "Staff will need hours to reach the far site": "a learner who links distance to travel time picks this",
+   "The distant site will lose the latest trades on failover": "a learner who mixes up synchronous and asynchronous risks picks this",
+   "The link will need more bandwidth than a nearby one": "a learner who thinks distance raises volume rather than delay picks this"
   },
-  "src": "chapter d3 section \"Geographic dispersion of sites and backups\" step 3 (synchronous replication needs low delay and shorter distances); card key points (too far can add latency)"
+  "src": "Chapter d3 dispersion step 3: \"synchronous replication needs low delay and therefore shorter distances\"; replication section: synchronous \"suits shorter distances\".",
+  "t2": "closest: i3-4-f4565630.2 (zero loss between two close sites: synchronous); differs: there the mode, here the latency cost of synchronous copies over great distance."
  },
  "i3-4-381665e2.5": {
-  "t2": "closest: i3-4-08d9118e.2 (a second provider when one provider suspends the account); differs: here the provider stays, and the zone versus region layer decides.",
   "facts": [
-   "three availability zones of one region",
-   "must survive a region-wide event"
+   "three zones, one region",
+   "must survive a metro wide blackout"
   ],
   "decoys": {
-   "Adding a fourth availability zone in the same region": "a learner who thinks zones protect against regional events picks this",
-   "Placing a load balancer across the three zones": "a learner who sees load balancing as general resilience picks this",
-   "Moving the platform to larger servers in each zone": "a learner who confuses capacity with resilience picks this"
+   "Adding a fourth availability zone in the region": "a learner who thinks more zones mean more geographic spread picks this",
+   "Spreading traffic over each zone with a load balancer": "a learner who confuses load balancing with dispersion picks this",
+   "Keeping a standby in a different availability zone": "a learner who thinks a zone is a separate region picks this"
   },
-  "src": "chapter d3 section \"Geographic dispersion of sites and backups\" step 5 and Common confusions (two zones in one region survive a data center failure, not a regional disaster)"
+  "src": "Chapter d3 dispersion step 5 and common confusions: \"Two zones in one region survive a data center failure but not a regional disaster; that needs another region.\" Vendor documentation not read this run; chapter only.",
+  "t2": "closest: i3-4-cd363a96.5 (a cluster in one data center needs a hot site elsewhere); differs: here cloud zones of one region against a second region for a region-wide event."
  },
  "i3-4-379545dc.0": {
   "t2": "closest: i3-4-8f93d34f.0 (what high availability is); differs: this asks what a backup is.",
@@ -1064,46 +1068,45 @@
   "src": "chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\" (3 copies including the original; 2 media types so one failure does not hit both; 1 offsite)"
  },
  "i3-4-379545dc.3": {
-  "t2": "closest: i2-4-cf13f8ad.3 (tested offline backups to recover from ransomware); differs: here the deciding fact is a backup server reachable with the same admin account, and the decoys are other backup changes that stay reachable.",
   "facts": [
-   "backup server in the same domain",
-   "same administrator account manages both",
-   "attackers encrypted file servers then every backup"
+   "tapes kept in an offsite vault",
+   "staff could not tell which tape held what"
   ],
   "decoys": {
-   "Running the backups every hour instead of nightly": "a learner who thinks fresher backups beat ransomware picks this",
-   "Encrypting every backup with a strong key": "a learner who thinks encryption protects backups from deletion picks this",
-   "A second backup server on the same network": "a learner who thinks more copies are enough when all are reachable picks this"
+   "Storing the tapes in the order they were written": "a learner who thinks date order is enough to find data picks this",
+   "Encrypting each tape as it is written": "a learner who recalls encryption as a backup best practice picks this",
+   "Writing each backup to two types of media": "a learner who reaches for the 3-2-1 rule picks this"
   },
-  "src": "card key points (keep an offline or immutable copy against ransomware); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\"; NIST SP 800-209 (read this run) IS-SS-R8 and IS-SS-R10 (air gap, immutable storage for recovery copies)"
+  "src": "SP 800-34 Rev. 1 5.1.5: \"Each backup tape, cartridge, or disk should be uniquely labeled to ensure that the required data can be identified quickly in an emergency. This requires that the organization develop an effective media marking and tracking strategy.\" 5.1.2 lists \"What is the media-labeling scheme?\". Chapter d3: \"label and track media\".",
+  "t2": "closest: none close; differs: no earlier question asks how to find the right backup media quickly (labeling and tracking)."
  },
  "i3-4-379545dc.4": {
-  "t2": "closest: none close; differs: no other question asks what besides data a backup must cover.",
   "facts": [
-   "booking data restored from last night's backup",
-   "rebuild stalled two days",
-   "installation media and activation codes missing"
+   "data restored from last night's backup",
+   "new server",
+   "application would not run for two days"
   ],
   "decoys": {
    "Older versions of the booking data": "a learner who thinks backups are only about data picks this",
-   "The access logs of the booking server": "a learner who links logs with recovery picks this",
-   "A copy of the failed disk as it was": "a learner who thinks an image of the broken disk solves a rebuild picks this"
+   "The access logs from the booking system": "a learner who thinks logs rebuild a system picks this",
+   "A second copy of the booking data offsite": "a learner who reaches for offsite copies as the general backup fix picks this"
   },
-  "src": "NIST SP 800-34 Rev. 1 (read this run) 5.1.3 (back up system software and drivers; store software, licenses and license keys at an alternate location); NIST SP 800-53 Rev. 5 (read this run) CP-9 b (system-level information: operating system, application software, licenses)"
+  "src": "SP 800-34 Rev. 1 5.1.3: \"In addition to backing up data, organizations should also back up system software and drivers. Organizations should store software and software licenses in an alternate location. This includes original installation media, license terms and conditions, and license keys\".",
+  "t2": "closest: 1.1 corrective control row (reinstall from a clean image, in decisions-for-3-4.md); differs: there the control type, here what backups must cover besides data (installers and licenses)."
  },
  "i3-4-379545dc.5": {
-  "t2": "closest: i3-4-379545dc.3 (an offline copy when attackers reach the backups); differs: here every copy holds the malware because it hid longer than copies are kept, so retention decides, not reachability.",
   "facts": [
-   "backups kept seven days",
+   "nightly backups",
    "malware hidden three weeks",
-   "every backup holds the malware"
+   "every held backup infected"
   ],
   "decoys": {
-   "More backups each day": "a learner who reaches for frequency in every backup gap picks this",
-   "Encryption of each backup": "a learner who thinks encryption cleans or blocks malware picks this",
-   "Offsite storage of backups": "a learner who thinks location fixes infected copies picks this"
+   "A copy stored at a second location": "a learner who reaches for offsite copies against every loss picks this",
+   "A shorter interval between copies": "a learner who confuses frequency with how far back copies go picks this",
+   "A lock that blocks changes to each copy": "a learner who links malware to immutable copies picks this"
   },
-  "src": "NIST SP 800-34 Rev. 1 (read this run) 3.4.2 (backup policy questions: how long will the backup media be retained); NIST SP 800-209 (read this run) DP-SS-R10 (b) (snapshots and copies kept to meet retention requirements); card definition (restore after corruption or ransomware)"
+  "src": "SP 800-34 Rev. 1 5.1.2 asks \"How long will the backup media be retained?\"; 5.4.2: \"Backup and retention schedules should be based on the criticality of the data\". Chapter d3 backup section.",
+  "t2": "closest: i3-4-51b563e0.1 (frequency decides how much recent data is at risk); differs: there how often, here how long copies are kept against long-hidden malware."
  },
  "i3-4-b37aeb7c.0": {
   "t2": "closest: i3-4-379545dc.1 (the 3-2-1 rule); differs: this asks what offsite means.",
@@ -1138,17 +1141,17 @@
   "src": "card example and key points (use both); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\" (Why it matters: only offsite backups means waiting hours for every small restore)"
  },
  "i3-4-b37aeb7c.3": {
-  "t2": "closest: i3-4-09c1e446.5 (a warm site plan with backups only in the main office); differs: here there is no recovery site, and the fire shows the backup plan itself lacked an offsite copy.",
+  "t2": "closest: i3-4-b37aeb7c.2 (only a cloud copy and slow restores: add an onsite copy); differs: the mirror case, only an onsite copy facing a site disaster, where the decision is to add offsite while keeping onsite. b37aeb7c.4 asks which listed copy is offsite; here another floor is only a decoy.",
   "facts": [
-   "fire destroyed the server room",
-   "nightly backups on an appliance in the same room"
+   "single-file restores from the onsite appliance several times a week",
+   "insurer warns a building fire would destroy the appliance"
   ],
   "decoys": {
-   "A backup appliance with more storage": "a learner who blames capacity for a location problem picks this",
-   "Backups taken more often each day": "a learner who reaches for frequency in every backup gap picks this",
-   "Encryption of each nightly backup": "a learner who confuses confidentiality with survival picks this"
+   "Replacing the appliance with cloud storage": "a learner who forgets that offsite restores are slow picks this",
+   "Adding a second appliance on another floor": "a learner who thinks another floor counts as another location picks this",
+   "Keeping the appliance, backing up more often": "a learner who confuses frequency with location picks this"
   },
-  "src": "card key points (onsite lost in fire or flood); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\" table"
+  "src": "Card key points: \"Onsite: fast, but lost in fire or flood; offsite: survives site disasters, slower restore; use both\". Chapter d3 \"Backups: onsite, offsite and the 3-2-1 rule\" table (restore speed, survives fire). SP 800-34 Rev. 1 3.4.2 (as cited in 5.1.3): \"backup media should be stored offsite or at an alternate site in a secure, environmentally controlled facility.\""
  },
  "i3-4-b37aeb7c.4": {
   "t2": "closest: i3-4-b37aeb7c.0 (what offsite means); differs: here the learner must spot that a basement vault in the same building is still onsite.",
@@ -1167,18 +1170,18 @@
   "src": "card definition (offsite = another location or the cloud); chapter d3 section \"Backups: onsite, offsite and the 3-2-1 rule\"; NIST SP 800-34 Rev. 1 section 3.3 (read this run) lists heat-resistant and waterproof containers for backup media apart from offsite storage, so the ask is about location, not survival"
  },
  "i3-4-b37aeb7c.5": {
-  "t2": "closest: i3-4-51b563e0.4 (data lost since the last backup after a crash); differs: here nightly onsite copies exist, and the site disaster leaves only the weekly offsite copy, so the offsite schedule decides.",
+  "t2": "closest: i3-4-51b563e0.4 (loss since the last backup); differs: here the newest copy is onsite and lost, so the decision is that only the offsite copy's age counts.",
   "facts": [
-   "nightly onsite backups",
+   "nightly backups onsite",
    "tape to offsite vault every Friday evening",
    "flood on a Thursday"
   ],
   "decoys": {
-   "No data at all": "a learner who forgets onsite copies are lost too picks this",
-   "Under one day of work": "a learner who counts from the newest backup wherever it was picks this",
-   "Every record the clinic holds": "a learner who distrusts tape picks this"
+   "No data at all": "a learner who forgets that the nightly copies are onsite picks this",
+   "Under one day of work": "a learner who counts the onsite nightly backup as surviving picks this",
+   "About one month of work": "a learner who misreads how often the tape goes offsite picks this"
   },
-  "src": "card key points (onsite lost in fire or flood); NIST SP 800-53 Rev. 5 (read this run) CP-9 (5) (transfer backups to the alternate storage site in a time period consistent with RTO and RPO)"
+  "src": "Card key points (onsite lost in fire or flood; offsite survives). SP 800-53 Rev. 5 CP-9(5): \"Transfer system backup information to the alternate storage site [Assignment: organization-defined time period and transfer rate consistent with the recovery time and recovery point objectives].\""
  },
  "i3-4-51b563e0.0": {
   "t2": "closest: none close; differs: this asks what backup frequency is.",
@@ -1199,45 +1202,46 @@
   "src": "card definition (decides how much data could be lost, tied to RPO); chapter d3 section \"Backup frequency and full, incremental and differential backups\" (Common confusions: frequency drives the RPO; restore speed drives the RTO)"
  },
  "i3-4-51b563e0.2": {
-  "t2": "closest: none close; differs: this matches a schedule to a stated loss limit.",
+  "t2": "closest: i3-4-51b563e0.1 (what frequency mainly decides); differs: .1 names what frequency sets, this one has the learner tell which of four one-hour requirements a loss limit binds (copy interval, not restore time, retention or distance).",
   "facts": [
    "backs up every night",
    "can lose at most one hour of orders"
   ],
   "decoys": {
-   "A backup every night, kept offsite": "a learner who thinks moving copies offsite shrinks the loss picks this",
-   "A full backup every Sunday night": "a learner who thinks a full backup beats a frequent one picks this",
-   "A backup twice a day, at noon and midnight": "a learner who thinks more often than nightly is enough picks this"
+   "A restore that finishes within one hour": "a learner who mixes up the recovery point and recovery time objectives picks this",
+   "Copies kept for at least one hour": "a learner who confuses retention with frequency picks this",
+   "An offsite store within one hour's drive": "a learner who thinks copies kept nearer reduce the data lost picks this"
   },
-  "src": "card example (an RPO of one hour means backups or replication at least hourly); chapter d3 section \"Backup frequency and full, incremental and differential backups\" step 1"
+  "src": "card example (an RPO of one hour needs backups or replication at least hourly); chapter d3 section \"Backup frequency and full, incremental and differential backups\" step 1; NIST SP 800-34 Rev. 1 section 3.2.1: 'The RPO represents the point in time, prior to a disruption or system outage, to which mission/business process data can be recovered (given the most recent backup copy of the data)'; NIST SP 800-209 section 4.2.3 DP-SS-R10 (a): 'if the business or compliance standards require that no more than five minutes of committed data could be lost in recovery, then the snapshot interval should be five minutes or less.' All four options name an hour, so arithmetic alone does not decide."
  },
  "i3-4-51b563e0.3": {
-  "t2": "closest: i3-4-51b563e0.2 (an hour limit picks hourly copies); differs: here a long limit and tight storage decide the least frequent schedule that still meets it.",
+  "t2": "closest: i3-4-51b563e0.2 (which one-hour requirement a loss limit binds); differs: here the limit is already met and the decision is that frequency follows the time-based limit, not the amount of data, while growth only tests the backup window.",
   "facts": [
-   "changes a few times a month",
-   "could lose a week",
-   "storage is tight"
+   "events grew ten times",
+   "backups every hour",
+   "loss limit still one hour"
   ],
   "decoys": {
-   "Every hour": "a learner who thinks more often is always better picks this",
-   "Every day": "a learner who sees nightly backups as the default for all data picks this",
-   "Once a year": "a learner who goes too far in saving storage picks this"
+   "It should rise with the events, to every six minutes": "a learner who thinks frequency scales with data volume picks this",
+   "It can fall, since each run now holds more events": "a learner who thinks larger backups make up for fewer of them picks this",
+   "It can drop to nightly, if each copy goes offsite": "a learner who thinks offsite storage lowers the data lost picks this"
   },
-  "src": "card key points (more frequent = less data lost, more cost and storage; match frequency to RPO and data importance)"
+  "src": "chapter d3 section \"Backup frequency and full, incremental and differential backups\" (frequency is set to meet the RPO; step 4: check that the backup window and storage can hold the plan); NIST SP 800-34 Rev. 1 section 3.2.1 (RPO definition, quoted at .2). That data growth leaves the frequency unchanged is the card's and chapter's rule applied; no read source states the growth case itself. Replaces the weekly-archive question (T8 with .2, dropped per review)."
  },
  "i3-4-51b563e0.4": {
-  "t2": "closest: i3-4-b37aeb7c.5 (loss set by the weekly offsite copy in a flood); differs: here there is one backup schedule and a server failure, and the learner reads the loss from the backup time.",
+  "t2": "closest: i3-4-af0a7705.2 (which backups a Thursday restore needs: Sunday's full and every incremental since); differs: af0a7705.2 asks which pieces a restore uses, this one asks whether a weekly-full schedule meets a one-day loss limit, the misconception that only fulls count as restore points.",
   "facts": [
-   "backup once a day at 01:00",
-   "server fails at 15:30",
-   "disks cannot be read"
+   "one day of lost records allowed",
+   "full every Sunday night",
+   "incremental on each of the other six nights",
+   "auditor claims the weekly full breaks the limit"
   ],
   "decoys": {
-   "Changes since 15:00": "a learner who assumes recent backups exist picks this",
-   "Changes since the day before": "a learner who miscounts which day the backup covers picks this",
-   "No changes at all": "a learner who thinks a daily backup covers the whole day picks this"
+   "It breaks the limit: only a full backup is a restore point": "a learner who thinks only full backups can be restored to picks this",
+   "It breaks the limit: an incremental holds single files only": "a learner who confuses an incremental with a single-file restore copy picks this",
+   "It meets the limit: it is judged by each full backup": "a learner who gets the verdict right but thinks the limit is measured against fulls picks this"
   },
-  "src": "card definition (frequency decides how much data could be lost); chapter d3 section \"Backup frequency and full, incremental and differential backups\""
+  "src": "chapter d3 section \"Backup frequency and full, incremental and differential backups\" (table: incremental restore needs the last full plus every incremental since, in order); NIST SP 800-34 Rev. 1 section 3.2.1 (RPO 'given the most recent backup copy of the data'); NIST SP 800-209 section 4.7 IS-SS-R5: 'Backup systems often make use of incremental backups that capture changes to the data relative to a baseline copy. These incremental copies cannot be used during recovery without the baseline copy.' Replaces the clock-reading question (T7 and T2 with b37aeb7c.5, dropped per review)."
  },
  "i3-4-51b563e0.5": {
   "t2": "closest: i3-4-a631748a.3 (a simulation missed its time goal: fix and retest); differs: here a specific remedy is proposed, and the decision is that frequency cannot fix a recovery time gap.",
@@ -1272,58 +1276,59 @@
   "src": "card key points (lose the key and the backup is useless; store keys separately); chapter d3 section \"Backup encryption and key handling\""
  },
  "i3-4-95d90355.2": {
-  "t2": "closest: i1-4-c5a77381.3 (a file copied to a FAT32 stick is no longer encrypted); differs: here backup media stolen in transit decides backup encryption against other backup safeguards.",
+  "t2": "closest: 1.4 database encryption .2 and .9 (database encryption covers its own backups); differs: here disk encryption on the servers does NOT carry into tapes written by backup software, a decision no earlier row asks.",
   "facts": [
-   "backup drives stolen from a car in transit to offsite store",
-   "drives held candidates' personal records"
+   "file servers use full-disk encryption",
+   "backup software writes the files to tapes",
+   "a courier takes the tapes to an offsite vault",
+   "the manager plans no encryption of the tapes"
   ],
   "decoys": {
-   "Storing the drives offsite more often": "a learner who thinks offsite storage protects data in transit picks this",
-   "Locking the backups against changes": "a learner who confuses immutability with confidentiality picks this",
-   "Running the backups every hour": "a learner who reaches for frequency in every backup gap picks this"
+   "Right: the disk encryption carries over to every copy": "a learner who thinks encryption in production follows the data into the backup picks this",
+   "Right: a locked vault already keeps the files unreadable": "a learner who confuses physical protection of the media with encryption picks this",
+   "Wrong: tapes need encryption only on the way to the vault": "a learner who thinks backup encryption is a transport control only picks this"
   },
-  "src": "card example (encrypted tapes lost in transit do not cause a breach); chapter d3 section \"Backup encryption and key handling\" (Why it matters)"
+  "src": "Chapter d3 \"Backup encryption and key handling\", common confusions: \"Encryption in production does not mean the backup is encrypted, since backup software may read the data decrypted.\" SP 800-34 Rev. 1 5.2.2: \"Encryption should also be considered for backup media that goes offsite for storage, to secure data should it be lost or stolen en route or at the alternate site.\""
  },
  "i3-4-95d90355.3": {
-  "t2": "closest: i1-4-ebd23241.9 (the key must reach the restore site securely); differs: here the key sits on the same media, so the decision is separation, not delivery.",
+  "t2": "closest: 1.4 database encryption .7 (a certificate or key held outside the database); differs: here the key travels with backup media, and every option is a place or way to keep it, so the decision is media separation for backups.",
   "facts": [
-   "each nightly tape encrypted",
-   "key file written onto the same tape"
+   "key file written onto the same tape as the encrypted backup",
+   "the aim is that a restore can always find the key"
   ],
   "decoys": {
-   "Writing the key file at the start of each tape": "a learner who thinks where on the tape matters picks this",
-   "Encrypting the tapes with a longer key": "a learner who blames key strength picks this",
-   "Sending the tapes offsite each night": "a learner who confuses location with key handling picks this"
+   "Storing the keys on the server that makes the tapes": "a learner who thinks any place other than the tape is separate enough picks this",
+   "Printing the keys on each tape's case label": "a learner who thinks moving the key off the media itself is enough picks this",
+   "Encrypting the tapes with a longer key": "a learner who thinks key strength makes up for where the key is kept picks this"
   },
-  "src": "card key points (store keys separately from the backups); chapter d3 section \"Backup encryption and key handling\" step 2; NIST SP 800-34 Rev. 1 (read this run) 3.4.2 (keys stored separate from, but accessible to, the encrypted backup data)"
+  "src": "Chapter d3 \"Backup encryption and key handling\" step 2: \"Keep the keys separate from the backups, in a key management system or secure escrow, never on the same media or server.\" SP 800-34 Rev. 1 5.1.2: \"These keys should be stored separate from, but accessible to, the primary encrypted backup data.\" \"The keying material can be stored at a central location (such as an enterprise key management"
  },
  "i3-4-95d90355.4": {
-  "t2": "closest: i3-4-379545dc.3 (an offline or immutable copy when attackers reach the backups); differs: here the learner corrects a belief about what encryption protects, not picks a safeguard.",
+  "t2": "closest: 2.4 ransomware .3 (tested backups kept offline); differs: here the decision is what encryption does NOT cover (deletion), not which copy survives.",
   "facts": [
    "backups encrypted",
-   "keys in a separate vault",
-   "partner says backups safe from ransomware"
+   "keys kept in a separate vault",
+   "partner concludes they are safe from ransomware"
   ],
   "decoys": {
-   "Encryption works only with keys on the backup server": "a learner who blames key location picks this",
-   "Encryption works only when backups run hourly": "a learner who links safety with frequency picks this",
-   "Encryption works only once copies are offsite": "a learner who confuses offsite with offline picks this"
+   "It keeps the copies secret and stops their deletion too": "a learner who treats encryption as full protection picks this",
+   "It stops deletion as long as the keys are kept apart": "a learner who mixes key separation with protection from deletion picks this",
+   "It stops deletion only when the copies are kept offsite": "a learner who confuses offsite with offline picks this"
   },
-  "src": "chapter d3 section \"Backup encryption and key handling\" (Common confusions: encrypting backups protects confidentiality, not availability or integrity; it does not stop ransomware deleting or re-encrypting them)"
+  "src": "Chapter d3 \"Backup encryption and key handling\", common confusions: \"Encrypting backups protects confidentiality, not availability or integrity; it does not stop ransomware from deleting or re-encrypting them.\" Chapter \"Backups: onsite, offsite and the 3-2-1 rule\": \"Offsite is not the same as offline.\""
  },
  "i3-4-95d90355.5": {
-  "t2": "closest: i1-4-c5a77381.7 (encryption of network traffic for files on a server); differs: here a backup encrypted only on arrival at the cloud leaves the trip unprotected.",
+  "t2": "closest: 1.4 database encryption .3 (TLS for queries sent across the internet); differs: here the deciding fact is that encryption at the destination leaves an FTP upload of backups readable, for backups rather than live queries.",
   "facts": [
-   "backups sent over the internet",
-   "provider encrypts once stored",
-   "backups leave as plain data"
+   "uploads over FTP",
+   "provider encrypts each file once stored"
   ],
   "decoys": {
-   "The backups are not stored at a second provider": "a learner who reaches for multi-cloud picks this",
-   "The backups are not run more than once a night": "a learner who reaches for frequency picks this",
-   "The backups are not kept in the clinic as well": "a learner who reaches for onsite copies picks this"
+   "Encrypting the backups at the provider with a longer key": "a learner who thinks stronger encryption at rest also covers the trip picks this",
+   "Encrypting the disks of the clinic's servers": "a learner who thinks encryption in production follows the backup picks this",
+   "Keeping the provider's keys apart from the backups": "a learner who applies the key separation rule to a transit gap picks this"
   },
-  "src": "chapter d3 section \"Backup encryption and key handling\" step 1 (encrypt backups before or as written, and in transit to offsite or cloud storage); NIST SP 800-53 Rev. 5 (read this run) CP-9 discussion (backup information in transit addressed by SC-8)"
+  "src": "Chapter d3 \"Backup encryption and key handling\" step 1: \"Encrypt backups before or as they are written, and encrypt them in transit to offsite or cloud storage.\" SP 800-34 Rev. 1 5.2.2 (Internet Backup): \"Data can be encrypted for transmission\". Chapter d0 protocol table lists FTP as the insecure protocol and SFTP as its secure replacement."
  },
  "i3-4-4a34f17a.0": {
   "t2": "closest: i3-4-379545dc.0 (what a backup is); differs: this asks what a snapshot is.",
@@ -1335,13 +1340,14 @@
   "src": "card definition; chapter d3 section \"Backups vs snapshots vs replication vs journaling (comparison)\" table"
  },
  "i3-4-4a34f17a.1": {
-  "t2": "closest: i3-4-4a34f17a.0 (what a snapshot is); differs: this asks how it is stored, which is why it depends on the original.",
+  "t2": "closest: i3-4-4a34f17a.0 (what a snapshot is: a point-in-time copy for quick rollback) and .3 (snapshots lost with the failed array); differs: this asks only the storage form (changes, not a full copy); dependence on the original storage is left to .3.",
+  "facts": [],
   "decoys": {
-   "It keeps a full copy on separate storage": "a learner who thinks a snapshot is a full backup picks this",
-   "It keeps every change in a log on another server": "a learner who confuses snapshots with journaling picks this",
-   "It keeps nothing until the system is shut down": "a learner who thinks a snapshot needs downtime picks this"
+   "It keeps a full copy made when it was taken": "a learner who thinks a snapshot is a full backup taken at a moment picks this",
+   "It keeps a log of each change before it is made": "a learner who confuses snapshots with journaling picks this",
+   "It keeps a live copy current on a second system": "a learner who confuses snapshots with replication picks this"
   },
-  "src": "card key points (stores changes since taken; depends on the original storage); NIST SP 800-209 (read this run) (snapshots store only changed portions, so they are unusable if the source data is unavailable)"
+  "src": "NIST SP 800-209 section 2.11.5: 'A snapshot is a storage-efficient form of point-in-time copy, that stores only the individual portions of the data changed from a given point in time in reference to the source data.' Chapter d3 section \"Snapshots (point-in-time rollback copies)\" ('usually captured as the differences'). 'usually' is in the ask because some products make full clones."
  },
  "i3-4-4a34f17a.2": {
   "t2": "closest: none close; differs: this picks a snapshot as the quick rollback before a risky change.",
@@ -1357,18 +1363,18 @@
   "src": "card example (snapshot a VM before a risky update, roll back in minutes); chapter d3 section \"Snapshots (point-in-time rollback copies)\" step 1"
  },
  "i3-4-4a34f17a.3": {
-  "t2": "closest: i3-4-b37aeb7c.3 (an appliance in the burned server room); differs: here no site disaster occurs: the snapshots depend on the very array that failed.",
+  "t2": "closest: i3-4-b37aeb7c.3 (backups on an appliance in the room the fire destroyed: keep a copy elsewhere); differs: here no disaster hit a location; the snapshots failed because they depend on the source data itself. i3-4-48d966c0.4, which asked a journal lost with its disk, is replaced, so this deciding fact is asked once.",
   "facts": [
-   "storage array failed",
-   "disks unreadable",
-   "only protection: hourly snapshots on that array"
+   "the array failed, disks unreadable",
+   "hourly snapshots of project files",
+   "none could be restored"
   ],
   "decoys": {
-   "The snapshots were taken too rarely": "a learner who reaches for frequency picks this",
-   "The snapshots were not encrypted": "a learner who links any backup failure with encryption picks this",
-   "The snapshots had replicated the failure": "a learner who confuses snapshots with replication picks this"
+   "The snapshots recorded the array's settings, not its files": "a learner who thinks storage snapshots save only configuration picks this",
+   "The snapshots had expired under their retention setting": "a learner who knows snapshots are kept only for a planned time picks this",
+   "The snapshots were taken while files were open": "a learner who knows open files can spoil a copy picks this"
   },
-  "src": "card key points (depends on the original storage; not a full substitute for backups); chapter d3 section \"Snapshots (point-in-time rollback copies)\" (Common confusions); NIST SP 800-209 (read this run)"
+  "src": "NIST SP 800-209 section 2.11.5: 'This often means that if the source data is unavailable, the snapshots will not be usable as well.' NIST SP 800-209 section 4.7 IS-SS-R5: 'For certain types of backup schemes, such as snapshots, only incremental copies are used (i.e., the baseline copy is the production data itself).' Chapter d3 Snapshots, Common confusions. Stem no longer says the snapshots were kept on the array (that pointed at the key alone); the key and one decoy name the array, two decoys name the files."
  },
  "i3-4-4a34f17a.4": {
   "t2": "closest: i3-4-0c39a8dc.3 (contain before restoring after ransomware); differs: here the restore is done from an old snapshot, and the decision is to patch it before use.",
@@ -1417,57 +1423,58 @@
   "src": "card key points (measure against RTO and RPO); chapter d3 section \"Backup recovery and restore testing\""
  },
  "i3-4-0c39a8dc.2": {
-  "t2": "closest: i3-4-a631748a.5 (a simulation shows whether backups can be restored); differs: here no exercise is planned, and the decision is a hands-on test restore of real backups.",
   "facts": [
-   "every job reported successful for three years",
-   "no one has ever restored anything"
+   "auditor wants evidence backups would work",
+   "offered: three years of job completed emails"
   ],
   "decoys": {
-   "Run the backups more often": "a learner who reaches for frequency picks this",
-   "Encrypt the existing backups": "a learner who thinks protecting copies proves them picks this",
-   "Move the backups to an offsite store": "a learner who thinks location makes a backup reliable picks this"
+   "Logs of each job's size and run time": "a learner who treats job details as proof of recoverability picks this",
+   "Checksums recorded for each saved file": "a learner who confuses an integrity check with a restore test picks this",
+   "A list of the copies kept offsite": "a learner who confuses where copies sit with whether they work picks this"
   },
-  "src": "card key points (test restores regularly); chapter d3 section \"Backup recovery and restore testing\" (green jobs vs a real restore); NIST SP 800-53 Rev. 5 (read this run) CP-9 (1) and (2) (test backups for reliability and integrity; test restoration)"
+  "src": "Chapter d3 \"Backup recovery and restore testing\": \"A successful backup job is not a successful restore.\" SP 800-53 Rev. 5 CP-9(1): test backup information to verify media reliability and information integrity.",
+  "t2": "closest: i3-4-a631748a.5 (what a simulation shows that tabletops cannot); differs: there the test type, here which evidence proves backups work (a test restore, not job reports)."
  },
  "i3-4-0c39a8dc.3": {
-  "t2": "closest: i2-4-cf13f8ad.3 (tested offline backups as the best ransomware recovery); differs: here clean backups exist, and the decision is to contain the cause before restoring.",
   "facts": [
    "ransomware encrypted file servers",
    "clean offline backups exist",
    "way in not yet found"
   ],
   "decoys": {
-   "Copy the Sunday backups onto new disks": "a learner who thinks protecting the clean copy comes first picks this",
-   "Take snapshots of the encrypted servers": "a learner who reaches for any copy picks this",
-   "Replicate the backups to another site": "a learner who confuses spreading copies with containment picks this"
+   "First restore, then close the attackers' way in": "a learner who puts getting the business back first picks this",
+   "First restore onto new hardware, then close the way in": "a learner who thinks fresh hardware removes the attacker picks this",
+   "First restore, then watch for the attackers' return": "a learner who confuses detecting a return with containing the cause picks this"
   },
-  "src": "chapter d3 section \"Backup recovery and restore testing\" step 1 (contain the cause first, or restored systems are hit again)"
+  "src": "Chapter d3 \"Backup recovery and restore testing\" step 1: \"Confirm the cause is contained, so restored systems are not reinfected.\" No NIST text read this run states the order; chapter only.",
+  "t2": "closest: i2-4-cf13f8ad.3 (tested offline backups as the best ransomware recovery); differs: here clean backups exist, and the decision is to contain the cause before restoring."
  },
  "i3-4-0c39a8dc.4": {
-  "t2": "closest: none close; differs: no other question asks the order of restores.",
   "facts": [
-   "flood took down every system at once",
+   "every system down at once",
    "only a few restores at a time"
   ],
   "decoys": {
-   "The order in which the systems were installed": "a learner who restores by habit picks this",
-   "The smallest systems first, to finish quickly": "a learner who optimizes for speed over need picks this",
-   "The order in which the backups were taken": "a learner who thinks backup order sets restore order picks this"
+   "The order set by each system's vulnerability scan score": "a learner who confuses security risk ranking with business criticality picks this",
+   "The order listed in the asset inventory": "a learner who treats the inventory as the master list for recovery picks this",
+   "The order of help desk calls about each system": "a learner who lets user demand set priority picks this"
   },
-  "src": "chapter d3 section \"Backup recovery and restore testing\" step 2 (restore in priority order from the BIA)"
+  "src": "SP 800-34 Rev. 1 3.2.3: the BIA yields \"an information system recovery priority hierarchy\"; chapter d3 step 2: \"Restore in priority order set by the business impact analysis\".",
+  "t2": "closest: i3-4-33c884d9.2 (the recovery time figure from the BIA); differs: here the BIA sets the restore order among many systems, not the site choice."
  },
  "i3-4-0c39a8dc.5": {
-  "t2": "closest: i3-4-379545dc.4 (back up system software and licenses too); differs: here the backups exist but will not run on new hardware, so the decision is compatibility and images.",
   "facts": [
-   "restore onto new hardware after a fire",
-   "disk copies would not start on the new machines"
+   "fire destroyed the servers",
+   "restore onto new hardware",
+   "disk copies would not start on it"
   ],
   "decoys": {
-   "Backups taken several times a day": "a learner who reaches for frequency picks this",
-   "Encryption of every server backup": "a learner who links any backup failure with encryption picks this",
-   "Snapshots kept on the original servers": "a learner who thinks snapshots solve every restore picks this"
+   "Disk images taken with the servers shut down": "a learner who thinks a cleaner copy fixes a hardware mismatch picks this",
+   "A second copy of each disk image offsite": "a learner who thinks more copies fix a copy that does not start picks this",
+   "The old servers' firmware settings saved": "a learner who thinks recreating old hardware settings fixes new hardware picks this"
   },
-  "src": "chapter d3 section \"Backup recovery and restore testing\" step 3 (golden images, alternate hardware); NIST SP 800-34 Rev. 1 (read this run) 5.2.1 (standardized, compatible hardware speeds recovery)"
+  "src": "SP 800-34 Rev. 1 5.1.2: \"Equipment interoperability. To facilitate recovery, the backup device must be compatible with the platform operating system and applications and should be easy to install onto different models or types of systems.\" 5.1.3: image loads backed up with \"any configuration information for the type of computer for which the image is intended\". Chapter d3 \"Restoring onto different hardware can fail\".",
+  "t2": "closest: i3-4-379545dc.4 (back up installers and licenses); differs: there missing software, here images that will not start on different hardware: golden images and compatible equipment."
  },
  "i3-4-f4565630.0": {
   "t2": "closest: i3-4-cd363a96.4 (replication feeding a hot site); differs: this asks what replication is, with no site choice.",
@@ -1479,13 +1486,14 @@
   "src": "card definition; chapter d3 section \"Backups vs snapshots vs replication vs journaling (comparison)\" table"
  },
  "i3-4-f4565630.1": {
-  "t2": "closest: i3-4-8f93d34f.4 (a cluster mirrored a deletion; a point-in-time backup brings the folder back); differs: this asks why replication itself is not a backup, as a statement, with no cluster scenario.",
+  "t2": "closest: i3-4-f4565630.0 (what replication is); differs: asks how the replica is protected, which no earlier row asks.",
+  "facts": [],
   "decoys": {
-   "It copies data too slowly to be useful in a failure": "a learner who underrates replication picks this",
-   "It copies data only to tapes that may be lost": "a learner who confuses replication with tape backup picks this",
-   "It copies data without any way to fail over": "a learner unsure what replication is for picks this"
+   "It needs less protection than the primary does": "a learner who thinks a copy matters less than the original picks this",
+   "It needs protection only once a failover happens": "a learner who thinks an idle standby is not a target picks this",
+   "It needs protection only on the link that feeds it": "a learner who thinks link encryption covers the stored replica picks this"
   },
-  "src": "card key points (copies corruption and deletions too; not a full replacement for backups); chapter d3 section \"Replication (synchronous and asynchronous)\""
+  "src": "SP 800-209 4.2.2 DP-SS-R5: \"In both synchronous and asynchronous replication, the same level of data protection (e.g., encryption of data at rest, access restrictions) that is used in the primary storage should be carried over to the secondary storage.\" DP-SS-R7: \"The confidentiality and integrity of data in transit during replication and mirroring should be protected using encryption.\" Card and chapter do not state DP-SS-R5; NIST only."
  },
  "i3-4-f4565630.2": {
   "t2": "closest: i3-4-381665e2.4 (the latency cost of synchronous copies far away); differs: here the distance is short and the decision is choosing synchronous for zero loss.",
@@ -1501,43 +1509,45 @@
   "src": "card key points (sync vs async); chapter d3 section \"Replication (synchronous and asynchronous)\" table; NIST SP 800-209 (read this run) (synchronous replication is real time)"
  },
  "i3-4-f4565630.3": {
-  "t2": "closest: i3-4-f4565630.2 (synchronous for zero loss); differs: here the mode is asynchronous and the learner names what it can lose.",
+  "t2": "closest: i3-4-f4565630.2 (synchronous for zero loss); differs: here the mode is asynchronous and the decision is which changes a failure loses.",
   "facts": [
    "asynchronous replication to another country",
    "main site fails without warning"
   ],
   "decoys": {
-   "Every change since the last nightly backup": "a learner who confuses replication with a nightly backup picks this",
+   "Every change since the last nightly backup": "a learner who confuses replication with a scheduled backup picks this",
    "Nothing, since every change was copied first": "a learner who confuses asynchronous with synchronous picks this",
-   "All bookings, since the replica holds none": "a learner who underrates the replica picks this"
+   "Changes since the second site's last snapshot": "a learner who thinks the replica is fed by periodic snapshots picks this"
   },
-  "src": "chapter d3 section \"Replication (synchronous and asynchronous)\" table (asynchronous: can lose recent writes not yet copied)"
+  "src": "Chapter d3 \"Replication (synchronous and asynchronous)\" mode 2: \"changes still in flight are lost if the source fails.\" SP 800-209 (data replication): \"Asynchronous replication involves time delay\"."
  },
  "i3-4-f4565630.4": {
-  "t2": "closest: none close; differs: no other question asks monitoring of replication lag.",
+  "t2": "closest: i3-4-f4565630.3 (what asynchronous replication loses); differs: here the decision is which alert catches a growing lag, not what a failure loses.",
   "facts": [
-   "replica nine hours behind",
-   "falling behind for weeks unnoticed"
+   "replica nine hours out of date at a failover test",
+   "gap grew slowly over weeks"
   ],
   "decoys": {
-   "A second replica at the same site": "a learner who adds copies instead of watching them picks this",
-   "A nightly snapshot of the primary": "a learner who reaches for snapshots picks this",
-   "Encryption of the replication link": "a learner who reaches for encryption picks this"
+   "Alerts on backup jobs that finish late": "a learner who confuses a late backup with a lagging replica picks this",
+   "Alerts on failed logins to the replica": "a learner who treats every replica problem as a security event picks this",
+   "Alerts on the servers' processor load": "a learner who watches a possible cause instead of the gap itself picks this"
   },
-  "src": "chapter d3 section \"Replication (synchronous and asynchronous)\" step 3 (monitor replication lag and alert when the replica falls behind)"
+  "src": "Chapter d3 \"Replication (synchronous and asynchronous)\", how it is used step 3: \"Monitor the lag between the copies.\" SP 800-209 4.2.2 DP-SS-R8 context: \"the replica cannot be allowed to fall behind the primary data\"."
  },
  "i3-4-f4565630.5": {
-  "t2": "closest: i3-4-95d90355.5 (backups sent in plain text to a cloud provider); differs: here the traffic is continuous replication, and the decoys are replication choices.",
+  "t2": "closest: none close; differs: no earlier row asks what to do with an obsolete replica (attack surface), and the replica card rows ask modes, loss, lag and protection.",
   "facts": [
-   "replicates customer database over the internet",
-   "traffic in plain text"
+   "order system moved to a new data center last year",
+   "new data center replicates to its recovery site",
+   "old replica paused since then",
+   "old replica holds that year's customer data"
   ],
   "decoys": {
-   "Switch to synchronous replication": "a learner who confuses the replication mode with protection picks this",
-   "Take snapshots of the replica": "a learner who reaches for snapshots picks this",
-   "Move the replica to a nearer region": "a learner who thinks distance is the risk picks this"
+   "Keep it as a spare copy for failover": "a learner who thinks any extra copy adds resilience picks this",
+   "Restart its copying so it stays current": "a learner who thinks a replica should always be kept in step picks this",
+   "Reuse its data as a test set for developers": "a learner who sees a spare copy as free test data picks this"
   },
-  "src": "chapter d3 section \"Replication (synchronous and asynchronous)\" step 4 (protect replication links in transit); NIST SP 800-53 Rev. 5 (read this run) CP-9 discussion (information in transit addressed by SC-8)"
+  "src": "SP 800-209 4.2.2 DP-SS-R9: \"Obsolete replicas should be removed to reduce the attack surface.\" The card and chapter do not cover obsolete replicas; NIST only."
  },
  "i3-4-48d966c0.0": {
   "t2": "closest: i3-4-f4565630.0 (what replication is); differs: this asks what journaling is.",
@@ -1549,13 +1559,14 @@
   "src": "card definition; chapter d3 section \"Journaling (change logs for crash recovery)\""
  },
  "i3-4-48d966c0.1": {
-  "t2": "closest: i3-4-48d966c0.0 (what journaling is); differs: this asks the order write-ahead logging follows.",
+  "t2": "closest: i3-4-48d966c0.0 (what journaling is); differs: .0 tells journaling from snapshots, replication and encryption, this asks only the order of log and change.",
+  "facts": [],
   "decoys": {
-   "Change applied, then logged once it succeeds": "a learner who reverses the order picks this",
-   "Change applied, then logged at the end of the day": "a learner who confuses a journal with a daily report picks this",
-   "Change logged only if the system crashes": "a learner who thinks the journal reacts to crashes picks this"
+   "It applies the change, then logs it": "a learner who thinks a journal records what already happened, like an audit log, picks this",
+   "It logs the change, then applies it at restart": "a learner who thinks journaled changes wait for a recovery to be applied picks this",
+   "It applies the change, then logs it at a checkpoint": "a learner who confuses journaling with periodic checkpoints or backups picks this"
   },
-  "src": "chapter d3 section \"Journaling (change logs for crash recovery)\" (write-ahead: write intent to the journal first, then change the data; roll forward and back)"
+  "src": "chapter d3 section \"Journaling (change logs for crash recovery)\" steps 1 to 3 (write-ahead logging: written to the journal first, then applied). NIST SP 800-53 Rev. 5 CP-10 (2) names 'transaction rollback and transaction journaling' but not the order: the order is chapter only (WEAK). Ask no longer contains 'write-ahead' (T5); two options open 'It logs' and two 'It applies' (no odd one out)."
  },
  "i3-4-48d966c0.2": {
   "t2": "closest: none close; differs: this names journaling from a fast, consistent restart after a crash.",
@@ -1586,17 +1597,18 @@
   "src": "chapter d3 section \"Journaling (change logs for crash recovery)\" (Databases: point-in-time recovery restores the last full backup and replays the log to a chosen moment)"
  },
  "i3-4-48d966c0.4": {
-  "t2": "closest: i3-4-4a34f17a.3 (snapshots lost with the failed array); differs: here the journal, not snapshots, shares the failed disk.",
+  "t2": "closest: i3-4-48d966c0.2 (a file system consistent in seconds after a crash: journaling); differs: .2 names the feature, this asks why a journaled file system still lost file contents (metadata-only journaling). Replaces the journal-lost-with-its-disk question (T2 with 4a34f17a.3, dropped per review).",
   "facts": [
-   "data files and journal on the same disk",
-   "disk failed and unreadable"
+   "crash while files were being saved",
+   "file system consistent within seconds",
+   "files saved just before held a mix of old and new text"
   ],
   "decoys": {
-   "The journal should have been encrypted": "a learner who links any failure with encryption picks this",
-   "The journal should have been replayed sooner": "a learner who thinks the journal works without its disk picks this",
-   "The journal should have been written after the data": "a learner who confuses write order with storage failure picks this"
+   "Its journal rolled the files back to their last save": "a learner who knows journals roll back unfinished changes but not that rollback leaves a whole old version picks this",
+   "Its journal sat on the same disk as the files": "a learner who remembers that a journal on the same disk is a weakness, without matching it to the failure, picks this",
+   "Its journal lived in memory and was wiped at restart": "a learner who thinks the journal is a memory buffer picks this"
   },
-  "src": "card key points (the journal itself must be protected; protects against crash mid-write); chapter d3 section \"Backups vs snapshots vs replication vs journaling (comparison)\""
+  "src": "chapter d3 section \"Journaling (change logs for crash recovery)\", Common confusions: 'Some file systems journal only metadata by default, which keeps the structure consistent but can still leave recent file contents incomplete after a crash.' No NIST source read this run covers metadata-only journaling: chapter only (WEAK). Trigger is a driver fault, not the chapter's power loss."
  },
  "i3-4-48d966c0.5": {
   "t2": "closest: i3-4-48d966c0.3 (replaying to a chosen minute); differs: here a missing log limits how far the replay can go.",
@@ -1630,17 +1642,17 @@
   "src": "card key points (PDUs distribute power to racks); chapter d3 section \"Generators for backup power\" step 4 and power chain step 3"
  },
  "i3-4-627a7b0d.2": {
-  "t2": "closest: i3-4-4d012c0f.6 (dual supplies plus RAID as fault tolerance); differs: here the only fault is one burned-out supply while the building has power, against outage-only layers.",
+  "t2": "closest: i3-4-4d012c0f.6 (select two: parts giving fault tolerance, one a pair of supplies) and i3-4-627a7b0d.3 (two supplies on one circuit); differs: here the cause is a failed part inside the server, and the decision is a second supply against power-loss controls and a spare.",
   "facts": [
-   "building had power the whole time",
-   "only power supply burned out"
+   "the server shut off",
+   "its power supply overheated after its fan seized"
   ],
   "decoys": {
-   "A generator for the building": "a learner who links every power fault with generators picks this",
-   "A UPS in front of the server": "a learner who thinks a UPS covers any power fault picks this",
-   "A second feed from the utility": "a learner who mixes feed redundancy with supply redundancy picks this"
+   "A UPS in front of the server": "a learner who treats a UPS as the answer to any power fault picks this",
+   "A surge protector on its outlet": "a learner who thinks supplies burn out only from surges picks this",
+   "A spare power supply stored next to the server": "a learner who confuses a spare part with a redundant one picks this"
   },
-  "src": "chapter d3 section \"Generators for backup power\" (Common confusions: a generator does not cover failure of a single power supply; dual power supplies do); NIST SP 800-34 Rev. 1 (read this run) 5.1.3 (a second power supply protects against hardware failure, not power failure)"
+  "src": "NIST SP 800-34 Rev. 1 section 5.1.3: 'Critical hardware, such as servers, can be configured with dual power supplies to prevent corruption. The two power supplies should be used simultaneously so that if the main power supply becomes overheated or unusable, the second unit will become the main power source, resulting in no system disruption. The second power supply will protect against hardware failure, but not power failure. However, a UPS can protect the system if power is lost.' Stem no longer says 'the one part ... which burned out' with outage decoys; two options are about a power supply, so knowing redundant vs spare decides."
  },
  "i3-4-627a7b0d.3": {
   "t2": "closest: i3-4-627a7b0d.2 (a second supply for a burned-out supply); differs: here two supplies exist, and the shared circuit is the gap.",
@@ -1657,30 +1669,30 @@
   "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\" (dual power supplies on separate circuits); NIST SP 800-53 Rev. 5 (read this run) PE-9 (1) (redundant, physically separated power cabling paths)"
  },
  "i3-4-627a7b0d.4": {
-  "t2": "closest: none close; differs: no other question asks the order of the power layers.",
+  "t2": "closest: i3-4-0dbb5d2d.1 (a generator is paired with a UPS because it needs time to start); differs: that asks why the pair exists, this asks the wiring order of all three layers from source to server.",
   "facts": [
-   "long outage",
-   "path from utility to the servers"
+   "utility power, a UPS, a generator, servers with dual power supplies",
+   "a long outage"
   ],
   "decoys": {
-   "UPS, then generator, then dual power supplies": "a learner who swaps the generator and the UPS picks this",
-   "Dual power supplies, then UPS, then generator": "a learner who reverses the chain picks this",
-   "Generator, then dual power supplies, then UPS": "a learner unsure where the UPS sits picks this"
+   "The UPS feeds the generator, which feeds the dual supplies": "a learner who orders the layers by which acts first in an outage picks this",
+   "The generator feeds the dual supplies, which feed the UPS": "a learner who thinks the UPS backs up the servers from behind picks this",
+   "The dual supplies feed the UPS, which feeds the generator": "a learner who reverses the direction of power flow picks this"
   },
-  "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\" (dual supplies on separate circuits, a UPS behind them, a generator behind the UPS); chapter d3 section \"Generators for backup power\" power chain"
+  "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\": 'give critical equipment dual power supplies on separate circuits, put a UPS behind them and a generator behind the UPS'. NIST SP 800-53 Rev. 5 PE-11: the UPS provides 'sufficient time to start a standby power source, such as a backup generator'; NIST SP 800-34 Rev. 1 section 5.1.3: 'A combination UPS/generator system can provide clean, secure power for a system as long as fuel is available for the generator.' The wiring order itself is chapter only (WEAK). Ask reads as who feeds whom, not which acts first (T9 fix); scene moved off the chapter's hospital imaging servers (T1)."
  },
  "i3-4-627a7b0d.5": {
-  "t2": "closest: i3-4-0dbb5d2d.4 (a generator tested idle fails under load); differs: here each part passed its own test, and the failure is at the hand-off, so the decision is testing the chain together.",
+  "t2": "closest: i3-4-0dbb5d2d.4 (a generator only started idle stalled under load: test it under full load); differs: that fixes one part's own test, this asks which test tries the hand-off between parts, and a generator load test is a decoy here.",
   "facts": [
-   "UPS, generator and transfer switch each passed alone",
-   "servers lost power during the hand-off to the generator"
+   "UPS and generator each passed their own scheduled tests",
+   "servers lost power while the load moved from the UPS to the generator"
   ],
   "decoys": {
-   "Buy a UPS with a larger battery": "a learner who blames UPS runtime picks this",
-   "Add a second generator": "a learner who adds equipment instead of testing picks this",
-   "Inspect each part twice as often": "a learner who thinks more separate tests find joint faults picks this"
+   "Running the generator alone under its full load": "a learner who knows generators must be tested under load but misses the hand-off picks this",
+   "Draining the UPS battery alone under its full load": "a learner who blames the battery for any gap before the generator picks this",
+   "Inspecting the transfer switch each quarter": "a learner who links the hand-off to the transfer switch but not to a live test picks this"
   },
-  "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\" (test the whole chain together)"
+  "src": "chapter d3 section \"UPS vs generator vs redundant power (comparison)\" ('test the whole chain together'), and \"Generators for backup power\" (power chain steps 2 to 4; test under real load). NIST SP 800-53 Rev. 5 PE-11 names 'transition of the system to long-term alternate power' as a UPS purpose; no read source states the whole-chain test: chapter only (WEAK). 'each on its own' removed from the stem; ask names the hand-off so a generator or UPS fault alone is not a second fit (T9 fix)."
  },
  "i3-4-0dbb5d2d.0": {
   "t2": "closest: i3-4-627a7b0d.0 (power resilience as a whole); differs: this asks what a generator is.",
@@ -1715,43 +1727,46 @@
   "src": "card example (diesel generators through a two-day outage); chapter d3 section \"Generators for backup power\" (Why it matters and Scenario)"
  },
  "i3-4-0dbb5d2d.3": {
-  "t2": "closest: none close; differs: no other question asks fuel planning.",
   "facts": [
-   "generator ran the first day, then ran dry",
-   "local fuel suppliers already committed"
+   "generator ran a day then ran dry",
+   "outage lasted a week",
+   "no fuel arranged"
   ],
   "decoys": {
-   "A larger UPS behind the generator": "a learner who reaches for the UPS picks this",
-   "A monthly start test of the generator": "a learner who reaches for testing picks this",
-   "Dual power supplies in the servers": "a learner who mixes up the power layers picks this"
+   "A list of fuel sellers near the site": "a learner who confuses knowing where fuel is with having it promised picks this",
+   "A second generator drawing on the same tank": "a learner who thinks more generators mean more runtime picks this",
+   "A low fuel alarm on the generator's tank": "a learner who confuses a warning with a supply picks this"
   },
-  "src": "card key points (needs fuel supply contracts); chapter d3 section \"Generators for backup power\" step 2; NIST SP 800-34 Rev. 1 (read this run) 5.1.3 (consider fuel availability)"
+  "src": "SP 800-34 Rev. 1 5.1.3: \"A combination UPS/generator system can provide clean, secure power for a system as long as fuel is available for the generator. Fuel availability should be considered\". Chapter d3: \"Keep fuel on site and hold refuelling contracts for long events.\"",
+  "t2": "closest: i3-4-0dbb5d2d.2 (a multi-day outage needs a generator); differs: there which power source, here the missing fuel delivery contract once the generator ran dry."
  },
  "i3-4-0dbb5d2d.4": {
-  "t2": "closest: i3-4-627a7b0d.5 (each part passed alone, the chain failed); differs: here the generator itself fails because its tests never loaded it.",
   "facts": [
-   "monthly start, ten minutes idle, nothing connected",
-   "stalled minutes after taking the load"
+   "monthly ten minute run",
+   "no load during tests",
+   "stalled after taking over"
   ],
   "decoys": {
-   "Start it once a week instead": "a learner who thinks more frequent tests fix the gap picks this",
-   "Let it idle for an hour each time": "a learner who thinks longer idle runs prove it picks this",
-   "Replace the UPS batteries": "a learner who blames the UPS picks this"
+   "Test it twice as often as now": "a learner who thinks test frequency is the gap picks this",
+   "Let it run an hour at each test": "a learner who thinks test length is the gap picks this",
+   "Replace its starter battery every year": "a learner who blames the start for a failure under load picks this"
   },
-  "src": "card key points (regular testing); chapter d3 section \"Generators for backup power\" step 3 (generators only started idle often fail when loaded)"
+  "src": "Chapter d3 \"Generators for backup power\", How to keep it dependable step 3: \"Test it under real load on a schedule; generators that are only started idle often fail when loaded.\" No NIST text read this run states load testing; chapter only.",
+  "t2": "closest: i3-4-627a7b0d.5 (each part tested alone, test the chain together); differs: there the chain, here the generator's own tests ran without load."
  },
  "i3-4-0dbb5d2d.5": {
-  "t2": "closest: none close; differs: no other question asks sizing a generator for cooling.",
   "facts": [
-   "generator powered servers and network",
-   "servers shut down from heat within an hour"
+   "UPS ran out",
+   "generator had fuel and worked",
+   "generator started by hand only"
   ],
   "decoys": {
-   "Fuel for more than a day": "a learner who links any generator problem with fuel picks this",
-   "A UPS to bridge the start": "a learner who reaches for the UPS picks this",
-   "Dual supplies in each server": "a learner who mixes up the power layers picks this"
+   "A checklist for starting the generator by hand": "a learner who thinks the problem is how to start it, not who starts it, picks this",
+   "A monthly start test of the generator": "a learner who treats every generator failure as a testing gap picks this",
+   "A second power supply in each server": "a learner who confuses redundant supplies with backup power picks this"
   },
-  "src": "chapter d3 section \"Generators for backup power\" step 1 (size it for the critical load, including cooling)"
+  "src": "SP 800-34 Rev. 1 5.1.3: \"The generator can be wired directly into the site's power system and configured to start automatically when a power interruption is detected.\" Chapter d3 power chain step 3: \"An automatic transfer switch detects the loss and starts the generator.\"",
+  "t2": "closest: i3-4-627a7b0d.5 (the transfer switch passed inspection, test the chain); differs: there testing together, here the generator had no automatic start at all."
  },
  "i3-4-adfa5a90.0": {
   "t2": "closest: i3-4-0dbb5d2d.0 (what a generator is); differs: this asks what a UPS is.",
@@ -1763,13 +1778,14 @@
   "src": "card definition; chapter d3 section \"Uninterruptible power supply (UPS)\" (Common confusions: a surge protector has no stored energy)"
  },
  "i3-4-adfa5a90.1": {
-  "t2": "closest: i3-4-adfa5a90.0 (what a UPS is); differs: this asks its power conditioning role.",
+  "t2": "closest: i3-4-adfa5a90.0 (what a UPS is); differs: asks its second job, power conditioning, against the other power chain parts.",
+  "facts": [],
   "decoys": {
-   "It runs the servers for days after a storm": "a learner who confuses UPS and generator runtimes picks this",
-   "It keeps a copy of the data in its memory": "a learner who confuses power protection with data protection picks this",
-   "It spreads requests across several servers": "a learner unsure of the 3.4 terms picks this"
+   "It feeds each rack through switched outlets": "a learner who confuses a UPS with a PDU picks this",
+   "It starts the generator when utility power fails": "a learner who confuses a UPS with the automatic transfer switch picks this",
+   "It keeps a server up when one internal supply fails": "a learner who confuses a UPS with redundant power supplies picks this"
   },
-  "src": "card definition (smooths out surges and sags); chapter d3 section \"Uninterruptible power supply (UPS)\"; NIST SP 800-34 Rev. 1 (read this run) 5.1.3 (a UPS filters power fluctuations); NIST SP 800-53 Rev. 5 (read this run) PE-11"
+  "src": "SP 800-34 Rev. 1 5.1.3: \"A UPS can also protect against power fluctuations by filtering incoming power and providing a steady power source.\" and \"The second power supply will protect against hardware failure, but not power failure.\" and the generator \"configured to start automatically when a power interruption is detected\". Chapter d3 \"Generators for backup power\" step 3: \"An automatic transfer switch detects the loss and starts the generator.\""
  },
  "i3-4-adfa5a90.2": {
   "t2": "closest: none close; differs: this picks a UPS for short dips against the other layers.",
@@ -1786,44 +1802,43 @@
   "src": "card example (servers keep running on the UPS when power flickers); chapter d3 section \"Uninterruptible power supply (UPS)\" (Why it matters)"
  },
  "i3-4-adfa5a90.3": {
-  "t2": "closest: none close; differs: no other question asks UPS monitoring for a clean shutdown.",
+  "t2": "closest: i3-4-0dbb5d2d.1 (why a generator follows a UPS); differs: with no longer source of power, the decision is an orderly shutdown before the battery ends.",
   "facts": [
-   "outage outlasted UPS battery",
-   "servers crashed, databases damaged",
-   "no generator"
+   "outage longer than the UPS battery",
+   "servers crashed when the battery ran out",
+   "two databases damaged"
   ],
   "decoys": {
-   "A surge protector in front of the UPS": "a learner who confuses surge protection with runtime picks this",
-   "A second power supply in each server": "a learner who mixes up the power layers picks this",
-   "Hourly snapshots of the databases": "a learner who treats the symptom picks this"
+   "A surge protector in front of the UPS": "a learner who confuses surge protection with stored power picks this",
+   "A second power supply in each server": "a learner who confuses redundant supplies with backup power picks this",
+   "An online UPS in place of this one": "a learner who thinks the online design lasts longer picks this"
   },
-  "src": "chapter d3 section \"Uninterruptible power supply (UPS)\" step 2 (connect to monitoring so servers shut down gracefully); NIST SP 800-34 Rev. 1 (read this run) 5.1.3 (UPS power to permit a graceful shutdown); NIST SP 800-53 Rev. 5 (read this run) PE-11 (orderly shutdown)"
+  "src": "SP 800-53 Rev. 5 PE-11: \"Provide an uninterruptible power supply to facilitate [... an orderly shutdown of the system ...]\". SP 800-34 Rev. 1 5.1.3: \"temporary backup power to permit a graceful shutdown\". Chapter d3 UPS step 2: \"Connect it to monitoring so servers shut down gracefully before the battery is empty.\""
  },
  "i3-4-adfa5a90.4": {
-  "t2": "closest: i3-4-0dbb5d2d.4 (testing a generator under load); differs: here the UPS's ageing batteries are the issue, so the decision is battery replacement.",
+  "t2": "closest: i3-4-627a7b0d.5 (test the whole chain together); differs: here one UPS lost runtime with age, and the decision is battery replacement.",
   "facts": [
-   "runtime now a small part of when new",
-   "load unchanged"
+   "UPS met its planned runtime when new",
+   "now lasts only a small part of it in tests"
   ],
   "decoys": {
-   "Add a generator so the UPS is no longer needed": "a learner who thinks a generator replaces a UPS picks this",
-   "Move the servers onto a surge protector": "a learner who confuses a surge protector with a UPS picks this",
-   "Switch the UPS to a different design": "a learner who blames the UPS design picks this"
+   "Add a generator in place of it": "a learner who thinks a generator replaces a UPS picks this",
+   "Put the servers on a surge protector": "a learner who confuses surge protection with stored power picks this",
+   "Switch it to an online design": "a learner who thinks the design sets runtime picks this"
   },
-  "src": "chapter d3 section \"Uninterruptible power supply (UPS)\" step 3 (test and replace batteries on schedule); chapter d3 section \"UPS vs generator vs redundant power (comparison)\" table (limits: battery capacity and ageing)"
+  "src": "Chapter d3 UPS step 3: \"Test and replace batteries on schedule.\" Comparison table, UPS limits: \"Battery capacity and battery ageing\". SP 800-53 PE-11: \"The battery duration of a UPS is relatively short\". No NIST text read on ageing; chapter only for that."
  },
  "i3-4-adfa5a90.5": {
-  "t2": "closest: none close; differs: no other question asks the UPS design choice.",
+  "t2": "closest: i3-4-adfa5a90.2 (a UPS for sub-second dips); differs: here a UPS is given and the decision is the design with no switchover.",
   "facts": [
-   "instrument restarts on any interruption",
-   "even a few milliseconds"
+   "instrument restarts its run on any interruption, even a few milliseconds"
   ],
   "decoys": {
-   "Standby UPS": "a learner who thinks every UPS is seamless picks this",
-   "Line-interactive UPS": "a learner who confuses voltage correction with no switchover picks this",
-   "Surge protector": "a learner who confuses a surge protector with a UPS picks this"
+   "A standby UPS": "a learner who thinks any UPS removes every gap picks this",
+   "A line-interactive UPS": "a learner who thinks voltage correction means no switchover picks this",
+   "A larger standby UPS": "a learner who confuses runtime with the switchover gap picks this"
   },
-  "src": "card key points (online double-conversion has no switchover gap); chapter d3 section \"Uninterruptible power supply (UPS)\" (three designs)"
+  "src": "Card key points: \"online (double-conversion: the load always runs through the battery and inverter side, so there is no switchover gap)\". Chapter d3 UPS, three designs (standby: \"a brief switchover\"; online: \"nothing has to switch and there is no interruption at all\"). UPS designs are not in the NIST texts read; card and chapter only."
  },
  "i3-4-af0a7705.0": {
   "t2": "closest: none close; differs: this asks what an incremental copies.",
@@ -1872,31 +1887,31 @@
   "src": "card key points (incremental fastest and smallest, slowest restore; differential grows); chapter d3 section \"Backup frequency and full, incremental and differential backups\""
  },
  "i3-4-af0a7705.4": {
-  "t2": "closest: i3-4-48d966c0.5 (a missing transaction log ends the replay); differs: here the chain is backup sets in a catalog, not database logs.",
+  "t2": "closest: i3-4-48d966c0.5 (a missing log stops the roll forward); differs: here the sets are differentials, which do not form a chain, so the gap does not stop the restore.",
   "facts": [
-   "set 1 full",
-   "sets 2 to 5 incrementals",
-   "set 3 unreadable"
+   "set 1 full OK",
+   "sets 2 and 4 differential OK",
+   "set 3 differential unreadable"
   ],
   "decoys": {
-   "Set 1": "a learner who thinks one bad set ruins every incremental picks this",
-   "Set 4": "a learner who thinks incrementals stand alone picks this",
-   "Set 5": "a learner who thinks the newest set holds everything picks this"
+   "Set 2, from sets 1 and 2": "a learner who treats differentials like an incremental chain picks this",
+   "Set 4, from sets 1, 2 and 4": "a learner who thinks every differential is applied in turn picks this",
+   "Set 1, from set 1 alone": "a learner who thinks one bad differential spoils them all picks this"
   },
-  "src": "card key points (restore needs the full plus every incremental in order); NIST SP 800-209 (read this run) IS-SS-R5 (incremental copies are useless without the baseline)"
+  "src": "SP 800-34 Rev. 1 5.1.2: \"Restoring from a differential backup may require fewer media than an incremental backup because only the full backup media and the last differential media would be needed.\" Chapter d3 table: differential restore needs \"The last full plus only the latest differential\"."
  },
  "i3-4-af0a7705.5": {
-  "t2": "closest: i3-4-af0a7705.3 (choosing incremental for a short window); differs: here differentials are already in use and the fix is the full backup interval.",
+  "t2": "closest: i3-4-af0a7705.1 (what a differential copies); differs: here the decision is how often to run the full to keep differentials small.",
   "facts": [
-   "full on the first of each month",
+   "monthly full on the first day",
    "nightly differentials",
-   "late in the month each takes nearly as long as the full"
+   "by the last week each differential nearly as long as the full"
   ],
   "decoys": {
-   "Nightly snapshots instead of differentials": "a learner who thinks snapshots replace backups picks this",
-   "Keeping each differential longer": "a learner who confuses retention with size picks this",
-   "Encrypting each differential": "a learner unsure what changes a backup's size picks this"
+   "Taking snapshots in place of the differentials": "a learner who confuses snapshots with backups picks this",
+   "Running the differentials twice each night": "a learner who thinks more frequent runs make each one smaller picks this",
+   "Moving the full to the last day of the month": "a learner who thinks the timing of the full, not its frequency, sets the size picks this"
   },
-  "src": "card key points (differential grows until the next full; weekly full with nightly differentials is common); NIST SP 800-34 Rev. 1 (read this run) 3.4.2 (weekend full with nightly differentials)"
+  "src": "SP 800-34 Rev. 1 5.1.2: differential backups take longer \"because the amount of data since the last full backup increases each day until the next full backup is executed\" and \"a full backup can be conducted on the weekend with differential backups conducted each evening\"."
  }
 }
