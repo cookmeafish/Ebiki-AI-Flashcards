@@ -2392,7 +2392,7 @@
     "item": "i3-4-ce262a1d",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "5f65lj",
     "kind": "scenario",
     "level": 1,
@@ -2405,7 +2405,7 @@
     "artifact": null,
     "options": [
       {
-        "t": "Adding headroom to cover the loss of any one machine",
+        "t": "Adding headroom so three servers can carry the peak",
         "ok": true,
         "item": "i3-4-ce262a1d",
         "why": "With headroom, losing one of the four still leaves enough capacity for the peak."
@@ -2417,10 +2417,10 @@
         "why": "Average sizing would leave even less room at the peak."
       },
       {
-        "t": "Moving two of the servers to a second region",
+        "t": "Moving two servers to a second region in case a site fails",
         "ok": false,
         "item": "i3-4-381665e2",
-        "why": "Distance protects against regional events; the same four servers would still be overloaded after one fails."
+        "why": "Distance protects against regional events; after one server fails, the other three would still be over their limit at the peak."
       },
       {
         "t": "Replacing the four servers with one larger server",
@@ -2494,7 +2494,7 @@
     "item": "i3-4-ce262a1d",
     "obj": "3.4",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "5f65lj",
     "kind": "artifact",
     "level": 2,
@@ -2542,7 +2542,7 @@
         "t": "Line 4",
         "ok": false,
         "item": "i3-4-ce262a1d",
-        "why": "Power and cooling for 22 servers covers the 20 that would run."
+        "why": "Power and cooling for 22 servers covers the 20 application servers and the database server."
       }
     ],
     "detail": "production peak use: 28 cores",
@@ -3121,14 +3121,14 @@
     "item": "i3-4-2c74369a",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "uuubnx",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A startup's web app scales automatically with no upper limit. A flood of bot traffic one night grew it to 400 servers and a very large cloud bill.",
+    "stem": "A startup's web app autoscales on processor use. A flood of bot traffic one night grew it to 400 servers and a very large cloud bill.",
     "bullets": [],
     "ask": "Which capacity planning change addresses this?",
     "artifact": null,
@@ -3146,19 +3146,19 @@
         "why": "Fixed average sizing would fail real peaks."
       },
       {
-        "t": "Moving the app to a second cloud provider",
+        "t": "Scaling on request count instead of processor use",
         "ok": false,
-        "item": "i3-4-08d9118e",
-        "why": "A second provider spreads provider risk; it does not limit how far scaling grows."
+        "item": "i3-4-2c74369a",
+        "why": "A different trigger still grows without a cap when bot requests keep coming."
       },
       {
-        "t": "Adding a second region for the web app",
+        "t": "A longer cooldown between scaling steps",
         "ok": false,
-        "item": "i3-4-381665e2",
-        "why": "A second region would scale just as far under the same traffic."
+        "item": "i3-4-2c74369a",
+        "why": "Slower steps still reach 400 servers, only later in the night."
       }
     ],
-    "detail": "scales automatically with no upper limit",
+    "detail": "grew it to 400 servers and a very large cloud bill",
     "runner": null,
     "edge": null,
     "explain": "Cloud elasticity eases technology capacity but still has costs and limits to plan. An autoscaling group has a minimum and maximum size, and planning sets them with a budget in mind.",
@@ -3747,47 +3747,47 @@
     "item": "i3-4-8d6ad6a0",
     "obj": "3.4",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "djc11q",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A hospital moved its patient records system to a new data center last month. Its recovery plan was last tested two years ago, on the old setup.",
+    "stem": "A museum's internal room booking tool is rated low impact: staff can book rooms by phone for days if it is down. The IT lead is choosing this year's recovery test for it.",
     "bullets": [],
-    "ask": "What should happen next?",
+    "ask": "Which test is usually enough for this system?",
     "artifact": null,
     "options": [
       {
-        "t": "Wait for next year's scheduled recovery test",
+        "t": "A month of parallel processing",
         "ok": false,
         "item": null,
-        "why": "A major change such as a move is a trigger to test again, not to wait for the calendar."
+        "why": "Running the tool twice for a month costs far more than a system this easy to work around needs."
       },
       {
-        "t": "Test the plan again on the new data center",
+        "t": "A full failover to an alternate site",
+        "ok": false,
+        "item": null,
+        "why": "A full failover is expected for high impact systems; for this one it adds outage risk and cost with little gain."
+      },
+      {
+        "t": "A yearly tabletop exercise",
         "ok": true,
         "item": "i3-4-8d6ad6a0",
-        "why": "A move to a new data center is a major change, so the recovery plan is tested again."
+        "why": "Test depth follows impact, and for a low impact system a yearly tabletop is usually sufficient."
       },
       {
-        "t": "Update the plan's addresses and contacts only",
+        "t": "No test until the tool fails",
         "ok": false,
         "item": null,
-        "why": "Updating the text keeps the plan current on paper; only a test shows it works on the new setup."
-      },
-      {
-        "t": "Run a vulnerability scan of the new data center",
-        "ok": false,
-        "item": null,
-        "why": "A vulnerability scan looks for security flaws, not whether recovery works."
+        "why": "Even a low impact plan is tested, because an untested plan often fails on small things."
       }
     ],
-    "detail": "moved its patient records system to a new data center last month",
+    "detail": "is rated low impact",
     "runner": null,
     "edge": null,
-    "explain": "Recovery testing is repeated on a schedule and after major changes. A move to a new data center changes addresses, systems and steps, so the old result no longer proves the plan.",
+    "explain": "How deeply a plan is tested rises with the system's impact. Contingency guidance treats a yearly tabletop as sufficient for a low impact system and expects failover exercises only for high impact ones.",
     "source": {
       "card": "keyPoints",
       "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
@@ -3798,7 +3798,7 @@
     "item": "i3-4-8d6ad6a0",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "djc11q",
     "kind": "scenario",
     "level": 1,
@@ -3811,10 +3811,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Running a tabletop exercise before the failover",
+        "t": "Running the failover test again the next week",
         "ok": false,
-        "item": "i3-4-596a4f90",
-        "why": "Starting with a discussion helps, but it would not stop found problems coming back."
+        "item": "i3-4-d282abd1",
+        "why": "Testing again without fixing anything finds the same problems again."
       },
       {
         "t": "Measuring the switch time against the plan",
@@ -3829,10 +3829,10 @@
         "why": "Lessons from each test are documented and fixed, or the same problems return."
       },
       {
-        "t": "Getting the test window approved in advance",
+        "t": "Adding both problems to the next test's checklist",
         "ok": false,
         "item": null,
-        "why": "Approval of the window governs when the test runs, not whether its findings get fixed."
+        "why": "Checking for them again still leaves them unfixed; the plan itself has to change."
       }
     ],
     "detail": "the next test hit both problems again",
@@ -3849,7 +3849,7 @@
     "item": "i3-4-8d6ad6a0",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "djc11q",
     "kind": "definition",
     "level": 2,
@@ -3880,10 +3880,10 @@
         "why": "The test types form a ladder: cheap discussion first, then hands-on, then real switchovers for critical systems."
       },
       {
-        "t": "Start with simulations, since tabletops prove nothing",
+        "t": "Start with simulations, since acting finds more than talking",
         "ok": false,
         "item": "i3-4-a631748a",
-        "why": "Tabletops are cheap and find most planning gaps, so programs start there before hands-on tests."
+        "why": "Tabletops cost less and find most planning gaps, so programs start there before hands-on tests."
       }
     ],
     "detail": "",
@@ -4161,7 +4161,7 @@
     "item": "i3-4-596a4f90",
     "obj": "3.4",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "fsnfsv",
     "kind": "scenario",
     "level": 1,
@@ -4174,10 +4174,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Holding it twice a year with the IT team",
+        "t": "Running a separate tabletop for each group",
         "ok": false,
         "item": null,
-        "why": "More sessions with the same people still leave out the other groups the plan relies on."
+        "why": "Separate sessions never test the hand-offs between the groups."
       },
       {
         "t": "Sending the other groups a summary afterward",
@@ -4192,10 +4192,10 @@
         "why": "A tabletop tests roles and coordination, so everyone the plan gives a task should take part."
       },
       {
-        "t": "Making the scenario harder for the IT team",
+        "t": "Having each group review its own part of the plan",
         "ok": false,
         "item": null,
-        "why": "A harder scenario tests IT more deeply but still leaves the other groups out."
+        "why": "A paper review never tests how the groups coordinate during the event."
       }
     ],
     "detail": "with only the IT team in the room",
@@ -4212,7 +4212,7 @@
     "item": "i3-4-596a4f90",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "fsnfsv",
     "kind": "scenario",
     "level": 2,
@@ -4221,20 +4221,20 @@
     "neg": false,
     "stem": "A bank has run only tabletop exercises for its payment system for three years. Its auditor says this is not enough for a system of such high impact.",
     "bullets": [],
-    "ask": "What should the bank add?",
+    "ask": "What does contingency guidance expect the bank to add for a system of this impact?",
     "artifact": null,
     "options": [
       {
-        "t": "Quarterly tabletops instead of yearly ones",
+        "t": "A simulation that restores payments in a test network",
         "ok": false,
-        "item": "i3-4-596a4f90",
-        "why": "More frequent discussion still never runs the systems."
+        "item": "i3-4-a631748a",
+        "why": "It proves restores work, but high impact guidance expects a failover to the alternate location."
       },
       {
-        "t": "An outside facilitator for the tabletops",
+        "t": "A parallel processing test at the alternate site",
         "ok": false,
-        "item": "i3-4-596a4f90",
-        "why": "A new facilitator changes who leads the talk, not whether recovery is proven."
+        "item": "i3-4-c30cae00",
+        "why": "It proves the alternate site gives correct results but not that the switch works."
       },
       {
         "t": "A review of the plan by the auditor",
@@ -4569,14 +4569,14 @@
     "item": "i3-4-d282abd1",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "4g2j3l",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "In a failover test, the standby took 3 hours to take over and was missing the last 40 minutes of orders. The plan sets an RTO of 4 hours and an RPO of 15 minutes.",
+    "stem": "In a failover test, the standby took 3 hours to take over and was missing the last 40 minutes of orders. The plan sets a recovery time objective (RTO) of 4 hours and a recovery point objective (RPO) of 15 minutes.",
     "bullets": [],
     "ask": "What does the result show?",
     "artifact": null,
@@ -4591,7 +4591,7 @@
         "t": "The RTO was missed; the RPO was met",
         "ok": false,
         "item": "i5-2-b76c1c3b",
-        "why": "This swaps them: RTO is time to recover, RPO is how much data may be lost."
+        "why": "The 3-hour takeover is inside the 4-hour RTO, so the RTO was not missed, and 40 minutes of lost orders is more than the 15-minute RPO allows."
       },
       {
         "t": "The RTO and the RPO were both met",
@@ -4620,14 +4620,14 @@
     "item": "i3-4-d282abd1",
     "obj": "3.4",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "4g2j3l",
     "kind": "scenario",
-    "level": 1,
+    "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A staffing agency runs its payroll application from a primary data center. Before signing a new contract, its security director wants to confirm that the agency's recovery provider can meet the recovery time objective.",
+    "stem": "A staffing agency runs its payroll application from a primary data center. Before signing a new contract, its security director wants to confirm that the agency's recovery provider can bring the live payroll service up within the recovery time objective.",
     "bullets": [],
     "ask": "Which test should the director require?",
     "artifact": null,
@@ -4645,19 +4645,19 @@
         "why": "Only an actual switchover measures the time taken against the recovery time objective."
       },
       {
-        "t": "A walkthrough of the provider's recovery plan",
+        "t": "A simulation restoring payroll in a test network",
         "ok": false,
-        "item": null,
-        "why": "Reviewing a plan on paper cannot produce a timed result for the recovery time objective."
+        "item": "i3-4-a631748a",
+        "why": "It times the restore steps, not the provider taking over the live service."
       },
       {
-        "t": "A review of the provider's audit reports",
+        "t": "A parallel processing test at the provider",
         "ok": false,
-        "item": null,
-        "why": "Audit reports show compliance but do not prove the provider can meet the recovery time objective."
+        "item": "i3-4-c30cae00",
+        "why": "It proves correct results but never times a takeover, since production stays in charge."
       }
     ],
-    "detail": "can meet the recovery time objective",
+    "detail": "bring the live payroll service up within the recovery time objective",
     "runner": null,
     "edge": null,
     "explain": "A failover test switches operations to the standby and measures the time taken against the recovery time objective. Only this test type produces a timed result that proves the provider can meet the target.",
@@ -4671,7 +4671,7 @@
     "item": "i3-4-d282abd1",
     "obj": "3.4",
     "slot": 6,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "4g2j3l",
     "kind": "artifact",
     "level": 2,
@@ -4684,17 +4684,14 @@
     "artifact": {
       "type": "log",
       "lines": [
-        "01:00 primary booking system taken offline",
-        "01:14 standby serving users, newest booking matches the primary's",
-        "03:00 fail back to primary started",
+        "01:00 primary booking system taken offline, bookings 12,402",
+        "01:14 standby serving users, bookings 12,402",
+        "03:00 fail back to primary started, standby bookings 12,521",
         "03:25 primary serving users",
-        "03:40 41 bookings made on the standby not found on the primary"
+        "03:40 primary bookings 12,480"
       ],
       "mark": [
-        0,
-        1,
         2,
-        3,
         4
       ]
     },
@@ -4703,7 +4700,7 @@
         "t": "Takeover by the standby was too slow",
         "ok": false,
         "item": "i3-4-d282abd1",
-        "why": "The standby served users 14 minutes after the cut, which the log shows as normal."
+        "why": "The standby served users 14 minutes after the cut; nothing in the log marks that as too slow, while the booking counts drop after the return."
       },
       {
         "t": "Work done on the standby was lost on return",
@@ -4715,16 +4712,16 @@
         "t": "The standby took over without the newest bookings",
         "ok": false,
         "item": "i3-4-d282abd1",
-        "why": "Line 2 shows the standby started with the primary's newest booking; the loss came on the way back."
+        "why": "Line 2 shows the standby started with all 12,402 bookings; the drop came after fail back."
       },
       {
         "t": "Fail back took longer than the takeover window allowed",
         "ok": false,
         "item": "i3-4-d282abd1",
-        "why": "The log sets no takeover window; the problem it shows is the missing bookings after the return."
+        "why": "The log sets no window for fail back; what it shows is the booking count falling from 12,521 to 12,480 after the return."
       }
     ],
-    "detail": "41 bookings made on the standby not found on the primary",
+    "detail": "primary bookings 12,480",
     "runner": null,
     "edge": null,
     "explain": "A failover test covers the return as well as the switch. Data changed on the standby must reach the primary on fail back, or the test itself loses work.",
@@ -4840,44 +4837,44 @@
     "item": "i3-4-a631748a",
     "obj": "3.4",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1r0am93",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security manager at an engineering firm wants to learn how many staff open a fake invoice email and whether the mail filter flags it.",
+    "stem": "A security manager at an engineering firm sends staff a fake invoice email to learn how many open it and whether the mail filter flags it.",
     "bullets": [],
-    "ask": "Which activity fits?",
+    "ask": "Which kind of recovery test is this?",
     "artifact": null,
     "options": [
       {
-        "t": "A tabletop exercise on email fraud",
+        "t": "A tabletop exercise",
         "ok": false,
         "item": "i3-4-596a4f90",
-        "why": "Discussing fraud shows what people say they would do, not what they actually click."
+        "why": "A tabletop is a discussion; here a real fake message goes to staff."
       },
       {
-        "t": "A class on spotting fake emails",
+        "t": "A parallel processing test",
         "ok": false,
-        "item": null,
-        "why": "A class teaches staff; it does not measure who clicks or test the filter."
+        "item": "i3-4-c30cae00",
+        "why": "Parallel processing runs recovery systems on real work beside production; no system is being recovered here."
       },
       {
-        "t": "A review of the mail filter's logs",
+        "t": "A failover test",
         "ok": false,
-        "item": null,
-        "why": "Logs show past mail; they do not test staff with a controlled fake message."
+        "item": "i3-4-d282abd1",
+        "why": "A failover switches operations to a standby; nothing is switched here."
       },
       {
-        "t": "A simulated phishing campaign",
+        "t": "A simulation",
         "ok": true,
         "item": "i3-4-a631748a",
-        "why": "Sending a controlled fake email shows who clicks and whether filters catch it."
+        "why": "A controlled fake attack acts out the event to measure who clicks and whether the filter catches it."
       }
     ],
-    "detail": "how many staff open a fake invoice email and whether the mail filter flags it",
+    "detail": "sends staff a fake invoice email",
     "runner": null,
     "edge": null,
     "explain": "Simulation also covers simulated attacks: a fake phishing campaign shows who clicks and whether email filters catch it, which training or discussion cannot measure.",
@@ -5152,7 +5149,7 @@
     "item": "i3-4-c30cae00",
     "obj": "3.4",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1yxnhea",
     "kind": "scenario",
     "level": 1,
@@ -5168,7 +5165,7 @@
         "t": "Tabletop exercise",
         "ok": false,
         "item": "i3-4-596a4f90",
-        "why": "A tabletop touches no systems; here the recovery site processes real work."
+        "why": "A tabletop touches no systems; here the standby runs real billing work."
       },
       {
         "t": "Failover testing",
@@ -5180,7 +5177,7 @@
         "t": "Parallel processing",
         "ok": true,
         "item": "i3-4-c30cae00",
-        "why": "The recovery site runs the same real work beside production and its results are compared."
+        "why": "The standby runs the same real work beside the current system and the results are compared."
       },
       {
         "t": "Simulation exercise",
@@ -5254,7 +5251,7 @@
     "item": "i3-4-c30cae00",
     "obj": "3.4",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1yxnhea",
     "kind": "definition",
     "level": 2,
@@ -5273,10 +5270,10 @@
         "why": "Alternating sites is a scheduling choice, not parallel processing."
       },
       {
-        "t": "Many processors share work; a failed one is isolated",
+        "t": "Several processors work on parts of a task at once",
         "ok": true,
         "item": "i3-4-c30cae00",
-        "why": "In the computing sense, several processors or systems share the work at once, and in fault tolerant designs a failed one can be removed while the rest go on."
+        "why": "In the computing sense, several processors or systems share the work of a task at the same time."
       },
       {
         "t": "One server copies its memory to a standby in lockstep",
@@ -5288,13 +5285,13 @@
         "t": "Requests wait in a queue until a processor is free",
         "ok": false,
         "item": null,
-        "why": "Queuing work for one processor is the opposite of processing in parallel."
+        "why": "Waiting in a queue for a free processor is serial work, not processing in parallel."
       }
     ],
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "In its general computing sense, parallel processing means several processors or systems share the work, so a failed one is removed while the rest carry on. Both meanings are taught for this item.",
+    "explain": "In its general computing sense, parallel processing means several processors or systems share the work at once; in fault tolerant designs a failed one can be removed while the rest go on. Both meanings are taught for this item.",
     "source": {
       "card": "keyPoints",
       "chapter": "Recovery testing: parallel processing and failover tests"
