@@ -101,8 +101,10 @@ for (const f of fs.existsSync(cardsDir) ? fs.readdirSync(cardsDir) : []) {
   const pass = Number(m[2] || 0)
   if (!newestCards.has(m[1]) || newestCards.get(m[1]).pass < pass) newestCards.set(m[1], { f, pass })
 }
+const cardAcrFile = path.join(bankDir, 'card-acronyms.json')
+const cardAcronyms = fs.existsSync(cardAcrFile) ? readJson(cardAcrFile).acronyms || {} : {}
 const cardPaths = cardPathsFrom([...newestCards.values()].flatMap((x) => readJson(path.join(cardsDir, x.f))))
-const r = buildBank({ courseId: id, pkg, sources, stamps, chapters, findCopies, phrases, allowShort, shortReasons, shared, preview, previous, tellsJudged, tellsFail, cardPaths })
+const r = buildBank({ courseId: id, pkg, sources, stamps, chapters, findCopies, phrases, allowShort, shortReasons, shared, preview, previous, tellsJudged, tellsFail, cardPaths, cardAcronyms })
 for (const w of r.warnings) console.log(`warn ${w}`)
 for (const p of r.problems) console.log(p)
 const count = Object.values(sources).reduce((n, l) => n + (Array.isArray(l) ? l.length : 0), 0)

@@ -739,10 +739,11 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
   // A word of a known acronym that has a space ("PCI DSS") passes when the whole acronym stands in the option: each word
   // alone is not on the list, so "PCI DSS" read as two unknown tokens (2026-12-16).
   const multiAcr = [...ctx.acronyms.keys()].filter((a) => /\s/.test(a))
+  const cardNamed = ctx.cardAcronyms || new Set()
   for (const o of q.options) {
     const inMulti = new Set(multiAcr.filter((a) => new RegExp(`(^|[^A-Za-z0-9])${escRe(a)}([^A-Za-z0-9]|$)`).test(o.t)).flatMap((a) => a.split(/\s+/)))
     for (const tok of o.t.match(capsRe) || []) {
-      if (!ctx.acronyms.has(tok) && !inMulti.has(tok) && !ctx.frontTokens.has(tok) && !PLAIN_CAPS.has(tok)) out.push(F('C14', id, `option "${o.t}": "${tok}" is not a known acronym or card term`))
+      if (!ctx.acronyms.has(tok) && !inMulti.has(tok) && !cardNamed.has(tok) && !ctx.frontTokens.has(tok) && !PLAIN_CAPS.has(tok)) out.push(F('C14', id, `option "${o.t}": "${tok}" is not a known acronym or card term`))
     }
   }
   if (q.level === 1 && card) {
@@ -961,6 +962,24 @@ export function detailsOverlap(a, b) {
   if (!fold(a) || !fold(b)) return true
   const B = keyWords(b)
   return [...keyWords(a)].some((w) => w.length >= 4 && B.has(w))
+}
+// Acronyms a CARD teaches by name without being on the course acronym list (oversight, 2026-12-16): C14 accepts one
+// only when the bank's card-acronyms.json quotes the card-back sentence that names it TOGETHER WITH what it covers
+// ("public company reporting falls under laws like SOX"). The quote must stand in that card's back and hold the
+// acronym as a word; whether it states a scope is judged by review, the quote kept so it can be. A bare mention fails
+// review, not this code. `entries` = { ACR: { card, quote } } → { ok: Set of accepted acronyms, problems: [] }.
+export function cardNamedAcronyms(entries, ctx) {
+  const ok = new Set()
+  const problems = []
+  for (const [acr, e] of Object.entries(entries || {})) {
+    const card = ctx.items.get(e?.card)
+    const quote = typeof e?.quote === 'string' ? e.quote.trim() : ''
+    if (!card) { problems.push(`card-acronyms.json: ${acr} names card ${e?.card}, not in the course`); continue }
+    if (!quote || !card.back.includes(quote)) { problems.push(`card-acronyms.json: ${acr}: the quote is not in ${e.card}'s back`); continue }
+    if (!new RegExp(`(^|[^A-Za-z0-9])${escRe(acr)}([^A-Za-z0-9]|$)`).test(quote)) { problems.push(`card-acronyms.json: ${acr}: the quote does not name it`); continue }
+    ok.add(acr)
+  }
+  return { ok, problems }
 }
 // A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14).
 export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats/i

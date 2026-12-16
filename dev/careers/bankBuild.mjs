@@ -6,7 +6,7 @@
 // question changed after a pass can never ship quietly.
 import crypto from 'crypto'
 import { canonicalQuestion, shapeExamQuestion, cardSig, slotCode, EXAM_FORMAT } from '../../src/features/legends/exam/examQuestion.js'
-import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, requiredPasses, shortReasonOk } from '../../src/features/legends/exam/examChecks.js'
+import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, requiredPasses, shortReasonOk, cardNamedAcronyms } from '../../src/features/legends/exam/examChecks.js'
 
 export const PASSES = ['p1', 'p2', 'p2b', 'p3', 'p4', 'oversight']
 // SHA-256 of the question's JSON with its keys in the frozen order, `rev` left out.
@@ -69,10 +69,14 @@ export function cardPathsFrom(cards) {
 export function shortRule({ allowShort = false, shortReasons = {}, preview = false } = {}) {
   return (cid) => { if (!allowShort) return false; const r = shortReasons[cid]; if (shortReasonOk(r)) return r; return preview }
 }
-export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, shared = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL, cardPaths = null }) {
+export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], findCopies = null, phrases = null, allowShort = false, shortReasons = {}, shared = {}, preview = false, previous = null, tellsJudged = {}, tellsFail = TELLS_FAIL, cardPaths = null, cardAcronyms = {} }) {
   const problems = []
   const warnings = []
   const ctx = { ...courseIndex(pkg), headingsFor: headingsByDomain(chapters) }
+  // Acronyms a card teaches by name with their scope (bank/card-acronyms.json, examChecks cardNamedAcronyms).
+  const named = cardNamedAcronyms(cardAcronyms, ctx)
+  problems.push(...named.problems)
+  ctx.cardAcronyms = named.ok
   const shaped = []
   const results = new Map()
   const note = (q, f) => { if (!results.has(q)) results.set(q, []); results.get(q).push(f) }
@@ -183,11 +187,14 @@ export function buildBank({ courseId, pkg, sources, stamps = {}, chapters = [], 
 // its manifest, so a hand edit cannot ship a broken file. `files` = { 'q-N-N.json': text }. → [string] problems.
 export const SHIPPED_CHECKS = new Set(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C22'])
 // A card under 10 passes only when the manifest records its reason (`short`); there is no switch to skip that.
-export function validateShipped({ manifest, files, pkg, cardPaths = null }) {
+export function validateShipped({ manifest, files, pkg, cardPaths = null, cardAcronyms = {} }) {
   const problems = []
   if (!manifest || manifest.format !== EXAM_FORMAT) return [`manifest format must be ${EXAM_FORMAT}`]
   if (!(Number.isInteger(manifest.rev) && manifest.rev >= 1)) problems.push('manifest rev must be an integer >= 1')
   const ctx = courseIndex(pkg)
+  const named = cardNamedAcronyms(cardAcronyms, ctx)
+  problems.push(...named.problems)
+  ctx.cardAcronyms = named.ok
   const all = []
   for (const [obj, entry] of Object.entries(manifest.objectives || {})) {
     if (entry.file !== objFile(obj)) problems.push(`${obj}: file must be ${objFile(obj)}`)

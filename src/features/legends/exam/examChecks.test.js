@@ -1,7 +1,7 @@
 // Checks C1 to C23 (examChecks.js): an invented passing and failing case for each. Pottery only (testFixtures.js);
 // the forbidden-phrase cases use invented phrases, never the private list.
 import { describe, it, expect } from 'vitest'
-import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames, formTells, markTells } from './examChecks.js'
+import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, phraseHit, fold, contentWords, ipv6Candidates, stemKey, namedCard, cardNames, formTells, markTells, cardNamedAcronyms } from './examChecks.js'
 import { cardSig } from './examQuestion.js'
 import { potteryPackage, potteryExample, potteryLevel1, POTTERY_CARDS, POTTERY_HEADINGS } from './testFixtures.js'
 import { outlineGrams, verbatimProblems } from '../../../../dev/careers/verbatim.mjs'
@@ -211,6 +211,27 @@ describe('C14 acronyms', () => {
     const c = ctxFor(pkg)
     expect(fails(withOpt(ex(), 3, { t: 'KFS QA' }), 'C14', c)).toBe(false)
     expect(fails(withOpt(ex(), 3, { t: 'KFS log' }), 'C14', c)).toBe(true)
+  })
+  it('an acronym a card names WITH its scope passes once card-acronyms lists it; one only mentioned does not', () => {
+    const pkg = potteryPackage()
+    const kiln = pkg.areas[0].items.find((it) => it.id === POTTERY_CARDS.kiln.id)
+    kiln.back += '; studio firing logs fall under rules like KSR; see also QXR'
+    const c = ctxFor(pkg)
+    const named = cardNamedAcronyms({ KSR: { card: POTTERY_CARDS.kiln.id, quote: 'studio firing logs fall under rules like KSR' } }, c)
+    expect(named.problems).toEqual([])
+    c.cardAcronyms = named.ok
+    expect(fails(withOpt(ex(), 3, { t: 'KSR' }), 'C14', c)).toBe(false)
+    expect(fails(withOpt(ex(), 3, { t: 'QXR' }), 'C14', c)).toBe(true)
+  })
+  it('card-acronyms: a quote not in the card back, or not naming the acronym, is a problem and not accepted', () => {
+    const c = ctxFor()
+    const r = cardNamedAcronyms({
+      KSR: { card: POTTERY_CARDS.kiln.id, quote: 'firing logs fall under rules like KSR' },
+      COE2: { card: POTTERY_CARDS.kiln.id, quote: 'A potter checks the kiln log' },
+      ZZ: { card: 'i9-9-00000000', quote: 'x' },
+    }, c)
+    expect([...r.ok]).toEqual([])
+    expect(r.problems).toHaveLength(3)
   })
   it('level 1: an acronym in the stem the card does not teach', () => {
     const q = l1({ kind: 'scenario', stem: 'A potter checks the COE before choosing a glaze.', detail: 'checks the COE' })

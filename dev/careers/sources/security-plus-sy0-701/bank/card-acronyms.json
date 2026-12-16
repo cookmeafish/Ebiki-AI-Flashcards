@@ -1,0 +1,7 @@
+{
+  "_about": "Acronyms not on the course acronym list that a card back names TOGETHER WITH what they cover, so a question may use them bare (oversight 2026-12-16). Each quote must stand word for word in that card's back. A bare mention with no scope does not qualify.",
+  "acronyms": {
+    "SOX": { "card": "i3-3-c159a912", "quote": "public company reporting falls under laws like SOX" },
+    "HIPAA": { "card": "i3-3-6e60aacd", "quote": "A clinic must protect patient records under HIPAA" }
+  }
+}
