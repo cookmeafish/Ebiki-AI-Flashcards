@@ -2909,5 +2909,5162 @@
       "card": "definition",
       "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
     }
+  },
+  {
+    "id": "i3-3-82b44cee.0",
+    "item": "i3-3-82b44cee",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1wlpyu1",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which question does a data type answer?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Where is the data, and who may reach it?",
+        "ok": false,
+        "item": null,
+        "why": "Where data sits and who may reach it are questions of location and access, not of what kind of data it is."
+      },
+      {
+        "t": "How long must the data be kept?",
+        "ok": false,
+        "item": null,
+        "why": "How long data is kept is a retention rule; the type can bring such rules, but the type itself names what the data is."
+      },
+      {
+        "t": "What kind of data is it, and which rules apply?",
+        "ok": true,
+        "item": "i3-3-82b44cee",
+        "why": "A data type sorts data by its content, and the type drives which laws and protections apply to it."
+      },
+      {
+        "t": "Who created the data, and when?",
+        "ok": false,
+        "item": null,
+        "why": "Who made data and when is its history, not its type."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A data type says what kind of data something is (regulated, trade secret, intellectual property, legal or financial information) and so which laws and protections apply.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-82b44cee.1",
+    "item": "i3-3-82b44cee",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1wlpyu1",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A data steward at a drug maker inventories a trial dataset of patients' health results, which the company keeps secret because its new medicine's approval rests on it. A colleague says the dataset must be filed under one data type only.",
+    "bullets": [],
+    "ask": "Which response should the data steward give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "File it as regulated data, since it holds health results",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "The health results make it regulated data, but that does not stop it being a trade secret too."
+      },
+      {
+        "t": "File it as a trade secret, since its value lies in secrecy",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "The kept-secret test data makes it a trade secret, but its patient health results also make it regulated data."
+      },
+      {
+        "t": "File it under the one type the data owner picks",
+        "ok": false,
+        "item": null,
+        "why": "Types come from what the data is and the rules on it, not from an owner's choice; owners assign sensitivity labels."
+      },
+      {
+        "t": "File it as both regulated data and a trade secret",
+        "ok": true,
+        "item": "i3-3-82b44cee",
+        "why": "One record can belong to several data types: patient health results are regulated data, and test data kept secret for its value is a trade secret."
+      }
+    ],
+    "detail": "must be filed under one data type only",
+    "runner": null,
+    "edge": null,
+    "explain": "One record can belong to several data types. Patients' health results are regulated data, and test data a company keeps secret because its value depends on it is also a trade secret.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-82b44cee.2",
+    "item": "i3-3-82b44cee",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1wlpyu1",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which list names only data types?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Regulated, financial, intellectual property",
+        "ok": true,
+        "item": "i3-3-82b44cee",
+        "why": "All three are data types: they say what the data is and which rules apply."
+      },
+      {
+        "t": "Regulated, confidential, intellectual property",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential is a classification label for how sensitive data is, not a data type."
+      },
+      {
+        "t": "Public, financial, trade secret",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Public is a classification label for data anyone may see, not a data type."
+      },
+      {
+        "t": "Legal, critical, financial",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Critical is a classification label for data the organization cannot run without, not a data type."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data types are regulated data, trade secrets, intellectual property, legal information, financial information and the human-readable or non-human-readable form. Public, confidential and critical are classification labels.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-82b44cee.3",
+    "item": "i3-3-82b44cee",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1wlpyu1",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "FIRST",
+    "neg": false,
+    "stem": "A new privacy officer at a bus company must work out which laws apply to each data set before choosing its controls.",
+    "bullets": [],
+    "ask": "Which property of each data set should the officer identify FIRST?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Its classification label",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "The label is assigned after the type, at least as strict as the rules on that type require."
+      },
+      {
+        "t": "Its data type",
+        "ok": true,
+        "item": "i3-3-82b44cee",
+        "why": "The type says which laws apply, and the law may set a minimum handling level, so it comes first."
+      },
+      {
+        "t": "Its data state",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "The state (at rest, in transit, in use) decides which protection fits at a moment, not which laws apply."
+      },
+      {
+        "t": "Its human-readable form",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Whether people can read data directly affects how it is found and inspected, not which laws apply."
+      }
+    ],
+    "detail": "must work out which laws apply to each data set",
+    "runner": null,
+    "edge": null,
+    "explain": "Identify the data type first, because it says which laws apply and law may set a minimum. Then assign a classification label at least as strict, then apply the controls the label calls for.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.2",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes regulated data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data copied out of a network without permission",
+        "ok": false,
+        "item": "i2-1-be91575f",
+        "why": "Moving data out without permission is data exfiltration, an attacker's aim, not a kind of data."
+      },
+      {
+        "t": "Data whose handling laws or industry rules govern",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Regulated data is data whose handling laws or binding industry rules govern, such as personal, health and card data."
+      },
+      {
+        "t": "Business information valuable because it stays secret",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Information that is valuable because it is kept secret is a trade secret, protected by secrecy rather than by handling rules."
+      },
+      {
+        "t": "Creations of the mind such as code, designs and brands",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Creations of the mind are intellectual property, protected by copyright, trademarks and patents."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Regulated data is data whose handling laws or binding industry rules govern: personal data (PII), health data (PHI) and payment card data are the common kinds.",
+    "source": {
+      "card": "definition",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.3",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which kind of data does HIPAA govern?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Health data about patients",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "HIPAA is a US health privacy law; it governs protected health information (PHI)."
+      },
+      {
+        "t": "Card data used for payments",
+        "ok": false,
+        "item": null,
+        "why": "Payment card data falls under PCI DSS, an industry standard."
+      },
+      {
+        "t": "Personal data about people in the EU",
+        "ok": false,
+        "item": null,
+        "why": "Personal data of people in the EU falls under the GDPR."
+      },
+      {
+        "t": "Financial reports of listed companies",
+        "ok": false,
+        "item": null,
+        "why": "Public company financial reporting falls under laws such as SOX."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Each kind of regulated data has its own rules: health data (PHI) under HIPAA, personal data under privacy laws such as the GDPR, card data under PCI DSS, and public company reporting under laws such as SOX.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.4",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance manager at a dental chain learns that the chain passed its yearly audit against the privacy rules for patient data. The chief executive then tells the board that patient data is now secure.",
+    "bullets": [],
+    "ask": "Which correction should the compliance manager give the board?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Passing shows the controls will hold until the next audit",
+        "ok": false,
+        "item": null,
+        "why": "An audit checks controls at one time; it says nothing about attacks before the next one."
+      },
+      {
+        "t": "Passing shows breach reports are no longer needed",
+        "ok": false,
+        "item": null,
+        "why": "Breach notification duties stay in force whatever an audit found."
+      },
+      {
+        "t": "Passing shows the required minimum is in place",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Compliance requirements set minimum controls; meeting them does not by itself make the data secure."
+      },
+      {
+        "t": "Passing shows the auditor now carries breach liability",
+        "ok": false,
+        "item": null,
+        "why": "The organization that holds the data keeps its duties for it; an audit does not hand them to the auditor."
+      }
+    ],
+    "detail": "patient data is now secure",
+    "runner": null,
+    "edge": null,
+    "explain": "Regulations set minimum controls. Passing a compliance audit shows the minimum is met; it does not guarantee that the data is secure.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.5",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "FIRST",
+    "neg": false,
+    "stem": "A new privacy lead at a fitness chain must bring the chain's member data into line with the privacy law that covers it.",
+    "bullets": [],
+    "ask": "What should the privacy lead do FIRST?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encrypt the member data in each system",
+        "ok": false,
+        "item": null,
+        "why": "Encryption is one of the required controls, applied after the data has been found and mapped to its rules."
+      },
+      {
+        "t": "Set retention limits for member records",
+        "ok": false,
+        "item": null,
+        "why": "Retention limits are a required control, set once the lead knows where the data is and which rules apply."
+      },
+      {
+        "t": "Prepare to meet breach notice deadlines",
+        "ok": false,
+        "item": null,
+        "why": "Readiness for notices and audits is the last step, after the data is found, mapped and protected."
+      },
+      {
+        "t": "Find every place member data is stored",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Handling regulated data starts with discovering where it lives; data that has not been found cannot be mapped or protected."
+      }
+    ],
+    "detail": "must bring the chain's member data into line",
+    "runner": null,
+    "edge": null,
+    "explain": "Handling regulated data runs in order: discover where it lives, map each data set to its rules, apply the required controls, reduce scope where possible, then be ready for audits and breach notices.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.6",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A risk analyst at a travel agency compares two breaches of the same size. One exposed notes from product planning meetings; the other exposed customers' names and passport numbers.",
+    "bullets": [],
+    "ask": "Which TWO costs does the second breach add that the first does not? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Restoring the affected systems",
+        "ok": false,
+        "item": null,
+        "why": "Any breach can need systems restored; nothing about the data type changes that."
+      },
+      {
+        "t": "Fines from privacy regulators",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Passport numbers with names are personal data under privacy laws, and mishandling regulated data can bring fines."
+      },
+      {
+        "t": "Finding how the attacker got in",
+        "ok": false,
+        "item": null,
+        "why": "Both breaches need an investigation of how the attacker got in."
+      },
+      {
+        "t": "Notices to the affected customers",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Rules on regulated data can require telling the people affected, which planning notes do not trigger."
+      },
+      {
+        "t": "Resetting staff passwords",
+        "ok": false,
+        "item": null,
+        "why": "Resetting passwords is a response step either breach may need."
+      }
+    ],
+    "detail": "customers' names and passport numbers",
+    "runner": null,
+    "edge": null,
+    "explain": "The same breach costs more when the data is regulated: fines, mandatory notices and audits add to the usual response costs, such as investigation and recovery.",
+    "source": {
+      "card": "definition",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.0",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a trade secret?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "An invention published in return for exclusive rights",
+        "ok": false,
+        "item": null,
+        "why": "Publishing an invention for an exclusive right is a patent, the opposite of keeping it secret."
+      },
+      {
+        "t": "Data whose handling laws or industry rules govern",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Data governed by handling laws or industry rules is regulated data."
+      },
+      {
+        "t": "Business information valuable because few people know it",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "A trade secret is confidential business information, such as a formula or process, whose value comes from being kept secret."
+      },
+      {
+        "t": "A brand name or mark registered to its owner",
+        "ok": false,
+        "item": null,
+        "why": "A registered brand name or mark is a trademark."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A trade secret is confidential business information, such as a formula, process or customer list, that gives a competitive advantage because it is kept secret.",
+    "source": {
+      "card": "definition",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.1",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What can happen to a trade secret once it is made public?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It can lose the legal protection it had",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "A trade secret is protected only while it stays secret; once disclosed, its protection can be lost."
+      },
+      {
+        "t": "It can pass to its owner as a patent",
+        "ok": false,
+        "item": null,
+        "why": "A patent must be applied for and granted; disclosure does not turn a secret into one."
+      },
+      {
+        "t": "It can stay protected while the owner keeps the original",
+        "ok": false,
+        "item": null,
+        "why": "Holding the original does not keep the information secret once others know it."
+      },
+      {
+        "t": "It can become copyright on the leaked copy",
+        "ok": false,
+        "item": null,
+        "why": "Copyright protects how a work is written, not the secret information; it does not replace secrecy."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A trade secret stays protected only while it is kept secret. Once disclosed, its protection can be lost, and a rival who learns it lawfully can use it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.2",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A product manager at a paint maker learns that a rival's chemists, relying only on their own lab tests, arrived at the same pigment process the paint maker has kept secret for years.",
+    "bullets": [],
+    "ask": "Which statement about the rival's use of the process is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It infringes, since the paint maker had it first",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Having a trade secret first gives no right over someone who works it out lawfully; only a patent gives that kind of right."
+      },
+      {
+        "t": "It is lawful, since it was found independently",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "A rival who learns a secret legitimately, such as by independent invention, can use it freely."
+      },
+      {
+        "t": "It is lawful only after paying the paint maker a fee",
+        "ok": false,
+        "item": null,
+        "why": "A fee would be a license; a secret found independently needs none."
+      },
+      {
+        "t": "It is lawful only once the secret becomes public",
+        "ok": false,
+        "item": null,
+        "why": "The rival's own work is lawful now; it does not wait for the paint maker's secret to come out."
+      }
+    ],
+    "detail": "relying only on their own lab tests",
+    "runner": null,
+    "edge": null,
+    "explain": "A trade secret protects against wrongful taking, not against others finding the same thing. A rival who arrives at it by independent invention or reverse engineering can use it freely.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.3",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An operations manager at a spice blender wants the ratios in its best-selling blend to stay protected as a trade secret.",
+    "bullets": [],
+    "ask": "Which step supports that protection?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Registering the blend's name as a trademark",
+        "ok": false,
+        "item": null,
+        "why": "A trademark protects the name, not the ratios behind it."
+      },
+      {
+        "t": "Filing the ratios with the national patent office",
+        "ok": false,
+        "item": null,
+        "why": "A patent application is published, which ends the secrecy a trade secret depends on."
+      },
+      {
+        "t": "Printing a copyright notice on the recipe card",
+        "ok": false,
+        "item": null,
+        "why": "Copyright covers the card's wording, not the ratios as information, and adds no secrecy."
+      },
+      {
+        "t": "Limiting the ratios to staff who need them, under NDAs",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "Reasonable steps to keep the secret, such as need-to-know access and NDAs, are what keep trade secret protection."
+      }
+    ],
+    "detail": "stay protected as a trade secret",
+    "runner": null,
+    "edge": null,
+    "explain": "Trade secret protection needs the owner to take reasonable steps to keep the secret: NDAs, need-to-know access, IT security controls and marked documents.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.4",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The founder of a battery start-up must choose between patenting a new electrode coating and keeping it as a trade secret. Her investors want the method kept out of rivals' sight.",
+    "bullets": [],
+    "ask": "Which fact about patents matters most for the investors' wish?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A patent is published, so rivals see the method",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "Patents are published in return for an exclusive right, so the method becomes public, while a trade secret stays hidden."
+      },
+      {
+        "t": "A patent is renewed by keeping the method secret",
+        "ok": false,
+        "item": null,
+        "why": "Patents are kept in force by the grant and its term, not by secrecy; they are public."
+      },
+      {
+        "t": "A patent covers the coating's brand name",
+        "ok": false,
+        "item": null,
+        "why": "Brand names are trademarks; a patent covers the invention itself."
+      },
+      {
+        "t": "A patent is filed in a sealed register hidden from rivals",
+        "ok": false,
+        "item": null,
+        "why": "Patents are published, not sealed; that is the main way they differ from trade secrets."
+      }
+    ],
+    "detail": "want the method kept out of rivals' sight",
+    "runner": null,
+    "edge": null,
+    "explain": "A patent is published in exchange for an exclusive right for a period, so the invention becomes public. A trade secret is neither registered nor published and stays protected only while it is kept secret.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.5",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A data analyst at a seed company built a model of which public weather records best predict harvests, and the firm shows it only to its planners. A departing manager says the model cannot be a trade secret because every record in it is public.",
+    "bullets": [],
+    "ask": "Which response is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "He is right, since each part of it is public",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Public parts do not stop a secret combination of them from being a trade secret."
+      },
+      {
+        "t": "He is right, unless the firm patents the model",
+        "ok": false,
+        "item": null,
+        "why": "Patenting would publish the model; trade secret protection comes from keeping it secret."
+      },
+      {
+        "t": "He is wrong, since the combination itself is kept private",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "A combination of public pieces can itself be a trade secret if the combination is kept secret and has value."
+      },
+      {
+        "t": "He is wrong, since the analyst holds its copyright",
+        "ok": false,
+        "item": null,
+        "why": "Copyright protects how a work is expressed, not which records predict harvests; it is not the reason here."
+      }
+    ],
+    "detail": "every record in it is public",
+    "runner": null,
+    "edge": null,
+    "explain": "A combination of public pieces can itself be a trade secret, as long as the combination is kept secret and gains its value from that.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-3c9301a3.6",
+    "item": "i3-3-3c9301a3",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "19kuauy",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A sales director at a uniform supplier asks which version of its buyer contact list could count as a trade secret.",
+    "bullets": [],
+    "ask": "Which version fits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A list built over years, kept on a need-to-know share",
+        "ok": true,
+        "item": "i3-3-3c9301a3",
+        "why": "Information that is valuable, known to a limited group and protected by reasonable steps can be a trade secret."
+      },
+      {
+        "t": "A list built over years, kept on a share open to visitors",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Without reasonable steps to keep it secret, the list loses trade secret protection."
+      },
+      {
+        "t": "A list copied from a public industry directory",
+        "ok": false,
+        "item": null,
+        "why": "A list anyone can get from a directory has no value from being secret."
+      },
+      {
+        "t": "A list printed in the supplier's yearly report",
+        "ok": false,
+        "item": null,
+        "why": "Information the supplier has published is no longer secret."
+      }
+    ],
+    "detail": "could count as a trade secret",
+    "runner": null,
+    "edge": null,
+    "explain": "A trade secret needs value because it is secret, a limited group who know it, and reasonable steps to keep it secret. Lose any of these and protection can be lost.",
+    "source": {
+      "card": "definition",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.0",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes intellectual property?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data whose handling laws or industry rules govern",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Data governed by handling laws or industry rules is regulated data."
+      },
+      {
+        "t": "Categories of data by content and the rules on them",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "Sorting data by content and rules describes data types as a whole, of which intellectual property is one."
+      },
+      {
+        "t": "Data copied out of a network without permission",
+        "ok": false,
+        "item": "i2-1-be91575f",
+        "why": "Moving data out without permission is data exfiltration, an attacker's aim."
+      },
+      {
+        "t": "Creations of the mind such as code, designs and brands",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "Intellectual property is creations of the mind owned by a person or company, protected by copyright, trademarks and patents."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Intellectual property is creations of the mind, such as code, designs, inventions, brands and written works, protected by copyright, trademarks and patents. Trade secrets are a form of it protected by secrecy.",
+    "source": {
+      "card": "definition",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.1",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A marketing lead at a coffee roaster wants to stop rivals selling beans under a name that shoppers mistake for the roaster's own.",
+    "bullets": [],
+    "ask": "Which protection fits this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A patent",
+        "ok": false,
+        "item": null,
+        "why": "A patent protects an invention, not the name goods are sold under."
+      },
+      {
+        "t": "A trademark",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "Trademarks protect brand names and marks, so rivals cannot sell under a confusing name."
+      },
+      {
+        "t": "A copyright",
+        "ok": false,
+        "item": null,
+        "why": "Copyright protects the expression of a work such as text or code, not a brand name."
+      },
+      {
+        "t": "A trade secret",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "A brand name is shown to every customer, so it cannot be protected by keeping it secret."
+      }
+    ],
+    "detail": "a name that shoppers mistake for the roaster's own",
+    "runner": null,
+    "edge": null,
+    "explain": "Each form of intellectual property protects something different: trademarks protect brand names and marks, patents protect inventions, copyright protects the expression of a work, and trade secrets are protected by secrecy.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.2",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What does copyright protect in a piece of software?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The idea behind it, however it is written",
+        "ok": false,
+        "item": null,
+        "why": "Copyright does not extend to ideas or methods, whatever form they are written in."
+      },
+      {
+        "t": "The code as written, not the idea behind it",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "Copyright protects the expression of a work, such as the code itself, not the idea it carries out."
+      },
+      {
+        "t": "The product name it is sold under",
+        "ok": false,
+        "item": null,
+        "why": "A product name is protected by a trademark."
+      },
+      {
+        "t": "Its method, once the method is published",
+        "ok": false,
+        "item": null,
+        "why": "Copyright does not cover methods even after publication; publishing a method for protection is what a patent does."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Copyright protects the expression of a work, such as code or text, not the idea, procedure or method behind it. Methods and inventions are a patent's job; names are a trademark's.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.3",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An engineer at a drone maker invents a new rotor mount. The company wants a legal right to stop rivals from building the same mount for a set number of years.",
+    "bullets": [],
+    "ask": "Which protection fits this goal?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A trade secret",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "A trade secret gives no right against a rival who works out the same mount on its own."
+      },
+      {
+        "t": "A trademark",
+        "ok": false,
+        "item": null,
+        "why": "A trademark protects a brand name or mark, not how a part works."
+      },
+      {
+        "t": "A copyright",
+        "ok": false,
+        "item": null,
+        "why": "Copyright protects the drawings as a work, not the mount's working idea."
+      },
+      {
+        "t": "A patent",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "A patent gives an exclusive right to an invention for a period, in exchange for publishing it."
+      }
+    ],
+    "detail": "a legal right to stop rivals from building the same mount",
+    "runner": null,
+    "edge": null,
+    "explain": "A patent is published in exchange for an exclusive right to the invention for a period. A trade secret gives no such right against someone who finds the same thing lawfully.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.4",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT director at an animation studio proposes removing the sign-in rules on the server that holds unreleased scripts, since copyright already covers them. The studio's risk manager is asked to comment.",
+    "bullets": [],
+    "ask": "Which response should the risk manager give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Agree, since copying the scripts would be unlawful",
+        "ok": false,
+        "item": null,
+        "why": "Copyright gives legal remedies after a copy is made; it does not keep the scripts from being taken."
+      },
+      {
+        "t": "Agree, since a leak would not end the studio's ownership",
+        "ok": false,
+        "item": null,
+        "why": "Keeping ownership does not undo the harm of an early leak; intellectual property is also protected by security controls."
+      },
+      {
+        "t": "Disagree, since law and security controls both protect IP",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "Intellectual property is protected both by law and by security controls; the law does not stop theft by itself."
+      },
+      {
+        "t": "Disagree, since unreleased scripts have no copyright yet",
+        "ok": false,
+        "item": null,
+        "why": "Copyright covers a written work without waiting for its release."
+      }
+    ],
+    "detail": "since copyright already covers them",
+    "runner": null,
+    "edge": null,
+    "explain": "Intellectual property is protected both by law (copyright, trademark, patent) and by security controls. Legal rights help after a theft; controls help prevent it, which matters because IP theft is a common espionage motive.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d6b47324.5",
+    "item": "i3-3-d6b47324",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "16xzcoh",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IP manager at a kitchenware company reviews this excerpt from the asset register before an audit.",
+    "bullets": [],
+    "ask": "Which line pairs an asset with a protection that does not fit it?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "app_source/     code for the recipe app             copyright",
+        "brand_name      product line name and logo          trademark",
+        "hinge_v4.pdf    drawings of a new lid hinge         patent filed",
+        "glaze_method    how the glaze for the pots is mixed  copyright"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Source code is a written work, which copyright protects."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "A product line name and logo are brand marks, which a trademark protects."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "A new hinge is an invention, which a patent protects."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-3-d6b47324",
+        "why": "How a glaze is mixed is a method; copyright protects a text's wording, not the method it describes."
+      }
+    ],
+    "detail": "how the glaze for the pots is mixed",
+    "runner": null,
+    "edge": null,
+    "explain": "Copyright protects expression, not methods; a method fits a patent, or a trade secret if kept secret. Brand names and logos fit trademarks, inventions fit patents and code fits copyright.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Trade secrets and intellectual property (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.0",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes legal information?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Payroll, company accounts and payment card details",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Payroll, accounts and card details are financial information."
+      },
+      {
+        "t": "Contracts, court filings and messages with lawyers",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "Legal information is data about legal matters: contracts, court documents, case files and communications with lawyers."
+      },
+      {
+        "t": "Formulas and processes kept secret for their value",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Formulas and processes valuable because they are secret are trade secrets."
+      },
+      {
+        "t": "Barcodes and files that need software to read",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Data that needs software to interpret is non-human-readable data."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Legal information is data about legal matters: contracts, court filings, case files, settlement terms and communications with lawyers. It is often privileged and confidential and may fall under a legal hold.",
+    "source": {
+      "card": "definition",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.1",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What does a legal hold require?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encrypting case files before they are shared",
+        "ok": false,
+        "item": null,
+        "why": "Encryption protects confidentiality; a hold is about keeping data from being deleted or altered."
+      },
+      {
+        "t": "Limiting case files to the firm's own lawyers",
+        "ok": false,
+        "item": null,
+        "why": "Restricting access is a normal control on legal information, not what a hold requires."
+      },
+      {
+        "t": "Keeping relevant data unchanged during litigation",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "A legal hold forbids deleting or altering the relevant data while litigation is expected or under way."
+      },
+      {
+        "t": "Deleting case files once the case is closed",
+        "ok": false,
+        "item": null,
+        "why": "Deletion after a case follows the retention schedule; a hold stops deletion while it applies."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A legal hold forbids deleting or altering data while litigation is expected or under way, and it overrides normal retention and deletion schedules.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.2",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records manager at a construction firm hears from the firm's lawyer that a client plans to sue over a bridge project. The client's lawyers plan to file the claim in the spring.",
+    "bullets": [],
+    "ask": "When should the bridge records be placed under a legal hold?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "When the suit is first anticipated",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "The duty to preserve starts when litigation is expected, which is now, before anything is filed."
+      },
+      {
+        "t": "When the claim is filed with the court",
+        "ok": false,
+        "item": null,
+        "why": "Waiting for the filing leaves time for routine deletion of records that should already be preserved."
+      },
+      {
+        "t": "When a judge orders the records kept",
+        "ok": false,
+        "item": null,
+        "why": "The duty to preserve does not wait for a court order; it begins when litigation is expected."
+      },
+      {
+        "t": "When the client asks to see the records",
+        "ok": false,
+        "item": null,
+        "why": "A request for records is not what starts the duty; expected litigation is."
+      }
+    ],
+    "detail": "a client plans to sue over a bridge project",
+    "runner": null,
+    "edge": null,
+    "explain": "A legal hold applies while litigation is expected or under way, so it starts as soon as a lawsuit is anticipated, not only once it is filed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.3",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A paralegal at an insurer is asked to tidy the claim files covered by a legal hold in an ongoing lawsuit. She plans to fix typing errors and remove duplicate drafts.",
+    "bullets": [],
+    "ask": "Which approach fits the legal hold?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Fix the typing errors but keep every draft",
+        "ok": false,
+        "item": null,
+        "why": "Fixing errors alters the files, which a hold forbids even when nothing is deleted."
+      },
+      {
+        "t": "Remove the duplicates and log each removal",
+        "ok": false,
+        "item": null,
+        "why": "Logging a deletion does not make it allowed; a hold forbids deleting the drafts."
+      },
+      {
+        "t": "Make the fixes on copies and delete the originals",
+        "ok": false,
+        "item": null,
+        "why": "Deleting the originals destroys held data, even if edited copies remain."
+      },
+      {
+        "t": "Leave everything unchanged until the hold is lifted",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "A legal hold forbids both deleting and altering the data it covers until it is lifted."
+      }
+    ],
+    "detail": "fix typing errors and remove duplicate drafts",
+    "runner": null,
+    "edge": null,
+    "explain": "A legal hold forbids deleting or altering data under it. Tidying, correcting or replacing the files must wait until the hold is lifted.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.4",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records analyst at a law firm reviews this listing of a case folder.",
+    "bullets": [],
+    "ask": "Which entry is legal information that may already be public?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "notes_to_client.docx   advice the firm sent the client on the dispute",
+        "settlement_signed.pdf  settlement terms, sealed by agreement",
+        "docket_copies/         filings downloaded from the court's docket",
+        "billing_hours.xlsx     hours the firm billed on the case"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Advice a firm sends its client is privileged and confidential, not public."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Settlement terms sealed by agreement are confidential legal information."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "Many court filings are public, so legal information is not always secret."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Hours billed are financial information about the case, not a court record."
+      }
+    ],
+    "detail": "filings downloaded from the court's docket",
+    "runner": null,
+    "edge": null,
+    "explain": "Legal information is often privileged and confidential, but some of it, such as many court filings, is public. Handling it well means knowing which part is which.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-d41dd4fe.5",
+    "item": "i3-3-d41dd4fe",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "eryv63",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A litigation support analyst at a parts maker gathers email for a court request. Some messages are between the firm's managers and its outside lawyers, asking for advice on the dispute.",
+    "bullets": [],
+    "ask": "How should those messages be handled?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Released with the rest, since the court asked for all email",
+        "ok": false,
+        "item": null,
+        "why": "Communications with lawyers seeking advice are often privileged and are reviewed before anything is released."
+      },
+      {
+        "t": "Held for review as privileged communications",
+        "ok": true,
+        "item": "i3-3-d41dd4fe",
+        "why": "Attorney-client communications are often privileged, so they are held back and reviewed before release."
+      },
+      {
+        "t": "Encrypted, then released with the rest",
+        "ok": false,
+        "item": null,
+        "why": "Encryption protects data on its way; it does not decide whether privileged messages should be released."
+      },
+      {
+        "t": "Sent to the auditors, since they concern the dispute's costs",
+        "ok": false,
+        "item": null,
+        "why": "Advice from lawyers on a dispute is legal information, not a financial record for auditors."
+      }
+    ],
+    "detail": "asking for advice on the dispute",
+    "runner": null,
+    "edge": null,
+    "explain": "Communications between a client and its lawyers seeking advice are often privileged legal information. They are held back for review rather than released with other records.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.0",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes financial information?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Contracts, court filings and messages with lawyers",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Contracts, filings and lawyer communications are legal information."
+      },
+      {
+        "t": "Formulas and processes kept secret for their value",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Secret formulas and processes valuable for being secret are trade secrets."
+      },
+      {
+        "t": "Creations of the mind such as code, designs and brands",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Creations of the mind are intellectual property."
+      },
+      {
+        "t": "Company accounts, payroll and payment card details",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Financial information is data about money: company accounts, payroll, bank details and payment card data."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Financial information is data about money: company accounts and forecasts, payroll, bank details and customer payment card data. It is a prime fraud target and often regulated.",
+    "source": {
+      "card": "definition",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.1",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which security goal do laws on public company reporting, such as SOX, stress for financial records?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidentiality",
+        "ok": false,
+        "item": null,
+        "why": "Keeping financial records secret matters, but reporting laws stress that the figures are correct."
+      },
+      {
+        "t": "Integrity",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Laws such as SOX stress the integrity of financial records: reported figures must be accurate and unaltered."
+      },
+      {
+        "t": "Availability",
+        "ok": false,
+        "item": "i3-1-72170fc6",
+        "why": "Being able to reach the records matters, but reporting laws stress that the figures are correct."
+      },
+      {
+        "t": "Non-repudiation",
+        "ok": false,
+        "item": "i1-2-b6050128",
+        "why": "Proof of who did something supports records, but the goal these laws stress is correct, unaltered figures."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Public company financial reporting falls under laws such as the US Sarbanes-Oxley Act (SOX), which stress the integrity of financial records. Integrity is often the leading concern for financial records.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.2",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An internal auditor at a retail company whose shares trade on a stock exchange tests the controls on its quarterly results ledger. Each ledger edit needs a second approver and is logged.",
+    "bullets": [],
+    "ask": "Which risk do these controls mainly reduce?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Outsiders reading the ledger before results are out",
+        "ok": false,
+        "item": null,
+        "why": "A second approver and a log of each edit check who changes figures; they do not hide the ledger from readers."
+      },
+      {
+        "t": "The ledger being unavailable at quarter end",
+        "ok": false,
+        "item": null,
+        "why": "Approvals and logs do nothing to keep the ledger reachable."
+      },
+      {
+        "t": "Figures being altered before they are reported",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "A second approver and a log of every edit protect the integrity of the figures, the leading concern for financial records."
+      },
+      {
+        "t": "Card numbers kept longer than the rules allow",
+        "ok": false,
+        "item": null,
+        "why": "Retention of card data is a payment card concern, not what ledger edit controls address."
+      }
+    ],
+    "detail": "Each ledger edit needs a second approver and is logged",
+    "runner": null,
+    "edge": null,
+    "explain": "Integrity is often the leading concern for financial records. Approvals and logs on every edit help make sure reported figures are correct and unaltered.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.3",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security lead at a staffing agency asks whether the agency's own payroll files count as financial information, since they hold no customer payment data.",
+    "bullets": [],
+    "ask": "Which answer is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Yes: internal finances such as payroll are included",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Financial information includes internal company finances such as payroll, not only customer payment data."
+      },
+      {
+        "t": "No: only customer payment data counts",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Customer payment data is one part; internal finances are financial information too."
+      },
+      {
+        "t": "No: payroll is legal information, set by contracts",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Pay is set by contracts, but payroll records are data about money."
+      },
+      {
+        "t": "Yes: but only the parts holding bank details",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "All of the payroll records are data about money, not only the bank account fields."
+      }
+    ],
+    "detail": "the agency's own payroll files",
+    "runner": null,
+    "edge": null,
+    "explain": "Financial information includes both internal company finances (accounts, forecasts, payroll) and customer payment data; the second is also regulated data.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.4",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A new finance chief at a logistics firm whose shares trade on a stock exchange asks which rules shape the controls over its published quarterly results.",
+    "bullets": [],
+    "ask": "Which rules apply?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Laws on public company financial reporting",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Public company financial reporting falls under laws such as SOX."
+      },
+      {
+        "t": "The card industry's data security standard",
+        "ok": false,
+        "item": null,
+        "why": "PCI DSS governs payment card data, not published company results."
+      },
+      {
+        "t": "Health privacy law for patient records",
+        "ok": false,
+        "item": null,
+        "why": "Health privacy law governs patient data, which has nothing to do with company results."
+      },
+      {
+        "t": "Rules on which country's laws govern stored data",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Data sovereignty concerns where data sits and whose law follows it, not how results are reported."
+      }
+    ],
+    "detail": "shares trade on a stock exchange",
+    "runner": null,
+    "edge": null,
+    "explain": "Customer card data falls under PCI DSS, while public companies' financial reporting falls under laws such as the US Sarbanes-Oxley Act (SOX).",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-c159a912.5",
+    "item": "i3-3-c159a912",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "13xyyxv",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A data steward at a toy maker reviews this excerpt from the company's data inventory.",
+    "bullets": [],
+    "ask": "Which TWO lines list financial information? (Select TWO)",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "vendor_pay.csv     supplier names and the bank accounts paid each month",
+        "q3_forecast.xlsx   revenue and cost forecast for the next quarter",
+        "lease_case/        court filings in a dispute over a warehouse lease",
+        "mold_designs/      drawings of the molds for next year's products",
+        "scan_labels/       barcode images printed on outgoing parcels"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Supplier bank accounts and payments are data about money."
+      },
+      {
+        "t": "Line 2",
+        "ok": true,
+        "item": "i3-3-c159a912",
+        "why": "Revenue and cost forecasts are internal company finances."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Court filings in a dispute are legal information."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Mold drawings are designs, which are intellectual property."
+      },
+      {
+        "t": "Line 5",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Barcode images are non-human-readable data that need software to read."
+      }
+    ],
+    "detail": "supplier names and the bank accounts paid each month",
+    "runner": null,
+    "edge": null,
+    "explain": "Financial information covers company accounts, forecasts, payroll, bank details and payment card data. Court filings are legal information and designs are intellectual property.",
+    "source": {
+      "card": "definition",
+      "chapter": "Legal information and financial information (data types)"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.0",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes non-human-readable data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data turned into ciphertext that only a key holder reads",
+        "ok": false,
+        "item": "i1-4-e6e8fe7f",
+        "why": "That is encryption: it needs a key, while non-human-readable data only needs a machine to interpret it."
+      },
+      {
+        "t": "Data hidden inside another file so no one notices it",
+        "ok": false,
+        "item": "i1-4-7f91bf9e",
+        "why": "That is steganography, which conceals that data exists at all."
+      },
+      {
+        "t": "Data that needs a machine or software to interpret it",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "Barcodes, QR codes, images and binary or encoded files need a machine or software before a person can read them."
+      },
+      {
+        "t": "Data whose handling is governed by laws or industry rules",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "That is regulated data, a data type set by the rules that apply, not by the form the data takes."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Non-human-readable data needs a machine or software to interpret it, such as barcodes, QR codes, images, binary or encoded files. It is a form, not a protection: no key is involved.",
+    "source": {
+      "card": "definition",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.1",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of these files can be read directly by eye?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A barcode printed on a shipping label",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A barcode needs a scanner to interpret it, so it is non-human-readable."
+      },
+      {
+        "t": "A compiled program file on a server",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A compiled program is binary, which needs software to interpret it."
+      },
+      {
+        "t": "A compressed archive of supplier invoices",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Compressed content must be unpacked by software first, so it is non-human-readable."
+      },
+      {
+        "t": "A spreadsheet of supplier phone numbers",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "A spreadsheet shows its contents directly to a person, so it is human-readable."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Human-readable data can be read directly by people, such as text documents and spreadsheets. Barcodes, compressed archives and binary files need a machine to interpret them.",
+    "source": {
+      "card": "definition",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.2",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A privacy officer at a parts distributor reviews a plan to print a barcode on each parcel that holds the recipient's name and phone number. The warehouse manager says the barcode needs no privacy review, since nobody can read it by eye.",
+    "bullets": [],
+    "ask": "Which statement should the privacy officer make?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Details only a machine can read are not exposed",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A machine-only form still holds the same details, and anyone with a scanner gets them."
+      },
+      {
+        "t": "The barcode carries the same personal details",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "Non-human-readable data can hold sensitive data just as a printed list can, so the plan needs the same review."
+      },
+      {
+        "t": "Turning details into a barcode is strong obfuscation",
+        "ok": false,
+        "item": "i1-4-a5317701",
+        "why": "Obfuscation slows a reader but is not strong protection on its own, and a barcode is a standard format scanners read."
+      },
+      {
+        "t": "A barcode is a token with no link to the details",
+        "ok": false,
+        "item": "i1-4-27320b93",
+        "why": "A token replaces the value and the real value sits in a vault; this barcode holds the details themselves."
+      }
+    ],
+    "detail": "nobody can read it by eye",
+    "runner": null,
+    "edge": null,
+    "explain": "Both human-readable and non-human-readable data can contain sensitive data. A barcode holding names and phone numbers carries them to anyone with a scanner, so it needs the same privacy handling.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.3",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A data protection analyst at a travel agency learns that customer passport numbers left the network inside zipped archives. The outbound filter, which matches passport numbers in text, raised no alert.",
+    "bullets": [],
+    "ask": "Which change would let the filter catch this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encrypt archives before they leave the network",
+        "ok": false,
+        "item": "i1-4-e6e8fe7f",
+        "why": "Encrypting the archives hides their contents from the filter as well, so it still sees no passport numbers."
+      },
+      {
+        "t": "Hash passport numbers wherever they are stored",
+        "ok": false,
+        "item": "i1-4-6f84eadd",
+        "why": "Hashing stored values does nothing for the filter, which must still find numbers in what is sent out."
+      },
+      {
+        "t": "Unpack archives and inspect what is inside them",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "A compressed archive is non-human-readable until it is unpacked; decoding steps let a text filter see the numbers."
+      },
+      {
+        "t": "Tokenize passport numbers in the booking system",
+        "ok": false,
+        "item": "i1-4-27320b93",
+        "why": "Tokenization changes what is stored in one system; it gives the filter no way to read the archives."
+      }
+    ],
+    "detail": "inside zipped archives",
+    "runner": null,
+    "edge": null,
+    "explain": "Compressed or encoded files are non-human-readable: a filter built for plain text must decode or unpack them first. File type detection and decoding steps close that gap.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.4",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT technician at a dental practice copies the appointment database file to a USB stick. Opened in a text editor, the file shows only unreadable symbols, so he treats the stick as holding nothing sensitive.",
+    "bullets": [],
+    "ask": "Which statement about the stick is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The file holds only hashes, since it shows only symbols",
+        "ok": false,
+        "item": "i1-4-6f84eadd",
+        "why": "Symbols in a text editor show a binary format, not hashes; database software reads the records back."
+      },
+      {
+        "t": "The file shows its records to software that reads it",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "A database file is non-human-readable: a person needs software to interpret it, and that software shows every record."
+      },
+      {
+        "t": "The file is encrypted, since it shows only symbols",
+        "ok": false,
+        "item": "i1-4-e6e8fe7f",
+        "why": "A binary format looks like noise in a text editor without any encryption; no key is needed to open it in the right program."
+      },
+      {
+        "t": "The file is safe while it keeps its binary form",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Non-human-readable data can contain sensitive data; its form protects nothing."
+      }
+    ],
+    "detail": "shows only unreadable symbols",
+    "runner": null,
+    "edge": null,
+    "explain": "Database and binary files are non-human-readable: a person needs software to interpret them, but they hold the same sensitive data. Looking like noise in a text editor is not encryption.",
+    "source": {
+      "card": "definition",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-2670b1ac.5",
+    "item": "i3-3-2670b1ac",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1b4hpxc",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance analyst at a phone retailer tests an outbound rule that looks for card numbers written as plain text in files.",
+    "bullets": [],
+    "ask": "Which TWO files would pass the rule unnoticed unless they are decoded first? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A text file that lists card numbers",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Plain text is human-readable, the form the rule matches directly."
+      },
+      {
+        "t": "A screenshot of an order screen with a card number",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "An image is non-human-readable to a text rule; the number must be read out of the picture first."
+      },
+      {
+        "t": "An email body that lists card numbers",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "An email body is plain text, which the rule reads directly."
+      },
+      {
+        "t": "A barcode image that holds a card number",
+        "ok": true,
+        "item": "i3-3-2670b1ac",
+        "why": "A barcode must be decoded before a text rule can see the number inside it."
+      },
+      {
+        "t": "A typed memo that quotes a card number",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A typed memo is human-readable text, which the rule matches as it is."
+      }
+    ],
+    "detail": "card numbers written as plain text",
+    "runner": null,
+    "edge": null,
+    "explain": "Rules that match patterns in text find human-readable data easily. Images and barcodes are non-human-readable: they must be decoded or read out first, or the same number passes unseen.",
+    "source": {
+      "card": "example",
+      "chapter": "Human-readable vs non-human-readable data"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.0",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A category of data by its content and the rules on it",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "That is a data type: what the data is and which laws apply to it."
+      },
+      {
+        "t": "A label for how sensitive data is and how to handle it",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "A classification labels how sensitive data is, and the label sets how it must be handled."
+      },
+      {
+        "t": "A form of data that needs a machine to interpret it",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "That is non-human-readable data, a form the data takes."
+      },
+      {
+        "t": "A goal of security such as confidentiality or integrity",
+        "ok": false,
+        "item": "i1-2-dddf60a9",
+        "why": "Those are goals of the CIA triad; a classification label says which goals matter most for the data."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A data classification is a label for how sensitive or important data is and how it must be handled. A data type says what the data is and which rules apply to it.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.1",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A research director at a seed bank creates a new dataset of field trial results. Several staff ask who should set its classification label.",
+    "bullets": [],
+    "ask": "Which role should set the label?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The administrator who runs its server",
+        "ok": false,
+        "item": null,
+        "why": "An administrator applies the controls; the label is the decision of the person accountable for the data."
+      },
+      {
+        "t": "Each employee who opens the files",
+        "ok": false,
+        "item": null,
+        "why": "Users mark and respect labels, but the label is set once by the owner, not by each reader."
+      },
+      {
+        "t": "The auditor who reviews the policy",
+        "ok": false,
+        "item": null,
+        "why": "An auditor checks that labels and controls follow the policy; the auditor does not set them."
+      },
+      {
+        "t": "The data owner accountable for it",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "The data owner, here the director accountable for the dataset, assigns the label when the data is created."
+      }
+    ],
+    "detail": "who should set its classification label",
+    "runner": null,
+    "edge": null,
+    "explain": "Each organization defines its own scheme, and the data owner assigns the label. The label then drives the controls that others apply.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.2",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which levels does the US government use for classified information?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Restricted, confidential and public",
+        "ok": false,
+        "item": null,
+        "why": "Restricted and public are labels from organizational schemes; the US government levels do not include them."
+      },
+      {
+        "t": "Top secret, secret and confidential",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "US classified information has three levels: top secret, secret and confidential."
+      },
+      {
+        "t": "Secret, sensitive and private",
+        "ok": false,
+        "item": null,
+        "why": "Sensitive and private are organizational labels, not US government classified levels."
+      },
+      {
+        "t": "Critical, restricted and secret",
+        "ok": false,
+        "item": null,
+        "why": "Critical and restricted are organizational labels; only secret is a US government level."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "US government classified information has three levels: top secret, secret and confidential. Anything else is unclassified. Company schemes use their own labels.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.3",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records lead at an insurance broker must decide which shared folders get encryption, tighter access groups and longer retention.",
+    "bullets": [],
+    "ask": "What should drive those choices for each folder?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The cost of storage space for the folder",
+        "ok": false,
+        "item": null,
+        "why": "Cost limits budgets, but the handling a folder needs comes from how sensitive its data is."
+      },
+      {
+        "t": "Whether its files can be read without software",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Human-readable or not, a file can hold sensitive data; its form does not set its controls."
+      },
+      {
+        "t": "The classification label its data carries",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "Classification drives controls: the label sets access, encryption and retention."
+      },
+      {
+        "t": "How often staff open files in the folder",
+        "ok": false,
+        "item": null,
+        "why": "Use counts say how busy a folder is, not how sensitive its data is."
+      }
+    ],
+    "detail": "which shared folders get encryption, tighter access groups and longer retention",
+    "runner": null,
+    "edge": null,
+    "explain": "A classification label says how sensitive data is, and the controls follow it: who may access it, whether it is encrypted, how long it is kept and how it is destroyed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.4",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A privacy analyst at a pharmacy chain receives a new dataset of customer prescriptions and must set up its handling.",
+    "bullets": [],
+    "ask": "Which order of steps should the analyst follow?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Assign a label, apply the controls, identify its type",
+        "ok": false,
+        "item": null,
+        "why": "The label must be at least as strict as the type requires, so the type comes before the label."
+      },
+      {
+        "t": "Identify its type, assign a label, apply the controls",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "The type comes first because law may set a minimum; the label is set to meet it; the controls follow the label."
+      },
+      {
+        "t": "Apply the controls, identify its type, assign a label",
+        "ok": false,
+        "item": null,
+        "why": "Controls follow the label, so they cannot come first."
+      },
+      {
+        "t": "Identify its type, apply the controls, assign a label",
+        "ok": false,
+        "item": null,
+        "why": "The controls are the ones the label calls for, so the label comes before them."
+      }
+    ],
+    "detail": "a new dataset of customer prescriptions",
+    "runner": null,
+    "edge": null,
+    "explain": "Identify the data type first, because law may set a minimum handling level. Then assign a classification label at least as strict as the type requires, and apply the controls the label calls for.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.5",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "An information manager at a hotel group sets up a new document system with two tag lists: one for data types and one for classification labels.",
+    "bullets": [],
+    "ask": "Which TWO tags belong on the classification list? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Regulated",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Regulated is a data type: it names the laws or rules that apply to the data."
+      },
+      {
+        "t": "Public",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Public is a classification label: data meant for anyone, whose disclosure causes no harm."
+      },
+      {
+        "t": "Intellectual property",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Intellectual property is a data type: it says what the data is."
+      },
+      {
+        "t": "Sensitive",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive is a classification label: data that would cause harm if disclosed."
+      },
+      {
+        "t": "Financial information",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Financial information is a data type: it says what the data is about."
+      }
+    ],
+    "detail": "two tag lists",
+    "runner": null,
+    "edge": null,
+    "explain": "Classification labels say how sensitive data is: sensitive, confidential, public, restricted, private and critical. Regulated data, intellectual property and financial information are data types: what the data is and which rules apply.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-45097d84.6",
+    "item": "i3-3-45097d84",
+    "obj": "3.3",
+    "slot": 6,
+    "rev": 1,
+    "cardSig": "o7e4vg",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A product manager at a bicycle maker owns a spec sheet labelled confidential while the new model is being designed. Today the specs are printed in the launch brochure.",
+    "bullets": [],
+    "ask": "What should the product manager do with the sheet's label?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Keep it, since a label stays for the life of the data",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "Labels are reviewed, since sensitivity changes over time; a label set before launch may no longer fit."
+      },
+      {
+        "t": "Review it, since the specs are no longer secret",
+        "ok": true,
+        "item": "i3-3-45097d84",
+        "why": "Labels are reviewed as sensitivity changes; published specs now fit a lower label such as public."
+      },
+      {
+        "t": "Keep it, since only the security team may change it",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "The data owner assigns and reviews the label, and she owns the sheet."
+      },
+      {
+        "t": "Raise it to restricted, since the specs are now out",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted is for the tightest secrets; publishing the specs lowers their sensitivity rather than raising it."
+      }
+    ],
+    "detail": "Today the specs are printed in the launch brochure",
+    "runner": null,
+    "edge": null,
+    "explain": "The data owner assigns the label, and labels are reviewed because sensitivity changes over time. Specs printed in a brochure no longer need a confidential label.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.0",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the sensitive data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Harmful if disclosed, so only those who need it may read it",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive data would cause harm if disclosed, and access is limited to those who need it."
+      },
+      {
+        "t": "No harm if disclosed, so anyone may read it",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Data meant for anyone, whose disclosure causes no harm, is public."
+      },
+      {
+        "t": "Valuable while kept secret, so it is shared under NDAs",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Information that gives an advantage while kept secret is a trade secret, a data type rather than a label."
+      },
+      {
+        "t": "Governed by laws, so mishandling it brings fines",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Data governed by laws or industry rules is regulated data, a data type rather than a label."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Sensitive is a broad label for data that would cause harm if disclosed, such as PII, PHI and intellectual property. Access is limited to those who need it.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.1",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which security goal is the sensitive label mainly about?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Availability",
+        "ok": false,
+        "item": null,
+        "why": "Availability is the main concern of the critical label, data the organization cannot run without."
+      },
+      {
+        "t": "Integrity",
+        "ok": false,
+        "item": null,
+        "why": "Integrity is the one concern left for public data; sensitive data is about harm from disclosure."
+      },
+      {
+        "t": "Non-repudiation",
+        "ok": false,
+        "item": "i1-2-b6050128",
+        "why": "Non-repudiation proves who did something; it is not what a sensitivity label protects."
+      },
+      {
+        "t": "Confidentiality",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive data causes harm if disclosed, so its main concern is keeping it from those who should not see it."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The sensitive label is about confidentiality: the harm comes from disclosure. Critical is about availability and integrity, and public data needs only integrity.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.2",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A design lead at a furniture maker labels the drawings for next year's chairs as sensitive. A new office manager says the sensitive label is meant only for personal data, such as staff records.",
+    "bullets": [],
+    "ask": "Which reply should the design lead give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sensitive also covers intellectual property like these",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive is a broad label: PII, PHI and intellectual property all fit it."
+      },
+      {
+        "t": "Sensitive covers personal data only, so relabel them public",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Unreleased designs would cause harm if disclosed, so public does not fit them."
+      },
+      {
+        "t": "Sensitive covers only data that laws regulate",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Sensitive is the organization's own rating of harm; regulated is a data type set by laws and rules."
+      },
+      {
+        "t": "Sensitive covers personal data only, so they need no label",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Every set of data gets a label, and harmful-if-disclosed designs fit sensitive."
+      }
+    ],
+    "detail": "meant only for personal data",
+    "runner": null,
+    "edge": null,
+    "explain": "Sensitive is a broad label for data that would cause harm if disclosed. It often includes PII and PHI, and also intellectual property such as unreleased designs.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.3",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A privacy analyst at a staffing agency finds a spreadsheet labelled sensitive, holding candidates' bank account numbers, in a folder that every employee can open.",
+    "bullets": [],
+    "ask": "Which change does the sensitive label call for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Limit the folder to the staff who need the spreadsheet",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Access to sensitive data is limited to those who need it, and the whole company does not."
+      },
+      {
+        "t": "Keep the folder open, since the label sets no access limit",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "The sensitive label limits access to those who need the data."
+      },
+      {
+        "t": "Save the spreadsheet in a form only software can read",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A machine-only form can still hold the account numbers; it limits nobody's access."
+      },
+      {
+        "t": "Hash the account numbers so staff can still pay them",
+        "ok": false,
+        "item": "i1-4-6f84eadd",
+        "why": "Hashing is one-way, so staff could no longer use the numbers, and it leaves the folder open."
+      }
+    ],
+    "detail": "in a folder that every employee can open",
+    "runner": null,
+    "edge": null,
+    "explain": "Sensitive data would cause harm if disclosed, so access is limited to those who need it. A folder the whole company can open breaks that.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.4",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A data governance analyst at a seed company checks this excerpt from its data inventory, where every entry carries the sensitive label.",
+    "bullets": [],
+    "ask": "Which line carries a label that does not fit its data?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "staff_medical/     sick notes and return-to-work forms            Sensitive",
+        "trial_yields.xlsx  unpublished results of new seed varieties      Sensitive",
+        "visitor_map.pdf    car park and reception map handed to visitors  Sensitive",
+        "grower_ids.csv     growers' tax ID numbers and bank details       Sensitive"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": null,
+        "why": "Medical notes about staff are health data, harmful if disclosed, so sensitive fits."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": null,
+        "why": "Unpublished trial results are intellectual property, harmful if disclosed, so sensitive fits."
+      },
+      {
+        "t": "Line 3",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "A map handed to every visitor causes no harm if disclosed, so it fits public rather than sensitive."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": null,
+        "why": "Tax ID numbers and bank details identify people and their money, harmful if disclosed, so sensitive fits."
+      }
+    ],
+    "detail": "car park and reception map handed to visitors",
+    "runner": null,
+    "edge": null,
+    "explain": "Sensitive is for data that would cause harm if disclosed: personal data, health data and intellectual property. Data handed to anyone causes no harm if disclosed, so it is public.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-f1bfd4b1.5",
+    "item": "i3-3-f1bfd4b1",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1bj2xec",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A policy writer at a city library drafts a label for data whose leak would harm people, such as members' home addresses. Any staff member whose job needs the data may open it at once.",
+    "bullets": [],
+    "ask": "Which label fits this description?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidential",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential data would seriously harm if disclosed, and access needs specific approval, while this draft lets staff open it at once."
+      },
+      {
+        "t": "Sensitive",
+        "ok": true,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Harm if disclosed, with access limited to those who need the data, is the sensitive label."
+      },
+      {
+        "t": "Restricted",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted limits access to specific named people, often with an NDA, which job-based access does not do."
+      },
+      {
+        "t": "Public",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data causes no harm if disclosed, but this data would harm people."
+      }
+    ],
+    "detail": "may open it at once",
+    "runner": null,
+    "edge": null,
+    "explain": "Sensitive data would cause harm if disclosed, and access is limited to those who need it. Confidential adds specific approval, and restricted limits access to named people.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.1",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which controls does the confidential label usually call for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Copies at a second site and frequent backups",
+        "ok": false,
+        "item": null,
+        "why": "Copies and backups keep data available, the main concern of data the organization cannot run without."
+      },
+      {
+        "t": "Encryption and a log of who opened the data",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential data is usually encrypted and access-logged, since disclosure would seriously harm."
+      },
+      {
+        "t": "Checks that no one alters the published copy",
+        "ok": false,
+        "item": null,
+        "why": "Change checks protect integrity, the one concern left for public data."
+      },
+      {
+        "t": "A fixed format that only software can read",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "A machine-only form can still be read by anyone with the software, so it protects nothing."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Confidential data would seriously harm if disclosed, so it is usually encrypted and access-logged, and access needs specific approval on a need-to-know basis.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.2",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following is typically labelled confidential?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A brochure handed out at a trade show",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "A brochure is meant for anyone, so it is public."
+      },
+      {
+        "t": "The annual report the company has published",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "A published report is meant for anyone, so it is public."
+      },
+      {
+        "t": "The design files for a product not yet released",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "Disclosure of unreleased product work could seriously harm the company, so it is shared only with approved staff."
+      },
+      {
+        "t": "The opening hours shown on the company website",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Opening hours are meant for anyone, so they are public."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Confidential data, such as work on an unreleased product, would seriously harm the organization if disclosed, so access needs specific approval. Brochures, published reports and opening hours are public.",
+    "source": {
+      "card": "example",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.3",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT lead at a law office keeps files labelled confidential on a share that records no reads. A partner now asks who opened one client's file last week.",
+    "bullets": [],
+    "ask": "Which control the label usually calls for would answer the partner?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption of the share at rest",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Encryption keeps a stolen copy unreadable, but it records nothing about who opened a file."
+      },
+      {
+        "t": "Logging of every access to the share",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential data is usually access-logged, and the log shows who opened each file and when."
+      },
+      {
+        "t": "Nightly backups of the share",
+        "ok": false,
+        "item": null,
+        "why": "Backups keep copies for recovery; they do not record who read a file."
+      },
+      {
+        "t": "A second copy of the share at another site",
+        "ok": false,
+        "item": null,
+        "why": "A second copy keeps the files available; it does not record who read a file."
+      }
+    ],
+    "detail": "who opened one client's file last week",
+    "runner": null,
+    "edge": null,
+    "explain": "Confidential data is usually encrypted and access-logged. Encryption protects a copy that leaves; the access log is what shows who opened which file.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.4",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A new HR officer at a shipbuilder, who once worked for a US defense agency, sees personnel files labelled Confidential. She says only staff with a government Confidential clearance may read them.",
+    "bullets": [],
+    "ask": "Which reply should the HR manager give her?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It is the company's own scheme, not the government's",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "A company's confidential label is defined by its own policy; the US government classified level of the same name is a different scheme."
+      },
+      {
+        "t": "It matches the government level, so clearance is needed",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "The names match, but the company label is set by company policy, not by the government scheme."
+      },
+      {
+        "t": "It matches the government secret level, one step higher",
+        "ok": false,
+        "item": null,
+        "why": "Secret is a separate US government level; the company label maps onto no government level."
+      },
+      {
+        "t": "It should become unclassified, the company's term",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Unclassified is another name for public data; personnel files would harm people if disclosed."
+      }
+    ],
+    "detail": "only staff with a government Confidential clearance may read them",
+    "runner": null,
+    "edge": null,
+    "explain": "Each organization defines its own scheme. \"Confidential\" as a company label is not the same as the US government classified level of the same name, so the company's own approval rules apply.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.5",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security analyst at a regional bank reviews the settings of a share that holds next year's lending forecasts.",
+    "bullets": [],
+    "ask": "Which setting falls short of what the share's label usually calls for?",
+    "artifact": {
+      "type": "config",
+      "lines": [
+        "share: forecasts-2027      label: Confidential",
+        "access: approved list (6 users, need-to-know)",
+        "audit_log: on (every open and change)",
+        "encryption_at_rest: off",
+        "versioning: off"
+      ],
+      "mark": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": null,
+        "why": "An approved, need-to-know list is what the confidential label calls for."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": null,
+        "why": "Logging every open fits the label, which usually calls for access logs."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential data is usually encrypted, so encryption at rest turned off falls short."
+      },
+      {
+        "t": "Line 5",
+        "ok": false,
+        "item": null,
+        "why": "Versioning keeps old copies for recovery; the confidential label does not call for it."
+      }
+    ],
+    "detail": "next year's lending forecasts",
+    "runner": null,
+    "edge": null,
+    "explain": "Confidential data needs approval on a need-to-know basis and is usually encrypted and access-logged. This share has the approved list and the log but stores the forecasts unencrypted.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.0",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the public data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Anyone may edit it, since it needs no protection",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data needs no secrecy, but its integrity still matters, so edits stay controlled."
+      },
+      {
+        "t": "Staff who need it may read it, since disclosure harms",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Data harmful if disclosed, limited to those who need it, is sensitive."
+      },
+      {
+        "t": "Anyone may read it, since disclosure causes no harm",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data is meant to be shared freely with anyone, and its disclosure causes no harm."
+      },
+      {
+        "t": "Approved staff may read it, since disclosure seriously harms",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Data whose disclosure seriously harms, read only with approval, is confidential."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Public data is meant for anyone, so disclosure causes no harm. It needs no confidentiality controls, but its integrity still matters.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.1",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which term means the same as the public label?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Proprietary",
+        "ok": false,
+        "item": null,
+        "why": "Proprietary means owned and kept by the company, the opposite of data meant for anyone."
+      },
+      {
+        "t": "Sensitive",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive is a separate label for data that would cause harm if disclosed."
+      },
+      {
+        "t": "Confidential",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential is a separate label for data whose disclosure would seriously harm."
+      },
+      {
+        "t": "Unclassified",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data is also called unclassified."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Public data, meant for anyone, is also called unclassified. It is the lowest classification level.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.2",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A web manager at a ferry company finds that someone changed the fares in the timetable on its website overnight. The timetable is labelled public.",
+    "bullets": [],
+    "ask": "Which security goal did the change harm?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidentiality",
+        "ok": false,
+        "item": null,
+        "why": "The timetable is meant for anyone, so nothing secret was disclosed."
+      },
+      {
+        "t": "Integrity",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "The fares were altered: public data needs no secrecy, but its integrity still matters."
+      },
+      {
+        "t": "Availability",
+        "ok": false,
+        "item": null,
+        "why": "The timetable stayed online; it was changed, not taken down."
+      },
+      {
+        "t": "Non-repudiation",
+        "ok": false,
+        "item": "i1-2-b6050128",
+        "why": "Non-repudiation is about proving who did something, not about the harm done to the timetable."
+      }
+    ],
+    "detail": "someone changed the fares",
+    "runner": null,
+    "edge": null,
+    "explain": "Public data needs no confidentiality controls, but integrity still matters: a defaced or altered public page misleads everyone who reads it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.3",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A communications lead at a museum sets up storage for its press photos and exhibit guides, all labelled public.",
+    "bullets": [],
+    "ask": "Which control does the label call for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Limit who can change the files",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data needs no confidentiality controls, but integrity still matters, so edits stay limited."
+      },
+      {
+        "t": "Encrypt the files at rest",
+        "ok": false,
+        "item": null,
+        "why": "Encryption keeps data secret; public data needs no confidentiality controls."
+      },
+      {
+        "t": "Approve each person who reads the files",
+        "ok": false,
+        "item": null,
+        "why": "Approval to read fits confidential data; public data is meant for anyone."
+      },
+      {
+        "t": "Log every person who opens the files",
+        "ok": false,
+        "item": null,
+        "why": "Logging reads fits data whose disclosure harms; anyone may read public data."
+      }
+    ],
+    "detail": "all labelled public",
+    "runner": null,
+    "edge": null,
+    "explain": "Public data needs no confidentiality controls such as encryption or approval to read, but its integrity still matters, so the ability to change it stays limited.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.4",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A marketing lead at a solar panel maker finds that a rival copied the text of its published brochure word for word. A colleague says the text is labelled public, so the firm has no claim to it.",
+    "bullets": [],
+    "ask": "Which reply should the marketing lead give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Publishing gave up ownership along with secrecy",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "Losing secrecy ends a trade secret's protection, but the brochure text is still the firm's intellectual property."
+      },
+      {
+        "t": "That label leaves the firm's ownership in place",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "Public is a classification about disclosure; the brochure text is still intellectual property, a data type protected by law."
+      },
+      {
+        "t": "Ownership needed a confidential label on the text",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "A confidential label limits who may read it; it is not what gives the firm a claim to its text."
+      },
+      {
+        "t": "Ownership needs the text registered as a patent",
+        "ok": false,
+        "item": "i3-3-d6b47324",
+        "why": "Written works are covered by copyright; patents cover inventions."
+      }
+    ],
+    "detail": "the text is labelled public, so the firm has no claim to it",
+    "runner": null,
+    "edge": null,
+    "explain": "A classification says how sensitive data is; a data type says what it is. A brochure is public (classification) but still intellectual property (type), protected by copyright.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data types vs data classifications (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-d363f9b9.5",
+    "item": "i3-3-d363f9b9",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "x38s8b",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records clerk at a water utility sends a copy of the utility's published annual report to the wrong outside email address. Her supervisor must decide whether to open a data breach case.",
+    "bullets": [],
+    "ask": "Which answer should the supervisor reach?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Any wrong recipient makes this a breach case",
+        "ok": false,
+        "item": null,
+        "why": "A wrong recipient matters when the data is harmful to disclose; a published report is meant for anyone."
+      },
+      {
+        "t": "The report is financial information, so open a case",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Financial information is a data type; a published report is already out, so its label is public."
+      },
+      {
+        "t": "Public data does no harm when disclosed, so no case",
+        "ok": true,
+        "item": "i3-3-d363f9b9",
+        "why": "The published report is public data, meant for anyone, so sending it to a stranger causes no harm."
+      },
+      {
+        "t": "The label limits who may receive it, so open a case",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "The public label sets no limit on who may receive the data."
+      }
+    ],
+    "detail": "published annual report",
+    "runner": null,
+    "edge": null,
+    "explain": "Public data is meant to be shared freely, so disclosure causes no harm and needs no confidentiality response. A misdirected email matters when the data carries a label whose disclosure harms.",
+    "source": {
+      "card": "example",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.0",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the restricted data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Anyone may read it, since disclosure causes no harm",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Data meant for anyone is public."
+      },
+      {
+        "t": "Staff who need it may read it, since disclosure harms",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Data harmful if disclosed, limited to those who need it, is sensitive."
+      },
+      {
+        "t": "Only named people may read it, often under an NDA",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted data is limited to specific, named people, often with extra approval or an NDA."
+      },
+      {
+        "t": "Operations stop without it, so its uptime comes first",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Data the organization cannot run without, protected for availability, is critical."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted data is limited to specific, named people, often with extra approval or an NDA, because disclosure could cause severe damage. It has the tightest access controls.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.1",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "What impact does the restricted label expect if its data is disclosed?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A stop to essential operations",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "A stop to operations is the loss the critical label guards against, through availability."
+      },
+      {
+        "t": "Severe damage to the organization",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Disclosure of restricted data could cause severe damage, so access is the tightest of the labels."
+      },
+      {
+        "t": "No harm, since anyone may see it",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "No harm from disclosure is the public label."
+      },
+      {
+        "t": "Harm only to the data's integrity",
+        "ok": false,
+        "item": null,
+        "why": "Integrity is about changes to data, not the damage done by disclosing it."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted data could cause severe damage if disclosed, which is why it gets the tightest access controls. Critical guards against a stop to operations, and public data causes no harm if disclosed.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.2",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A lab director at a vaccine maker keeps the formula for a new vaccine. Four named scientists may read it, each after signing an NDA, and a leak could do severe damage.",
+    "bullets": [],
+    "ask": "Which label fits the formula file?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidential",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential needs approval on a need-to-know basis; access by name only, under NDAs, for severe damage, is tighter."
+      },
+      {
+        "t": "Sensitive",
+        "ok": false,
+        "item": "i3-3-f1bfd4b1",
+        "why": "Sensitive limits access to those who need it; it does not name each reader or call for NDAs."
+      },
+      {
+        "t": "Critical",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Critical is about keeping data available and correct; the concern here is a leak."
+      },
+      {
+        "t": "Restricted",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Access only for named people under NDAs, with severe damage from a leak, is the restricted label."
+      }
+    ],
+    "detail": "Four named scientists may read it, each after signing an NDA",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted data is limited to specific, named people, often under an NDA, because disclosure could cause severe damage. Confidential needs approval but not a named list; critical is about availability.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.3",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance analyst moves from a retailer to a bank. At the retailer, restricted was the top label; the bank's policy ranks confidential above restricted.",
+    "bullets": [],
+    "ask": "How should she treat files labelled restricted at the bank?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "As her new employer's scheme defines it",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted and confidential overlap, and each organization defines its own scheme, so the bank's policy decides."
+      },
+      {
+        "t": "As her old employer's scheme ranked it",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Her old employer's scheme does not apply; schemes differ by organization."
+      },
+      {
+        "t": "As confidential, since the two terms mean the same",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "The terms overlap but are not the same, and the bank ranks them differently."
+      },
+      {
+        "t": "As the US government's scheme defines it",
+        "ok": false,
+        "item": null,
+        "why": "The US government's classified levels are top secret, secret and confidential; it has no restricted level."
+      }
+    ],
+    "detail": "the bank's policy ranks confidential above restricted",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted and confidential overlap, and every organization defines its own labels and the controls for each. The policy of the organization holding the data decides what a label means there.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.4",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT auditor at a mining company reviews the access list of a folder that holds papers for a patent dispute.",
+    "bullets": [],
+    "ask": "Which entry conflicts with the folder's label?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "folder: /legal/patent-dispute    label: Restricted",
+        "r.okafor      read         approved 2026-11-02",
+        "j.lindqvist   read, write  approved 2026-11-02",
+        "Finance-All   read         approved 2026-10-14   (group, 64 members)",
+        "m.haddad      read         approved 2026-11-09"
+      ],
+      "mark": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": null,
+        "why": "A single named reader with approval fits the restricted label."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": null,
+        "why": "A named, approved person may also edit; the label limits who has access, not what a named person may do."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted data is for specific, named people; a group of 64 lets in everyone who joins it."
+      },
+      {
+        "t": "Line 5",
+        "ok": false,
+        "item": null,
+        "why": "A single named reader with approval fits the restricted label."
+      }
+    ],
+    "detail": "holds papers for a patent dispute",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted data is limited to specific, named people with individual approval. A whole group entry opens the folder to every member, present and future, which the label does not allow.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-2d14d5c2.5",
+    "item": "i3-3-2d14d5c2",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "110ozo9",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A general counsel at a satellite operator sets up a file of settlement talks labelled restricted. An outside lawyer will join the talks next week.",
+    "bullets": [],
+    "ask": "Which TWO steps does the label often call for before the lawyer reads the file? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Approval of the new reader by name",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted access is limited to specific, named people, often after individual approval."
+      },
+      {
+        "t": "A signed NDA from the new reader",
+        "ok": true,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted data is often shared only after the reader signs an NDA."
+      },
+      {
+        "t": "Membership in the legal team's group",
+        "ok": false,
+        "item": null,
+        "why": "A group grants access to everyone in it, not to specific named people."
+      },
+      {
+        "t": "A copy of the file at a second site",
+        "ok": false,
+        "item": null,
+        "why": "A second copy keeps the file available; it does nothing to limit who reads it."
+      },
+      {
+        "t": "A check that the file was not altered",
+        "ok": false,
+        "item": null,
+        "why": "An integrity check shows whether the file changed; it does not decide who may read it."
+      }
+    ],
+    "detail": "An outside lawyer will join the talks next week",
+    "runner": null,
+    "edge": null,
+    "explain": "Restricted data has the tightest access: specific, named people, often with individual approval or a signed NDA. Group access, copies and integrity checks do not limit who reads it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-e51fa856.0",
+    "item": "i3-3-e51fa856",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1hfff3m",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the private data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Only named people read it, since a leak does severe damage",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Access for named people only, with severe damage if disclosed, describes the restricted label."
+      },
+      {
+        "t": "Viewing it takes extra rights, since it is not for release",
+        "ok": true,
+        "item": "i3-3-e51fa856",
+        "why": "Private data has restricted access: viewing it needs extra rights or permissions, and it is not for public release."
+      },
+      {
+        "t": "Keeping it up comes first, since work stops without it",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Data the organization cannot operate without, where availability comes first, describes the critical label."
+      },
+      {
+        "t": "Anyone may read it, since its release does no harm",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Data meant for anyone, whose disclosure causes no harm, describes the public label."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Private data has restricted access: viewing it needs extra rights or permissions, sometimes a signed NDA, and it is not for public release. It often covers personal information about employees or customers.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-e51fa856.1",
+    "item": "i3-3-e51fa856",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1hfff3m",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which data is the private label often used for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Brochures and the published price list",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Material meant for anyone fits the public label, not a label that needs extra rights to view."
+      },
+      {
+        "t": "Order data the business cannot run without",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Data that operations depend on is the usual case for the critical label, whose concern is availability."
+      },
+      {
+        "t": "Personal details of staff and customers",
+        "ok": true,
+        "item": "i3-3-e51fa856",
+        "why": "The private label often covers personal information about employees or customers."
+      },
+      {
+        "t": "Merger papers kept to the board and counsel",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Papers kept to a few named people, where a leak would do severe damage, are the usual example of the restricted label; private most often covers personal information."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Private is a label for data with restricted access that is not for public release, and it often covers personal information about employees or customers, such as salary records.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-e51fa856.2",
+    "item": "i3-3-e51fa856",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1hfff3m",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security officer at a printing firm reviews a trainee's draft policy, which says any employee may open files labelled private as long as the files stay inside the company.",
+    "bullets": [],
+    "ask": "Which correction should the security officer make?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Opening them takes rights beyond normal staff access",
+        "ok": true,
+        "item": "i3-3-e51fa856",
+        "why": "Private data needs extra rights or permissions to view, so being an employee is not enough."
+      },
+      {
+        "t": "Opening them is fine, but copying them needs approval",
+        "ok": false,
+        "item": null,
+        "why": "The private label limits viewing itself, not only copying: extra rights are needed to view the files."
+      },
+      {
+        "t": "Opening them takes an NDA signed by every reader",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "A signed NDA is sometimes asked for private data, but the label's rule is extra rights or permissions to view; an NDA does not grant those rights."
+      },
+      {
+        "t": "Opening them is fine, since the label only stops release",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "Private data is not for public release, and its access is also restricted: viewing needs extra rights."
+      }
+    ],
+    "detail": "any employee may open files labelled private",
+    "runner": null,
+    "edge": null,
+    "explain": "Private data has restricted access that needs extra rights or permissions to view, sometimes with a signed NDA. Being an employee does not give those rights by itself, and some study guides group private with the classified and restricted labels.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-e51fa856.3",
+    "item": "i3-3-e51fa856",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1hfff3m",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A web editor at a swim club chain plans to post the member list, with names and home towns, on the club's website to celebrate its members. The member list is labelled private.",
+    "bullets": [],
+    "ask": "What does the label mean for the editor's plan?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It covers staff records, not member lists",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "Private often covers personal information about customers as well as employees, so a member list fits it."
+      },
+      {
+        "t": "It limits who may change the list, not who sees it",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Limiting changes while anyone may read is the concern of the public label; private restricts who may view."
+      },
+      {
+        "t": "It asks only that the list be kept available",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Keeping data available is the main concern of the critical label; private is about who may view it."
+      },
+      {
+        "t": "It keeps the list from release to outsiders",
+        "ok": true,
+        "item": "i3-3-e51fa856",
+        "why": "Private data is not for public release, so posting the list on the website goes against its label."
+      }
+    ],
+    "detail": "post the member list, with names and home towns, on the club's website",
+    "runner": null,
+    "edge": null,
+    "explain": "Private data is not for public release: it has restricted access that needs extra rights to view, and it often covers personal information about customers as well as staff.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-e51fa856.4",
+    "item": "i3-3-e51fa856",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1hfff3m",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance analyst at an office furniture dealer reviews the label rules in a draft data policy.",
+    "bullets": [],
+    "ask": "Which line gives a rule that does not fit its label?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "Public: anyone may read it; only the web team may edit it",
+        "Private: extra view rights needed; may be posted outside once a manager agrees",
+        "Restricted: named readers only, each with a signed NDA",
+        "Critical: hourly backups and a standby copy at a second site"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Public data may be read by anyone while edits stay limited, since its integrity still matters."
+      },
+      {
+        "t": "Line 2",
+        "ok": true,
+        "item": "i3-3-e51fa856",
+        "why": "Private data is not for public release, so a rule letting it be posted outside with a manager's agreement does not fit the label."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Named readers and a signed NDA fit the restricted label's tight access."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Frequent backups and a standby copy fit the critical label's focus on availability."
+      }
+    ],
+    "detail": "Private: extra view rights needed; may be posted outside once a manager agrees",
+    "runner": null,
+    "edge": null,
+    "explain": "Each label carries its own handling. Private data needs extra rights to view and is not for public release, so a rule allowing it to be posted outside contradicts the label; the public, restricted and critical rules fit their labels.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.0",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the critical data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Work stops without it, so uptime and accuracy come first",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "Critical data is data the organization cannot operate without, so its availability and integrity come first."
+      },
+      {
+        "t": "Leaks do serious harm, so each reader needs approval",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Serious harm from disclosure with access specifically approved describes the confidential label."
+      },
+      {
+        "t": "Its release does no harm, so anyone may read it",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Data whose disclosure causes no harm, open to anyone, describes the public label."
+      },
+      {
+        "t": "Extra rights are needed to view it, as it is not released",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "Extra rights to view and no public release describe the private label."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Critical data is data the organization cannot operate without. Its availability and integrity come first, so it drives backups, redundancy and recovery priority.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.1",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which security goals does the critical label put first?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidentiality and integrity",
+        "ok": false,
+        "item": null,
+        "why": "Confidentiality is the main concern of most other labels; critical puts availability first with integrity."
+      },
+      {
+        "t": "Availability and integrity",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "Critical data must be there when needed and must be correct, so availability and integrity come first."
+      },
+      {
+        "t": "Integrity and non-repudiation",
+        "ok": false,
+        "item": "i1-2-b6050128",
+        "why": "Non-repudiation proves who sent or signed data; it is not what the critical label is about."
+      },
+      {
+        "t": "Confidentiality and availability",
+        "ok": false,
+        "item": null,
+        "why": "Availability is right, but critical pairs it with integrity, not confidentiality."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The critical label focuses on availability and integrity, not just confidentiality: the organization cannot operate without the data, and it must be correct.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.2",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A warehouse operations lead at a parts distributor reviews the bin location table, which tells pickers where every item sits. When the table is down or wrong, no order can ship.",
+    "bullets": [],
+    "ask": "Which label fits the bin location table?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Confidential",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential fits data whose disclosure would seriously harm the organization; the table's risk is being down or wrong."
+      },
+      {
+        "t": "Restricted",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Restricted fits data kept to named people with severe harm if leaked; pickers across the warehouse rely on this table."
+      },
+      {
+        "t": "Critical",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "The table is data the business cannot operate without, and wrong entries stop shipping too, so availability and integrity lead: the critical label."
+      },
+      {
+        "t": "Private",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "Private fits personal data that needs extra rights to view; the table holds item locations, and its risk is downtime."
+      }
+    ],
+    "detail": "When the table is down or wrong, no order can ship",
+    "runner": null,
+    "edge": null,
+    "explain": "The critical label is for data the organization cannot operate without, where availability and integrity come first. A table that stops all shipping when it is down or wrong fits it.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.3",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records manager at a county court labels the case scheduling database critical, since hearings cannot run without it.",
+    "bullets": [],
+    "ask": "Which controls does the label mainly call for?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption and a log of each read",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Encryption and access logging protect secrecy, the concern of the confidential label rather than of critical."
+      },
+      {
+        "t": "Approval by name and a signed NDA",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "Named approval and an NDA belong to the restricted label's tight access."
+      },
+      {
+        "t": "Extra view rights for each reader",
+        "ok": false,
+        "item": "i3-3-e51fa856",
+        "why": "Extra rights to view belong to the private label, which is about who may see the data."
+      },
+      {
+        "t": "Frequent backups and a standby copy",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "The critical label drives backups, redundancy and recovery priority, because the court cannot run hearings without the data."
+      }
+    ],
+    "detail": "labels the case scheduling database critical",
+    "runner": null,
+    "edge": null,
+    "explain": "Because the organization cannot operate without critical data, the label drives backups, redundancy and recovery priority, protecting availability and integrity.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.4",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity planner at a commuter rail operator must find which data sets deserve the critical label, so she knows which ones the railway cannot operate without.",
+    "bullets": [],
+    "ask": "Which work gives her that answer?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A vulnerability scan of each data store",
+        "ok": false,
+        "item": "i4-3-4a327e5d",
+        "why": "A vulnerability scan finds weaknesses in systems; it does not say which data the railway cannot run without."
+      },
+      {
+        "t": "A business impact analysis",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "A business impact analysis identifies the critical business functions and the impact of losing them, which is what the critical label marks."
+      },
+      {
+        "t": "An impact analysis of each planned change",
+        "ok": false,
+        "item": "i1-3-abc0c1a4",
+        "why": "An impact analysis for change management weighs the risks of one change, not which data operations depend on."
+      },
+      {
+        "t": "A review of who opens each data set",
+        "ok": false,
+        "item": null,
+        "why": "How often or by whom data is opened shows use, not whether operations stop without it."
+      }
+    ],
+    "detail": "which ones the railway cannot operate without",
+    "runner": null,
+    "edge": null,
+    "explain": "The critical label links to the business impact analysis, which identifies the critical business functions and the impact of losing them over time, and so shows which data the organization cannot operate without.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-91773ec7.5",
+    "item": "i3-3-91773ec7",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "fcdk30",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A continuity analyst at a harbor operator reviews the settings for one data set.",
+    "bullets": [],
+    "ask": "Which line does not match the data set's label?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "dataset: berth_schedule      label: Critical",
+        "backup: every 15 minutes, copy kept at a second site",
+        "replica: standby database in a second data center",
+        "restore_priority: 9 of 10, after office file shares",
+        "access: harbor operations group only"
+      ],
+      "mark": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Backups every 15 minutes with a copy at a second site fit critical data."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "A standby database in a second data center is the redundancy critical data calls for."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-3-91773ec7",
+        "why": "Critical data drives recovery priority, so restoring it ninth of ten, after office file shares, does not match the label."
+      },
+      {
+        "t": "Line 5",
+        "ok": false,
+        "item": null,
+        "why": "Limiting access to the operations group is ordinary practice and does not conflict with the critical label."
+      }
+    ],
+    "detail": "restore_priority: 9 of 10, after office file shares",
+    "runner": null,
+    "edge": null,
+    "explain": "The critical label drives backups, redundancy and recovery priority. Frequent backups, a standby copy and a limited access group all fit; a low restore priority does not.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
+  },
+  {
+    "id": "i3-3-261a4576.0",
+    "item": "i3-3-261a4576",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "pun6zf",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following are general data considerations?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data type, data owner and retention period",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "Data type, ownership and retention belong to what the data is and how it is handled, not to this group."
+      },
+      {
+        "t": "Confidentiality, integrity and availability",
+        "ok": false,
+        "item": "i1-2-dddf60a9",
+        "why": "These are the goals of security, which every protection serves, not the factors listed here."
+      },
+      {
+        "t": "Public, private and restricted labels",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "These are classification labels, which say how sensitive data is."
+      },
+      {
+        "t": "Data state, data sovereignty and geolocation",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "General data considerations are the data's state (at rest, in transit, in use), data sovereignty and geolocation."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "General data considerations are factors that affect how data must be protected wherever it is: its state (at rest, in transit, in use), data sovereignty and geolocation.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-261a4576.1",
+    "item": "i3-3-261a4576",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "pun6zf",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A cloud architect at a home insurance broker encrypts the claim files kept in the provider's storage and reports them as fully protected. Clients upload the claim files from their browsers, and the provider's servers process them.",
+    "bullets": [],
+    "ask": "Which data states does the storage encryption leave unprotected?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "In use only",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "The claim files are also uploaded over the internet, so data in transit is left out too."
+      },
+      {
+        "t": "In transit and in use",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "Encryption of stored data covers data at rest only; the upload is data in transit and the processing is data in use, and each needs its own protection."
+      },
+      {
+        "t": "In transit only",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "The provider's servers also process the claim files in memory, so data in use is left out too."
+      },
+      {
+        "t": "At rest and in transit",
+        "ok": false,
+        "item": "i3-3-009bbb13",
+        "why": "The stored claim files are the part the encryption does cover; in use is the other gap."
+      }
+    ],
+    "detail": "Clients upload the claim files from their browsers, and the provider's servers process them",
+    "runner": null,
+    "edge": null,
+    "explain": "Different data states need different protections. Encryption of stored data protects data at rest; data in transit needs transport encryption and data in use needs protections such as secure enclaves.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data states: at rest, in transit and in use"
+    }
+  },
+  {
+    "id": "i3-3-261a4576.2",
+    "item": "i3-3-261a4576",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "pun6zf",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A cloud architect at a marine research institute moves research data from an on-premises server to a cloud region in another country.",
+    "bullets": [],
+    "ask": "Which TWO considerations change with the move? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Which country's laws govern the data",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "Data sovereignty: data is subject to the laws of the country where it is stored, so a move abroad changes which laws apply."
+      },
+      {
+        "t": "The data state it is in while stored",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "Stored data is at rest in either place; the move does not change its state once it lands."
+      },
+      {
+        "t": "Where the data physically resides",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "Geolocation is the physical location of the data, which the move changes."
+      },
+      {
+        "t": "The classification label the data carries",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "The label says how sensitive the data is; it does not change because the data moves."
+      },
+      {
+        "t": "The kind of data it is",
+        "ok": false,
+        "item": "i3-3-82b44cee",
+        "why": "The data type is about the content, which stays the same after a move."
+      }
+    ],
+    "detail": "to a cloud region in another country",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty is legal (whose laws apply) and geolocation is physical (where the data is); both change when data moves to another country, and both affect cloud region choices. The data's type, label and state do not.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty vs geolocation vs geographic restrictions (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-261a4576.3",
+    "item": "i3-3-261a4576",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "pun6zf",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "FIRST",
+    "neg": false,
+    "stem": "A security architect at an online pharmacy is choosing a cloud region for a new database of customer prescriptions.",
+    "bullets": [],
+    "ask": "What should the architect check FIRST?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Which data state the records will be in there",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "The records would be at rest in any region, so the state does not tell regions apart."
+      },
+      {
+        "t": "Which classification label the records carry",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "The label sets how carefully to handle the records, but it does not say whether a region is allowed."
+      },
+      {
+        "t": "What the region charges for each gigabyte",
+        "ok": false,
+        "item": null,
+        "why": "Cost matters to the choice, but a region the law forbids is ruled out whatever it costs."
+      },
+      {
+        "t": "Which laws would govern the records in that region",
+        "ok": true,
+        "item": "i3-3-261a4576",
+        "why": "Data sovereignty can decide whether a region is allowed at all, so the laws come first, before cost or performance."
+      }
+    ],
+    "detail": "choosing a cloud region",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty and geolocation both affect cloud region choices. The laws of the place where data is stored can rule a region out, so they are checked before cost or performance.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.2",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes data sovereignty?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Finding where a device, user or data physically is",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Finding a physical location is geolocation."
+      },
+      {
+        "t": "Labels for how much harm a leak of data would cause",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "Labels for sensitivity are data classifications."
+      },
+      {
+        "t": "Data is subject to the laws where it is stored or collected",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "Data sovereignty is the principle that data falls under the laws of the country where it is stored or collected."
+      },
+      {
+        "t": "Whether data is stored, moving or being processed",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "Stored, moving or processed describes the data states."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty is the principle that data is subject to the laws of the country or region where it is stored or collected. It is a legal concept that decides which government's rules apply.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.3",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A records manager at a provincial pension fund must keep members' records in the country under a national law. The fund's cloud provider stores them in an in-country region, and its night support staff in another country can open the database to fix faults.",
+    "bullets": [],
+    "ask": "Which statement about the night support access is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It falls outside the law, since storage stays in the country",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Data sovereignty reaches more than the stored copy: access from abroad is one of the locations to check."
+      },
+      {
+        "t": "It counts as a location to check against the law",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "Backups, replicas, logs and support access from abroad all count as locations under data sovereignty."
+      },
+      {
+        "t": "It is settled once each support sign-in is geolocated",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation only finds where the sign-in comes from; it does not settle what the law allows."
+      },
+      {
+        "t": "It is settled once the records are labelled restricted",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "A label sets internal handling; it does not change which laws apply to the records."
+      }
+    ],
+    "detail": "night support staff in another country can open the database",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty applies to every copy and every place the data can be reached from: backups, replicas, disaster recovery sites, logs and support access from abroad all count as locations.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.4",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT director at a regional tax office learns that a national law requires taxpayers' records to be stored only in data centers inside the country. He proposes blocking every sign-in from abroad and calling the law met.",
+    "bullets": [],
+    "ask": "Which response is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The block meets it, since only local users reach the records",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "A country block limits where sign-ins come from; the law sets where the records are stored."
+      },
+      {
+        "t": "The law concerns where records are stored, not sign-ins",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "The law is a data sovereignty duty about storage location, so it is met by keeping the records in in-country data centers, not by blocking sign-ins."
+      },
+      {
+        "t": "The block meets it once each sign-in's country is logged",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Logging the country of sign-ins is geolocation; it says nothing about where the records are stored."
+      },
+      {
+        "t": "The law is met once the stored records are encrypted",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encrypting data does not remove sovereignty duties; the records must still be stored in the country."
+      }
+    ],
+    "detail": "requires taxpayers' records to be stored only in data centers inside the country",
+    "runner": null,
+    "edge": null,
+    "explain": "A law that says records must stay in the country is a data sovereignty duty about where data is stored. It is designed for through the choice of storage regions; blocking foreign sign-ins answers a different need.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.5",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance lead at a farm cooperative must show that members' loan files stay in the country, as a national law requires. She asks the cloud provider to name the exact server holding them, and the provider declines.",
+    "bullets": [],
+    "ask": "Which evidence can the compliance lead usually rely on?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The storage region chosen for the files",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "Cloud customers can usually pick the country or region for their data even though they cannot see the exact hardware, so the chosen region is the location they control."
+      },
+      {
+        "t": "The geolocation of each staff sign-in",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Where staff sign in from says where users are, not where the files are stored."
+      },
+      {
+        "t": "The classification label on the files",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "A label says how sensitive the files are, not which country holds them."
+      },
+      {
+        "t": "The encryption of the files at rest",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encryption protects the files' content wherever they are; it does not show their location, and it does not remove the duty."
+      }
+    ],
+    "detail": "asks the cloud provider to name the exact server holding them, and the provider declines",
+    "runner": null,
+    "edge": null,
+    "explain": "Cloud customers usually cannot see the exact hardware, but they can choose the country or region where data is stored. That choice is how a data sovereignty duty to keep data in the country is met and shown.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-20391df6.0",
+    "item": "i3-3-20391df6",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "iir6aa",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes geolocation?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Working out where a device, user or data physically is",
+        "ok": true,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation determines the physical location of a device, user or data, from GPS, IP address, Wi-Fi or cell data."
+      },
+      {
+        "t": "Applying the laws of the place where data is collected",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Laws that follow where data is stored or collected are data sovereignty."
+      },
+      {
+        "t": "Sorting data by whether it is stored, moving or processed",
+        "ok": false,
+        "item": "i3-3-ce081e9d",
+        "why": "Stored, moving or processed are the data states."
+      },
+      {
+        "t": "Flagging sign-ins too far apart for the time between them",
+        "ok": false,
+        "item": "i2-4-fb7f69a2",
+        "why": "Comparing two sign-ins over distance and time is impossible travel detection, one use of location data."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Geolocation is determining the physical location of a device, user or data, using GPS, IP address, Wi-Fi or cell data. Policies and detections such as impossible travel then use that location.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-20391df6.1",
+    "item": "i3-3-20391df6",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "iir6aa",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which act counts as geolocation?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Holding citizens' tax files under their own nation's rules",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Holding data to the rules of the nation it belongs to is data sovereignty."
+      },
+      {
+        "t": "Sending a record to a branch over a VPN",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Sending a record over a VPN protects data in transit; it does not find anyone's location."
+      },
+      {
+        "t": "Tagging a file as regulated personal data",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Tagging a file by the rules that govern it records its data type."
+      },
+      {
+        "t": "Placing a laptop by the Wi-Fi networks it can see",
+        "ok": true,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation can use Wi-Fi networks, as well as GPS, IP addresses and cell data, to find where a device is."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Wi-Fi networks in range are one of the signals, beside satellite positioning, IP address ranges and mobile cell data, that let a laptop be placed on a map.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geolocation and geographic restrictions (geofencing)"
+    }
+  },
+  {
+    "id": "i3-3-20391df6.2",
+    "item": "i3-3-20391df6",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "iir6aa",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security lead at a garden tool maker adds a lookup that records the country of every sign-in to its order portal. A month later, a review shows hundreds of sign-ins from countries where the maker has no staff or customers, and every one was let in.",
+    "bullets": [],
+    "ask": "Which reason explains why the lookup let those sign-ins through?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It reads only GPS, which web sign-ins do not send",
+        "ok": false,
+        "item": null,
+        "why": "Geolocation also works from IP addresses, which every web sign-in has; the lookup did record each country."
+      },
+      {
+        "t": "It only works by comparing two sign-ins over time",
+        "ok": false,
+        "item": "i2-4-fb7f69a2",
+        "why": "Comparing two sign-ins over time is impossible travel; the lookup placed each sign-in on its own."
+      },
+      {
+        "t": "It places users, but not the devices they sign in from",
+        "ok": false,
+        "item": null,
+        "why": "Geolocation can place a device, a user or data; placing the device was not the gap."
+      },
+      {
+        "t": "It finds the location, and nothing acts on it",
+        "ok": true,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation supplies a location; it protects nothing until a policy, such as a geographic restriction, acts on it."
+      }
+    ],
+    "detail": "records the country of every sign-in",
+    "runner": null,
+    "edge": null,
+    "explain": "Geolocation finds where a device, user or data is. It protects nothing by itself: a geographic restriction or another policy must act on the location it supplies.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty vs geolocation vs geographic restrictions (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-20391df6.3",
+    "item": "i3-3-20391df6",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "iir6aa",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance analyst at an architecture firm must show an auditor which country each copy of the client project records physically sits in.",
+    "bullets": [],
+    "ask": "Which of these supplies the fact she needs?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Data sovereignty",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Sovereignty says which laws apply because of the location; it does not find the location."
+      },
+      {
+        "t": "Impossible travel",
+        "ok": false,
+        "item": "i2-4-fb7f69a2",
+        "why": "Impossible travel compares two sign-ins of one account over distance and time; it does not place stored copies."
+      },
+      {
+        "t": "Data classification",
+        "ok": false,
+        "item": "i3-3-45097d84",
+        "why": "Classification labels how sensitive the records are, not where they are."
+      },
+      {
+        "t": "Geolocation",
+        "ok": true,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation is knowing where data physically resides, the fact that sovereignty compliance is checked against."
+      }
+    ],
+    "detail": "which country each copy of the client project records physically sits in",
+    "runner": null,
+    "edge": null,
+    "explain": "Sovereignty states the requirement, geolocation supplies the fact of where something is, and geographic restrictions enforce a rule based on that fact. Knowing where each copy physically sits is geolocation, which informs sovereignty compliance.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data sovereignty vs geolocation vs geographic restrictions (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-f3a5ad5d.0",
+    "item": "i3-3-f3a5ad5d",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "kh2d8x",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which list names only methods to secure data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption, segmentation, permission restrictions",
+        "ok": true,
+        "item": "i3-3-f3a5ad5d",
+        "why": "All three are methods to secure data, beside geographic restrictions, hashing, masking, tokenization and obfuscation."
+      },
+      {
+        "t": "Encryption, geolocation, masking",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation is a data consideration that finds where something is, not a method to secure data."
+      },
+      {
+        "t": "Hashing, data sovereignty, tokenization",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Data sovereignty is a legal principle, not a method to secure data."
+      },
+      {
+        "t": "Masking, data in transit, obfuscation",
+        "ok": false,
+        "item": "i3-3-c9e2e81c",
+        "why": "Data in transit is a data state, not a method to secure data."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The methods to secure data are geographic restrictions, encryption, hashing, masking, tokenization, obfuscation, segmentation and permission restrictions. Data states, sovereignty and geolocation are considerations, not methods.",
+    "source": {
+      "card": "definition",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-f3a5ad5d.1",
+    "item": "i3-3-f3a5ad5d",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "kh2d8x",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which question first decides among encryption, hashing, masking and tokenization?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Which country the data is stored in",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Location brings legal duties, but it does not tell these four methods apart."
+      },
+      {
+        "t": "How many staff use the data each day",
+        "ok": false,
+        "item": null,
+        "why": "How much data is used does not say which of these methods fits."
+      },
+      {
+        "t": "Whether the original must be recovered, and by whom",
+        "ok": true,
+        "item": "i3-3-f3a5ad5d",
+        "why": "Encryption is reversible with a key, hashing is one-way, tokenization brings the value back only through the vault and masking hides part from viewers, so recovery decides first."
+      },
+      {
+        "t": "Whether people or only machines read the data",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Human-readable or not changes how data is inspected, not which of these methods fits."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Pick a method by whether the original must be recovered: encryption brings it back with a key, hashing never does, tokenization does only through the token vault, and masking hides part of it from viewers.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Encryption vs hashing vs masking vs tokenization vs obfuscation (comparison)"
+    }
+  },
+  {
+    "id": "i3-3-f3a5ad5d.2",
+    "item": "i3-3-f3a5ad5d",
+    "obj": "3.3",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "kh2d8x",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A security architect at a parcel locker company hears the chief technology officer say that, since all of the company's stored data is encrypted, no other protection is needed.",
+    "bullets": [],
+    "ask": "Which reply should the security architect give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "No: geographic restrictions should replace the encryption",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Location limits cover one goal, keeping out sign-ins from some places; dropping encryption would leave stolen storage readable."
+      },
+      {
+        "t": "Yes: stored encryption covers data being processed too",
+        "ok": false,
+        "item": "i3-3-08b20131",
+        "why": "Data in use is usually decrypted in memory, so encryption at rest does not cover it."
+      },
+      {
+        "t": "No: each method covers one goal well, so designs mix them",
+        "ok": true,
+        "item": "i3-3-f3a5ad5d",
+        "why": "Each method covers one goal well and others poorly, so real designs combine methods such as permissions, encryption at rest, TLS and masking."
+      },
+      {
+        "t": "Yes: encrypted data no longer carries location duties",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Encrypting data does not remove sovereignty duties."
+      }
+    ],
+    "detail": "no other protection is needed",
+    "runner": null,
+    "edge": null,
+    "explain": "Each method to secure data covers one goal well and others poorly, so designs combine them: for example permissions plus encryption at rest plus TLS plus masking for viewers.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-f3a5ad5d.3",
+    "item": "i3-3-f3a5ad5d",
+    "obj": "3.3",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "kh2d8x",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 2,
+    "word": "",
+    "neg": false,
+    "stem": "A database administrator at a ticket reseller asks which methods would still protect customers' card numbers if a full copy of the sales database were stolen.",
+    "bullets": [],
+    "ask": "Which TWO methods would still protect the card numbers in a stolen copy? (Select TWO)",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Tokenizing the card numbers",
+        "ok": true,
+        "item": "i3-3-4e539371",
+        "why": "A database that holds only tokens gives a thief tokens, not card numbers; the real values stay in the token vault."
+      },
+      {
+        "t": "Masking the card column on screens",
+        "ok": false,
+        "item": "i3-3-5cffdf3b",
+        "why": "Masking on screens changes what is shown, not what is stored, so the copy holds full numbers."
+      },
+      {
+        "t": "Encrypting the card column",
+        "ok": true,
+        "item": "i3-3-e4630a19",
+        "why": "The copy holds ciphertext, which stays unreadable as long as the key is kept apart from the data and safe."
+      },
+      {
+        "t": "Restricting who can query the column",
+        "ok": false,
+        "item": "i3-3-00111565",
+        "why": "Permissions are enforced by the database software and do nothing once a copy is read elsewhere."
+      },
+      {
+        "t": "Moving the database to its own segment",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation limits what one breach reaches; the stolen copy itself holds the full numbers."
+      }
+    ],
+    "detail": "if a full copy of the sales database were stolen",
+    "runner": null,
+    "edge": null,
+    "explain": "Only methods that change the stored value protect a stolen copy: encryption, while the key stays safe and apart from the data, and tokenization, which leaves only tokens in the database. Masking, permissions and segmentation protect the live system, not a copy.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Choosing a method to secure data by goal"
+    }
+  },
+  {
+    "id": "i3-3-a3ea2955.4",
+    "item": "i3-3-a3ea2955",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1iqq9sh",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An HR systems lead at a freight carrier moved personnel records into a segment of their own. An HR clerk, whose role gives her access to the records, later copied all of them to a USB drive before leaving the company.",
+    "bullets": [],
+    "ask": "Which change addresses this kind of loss?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding separate encryption keys for the segment",
+        "ok": false,
+        "item": "i3-3-a3ea2955",
+        "why": "Separate keys stop a key stolen elsewhere from opening the segment; the clerk's own access decrypts the records for her."
+      },
+      {
+        "t": "Adding tighter permissions and monitoring inside it",
+        "ok": true,
+        "item": "i3-3-a3ea2955",
+        "why": "Segmentation does not protect data from someone with legitimate access to the segment, so permissions and monitoring still apply inside it."
+      },
+      {
+        "t": "Adding encryption at rest to the segment's disks",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encryption at rest protects stolen disks; a signed-in user with access sees the records decrypted."
+      },
+      {
+        "t": "Adding a separate VLAN for the segment",
+        "ok": false,
+        "item": "i3-1-80f0f7b9",
+        "why": "A VLAN enforces the boundary between networks; the copy was made from inside the boundary."
+      }
+    ],
+    "detail": "An HR clerk, whose role gives her access to the records",
+    "runner": null,
+    "edge": null,
+    "explain": "Segmentation limits what a breach of one area exposes, but it does not protect data from someone with legitimate access to the segment. Permissions and monitoring still apply inside it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Data segmentation as a method to secure data"
+    }
   }
 ]

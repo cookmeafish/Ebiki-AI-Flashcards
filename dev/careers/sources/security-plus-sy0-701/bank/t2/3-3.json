@@ -114,5 +114,1186 @@
       "Severe harm if disclosed, so only named people may read it": "a learner who mixes the tightest label with confidential picks this"
     },
     "src": "card definition (\"Highly sensitive data whose disclosure could seriously harm ... Access must be specifically approved\"); chapter d3 \"Data classification labels\" table rows Confidential, Restricted, Public, Critical"
+  },
+  "i3-3-82b44cee.0": {
+    "t2": "closest: i3-3-ce081e9d.0 (data types only as a decoy against data states); differs: this asks what a data type itself answers, which no row asks as the key.",
+    "facts": [],
+    "decoys": {
+      "Where is the data, and who may reach it?": "a learner who mixes the type with where the data is kept and who opens it picks this",
+      "How long must the data be kept?": "a learner who confuses the type with one handling rule it can bring picks this",
+      "Who created the data, and when?": "a learner who thinks a type records the data's origin picks this"
+    },
+    "src": "card definition (\"Categories of data by content and the rules that apply to them\") and key points (\"The type drives which laws and protections apply\"); chapter d3 \"Data types vs data classifications (comparison)\" table: \"Answers the question: What kind of data is this?\""
+  },
+  "i3-3-82b44cee.1": {
+    "t2": "closest: i3-3-6e60aacd.1 (picks the one regulated line from an inventory); differs: this decides that one data set holds two types at once.",
+    "facts": [
+      "trial dataset holding patients' health results",
+      "company keeps it secret because the approval of its new medicine rests on it",
+      "colleague says one data type only"
+    ],
+    "decoys": {
+      "File it as regulated data, since it holds health results": "a learner who thinks a record has only the type its content suggests picks this",
+      "File it as a trade secret, since its value lies in secrecy": "a learner who thinks the business value decides the one type picks this",
+      "File it under the one type the data owner picks": "a learner who mixes data types with classification labels picks this"
+    },
+    "src": "card key points (\"one record can belong to several types\"); chapter d3 \"Data types vs data classifications (comparison)\": \"One record can have several types at once\"; chapter d3 \"Trade secrets and intellectual property\": trade secrets include \"test data\""
+  },
+  "i3-3-82b44cee.2": {
+    "t2": "closest: none close; the chapter's draft policy scenario has labels listed as types, and this asks the reverse (which list holds no label). differs: the deciding fact is which words are labels rather than types.",
+    "facts": [],
+    "decoys": {
+      "Regulated, confidential, intellectual property": "a learner who reads confidential as a kind of data picks this",
+      "Public, financial, trade secret": "a learner who reads public as a kind of data picks this",
+      "Legal, critical, financial": "a learner who reads critical as a kind of data picks this"
+    },
+    "src": "card key points (\"differs from classification, which labels sensitivity\"); chapter d3 \"Data types vs data classifications (comparison)\" table: \"Listed values: Regulated data, financial and legal information, intellectual property and trade secrets\" against \"Sensitive, confidential, public, restricted, private, critical\""
+  },
+  "i3-3-82b44cee.3": {
+    "t2": "closest: i3-3-6e60aacd.0 (an industry standard makes card data regulated); differs: this asks the order of work (type before label), not what makes data regulated.",
+    "facts": [
+      "must work out which laws apply",
+      "before choosing its controls"
+    ],
+    "decoys": {
+      "Its classification label": "a learner who starts from the sensitivity label picks this",
+      "Its data state": "a learner who starts from where the data is in its life picks this",
+      "Its human-readable form": "a learner who thinks the form of the data sets the rules picks this"
+    },
+    "src": "card key points (\"The type drives which laws and protections apply\"); chapter d3 \"Data types vs data classifications (comparison)\", How they connect: \"Identify the type first, because law may set a minimum handling level\""
+  },
+  "i3-3-6e60aacd.2": {
+    "t2": "closest: i3-3-6e60aacd.0 (an industry standard, not only a law, makes card data regulated); differs: this asks what regulated data is against other data types, not whether a standard counts.",
+    "facts": [],
+    "decoys": {
+      "Data copied out of a network without permission": "a learner who links regulated data with breaches picks this",
+      "Business information valuable because it stays secret": "a learner who thinks any protected business data is regulated picks this",
+      "Creations of the mind such as code, designs and brands": "a learner who reads legal protection of ownership as handling rules picks this"
+    },
+    "src": "card definition (\"Data whose handling is governed by laws or industry rules\"); chapter d3 \"Regulated data\": \"Regulated data is data whose handling is governed by law or by binding industry rules\""
+  },
+  "i3-3-6e60aacd.3": {
+    "t2": "closest: i3-3-6e60aacd.0 (card data regulated by PCI DSS); differs: this maps health data to its own law, a pairing no row asks.",
+    "facts": [],
+    "decoys": {
+      "Card data used for payments": "a learner who knows card data is regulated but not by which rules picks this",
+      "Personal data about people in the EU": "a learner who maps every privacy law to every kind of personal data picks this",
+      "Financial reports of listed companies": "a learner who mixes the US laws for different data picks this"
+    },
+    "src": "card key points (\"PHI (HIPAA)\", \"PII (GDPR, state laws)\", \"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\", Common regimes 1 to 4; 45 CFR 164.404 (govinfo.gov, read this run): a covered entity \"shall, following the discovery of a breach of unsecured protected health information, notify each individual\""
+  },
+  "i3-3-6e60aacd.4": {
+    "t2": "closest: none close (no row asks what compliance proves); differs: this decides that compliance is a minimum, not a guarantee of security.",
+    "facts": [
+      "chain passed its yearly audit against the privacy rules",
+      "chief executive says patient data is now secure"
+    ],
+    "decoys": {
+      "Passing shows the controls will hold until the next audit": "a learner who treats an audit result as lasting proof picks this",
+      "Passing shows breach reports are no longer needed": "a learner who thinks compliance replaces breach duties picks this",
+      "Passing shows the auditor now carries breach liability": "a learner who thinks an audit transfers responsibility picks this"
+    },
+    "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", Common confusions: \"Compliance sets a minimum; it does not guarantee security\""
+  },
+  "i3-3-6e60aacd.5": {
+    "t2": "closest: none close (no row asks the order of handling steps); differs: this decides that discovery comes before mapping and controls.",
+    "facts": [
+      "new privacy lead",
+      "must bring member data into line with the privacy law"
+    ],
+    "decoys": {
+      "Encrypt the member data in each system": "a learner who jumps to the best known control picks this",
+      "Set retention limits for member records": "a learner who knows the controls but not the order picks this",
+      "Prepare to meet breach notice deadlines": "a learner who starts from the incident side picks this"
+    },
+    "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", How to handle it: \"1. Discover where regulated data lives (data inventories, discovery tools). 2. Map each data set to the rules that apply. 3. Apply the required controls\""
+  },
+  "i3-3-6e60aacd.6": {
+    "t2": "closest: i3-3-6e60aacd.1 (picks the regulated line, passport numbers, from an inventory); differs: this asks what regulated data adds to a breach's cost, not which data is regulated.",
+    "facts": [
+      "two breaches of the same size",
+      "one exposed product planning notes",
+      "the other exposed customers' names and passport numbers"
+    ],
+    "decoys": {
+      "Restoring the affected systems": "a learner who counts every incident cost picks this",
+      "Finding how the attacker got in": "a learner who counts every incident cost picks this",
+      "Resetting staff passwords": "a learner who counts every incident cost picks this"
+    },
+    "src": "card definition (\"Mishandling it can bring fines and legal penalties\") and example (\"report breaches\"); chapter d3 \"Regulated data\", Why it matters: \"the same breach costs far more when the data is regulated, because penalties, notification and audits add to the incident cost\""
+  },
+  "i3-3-3c9301a3.0": {
+    "t2": "closest: i2-1-7441fae3.3 (obtaining trade secrets as a rival's motive); differs: this asks what a trade secret is, not why an attacker wants one.",
+    "facts": [],
+    "decoys": {
+      "An invention published in return for exclusive rights": "a learner who thinks every business secret is patented picks this",
+      "Data whose handling laws or industry rules govern": "a learner who thinks protected business data is regulated data picks this",
+      "A brand name or mark registered to its owner": "a learner who mixes the forms of intellectual property picks this"
+    },
+    "src": "card definition (\"Confidential business information that gives a company a competitive advantage because it is kept secret\"); chapter d3 \"Trade secrets and intellectual property\"; 18 U.S.C. 1839 (govinfo.gov, read this run): (3)(A) \"the owner thereof has taken reasonable measures to keep such information secret\"; (3)(B) value \"from not being generally known\""
+  },
+  "i3-3-3c9301a3.1": {
+    "t2": "closest: none close (no row asks what disclosure does to a trade secret); differs: this decides that secrecy is the whole protection.",
+    "facts": [],
+    "decoys": {
+      "It can pass to its owner as a patent": "a learner who thinks a lost secret falls back to a patent picks this",
+      "It can stay protected while the owner keeps the original": "a learner who treats a trade secret like owning a copy picks this",
+      "It can become copyright on the leaked copy": "a learner who mixes the forms of intellectual property picks this"
+    },
+    "src": "card definition (\"It stays protected only while secrecy is maintained\") and key points (\"once disclosed, protection can be lost\"); chapter d3 \"Trade secrets and intellectual property\": \"Lose any of these and legal protection can be lost\""
+  },
+  "i3-3-3c9301a3.2": {
+    "t2": "closest: i2-1-8023de74.5 (reverse engineering firmware as attacker sophistication); differs: this decides that independent discovery of a trade secret is lawful, a legal question no row asks.",
+    "facts": [
+      "rival worked only from its own lab tests",
+      "paint maker kept the process secret for years"
+    ],
+    "decoys": {
+      "It infringes, since the paint maker had it first": "a learner who treats a trade secret like a patent picks this",
+      "It is lawful only after paying the paint maker a fee": "a learner who thinks any use of the same process needs a license picks this",
+      "It is lawful only once the secret becomes public": "a learner who thinks only disclosure frees a secret picks this"
+    },
+    "src": "chapter d3 \"Trade secrets and intellectual property\", Why it matters: \"a rival who learns it legitimately, by independent invention or reverse engineering, can use it freely\"; 18 U.S.C. 1839(6)(B) (govinfo.gov, read this run): improper means \"does not include reverse engineering, independent derivation, or any other lawful means of acquisition\""
+  },
+  "i3-3-3c9301a3.3": {
+    "t2": "closest: none close (no row asks how a trade secret is kept protected); differs: this decides that secrecy steps, not registration, keep the protection.",
+    "facts": [
+      "wants the blend ratios to stay protected as a trade secret"
+    ],
+    "decoys": {
+      "Registering the blend's name as a trademark": "a learner who thinks registering anything about the blend protects it picks this",
+      "Filing the ratios with the national patent office": "a learner who thinks filing is how all business secrets are protected picks this",
+      "Printing a copyright notice on the recipe card": "a learner who thinks a notice protects the ideas in a text picks this"
+    },
+    "src": "card key points (\"Protected by secrecy and NDAs, not by registration\"); chapter d3 \"Trade secrets and intellectual property\", How trade secret protection works: \"3. The owner takes reasonable steps to keep it secret: confidentiality agreements (NDAs), need-to-know access, IT security controls, marked documents\"; 18 U.S.C. 1839 (govinfo.gov, read this run): (3)(A) \"the owner thereof has taken reasonable measures to keep such information secret\"; (3)(B) value \"from not being generally known\""
+  },
+  "i3-3-3c9301a3.4": {
+    "t2": "closest: none close (no row compares patents with trade secrets); differs: this decides that patenting publishes the method, which matters when it must stay hidden.",
+    "facts": [
+      "choosing between a patent and a trade secret",
+      "investors want the method kept out of rivals' sight"
+    ],
+    "decoys": {
+      "A patent is renewed by keeping the method secret": "a learner who mixes how patents and trade secrets are kept picks this",
+      "A patent covers the coating's brand name": "a learner who mixes patents with trademarks picks this",
+      "A patent is filed in a sealed register hidden from rivals": "a learner who thinks registration means secrecy picks this"
+    },
+    "src": "card key points (\"differs from patents, which are public\"); chapter d3 \"Trade secrets and intellectual property\": \"Patents are published in exchange for an exclusive right for a period, so the invention is public but protected\"; 35 U.S.C. 122(b)(1)(A) (govinfo.gov, read this run): \"each application for a patent shall be published ... promptly after the expiration of a period of 18 months\""
+  },
+  "i3-3-3c9301a3.5": {
+    "t2": "closest: none close; differs: this decides that a secret combination of public pieces can be a trade secret.",
+    "facts": [
+      "model built from public weather records",
+      "shown only to the firm's planners",
+      "manager says every record in it is public"
+    ],
+    "decoys": {
+      "He is right, since each part of it is public": "a learner who thinks a secret must be made of secret parts picks this",
+      "He is right, unless the firm patents the model": "a learner who thinks protection needs a filing picks this",
+      "He is wrong, since the analyst holds its copyright": "a learner who mixes trade secrets with copyright picks this"
+    },
+    "src": "chapter d3 \"Trade secrets and intellectual property\", Common confusions: \"A combination of public pieces can itself be a trade secret if the combination is kept secret\""
+  },
+  "i3-3-3c9301a3.6": {
+    "t2": "closest: i3-3-3c9301a3.3 (secrecy steps that keep protection); differs: this asks which record meets all three conditions, including value from not being generally known.",
+    "facts": [
+      "asks which version of its buyer contact list could be a trade secret"
+    ],
+    "decoys": {
+      "A list built over years, kept on a share open to visitors": "a learner who thinks value alone makes a trade secret picks this",
+      "A list copied from a public industry directory": "a learner who thinks owning a list makes it a trade secret picks this",
+      "A list printed in the supplier's yearly report": "a learner who thinks any business record can be a trade secret picks this"
+    },
+    "src": "card definition (\"such as formulas, processes or customer lists\"); chapter d3 \"Trade secrets and intellectual property\", How trade secret protection works 1 to 3; 18 U.S.C. 1839 (govinfo.gov, read this run): (3)(A) \"the owner thereof has taken reasonable measures to keep such information secret\"; (3)(B) value \"from not being generally known\""
+  },
+  "i3-3-d6b47324.0": {
+    "t2": "closest: i2-1-7441fae3.0 (espionage as a motive); differs: this asks what intellectual property is, not why it is stolen.",
+    "facts": [],
+    "decoys": {
+      "Data whose handling laws or industry rules govern": "a learner who reads legal protection as handling rules picks this",
+      "Categories of data by content and the rules on them": "a learner who confuses one data type with the whole list picks this",
+      "Data copied out of a network without permission": "a learner who links intellectual property with its theft picks this"
+    },
+    "src": "card definition (\"Creations of the mind owned by a person or company, such as software code, designs, inventions, brands and written works\"); chapter d3 \"Trade secrets and intellectual property\""
+  },
+  "i3-3-d6b47324.1": {
+    "t2": "closest: none close (no row asks which protection fits a brand); differs: this decides that brand names are protected by trademarks.",
+    "facts": [
+      "rivals sell beans under a name close to the roaster's own"
+    ],
+    "decoys": {
+      "A patent": "a learner who thinks a patent covers every business asset picks this",
+      "A copyright": "a learner who thinks copyright covers anything written picks this",
+      "A trade secret": "a learner who thinks valuable business assets are trade secrets picks this"
+    },
+    "src": "card definition (\"Legally protected by copyrights, trademarks and patents\"); chapter d3 \"Trade secrets and intellectual property\", How the other IP forms differ: \"3. Trademarks protect brand names and marks\""
+  },
+  "i3-3-d6b47324.2": {
+    "t2": "closest: none close (no row asks what copyright covers); differs: this decides that copyright covers expression, not the idea.",
+    "facts": [],
+    "decoys": {
+      "The idea behind it, however it is written": "a learner who thinks copyright owns the idea picks this",
+      "The product name it is sold under": "a learner who mixes copyright with trademarks picks this",
+      "Its method, once the method is published": "a learner who mixes copyright with patents picks this"
+    },
+    "src": "card key points (\"Protected by law (copyright, trademark, patent)\"); chapter d3 \"Trade secrets and intellectual property\": \"2. Copyright protects the expression of a work (code, text), not the idea\"; 17 U.S.C. 102(b) (govinfo.gov, read this run): \"In no case does copyright protection for an original work of authorship extend to any idea, procedure, process, system, method of operation\""
+  },
+  "i3-3-d6b47324.3": {
+    "t2": "closest: i3-3-3c9301a3.4 (patenting publishes the method); differs: this decides which protection gives a right to stop others for set years, not what publishing costs.",
+    "facts": [
+      "new rotor mount",
+      "wants a legal right to stop rivals building it for a set number of years"
+    ],
+    "decoys": {
+      "A trade secret": "a learner who thinks secrecy also bars rivals from their own designs picks this",
+      "A trademark": "a learner who mixes the forms of intellectual property picks this",
+      "A copyright": "a learner who thinks copyrighting drawings protects the invention picks this"
+    },
+    "src": "card definition (\"Legally protected by copyrights, trademarks and patents\"); chapter d3 \"Trade secrets and intellectual property\": \"Patents are published in exchange for an exclusive right for a period\"; 35 U.S.C. 122(b)(1)(A) (govinfo.gov, read this run): \"each application for a patent shall be published ... promptly after the expiration of a period of 18 months\""
+  },
+  "i3-3-d6b47324.4": {
+    "t2": "closest: none close (no row asks whether legal protection replaces security controls); differs: this decides that IP needs both.",
+    "facts": [
+      "proposes removing sign-in rules on the server of unreleased scripts",
+      "copyright already covers them"
+    ],
+    "decoys": {
+      "Agree, since copying the scripts would be unlawful": "a learner who thinks legal protection is enough on its own picks this",
+      "Agree, since a leak would not end the studio's ownership": "a learner who equates owning the work with protecting it picks this",
+      "Disagree, since unreleased scripts have no copyright yet": "a learner who thinks copyright starts at release picks this"
+    },
+    "src": "card key points (\"Protected by law (copyright, trademark, patent) and by security controls; theft of IP is a common espionage motive\")"
+  },
+  "i3-3-d6b47324.5": {
+    "t2": "closest: i3-3-d6b47324.2 (copyright covers expression, not the idea); differs: this reads a register and spots the mismatch among all three legal forms, the second and last question on that fact.",
+    "facts": [
+      "line 1 app code, copyright",
+      "line 2 name and logo, trademark",
+      "line 3 new hinge, patent filed",
+      "line 4 how the glaze is mixed, copyright"
+    ],
+    "decoys": {
+      "Line 1": "a learner who thinks software needs a patent picks this",
+      "Line 2": "a learner who thinks a logo is a copyright matter only picks this",
+      "Line 3": "a learner who thinks drawings mean copyright picks this"
+    },
+    "src": "card key points (\"Protected by law (copyright, trademark, patent)\"); chapter d3 \"Trade secrets and intellectual property\", How the other IP forms differ 1 to 3; 17 U.S.C. 102(b) (govinfo.gov, read this run): \"In no case does copyright protection for an original work of authorship extend to any idea, procedure, process, system, method of operation\""
+  },
+  "i3-3-d41dd4fe.0": {
+    "t2": "closest: i3-3-6e60aacd.1 (legal letters as a decoy in an inventory); differs: this asks what legal information is as the key.",
+    "facts": [],
+    "decoys": {
+      "Payroll, company accounts and payment card details": "a learner who thinks any regulated business record is legal information picks this",
+      "Formulas and processes kept secret for their value": "a learner who links legal protection of secrets with legal information picks this",
+      "Barcodes and files that need software to read": "a learner who mixes data types with data forms picks this"
+    },
+    "src": "card definition (\"Data related to legal matters, such as contracts, court documents, case files and attorney-client communications\"); chapter d3 \"Legal information and financial information (data types)\""
+  },
+  "i3-3-d41dd4fe.1": {
+    "t2": "closest: none close (no row asks about a legal hold); differs: this asks what a hold requires.",
+    "facts": [],
+    "decoys": {
+      "Encrypting case files before they are shared": "a learner who reads hold as lock away picks this",
+      "Limiting case files to the firm's own lawyers": "a learner who reads hold as restrict access picks this",
+      "Deleting case files once the case is closed": "a learner who confuses a hold with a retention rule picks this"
+    },
+    "src": "card key points (\"may be under legal hold (must not be deleted)\"); chapter d3 \"Legal information and financial information\": \"a legal hold, which forbids deleting or altering it while litigation is expected or under way\"; Federal Rules of Civil Procedure Rule 37(e) (govinfo.gov, read this run): \"If electronically stored information that should have been preserved in the anticipation or conduct of litigation is lost\""
+  },
+  "i3-3-d41dd4fe.2": {
+    "t2": "closest: none close; differs: this decides when a hold begins, not what it forbids (i3-3-d41dd4fe.1).",
+    "facts": [
+      "firm's lawyer says a client plans to sue over a bridge project",
+      "client's lawyers plan to file in the spring"
+    ],
+    "decoys": {
+      "When the claim is filed with the court": "a learner who thinks a hold starts with the lawsuit itself picks this",
+      "When a judge orders the records kept": "a learner who thinks only a court can trigger a hold picks this",
+      "When the client asks to see the records": "a learner who links a hold to a request for documents picks this"
+    },
+    "src": "chapter d3 \"Legal information and financial information\": \"may fall under a legal hold, which forbids deleting or altering it while litigation is expected or under way\"; Federal Rules of Civil Procedure Rule 37(e) (govinfo.gov, read this run): \"If electronically stored information that should have been preserved in the anticipation or conduct of litigation is lost\""
+  },
+  "i3-3-d41dd4fe.3": {
+    "t2": "closest: i3-3-d41dd4fe.1 (what a hold requires); differs: this decides that edits and tidy-ups count as altering, the second and last question on that fact.",
+    "facts": [
+      "claim files covered by a legal hold",
+      "plans to fix typing errors and remove duplicate drafts"
+    ],
+    "decoys": {
+      "Fix the typing errors but keep every draft": "a learner who thinks a hold only stops deletion picks this",
+      "Remove the duplicates and log each removal": "a learner who thinks a record of a change makes it acceptable picks this",
+      "Make the fixes on copies and delete the originals": "a learner who thinks keeping a version is enough picks this"
+    },
+    "src": "card key points (\"may be under legal hold (must not be deleted)\"); chapter d3 \"Legal information and financial information\": \"forbids deleting or altering it while litigation is expected or under way\""
+  },
+  "i3-3-d41dd4fe.4": {
+    "t2": "closest: none close; differs: this decides that some legal information, such as court filings, is public.",
+    "facts": [
+      "line 1 advice to the client",
+      "line 2 settlement sealed by agreement",
+      "line 3 filings downloaded from the court's docket",
+      "line 4 hours billed"
+    ],
+    "decoys": {
+      "Line 1": "a learner who thinks anything about a case may be public picks this",
+      "Line 2": "a learner who thinks signed documents are public records picks this",
+      "Line 4": "a learner who counts every case document as legal information picks this"
+    },
+    "src": "card key points (\"some court records are public\"); chapter d3 \"Legal information and financial information\": \"Some legal records, such as many court filings, are public, so not all legal information is secret\""
+  },
+  "i3-3-d41dd4fe.5": {
+    "t2": "closest: i1-4-6f2d42bd.2 (a court orders encrypted deal files handed over, solved by key escrow); differs: this decides that lawyer advice is privileged legal information, not how to open files.",
+    "facts": [
+      "gathering email for a court request",
+      "messages between managers and outside lawyers asking for advice on the dispute"
+    ],
+    "decoys": {
+      "Released with the rest, since the court asked for all email": "a learner who treats a court request as covering everything picks this",
+      "Encrypted, then released with the rest": "a learner who thinks encryption settles confidentiality duties picks this",
+      "Sent to the auditors, since they concern the dispute's costs": "a learner who mixes legal and financial information picks this"
+    },
+    "src": "card definition (\"attorney-client communications\") and key points (\"Often privileged and confidential\"); chapter d3 \"Legal information and financial information\": \"Legal information is often privileged (attorney-client communications) and confidential\""
+  },
+  "i3-3-c159a912.0": {
+    "t2": "closest: i3-3-6e60aacd.0 (card numbers as financial data, as a decoy); differs: this asks what financial information is as the key.",
+    "facts": [],
+    "decoys": {
+      "Contracts, court filings and messages with lawyers": "a learner who thinks contracts about money are financial information picks this",
+      "Formulas and processes kept secret for their value": "a learner who equates commercial value with financial data picks this",
+      "Creations of the mind such as code, designs and brands": "a learner who treats any valuable company asset as financial picks this"
+    },
+    "src": "card definition (\"Data about money: company financial records, payroll, bank account and payment card details\"); chapter d3 \"Legal information and financial information (data types)\""
+  },
+  "i3-3-c159a912.1": {
+    "t2": "closest: i1-2-dddf60a9.2 (hashing to detect a changed court judgment file); differs: this asks which goal financial reporting laws stress, not which control detects a change.",
+    "facts": [],
+    "decoys": {
+      "Confidentiality": "a learner who assumes every data rule is about secrecy picks this",
+      "Availability": "a learner who thinks records must above all be reachable picks this",
+      "Non-repudiation": "a learner who links financial records with signatures picks this"
+    },
+    "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"laws such as the US Sarbanes-Oxley Act (SOX), which stress the integrity of financial records\" and \"Integrity is often the leading concern for financial records\""
+  },
+  "i3-3-c159a912.2": {
+    "t2": "closest: i3-3-c159a912.1 (reporting laws stress integrity); differs: this reads which risk real controls address, the second and last question on the integrity fact.",
+    "facts": [
+      "shares trade on a stock exchange",
+      "each ledger edit needs a second approver and is logged"
+    ],
+    "decoys": {
+      "Outsiders reading the ledger before results are out": "a learner who assumes financial controls are about secrecy picks this",
+      "The ledger being unavailable at quarter end": "a learner who thinks quarter end deadlines drive these controls picks this",
+      "Card numbers kept longer than the rules allow": "a learner who links every financial control to card rules picks this"
+    },
+    "src": "chapter d3 \"Legal information and financial information\", Common confusions: \"Integrity is often the leading concern for financial records, not only confidentiality\"; Why it matters: \"altered financial records can mislead investors and regulators\""
+  },
+  "i3-3-c159a912.3": {
+    "t2": "closest: none close; differs: this decides that internal finances count as financial information.",
+    "facts": [
+      "staffing agency's own payroll files",
+      "hold no customer payment data"
+    ],
+    "decoys": {
+      "No: only customer payment data counts": "a learner who thinks financial information means card data picks this",
+      "No: payroll is legal information, set by contracts": "a learner who classifies by where the amounts come from picks this",
+      "Yes: but only the parts holding bank details": "a learner who thinks only account numbers count picks this"
+    },
+    "src": "card key points (\"Includes internal company finances and customer payment data\"); chapter d3 \"Legal information and financial information\", Common confusions: \"Financial information includes both internal company finances and customer payment data\""
+  },
+  "i3-3-c159a912.4": {
+    "t2": "closest: i3-3-6e60aacd.3 (health data under HIPAA); differs: this maps public company reporting to its own laws, a different pairing.",
+    "facts": [
+      "shares trade on a stock exchange",
+      "rules that shape controls over published quarterly results"
+    ],
+    "decoys": {
+      "The card industry's data security standard": "a learner who links every financial rule to card data picks this",
+      "Health privacy law for patient records": "a learner who maps any privacy law onto any data picks this",
+      "Rules on which country's laws govern stored data": "a learner who thinks any data law is about location picks this"
+    },
+    "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"public companies' financial reporting falls under laws such as the US Sarbanes-Oxley Act (SOX)\""
+  },
+  "i3-3-c159a912.5": {
+    "t2": "closest: i3-3-6e60aacd.1 (picks the regulated line from an inventory); differs: this picks the financial lines, internal finances included, against legal, IP and machine-readable lines.",
+    "facts": [
+      "line 1 supplier bank accounts",
+      "line 2 revenue and cost forecast",
+      "line 3 court filings",
+      "line 4 mold drawings",
+      "line 5 barcode images"
+    ],
+    "decoys": {
+      "Line 3": "a learner who thinks a dispute over a lease is about money picks this",
+      "Line 4": "a learner who treats valuable assets as financial picks this",
+      "Line 5": "a learner who thinks parcel labels carry payment data picks this"
+    },
+    "src": "card definition (\"company financial records, payroll, bank account and payment card details\"); chapter d3 \"Legal information and financial information (data types)\"; decoy types from \"Trade secrets and intellectual property\" and \"Human-readable vs non-human-readable data\""
+  },
+  "i3-3-2670b1ac.0": {
+    "t2": "closest: i3-3-ce081e9d.0 (uses this card as a decoy for data states); differs: this asks what non-human-readable means, which no other row asks.",
+    "facts": [],
+    "decoys": {
+      "Data turned into ciphertext that only a key holder reads": "a learner who thinks unreadable means encrypted picks this",
+      "Data hidden inside another file so no one notices it": "a learner who mixes a machine-only form with hidden data picks this",
+      "Data whose handling is governed by laws or industry rules": "a learner who mixes the data types picks this"
+    },
+    "src": "card definition; chapter d3 section \"Human-readable vs non-human-readable data\""
+  },
+  "i3-3-2670b1ac.1": {
+    "t2": "closest: none close; differs: this sorts example forms into human-readable and not, which no other row asks.",
+    "facts": [],
+    "decoys": {
+      "A barcode printed on a shipping label": "a learner who thinks anything printed on paper is human-readable picks this",
+      "A compiled program file on a server": "a learner who thinks any file a person can open is readable picks this",
+      "A compressed archive of supplier invoices": "a learner who thinks any file of text documents is readable picks this"
+    },
+    "src": "card definition; chapter d3 section \"Human-readable vs non-human-readable data\""
+  },
+  "i3-3-2670b1ac.2": {
+    "t2": "closest: i1-4-e6e8fe7f.7 (anyone can read Base64 with a common decoder); differs: that asks what tool reads encoded text, this asks whether a machine-only form takes data out of privacy review (both forms can hold sensitive data), with token and obfuscation as the traps.",
+    "facts": [
+      "barcode holds the recipient's name and phone number",
+      "manager says no review is needed"
+    ],
+    "decoys": {
+      "Details only a machine can read are not exposed": "a learner who equates unreadable by eye with protected picks this",
+      "Turning details into a barcode is strong obfuscation": "a learner who thinks any change of format is protection picks this",
+      "A barcode is a token with no link to the details": "a learner who mixes a code that holds the value with a token that replaces it picks this"
+    },
+    "src": "card key points (\"Both can contain sensitive data\"); chapter d3 \"Non-human-readable does not mean protected\"; 1.4 obfuscation card (\"not strong protection on its own\")"
+  },
+  "i3-3-2670b1ac.3": {
+    "t2": "closest: i1-4-e6e8fe7f.7 (a Base64 list sent past a mail filter, asking what a reader needs); differs: this asks the fix that lets the filter see inside a compressed file, not who can decode it; the chapter scenario is an emailed photo fixed by character recognition, a different form and fix.",
+    "facts": [
+      "zipped archives",
+      "filter matches passport numbers in text",
+      "no alert"
+    ],
+    "decoys": {
+      "Encrypt archives before they leave the network": "a learner who reaches for encryption on any data leak picks this (the chapter's closest wrong answer)",
+      "Hash passport numbers wherever they are stored": "a learner who picks a protection method rather than a detection fix picks this",
+      "Tokenize passport numbers in the booking system": "a learner who picks a protection method rather than a detection fix picks this"
+    },
+    "src": "card key points (\"harder for ... simple DLP rules to inspect\"); chapter d3 steps 2 and 3 (\"a compressed archive ... can carry the same card number past a simple pattern rule\"; \"file type detection and decoding steps close the gap\")"
+  },
+  "i3-3-2670b1ac.4": {
+    "t2": "closest: i3-3-2670b1ac.2 (a barcode carries the same personal details); differs: that asks whether a printed code needs a privacy review, this asks what a binary file that looks like noise really is, with encrypted and hashed as the traps.",
+    "facts": [
+      "database file",
+      "shows only unreadable symbols in a text editor"
+    ],
+    "decoys": {
+      "The file holds only hashes, since it shows only symbols": "a learner who reads any gibberish as a hash picks this",
+      "The file is encrypted, since it shows only symbols": "a learner who equates unreadable with encrypted picks this",
+      "The file is safe while it keeps its binary form": "a learner who thinks a machine-only form is protection picks this"
+    },
+    "src": "card definition (\"binary or encoded files\") and key points; chapter d3 (\"database files\"; \"Non-human-readable does not mean protected\")"
+  },
+  "i3-3-2670b1ac.5": {
+    "t2": "closest: i3-3-2670b1ac.3 (unpack archives so the filter can read them); differs: that asks the fix, this asks which forms a text rule misses; other banks ask none of this.",
+    "facts": [
+      "rule matches card numbers written as plain text"
+    ],
+    "decoys": {
+      "A text file that lists card numbers": "a learner who thinks any file escapes a rule picks this",
+      "An email body that lists card numbers": "a learner who thinks mail escapes a file rule picks this",
+      "A typed memo that quotes a card number": "a learner who thinks a quoted number hides it picks this"
+    },
+    "src": "card example (\"decode a QR code or scan an image to find a credit card number that a keyword search on text would miss\"); chapter d3 step 2"
+  },
+  "i3-3-45097d84.0": {
+    "t2": "closest: i3-3-ce081e9d.0 (uses this card as a decoy for data states); differs: this asks what a classification is against a data type and a data form.",
+    "facts": [],
+    "decoys": {
+      "A category of data by its content and the rules on it": "a learner who mixes data types with labels picks this",
+      "A form of data that needs a machine to interpret it": "a learner who mixes forms of data with labels picks this",
+      "A goal of security such as confidentiality or integrity": "a learner who mixes labels with the security goals picks this"
+    },
+    "src": "card definition; chapter d3 sections \"Data classification labels\" and \"Data types vs data classifications\""
+  },
+  "i3-3-45097d84.1": {
+    "t2": "closest: i1-1-3aa6b30b.9 (a classification standard is a managerial control); differs: this asks who assigns a label, not what kind of control the standard is.",
+    "facts": [],
+    "decoys": {
+      "The administrator who runs its server": "a learner who thinks whoever runs the system decides picks this",
+      "Each employee who opens the files": "a learner who thinks labels are set by users picks this",
+      "The auditor who reviews the policy": "a learner who thinks oversight roles set labels picks this"
+    },
+    "src": "card key points (\"the data owner assigns it\"); chapter d3 \"How labels are used\" step 1"
+  },
+  "i3-3-45097d84.2": {
+    "t2": "closest: none close; differs: this asks the US government's three classified levels, which no other row asks.",
+    "facts": [
+      "Executive Order 13526 Sec. 1.2(a): \"Information may be classified at one of the following three levels\"; (1) Top Secret, (2) Secret, (3) Confidential; Sec. 1.2(b): \"no other terms shall be used to identify United States classified information\""
+    ],
+    "decoys": {
+      "Restricted, confidential and public": "a learner who maps company labels onto the government scheme picks this",
+      "Secret, sensitive and private": "a learner who half remembers the levels picks this",
+      "Critical, restricted and secret": "a learner who half remembers the levels picks this"
+    },
+    "src": "card key points; chapter d3 \"Government schemes differ\"; primary: Executive Order 13526 Sec. 1.2, read at archives.gov/isoo/policy-documents/cnsi-eo.html"
+  },
+  "i3-3-45097d84.3": {
+    "t2": "closest: i1-1-3aa6b30b.9 (a classification standard is a managerial control); differs: this asks what decides a folder's controls, which that row does not.",
+    "facts": [],
+    "decoys": {
+      "The cost of storage space for the folder": "a learner who lets budget decide protection picks this",
+      "Whether its files can be read without software": "a learner who thinks the data form decides protection picks this",
+      "How often staff open files in the folder": "a learner who thinks busy data needs more protection picks this"
+    },
+    "src": "card key points (\"Classification drives controls (access, encryption, retention)\"); chapter d3 opening paragraph of the labels section"
+  },
+  "i3-3-45097d84.4": {
+    "t2": "closest: none close; differs: this asks the order of type, label and controls, which no other row asks.",
+    "facts": [
+      "new dataset of customer prescriptions"
+    ],
+    "decoys": {
+      "Assign a label, apply the controls, identify its type": "a learner who thinks the type is paperwork after the fact picks this",
+      "Apply the controls, identify its type, assign a label": "a learner who protects first and sorts later picks this",
+      "Identify its type, apply the controls, assign a label": "a learner who skips the label as the link to controls picks this"
+    },
+    "src": "chapter d3 section \"Data types vs data classifications (comparison)\", \"How they connect\" steps 1 to 3"
+  },
+  "i3-3-45097d84.5": {
+    "t2": "closest: the chapter scenario (a draft policy listing types under the label heading); differs: this is a new scene, setting up two tag lists from scratch, with financial information and intellectual property as the trap types; i3-3-6e60aacd.0 uses a label only as a decoy.",
+    "facts": [],
+    "decoys": {
+      "Regulated": "a learner who thinks regulated is a sensitivity level picks this",
+      "Intellectual property": "a learner who thinks valuable data names a label picks this",
+      "Financial information": "a learner who mixes the two lists picks this"
+    },
+    "src": "card definition (the six labels); chapter d3 section \"Data types vs data classifications (comparison)\" table"
+  },
+  "i3-3-45097d84.6": {
+    "t2": "closest: i3-3-45097d84.1 (who assigns a label); differs: this asks what happens to a label when sensitivity changes (review), with fixed labels and security-team ownership as the traps.",
+    "facts": [
+      "labelled confidential while being designed",
+      "printed in the launch brochure"
+    ],
+    "decoys": {
+      "Keep it, since a label stays for the life of the data": "a learner who thinks labels are permanent picks this",
+      "Keep it, since only the security team may change it": "a learner who thinks security staff own labels picks this",
+      "Raise it to restricted, since the specs are now out": "a learner who reacts to exposure by tightening picks this"
+    },
+    "src": "chapter d3 \"How labels are used\" steps 1 and 4 (\"Labels are reviewed, since sensitivity changes over time\"); card key points (\"the data owner assigns it\")"
+  },
+  "i3-3-f1bfd4b1.0": {
+    "t2": "closest: i3-3-0f30e211.0 (definition of confidential); differs: this asks the sensitive label, with data types as the traps and confidential left out, so the confidential row is not repeated.",
+    "facts": [],
+    "decoys": {
+      "No harm if disclosed, so anyone may read it": "a learner who mixes up the labels picks this",
+      "Valuable while kept secret, so it is shared under NDAs": "a learner who mixes a trade secret with a label picks this",
+      "Governed by laws, so mishandling it brings fines": "a learner who mixes regulated data with a label picks this"
+    },
+    "src": "card definition; chapter d3 labels table (Sensitive row)"
+  },
+  "i3-3-f1bfd4b1.1": {
+    "t2": "closest: i1-2-dddf60a9.5 (a misdirected guest list harms confidentiality); differs: that asks which goal an incident harmed, this asks which goal a label is mainly about.",
+    "facts": [],
+    "decoys": {
+      "Availability": "a learner who mixes sensitive with critical picks this",
+      "Integrity": "a learner who thinks protecting data means stopping changes picks this",
+      "Non-repudiation": "a learner who picks any security goal picks this"
+    },
+    "src": "card definition (\"would cause harm if disclosed\"); chapter d3 labels table, \"Main concern\" column"
+  },
+  "i3-3-f1bfd4b1.2": {
+    "t2": "closest: none close; differs: this asks the scope of the sensitive label (intellectual property as well as personal data), which no other row asks.",
+    "facts": [
+      "drawings for next year's chairs",
+      "manager says sensitive is only for personal data"
+    ],
+    "decoys": {
+      "Sensitive covers personal data only, so relabel them public": "a learner who agrees with the manager picks this",
+      "Sensitive covers only data that laws regulate": "a learner who mixes labels with regulated data picks this",
+      "Sensitive covers personal data only, so they need no label": "a learner who agrees with the manager picks this"
+    },
+    "src": "card definition (\"such as PII, PHI and intellectual property\") and key points (\"Broad label\"); chapter d3 labels table"
+  },
+  "i3-3-f1bfd4b1.3": {
+    "t2": "closest: none close; differs: this asks the access limit the sensitive label calls for, which no other row asks.",
+    "facts": [
+      "labelled sensitive",
+      "bank account numbers",
+      "every employee can open the folder"
+    ],
+    "decoys": {
+      "Keep the folder open, since the label sets no access limit": "a learner who thinks a label is only a tag picks this",
+      "Save the spreadsheet in a form only software can read": "a learner who thinks a machine-only form protects data picks this",
+      "Hash the account numbers so staff can still pay them": "a learner who forgets hashing is one-way picks this"
+    },
+    "src": "card definition (\"Access is limited to those who need it\"); 1.4 hashing card (one-way)"
+  },
+  "i3-3-f1bfd4b1.4": {
+    "t2": "closest: i3-3-f1bfd4b1.2 (sensitive covers intellectual property too); differs: that corrects one claim about scope, this sorts four entries by harm from disclosure, with the one harmless entry as the answer.",
+    "facts": [],
+    "decoys": {
+      "Line 1": "a learner who thinks health data belongs to another label picks this",
+      "Line 2": "a learner who thinks sensitive means personal data only picks this",
+      "Line 4": "a learner who thinks financial data belongs to another label picks this"
+    },
+    "src": "card definition and key points; chapter d3 labels table (Sensitive and Public rows)"
+  },
+  "i3-3-f1bfd4b1.5": {
+    "t2": "closest: i3-3-0f30e211.0 (confidential is serious harm with approval); differs: that defines confidential against public, critical and restricted, this places a job-need policy with no approval step, so sensitive wins over confidential.",
+    "facts": [
+      "leak would harm people",
+      "staff whose jobs need it may open it",
+      "opened at once by staff whose job needs it"
+    ],
+    "decoys": {
+      "Confidential": "a learner who files any personal data under confidential picks this",
+      "Restricted": "a learner who thinks home addresses need the tightest label picks this",
+      "Public": "a learner who thinks addresses are public knowledge picks this"
+    },
+    "src": "card definitions of sensitive (\"Access is limited to those who need it\"), confidential (\"Access must be specifically approved\") and restricted; chapter d3 labels table"
+  },
+  "i3-3-0f30e211.1": {
+    "t2": "closest: i3-3-0f30e211.0 (serious harm, so reading needs approval); differs: that asks the access rule, this asks the controls the label usually calls for (encryption and access logging).",
+    "facts": [],
+    "decoys": {
+      "Copies at a second site and frequent backups": "a learner who mixes confidential with critical picks this",
+      "Checks that no one alters the published copy": "a learner who thinks protection means stopping changes picks this",
+      "A fixed format that only software can read": "a learner who thinks a machine-only form hides data picks this"
+    },
+    "src": "card key points (\"usually encrypted and access-logged\")"
+  },
+  "i3-3-0f30e211.2": {
+    "t2": "closest: i3-3-0f30e211.0 (the definition of confidential); differs: that picks a definition, this picks a typical example against public examples.",
+    "facts": [],
+    "decoys": {
+      "A brochure handed out at a trade show": "a learner who thinks all business documents are confidential picks this",
+      "The annual report the company has published": "a learner who thinks financial reports are always confidential picks this",
+      "The opening hours shown on the company website": "a learner who thinks all business documents are confidential picks this"
+    },
+    "src": "card example (unreleased product source code); public card example (brochures, published annual report)"
+  },
+  "i3-3-0f30e211.3": {
+    "t2": "closest: i3-3-0f30e211.1 (the label calls for encryption and access logging); differs: that names the pair, this picks which of the two answers a question about who read a file.",
+    "facts": [
+      "share records no reads",
+      "partner asks who opened a file"
+    ],
+    "decoys": {
+      "Encryption of the share at rest": "a learner who knows confidential means encryption but not what it gives picks this",
+      "Nightly backups of the share": "a learner who thinks backups hold a history of reads picks this",
+      "A second copy of the share at another site": "a learner who mixes confidential with availability controls picks this"
+    },
+    "src": "card key points (\"usually encrypted and access-logged\")"
+  },
+  "i3-3-0f30e211.4": {
+    "t2": "closest: i3-3-45097d84.2 (the three US government levels); differs: that names the levels, this decides that a company label with the same name is not the government level.",
+    "facts": [
+      "personnel files labelled Confidential",
+      "officer expects a government clearance"
+    ],
+    "decoys": {
+      "It matches the government level, so clearance is needed": "a learner who maps the shared name onto the government scheme picks this",
+      "It matches the government secret level, one step higher": "a learner who half knows the government levels picks this",
+      "It should become unclassified, the company's term": "a learner who thinks non-government data is unclassified picks this"
+    },
+    "src": "chapter d3 \"Data types vs data classifications\" common confusions (\"Confidential as a label is not the same as the US government classified level of the same name\"); overview card key points; Executive Order 13526 Sec. 1.2 (levels)"
+  },
+  "i3-3-0f30e211.5": {
+    "t2": "closest: i3-3-0f30e211.3 (access logging answers who opened a file); differs: that picks logging for an accountability question, this reads a settings list and finds the missing encryption, with versioning as an off setting the label does not need.",
+    "facts": [],
+    "decoys": {
+      "Line 2": "a learner who thinks six users is too many picks this",
+      "Line 3": "a learner who thinks logging is optional picks this",
+      "Line 5": "a learner who reads any \"off\" as a fault picks this"
+    },
+    "src": "card definition and key points (\"Need-to-know and approval required; usually encrypted and access-logged\")"
+  },
+  "i3-3-d363f9b9.0": {
+    "t2": "closest: i3-3-0f30e211.0 (uses \"no harm if disclosed\" as a decoy for confidential); differs: this asks the public label itself, with \"anyone may edit\" as the integrity trap.",
+    "facts": [],
+    "decoys": {
+      "Anyone may edit it, since it needs no protection": "a learner who forgets integrity picks this",
+      "Staff who need it may read it, since disclosure harms": "a learner who mixes the labels picks this",
+      "Approved staff may read it, since disclosure seriously harms": "a learner who mixes the labels picks this"
+    },
+    "src": "card definition and key points; chapter d3 labels table"
+  },
+  "i3-3-d363f9b9.1": {
+    "t2": "closest: i3-3-45097d84.2 (the three US government levels, anything else unclassified); differs: that names the government levels, this names the other term for the public label.",
+    "facts": [],
+    "decoys": {
+      "Proprietary": "a learner who thinks company-owned means open picks this",
+      "Sensitive": "a learner who mixes the labels picks this",
+      "Confidential": "a learner who mixes the labels picks this"
+    },
+    "src": "card definition (\"Also called unclassified\"); chapter d3 labels table (Public row)"
+  },
+  "i3-3-d363f9b9.2": {
+    "t2": "closest: i1-2-dddf60a9.2 (detecting alteration of a stored judgment file with hashing); differs: that asks a control for integrity, this decides that a public label still leaves integrity at stake.",
+    "facts": [
+      "fares changed overnight",
+      "labelled public"
+    ],
+    "decoys": {
+      "Confidentiality": "a learner who thinks any incident harms secrecy picks this",
+      "Availability": "a learner who thinks a website incident is an outage picks this",
+      "Non-repudiation": "a learner who thinks of finding who did it picks this"
+    },
+    "src": "card key points (\"integrity still matters (no defacement)\"); chapter d3 labels table (\"Integrity only\")"
+  },
+  "i3-3-d363f9b9.3": {
+    "t2": "closest: i3-3-d363f9b9.2 (an altered public timetable harms integrity); differs: that names the goal harmed, this picks the control the label calls for against confidentiality controls.",
+    "facts": [],
+    "decoys": {
+      "Encrypt the files at rest": "a learner who applies encryption to all data picks this",
+      "Approve each person who reads the files": "a learner who mixes public with confidential picks this",
+      "Log every person who opens the files": "a learner who mixes public with confidential picks this"
+    },
+    "src": "card key points (\"No confidentiality controls needed; integrity still matters\")"
+  },
+  "i3-3-d363f9b9.4": {
+    "t2": "closest: i3-3-45097d84.5 (sorting tags into types and labels); differs: this decides that a public label leaves the data type and its legal protection in place, using the chapter's point that a press release is public but still intellectual property in a new scene.",
+    "facts": [
+      "rival copied the published brochure text",
+      "colleague says public means no claim"
+    ],
+    "decoys": {
+      "Publishing gave up ownership along with secrecy": "a learner who applies the trade secret rule to all data picks this",
+      "Ownership needed a confidential label on the text": "a learner who thinks labels create rights picks this",
+      "Ownership needs the text registered as a patent": "a learner who mixes patents with copyright picks this"
+    },
+    "src": "chapter d3 \"Data types vs data classifications\" (\"a press release is public (classification) but still intellectual property (type)\"); intellectual property card (\"software code, designs, inventions, brands and written works ... copyrights, trademarks and patents\")"
+  },
+  "i3-3-d363f9b9.5": {
+    "t2": "closest: i1-2-dddf60a9.5 (a misdirected guest list with passport numbers harms confidentiality); differs: the same kind of slip with public data, where the label means no harm and no case, with the financial data type as the trap.",
+    "facts": [
+      "published annual report",
+      "sent to the wrong outside address"
+    ],
+    "decoys": {
+      "Any wrong recipient makes this a breach case": "a learner who treats every misdirected email as a breach picks this",
+      "The report is financial information, so open a case": "a learner who mixes the data type with the label picks this",
+      "The label limits who may receive it, so open a case": "a learner who thinks every label limits access picks this"
+    },
+    "src": "card definition (\"disclosure causes no harm\") and example (\"the company's published annual report\")"
+  },
+  "i3-3-2d14d5c2.0": {
+    "t2": "closest: i3-3-0f30e211.0 (uses \"only named people\" as a decoy for confidential); differs: this asks the restricted label itself, with critical and sensitive as the traps; private and confidential are left out (the private writer asks private against restricted).",
+    "facts": [],
+    "decoys": {
+      "Anyone may read it, since disclosure causes no harm": "a learner who mixes up the labels picks this",
+      "Staff who need it may read it, since disclosure harms": "a learner who thinks restricted means any limit picks this",
+      "Operations stop without it, so its uptime comes first": "a learner who mixes the most important data with the most secret picks this"
+    },
+    "src": "card definition; chapter d3 labels table (Restricted row)"
+  },
+  "i3-3-2d14d5c2.1": {
+    "t2": "closest: i3-3-2d14d5c2.0 (only named people may read restricted data); differs: that asks who may read it, this asks the impact of disclosure the label expects.",
+    "facts": [],
+    "decoys": {
+      "A stop to essential operations": "a learner who mixes restricted with critical picks this",
+      "No harm, since anyone may see it": "a learner who mixes up the labels picks this",
+      "Harm only to the data's integrity": "a learner who mixes disclosure with alteration picks this"
+    },
+    "src": "card definition (\"Disclosure could cause severe damage\"); chapter d3 labels table"
+  },
+  "i3-3-2d14d5c2.2": {
+    "t2": "closest: i3-3-2d14d5c2.0 (definition of restricted); differs: this places a scene against confidential, which the definition leaves out, so the deciding contrast is restricted against confidential (the private writer asks private against restricted, and critical against restricted is left to the critical writer).",
+    "facts": [
+      "four named scientists",
+      "each signs an NDA",
+      "leak could do severe damage"
+    ],
+    "decoys": {
+      "Confidential": "a learner who files every secret under confidential picks this",
+      "Sensitive": "a learner who uses sensitive for any protected data picks this",
+      "Critical": "a learner who mixes the most important data with the most secret picks this"
+    },
+    "src": "card definition and key points; confidential card definition; chapter d3 labels table"
+  },
+  "i3-3-2d14d5c2.3": {
+    "t2": "closest: i3-3-0f30e211.4 (a company confidential label is not the government level); differs: that separates a company label from the government scheme, this decides between two companies' schemes that rank restricted and confidential differently.",
+    "facts": [
+      "retailer: restricted was the top label",
+      "bank ranks confidential above restricted"
+    ],
+    "decoys": {
+      "As her old employer's scheme ranked it": "a learner who thinks label rankings are universal picks this",
+      "As confidential, since the two terms mean the same": "a learner who treats overlapping terms as equal picks this",
+      "As the US government's scheme defines it": "a learner who thinks the government scheme is the standard picks this"
+    },
+    "src": "card key points (\"terms overlap with confidential, so check how each organization defines them\"); overview card (\"each organization defines its own scheme\"); chapter d3 common confusions; Executive Order 13526 Sec. 1.2 (no restricted level)"
+  },
+  "i3-3-2d14d5c2.4": {
+    "t2": "closest: i3-3-2d14d5c2.0 (only named people may read restricted data); differs: that defines the label, this reads an access list in which every entry is approved and finds the group entry, with a write right as a trap.",
+    "facts": [],
+    "decoys": {
+      "Line 2": "a learner who guesses the first entry picks this",
+      "Line 3": "a learner who thinks write access breaks the label picks this",
+      "Line 5": "a learner who thinks the newest approval is suspect picks this"
+    },
+    "src": "card definition (\"access strictly limited to specific, named people\") and key points (\"often individual approval\")"
+  },
+  "i3-3-2d14d5c2.5": {
+    "t2": "closest: i3-3-2d14d5c2.0 (only named people may read restricted data); differs: that defines who may read, this asks the steps taken before a new reader joins (individual approval and an NDA), with group access, a second copy and an integrity check as the traps.",
+    "facts": [
+      "file labelled restricted",
+      "outside lawyer joins next week"
+    ],
+    "decoys": {
+      "Membership in the legal team's group": "a learner who grants access by role picks this",
+      "A copy of the file at a second site": "a learner who mixes restricted with critical picks this",
+      "A check that the file was not altered": "a learner who mixes access with integrity picks this"
+    },
+    "src": "card key points (\"often individual approval or NDA required\")"
+  },
+  "i3-3-e51fa856.0": {
+    "t2": "closest: i3-3-0f30e211.0 (what the confidential label means) and the restricted definition in this batch's sibling writer (i3-3-2d14d5c2.0); differs: this asks what the private label means, extra rights to view and not for release, against restricted, critical and public.",
+    "facts": [],
+    "decoys": {
+      "Only named people read it, since a leak does severe damage": "a learner who mixes the tightest label with private picks this",
+      "Keeping it up comes first, since work stops without it": "a learner who mixes critical with private picks this",
+      "Anyone may read it, since its release does no harm": "a learner who reads private as merely not secret picks this"
+    },
+    "src": "card definition (\"Data with restricted access that needs extra rights or permissions to view ... It is not for public release\"); chapter d3 \"Data classification labels\" table row Private: \"Restricted access needing extra rights, sometimes a non-disclosure agreement (NDA)\""
+  },
+  "i3-3-e51fa856.1": {
+    "t2": "closest: i3-3-f1bfd4b1.2 (sensitive covers intellectual property, not only personal data); differs: this asks what the private label most often covers, personal details of staff and customers, against the usual cases of public, critical and restricted.",
+    "facts": [],
+    "decoys": {
+      "Brochures and the published price list": "a learner who thinks private only means owned by the company picks this",
+      "Order data the business cannot run without": "a learner who mixes how important data is with how private it is picks this",
+      "Merger papers kept to the board and counsel": "a learner who reads private as anything kept from outsiders picks this"
+    },
+    "src": "card definition (\"often covers personal information about employees or customers\"); chapter d3 \"Data classification labels\" table row Private: \"often personal information about staff or customers\"; card i3-3-2d14d5c2 example (\"Merger negotiation documents are restricted to the executive team and legal counsel\")"
+  },
+  "i3-3-e51fa856.2": {
+    "t2": "closest: i3-3-f1bfd4b1.3 (a sensitive spreadsheet open to all staff; limit to those who need it); differs: this corrects a policy that reads private as open to every employee and decides that viewing needs rights beyond normal staff access, against NDA-only and release-only readings.",
+    "facts": [
+      "trainee's draft policy",
+      "any employee may open files labelled private",
+      "as long as the files stay inside the company"
+    ],
+    "decoys": {
+      "Opening them is fine, but copying them needs approval": "a learner who thinks private limits only copies picks this",
+      "Opening them takes an NDA signed by every reader": "a learner who treats the NDA as the whole of the label picks this",
+      "Opening them is fine, since the label only stops release": "a learner who thinks private only keeps data from outsiders picks this"
+    },
+    "src": "card definition (\"needs extra rights or permissions to view, and sometimes a signed NDA\") and key points (\"Some study guides group private with classified and restricted (extra permissions, possibly an NDA)\")"
+  },
+  "i3-3-e51fa856.3": {
+    "t2": "closest: i3-3-d363f9b9.5 (public data sent to a wrong recipient does no harm); differs: this decides that a private label rules out releasing customer data to the public, against staff-only, change-only and availability readings.",
+    "facts": [
+      "member list with names and home towns",
+      "plan to post it on the club's website",
+      "list labelled private"
+    ],
+    "decoys": {
+      "It covers staff records, not member lists": "a learner who thinks private is only for staff data picks this",
+      "It limits who may change the list, not who sees it": "a learner who mixes the public label's integrity concern with private picks this",
+      "It asks only that the list be kept available": "a learner who mixes critical with private picks this"
+    },
+    "src": "card definition (\"It is not for public release and often covers personal information about employees or customers\"); chapter d3 \"Data classification labels\" table row Public: \"Integrity only (no defacement)\"; Critical: \"Availability and integrity\""
+  },
+  "i3-3-e51fa856.4": {
+    "t2": "closest: i3-3-2d14d5c2.4 (an access list entry conflicts with a restricted folder, sibling writer); differs: this reads label rules in a policy and finds the private rule that allows release outside, a different label and a different fault.",
+    "facts": [
+      "line 1 public: anyone may read, only web team may edit",
+      "line 2 private: extra view rights, may be posted outside once a manager agrees",
+      "line 3 restricted: named readers, signed NDA",
+      "line 4 critical: hourly backups, standby copy"
+    ],
+    "decoys": {
+      "Line 1": "a learner who thinks a public label needs no rule at all picks this",
+      "Line 3": "a learner who thinks an NDA belongs only to the private label picks this",
+      "Line 4": "a learner who thinks backups are only an operations matter picks this"
+    },
+    "src": "chapter d3 \"Data classification labels\" table row Private (\"not for public release\" in the card definition), Public (\"Integrity only (no defacement)\"), Restricted (\"Tightest access, only named people, often with an NDA\"), Critical (\"Availability and integrity\"); card i3-3-91773ec7 key points (\"drives backups, redundancy and recovery priority\")"
+  },
+  "i3-3-91773ec7.0": {
+    "t2": "closest: i3-3-0f30e211.0 (what the confidential label means, critical as a decoy); differs: this asks what the critical label itself means, with confidential as the decoy.",
+    "facts": [],
+    "decoys": {
+      "Leaks do serious harm, so each reader needs approval": "a learner who reads critical as very secret picks this",
+      "Its release does no harm, so anyone may read it": "a learner who thinks critical is about publishing picks this",
+      "Extra rights are needed to view it, as it is not released": "a learner who mixes the private label with critical picks this"
+    },
+    "src": "card definition (\"Data the organization cannot operate without, so its availability and integrity must be protected above all\"); chapter d3 \"Data classification labels\" table row Critical: \"The organization cannot operate without it\""
+  },
+  "i3-3-91773ec7.1": {
+    "t2": "closest: i3-3-f1bfd4b1.1 (the goal of the sensitive label, sibling writer) and i1-2-dddf60a9.0 (what availability protects); differs: this asks which goals the critical label puts first, availability and integrity, a pairing no row asks.",
+    "facts": [],
+    "decoys": {
+      "Confidentiality and integrity": "a learner who thinks every label is mainly about secrecy picks this",
+      "Integrity and non-repudiation": "a learner who links critical records with proof of who changed them picks this",
+      "Confidentiality and availability": "a learner who keeps confidentiality in every label picks this"
+    },
+    "src": "card key points (\"Focus on availability and integrity, not just confidentiality\"); chapter d3 \"Data classification labels\" table row Critical, Main concern: \"Availability and integrity\"; chapter d3 common confusion: \"Critical is about availability and integrity, while most other labels are about confidentiality\""
+  },
+  "i3-3-91773ec7.2": {
+    "t2": "closest: i3-3-2d14d5c2.2 (a formula kept to named scientists gets restricted, sibling writer); differs: this picks the critical label because outage and wrong entries stop operations, with the confidentiality labels as decoys.",
+    "facts": [
+      "bin location table tells pickers where every item sits",
+      "when down or wrong, no order can ship"
+    ],
+    "decoys": {
+      "Confidential": "a learner who gives every important business record the confidential label picks this",
+      "Restricted": "a learner who thinks the most important data gets the tightest access label picks this",
+      "Private": "a learner who thinks internal data is private by default picks this"
+    },
+    "src": "card definition (\"Loss or downtime would stop essential operations\"); chapter d3 \"Data classification labels\" table row Critical: \"The organization cannot operate without it\", Main concern \"Availability and integrity\""
+  },
+  "i3-3-91773ec7.3": {
+    "t2": "closest: i3-3-0f30e211.1 (controls the confidential label calls for, sibling writer, with backups as a decoy); differs: this asks the controls of the critical label, backups and a standby copy, with the secrecy controls as decoys.",
+    "facts": [
+      "county court",
+      "case scheduling database labelled critical",
+      "hearings cannot run without it"
+    ],
+    "decoys": {
+      "Encryption and a log of each read": "a learner who applies secrecy controls to every high label picks this",
+      "Approval by name and a signed NDA": "a learner who mixes restricted with critical picks this",
+      "Extra view rights for each reader": "a learner who mixes private with critical picks this"
+    },
+    "src": "card key points (\"drives backups, redundancy and recovery priority\"); card example (\"replicated and backed up frequently\")"
+  },
+  "i3-3-91773ec7.4": {
+    "t2": "closest: i3-4-0c39a8dc.4 (restores follow the order set by the business impact analysis); differs: this decides which work finds the data that earns the critical label, not the order of restores after a disaster.",
+    "facts": [
+      "continuity planner at a commuter rail operator",
+      "must find which data sets deserve the critical label",
+      "the ones the railway cannot operate without"
+    ],
+    "decoys": {
+      "A vulnerability scan of each data store": "a learner who thinks the riskiest store is the most important picks this",
+      "An impact analysis of each planned change": "a learner who mixes change impact analysis with business impact analysis picks this",
+      "A review of who opens each data set": "a learner who thinks the most used data is the most important picks this"
+    },
+    "src": "card key points (\"links to business impact analysis\"); card i5-2-a4307a80 definition (\"An analysis that identifies critical business functions and the impact of losing them over time\"); card i1-3-abc0c1a4 definition (\"Assessing the risks of making a change\")"
+  },
+  "i3-3-91773ec7.5": {
+    "t2": "closest: i3-4-0c39a8dc.4 (restores follow the order set by the business impact analysis); differs: this reads a data set's settings and finds that a critical label conflicts with a low restore priority, against backup and redundancy lines that fit.",
+    "facts": [
+      "berth_schedule labelled Critical",
+      "backup every 15 minutes, copy at a second site",
+      "standby database in a second data center",
+      "restore priority 9 of 10, after office file shares",
+      "access: harbor operations group only"
+    ],
+    "decoys": {
+      "Line 2": "a learner who thinks frequent backups are excessive picks this",
+      "Line 3": "a learner who thinks a replica duplicates the backups picks this",
+      "Line 5": "a learner who thinks critical data must be open to all staff picks this"
+    },
+    "src": "card key points (\"drives backups, redundancy and recovery priority\")"
+  },
+  "i3-3-261a4576.0": {
+    "t2": "closest: i3-3-ce081e9d.0 (what data states are); differs: this asks which factors make up the general data considerations group, against types, labels and the CIA goals.",
+    "facts": [],
+    "decoys": {
+      "Data type, data owner and retention period": "a learner who mixes data types with general data considerations picks this",
+      "Confidentiality, integrity and availability": "a learner who thinks any trio of basics is meant picks this",
+      "Public, private and restricted labels": "a learner who mixes classifications with considerations picks this"
+    },
+    "src": "card definition (\"Factors that affect how data must be protected wherever it is: its state (at rest, in transit, in use), data sovereignty and geolocation\")"
+  },
+  "i3-3-261a4576.1": {
+    "t2": "closest: i3-3-ce081e9d.6 (threats to data at rest) and i1-4-e6e8fe7f.3 (stored numbers need encryption at rest as well); differs: this decides which states a protection of stored data leaves uncovered.",
+    "facts": [
+      "encrypts claim files kept in provider storage",
+      "calls them fully protected",
+      "clients upload from browsers",
+      "provider servers process them"
+    ],
+    "decoys": {
+      "In use only": "a learner who forgets the upload picks this",
+      "In transit only": "a learner who forgets the processing picks this",
+      "At rest and in transit": "a learner who thinks encryption at rest misses stored data picks this"
+    },
+    "src": "card key points (\"Different states need different protections\"); chapter d3 \"Data states\": \"A protection that covers one state does nothing for the others\""
+  },
+  "i3-3-261a4576.2": {
+    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed.",
+    "facts": [
+      "research data moved from an on-premises server",
+      "to a cloud region in another country"
+    ],
+    "decoys": {
+      "The data state it is in while stored": "a learner who thinks a new location means a new state picks this",
+      "The classification label the data carries": "a learner who thinks labels follow location picks this",
+      "The kind of data it is": "a learner who thinks the type follows location picks this"
+    },
+    "src": "card key points (\"sovereignty is legal, geolocation is physical location; both affect cloud region choices\"); chapter d3 comparison table"
+  },
+  "i3-3-261a4576.3": {
+    "t2": "closest: i3-4-381665e2.3 (a law decides against a recovery site abroad); differs: this decides what to check first when picking a region for a new database, with cost, state and label as decoys.",
+    "facts": [
+      "security architect at an online pharmacy",
+      "choosing a cloud region",
+      "new database of customer prescriptions"
+    ],
+    "decoys": {
+      "Which data state the records will be in there": "a learner who starts every data question with the data state picks this",
+      "Which classification label the records carry": "a learner who thinks the label decides where data may go picks this",
+      "What the region charges for each gigabyte": "a learner who weighs cost before legal limits picks this"
+    },
+    "src": "card key points (\"both affect cloud region choices\"); chapter d3 \"Data sovereignty\" steps 1 and 2: \"Find out which laws apply to each data set\" then \"Choose storage and processing locations accordingly\""
+  },
+  "i3-3-d95f8fa0.2": {
+    "t2": "closest: i3-3-413e22f2.0 (describes geographic restrictions, sovereignty as a decoy); differs: this asks what data sovereignty itself is, with geolocation, labels and states as decoys.",
+    "facts": [],
+    "decoys": {
+      "Finding where a device, user or data physically is": "a learner who mixes sovereignty with geolocation picks this",
+      "Labels for how much harm a leak of data would cause": "a learner who mixes legal duties with labels picks this",
+      "Whether data is stored, moving or being processed": "a learner who mixes where data is in a system with where it is in the world picks this"
+    },
+    "src": "card definition (\"The principle that data is subject to the laws of the country where it is stored or collected\")"
+  },
+  "i3-3-d95f8fa0.3": {
+    "t2": "closest: i3-4-381665e2.3 (a recovery site abroad) and i3-3-e4630a19.3 (encryption leaves a storage duty); differs: this decides that remote support access from another country counts as a location, though no copy is stored there.",
+    "facts": [
+      "national law: members' records stay in the country",
+      "stored in an in-country cloud region",
+      "night support staff in another country can open the database"
+    ],
+    "decoys": {
+      "It falls outside the law, since storage stays in the country": "a learner who thinks only the storage place counts picks this",
+      "It is settled once each support sign-in is geolocated": "a learner who thinks knowing the location meets the law picks this",
+      "It is settled once the records are labelled restricted": "a learner who thinks a label settles legal duties picks this"
+    },
+    "src": "card key points (\"affects cloud region choice and backups abroad\"); chapter d3 \"Data sovereignty\" step 3: \"Check every copy: backups, replicas, disaster recovery sites, logs and support access from abroad all count as locations\""
+  },
+  "i3-3-d95f8fa0.4": {
+    "t2": "closest: i3-3-413e22f2.6 (a contract term about where people may open a folder needs geographic restrictions) and i3-3-e4630a19.3 (encryption leaves a storage duty); differs: this decides that a storage law is not met by a sign-in block, the opposite direction of .6.",
+    "facts": [
+      "national law: taxpayers' records stored only in data centers inside the country",
+      "director proposes blocking every sign-in from abroad"
+    ],
+    "decoys": {
+      "The block meets it, since only local users reach the records": "a learner who mixes the location control with the location law picks this",
+      "The block meets it once each sign-in's country is logged": "a learner who thinks knowing locations meets the law picks this",
+      "The law is met once the stored records are encrypted": "a learner who thinks encryption lifts legal duties picks this"
+    },
+    "src": "chapter d3 \"Choosing a method to secure data by goal\" row: \"The law says records must stay in the country | Design for data sovereignty (region choice) | The need is only to block foreign logins\"; chapter d3 \"Data sovereignty\": \"Encrypting data does not remove sovereignty duties\""
+  },
+  "i3-3-d95f8fa0.5": {
+    "t2": "closest: i3-3-d95f8fa0.3 (support access from abroad counts as a location); differs: this decides that the chosen storage region, not the hardware, is what a cloud customer controls and can show.",
+    "facts": [
+      "farm cooperative",
+      "national law keeps loan files in the country",
+      "asks cloud provider to name the exact server",
+      "provider declines to name servers"
+    ],
+    "decoys": {
+      "The geolocation of each staff sign-in": "a learner who thinks user location shows data location picks this",
+      "The classification label on the files": "a learner who thinks a label records where data lives picks this",
+      "The encryption of the files at rest": "a learner who thinks encryption settles location duties picks this"
+    },
+    "src": "chapter d3 \"Data sovereignty\" step 2: \"Cloud customers can usually pick the country or region even though they cannot see the exact hardware\"; card key points (\"affects cloud region choice\")"
+  },
+  "i3-3-20391df6.0": {
+    "t2": "closest: i2-4-fb7f69a2.0 (what impossible travel is) and i3-3-413e22f2.0 (geographic restrictions, geolocation as a decoy); differs: this asks what geolocation itself is.",
+    "facts": [],
+    "decoys": {
+      "Applying the laws of the place where data is collected": "a learner who mixes geolocation with sovereignty picks this",
+      "Sorting data by whether it is stored, moving or processed": "a learner who mixes place in a system with place in the world picks this",
+      "Flagging sign-ins too far apart for the time between them": "a learner who takes one use of geolocation for geolocation itself picks this"
+    },
+    "src": "card definition (\"Determining the physical location of a device, user or data, using GPS, IP address, Wi-Fi or cell data\")"
+  },
+  "i3-3-20391df6.1": {
+    "t2": "closest: i2-4-fb7f69a2.8 (geolocate each sign-in by its IP address, a step of impossible travel); differs: this asks which act is geolocation, using a Wi-Fi source, against sovereignty, transit and type examples.",
+    "facts": [],
+    "decoys": {
+      "Holding citizens' tax files under their own nation's rules": "a learner who mixes the law about a location with finding the location picks this",
+      "Sending a record to a branch over a VPN": "a learner who links VPNs with location picks this",
+      "Tagging a file as regulated personal data": "a learner who mixes data types with location picks this"
+    },
+    "src": "card definition (\"using GPS, IP address, Wi-Fi or cell data\"); chapter d3 \"Geolocation and geographic restrictions\": \"using Global Positioning System (GPS), IP address ranges, Wi-Fi networks or mobile cell data\""
+  },
+  "i3-3-20391df6.2": {
+    "t2": "closest: i3-3-413e22f2.8 (geolocating and logging each sign-in as a decoy beside extra verification abroad); differs: this decides why a lookup alone let foreign sign-ins in, its deciding fact as the key.",
+    "facts": [
+      "lookup records the country of every sign-in",
+      "hundreds of sign-ins from countries with no staff or customers",
+      "every one let in"
+    ],
+    "decoys": {
+      "It reads only GPS, which web sign-ins do not send": "a learner who thinks geolocation needs GPS picks this",
+      "It only works by comparing two sign-ins over time": "a learner who takes impossible travel for geolocation picks this",
+      "It places users, but not the devices they sign in from": "a learner who thinks geolocation finds people only picks this"
+    },
+    "src": "chapter d3 comparison \"Common confusions\": \"Geolocation alone protects nothing until a policy uses it\"; card definition (\"Used to enforce location-based rules\")"
+  },
+  "i3-3-20391df6.3": {
+    "t2": "closest: i3-3-413e22f2.5 (a geoip lookup line as a decoy beside a restriction line); differs: this asks which consideration supplies where data copies sit, with sovereignty as the decoy.",
+    "facts": [
+      "architecture firm",
+      "show an auditor which country each copy of client records physically sits in"
+    ],
+    "decoys": {
+      "Data sovereignty": "a learner who links anything about a country to sovereignty picks this",
+      "Impossible travel": "a learner who links every location check to sign-in alerts picks this",
+      "Data classification": "a learner who mixes handling labels with location picks this"
+    },
+    "src": "card definition (\"Used ... to know where data resides\") and key points (\"informs data sovereignty compliance\"); chapter d3 comparison: \"sovereignty states the requirement, geolocation supplies the fact\""
+  },
+  "i3-3-f3a5ad5d.0": {
+    "t2": "closest: i3-3-82b44cee.2 (a list that names only data types, sibling writer); differs: this asks which list holds only methods, against considerations and states.",
+    "facts": [],
+    "decoys": {
+      "Encryption, geolocation, masking": "a learner who counts every location term as a method picks this",
+      "Hashing, data sovereignty, tokenization": "a learner who counts a legal duty as a method picks this",
+      "Masking, data in transit, obfuscation": "a learner who mixes states with methods picks this"
+    },
+    "src": "card definition (\"Techniques for protecting data: geographic restrictions, encryption, hashing, masking, tokenization, obfuscation, segmentation and permission restrictions\"); card i3-3-261a4576 definition (state, sovereignty, geolocation)"
+  },
+  "i3-3-f3a5ad5d.1": {
+    "t2": "closest: i1-4-e6e8fe7f.9 (encryption because the exact values must come back); differs: this asks the question that sorts all four methods, not which one fits a given goal.",
+    "facts": [],
+    "decoys": {
+      "Which country the data is stored in": "a learner who starts every data question with location picks this",
+      "How many staff use the data each day": "a learner who thinks busier data needs a stronger method picks this",
+      "Whether people or only machines read the data": "a learner who mixes data forms with protection methods picks this"
+    },
+    "src": "card key points (\"pick by whether the original must be recovered\"); chapter d3 comparison \"How to choose\" 1 to 4"
+  },
+  "i3-3-f3a5ad5d.2": {
+    "t2": "closest: i3-3-e4630a19.3 (encryption leaves a storage-location duty); differs: this decides that one method cannot cover every goal, so methods are combined.",
+    "facts": [
+      "parcel locker company",
+      "all stored data is encrypted",
+      "CTO says no other method is needed"
+    ],
+    "decoys": {
+      "No: geographic restrictions should replace the encryption": "a learner who thinks one method should swap for another picks this",
+      "Yes: stored encryption covers data being processed too": "a learner who thinks encryption follows data into memory picks this",
+      "Yes: encrypted data no longer carries location duties": "a learner who thinks encryption lifts legal duties picks this"
+    },
+    "src": "chapter d3 \"Choosing a method to secure data by goal\", Why it matters: \"each method covers one goal well and others poorly, so real designs combine them: permissions plus encryption at rest plus TLS plus masking for viewers\""
+  },
+  "i3-3-f3a5ad5d.3": {
+    "t2": "closest: i3-3-00111565.1 (permissions do not apply when storage is read elsewhere) and i1-4-27320b93.2 (vault tokens in a breached system); differs: this compares five methods on one property, protecting a stolen copy, and picks the two that change the stored value.",
+    "facts": [
+      "ticket reseller",
+      "full copy of the sales database stolen",
+      "card numbers"
+    ],
+    "decoys": {
+      "Masking the card column on screens": "a learner who thinks masking changes the stored data picks this",
+      "Restricting who can query the column": "a learner who thinks permissions travel with the data picks this",
+      "Moving the database to its own segment": "a learner who thinks segmentation protects a copy taken from the segment picks this"
+    },
+    "src": "chapter d3 goal table: \"Show only the last four digits | Masking | The stored value must be protected from theft\" and \"Only payroll staff may open salary files | Permission restrictions | The disk itself may be stolen\"; chapter d3 \"Tokenization\": \"Systems that hold only tokens hold nothing worth stealing\"; chapter d3 \"Encryption\": \"a key stored beside the data protects nothing\""
+  },
+  "i3-3-a3ea2955.4": {
+    "t2": "closest: i3-3-00111565.9 (access logging with alerts on salary files, permissions card) and i3-3-a3ea2955.9 (a segment's own keys); differs: this decides the limit of segmentation itself, a user with valid access inside the segment, and the controls that cover it.",
+    "facts": [
+      "personnel records moved into their own segment",
+      "HR clerk whose role gives her access",
+      "copied all records to a USB drive before leaving"
+    ],
+    "decoys": {
+      "Adding separate encryption keys for the segment": "a learner who thinks a segment's own keys stop its own users picks this",
+      "Adding encryption at rest to the segment's disks": "a learner who thinks encryption stops permitted users picks this",
+      "Adding a separate VLAN for the segment": "a learner who thinks a stronger boundary stops insiders picks this"
+    },
+    "src": "chapter d3 \"Data segmentation\" common confusions: \"Segmentation does not protect data from someone with legitimate access to the segment, so permissions and monitoring still apply inside it\"; goal table row \"Limit the damage of one breach | Segmentation | The attacker has valid access to the segment\""
   }
 }
