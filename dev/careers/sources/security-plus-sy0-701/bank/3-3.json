@@ -4369,7 +4369,7 @@
     "item": "i3-3-c159a912",
     "obj": "3.3",
     "slot": 4,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "13xyyxv",
     "kind": "scenario",
     "level": 1,
@@ -4382,28 +4382,28 @@
     "artifact": null,
     "options": [
       {
-        "t": "The Sarbanes-Oxley Act",
+        "t": "Sarbanes-Oxley requirements",
         "ok": true,
         "item": "i3-3-c159a912",
         "why": "Public company financial reporting falls under laws such as the Sarbanes-Oxley Act (SOX)."
       },
       {
-        "t": "The Payment Card Industry Data Security Standard",
+        "t": "PCI DSS requirements",
         "ok": false,
         "item": "i3-3-6e60aacd",
         "why": "PCI DSS governs the card payment data, not how results are reported."
       },
       {
-        "t": "The General Data Protection Regulation",
+        "t": "GDPR requirements",
         "ok": false,
         "item": "i3-3-6e60aacd",
         "why": "The GDPR governs EU customers' personal data, not how company results are reported."
       },
       {
-        "t": "The Health Insurance Portability and Accountability Act",
+        "t": "PHI protection requirements",
         "ok": false,
         "item": "i3-3-6e60aacd",
-        "why": "HIPAA is a health privacy law; it does not govern how company results are reported."
+        "why": "PHI rules protect health information; they do not govern how company results are reported."
       }
     ],
     "detail": "listed on a US stock exchange",

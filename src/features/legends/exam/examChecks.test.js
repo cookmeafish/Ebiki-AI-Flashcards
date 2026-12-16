@@ -205,6 +205,13 @@ describe('C14 acronyms', () => {
     expect(fails(withOpt(ex(), 3, { t: 'COE' }), 'C14')).toBe(false)
     expect(fails(withOpt(ex(), 3, { t: 'USB kiln' }), 'C14')).toBe(false)
   })
+  it('a listed acronym with a space passes whole, never its words alone', () => {
+    const pkg = potteryPackage()
+    pkg.areas[0].acronyms = [...(pkg.areas[0].acronyms || []), { id: 'acr-kfs', acronym: 'KFS QA', expansions: ['Kiln firing schedule quality audit'], tier: 'good', uses: 1 }]
+    const c = ctxFor(pkg)
+    expect(fails(withOpt(ex(), 3, { t: 'KFS QA' }), 'C14', c)).toBe(false)
+    expect(fails(withOpt(ex(), 3, { t: 'KFS log' }), 'C14', c)).toBe(true)
+  })
   it('level 1: an acronym in the stem the card does not teach', () => {
     const q = l1({ kind: 'scenario', stem: 'A potter checks the COE before choosing a glaze.', detail: 'checks the COE' })
     expect(fails(q, 'C14')).toBe(true)

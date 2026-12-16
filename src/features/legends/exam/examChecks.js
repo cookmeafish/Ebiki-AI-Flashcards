@@ -736,8 +736,14 @@ export function checkQuestion(q, ctx, { live = false } = {}) {
 
   // C14 acronyms
   const capsRe = /\b[A-Z][A-Z0-9]{1,5}\b/g
-  for (const o of q.options) for (const tok of o.t.match(capsRe) || []) {
-    if (!ctx.acronyms.has(tok) && !ctx.frontTokens.has(tok) && !PLAIN_CAPS.has(tok)) out.push(F('C14', id, `option "${o.t}": "${tok}" is not a known acronym or card term`))
+  // A word of a known acronym that has a space ("PCI DSS") passes when the whole acronym stands in the option: each word
+  // alone is not on the list, so "PCI DSS" read as two unknown tokens (2026-12-16).
+  const multiAcr = [...ctx.acronyms.keys()].filter((a) => /\s/.test(a))
+  for (const o of q.options) {
+    const inMulti = new Set(multiAcr.filter((a) => new RegExp(`(^|[^A-Za-z0-9])${escRe(a)}([^A-Za-z0-9]|$)`).test(o.t)).flatMap((a) => a.split(/\s+/)))
+    for (const tok of o.t.match(capsRe) || []) {
+      if (!ctx.acronyms.has(tok) && !inMulti.has(tok) && !ctx.frontTokens.has(tok) && !PLAIN_CAPS.has(tok)) out.push(F('C14', id, `option "${o.t}": "${tok}" is not a known acronym or card term`))
+    }
   }
   if (q.level === 1 && card) {
     const own = `${card.front}\n${card.back}`
