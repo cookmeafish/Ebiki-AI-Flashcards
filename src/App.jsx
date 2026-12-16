@@ -79,6 +79,8 @@ import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
 import { deckStyleInfo, deckTeachStyle, styleCatalogue, creationStylePatch, studioStylePatch, needsStylePick, buildStylePickPrompt, parseStylePick, styleGradingRule, styleAppealRule, styleSignature, teachStylePatch, styleOptionsLine, styleChoiceForm, patchStyle, styleGoalFallback, styleGrading } from './utils/teachStyle'
 import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choicePromptFor } from './utils/prefixHint'
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
+import { decodeEntities, fieldHtmlToPlain, escapePlainHtml, fieldImages, hasUnkeepableMarkup, fieldSounds, keepFieldImages } from './utils/fieldHtml'
+import { planFieldWrite } from './utils/editorSave'
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
 import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries } from './utils/deckRecords'
@@ -187,47 +189,11 @@ function parseAiObject(text) {
   return o && typeof o === 'object' && !Array.isArray(o) ? o : null
 }
 
-// A card field's HTML as the plain text the editor and the AI work on. Line breaks come from <br> AND
-// block ends (</div>, </p>, …): Anki's own editor writes each line as a <div>, and converting only
-// <br> fused those lines, which a bulk edit or a merge then wrote back. The basic entities are
-// decoded so "&nbsp;" and "&lt;" are not shown or sent as literal text (the Anki write layer
-// escapes a stray "<" again on the way back).
 // A typed deck name the way Anki stores it: Anki trims the spaces around each "::" part, so "Spanish ::
 // Verbs" was created as "Spanish::Verbs" while Ebiki kept the typed name (the deck opened empty and the
 // mode linked a deck that did not exist). Empty parts ("a::::b", a trailing "::") are dropped.
 const cleanDeckName = (v) => String(v ?? '').split('::').map((p) => p.trim()).filter(Boolean).join('::')
 
-// Lines: a block that STARTS after text ("word<div>example</div>", older Anki and shared decks) breaks too
-// (it fused into "wordexample"), a block boundary is one break, and "<div><br></div>" is one blank line.
-// Only REAL tags are removed: a literal "<stdio.h>" or "a < b > c" stored unescaped was deleted by one save.
-// Every entity is decoded ("caf&eacute;", "&#233;", "&rsquo;"), not just six: the rest showed as text and
-// were saved back double-escaped.
-const decodeEntities = (s) => {
-  if (!/&[#a-z0-9]+;/i.test(s)) return s
-  try {
-    // Inert parse of TEXT only (every "<" escaped first): no markup can come back out of it.
-    const doc = new DOMParser().parseFromString('<!doctype html><body>' + s.replace(/</g, '&lt;'), 'text/html')
-    return doc.body.textContent
-  } catch {
-    return s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
-  }
-}
-const fieldHtmlToPlain = (v) => decodeEntities(cardHtmlForText(String(v || '')) // script bodies, furigana, table cells: see cardHtmlForText
-  .replace(/<(div|p)>\s*<br\s*\/?>\s*<\/\1>/gi, '<$1></$1>')
-  // Lists and nested blocks ("<ul><li>", "</div></div><div>"): one break per run, not a blank line per tag.
-  .replace(/(?:<\/(?:div|p|li|tr|ul|ol)>\s*){2,}/gi, '</div>')
-  .replace(/(?:<(?:div|p|li|tr|ul|ol)\b[^>]*>\s*){2,}/gi, '<div>')
-  .replace(/<\/?(?:ul|ol)\b[^>]*>/gi, (t) => (t[1] === '/' ? '</div>' : '<div>'))
-  .replace(/<\/(?:div|p|li|tr)>\s*<(?:div|p|li|tr)\b[^>]*>/gi, '\n')
-  .replace(/<(?:br|hr)\b[^>]*>|<\/(?:div|p|li|tr)>/gi, '\n')
-  .replace(/([^\n])<(?:div|p|li|tr)\b[^>]*>/gi, '$1\n')
-  .replace(/<!--[\s\S]*?-->/g, '')
-  .replace(/<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*)?\/?>/g, (m, name) => (isHtmlTagName(name) ? '' : m)))
-  .replace(/\u00a0/g, ' ')
-
-
-// The editor, bulk edit and merges hold PLAIN text (fieldHtmlToPlain decoded the entities), so it goes
-// back HTML-escaped: a card about "&lt;div&gt;" was otherwise written as a real <div> and the text vanished.
 // A question hint is shown as text and read with string methods: an array/object from the model crashed
 // the submit (hint.match) or the whole study screen (rendered as a React child).
 const hintText = (v) => (typeof v === 'string' && v.trim() ? v : null)
@@ -241,47 +207,6 @@ const parseCitedSources = (block) => String(block || '').trim().split('\n').map(
   }
   return null
 }).filter(Boolean)
-const escapePlainHtml =(v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
-// What that plain text cannot hold. Images are carried over (appended when the new text lost them: a typo
-// fix on a back with a picture deleted the picture, and a merge deleted the only copy with the duplicate).
-// Furigana, SVG, MathML and tables cannot be rebuilt from plain text, so a CHANGED field holding them is
-// refused. Audio: see keepFieldImages.
-const fieldImages = (html) => String(html || '').match(/<img\b[^>]*>/gi) || []
-const hasUnkeepableMarkup = (html) => {
-  const h = String(html || '')
-  // Sub/superscripts carry MEANING (H2O, mc2): flattened, a typo fix on another line changed the formula.
-  if (/<(ruby|svg|math|table|sub|sup)\b/i.test(h)) return true
-  // Shared-deck markup plain text hides (a script, a style block, an embed or player): saved, it was deleted.
-  if (/<(script|style|template|noscript|iframe|object|embed|audio|video)\b/i.test(h)) return true
-  // A link (not our audio credit, which keepFieldImages restores): the edit kept its text and lost the address.
-  // (The credit as Anki's own editor may rewrite it: "&nbsp;" after the speaker, a trailing <br>.)
-  return /<a\b/i.test(h.replace(/<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>/gu, ''))
-}
-// A card's audio too: a rewrite that dropped the "[sound:...]" line left the card silent, so a missing sound
-// tag comes back WITH its credit link (the CC-BY-SA attribution must stay a link).
-const fieldSounds = (html) => String(html || '').match(/\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu) || []
-const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true, oneSound = false } = {}) => {
-  const have = new Set(fieldImages(newHtml))
-  const add = [...new Set(origHtmls.flatMap(fieldImages))].filter((m) => !have.has(m))
-  const origSounds = [...new Set(origHtmls.flatMap(fieldSounds))]
-  // A recording whose credit was flattened to text ("[sound:x]🔊 Author · License", or on the next line) gets
-  // its ORIGINAL sound + credit link back, in place: saved as text, the CC-BY-SA link was lost. Real HTML (the
-  // credit is a <div> with a link) never matches, so an untouched field stays byte-identical.
-  let text = String(newHtml || '').replace(/\[sound:([^\]]+)\](?:<br\s*\/?>|\n)?\u{1F50A} (?!<a)[^<\n]*/gu,
-    (m, n) => origSounds.find((x) => x.startsWith(`[sound:${n}]`) && x.length > `[sound:${n}]`.length) || m) // no linked original: keep the credit TEXT (it was deleted)
-  // A MERGE keeps one recording: both notes' audio lines used to play back to back.
-  if (oneSound) {
-    let seen = false
-    text = text.replace(/(?:<br\s*\/?>)?\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu, (m) => { if (!seen) { seen = true; return m } return '' }) // credit matched as loosely as fieldSounds
-  }
-  // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.
-  const sounds = keepSounds && !/\[sound:/.test(text) ? origSounds.slice(0, 1) : []
-  let out = add.length ? text + (text ? '<br>' : '') + add.join('') : text
-  if (sounds.length) out = out + (out ? '<br>' : '') + sounds.join('<br>')
-  return out
-}
-
 // A NEW mode's id. "Highest id + 1" gave two computers on one shared folder the SAME id for modes
 // they created independently, and the server then read the second as a RENAME of the first: one mode's
 // config was overwritten and its knowledge base moved under the other's name. A time-based id cannot
@@ -1332,7 +1257,7 @@ export default function App() {
   const [deckBrowserSort, setDeckBrowserSort] = useState('created-desc')
   const [deckBrowserRefineInput, setDeckBrowserRefineInput] = useState('')
   const [deckBrowserRefining, setDeckBrowserRefining] = useState(false)
-  const [deckBrowserSaveStatus, setDeckBrowserSaveStatus] = useState(null) // null | 'saving' | 'saved' | 'error'
+  const [deckBrowserSaveStatus, setDeckBrowserSaveStatus] = useState(null) // null | 'saving' | 'saved' | 'error' | 'refused'
   const saveStatusOwnerRef = useRef(null) // the note whose editor the save status belongs to
   // Add card (manual / AI-assisted)
   const [deckAddOpen, setDeckAddOpen] = useState(false)
@@ -5640,25 +5565,28 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     // The HTML written for each changed field, built on a given copy of the note. Built again on the fresh
     // re-read below: built on the list's copy, an image (or furigana) added in Anki after the list loaded
     // was dropped by the save, since it does not change the plain text the "changed since" check compares.
+    // ONE rule (utils/editorSave.js, tested): an unchanged field is never written; a changed field keeps the HTML of
+    // every line whose text did not change (bold, italic, pictures, sound, in place); formatting a plain-text
+    // rebuild would lose is refused ('formatting', or 'markup' for furigana/tables), never dropped. A whole-field
+    // rebuild used to lose every formatting but one label form, silently, and move pictures after the sound.
     const buildHtml = (srcNote, skip = []) => {
       const out = {}
-      let bad = false
+      let bad = null
       Object.entries(editedVals).forEach(([name, val]) => {
         if (val === origFields[name] || skip.includes(name)) return
-        const origHtml = String(srcNote?.fields?.[name]?.value || '')
-        if (hasUnkeepableMarkup(origHtml)) { bad = true; return } // furigana/tables can't round-trip through plain text
-        const wasLabeled = /<b>[^<]{1,30}[:：]<\/b>/i.test(origHtml)
-        const html = wasLabeled ? cardBackToHtml(escapePlainHtml(val)) : escapePlainHtml(val).replace(/\n/g, '<br>')
-        out[name] = keepFieldImages(html, [origHtml], { sounds: false }) // a picture on the field stays; audio the user deleted stays deleted
+        const plan = planFieldWrite({ html: String(srcNote?.fields?.[name]?.value || ''), before: origFields[name] ?? '', after: val })
+        if (plan.refuse) { bad = bad === 'markup' ? bad : plan.refuse; return }
+        if (plan.write) out[name] = plan.html
       })
       return { out, bad }
     }
+    const refuseText = (kind) => t(kind === 'markup' ? 'deck_keepsMarkup' : 'deck_keepsFormatting')
     let { out: htmlFields, bad: unkeepable } = buildHtml(editedNote)
     // The status belongs to the card whose editor is open (saveStatusOwnerRef): a slower save of ANOTHER card
     // used to re-enable this card's Save mid-save, or show its "Save failed" here.
     saveStatusOwnerRef.current = noteId
     const setMyStatus = (v) => { if (saveStatusOwnerRef.current === noteId) setDeckBrowserSaveStatus(v) }
-    if (unkeepable) { setMyStatus('error'); setAiErrorNotice(t('deck_keepsMarkup')); return }
+    if (unkeepable) { setMyStatus('refused'); setAiErrorNotice(refuseText(unkeepable)); return }
     setMyStatus('saving')
     try {
       // Re-read first: audio embedded after the editor opened (a 🔊 play here or in Study), or an edit
@@ -5675,7 +5603,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         // Refresh the list, so reopening the editor (what the message advises) starts from Anki's current copy.
         if (moved) { setMyStatus('error'); setAiErrorNotice(t('deck_changedSinceEdit')); loadDeckNotes(deckBrowserDeckRef.current, { quiet: true }); return }
         ;({ out: htmlFields, bad: unkeepable } = buildHtml(fresh, already))
-        if (unkeepable) { setMyStatus('error'); setAiErrorNotice(t('deck_keepsMarkup')); return }
+        if (unkeepable) { setMyStatus('refused'); setAiErrorNotice(refuseText(unkeepable)); return }
       }
       if (Object.keys(htmlFields).length) { await srs.updateNoteFields(noteId, htmlFields); markDeckEdited(noteId) }
       // Persist tag edits (space-separated input → tag array); skipped when unchanged
@@ -17952,6 +17880,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               <button onClick={() => saveEditNote(note.noteId)} disabled={deckBrowserSaveStatus === 'saving'} style={{ ...S.captureBtn, borderRadius: 5, fontSize: 11, padding: '5px 12px', opacity: deckBrowserSaveStatus === 'saving' ? 0.6 : 1 }}>{deckBrowserSaveStatus === 'saving' ? t('deck_saving') : t('save')}</button>
                               <button onClick={() => { setDeckBrowserEditing(null); setDeckBrowserRefineInput(''); setDeckBrowserSaveStatus(null) }} style={{ ...S.ghostBtn, fontSize: 11 }}>{t('cancel')}</button>
                               {deckBrowserSaveStatus === 'error' && <span style={{ fontSize: 10, color: 'var(--c-danger)' }}>{t('deck_saveFailedAnki')}</span>}
+                              {/* Refused on purpose (formatting plain text can't keep): never "Is Anki open?" */}
+                              {deckBrowserSaveStatus === 'refused' && <span style={{ fontSize: 10, color: 'var(--c-warning)' }}>{t('deck_notSavedFormatting')}</span>}
                               {deckBrowserSaveStatus === 'saved' && <span style={{ fontSize: 10, color: 'var(--c-success)' }}>{t('deck_saved')}</span>}
                               {/* Scheduling reset — content untouched; confirm guards the irreversible part */}
                               <button onClick={() => resetNoteProgress(note, front)} disabled={!ankiConnected}

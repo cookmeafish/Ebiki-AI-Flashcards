@@ -1,0 +1,79 @@
+// A card field's HTML and the plain text the Deck editor, bulk edit and merges work on (moved out of App.jsx
+// so the editor's save rule, src/utils/editorSave.js, and its tests use the same converters).
+import { cardHtmlForText, isHtmlTagName } from '../cards/html.js'
+
+// A card field's HTML as the plain text the editor and the AI work on. Line breaks come from <br> AND
+// block ends (</div>, </p>, …): Anki's own editor writes each line as a <div>, and converting only
+// <br> fused those lines, which a bulk edit or a merge then wrote back. The basic entities are
+// decoded so "&nbsp;" and "&lt;" are not shown or sent as literal text (the Anki write layer
+// escapes a stray "<" again on the way back).
+// Lines: a block that STARTS after text ("word<div>example</div>", older Anki and shared decks) breaks too
+// (it fused into "wordexample"), a block boundary is one break, and "<div><br></div>" is one blank line.
+// Only REAL tags are removed: a literal "<stdio.h>" or "a < b > c" stored unescaped was deleted by one save.
+// Every entity is decoded ("caf&eacute;", "&#233;", "&rsquo;"), not just six: the rest showed as text and
+// were saved back double-escaped.
+export const decodeEntities = (s) => {
+  if (!/&[#a-z0-9]+;/i.test(s)) return s
+  try {
+    // Inert parse of TEXT only (every "<" escaped first): no markup can come back out of it.
+    const doc = new DOMParser().parseFromString('<!doctype html><body>' + s.replace(/</g, '&lt;'), 'text/html')
+    return doc.body.textContent
+  } catch {
+    return s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+  }
+}
+export const fieldHtmlToPlain = (v) => decodeEntities(cardHtmlForText(String(v || '')) // script bodies, furigana, table cells: see cardHtmlForText
+  .replace(/<(div|p)>\s*<br\s*\/?>\s*<\/\1>/gi, '<$1></$1>')
+  // Lists and nested blocks ("<ul><li>", "</div></div><div>"): one break per run, not a blank line per tag.
+  .replace(/(?:<\/(?:div|p|li|tr|ul|ol)>\s*){2,}/gi, '</div>')
+  .replace(/(?:<(?:div|p|li|tr|ul|ol)\b[^>]*>\s*){2,}/gi, '<div>')
+  .replace(/<\/?(?:ul|ol)\b[^>]*>/gi, (t) => (t[1] === '/' ? '</div>' : '<div>'))
+  .replace(/<\/(?:div|p|li|tr)>\s*<(?:div|p|li|tr)\b[^>]*>/gi, '\n')
+  .replace(/<(?:br|hr)\b[^>]*>|<\/(?:div|p|li|tr)>/gi, '\n')
+  .replace(/([^\n])<(?:div|p|li|tr)\b[^>]*>/gi, '$1\n')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<\/?([a-zA-Z][\w-]*)(?:\s[^<>]*)?\/?>/g, (m, name) => (isHtmlTagName(name) ? '' : m)))
+  .replace(/\u00a0/g, ' ')
+
+// The editor, bulk edit and merges hold PLAIN text (fieldHtmlToPlain decoded the entities), so it goes
+// back HTML-escaped: a card about "&lt;div&gt;" was otherwise written as a real <div> and the text vanished.
+export const escapePlainHtml =(v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// What that plain text cannot hold. Images are carried over (appended when the new text lost them: a typo
+// fix on a back with a picture deleted the picture, and a merge deleted the only copy with the duplicate).
+// Furigana, SVG, MathML and tables cannot be rebuilt from plain text, so a CHANGED field holding them is
+// refused. Audio: see keepFieldImages.
+export const fieldImages = (html) => String(html || '').match(/<img\b[^>]*>/gi) || []
+export const hasUnkeepableMarkup = (html) => {
+  const h = String(html || '')
+  // Sub/superscripts carry MEANING (H2O, mc2): flattened, a typo fix on another line changed the formula.
+  if (/<(ruby|svg|math|table|sub|sup)\b/i.test(h)) return true
+  // Shared-deck markup plain text hides (a script, a style block, an embed or player): saved, it was deleted.
+  if (/<(script|style|template|noscript|iframe|object|embed|audio|video)\b/i.test(h)) return true
+  // A link (not our audio credit, which keepFieldImages restores): the edit kept its text and lost the address.
+  // (The credit as Anki's own editor may rewrite it: "&nbsp;" after the speaker, a trailing <br>.)
+  return /<a\b/i.test(h.replace(/<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>/gu, ''))
+}
+// A card's audio too: a rewrite that dropped the "[sound:...]" line left the card silent, so a missing sound
+// tag comes back WITH its credit link (the CC-BY-SA attribution must stay a link).
+export const fieldSounds = (html) => String(html || '').match(/\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu) || []
+export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true, oneSound = false } = {}) => {
+  const have = new Set(fieldImages(newHtml))
+  const add = [...new Set(origHtmls.flatMap(fieldImages))].filter((m) => !have.has(m))
+  const origSounds = [...new Set(origHtmls.flatMap(fieldSounds))]
+  // A recording whose credit was flattened to text ("[sound:x]🔊 Author · License", or on the next line) gets
+  // its ORIGINAL sound + credit link back, in place: saved as text, the CC-BY-SA link was lost. Real HTML (the
+  // credit is a <div> with a link) never matches, so an untouched field stays byte-identical.
+  let text = String(newHtml || '').replace(/\[sound:([^\]]+)\](?:<br\s*\/?>|\n)?\u{1F50A} (?!<a)[^<\n]*/gu,
+    (m, n) => origSounds.find((x) => x.startsWith(`[sound:${n}]`) && x.length > `[sound:${n}]`.length) || m) // no linked original: keep the credit TEXT (it was deleted)
+  // A MERGE keeps one recording: both notes' audio lines used to play back to back.
+  if (oneSound) {
+    let seen = false
+    text = text.replace(/(?:<br\s*\/?>)?\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu, (m) => { if (!seen) { seen = true; return m } return '' }) // credit matched as loosely as fieldSounds
+  }
+  // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.
+  const sounds = keepSounds && !/\[sound:/.test(text) ? origSounds.slice(0, 1) : []
+  let out = add.length ? text + (text ? '<br>' : '') + add.join('') : text
+  if (sounds.length) out = out + (out ? '<br>' : '') + sounds.join('<br>')
+  return out
+}
