@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Origami Fold: a shrimp folded from paper, flat facets in two reds, one sharp almond eye -->
-  <path d="M58 28 L 50 14 L 34 12" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M64 27 L 62 12 L 48 6" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Origami Fold: a shrimp folded from paper, flat facets in two reds, one big almond eye -->
+  
+  <path d="M80 25 L 102 18 L 120 30" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 27 L 106 26 L 122 42" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <g fill="#DF2540">
     <path d="M60 106 L 32 92 L 40 110 Z"/>
     <path d="M60 112 L 30 124 L 40 110 Z"/>
@@ -19,13 +20,10 @@
   <path d="M76 106 L 80.7 117 L 59.5 117.9 L 58 109 Z" fill="#C41C38"/>
   <path d="M80 74 L 70 76 L 66 82" fill="none" stroke="#A3132E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M80 88 L 70 92 L 68 98" fill="none" stroke="#A3132E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
   <path d="M48 36 L 26 30 L 48 46 Z" fill="#DF2540"/>
   <path d="M46 36 L 66 22 L 92 32 L 94 48 L 70 50 Z" fill="#E53A54"/>
   <path d="M46 36 L 70 50 L 94 48 L 86 62 L 58 60 Z" fill="#C41C38"/>
-  <path d="M52 40 Q 61 33 70 39 Q 61 46 52 40 Z" fill="#fff"/>
-  <circle cx="58.5" cy="41" r="3.8" fill="#24161A"/>
-  <circle cx="59.8" cy="39.7" r="1.3" fill="#fff"/>
-  <path d="M52 32 L 66 35" fill="none" stroke="#7E0C22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M57 54 Q 62 50 67 54" fill="none" stroke="#24161A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M52 45 Q 48.8 50.4 52 52.7 Q 55.2 50.4 52 45 Z" fill="#5AB4F0"/>
+  <path d="M49 40 L 57 31 L 71 31 L 79 40 L 71 48.5 L 57 48.5 Z" fill="#fff" stroke="#7E0C22" stroke-width="1.6" stroke-linejoin="round"/><circle cx="61" cy="41" r="6.2" fill="#24161A"/><circle cx="63.2" cy="38.6" r="2.2" fill="#fff"/><path d="M51 25 L 70 30" fill="none" stroke="#7E0C22" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 57 L 63.5 53 L 70 57" fill="none" stroke="#24161A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(52 44) scale(0.9)"><path d="M0 0 Q -5 8 0 12 Q 5 8 0 0 Z" fill="#5AB4F0"/></g>
+  
 </svg>

@@ -67,11 +67,16 @@ light and dark, plus a black silhouette.
 | comma-kid | A | 8/6/4/5/9/3/8 | no | Mouth hangs off the snout; face too small, emotes differ by a 1 px tear at 46 px. |
 | stalk-scholar | A | 4/6/6/7/8/7/7 | no | Stalk eyes + upright tube read as crab or snail; arm strokes read as pins. |
 | mochi-ring | A | 5/6/7/6/9/6/7 | no | Ring reads as a donut or snail; tail reads as a hand. |
-| armor-hero | A | 8/7/7/7/9/6/8 | yes | Clearest shrimp, own personality; soften the stern default brow before the other emotes. |
+| armor-hero | A | 8/7/7/7/9/7/8 | yes | Clearest shrimp, own personality; all 14 emotes the same character, props read; some closed-eye faces alike at 46 px. |
 | bead-curl | B | 3/5/6/4/9/7/8 | no | Reads as a caterpillar or grub, filled black too; generic kawaii face. |
-| origami-fold | B | 9/7/5/8/9/4/8 | yes | Best shrimp silhouette, original facets; eye and mouth too small, default and happy identical at 46 px. |
-| dash | B | 8/6/7/7/9/6/8 | yes | Clear swimming shrimp with energy; fills only the middle of a square box, face tiny at 46 px. |
-| ink-badge | B | 6/8/8/6/9/8/7 | yes | Best personality and emotes at 46 px; plain C-curl with no legs reads as a letter, outline vanishes on dark. |
+| origami-fold | B | 9/7/6/8/9/6/8 | yes | Best shrimp silhouette, original facets; bigger eye fixed the face; happy, sleep and camera faces alike at 46 px. |
+| dash | B | 6/8/7/7/9/8/8 | yes | U-curl redraw fills the box, biggest clearest eye; U plus forked fan reads partly as a fish tail. |
+| ink-badge | B | 7/8/8/6/9/9/7 | yes | Best emotes and personality at 46 px; light-pink edge on dark is a solid sticker line, not a glow. |
 | pixel-pal | B | 6/4/4/5/9/4/6 | no | Uneven blocks and broken antennae at 46/64 px; eye barely changes; clashes with the app look. |
+| moon-crescent | C | 8/7/6/6/9/6/8 | yes | Clear curled shrimp, friendly; close to the current Ebi, little personality, eye small at 46 px. |
+| facet-prawn | C | 8/6/4/4/9/3/8 | no | Face a dot at 46 px, emotes identical; repeats origami-fold facets. |
+| peeper-chibi | C | 3/5/6/5/8/7/8 | no | Reads as a crab or frog with a detached tail at 46 px; blob filled black. |
+| notch-ribbon | C | 8/7/6/7/9/6/8 | yes | Strong shrimp, own notched look; face too small for emotes at 46 px. |
+| outline-plump | C | 6/7/7/6/9/6/7 | yes | Warm and appealing; bean silhouette, outline vanishes on dark. |
 
-Designer B's rows were re-judged independently on 2026-12-16 (contact sheet: docs/reviews/2026-12-16-ebi-v2-designer-b-sheet.png).
+Designer B's rows were re-judged independently on 2026-12-16 (contact sheet: docs/reviews/2026-12-16-ebi-v2-designer-b-sheet.png); designer C's too (docs/reviews/2026-12-16-ebi-v2-designer-c-sheet.png).

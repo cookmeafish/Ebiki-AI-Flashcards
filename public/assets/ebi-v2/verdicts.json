@@ -1,6 +1,5 @@
 {
-  "styles": {},
-  "drafts": {
+  "styles": {
     "armor-hero": {
       "name": "Armor Hero",
       "idea": "A brave little knight: scalloped plate armour down its back, helmet head with a crest spike.",
@@ -12,7 +11,7 @@
         "appeal": 7,
         "originality": 7,
         "consistency": 9,
-        "emotes": 6,
+        "emotes": 7,
         "brand": 8
       },
       "verdict": "yes",
@@ -20,7 +19,8 @@
         "The clearest shrimp of the five at every size: segmented plates, fan tail, rostrum and sweeping antennae read before the face.",
         "Has a personality the current Ebi lacks (a small brave knight) and the plate shapes are its own.",
         "Fix before the other emotes: the default brow sits low over the eye and reads stern; the bar asks for calm and curious. Lift or shorten it.",
-        "Busier than the current Ebi at 46 px (pink plate highlights plus leg strokes); keep new emote props simple."
+        "Busier than the current Ebi at 46 px (pink plate highlights plus leg strokes); keep new emote props simple.",
+        "Re-judged with all 14 emotes: the same body, plates and colours in every pose; book, camera and mic read at 46 px on light and dark. Happy, sleep and camera faces (closed arcs) look alike at 46 px, so the props and extras carry them. Still on brief. Pass."
       ]
     },
     "origami-fold": {
@@ -31,10 +31,10 @@
       "scores": {
         "silhouette": 9,
         "small": 7,
-        "appeal": 5,
+        "appeal": 6,
         "originality": 8,
         "consistency": 9,
-        "emotes": 4,
+        "emotes": 6,
         "brand": 8
       },
       "verdict": "yes",
@@ -42,7 +42,8 @@
         "Strongest shrimp silhouette of the five: rostrum, curled plated body, fan tail and swept antennae read at 46 px and filled black.",
         "Folded-paper facets in a few close reds are a look no emoji shrimp has; flat, no glow, reads on light and dark.",
         "Emotes fail at 46 px: the eye is a tiny almond and the mouth a hairline, so default and happy look the same; only the tear marks sad.",
-        "Personality is thin next to the current Ebi (the sad brow reads cross). Top fix: an eye about twice the size with a white, and a bolder mouth."
+        "Personality is thin next to the current Ebi (the sad brow reads cross). Top fix: an eye about twice the size with a white, and a bolder mouth.",
+        "Re-judged with all 14 emotes: the bigger eye fixed the small-size face; the same folded body in every pose; book, camera and mic read on light and dark. Happy, sleep and camera share the same folded-brow face at 46 px. Still on brief. Pass."
       ]
     },
     "dash": {
@@ -51,12 +52,12 @@
       "designer": "B",
       "judge": "independent (Opus, vision), 2026-12-16",
       "scores": {
-        "silhouette": 8,
-        "small": 6,
+        "silhouette": 6,
+        "small": 8,
         "appeal": 7,
         "originality": 7,
         "consistency": 9,
-        "emotes": 6,
+        "emotes": 8,
         "brand": 8
       },
       "verdict": "yes",
@@ -64,7 +65,8 @@
         "Unmistakable swimming shrimp side-on; the forward lean gives it energy and a friendly face the current Ebi lacks.",
         "Long and low, it fills only the middle third of a square box, so at 46 px it is the smallest figure and the face is a few pixels.",
         "Emotes read at 64 px and just barely at 46 px (happy arc; sad tear plus raised antennae).",
-        "Top fix: arch the body and lift the tail so it fills the square box, and enlarge the head and eye. On brand and fine on dark."
+        "Top fix: arch the body and lift the tail so it fills the square box, and enlarge the head and eye. On brand and fine on dark.",
+        "Re-judged with all 14 emotes: redrawn as a U-curl that now fills the box, with the biggest, clearest eye of the set; every emote reads at 46 px on light and dark, and the same body throughout. The U with a forked fan reads partly as a fish or mermaid tail, so the shrimp read is weaker than the first draft; props sit low at the corner but read. Pass."
       ]
     },
     "ink-badge": {
@@ -73,12 +75,12 @@
       "designer": "B",
       "judge": "independent (Opus, vision), 2026-12-16",
       "scores": {
-        "silhouette": 6,
+        "silhouette": 7,
         "small": 8,
         "appeal": 8,
         "originality": 6,
         "consistency": 9,
-        "emotes": 8,
+        "emotes": 9,
         "brand": 7
       },
       "verdict": "yes",
@@ -86,7 +88,76 @@
         "Best personality and emotes of the five: the big white eye and acting brow make default, happy and sad distinct at 46 px.",
         "Silhouette is the common C-curl; filled black it reads as much like a letter e or a seahorse as a shrimp, with no legs and a stubby tail.",
         "The plum outline is the style, but on the dark theme it vanishes into the background and the figure goes flatter; it still reads.",
-        "Top fix: give the curl a few legs and a wider fan tail so the shape says shrimp alone, and a lighter outline (or none) on dark."
+        "Top fix: give the curl a few legs and a wider fan tail so the shape says shrimp alone, and a lighter outline (or none) on dark.",
+        "Re-judged with all 14 emotes: the same body in every pose, now with legs and a wider tail; every emote reads at 46 px, the best set here; book and camera read, the mic is small at 46 px. The light-pink edge on dark is a solid 1 px sticker-cut line (no blur, gradient or fade), not a halo or glow, and it keeps the figure off the dark background. Pass."
+      ]
+    }
+  },
+  "drafts": {
+    "moon-crescent": {
+      "name": "Moon Crescent",
+      "idea": "A plump crescent body with a fan tail, a big round eye and short legs under the curl.",
+      "designer": "C",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 7,
+        "appeal": 6,
+        "originality": 6,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Clear curled shrimp at 46 px and filled black: rostrum, crescent body, leg strokes and a fan tail.",
+        "Emotes change eye, mouth and antennae (drooping antennae plus tear for sad); readable at 64 px, only just at 46 px.",
+        "Closest of the five to the current Ebi in structure, so originality is middling; calm and friendly but little personality.",
+        "Top fix: a bigger eye and one personal trait (a brow, a tilt) so it is a character, not a clean icon. Fine on dark, no glow."
+      ]
+    },
+    "notch-ribbon": {
+      "name": "Notch Ribbon",
+      "idea": "A curled shrimp cut into ribbon segments by clean notches, fan tail, one big eye.",
+      "designer": "C",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 7,
+        "appeal": 6,
+        "originality": 7,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Strong shrimp read: the notched segments make the plates obvious and the outline holds at 46 px and filled black.",
+        "The notches are its own look; on dark they open to the background and read as separate plates, which still works.",
+        "Emotes read at 64 px; at 46 px happy and default differ only by the eye shape.",
+        "Top fix: a bigger eye and mouth so the face carries emotes at 46 px, and fewer notches near the tail so it does not look broken."
+      ]
+    },
+    "outline-plump": {
+      "name": "Outline Plump",
+      "idea": "A chunky round shrimp with a dark outline, a cream belly stripe, blush and stubby legs.",
+      "designer": "C",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 6,
+        "small": 7,
+        "appeal": 7,
+        "originality": 6,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 7
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Friendly and warm with real appeal; the cream belly stripe and stubby legs say shrimp at 46 px.",
+        "Filled black it is a round bean with a nub of tail, so the outline depends on the inner detail.",
+        "The dark outline vanishes on the dark theme (the same issue ink-badge had); the figure still reads.",
+        "Top fix: a longer fan tail and rostrum so the outline says shrimp alone, and a bigger eye for emotes at 46 px."
       ]
     }
   },
@@ -221,6 +292,50 @@
         "The single block eye barely changes: default and happy look alike at 46 px; only the blue tear marks sad.",
         "The notch under the head reads as an open jaw, so it looks like a chomping fish head.",
         "Pixel art clashes with the app smooth rounded look; not mascot material."
+      ]
+    },
+    "facet-prawn": {
+      "name": "Facet Prawn",
+      "idea": "A long faceted prawn, flat planes in a few reds, long forward antennae.",
+      "designer": "C",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 6,
+        "appeal": 4,
+        "originality": 4,
+        "consistency": 9,
+        "emotes": 3,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Reads as a prawn, but the face is a 1 to 2 px dot at 46 px: default, happy and sad are near identical (the designer worry is confirmed).",
+        "Faceted planes repeat origami-fold, which already passed with a bigger eye; this adds nothing of its own.",
+        "Long thin antennae and legs break into hairlines at 46 px.",
+        "Little personality next to the current Ebi; not mascot material."
+      ]
+    },
+    "peeper-chibi": {
+      "name": "Peeper Chibi",
+      "idea": "A round chibi head with big peeping eyes on top and a curled tail behind.",
+      "designer": "C",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 3,
+        "small": 5,
+        "appeal": 6,
+        "originality": 5,
+        "consistency": 8,
+        "emotes": 7,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "At 46 px the round head with eyes on top reads as a crab or a frog beside a separate tail (the designer worry is confirmed); filled black it is a blob.",
+        "Head and tail look like two shapes, the tail detached behind the head.",
+        "Expressive eyes and brows, so emotes differ, but on a body that does not say shrimp.",
+        "Not mascot material as is."
       ]
     }
   }

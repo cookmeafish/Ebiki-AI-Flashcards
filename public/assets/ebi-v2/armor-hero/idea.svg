@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Armor Hero: a brave little knight, scalloped plate armour down its back, helmet head with a crest spike -->
+  
+  <g fill="none" stroke="#DF2540" stroke-width="3" stroke-linecap="round">
+    <path d="M44 22 C 62 2, 104 4, 122 30"/>
+    <path d="M50 26 C 66 12, 98 14, 112 34"/>
+  </g>
+  <g fill="#DF2540">
+    <path d="M66 104 L 36 94 L 38 108 Z"/>
+    <path d="M66 104 L 34 116 L 48 122 Z"/>
+    <path d="M66 104 L 56 126 L 68 120 Z"/>
+    <rect x="-13" y="-12" width="26" height="24" rx="7" transform="translate(70 98) rotate(70)"/>
+    <rect x="-15" y="-13" width="30" height="26" rx="8" transform="translate(84 82) rotate(30)"/>
+    <rect x="-16" y="-14" width="32" height="28" rx="8" transform="translate(88 62) rotate(-10)"/>
+    <rect x="-16" y="-14" width="32" height="28" rx="8" transform="translate(78 44) rotate(-45)"/>
+  </g>
+  <g fill="none" stroke="#9A1130" stroke-width="3" stroke-linecap="round">
+    <path d="M73 52 L 92 46"/>
+    <path d="M76 70 L 101 72"/>
+    <path d="M72 84 L 92 96"/>
+  </g>
+  <g fill="#F2697B">
+    <path d="M100 50 Q 106 60 102 72 L 96 70 Q 99 60 95 52 Z"/>
+    <path d="M100 78 Q 100 88 92 96 L 88 92 Q 94 86 95 78 Z"/>
+  </g>
+  <g stroke="#9A1130" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M72 62 L 62 68"/>
+    <path d="M70 76 L 60 82"/>
+    <path d="M64 88 L 56 95"/>
+  </g>
+  
+  <path d="M34 26 L 6 14 L 28 38 Z" fill="#DF2540"/>
+  <rect x="20" y="22" width="52" height="40" rx="16" fill="#DF2540"/>
+  <path d="M56 24 Q 72 26 72 42 Q 72 58 58 60 Q 64 42 56 24 Z" fill="#F2697B"/>
+  <path d="M24 45 Q 35 30 49 43 Q 37 53 24 45 Z" fill="#fff"/><circle cx="36" cy="39" r="5.8" fill="#24161A"/><circle cx="38" cy="37" r="1.8" fill="#fff"/><path d="M25 29 Q 35 24 46 27" fill="none" stroke="#9A1130" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 52 L 40 51 Q 39 59 33 59 Q 27 59 26 52 Z" fill="#24161A"/>
+  <g transform="translate(20 14) scale(0.62)"><path d="M-15 -4 L -20 -6" fill="none" stroke="#C98A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 -4 L 20 -6" fill="none" stroke="#C98A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -14 L -13 -18" fill="none" stroke="#C98A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 -14 L 13 -18" fill="none" stroke="#C98A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -17 L 0 -22" fill="none" stroke="#C98A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 8 Q -5 4 -8 1 A 10 10 0 1 1 8 1 Q 5 4 5 8 Z" fill="#FFC531" stroke="#C98A00" stroke-width="2.2" stroke-linejoin="round"/><rect x="-5.5" y="8" width="11" height="6" rx="1.5" fill="#8A93A3" stroke="#5B6577" stroke-width="1.4"/><path d="M-3 -4 Q -4 -9 0 -10" fill="none" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
