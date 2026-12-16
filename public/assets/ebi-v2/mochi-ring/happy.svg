@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Mochi Ring: a soft fat shrimp curled almost into a full ring, hugging its own tail, dot face -->
+  <g fill="none" stroke="#DF2540" stroke-width="3" stroke-linecap="round">
+    <path d="M38 32 C 32 8, 58 -2, 84 4"/>
+    <path d="M46 32 C 50 12, 78 4, 100 12"/>
+  </g>
+  <path d="M32.05 54.4 A34 34 0 1 1 42.1 92.05" fill="none" stroke="#DF2540" stroke-width="28"/>
+  <path d="M75.5 46.1 A23 23 0 0 1 64 89" fill="none" stroke="#FFD9CF" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#A3132E" stroke-width="4" stroke-linecap="round">
+    <path d="M97 46 L 103 42"/>
+    <path d="M102 72 L 109 74"/>
+    <path d="M84 96 L 89 102"/>
+  </g>
+  <g fill="#DF2540">
+    <ellipse cx="24" cy="94" rx="15" ry="7" transform="rotate(-12 24 94)"/>
+    <ellipse cx="30" cy="107" rx="14" ry="6.5" transform="rotate(32 30 107)"/>
+  </g>
+  <circle cx="38" cy="54" r="24" fill="#DF2540"/>
+  <path d="M24 54 Q 29 46 34 54" fill="none" stroke="#24161A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 54 Q 49 46 54 54" fill="none" stroke="#24161A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="23" cy="62" rx="6" ry="3.6" fill="#F6798B"/>
+  <ellipse cx="55" cy="62" rx="6" ry="3.6" fill="#F6798B"/>
+  <path d="M33 59 L 45 59 Q 44 68 39 68 Q 34 68 33 59 Z" fill="#24161A"/>
+  <path d="M35.5 65 Q 39 62.5 42.5 65 Q 41 68 39 68 Q 37 68 35.5 65 Z" fill="#F6798B"/>
+</svg>

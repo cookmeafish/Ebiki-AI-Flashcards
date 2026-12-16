@@ -57,3 +57,21 @@ other emoji shrimp.
 
 ## Judge table
 To be filled by the judge: one row per style, scores, verdict, reasons.
+Scores: silhouette / reads at 46 px / appeal / originality / consistency / emote clarity / brand fit. Full reasons in
+`public/assets/ebi-v2/verdicts.json`. Renders: current Ebi beside each style at 46/64/128, default + happy + sad,
+light and dark, plus a black silhouette.
+
+| Style | Designer | Scores | Verdict | Main reason |
+|---|---|---|---|---|
+| bean-buddy | A | 4/6/7/4/9/8/7 | no | Silhouette reads as a beetle or octopus (legs under a ball head); generic kawaii blob. |
+| comma-kid | A | 8/6/4/5/9/3/8 | no | Mouth hangs off the snout; face too small, emotes differ by a 1 px tear at 46 px. |
+| stalk-scholar | A | 4/6/6/7/8/7/7 | no | Stalk eyes + upright tube read as crab or snail; arm strokes read as pins. |
+| mochi-ring | A | 5/6/7/6/9/6/7 | no | Ring reads as a donut or snail; tail reads as a hand. |
+| armor-hero | A | 8/7/7/7/9/6/8 | yes | Clearest shrimp, own personality; soften the stern default brow before the other emotes. |
+| bead-curl | B | 3/5/6/4/9/7/8 | no | Reads as a caterpillar or grub, filled black too; generic kawaii face. |
+| origami-fold | B | 9/7/5/8/9/4/8 | yes | Best shrimp silhouette, original facets; eye and mouth too small, default and happy identical at 46 px. |
+| dash | B | 8/6/7/7/9/6/8 | yes | Clear swimming shrimp with energy; fills only the middle of a square box, face tiny at 46 px. |
+| ink-badge | B | 6/8/8/6/9/8/7 | yes | Best personality and emotes at 46 px; plain C-curl with no legs reads as a letter, outline vanishes on dark. |
+| pixel-pal | B | 6/4/4/5/9/4/6 | no | Uneven blocks and broken antennae at 46/64 px; eye barely changes; clashes with the app look. |
+
+Designer B's rows were re-judged independently on 2026-12-16 (contact sheet: docs/reviews/2026-12-16-ebi-v2-designer-b-sheet.png).

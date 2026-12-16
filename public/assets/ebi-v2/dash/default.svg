@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Dash: a sleek swimmer seen from the side, body arched mid-kick, tail fan trailing, antennae streaming back -->
+  <path d="M96 44 C 78 16, 44 14, 16 26" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 42 C 92 22, 64 20, 38 30" fill="none" stroke="#DF2540" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#DF2540">
+    <path d="M26 52 L 4 34 L 12 56 Z"/>
+    <path d="M26 52 L 14 30 L 30 40 Z"/>
+    <path d="M26 52 L 2 54 L 16 64 Z"/>
+  </g>
+  <path d="M80 80 L 74 90" fill="none" stroke="#A3132E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 81 L 62 91" fill="none" stroke="#A3132E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 78 L 50 88" fill="none" stroke="#A3132E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 72 L 38 82" fill="none" stroke="#A3132E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M87.3 46.2 C 85 47.3, 77.7 50.9, 73.6 52.5 C 69.6 54.2, 66.8 55.5, 63 56 C 59.2 56.6, 54.9 56.6, 51 56 C 47 55.4, 43 54, 39.3 52.3 C 35.7 50.5, 32.6 44.9, 29.2 45.3 C 25.8 45.7, 19.2 50.9, 18.8 54.7 C 18.4 58.4, 23 63.5, 26.7 67.7 C 30.4 72, 35.3 76.6, 41 80 C 46.8 83.4, 54.1 86.7, 61 88 C 67.9 89.2, 75.8 88.5, 82.4 87.5 C 89 86.4, 97.6 82.7, 100.7 81.8 Z" fill="#DF2540"/>
+  <path d="M78 70 L 74.5 56" fill="none" stroke="#A3132E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 72 L 62.8 59.2" fill="none" stroke="#A3132E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 68 L 50 58.4" fill="none" stroke="#A3132E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 60 L 38.1 53.8" fill="none" stroke="#A3132E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 50 L 127 42 L 116 60 Z" fill="#DF2540"/>
+  <ellipse cx="100" cy="60" rx="23" ry="19" fill="#DF2540"/>
+  <ellipse cx="106" cy="54" rx="8" ry="8.5" fill="#fff"/>
+  <circle cx="107.6" cy="54" r="5.2" fill="#24161A"/>
+  <circle cx="109.4" cy="51.9" r="1.9" fill="#fff"/>
+  <path d="M106 68 Q 111 72 116 67" fill="none" stroke="#24161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

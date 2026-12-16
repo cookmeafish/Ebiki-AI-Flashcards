@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<g transform="translate(-2 10)">
+  <!-- Bean Buddy: chibi, a big round head with a short plump tail curling up behind it -->
+  <g fill="none" stroke="#DF2540" stroke-width="3.5" stroke-linecap="round">
+    <path d="M40 32 C 28 16, 36 0, 52 2"/>
+    <path d="M50 28 C 54 8, 76 0, 90 8"/>
+  </g>
+  <path d="M58 82 C 78 106, 116 100, 116 66 L 114 54 L 98 58 C 100 76, 88 84, 70 68 Z" fill="#DF2540"/>
+  <g fill="#DF2540">
+    <path d="M106 58 L 104 34 L 116 44 Z"/>
+    <path d="M106 58 L 124 38 L 124 54 Z"/>
+  </g>
+  <g fill="none" stroke="#A3132E" stroke-width="3.2" stroke-linecap="round">
+    <path d="M98 64 L 115 64"/>
+    <path d="M94 80 L 108 90"/>
+    <path d="M80 86 L 84 100"/>
+  </g>
+  <g stroke="#A3132E" stroke-width="4" stroke-linecap="round">
+    <path d="M42 89 L 38 97"/>
+    <path d="M54 91 L 54 100"/>
+    <path d="M66 89 L 70 97"/>
+  </g>
+  <circle cx="54" cy="58" r="33" fill="#DF2540"/>
+  <ellipse cx="33" cy="72" rx="6" ry="4" fill="#F6798B"/>
+  <ellipse cx="75" cy="72" rx="6" ry="4" fill="#F6798B"/>
+  <path d="M33 59 Q 42 46 51 59" fill="none" stroke="#24161A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M57 59 Q 66 46 75 59" fill="none" stroke="#24161A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 69 L 67 69 Q 66 85 55 85 Q 44 85 43 69 Z" fill="#24161A"/>
+  <path d="M48 80 Q 55 75 62 80 Q 59 85 55 85 Q 51 85 48 80 Z" fill="#F6798B"/>
+</g>
+</svg>

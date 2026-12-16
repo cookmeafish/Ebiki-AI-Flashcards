@@ -1,1 +1,227 @@
-{}
+{
+  "styles": {},
+  "drafts": {
+    "armor-hero": {
+      "name": "Armor Hero",
+      "idea": "A brave little knight: scalloped plate armour down its back, helmet head with a crest spike.",
+      "designer": "A",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 7,
+        "appeal": 7,
+        "originality": 7,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "The clearest shrimp of the five at every size: segmented plates, fan tail, rostrum and sweeping antennae read before the face.",
+        "Has a personality the current Ebi lacks (a small brave knight) and the plate shapes are its own.",
+        "Fix before the other emotes: the default brow sits low over the eye and reads stern; the bar asks for calm and curious. Lift or shorten it.",
+        "Busier than the current Ebi at 46 px (pink plate highlights plus leg strokes); keep new emote props simple."
+      ]
+    },
+    "origami-fold": {
+      "name": "Origami Fold",
+      "idea": "A shrimp folded from paper: flat facets in two reds, one sharp almond eye.",
+      "designer": "B",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 9,
+        "small": 7,
+        "appeal": 5,
+        "originality": 8,
+        "consistency": 9,
+        "emotes": 4,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Strongest shrimp silhouette of the five: rostrum, curled plated body, fan tail and swept antennae read at 46 px and filled black.",
+        "Folded-paper facets in a few close reds are a look no emoji shrimp has; flat, no glow, reads on light and dark.",
+        "Emotes fail at 46 px: the eye is a tiny almond and the mouth a hairline, so default and happy look the same; only the tear marks sad.",
+        "Personality is thin next to the current Ebi (the sad brow reads cross). Top fix: an eye about twice the size with a white, and a bolder mouth."
+      ]
+    },
+    "dash": {
+      "name": "Dash",
+      "idea": "A sleek swimmer seen from the side, body arched mid-kick, tail fan trailing, antennae streaming back.",
+      "designer": "B",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 6,
+        "appeal": 7,
+        "originality": 7,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Unmistakable swimming shrimp side-on; the forward lean gives it energy and a friendly face the current Ebi lacks.",
+        "Long and low, it fills only the middle third of a square box, so at 46 px it is the smallest figure and the face is a few pixels.",
+        "Emotes read at 64 px and just barely at 46 px (happy arc; sad tear plus raised antennae).",
+        "Top fix: arch the body and lift the tail so it fills the square box, and enlarge the head and eye. On brand and fine on dark."
+      ]
+    },
+    "ink-badge": {
+      "name": "Ink Badge",
+      "idea": "A chunky stubby shrimp with a bold dark-plum outline like an enamel pin, one big eye and a brow that acts.",
+      "designer": "B",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 6,
+        "small": 8,
+        "appeal": 8,
+        "originality": 6,
+        "consistency": 9,
+        "emotes": 8,
+        "brand": 7
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Best personality and emotes of the five: the big white eye and acting brow make default, happy and sad distinct at 46 px.",
+        "Silhouette is the common C-curl; filled black it reads as much like a letter e or a seahorse as a shrimp, with no legs and a stubby tail.",
+        "The plum outline is the style, but on the dark theme it vanishes into the background and the figure goes flatter; it still reads.",
+        "Top fix: give the curl a few legs and a wider fan tail so the shape says shrimp alone, and a lighter outline (or none) on dark."
+      ]
+    }
+  },
+  "rejected": {
+    "bean-buddy": {
+      "name": "Bean Buddy",
+      "idea": "Chibi: a big round head with a short plump tail curling up behind it.",
+      "designer": "A",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 4,
+        "small": 6,
+        "appeal": 7,
+        "originality": 4,
+        "consistency": 9,
+        "emotes": 8,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Filled black, the outline reads as a beetle or a mouse, not a shrimp: the curl and tail are a stub behind a ball head.",
+        "Legs hang under the HEAD, so at 46 px it reads as an octopus or a bug.",
+        "Cute and clear faces, but the ball head with blush is the generic kawaii blob; little that is ours.",
+        "Redesign: keep the warm face, give the body a real curl and fan tail that carry the shrimp read."
+      ]
+    },
+    "comma-kid": {
+      "name": "Comma Kid",
+      "idea": "One geometric crescent, one big eye with a heavy lid, facing right.",
+      "designer": "A",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 8,
+        "small": 6,
+        "appeal": 4,
+        "originality": 5,
+        "consistency": 9,
+        "emotes": 3,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Strong C silhouette, but it is the most common shrimp-icon shape, and it reads as the letter C as much as a character.",
+        "The mouth sits at the snout tip and hangs off the head in every pose (broken at 128 px).",
+        "The face is a small corner of the drawing: at 46 px default, happy and sad differ only by a 1 px tear.",
+        "Low personality: a logo, not a mascot."
+      ]
+    },
+    "stalk-scholar": {
+      "name": "Stalk Scholar",
+      "idea": "Tall and upright like a little person, eyes on stalks, cream belly, stands on its curled tail.",
+      "designer": "A",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 4,
+        "small": 6,
+        "appeal": 6,
+        "originality": 7,
+        "consistency": 8,
+        "emotes": 7,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Eye stalks plus an upright tube body read as a crab, snail or seahorse; the black silhouette looks like a mouse with ears.",
+        "The two arm strokes ending in balls read as pins or cables across the belly, and they cross awkwardly in the sad pose.",
+        "The cream belly stripe inside the curl reads as a gap or a letter, not a belly.",
+        "Most original idea of the five and the eyes act well; worth a redesign that keeps the stalk eyes on a clearer shrimp body."
+      ]
+    },
+    "mochi-ring": {
+      "name": "Mochi Ring",
+      "idea": "A soft fat shrimp curled almost into a full ring, hugging its own tail, dot face.",
+      "designer": "A",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 5,
+        "small": 6,
+        "appeal": 7,
+        "originality": 6,
+        "consistency": 9,
+        "emotes": 6,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "The ring reads as a donut or a snail shell at 46 px; filled black it is a snail.",
+        "The tail is two loose ellipses under the head that read as a hand or a foot, not a fan.",
+        "The cream inner stripe reads as an ear.",
+        "Sweet face, but the dot eyes are tiny at 46 px, so emotes depend on the mouth alone."
+      ]
+    },
+    "bead-curl": {
+      "name": "Bead Curl",
+      "idea": "A body of round plates that shrink as they curl under, a fan of three petals for a tail.",
+      "designer": "B",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 3,
+        "small": 5,
+        "appeal": 6,
+        "originality": 4,
+        "consistency": 9,
+        "emotes": 7,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Filled black it is a caterpillar or grub: a round front-facing head on a chain of beads, with the three-petal tail reading as a leaf or claw.",
+        "Emotes are clear at 64 px (closed eyes, tear, raised antennae) but at 46 px the face is small and the bead body competes with it.",
+        "Generic kawaii blob face; little that is ours or shrimp-specific.",
+        "On brand (#DF2540, no glow) and fine on dark, but the shrimp read fails, so not mascot material."
+      ]
+    },
+    "pixel-pal": {
+      "name": "Pixel Pal",
+      "idea": "A 16 by 16 pixel-art shrimp: crisp blocks, one square eye that changes shape.",
+      "designer": "B",
+      "judge": "independent (Opus, vision), 2026-12-16",
+      "scores": {
+        "silhouette": 6,
+        "small": 4,
+        "appeal": 4,
+        "originality": 5,
+        "consistency": 9,
+        "emotes": 4,
+        "brand": 6
+      },
+      "verdict": "no",
+      "reasons": [
+        "Reads as a shrimp sprite at 128 px, but at 46 and 64 px the 16-grid blocks scale unevenly and the antenna lines break into dashes.",
+        "The single block eye barely changes: default and happy look alike at 46 px; only the blue tear marks sad.",
+        "The notch under the head reads as an open jaw, so it looks like a chomping fish head.",
+        "Pixel art clashes with the app smooth rounded look; not mascot material."
+      ]
+    }
+  }
+}

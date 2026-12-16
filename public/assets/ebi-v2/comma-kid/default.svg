@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Comma Kid: one geometric crescent, one big eye with a heavy lid, facing right -->
+  <g fill="none" stroke="#DF2540" stroke-width="3" stroke-linecap="round">
+    <path d="M94 24 C 78 2, 38 2, 12 20"/>
+    <path d="M100 26 C 90 10, 58 10, 30 28"/>
+  </g>
+  <g fill="#DF2540">
+    <path d="M84 28 A44 44 0 1 0 84 104 L 85 98 A30 30 0 1 1 85 46 Z"/>
+    <ellipse cx="86" cy="40" rx="23" ry="17"/>
+    <path d="M104 33 L 121 30 L 106 43 Z"/>
+    <path d="M80 100 Q 100 86 110 92 Q 100 98 84 104 Z"/>
+    <path d="M80 102 Q 102 104 104 116 Q 94 112 80 106 Z"/>
+  </g>
+  <g stroke="#A3132E" stroke-width="5" stroke-linecap="round">
+    <path d="M22 54 L 38 60"/>
+    <path d="M20 74 L 37 74"/>
+    <path d="M28 93 L 42 86"/>
+  </g>
+  <g stroke="#A3132E" stroke-width="3.5" stroke-linecap="round">
+    <path d="M46 58 L 53 62"/>
+    <path d="M42 72 L 50 73"/>
+    <path d="M46 86 L 53 83"/>
+  </g>
+  <circle cx="90" cy="36" r="9.5" fill="#fff"/>
+  <circle cx="93" cy="37" r="5.5" fill="#24161A"/>
+  <circle cx="95" cy="35" r="1.8" fill="#fff"/>
+  <path d="M80 29 Q 90 24 100 29" fill="none" stroke="#A3132E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 49 Q 104 51 108 48" fill="none" stroke="#24161A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
