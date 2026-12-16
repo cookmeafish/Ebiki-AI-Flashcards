@@ -174,8 +174,9 @@ async function main() {
   })
   // The course's exam practice screen (its own lazy code: the ExamReview / examReview case clash crashed here on Windows).
   await screen('Legends exam practice', async () => {
-    await page.getByText('Exam practice', { exact: false }).first().waitFor({ timeout: 15000 })
-    await page.getByRole('button', { name: /^open$/i }).first().click({ timeout: 15000 })
+    // The course home's "More for this course" tile opens it (1.105.0); the screen must then really show.
+    await page.locator('[data-extra="exam"]').first().click({ timeout: 15000 })
+    await page.waitForSelector('[data-exam-start], [data-exam-run], [data-ebiki-crash]', { timeout: 15000 })
   })
   await screen('Settings', async () => {
     await closeSettings()

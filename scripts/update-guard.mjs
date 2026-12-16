@@ -354,15 +354,17 @@ export async function installIfNeeded(app, cfg, runner = runInstall) {
 export const DEVLOG_ENV = 'EBIKI_DEVLOG'
 export const WIN_DEV_CMD = 'call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"'
 export const SH_DEV_CMD = 'npm run dev >>"$EBIKI_DEVLOG" 2>&1; echo "[ebiki-exit] $?" >>"$EBIKI_DEVLOG"'
-// How to spawn it. Windows: through PowerShell's Start-Process, the SAME call launch.ps1 makes, so cmd gets a hidden
-// console of its own. A cmd Node spawns detached has none, and from one Vite's output never reached dev.log (only the
-// exit line did), on two Windows runs with two different redirect setups; the launcher's start wrote it every time.
-// The script goes in -EncodedCommand (no quoting by Node or PowerShell) and the folder in EBIKI_START_DIR.
+// How to spawn it. Windows: through PowerShell's Start-Process, the SAME call launch.ps1 makes, and NOT detached.
+// Measured on Windows (dev/update-rollback/win-spawn-probe.mjs): every DETACHED start from node lost npm's output
+// (cmd kept only its exit line, PowerShell lost even that), every attached one kept it all. PowerShell is attached and
+// exits at once; the cmd it starts is a grandchild that leaves node's job by itself (silent breakaway), so the server
+// outlives the guard as the launcher's does. The script goes in -EncodedCommand (no quoting) and the folder in
+// EBIKI_START_DIR.
 export const START_DIR_ENV = 'EBIKI_START_DIR'
 export const WIN_START_PS = `Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', '${WIN_DEV_CMD}' -WorkingDirectory $env:${START_DIR_ENV} -WindowStyle Hidden`
 export function devServerSpawn(win = WIN) {
   return win
-    ? { file: 'powershell.exe', args: ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(WIN_START_PS, 'utf16le').toString('base64')], options: { windowsHide: true } }
+    ? { file: 'powershell.exe', args: ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(WIN_START_PS, 'utf16le').toString('base64')], options: { windowsHide: true, detached: false } }
     : { file: 'sh', args: ['-c', SH_DEV_CMD], options: {} }
 }
 

@@ -619,7 +619,8 @@ A bug fix (a popup hid UNDER the splash, froze launch, then snoozed a week). Don
   text** (`WIN_DEV_CMD`/`SH_DEV_CMD` in update-guard.mjs, tested equal): the shell opens dev.log itself by its path in
   `EBIKI_DEVLOG`, never a log handle Node passes down (on Windows Vite's output through one never arrived, the retry
   read as a kill and nothing rolled back), and on Windows the retry starts it through launch.ps1's SAME `Start-Process`
-  (`WIN_START_PS`: a cmd Node spawns detached has no console, and Vite's output from one never arrived either). Two in a row = roll back: never under the launcher's npm install
+  (`WIN_START_PS`), NOT detached: measured on Windows, every detached start from node lost npm's output and every
+  attached one kept it (`dev/update-rollback/win-spawn-probe.mjs`); the cmd it starts breaks away from node's job. Two in a row = roll back: never under the launcher's npm install
   (postponed); kill only our processes (Windows: the path goes to PowerShell through the ENVIRONMENT, matched with a
   trailing separator), restore a lone lockfile, keep displaced files in `.update-guard/displaced/`, `reset --hard` old
   (10-min cap; `.git/index.lock` removed only past 60 s with no git alive in the folder, by command line or working folder; retried; "rollback incomplete"

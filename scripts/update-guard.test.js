@@ -348,6 +348,7 @@ describe('startServer: the guard\'s retry starts the server exactly like the lau
     const script = Buffer.from(c.args[5], 'base64').toString('utf16le')
     expect(script).toBe(`Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', '${WIN_DEV_CMD}' -WorkingDirectory $env:EBIKI_START_DIR -WindowStyle Hidden`)
     expect(c.opts.stdio).toBe('ignore')
+    expect(c.opts.detached).toBe(false) // measured: a detached start lost npm's output on Windows
     expect(c.opts.env.EBIKI_START_DIR).toBe(app)
     expect(c.opts.env.EBIKI_DEVLOG).toBe(path.join(app, 'logs', 'dev.log'))
     expect(c.opts.env.EBIKI_PORT).toBe('3101')
