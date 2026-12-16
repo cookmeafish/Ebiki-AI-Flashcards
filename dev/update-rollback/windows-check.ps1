@@ -278,9 +278,17 @@ function Invoke-Scenario([string]$app) {
   Write-Host "port $port, source $Source"
 
   # The fake origin: the source's current commit as master, nothing else, and no link back to the source.
-  $srcSha = GOut $Source rev-parse HEAD
-  if (-not $srcSha) { throw "$Source is not a git checkout" }
-  G $chk clone -q --bare --no-hardlinks --single-branch $Source $remote
+  # The source checkout may belong to another Windows account (git: "dubious ownership"). Trust it for these two
+  # reads only, through this process's environment; nothing is written to any git config, and the throwaway
+  # clones made below are owned by us, so the launcher under test runs with no such exception.
+  $env:GIT_CONFIG_COUNT = '1'; $env:GIT_CONFIG_KEY_0 = 'safe.directory'; $env:GIT_CONFIG_VALUE_0 = '*'
+  try {
+    $srcSha = GOut $Source rev-parse HEAD
+    if (-not $srcSha) { throw "$Source is not a git checkout (or git refused it: run 'git -C $Source status' to see why)" }
+    G $chk clone -q --bare --no-hardlinks --single-branch $Source $remote
+  } finally {
+    Remove-Item Env:GIT_CONFIG_COUNT, Env:GIT_CONFIG_KEY_0, Env:GIT_CONFIG_VALUE_0 -ErrorAction SilentlyContinue
+  }
   G $remote update-ref refs/heads/master $srcSha
   G $remote symbolic-ref HEAD refs/heads/master
   Invoke-Native {
