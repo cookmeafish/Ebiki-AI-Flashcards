@@ -45,7 +45,7 @@ describe('portability', () => {
   // The app-level modules feature LOGIC imports (src/config/grading.js, src/cards, src/i18n ...) are part of that logic
   // on a phone too, so they follow the same rule; so do the pure modules App.jsx keeps its study rules in.
   it('app-level modules that feature logic imports stay platform-neutral too', () => {
-    const PURE_APP = ['config/grading.js', 'config/study.js', 'utils/studyDepth.js', 'cards/core/model.js', 'cards/core/mirrorPlan.js']
+    const PURE_APP = ['config/grading.js', 'config/study.js', 'utils/studyDepth.js', 'cards/core/model.js', 'cards/core/mirrorPlan.js', 'cards/core/outbox.js']
     const targets = new Set(PURE_APP.map((r) => path.join(SRC, r)))
     const resolve = (from, spec) => {
       const base = path.resolve(path.dirname(from), spec)
