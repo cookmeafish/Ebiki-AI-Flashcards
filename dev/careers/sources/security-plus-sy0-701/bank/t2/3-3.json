@@ -171,19 +171,6 @@
     },
     "src": "card key points (\"PHI (HIPAA)\", \"PII (GDPR, state laws)\", \"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\", Common regimes 1 to 4; 45 CFR 164.404 (govinfo.gov, read this run): a covered entity \"shall, following the discovery of a breach of unsecured protected health information, notify each individual\""
   },
-  "i3-3-6e60aacd.4": {
-    "t2": "closest: none close (no row asks what compliance proves); differs: this decides that compliance is a minimum, not a guarantee of security. Round 3: reviewer's stem and options taken; key worded \"required minimum controls\" so \"rules\" from the stem is not echoed only in the key.",
-    "facts": [
-      "chain passed its yearly audit against the privacy rules for patient data",
-      "must report what the result shows to the board"
-    ],
-    "decoys": {
-      "The chain's patient data is safe from current threats": "a learner who equates compliance with security picks this",
-      "The chain's patient data is no longer regulated data": "a learner who thinks an audit changes the data type picks this",
-      "The chain has no more breach notice duties for the year": "a learner who thinks a passed audit ends other duties picks this"
-    },
-    "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", Common confusions: \"Compliance sets a minimum; it does not guarantee security\""
-  },
   "i3-3-6e60aacd.5": {
     "t2": "closest: none close (no row asks the order of handling steps); differs: this decides that discovery comes before mapping and controls.",
     "facts": [
@@ -929,7 +916,7 @@
     "src": "card definition (\"Factors that affect how data must be protected wherever it is: its state (at rest, in transit, in use), data sovereignty and geolocation\")"
   },
   "i3-3-261a4576.2": {
-    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed. First key reworded to \"Whose laws govern the data\" so no stem word sits in the key alone. Round 3: options are the course names (reviewer's fix), so the learner maps the scene to sovereignty and geolocation.",
+    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country: data sovereignty rules); differs: this asks which considerations a move abroad changes, sovereignty and geolocation, not whether the move is allowed. Options are the course names (round 3 fix), keys \"Data sovereignty\" and \"Geolocation\", so the learner maps the scene to the two terms; \"Data state\" replaced \"Human-readable form\" as a live decoy (the copy is in transit during the move).",
     "facts": [
       "research data moved from an on-premises server",
       "to a cloud region in another country"
@@ -937,7 +924,7 @@
     "decoys": {
       "Data classification": "a learner who thinks labels follow location picks this",
       "Data type": "a learner who thinks the type follows location picks this",
-      "Human-readable form": "a learner who thinks a move changes the data's form picks this"
+      "Data state": "a learner who thinks a move changes the state of the stored data picks this"
     },
     "src": "card key points (\"sovereignty is legal, geolocation is physical location; both affect cloud region choices\"); chapter d3 comparison table"
   },

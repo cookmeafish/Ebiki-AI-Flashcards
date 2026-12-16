@@ -3172,57 +3172,6 @@
     }
   },
   {
-    "id": "i3-3-6e60aacd.4",
-    "item": "i3-3-6e60aacd",
-    "obj": "3.3",
-    "slot": 4,
-    "rev": 4,
-    "cardSig": "11asu3k",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A compliance manager at a dental chain learns that the chain passed its yearly audit against the privacy rules for patient data, and must report what the result shows to the board.",
-    "bullets": [],
-    "ask": "What does the passed audit show?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "The chain meets the required minimum controls",
-        "ok": true,
-        "item": "i3-3-6e60aacd",
-        "why": "Compliance requirements set minimum controls; meeting them does not by itself make the data secure."
-      },
-      {
-        "t": "The chain's patient data is safe from current threats",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Rules set a minimum; threats the minimum does not cover remain."
-      },
-      {
-        "t": "The chain's controls go beyond what the rules require",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "An audit checks the required minimum; a pass does not show controls beyond it."
-      },
-      {
-        "t": "The chain has no more breach notice duties for the year",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Breach notification duties stay in force whatever an audit found."
-      }
-    ],
-    "detail": "passed its yearly audit",
-    "runner": null,
-    "edge": null,
-    "explain": "Regulations set minimum controls. Passing a compliance audit shows the minimum is met; it does not guarantee that the data is secure.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Regulated data (personal data, health data and cardholder data)"
-    }
-  },
-  {
     "id": "i3-3-6e60aacd.5",
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
