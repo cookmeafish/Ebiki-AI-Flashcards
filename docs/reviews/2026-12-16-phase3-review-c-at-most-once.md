@@ -121,3 +121,48 @@ Verdict: no, not yet safe to merge for at-most-once, because of finding A. Findi
 | A | A kept follow-up's saved reading steps over a later review elsewhere | Confirmed, fixed | A follow-up and a correction of one are checked for reviews newer than the accepted `otherReview.id`; one found makes the item a conflict again and clears `recordAnyway` and `followUpPre`. | outboxDrain "a kept follow-up never steps over a review made elsewhere after the one the learner accepted" (fails on c0470af5f) |
 | B | A correction queued after its dropped answer was removed is sent | Confirmed, fixed | `removeItem` leaves `outbox/dropped/<key>` for a dropped answer (30 days, pruned by the holder); the drain drops a correction whose answer is gone and marked dropped. | outboxDrain "a correction queued after its dropped answer was removed goes too" (fails on c0470af5f) |
 | C | A mark cleared by card, not key; a quiet loss at exit | Confirmed, fixed | The status lists every key; the page clears its mark by `r-<run>-<card>` and locks a card found in the queue as handed over. A sync that leaves only marked cards answers "not saved", so `exitStudy` asks before leaving. | outboxDrain "the status lists every answer key on disk" (fails on c0470af5f); outbox-check D |
+
+
+## Third pass (`git diff c0470af5f..b9919e648`), unchanged
+
+Verdict: yes, safe to merge for at-most-once. A, B and C are closed, and I found nothing new of medium severity or higher. Three low-severity edge cases remain, listed below as follow-ups.
+
+This is a read-only review of `git diff c0470af5f..b9919e648`; I edited nothing.
+
+**A. Closed.** A follow-up (an "Add mine too" answer) and its correction are now checked against `max(basedOnAt, otherReview.id)` with `recordAnyway` off.
+- A newer review from another device sends the item back to `conflict`.
+- That transition clears `recordAnyway` and `followUpPre`, so an old reading can no longer step over the phone's later review.
+- The check runs in `runOnce` before the lease, and the follow-up's own key-derived row is still counted as ours.
+
+**B. Closed.**
+- `removeItem` writes the `dropped/<key>` marker before it unlinks the answer. A failed marker write throws, so the item stays and nothing is lost.
+- The drain drops a correction whose answer is gone but has a marker.
+- Marker names pass `KEY_RE`. Only the lock holder prunes them. Growth is bounded by the number of drops, each kept 30 days.
+
+**C. Closed.**
+- On a 409, a mark is now cleared by its own key, never by card.
+- A key the queue holds is locked as handed over.
+- When only marked cards remain, the result is `notSaved`, so `exitStudy` asks before leaving instead of losing them quietly.
+- With the switch on, a `notSaved` reply still returns before the direct path.
+
+**Low-severity edge cases (none needs to block the merge)**
+1. **An absent key can mean "never queued" or "already sent and removed".** App.jsx, the C branch.
+   - Scenario: a hand-off's reply is lost, the queue sends an Again answer, and the done item is removed after the copy is read 10 minutes later. A later append then gets a 409. The key is now absent, so the mark clears and the card takes the direct path. A learning card is due again by then, so the reviewer answers it a second time.
+   - The same happens for a removed dropped answer: the direct path records an answer the learner dropped.
+   - It needs a lost reply, then a lasting 409, then 10 or more minutes.
+   - Fix: also report keys from the `dropped/` markers and the recent `outbox-log.jsonl` lines in `keys`.
+2. **A failed read of the markers counts as "no markers".** outboxFs.js `droppedKeys`.
+   - Any `readdirSync` error, not just ENOENT, returns an empty set. A correction of a dropped, removed answer then counts as free to go.
+   - Fix: return a failure for anything but ENOENT, and in that case hold such corrections.
+3. **Pre-existing: "Add mine too" on a correction conflict.**
+   - The correction steps from the old reading (the answer's `followUpPre`, or the session's `preSchedule`). That replaces the newer review instead of adding to it.
+   - Also, a follow-up whose `setDueDate` was applied but whose review row was never written settles as not recorded, can turn into a conflict, and if dropped leaves our interval change in Anki with no review row.
+   - Neither records an answer twice; both are about the meaning of the schedule.
+
+**Checked and fine**
+- The conflict move is legal only from `pending`, so it cannot catch an item in `sending` or `uncertain`.
+- `keys` lists every state, including `done` and `dropped`.
+- The page clears marks with the same `run` that built the key.
+- The final file name only ever appears whole: append writes a temp file and then links it. So a status read cannot see a half-written answer and miss its key. The one exception is the exFAT fallback, which is negligible.
+
+Verdicts on its lows: 1 and 2 fixed (plan decision 19, third pass; two drain tests that fail on b9919e648); 3 recorded as a known limit (no double answer).

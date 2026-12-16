@@ -13,7 +13,7 @@
 import { recordRatingsWith, correctRatingWith } from './record.js'
 import { compileQuery } from './query.js'
 import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor, correctionHeld, mayRemove } from '../core/outbox.js'
-import { readItems, writeItem, removeItem, droppedKeys } from '../core/adapters/outboxFs.js'
+import { readItems, writeItem, removeItem, droppedKeys, settledKeys } from '../core/adapters/outboxFs.js'
 
 export const PULL_EVERY_MS = 10 * 60 * 1000
 const LIVE = new Set(['unchanged', 'updated', 'switched', 'rebuilt']) // refresh outcomes that read the live Anki
@@ -105,7 +105,9 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       // A correction whose answer was dropped (also one queued after the drop) has nothing to correct: it goes too,
       // instead of waiting forever for an answer that will never be in Anki.
       const answer = it.kind === 'correctRating' && it.forKey ? items.find((i) => i.key === it.forKey) : null
-      const answerDropped = answer ? answer.state === 'dropped' : it.kind === 'correctRating' && !!it.forKey && dropped.has(it.forKey)
+      const orphan = !answer && it.kind === 'correctRating' && !!it.forKey
+      if (orphan && !dropped) continue // the markers could not be read: unknown whether its answer was dropped, wait
+      const answerDropped = answer ? answer.state === 'dropped' : orphan && dropped.has(it.forKey)
       if (answerDropped) { step(it, { type: 'dropWith' }); continue }
       if (correctionHeld(it, items)) continue // its answer is not in Anki yet: the correction waits with it
       // "Add mine too", and a correction of such an answer: the review elsewhere that made it a conflict was already
@@ -249,7 +251,8 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         ok: true, counts, damaged: r.damaged, waitingAnkiWeb,
         // Every answer key on disk: the page clears a "maybe queued" mark by ITS key (another session's item for the
         // same card kept a mark by card id for the whole session).
-        keys: r.items.map((i) => i.key),
+        // Also the keys already sent and removed, and dropped ones: absent from disk is not "never queued".
+        keys: [...new Set([...r.items.map((i) => i.key), ...settledKeys({ storeDir, fs, readUtf8 }), ...(droppedKeys({ storeDir, fs, now }) || [])])],
         oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
         // Which cards wait (the learner asked "which ones?"): the newest 50, answers only (a correction rides with its).
         waitingList: waiting.filter((i) => i.kind === 'rating').sort((a, b) => b.answeredAt - a.answeredAt).slice(0, 50)

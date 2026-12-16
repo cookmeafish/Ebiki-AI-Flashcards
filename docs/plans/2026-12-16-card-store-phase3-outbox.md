@@ -192,6 +192,13 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
       queued later for it is dropped, never sent for an answer Anki never got.
     - C: the status lists every key on disk; the page clears a "maybe queued" mark by its own key (a card in the queue
       is locked as handed over). A card still in doubt makes the sync answer "not saved", so leaving the session asks.
+    Third pass (`c0470af5f..b9919e648`): "yes, safe to merge for at-most-once". Its lows:
+    - 1, fixed: the status keys also list answers already sent and removed (the log) and dropped ones (the markers),
+      so a lost hand-off's key absent from disk is never read as "never queued".
+    - 2, fixed: an unreadable `dropped/` folder is unknown, never "no markers": such a correction waits.
+    - 3, known limit (no double answer, a matter of what the schedule means): "Add mine too" on a CORRECTION conflict
+      steps from the old reading and replaces the newer review's schedule; a follow-up whose `setDueDate` landed but
+      whose row did not, then dropped by the learner, leaves our interval with no review row.
 
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).

@@ -144,13 +144,27 @@ export function removeItem({ storeDir, item, fs, now = () => Date.now() }) {
   try { fs.unlinkSync(file) } catch (e) { if (e?.code !== 'ENOENT') throw e }
 }
 
-export const DROPPED_KEEP_MS = 30 * 24 * 3_600_000 // longer than any study session lives
+// Keys of answers already settled and removed (from the log and its .old copy): a page asking "is my answer in the
+// queue?" must hear yes for one the queue SENT and removed too, never read its absence as "never queued".
+export function settledKeys({ storeDir, fs, readUtf8 }) {
+  const out = new Set()
+  const log = path.join(storeDir, 'outbox-log.jsonl')
+  for (const f of [`${log}.old`, log]) {
+    let text = ''
+    try { text = readUtf8(f) } catch { continue }
+    for (const line of text.split('\n')) { if (!line) continue; try { const k = JSON.parse(line)?.key; if (typeof k === 'string') out.add(k) } catch { /* a torn line */ } }
+  }
+  return out
+}
+
+export const DROPPED_KEEP_MS =30 * 24 * 3_600_000 // longer than any study session lives
 const droppedDir = (storeDir) => path.join(outboxDir(storeDir), 'dropped')
-// Keys of dropped answers removed in the last DROPPED_KEEP_MS. The holder (`prune`) clears older markers.
+// Keys of dropped answers removed in the last DROPPED_KEEP_MS. The holder (`prune`) clears older markers. A folder
+// that could not be read is null (unknown), never "no markers": a correction of a removed dropped answer must wait.
 export function droppedKeys({ storeDir, fs, now = () => Date.now(), prune = false }) {
   const dir = droppedDir(storeDir)
   let names = []
-  try { names = fs.readdirSync(dir) } catch { return new Set() }
+  try { names = fs.readdirSync(dir) } catch (e) { return e?.code === 'ENOENT' ? new Set() : null }
   const out = new Set()
   for (const name of names) {
     let age = 0

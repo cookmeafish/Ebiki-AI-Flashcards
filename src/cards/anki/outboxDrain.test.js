@@ -410,6 +410,24 @@ describe('at-most-once on the Add mine too and correction paths (review of the f
     put(item('r-1-10', 10), item('r-2-10', 10))
     expect(drainWith(fakeAnki()).status().keys.sort()).toEqual(['r-1-10', 'r-2-10'])
   })
+  it('the status also lists keys already sent and removed, and dropped ones: absent is never "never queued"', async () => {
+    const anki = fakeAnki({ due: [11] })
+    put(item('r-3-11', 11))
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: transition(transition(item('r-3-12', 12), { type: 'conflict', review: { id: 9, ease: 3 } }, 1), { type: 'drop' }, 2) })
+    const d = drainWith(anki, { mirrorReadAt: () => Date.now() + 10 ** 12 })
+    await d.run(); await d.run() // sent, then removed with the dropped one once the copy was read
+    expect(Object.keys(items())).toEqual([])
+    expect(d.status().keys.sort()).toEqual(['r-3-11', 'r-3-12'])
+  })
+  it('a correction whose answer is gone waits while the dropped markers cannot be read', async () => {
+    const anki = fakeAnki({ due: [13] })
+    fs.mkdirSync(path.join(dir, 'outbox'), { recursive: true })
+    fs.writeFileSync(path.join(dir, 'outbox', 'dropped'), 'not a folder') // readdir fails with ENOTDIR
+    put(correction('c13', 13, 'r13'))
+    await drainWith(anki).run()
+    expect(items().c13.state).toBe('pending')
+    expect(answers(anki.calls)).toEqual([])
+  })
   it('Add mine too for a card deleted since: refused as deleted (an empty cardsInfo entry), never retried forever', async () => {
     const anki = fakeAnki({ deleted: [7] })
     writeItem({ storeDir: dir, fs, writeFileAtomic, item: conflicted('k7', 7) })

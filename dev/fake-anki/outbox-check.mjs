@@ -119,7 +119,10 @@ try {
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
-  const dismiss = async () => { for (let i = 0; i < 3; i++) { const c = page.getByRole('button', { name: /^continue$/i }); if (await c.count() && await c.first().isVisible()) { await c.first().click().catch(() => {}); await sleep(700) } else break } }
+  // The game's "Who is studying on this computer?" picker (another run in this folder can move player.json aside
+  // for a moment): pick the player already there, as a learner would.
+  const pickPlayer = async () => { if (await page.getByText('Who is studying on this computer?').count()) { await page.getByRole('radio').first().click().catch(() => page.locator('text=Ebiki learner').first().click().catch(() => {})); await sleep(800) } }
+  const dismiss = async () => { await pickPlayer(); for (let i = 0; i < 3; i++) { const c = page.getByRole('button', { name: /^continue$/i }); if (await c.count() && await c.first().isVisible()) { await c.first().click().catch(() => {}); await sleep(700) } else break } }
   const box = async () => { for (const sel of ['main input[placeholder^="Type your answer"]', 'main input[placeholder^="Try Again"]', 'main textarea[placeholder^="Type your answer"]']) { const el = await page.$(sel); if (el && await el.isVisible()) return el } return null }
   // One study run: start, answer up to `max` questions, press "Sync N now". Returns how many were answered.
   async function studyRun(label, max) {
@@ -128,6 +131,8 @@ try {
     await sleep(800)
     await dismiss()
     const now = page.getByRole('button', { name: /study now/i })
+    await sleep(1500)
+    await pickPlayer()
     if (await now.count()) await now.first().click()
     await sleep(1500)
     // The session setup screen: with the queue on and Anki closed, a calm line, never the "needs setting up" banner.
