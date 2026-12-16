@@ -6,6 +6,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { featureStore } from '../storage'
 import { shapeMap } from './map'
 import { isCareerMap } from './career'
+import { mapKindOf } from './cardSource'
 import { fnv } from './hash.js'
 
 export const LEGENDS_ID = 'legends'
@@ -65,8 +66,10 @@ export function updateMap(modeId, fn) {
 // ── A mode keeps BOTH a course and its own adventure ─────────────────────────────────────────────────────────
 // One map is on screen per mode; the other kind waits PARKED (park-<mode>-course / park-<mode>-adventure), whole,
 // with its progress (the owner: leaving career mode for the adventure must not throw the course away).
+// A deck's adventure has two kinds of its own (./cardSource.js): generated ('adventure', the older slot name) and built
+// from the deck's cards ('deck'). Switching the card source parks one and brings the other back the same way.
 const parkKey = (modeId, kind) => `park-${keyFor(modeId).slice(4)}-${kind}`
-const kindOf = (map) => (isCareerMap(map) ? 'course' : 'adventure')
+const kindOf = mapKindOf
 const parked = new Map() // key -> map | null (last read)
 async function readPark(key) {
   const r = await store.read(key)
@@ -88,13 +91,15 @@ async function park(key, map) {
 // { course, adventure } waiting for a mode (null = none), read once per mode.
 export function useParkedMaps(modeId) {
   useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn) }, () => version)
-  const kc = parkKey(modeId, 'course'); const ka = parkKey(modeId, 'adventure')
-  useEffect(() => { if (!parked.has(kc)) readPark(kc); if (!parked.has(ka)) readPark(ka) }, [kc, ka])
-  return { course: parked.get(kc) || null, adventure: parked.get(ka) || null }
+  const kc = parkKey(modeId, 'course'); const ka = parkKey(modeId, 'adventure'); const kd = parkKey(modeId, 'deck')
+  useEffect(() => { if (!parked.has(kc)) readPark(kc); if (!parked.has(ka)) readPark(ka); if (!parked.has(kd)) readPark(kd) }, [kc, ka, kd])
+  return { course: parked.get(kc) || null, adventure: parked.get(ka) || null, deck: parked.get(kd) || null }
 }
 // Swap the map on screen for the other kind: the shown one is parked FIRST (nothing is lost if a later write fails),
 // then the parked one (or none: the start screen) comes back. Resolves true when done.
-export function switchMapKind(modeId, to) {
+// `fresh`: the map to show when nothing of that kind is parked (a deck map just built, a generated map to plan); a
+// parked one always wins (its progress comes back).
+export function switchMapKind(modeId, to, { fresh = null } = {}) {
   const key = keyFor(modeId)
   const run = chain.then(async () => {
     const cur = await ensure(key, { fresh: true })
@@ -103,8 +108,9 @@ export function switchMapKind(modeId, to) {
     const back = await readPark(parkKey(modeId, to))
     if (!back.ok) return false
     if (cur.value && !(await park(parkKey(modeId, kindOf(cur.value)), cur.value))) return false
-    if (!(await store.write(key, back.value ?? null))) return false
-    cache.set(key, back.value ?? null)
+    const next = back.value ?? (fresh && kindOf(fresh) === to ? fresh : null)
+    if (!(await store.write(key, next))) return false
+    cache.set(key, next)
     if (back.value) { await store.write(parkKey(modeId, to), null); parked.set(parkKey(modeId, to), null) }
     notify()
     return true
@@ -126,7 +132,7 @@ export function moveCourse(fromId, toId) {
     if (isCareerMap(dst.value)) {
       if (!(await park(parkKey(toId, 'course'), course))) return false
     } else {
-      if (dst.value && !(await park(parkKey(toId, 'adventure'), dst.value))) return false
+      if (dst.value && !(await park(parkKey(toId, kindOf(dst.value)), dst.value))) return false
       if (!(await store.write(to, course))) return false
       cache.set(to, course)
     }

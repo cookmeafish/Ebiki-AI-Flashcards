@@ -2,6 +2,7 @@
 // page is shown, which region opens on it, what an island row says, where a result's Back goes. No React, no browser;
 // CareerMap.jsx and LegendsScreen.jsx read these. Tests: courseNav.test.js.
 import { isCareerMap, isFinalArea, currentIsland, currentRegion, currentSection, careerRegions, nextCareerStep } from './career'
+import { islandNumber } from './careerProgress'
 
 // The island and the "how regions work" line stay on the island page until this many of its steps are done: a learner
 // who only ever pressed Continue first sees the island page after lesson 1, and must still meet its intro there.
@@ -50,11 +51,11 @@ export function islandRowFacts(area, map) {
   return { ...facts, state: 'here', region: i >= 0 ? { n: regions[i].n || i + 1, of: regions.length } : null }
 }
 
-// Where a result screen's Back goes on a course: that island's page ("Back to Domain N"), or the overview for the
-// final raid ("Back to the map"). → { island, labelKey, n }
+// Where a result screen's Back goes on a course: that island's page ("Back to Island N", N its place among the
+// islands), or the overview for the final exam ("Back to the map"). → { island, labelKey, n }
 export function resultBack(map, result) {
   const a = islandFor(map, result?.area?.id)
-  return a ? { island: a.id, labelKey: 'lg_toIsland', n: a.number || '' } : { island: null, labelKey: 'lg_toMap', n: '' }
+  return a ? { island: a.id, labelKey: 'lg_toIsland', n: islandNumber(map, a) } : { island: null, labelKey: 'lg_toMap', n: '' }
 }
 
 // The course's next step when it lies on this island (the island page's "Up next here"), else null.
@@ -75,4 +76,15 @@ export function returnFocusStep(map, area, playedId, drawn) {
   const next = nextOnIsland(map, area?.id)
   if (next?.node && drawn(next.node.id)) return next.node.id
   return null
+}
+
+// Esc closes the island page and the lesson (journey item 23): a plain Esc only, never one a dialog, an overlay or a
+// nested handler took (`dialogOpen`, defaultPrevented), never mid IME composition, never while typing in a field.
+const FIELD_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT'])
+export function escClosesPage(e, { dialogOpen = false } = {}) {
+  if (!e || (e.key !== 'Escape' && e.key !== 'Esc')) return false
+  if (dialogOpen || e.defaultPrevented || e.isComposing) return false
+  const tg = e.target
+  if (tg && (FIELD_TAGS.has(String(tg.tagName || '').toUpperCase()) || tg.isContentEditable)) return false
+  return true
 }

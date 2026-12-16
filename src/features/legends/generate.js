@@ -17,6 +17,7 @@ import {
 } from './prompt'
 import { updateMap, peekMap, readStep, readStepAny, saveStep, stepSig } from './store'
 import { careerQuizItems, careerSampleMax } from './career'
+import { cardSourceOf } from './cardSource'
 
 export const KNOWLEDGE_CAP = { plan: 4000, area: 3000, quiz: 2500 }
 const running = new Map() // task key -> promise
@@ -71,6 +72,7 @@ async function detailOne(ctx, modeId, areaId) {
   const raw = await call(ctx, buildAreaPrompt(subject, area, {
     level: await levelText(ctx), knowledge: subject.knowledge(KNOWLEDGE_CAP.area),
     before: map.areas.slice(Math.max(0, i - 4), i).map((a) => a.title), later: map.areas.slice(i + 1, i + 4).map((a) => a.title),
+    gen: map.start?.gen, // "Generate new cards" settings (./cardSource.js)
   }), 'area', MAX_TOKENS.area)
   const detail = parseAreaDetail(ai.json(raw), ai.clean, { areaId })
   if (!detail) throw new Error(t('lg_errArea', { area: area.title }))
@@ -115,7 +117,8 @@ export function detailAreaNow(ctx, modeId, areaId) {
 // More areas once the learner reaches the last planned one.
 export async function extendIfNeeded(ctx, modeId) {
   const map = peekMap(modeId)
-  if (map && needsMoreAreas(map) && map.areas.length < AREAS.max * 2) await planMap(ctx, modeId, { more: true })
+  // A map built from the deck's own cards is never planned further by Ebi: it grows from the deck (./cardSource.js).
+  if (map && cardSourceOf(map) !== 'deck' && needsMoreAreas(map) && map.areas.length < AREAS.max * 2) await planMap(ctx, modeId, { more: true })
 }
 
 // Questions for a step (learn, practice, rule, boss), adapted to how well each item is known.

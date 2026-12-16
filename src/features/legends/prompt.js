@@ -2,13 +2,14 @@
 // `subject.isLanguage` only changes wording (a Spanish map teaches Spanish; a CompTIA map teaches CompTIA, never
 // "CompTIA vocabulary in Spanish"). Replies are parsed with ai.json and checked here before anything is shown.
 import { sanitizeQuestions, leaksAnswer } from '../kit/grade'
-import { MOTIFS, PALETTES, AREAS, ITEMS, NODES, LESSONS, PER_LESSON, STORY, CAN_DO, cleanBossName } from './map'
+import { MOTIFS, PALETTES, AREAS, ITEMS, NODES, LESSONS, STORY, CAN_DO, cleanBossName } from './map'
 import { TIERS } from './placement'
 import { tierInstruction, CLEAR_ANSWER_RULE, QUESTION_CHECK_RULES, TEACHING_STYLE_RULE, clampTier } from '../../utils/questionTier'
 import { cardGoal, goalLine } from '../../utils/questionGoal'
 import { styleLine, stageOf, subjectReviewLine, subjectGoalFallback } from '../../utils/teachStyle'
 import { distractorRule } from '../../utils/choicePool'
 import { canonKeys } from '../../utils/aiJson'
+import { genPlanLines, genAreaLines, perLessonRange } from './cardSource'
 
 // Roles pick the model tier like everywhere else: planning is `general`, questions are `study`, items that may
 // become cards are `deck` (they get memorized: the strongest tier).
@@ -189,6 +190,7 @@ export function buildMapPrompt(subject, { start, level = '', knowledge = '', aft
       subject.isLanguage
         ? `Each area is a real-life theme or skill in ${subject.learnLang} (greetings, food, travel, work, feelings, stories...). Include areas for rules too: grammar, orthography (spelling, accents, punctuation), and the forms the learner will need.`
         : `Each area is a coherent unit of ${subject.name}: concepts, principles, procedures, troubleshooting, real cases. Order them as a course would.`,
+      ...genPlanLines(start?.gen, subject),
       `"title": 2 to 5 words in ${subject.userLang}. "theme": one sentence in ${subject.userLang} saying what the area covers. "motif": the landscape that fits it best (it picks the area's picture and boss from the app's drawings), a DIFFERENT one for every area. "palette": the color mood.`,
       knowledge ? `The learner's own material (follow its order and topics):\n${knowledge}` : '',
     ].filter(Boolean).join('\n'),
@@ -212,7 +214,10 @@ export function buildBossNamePrompt(subject, area) {
 }
 export const parseBossName = (raw, clean) => cleanBossName(raw?.name, clean)
 
-export function buildAreaPrompt(subject, area, { level = '', knowledge = '', before = [], later = [] } = {}) {
+export function buildAreaPrompt(subject, area, { level = '', knowledge = '', before = [], later = [], gen = null } = {}) {
+  // The "Generate new cards" settings (./cardSource.js): the defaults leave this prompt exactly as it was.
+  const per = perLessonRange(gen)
+  const perText = per.min === per.max ? `${per.min}` : `${per.min} or ${per.max}`
   return {
     system: `You write the lessons of one area of a learning app's map. Reply with JSON only: {"items": [{"kind": "term"|"rule"|"skill", "front": "...", "back": "..."}], "boss": "...", "nodes": [{"kind": "learn"|"scene"|"rule"|"talk"|"adventure", "title": "...", "items": [<1-based item numbers>], "goal": "..."}], "story": ["...", "...", "..."], "canDo": ["...", "..."], "bonus": {"front": "...", "back": "..."}}. Accuracy matters: the learner memorizes the items and may add them to flashcards. Never invent a word, rule or fact. ${NO_DASH}`,
     user: [
@@ -222,11 +227,11 @@ export function buildAreaPrompt(subject, area, { level = '', knowledge = '', bef
       level ? `Learner: ${level}.` : '',
       before.length ? `Earlier areas (already covered, do not repeat): ${before.join('; ')}` : '',
       later.length ? `Later areas (leave their topics for them): ${later.join('; ')}` : '',
-      `items: ${LESSONS * PER_LESSON.min} to ${LESSONS * PER_LESSON.max} things this area teaches, as flashcards.`,
+      per.min === per.max ? `items: ${LESSONS * per.min} things this area teaches, as flashcards.` : `items: ${LESSONS * per.min} to ${LESSONS * per.max} things this area teaches, as flashcards.`,
       subject.isLanguage
         ? `"front" = the ${subject.learnLang} word, phrase or pattern (a rule item: a question naming the rule). "back" = in ${subject.userLang}: the meaning, then one short ${subject.learnLang} example sentence with its translation. Separate lines with \\n. Include at least one "rule" item (grammar or orthography) the area needs.`
         : `"front" = a term, a principle or a question about a procedure, in ${subject.userLang} (terms stay as the field writes them). "back" = a clear explanation in ${subject.userLang}, then one concrete example. Separate lines with \\n. Include at least one "rule" item (a principle or rule of thumb).`,
-      `nodes: EXACTLY ${LESSONS} levels climbed in order, then the app adds a boss test itself. EVERY level teaches ${PER_LESSON.min} or ${PER_LESSON.max} NEW items that no earlier level taught (each item belongs to exactly one level; together the levels cover every item) and then quizzes them, so never a level that only repeats earlier items. Kinds: "learn" (most levels), exactly one "rule" (it teaches the rule item(s)) and exactly one "scene" (a short ${subject.isLanguage ? 'story' : 'case study'} that brings in its own new items). Order from easiest to hardest. Add one optional "talk" step as well (a short conversation on the area's topic, items = the ones it practices; it is not one of the ${LESSONS}). "title": 2 to 4 words in ${subject.userLang} naming what THAT level teaches. "items": the 1-based numbers of the items the level teaches.`,
+      `nodes: EXACTLY ${LESSONS} levels climbed in order, then the app adds a boss test itself. EVERY level teaches ${perText} NEW items that no earlier level taught (each item belongs to exactly one level; together the levels cover every item) and then quizzes them, so never a level that only repeats earlier items. Kinds: "learn" (most levels), exactly one "rule" (it teaches the rule item(s)) and exactly one "scene" (a short ${subject.isLanguage ? 'story' : 'case study'} that brings in its own new items). Order from easiest to hardest. Add one optional "talk" step as well (a short conversation on the area's topic, items = the ones it practices; it is not one of the ${LESSONS}). "title": 2 to 4 words in ${subject.userLang} naming what THAT level teaches. "items": the 1-based numbers of the items the level teaches.`,
       `Add one optional "adventure" step too (not one of the ${LESSONS}): an open real-life mission where the learner uses the area's items their own way. "title": 2 to 4 words in ${subject.userLang}. "goal": ONE sentence in ${subject.userLang} saying what to achieve, never how or with which words (for example "Buy two tickets to the museum and ask when it closes."). "items": the numbers it practices.`,
       subject.isLanguage
         ? `"story": the area's short story, ${STORY.lines} lines in ${subject.learnLang}, simple enough for the learner's level, using several of the items (it opens the area).`
@@ -236,6 +241,7 @@ export function buildAreaPrompt(subject, area, { level = '', knowledge = '', bef
         ? `"bonus": ONE extra authentic ${subject.learnLang} phrase or saying that fits the area and is NOT one of the items (a treasure the learner finds): "front" the phrase, "back" its meaning and when natives say it, in ${subject.userLang}.`
         : `"bonus": ONE extra surprising fact or rule of thumb that fits the area and is NOT one of the items: "front" a short title, "back" the explanation in ${subject.userLang}.`,
       bossLine(subject),
+      ...genAreaLines(gen, subject),
       TEACHING_STYLE_RULE,
       knowledge ? `The learner's own material (prefer its content and wording):\n${knowledge}` : '',
     ].filter(Boolean).join('\n'),

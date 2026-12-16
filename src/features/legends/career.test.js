@@ -707,3 +707,30 @@ describe('domain pictures are chosen at render time', () => {
     expect(careerTopicArt({}, { number: 1 })).toBe('')
   })
 })
+
+describe('refreshCourseText: an island\'s blurb follows the shipped package', () => {
+  it('takes a changed theme from the package, keeps the map otherwise', async () => {
+    const { refreshCourseText } = await import('./career')
+    const map = { career: { id: 'c' }, areas: [{ id: 'a1', theme: 'old words', nodes: [1] }, { id: 'a2', theme: 'same' }, { id: 'final', final: true, theme: '' }] }
+    const pkg = { areas: [{ id: 'a1', theme: 'new words' }, { id: 'a2', theme: 'same' }] }
+    const out = refreshCourseText(map, pkg)
+    expect(out).not.toBe(map)
+    expect(out.areas[0]).toEqual({ id: 'a1', theme: 'new words', nodes: [1] })
+    expect(out.areas[1]).toBe(map.areas[1])
+    expect(out.areas[2]).toBe(map.areas[2])
+  })
+  it('returns the same map when nothing changed or there is no package', async () => {
+    const { refreshCourseText } = await import('./career')
+    const map = { career: { id: 'c' }, areas: [{ id: 'a1', theme: 'x' }] }
+    expect(refreshCourseText(map, { areas: [{ id: 'a1', theme: 'x' }] })).toBe(map)
+    expect(refreshCourseText(map, { areas: [{ id: 'a1', theme: '' }] })).toBe(map)
+    expect(refreshCourseText(map, null)).toBe(map)
+  })
+  it('updates a story the map already carries', async () => {
+    const { refreshCourseText } = await import('./career')
+    const map = { career: { id: 'c' }, areas: [{ id: 'a1', theme: 'x', story: ['old'] }, { id: 'a2', theme: 'y' }] }
+    const out = refreshCourseText(map, { areas: [{ id: 'a1', theme: 'x', story: ['new'] }, { id: 'a2', theme: 'y', story: ['s'] }] })
+    expect(out.areas[0].story).toEqual(['new'])
+    expect(out.areas[1]).toBe(map.areas[1])
+  })
+})

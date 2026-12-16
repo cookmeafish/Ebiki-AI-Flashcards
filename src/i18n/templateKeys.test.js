@@ -12,6 +12,7 @@ import { POWER_IDS, POWERS } from '../features/legends/powers'
 import { POWER_FX, POWER_PROC } from '../features/legends/impact/PowerFx'
 import { NODE_KINDS, CODEX_TIERS } from '../features/legends/map'
 import { ACRONYM_TIERS } from '../features/legends/career'
+import { GEN_OPTIONS } from '../features/legends/cardSource'
 import { EBI_V2_AXES } from '../features/legends/ebiV2'
 import { HEADS } from '../features/legends/abilities/chimera'
 import { REASON_KEYS, GOAL_KEYS } from '../features/legends/Questionnaire'
@@ -65,6 +66,7 @@ const FAMILIES = {
   'course acronym tiers': ACRONYM_TIERS.flatMap((k) => [`lg_acrTier_${k}`, `lg_acrTierHint_${k}`]),
   'codex tiers':CODEX_TIERS.map((k) => `lg_tier_${k}`),
   'learner bands': [...LANGUAGE_BANDS, ...GENERAL_BANDS].map((b) => `lg_band_${b.key}`),
+  'card source: Generate options': [...GEN_OPTIONS.kinds.map((k) => `lg_genKinds_${k}`), ...GEN_OPTIONS.level.map((k) => `lg_genLevel_${k}`), ...GEN_OPTIONS.perLesson.map((k) => `lg_genPer_${k}`)],
   'evidence sources': contextSources(FULL_SNAPSHOT).map((id) => `lg_src_${id}`),
   'questionnaire answers': [...REASON_KEYS.map((r) => `lg_reason_${r.key}`), ...GOAL_KEYS.flatMap((g) => [`game_goal_${g.key}`, `lg_goalDesc_${g.key}`])],
   'map edit marks': literalList('features/legends/EditPanel.jsx', 'KIND').map((k) => `lg_edit_${k}`),

@@ -2,7 +2,7 @@
 // General (works with no key and no map, e.g. to show the asset view), CHEAT_CLICKS times quickly;
 // while on, the map and the steps show small ⚡ buttons and Settings > General shows a card to turn it off.
 // Stored in the feature settings (config.json `features.legends.cheats`).
-import { useRef } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 import { C, FONT, RADIUS } from '../../config/tokens'
 import { useFeatureCtx, featureCfg } from '../registry'
 import { LEGENDS_ID } from './store'
@@ -11,6 +11,26 @@ export const CHEAT_CLICKS = 7
 export const CHEAT_WINDOW_MS = 3000
 
 export const cheatsOn = (ctx) => !!ctx && featureCfg(ctx, LEGENDS_ID).cheats === true
+
+// THE ONE "TEST TOOLS" PILL (course screens, redesign Task 7): with cheat mode on, the course home and island pages show
+// one purple pill; the ⚡ buttons appear only while it is open (they were scattered over every locked step). Open or
+// closed is shared by both screens for this page life.
+let toolsOpen = false
+const toolsSubs = new Set()
+const setToolsOpen = (v) => { toolsOpen = v; toolsSubs.forEach((f) => f()) }
+export function useTestTools() {
+  const open = useSyncExternalStore((f) => { toolsSubs.add(f); return () => toolsSubs.delete(f) }, () => toolsOpen, () => false)
+  return [open, () => setToolsOpen(!toolsOpen)]
+}
+export function TestToolsPill({ t, open, onToggle }) {
+  return (
+    <button type="button" aria-pressed={open} data-test-tools-pill="" onClick={onToggle}
+      style={{ fontFamily: FONT.body, fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: RADIUS.pill, whiteSpace: 'nowrap', cursor: 'pointer',
+        border: `1px dashed color-mix(in srgb, ${C.purple} 55%, transparent)`, background: `color-mix(in srgb, ${C.purple} ${open ? 22 : 10}%, transparent)`, color: C.purple }}>
+      ⚡ {t('lgc_testToolsOn')} {open ? '▾' : '▸'}
+    </button>
+  )
+}
 
 // Count quick clicks on the map title; the CHEAT_CLICKS-th one flips cheat mode.
 export function useCheatToggle(ctx) {

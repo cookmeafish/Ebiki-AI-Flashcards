@@ -43,6 +43,10 @@ export const CAREER_FINAL_MOTIF = 'ophanim'
 // no logos). Chosen at RENDER time, never stored in the map, so older saved maps get them too; a course or domain
 // with no entry keeps its adventure banner. Design: docs/plans/2026-11-15-domain-pictures.md.
 export const CAREER_TOPICS = ['concepts', 'threats', 'architecture', 'operations', 'governance']
+// The final exam's picture (the course home's Final tile), same folder and rules as the topic pictures.
+export const CAREER_FINAL_ART = 'final'
+// Its sealed look while locked: its own drawing (fires out, the eye shut), never a filter over the lit one.
+export const CAREER_FINAL_LOCKED_ART = 'final-locked'
 export const CAREER_TOPIC_ART = {
   'security-plus-sy0-701': ['concepts', 'threats', 'architecture', 'operations', 'governance'],
 }
@@ -280,6 +284,21 @@ export function addAcronymTrack(map, pkg) {
     return hasTrack ? appendAcronyms(a, src.acronyms) : withAcronyms(a, src.acronyms)
   })
   return { ...map, areas, career: { ...map.career, acronyms: true, acronymCount: total, ...(pkgTiered ? { acronymOrder: ACRONYM_ORDER } : {}) } }
+}
+// An island's blurb (theme) and story are copied into the map when the course starts; a newer package's wording replaces it (the
+// course's words are not progress). Pure; returns the map itself when nothing changed or the package has no text.
+export function refreshCourseText(map, pkg) {
+  if (!isCareerMap(map) || !pkg?.areas) return map
+  let changed = false
+  const areas = map.areas.map((a) => {
+    const src = pkg.areas.find((x) => x.id === a.id)
+    const theme = src?.theme && src.theme !== a.theme ? { theme: src.theme } : null
+    const story = Array.isArray(src?.story) && src.story.length && Array.isArray(a.story) && JSON.stringify(src.story) !== JSON.stringify(a.story) ? { story: src.story } : null
+    if (!theme && !story) return a
+    changed = true
+    return { ...a, ...theme, ...story }
+  })
+  return changed ? { ...map, areas } : map
 }
 // A newer package adds acronyms to an island whose track has progress: they come as NEW sets after the old ones (old
 // sets untouched) and join the drills. Pure; returns the area itself when nothing is new.

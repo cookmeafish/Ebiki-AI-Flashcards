@@ -66,3 +66,33 @@ describe('a course in a language mode moves to its own mode', () => {
     expect(disk.get('map-33').areas[0].id).toBe('a1')
   })
 })
+
+// Task 10 (./cardSource.js): switching where a deck's cards come from never throws a map away.
+describe('generated cards and the deck\'s own cards in one deck', () => {
+  const deckMap = (modeId, id = 'cards-1') => ({ version: MAP_VERSION, modeId, source: 'deck', areas: [area(id)] })
+  it('switching to the deck parks the generated map and shows the fresh deck map', async () => {
+    disk.set('map-41', { ...adventure(41), areas: [area('a1', true)] })
+    expect(await switchMapKind(41, 'deck', { fresh: deckMap(41) })).toBe(true)
+    expect(disk.get('map-41').source).toBe('deck')
+    expect(disk.get('park-41-adventure').areas[0].nodes[0].status).toBe('done')
+  })
+  it('switching back brings the generated map back with its progress, and the deck map waits parked', async () => {
+    disk.set('map-41', deckMap(41)); disk.set('park-41-adventure', { ...adventure(41), areas: [area('a1', true)] })
+    expect(await switchMapKind(41, 'adventure', { fresh: adventure(41) })).toBe(true) // a parked map beats a fresh one
+    expect(disk.get('map-41').areas[0].nodes[0].status).toBe('done')
+    expect(disk.get('park-41-deck').source).toBe('deck')
+    expect(disk.has('park-41-adventure')).toBe(false)
+  })
+  it('a fresh map of the wrong kind is never shown', async () => {
+    disk.set('map-41', adventure(41))
+    expect(await switchMapKind(41, 'deck', { fresh: adventure(41) })).toBe(true)
+    expect(disk.has('map-41')).toBe(false)
+    expect(disk.get('park-41-adventure').areas[0].id).toBe('a1')
+  })
+  it('a course moved into a deck whose map is built from its cards parks that map in the deck slot', async () => {
+    disk.set('map-33', course(33)); disk.set('map-31', deckMap(31))
+    expect(await moveCourse(33, 31)).toBe(true)
+    expect(disk.get('park-31-deck').source).toBe('deck')
+    expect(disk.has('park-31-adventure')).toBe(false)
+  })
+})

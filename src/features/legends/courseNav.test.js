@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { islandFor, stepIsland, islandOpenRegion, islandRowFacts, resultBack, nextOnIsland, introShown, returnFocusStep, islandCurrent, INTRO_UNTIL } from './courseNav'
+import { islandFor, stepIsland, islandOpenRegion, islandRowFacts, resultBack, nextOnIsland, introShown, returnFocusStep, islandCurrent, INTRO_UNTIL, escClosesPage } from './courseNav'
 
 // An invented two-island course (never a real one): island A has two regions of two lessons and a boss each, then its
 // raid; island B one region; the final raid last.
@@ -94,7 +94,8 @@ describe('islandRowFacts: what a row says', () => {
 describe('resultBack and nextOnIsland', () => {
   it('an island step goes back to its island page, the final raid to the overview', () => {
     const m = returning()
-    expect(resultBack(m, { area: { id: 'a' } })).toEqual({ island: 'a', labelKey: 'lg_toIsland', n: '1.0' })
+    // The island's place (1, 2, 3...), never the package's "1.0" domain number (Task 8: "Back to Island 1").
+    expect(resultBack(m, { area: { id: 'a' } })).toEqual({ island: 'a', labelKey: 'lg_toIsland', n: 1 })
     expect(resultBack(m, { area: { id: 'final', final: true } })).toEqual({ island: null, labelKey: 'lg_toMap', n: '' })
     expect(resultBack(m, { area: { id: 'gone' } }).island).toBe(null)
   })
@@ -119,5 +120,25 @@ describe('the island intro and the return focus', () => {
     expect(returnFocusStep(m, a, 'a-l4', () => true)).toBe('a-l4')
     expect(returnFocusStep(m, a, 'a-b1', (id) => id !== 'a-b1')).toBe('a-l5')
     expect(returnFocusStep(m, a, 'a-b1', () => false)).toBe(null)
+  })
+})
+
+describe('escClosesPage: Esc leaves the island and lesson pages, never a dialog or a text field', () => {
+  const tgt = (tagName = 'BODY', extra = {}) => ({ tagName, isContentEditable: false, ...extra })
+  it('a plain Esc closes the page', () => {
+    expect(escClosesPage({ key: 'Escape', target: tgt() })).toBe(true)
+    expect(escClosesPage({ key: 'Esc', target: tgt('BUTTON') })).toBe(true)
+  })
+  it('other keys never do', () => {
+    expect(escClosesPage({ key: 'Enter', target: tgt() })).toBe(false)
+  })
+  it('not while a dialog is open, nor after another handler took the key, nor mid IME composition', () => {
+    expect(escClosesPage({ key: 'Escape', target: tgt() }, { dialogOpen: true })).toBe(false)
+    expect(escClosesPage({ key: 'Escape', target: tgt(), defaultPrevented: true })).toBe(false)
+    expect(escClosesPage({ key: 'Escape', target: tgt(), isComposing: true })).toBe(false)
+  })
+  it('not while typing in a field', () => {
+    for (const tag of ['INPUT', 'TEXTAREA', 'SELECT']) expect(escClosesPage({ key: 'Escape', target: tgt(tag) }), tag).toBe(false)
+    expect(escClosesPage({ key: 'Escape', target: tgt('DIV', { isContentEditable: true }) })).toBe(false)
   })
 })

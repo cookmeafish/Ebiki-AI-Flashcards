@@ -39,7 +39,7 @@ export function contrast(a, b) {
 }
 
 // Text tokens used for small text (labels, hints, chips, ghost buttons) and the backgrounds they sit on.
-export const TEXT_TOKENS = ['ink', 'ink-dim', 'ink-faint', 'success', 'warning', 'danger', 'info', 'purple', 'teal']
+export const TEXT_TOKENS = ['ink', 'ink-dim', 'ink-faint', 'success', 'warning', 'danger', 'info', 'purple', 'teal', 'pink']
 export const SURFACES = ['bg', 'surface', 'surface-alt', 'surface-sunken', 'surface-raised']
 // The brand red is the app's identity (#DF2540 light): held to AA on cards, and to 4.2 on the page background.
 export const BRAND_MIN_ON_BG = 4.2

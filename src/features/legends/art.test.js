@@ -275,8 +275,8 @@ describe('path data', () => {
 // generic symbols, safe to show as an <img>.
 describe('course domain pictures', () => {
   it('every topic file exists and is a plain, still drawing', async () => {
-    const { CAREER_TOPICS } = await import('./career')
-    for (const topic of CAREER_TOPICS) {
+    const { CAREER_TOPICS, CAREER_FINAL_ART, CAREER_FINAL_LOCKED_ART } = await import('./career')
+    for (const topic of [...CAREER_TOPICS, CAREER_FINAL_ART, CAREER_FINAL_LOCKED_ART]) {
       const svg = read(`/assets/legends/career/${topic}.svg`)
       expect(svg, topic).toMatch(/^<svg[\s\S]*<\/svg>\s*$/)
       expect(svg, topic).toMatch(/viewBox="0 0 \d+ \d+"/)

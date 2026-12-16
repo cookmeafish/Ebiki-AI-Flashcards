@@ -16350,6 +16350,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
       // What to show for a failed call: the app's friendly provider/network text (never "API 500: {...}"), else the
       // error's own message. The same classifier as the app's toast (kit/aiError.js).
       errorText: (e) => aiErrorText(tLiveRef.current, e),
+      // Close the toast an AI call raised (never another notice): a feature that shows the same failure on its page, or
+      // has moved past it (a fallback that worked), calls it so the toast doesn't say it twice or linger.
+      clearError: () => setAiErrorNotice((prev) => (prev && prev === aiCallErrorRef.current ? null : prev)),
       // The teaching fact check (Settings, on by default): resolves to [{ quote, fix }] notes, [] when off or clean.
       factCheck: (opts) => factCheckNotes(opts || {}),
     },

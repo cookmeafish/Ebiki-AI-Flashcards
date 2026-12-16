@@ -3,7 +3,9 @@
 // drill, offered only when the learned language writes accents).
 import { C, FONT } from '../../config/tokens'
 import { useFeatureCtx, featureCfg } from '../registry'
-import { LEGENDS_ID } from './store'
+import { LEGENDS_ID, useLegendsMap } from './store'
+import { isCareerMap } from './career'
+import { CardSourceSettings } from './CardSourceChoice'
 import { RAID, raidRunSize } from './raid'
 import { useCheatToggle, cheatsOn } from './CheatUI'
 import { langDisplayName } from '../../config/languages'
@@ -23,6 +25,7 @@ function Check({ checked, onChange, label, desc }) {
 export default function LegendsSettingsCard({ card, fieldLabel, hint }) {
   const ctx = useFeatureCtx()
   const titleClick = useCheatToggle(ctx)
+  const { map, loaded } = useLegendsMap(ctx?.subject?.modeId)
   if (!ctx) return null
   const { t, subject } = ctx
   const cfg = featureCfg(ctx, LEGENDS_ID)
@@ -50,6 +53,17 @@ export default function LegendsSettingsCard({ card, fieldLabel, hint }) {
       </label>
       {subject?.accents && (
         <Check checked={subject.strictAccents !== false} onChange={(v) => subject.setStrictAccents?.(v)} label={t('lg_setAccents', { lang: langDisplayName(subject.learnLang, ctx.lang) })} desc={t('lg_setAccentsDesc')} />
+      )}
+      {/* WHERE THIS DECK'S ADVENTURE GETS ITS CARDS (Task 10): the same tiles as the adventure's start and its map. A
+          course brings its own cards (not shown); no map yet: it is asked when the adventure starts. */}
+      {loaded && !isCareerMap(map) && (
+        <div data-settings-source="" style={{ marginTop: 16, display: 'grid', gap: 8 }}>
+          <span>
+            <span style={{ display: 'block', fontFamily: FONT.body, fontWeight: 800, fontSize: 13.5, color: C.ink }}>{t('lg_srcSetting')}{subject?.label ? ` · ${subject.label}` : ''}</span>
+            <span style={{ display: 'block', fontSize: 12.5, color: C.inkDim, lineHeight: 1.45 }}>{t(map ? 'lg_srcSettingDesc' : 'lg_srcSettingNoMap')}</span>
+          </span>
+          {map && <CardSourceSettings ctx={ctx} map={map} onSwitched={() => ctx.notify?.(t('lg_srcSwitched'))} />}
+        </div>
       )}
     </div>
   )

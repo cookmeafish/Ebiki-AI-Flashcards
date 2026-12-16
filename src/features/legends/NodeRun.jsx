@@ -8,7 +8,7 @@ import { C, FONT, RADIUS } from '../../config/tokens'
 import { poseFile } from '../../config/shrimp'
 import { speak } from '../../speech'
 import { useFocusHold } from '../registry'
-import { ChunkyButton, EbiSays, ProgressBar, Card, tCount } from '../ui'
+import { ChunkyButton, EbiSays, ProgressBar, Card } from '../ui'
 import { QuizRunner, RuleCardButton, buildScenePrompt, parseScene, voiceFor, SCENE_ROLE, SCENE_JOBS, SCENE_MAX_TOKENS, judgeStrike, fightCtx, generationKey } from '../kit'
 import FightSettings from './FightSettings'
 import DeckNote from '../kit/DeckNote'
@@ -17,11 +17,11 @@ import { gradeAnswer, gradeFromStrike } from '../../config/grading'
 import { learnerLevelLine } from '../kit/learnerStore'
 import { makeQuiz, sceneFor, ensureBossName, KNOWLEDGE_CAP } from './generate'
 import { itemIdFor } from './prompt'
-import { addItemsToDeck, liveItems, isAdding, linkExisting } from './deck'
+import { addItemsToDeck, liveItems, isAdding } from './deck'
 import Talk from './Talk'
 import { BossIntro, BossArena, BossEnd, bossOdds, forgivenMisses } from './BossArena'
 import { weakItems, WEAK_BONUS_LIVES, PASS, spendHelper } from './map'
-import { raidLook, learnNeighbours } from './career'
+import { raidLook } from './career'
 import { powerHint } from './powers'
 import { DAMAGE } from './abilities/_rules'
 import { newFight, strike, fightOutcome, phaseOf, healthLeft, attackSlot, canAttack, weakTo, effortOf, ATTACK_LIVES, refundRunningFight, strikeCost } from './fight'
@@ -30,10 +30,10 @@ import { itemSections, SECTION_ICON } from '../kit/itemSections'
 import { islandVoice } from '../kit/taunt'
 import { RAID_VOICE_RULES, STOCK_WORDS } from './raidVoices'
 import { useFightCheck, useBossTaunt, useArenaPin, TauntBubble, FightNotice, MissTools } from './FightExtras'
-import NeedKey from './NeedKey'
 import { FIGHT_EXTRAS, fightExtrasFor, expectedOf, isWrongish, learnItemFor } from './fightCheck'
 import { updateMap, peekMap, LEGENDS_ID } from './store'
 import { CheatButton, CheatRow } from './CheatUI'
+import LessonScreen, { LessonFrame, useLinkExisting } from './LessonScreen'
 
 // A new screen starts at its top: the Legends screen's scroll box kept the last one's position (a step's result
 // opened scrolled down by the quiz before it). LegendsScreen renders one marker per view; a step's own phases
@@ -156,27 +156,6 @@ export function ItemCard({ it, t, ctx, modeId, areaId, startOpen = false, relate
       {learnOpen && ctx && <LearnItPanel ctx={ctx} item={{ front: it.front, back: it.back, noteId: it.cardNoteId || null, related }} onClose={() => setLearnOpen(false)} />}
     </div>
   )
-}
-
-// Items already cards in the mode's deck show "In your deck" without a click (deck.js linkExisting): once per list and
-// deck, in the background; the caller re-renders when something was linked.
-function useLinkExisting(ctx, modeId, areaId, itemIds) {
-  const [, force] = useState(0)
-  const deck = ctx?.subject?.modeDeck
-  const key = `${modeId}|${areaId}|${deck}|${ctx?.ankiConnected}|${(itemIds || []).join(',')}`
-  useEffect(() => {
-    if (!ctx || !deck || ctx.ankiConnected === false) return undefined
-    let live = true
-    linkExisting(ctx, modeId, areaId, liveItems(modeId, areaId, itemIds)).then((n) => { if (live && n) force((x) => x + 1) })
-    return () => { live = false }
-  }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
-}
-
-// A lesson's item cards, with the in-deck check.
-function LessonItems({ ctx, t, modeId, area, ids }) {
-  useLinkExisting(ctx, modeId, area.id, ids)
-  // Cards stay collapsed (the owner's rule); each collapsed card shows its Learn it and Memory hook buttons in its header.
-  return <div style={{ display: 'grid', gap: 10 }}>{liveItems(modeId, area.id, ids).map((it) => <ItemCard key={it.id} it={it} t={t} ctx={ctx} modeId={modeId} areaId={area.id} related={learnNeighbours(area, it)} />)}</div>
 }
 
 // Every item of a list, each with its own add, then "Add all" for the rest (the boss result's area cards).
@@ -467,7 +446,7 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
         if (my !== seq.current) return
         setQuestions(qs); setPhase('quiz')
       }
-    } catch (e) { if (my === seq.current) { setError(ctxErrorText(ctx, e)); setPhase('error') } }
+    } catch (e) { if (my === seq.current) { setError(ctxErrorText(ctx, e)); setPhase('error'); ctx.ai?.clearError?.() } } // said once, on the page
   }
   useEffect(() => { if (phase === 'loading') load(); return () => { seq.current++ } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   // A fight setting that changes what the questions are written in (learned language, "Ebi speaks", dialect), changed
@@ -526,40 +505,22 @@ function NodeRunBody({ ctx: rawCtx, modeId, area, node, misses = [], onFinish, o
   if (phase === 'talk') return <Talk ctx={ctx} area={area} node={node} items={items} onFinish={onFinish} onQuit={onQuit} />
 
   if (phase === 'teach') {
-    return (
-      <div style={{ maxWidth: 680, margin: '0 auto', display: 'grid', gap: 14 }}>
-        <button onClick={onQuit} style={{ fontFamily: FONT.body, justifySelf: 'start', border: 'none', background: 'transparent', color: C.inkDim, fontWeight: 800, cursor: 'pointer', fontSize: 13 }}>← {backLabel || t('lg_toMap')}</button>
-        {/* Which lesson this is (the screen said only "Here are 3 new things"). */}
-        {node.title && (
-          <div>
-            <h2 style={{ margin: 0, fontFamily: FONT.display, fontWeight: 900, fontSize: 22, color: C.ink, lineHeight: 1.2 }}>📘 {t('lg_continueLesson', { title: node.title })}</h2>
-            <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 700 }}>{area.title}</div>
-          </div>
-        )}
-        <EbiSays pose={poseFile(node.kind === 'rule' ? 'science' : 'book')}>{node.kind === 'rule' ? t('lg_teachRule') : tCount(t, 'lg_teachLearn', teachItems.length)}</EbiSays>
-        <LessonItems ctx={ctx} t={t} modeId={modeId} area={area} ids={teachItems.map((it) => it.id)} />
-        <details style={{ fontSize: 13, color: C.inkDim }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 700 }}>➕ {t('lg_addCardsLater')}</summary>
-          <div style={{ marginTop: 8 }}><AddToDeck ctx={ctx} modeId={modeId} areaId={area.id} itemIds={teachItems.map((it) => it.id)} /></div>
-        </details>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          {!ai.hasKey && <NeedKey ctx={ctx} textKey="lg_quizNeedsKey" style={{ flex: '1 1 220px' }} />}
-          <ChunkyButton onClick={load} color={C.success} disabled={!ai.hasKey} data-toast-avoid="">{t('lg_startQuestions')}</ChunkyButton>
-        </div>
-      </div>
-    )
+    // The focused lesson screen (LessonScreen.jsx): read each card, then Start the quiz.
+    return <LessonScreen ctx={ctx} modeId={modeId} area={area} node={node} items={teachItems} onStart={load} onQuit={onQuit} />
   }
 
   if (phase === 'error') {
-    return (
-      <div style={{ maxWidth: 560, margin: '40px auto', display: 'grid', gap: 14 }}>
+    const body = (
+      <div style={{ maxWidth: 560, width: '100%', margin: teaches ? '8px 0 0' : '40px auto', display: 'grid', gap: 14 }}>
         <EbiSays pose={poseFile('confused')}>{error}</EbiSays>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-          <ChunkyButton variant="ghost" color={C.inkDim} onClick={onQuit}>{backLabel || t('lg_toMap')}</ChunkyButton>
+        <div style={{ display: 'flex', gap: 10, justifyContent: teaches ? 'flex-start' : 'flex-end', flexWrap: 'wrap' }}>
+          <ChunkyButton variant="ghost" color={C.inkDim} onClick={teaches ? () => setPhase('teach') : onQuit}>{teaches ? t('lgc_backToCards') : backLabel || t('lg_toMap')}</ChunkyButton>
           <ChunkyButton onClick={load} color={C.success}>{t('lg_retry')}</ChunkyButton>
         </div>
       </div>
     )
+    // A lesson's quiz that could not be made keeps the lesson's frame (close, progress, its name), like the quiz itself.
+    return teaches ? <LessonFrame ctx={ctx} modeId={modeId} area={area} node={node} items={teachItems} onQuit={onQuit}>{body}</LessonFrame> : body
   }
 
   if (phase === 'loading') {

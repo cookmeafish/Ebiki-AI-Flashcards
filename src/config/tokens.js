@@ -37,6 +37,8 @@ export const C = {
   teal: 'var(--c-teal)',
   tealDark: 'var(--c-teal-dark)',
   tealTint: 'rgba(17,168,160,.10)',
+  // A fifth accent (a Legends course's islands: one color each); a text token like teal (contrast.test.js).
+  pink: 'var(--c-pink)',
 
   // ── Semantic ──
   success: 'var(--c-success)',

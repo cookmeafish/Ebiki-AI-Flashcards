@@ -7,6 +7,7 @@ import { C, FONT, RADIUS } from '../../config/tokens'
 import { poseFile, shrimpUrl } from '../../config/shrimp'
 import { useFeatureCtx, useIntent, featureCfg, useNavEntry, navPushUnder, activityBusyNow, useActivityBusy } from '../registry'
 import { islandFor, stepIsland, resultBack } from './courseNav'
+import { islandNumber } from './careerProgress'
 import { setLegendsLive, legendsLive, onLegendsLive, legendsSecretHeld } from './helpContext'
 import { EVENTS } from '../events'
 import { ChunkyButton, EbiSays, Card } from '../ui'
@@ -25,10 +26,12 @@ import { MissTools, useFightWords } from './FightExtras'
 import { FIGHT_EXTRAS, isWrongish, appealOpen, learnItemFor } from './fightCheck'
 import { planMap, detailAreas, extendIfNeeded, detailAreaNow, forgetRunning } from './generate'
 import Questionnaire from './Questionnaire'
+import { SourceStart, readDeckNotes, deckNames } from './CardSourceChoice'
+import { cardSourceOf, deckNeedsMore, appendDeckAreas, genIsDefault } from './cardSource'
 import Placement from './PlacementExam'
 import MapView, { adventureStepLabel } from './MapView'
 import { loadCareer, availableCareers, regionBossName, careerStepLabel } from './CareerMap'
-import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
+import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, refreshCourseText, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
 import { chooseCourseDeck, prepareCourseDeck } from './deck'
 import NodeRun, { ItemAddList, NewQuestionsButton, ScrollTop } from './NodeRun'
 import EditPanel from './EditPanel'
@@ -232,7 +235,7 @@ const RUNNING_VIEWS = new Set(['node', 'placement', 'raid'])
 // The history entry a view belongs to: the map, the asset view, the edit panel, or 'activity' (a step, fight, raid,
 // test, questionnaire or a result screen, which cannot be reopened later).
 const navPage = (view) => (view === 'map' || view === 'intro' ? 'map' : view === 'assets' || view === 'edit' ? view : 'activity')
-const BUSY_VIEWS = new Set(['node', 'placement', 'inferring', 'questionnaire', 'raid', 'edit', 'result', 'placed', 'exam'])
+const BUSY_VIEWS = new Set(['node', 'placement', 'inferring', 'questionnaire', 'source', 'raid', 'edit', 'result', 'placed', 'exam'])
 export default function LegendsScreen() {
   const rawCtx = useFeatureCtx()
   const modeId = rawCtx?.subject?.modeId
@@ -270,11 +273,12 @@ export default function LegendsScreen() {
       // re-reads); only a mode switch drops it.
       if ((!alive && !current) || pinned !== modeIdRef.current || !pkg) return
       const rebuildNow = (m) => (m.career?.layout || 1) < CAREER_LAYOUT && !careerHasProgress(m)
-      if (!rebuildNow(map) && addAcronymTrack(map, pkg) === map) return // nothing new: no write
+      const refresh = (m) => addAcronymTrack(refreshCourseText(m, pkg), pkg)
+      if (!rebuildNow(map) && refresh(map) === map) return // nothing new: no write
       updateMap(pinned, (m) => {
         if (!isCareerMap(m)) return m
         if (rebuildNow(m)) return buildCareerMap(pkg, { modeId: pinned, subject: m.subject, start: m.start })
-        return addAcronymTrack(m, pkg)
+        return refresh(m)
       })
     })
     return () => { alive = false; if (!current) careerCheckedRef.current.delete(checkKey) }
@@ -355,6 +359,8 @@ export default function LegendsScreen() {
     if (pendingEdit == null || !map?.areas?.length || BUSY_VIEWS.has(view) || legendsSecretHeld()) return
     // A course is never rewritten by Ebi (it would replace checked cards with AI ones): the request is refused, said once.
     if (isCareerMap(map)) { setPendingEdit(null); ctx?.notify?.(ctx.t('lg_careerNoEdit')); return }
+    // Nor is a map built from the deck's own cards (it grows from the deck: ./cardSource.js).
+    if (cardSourceOf(map) === 'deck') { setPendingEdit(null); ctx?.notify?.(ctx.t('lg_deckNoEdit')); return }
     setEdit({ text: pendingEdit, auto: true }); setView('edit'); setPendingEdit(null)
   }, [pendingEdit, map, view, liveSnap])
 
@@ -399,6 +405,25 @@ export default function LegendsScreen() {
   // hasKey: a key added while this screen waits on "needs a key" starts the planning (it waited for a revisit).
   }, [loaded, map?.updatedAt, map?.areas?.length, view, modeId, ctx?.ai?.hasKey]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { workSeq.current++ }, [])
+  // A map built from the deck's own cards (./cardSource.js) GROWS from the deck: when the learner nears its end, the
+  // cards not on it yet (new ones, or the next part of a big deck) become new areas. Read at map open, no AI call; the
+  // areas already there are never touched. Once per mode, map size and visit.
+  const deckGrowRef = useRef('')
+  useEffect(() => {
+    if (!ctx || !loaded || !map || view !== 'map' || cardSourceOf(map) !== 'deck' || ctx.ankiConnected === false || !deckNeedsMore(map)) return
+    const deck = ctx.subject.modeDeck || map.deckSource?.deck
+    const key = `${modeId}|${map.areas.length}|${deck}`
+    if (!deck || deckGrowRef.current === key) return
+    deckGrowRef.current = key
+    const pinned = modeId
+    const skip = [...map.areas.flatMap((a) => (a.items || []).map((it) => it.cardNoteId)).filter((x) => x != null), ...(map.deckSource?.skipped || [])]
+    readDeckNotes(ctx, deck, { skip }).then((notes) => {
+      if (pinned !== modeIdRef.current || !notes.length) return
+      updateMap(pinned, (m) => (m && cardSourceOf(m) === 'deck' ? appendDeckAreas(m, notes, { names: deckNames(ctx.t) }) : m))
+    }).catch(() => { /* Anki closed: the next visit reads again */ })
+  }, [loaded, map?.updatedAt, map?.areas?.length, view, modeId, ctx?.ankiConnected]) // eslint-disable-line react-hooks/exhaustive-deps
+  // "Generate new cards" options picked on the start screen, until the questionnaire saves the map's start.
+  const genRef = useRef(null)
   // Back / Forward (src/nav). A step, fight, raid or test is one entry ('activity'): Back from it returns to the map, but
   // asks first while one is running (it is never thrown away silently); from a result screen it simply goes back. A
   // finished activity cannot be reopened by Forward (skipped). 'map' is home: leaving an activity for the map by its own
@@ -468,7 +493,9 @@ export default function LegendsScreen() {
 
     // ── First visit ──
     const saveStart = async (a) => {
-      const start = { reason: a.reason, selfRating: a.selfRating, goal: a.goal, path: a.path, placement: null }
+      // A resumed start ({ ...map.start }) keeps the options it was saved with.
+      const gen = a.path === 'career' ? {} : genRef.current && !genIsDefault(genRef.current) ? { gen: genRef.current } : a.gen ? { gen: a.gen } : {}
+      const start = { reason: a.reason, selfRating: a.selfRating, goal: a.goal, path: a.path, placement: null, ...gen }
       // CAREER MODE: the whole course as a ready map (no plan, no placement: every objective is open). The package is
       // loaded FIRST and the course written in one go: an empty plain map written before it made the background effect
       // pay for an AI plan, and a failed load left that AI map in place of the course.
@@ -549,7 +576,18 @@ export default function LegendsScreen() {
         if (subject.accents && typeof answers.accents === 'boolean' && answers.accents !== (subject.strictAccents !== false)) subject.setStrictAccents?.(answers.accents)
         return saveStart(answers)
       }
-      return <Questionnaire t={t} subject={subject} evidence={evidence} careers={[]} onRecheck={recheckEvidence} focus={featureCfg(ctx, LEGENDS_ID).focus === true} onBack={() => setView('map')} onDone={done} />
+      return <Questionnaire t={t} subject={subject} evidence={evidence} careers={[]} onRecheck={recheckEvidence} focus={featureCfg(ctx, LEGENDS_ID).focus === true} onBack={() => setView(map ? 'map' : 'source')} onDone={done} />
+    }
+    // WHERE THE CARDS COME FROM (Task 10), the adventure's first screen: generate (on to the questionnaire) or the deck's
+    // own cards (the map is built right here, no AI call, no key needed; no questionnaire: the deck is the plan).
+    if (view === 'source') {
+      return <SourceStart ctx={ctx} onBack={() => setView('map')}
+        onGenerate={(g) => { genRef.current = g; setView('questionnaire') }}
+        onBuilt={async () => {
+          const pinned = modeId
+          await updateLearner(ctx, pinned, (m) => m || newLearner({ level: NEW_LEVEL[1] || 0, confidence: 0.2, source: 'self' }))
+          if (pinned === modeIdRef.current) { setError(''); setView('map') }
+        }} />
     }
     if (view === 'placement') {
       return <Placement ctx={ctx} selfRating={startAnswers?.selfRating || map?.start?.selfRating || 1} onDone={placementDone} onQuit={() => setView('map')} />
@@ -633,15 +671,17 @@ export default function LegendsScreen() {
                   <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 19 }}>{t('lg_pickAdventure')}</div>
                   <div style={{ fontSize: 13.5, color: C.inkDim, lineHeight: 1.5 }}>{t('lg_pickAdventureDesc', { subject: subject.label || subject.name })}</div>
                   {/* An adventure put aside for the course comes back as it was (a new one would be written over nothing). */}
-                  {parked.adventure
-                    ? <ChunkyButton color={C.info} variant={fit.length ? 'ghost' : undefined} onClick={async () => { if (!(await switchMapKind(modeId, 'adventure'))) setError(t('lg_errSave')) }}>▶ {t('lg_resumeAdventure')}</ChunkyButton>
-                    : <ChunkyButton color={C.info} variant={fit.length ? 'ghost' : undefined} onClick={() => setView('questionnaire')} disabled={!ai.hasKey}>▶ {t('lg_pickAdventureGo')}</ChunkyButton>}
+                  {/* One parked map (generated, or built from the deck): it resumes. None, or both: the card-source choice
+                      first (it resumes whichever is picked). No key is needed to get there: "Only my deck" works without one. */}
+                  {(parked.adventure ? 1 : 0) + (parked.deck ? 1 : 0) === 1
+                    ? <ChunkyButton color={C.info} variant={fit.length ? 'ghost' : undefined} onClick={async () => { if (!(await switchMapKind(modeId, parked.deck ? 'deck' : 'adventure'))) setError(t('lg_errSave')) }}>▶ {t('lg_resumeAdventure')}</ChunkyButton>
+                    : <ChunkyButton color={C.info} variant={fit.length ? 'ghost' : undefined} data-adventure-go="" onClick={() => setView('source')}>▶ {t('lg_pickAdventureGo')}</ChunkyButton>}
                 </div>
               </div>
             )
           })()}
           {/* Under the choices (above them it pushed a phone's course button below the bottom bar). */}
-          {!ai.hasKey && <NeedKey ctx={ctx} />}
+          {!ai.hasKey && <NeedKey ctx={ctx} textKey="lg_needKeyStart" />}
         </div>
       )
     }
@@ -668,7 +708,10 @@ export default function LegendsScreen() {
         <div style={{ maxWidth: 560, margin: '50px auto', display: 'grid', gap: 14, justifyItems: 'center' }}>
           <EbiSays pose={poseFile('artist')}>{error ? error : busy || t('lg_planning')}</EbiSays>
           {error && <ChunkyButton color={C.success} onClick={() => { setError(''); updateMap(modeId, (m) => (m ? { ...m, updatedAt: Date.now() } : m)) }}>{t('lg_retry')}</ChunkyButton>}
-          {!ai.hasKey && <NeedKey ctx={ctx} />}
+          {!ai.hasKey && <NeedKey ctx={ctx} textKey="lg_needKeyStart" />}
+          {/* Switched to "Generate new cards" and the plan can't be written (no key, the provider down): the map built from
+              the deck waits parked, one click away (this screen has no More row to switch back from). */}
+          {parked.deck && <ChunkyButton variant="ghost" color={C.info} data-source-back="" onClick={async () => { ai.clearError?.(); setError(''); if (!(await switchMapKind(modeId, 'deck'))) setError(t('lg_errSave')) }}>{t('lg_srcBackToDeck')}</ChunkyButton>}
         </div>
       )
     }
@@ -809,7 +852,7 @@ export default function LegendsScreen() {
       const run = isCareerMap(map) ? careerFight(openStep.area, openStep.node, map.areas, { regionName: regionBossName(t, openStep.area, openStep.node), finalName: t('lg_finalRaidName') }) : openStep
       return (
         <NodeRun key={`${openStep.area.id}:${openStep.node.id}:${openStep.try || 0}`} cheat={cheatsOn(ctx)} ctx={ctx} modeId={modeId} area={run.area} node={run.node} misses={openStep.misses || []}
-          onFinish={finishStep} onQuit={() => backToMap()} backLabel={islandArea ? t('lg_toIsland', { n: islandArea.number }) : ''}
+          onFinish={finishStep} onQuit={() => backToMap()} backLabel={islandArea ? t('lg_toIsland', { n: islandNumber(map, islandArea) }) : ''}
           onNewQuestions={() => newQuestions(openStep.area, openStep.node)} />
       )
     }
@@ -930,7 +973,7 @@ export default function LegendsScreen() {
         onLegendary={openStepNow}
         course={isCareerMap(map) ? {
           island: islandArea,
-          onIsland: (id) => goIsland(id),
+          onIsland: (id, how) => goIsland(id, how),
           onContinue: openOnIsland,
           // "Show on Domain N": that island's page at the step; the final raid is on the overview.
           onShow: (step) => { const to = stepIsland(step); if (to) goIsland(to, { mode: 'show', step: step.node.id }); else setFocusReq({ on: 'overview', final: true, smooth: true }) },

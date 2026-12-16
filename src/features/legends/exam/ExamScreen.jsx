@@ -110,6 +110,8 @@ function readLastResult(courseId, map) {
   const okReview = rv && Array.isArray(rv.items) && rv.items.every((it) => it && it.q && Array.isArray(it.order)) && rv.answers && typeof rv.answers === 'object'
   return { ...v, review: okReview ? { items: rv.items, answers: rv.answers, struck: rv.struck || {}, flags: rv.flags || {} } : null }
 }
+// The course home's "Exam practice" tile reads the same last result.
+export const lastExamResult = readLastResult
 const clearSaved = (courseId) => { platform.kv.remove(runKey(courseId)); platform.kv.remove(stateKey(courseId)) }
 // The nearest box that scrolls vertically goes back to its top (never scrollIntoView: it also moved the page root).
 function scrollBoxTop(el) {
@@ -216,19 +218,6 @@ export default function ExamScreen({ ctx, map, modeId, onExit }) {
   if (phase === 'result' && score) return <ExamResult t={t} pkg={pkg} score={shownScore} onBack={onExit} onReview={doneRun ? () => setReviewing(true) : null} returnToReview={reviewedRef.current} onAgain={() => { reviewedRef.current = false; setScore(null); setDoneRun(null); setReviewing(false); load() }} />
   return <ExamStart t={t} pkg={pkg} bank={bank} saved={saved} reports={reports} last={lastResult}
     onLast={() => { reviewedRef.current = false; setScore(lastResult); setDoneRun(lastResult.review || null); setReviewing(false); setPhase('result') }} onBegin={begin} onResume={resume} onDiscard={discard} onBack={onExit} />
-}
-
-// The way in, on the course overview (D7: one tap to the card, one to Start; no island needs to be cleared).
-export function ExamEntryCard({ t, onOpen }) {
-  return (
-    <Card style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }} data-exam-entry>
-      <div style={{ flex: '1 1 240px', display: 'grid', gap: 2 }}>
-        <strong style={{ color: C.ink, fontSize: 16 }}>📝 {t('lgx_examCardTitle')}</strong>
-        <span style={{ color: C.inkDim, fontSize: 13 }}>{t('lgx_examCardLine')}</span>
-      </div>
-      <ChunkyButton color={C.info} onClick={onOpen}>{t('lgx_examCardOpen')}</ChunkyButton>
-    </Card>
-  )
 }
 
 const titleStyle = { margin: 0, fontFamily: FONT.display, fontSize: 24, color: C.ink }

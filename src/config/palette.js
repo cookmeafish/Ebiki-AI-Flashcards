@@ -20,7 +20,7 @@ export const PALETTE_CSS = `
           --c-brand-tint: rgba(223,37,64,.07); --c-brand-line: rgba(223,37,64,.24);
           --c-glass: rgba(255,255,255,.78); --c-glass-strong: rgba(255,255,255,.96);
           --c-hover: rgba(17,28,36,.05);
-          --c-teal: #0A716C; --c-teal-dark: #075A56;
+          --c-teal: #0A716C; --c-teal-dark: #075A56; --c-pink: #AD2A6E;
           /* Light-mode semantic colors run DEEPER than dark mode's: at small sizes on the light
              background, #18A957 green and #E8930C amber shared the same luminance and blended. */
           --c-success: #0D7B40; --c-warning: #9C5C00; --c-danger: #C82C22; --c-info: #2670A8; --c-purple: #7847EE;
@@ -52,7 +52,7 @@ export const PALETTE_CSS = `
           --c-brand-tint: rgba(255,77,99,.10); --c-brand-line: rgba(255,77,99,.32);
           --c-glass: rgba(12,17,23,.78); --c-glass-strong: rgba(18,26,33,.96);
           --c-hover: rgba(255,255,255,.06);
-          --c-teal: #2BC4BB; --c-teal-dark: #17A8A0;
+          --c-teal: #2BC4BB; --c-teal-dark: #17A8A0; --c-pink: #F07BB8;
           --c-success: #3BC873; --c-warning: #F2A93A; --c-danger: #FF5A4E; --c-info: #4FA3E0; --c-purple: #A684F7;
           --c-brand-fill: #DF2540; --c-success-fill: #0D7B40; --c-danger-fill: #C82C22; --c-warning-fill: #9C5C00; --c-purple-fill: #7847EE; --c-info-fill: #2670A8;
           --sh-hi: inset 0 1px 0 rgba(255,255,255,.045);
