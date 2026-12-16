@@ -278,7 +278,12 @@ const termShaped = (s) => { const w = words(s); return w.length >= 1 && w.length
 const shapeOf = (s) => ({ n: words(s).length, num: /^[\p{N}\s.,:/%+-]+$/u.test(str(s)), caps: /^[\p{Lu}\p{N}\s-]{2,}$/u.test(str(s)) })
 
 // The distractors for a word answer from the pool (see the header). → [word] best first.
-export function rankDistractors(answer, entries = [], { prefix = null, pos = '', meaning = '', accepted = [], general = false } = {}) {
+// `tier` (a number): after today's filtering and order, reorder by CLOSENESS — tiers 0-2 farthest first, tiers 4-5
+// closest first, ties keep today's order; missing, non-number or 3: today's order. Closeness (language): the length of
+// the common start of the folded keys, +1 when both parts of speech are known and equal, +1 when their key lengths
+// differ by 2 or less. Closeness (general): the word's words that are also words of the answer, +1 for the same word
+// count.
+export function rankDistractors(answer, entries = [], { prefix = null, pos = '', meaning = '', accepted = [], general = false, tier = null } = {}) {
   const acc = [answer, ...(accepted || [])].map(key).filter(Boolean)
   const n = words(answer).length
   const want = general ? shapeOf(answer) : null
@@ -301,9 +306,23 @@ export function rankDistractors(answer, entries = [], { prefix = null, pos = '',
       if (pos && e.pos && e.pos !== pos) continue
     }
     seen.add(k)
-    out.push({ w: sameCase(e.word, answer, general), score: pos && e.pos === pos ? 1 : 0 })
+    out.push({ w: sameCase(e.word, answer, general), score: pos && e.pos === pos ? 1 : 0, e })
   }
-  return out.map((x, i) => ({ ...x, i })).sort((a, b) => b.score - a.score || a.i - b.i).map((x) => x.w)
+  const ordered = out.map((x, i) => ({ ...x, i })).sort((a, b) => b.score - a.score || a.i - b.i)
+  if (typeof tier !== 'number' || tier === 3) return ordered.map((x) => x.w)
+  const sign = tier >= 4 ? -1 : 1
+  const ka = key(answer)
+  const closeness = ({ e, score }) => {
+    const kw = key(e.word)
+    if (general) {
+      const wt = words(kw), at = words(ka)
+      return wt.filter((t) => at.includes(t)).length + (wt.length === at.length ? 1 : 0)
+    }
+    let i = 0
+    while (i < kw.length && i < ka.length && kw[i] === ka[i]) i++
+    return i + score + (Math.abs(kw.length - ka.length) <= 2 ? 1 : 0)
+  }
+  return [...ordered].sort((a, b) => sign * (closeness(a) - closeness(b))).map((x) => x.w)
 }
 // Other studied cards' meanings (same kind first), for the meaning form.
 export function rankMeanings(meaning, entries = [], { pos = '', head = '' } = {}) {
@@ -335,7 +354,9 @@ export function rankMeanings(meaning, entries = [], { pos = '', head = '' } = {}
 // → { kind: 'word'|'meaning'|'ai', choices, answerIdx (0 = the answer first; callers shuffle), word? } or null.
 //   hintSeen    the learner saw the typed question first (default): options must share the shown prefix, no meaning form
 //   shownPrefix the folded tokens of a LONGER prefix the learner saw (a retry hint, a bought Hint), else the hint's own
-export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null, deckSize = Infinity } = {}) {
+//   tier        passed to both rankDistractors calls (see there)
+//   pastWrong   the learner's own earlier wrong answers for this card: at most 2 kept, first among the options
+export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null, deckSize = Infinity, tier = null, pastWrong = null } = {}) {
   const small = Number.isFinite(deckSize) && deckSize < SMALL_DECK
   // Shown as the card writes it ("TPM", not the lowercased accepted answer "tpm"); the others follow its case.
   const a0 = str(answer)
@@ -353,6 +374,22 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
   const fairAi = (c, right, { loose = false } = {}) => (!isLanguage || words(c).length === words(right).length) &&
     optionIsFair(c, right, { accepted: acc, meaning, poolMeaning, loose })
   const done = (kind, right, list, extra = {}) => ({ kind, choices: [right, ...list.slice(0, need)], answerIdx: 0, spare: list.slice(need), ...extra })
+  // The learner's earlier wrong answers: at most 2, in order, skipping empties, duplicates (by key), the answer's or
+  // an accepted answer's key, and any failing the mode's own guard (`guard` at each use below); the cap counts only
+  // the kept ones.
+  const accKeys = new Set(acc.map(key).filter(Boolean))
+  const pickPast = (guard) => {
+    const out = [], seen = new Set(accKeys)
+    for (const raw of pastWrong || []) {
+      if (out.length >= 2) break
+      const s = str(raw)
+      const k = key(s)
+      if (!k || seen.has(k)) continue
+      seen.add(k)
+      if (guard(s)) out.push(s)
+    }
+    return out
+  }
   if (!isLanguage) {
     // Deck terms only when the answer IS the card's term ("TPM" for the TPM card): for "What does TPM stand for?" other
     // cards' terms (Secure Boot, FDE) are no rivals to "Trusted Platform Module", and the right one stood out.
@@ -367,8 +404,10 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
       if (fam.length && fair.length >= 2) return done('ai', right, [...fam, ...fair.filter((c) => !fam.includes(c))])
     }
     if (termShaped(a) && isTerm) {
-      const picks = rankDistractors(a, own, { accepted, general: true, meaning })
-      if (picks.length >= need) return done('word', a, picks)
+      const pw = pickPast((c) => fairAi(c, a, { loose: true }))
+      const deck = rankDistractors(a, own, { accepted, general: true, meaning, tier })
+      const merged = [...pw, ...deck.filter((p) => !pw.some((q) => key(q) === key(p)))]
+      if (merged.length >= need) return done('word', a, merged)
     }
     if (!aiOk) return null
     const right = str(ai.choices[ai.answerIdx])
@@ -386,7 +425,10 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
   // ("casa", "cantar") would be the odd one out.
   const w = str(head) || a
   const headAnswer = !head || key(head) === key(a) || closeForm(head, a)
-  const picks = headAnswer ? rankDistractors(a, own, { prefix, pos, meaning, accepted }) : []
+  // The learner's own past misses first (sharesPrefix and fairAi are the guards here), then the deck's words.
+  const pw = pickPast((c) => sharesPrefix(c, prefix) && fairAi(c, a))
+  const deck = headAnswer ? rankDistractors(a, own, { prefix, pos, meaning, accepted, tier }) : []
+  const picks = [...pw, ...deck.filter((p) => !pw.some((q) => key(q) === key(p)))]
   if (picks.length >= need) return done('word', a, picks)
   // The MEANING form only when nothing typed was shown first (`typedSeen: false`): the typed question names the
   // meaning ("How do you say 'dog'"), so after it the right meaning would stand out. `allowMeaning`: the caller's last
