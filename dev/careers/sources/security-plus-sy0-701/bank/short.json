@@ -112,6 +112,6 @@
   "i3-4-8d6ad6a0": "Meaning, why test, the low impact case, fixing the plan from findings, starting low and moving up, the risk order and which types run real work are asked; each test type's own decisions belong to its card.",
   "i3-4-596a4f90": "Meaning, the facilitator, what a discussion finds, who must take part, adding a failover for high impact, where a tabletop ends and its low cost are asked; more would repeat the comparison of test types.",
   "i3-4-d282abd1": "Meaning, outage risk, proving the switch, a window and a way back, reading RTO and RPO, a timed result before a contract and a fail back log are asked; more would repeat these.",
-  "i3-4-a631748a": "Meaning, acting versus talking, a simulated phishing campaign, a missed time goal, its other name and what acting it out proves are asked; more would repeat the tabletop and failover cards.",
+  "i3-4-a631748a": "Meaning, acting versus talking, a missed time goal, its other name and what acting it out proves are asked; more would repeat the tabletop and failover cards.",
   "i3-4-c30cae00": "Meaning, production staying in charge, spotting the test, what a mismatch shows, the computing sense and why a cold site cannot host it are asked; more would repeat the failover comparison."
 }

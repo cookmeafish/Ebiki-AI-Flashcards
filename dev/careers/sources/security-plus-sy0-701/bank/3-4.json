@@ -4671,7 +4671,7 @@
     "item": "i3-4-d282abd1",
     "obj": "3.4",
     "slot": 6,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "4g2j3l",
     "kind": "artifact",
     "level": 2,
@@ -4691,7 +4691,10 @@
         "03:40 primary bookings 12,480"
       ],
       "mark": [
+        0,
+        1,
         2,
+        3,
         4
       ]
     },
@@ -4706,7 +4709,7 @@
         "t": "Work done on the standby was lost on return",
         "ok": true,
         "item": "i3-4-d282abd1",
-        "why": "Bookings taken during the test never reached the primary when it took over again."
+        "why": "The standby ended at 12,521 bookings, but the primary shows 12,480 after the return: bookings taken on the standby were lost when work moved back."
       },
       {
         "t": "The standby took over without the newest bookings",
@@ -4827,57 +4830,6 @@
     "runner": null,
     "edge": null,
     "explain": "A simulation is more hands-on than a tabletop and less risky than a failover: people act out their duties in a controlled setting, while production keeps running.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Recovery testing: tabletop exercises and simulations"
-    }
-  },
-  {
-    "id": "i3-4-a631748a.2",
-    "item": "i3-4-a631748a",
-    "obj": "3.4",
-    "slot": 2,
-    "rev": 3,
-    "cardSig": "1r0am93",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A security manager at an engineering firm sends staff a fake invoice email to learn how many open it and whether the mail filter flags it.",
-    "bullets": [],
-    "ask": "Which type of exercise is this?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "A tabletop exercise",
-        "ok": false,
-        "item": "i3-4-596a4f90",
-        "why": "A tabletop is a discussion; here a real fake message goes to staff."
-      },
-      {
-        "t": "A parallel processing test",
-        "ok": false,
-        "item": "i3-4-c30cae00",
-        "why": "Parallel processing runs recovery systems on real work beside production; no system is being recovered here."
-      },
-      {
-        "t": "A failover test",
-        "ok": false,
-        "item": "i3-4-d282abd1",
-        "why": "A failover switches operations to a standby; nothing is switched here."
-      },
-      {
-        "t": "A simulation",
-        "ok": true,
-        "item": "i3-4-a631748a",
-        "why": "A controlled fake attack acts out the event to measure who clicks and whether the filter catches it."
-      }
-    ],
-    "detail": "sends staff a fake invoice email",
-    "runner": null,
-    "edge": null,
-    "explain": "Simulation also covers simulated attacks: a fake phishing campaign shows who clicks and whether email filters catch it, which training or discussion cannot measure.",
     "source": {
       "card": "keyPoints",
       "chapter": "Recovery testing: tabletop exercises and simulations"
