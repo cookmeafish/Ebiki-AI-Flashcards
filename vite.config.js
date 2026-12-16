@@ -16,8 +16,8 @@ import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
 import { identityPath, machineFingerprint, loadIdentity } from './src/server/deviceIdentity.js'
-import { acquireWriterLock, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
-import { writeHeartbeat, listDevices, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
+import { acquireWriterLock, lockTick, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
+import { writeHeartbeat, listDevices, activeDevices, carriedEntries, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
@@ -2953,7 +2953,10 @@ function apiPlugin() {
           const start = () => {
             const first = setTimeout(() => { heartbeat() }, 1000); first.unref?.()
             beatTimer = setInterval(() => { heartbeat() }, every); beatTimer.unref?.()
-            lockTimer = setInterval(() => { if (lock?.ok && !lock.beat()) { console.log('[Devices] lost the writer lock'); lock = null } }, LOCK_BEAT_MS); lockTimer.unref?.()
+            // Beats a held lock; while refused, tries again every tick and signs at once when it wins (writerLock.js lockTick).
+            lockTimer = setInterval(() => {
+              try { lockTick({ lock, holdLock, onWon: () => { heartbeat() }, onLost: () => { console.log('[Devices] lost the writer lock'); lock = null } }) } catch (e) { console.log('[Devices] lock tick failed:', e?.message || e) }
+            }, LOCK_BEAT_MS); lockTimer.unref?.()
           }
           if (server.httpServer.listening) start(); else server.httpServer.once('listening', start)
           const release = () => { try { if (lock?.ok) lock.release() } catch { /* best effort */ } lock = null }
@@ -2965,7 +2968,7 @@ function apiPlugin() {
           res.setHeader('Content-Type', 'application/json')
           if (req.method !== 'GET') { res.statusCode = 405; res.end(JSON.stringify({ error: 'GET only' })); return }
           try {
-            res.end(JSON.stringify({ devices: listDevices({ dataDir: dataPath(), fs, readUtf8 }), self: identity?.deviceId || null, writer: !!lock?.ok }))
+            res.end(JSON.stringify({ devices: activeDevices(listDevices({ dataDir: dataPath(), fs, readUtf8 }), Date.now()), self: identity?.deviceId || null, writer: !!lock?.ok }))
           } catch (e) { res.statusCode = 500; res.end(JSON.stringify({ error: 'could not read the device list' })) }
         })
 
@@ -3505,7 +3508,7 @@ function apiPlugin() {
                   moveDataEntries(LOCAL_HOME, APP_ROOT)   // restore home (parks any stray app-folder data)
                   restored = true
                   if (merge === true && prev !== APP_ROOT && prevReachable) {
-                    for (const entry of DATA_ENTRIES) deepMergeInto(path.join(prev, entry), path.join(APP_ROOT, entry), 'the shared folder', acc)
+                    for (const entry of carriedEntries(DATA_ENTRIES)) deepMergeInto(path.join(prev, entry), path.join(APP_ROOT, entry), 'the shared folder', acc)
                   }
                 } else {
                   // No stash (this machine only ever used a share): copy it down (if it can be read). With the
@@ -3515,7 +3518,7 @@ function apiPlugin() {
                   const src = prevReachable ? prev
                     : (dataEntriesPresent(OFFLINE_DIR) && sameFolder(offlineCopyDataDir() || '', prev)) ? OFFLINE_DIR
                       : dataEntriesPresent(BACKUP_DIR) ? BACKUP_DIR : null
-                  if (src) for (const entry of DATA_ENTRIES) {
+                  if (src) for (const entry of carriedEntries(DATA_ENTRIES)) {
                     const from = path.join(src, entry)
                     if (fs.existsSync(from) && !fs.existsSync(path.join(APP_ROOT, entry))) { fs.cpSync(from, path.join(APP_ROOT, entry), { recursive: true, filter: (x) => !/\.\d+\.tmp$/.test(x) }); copied.push(entry) }
                   }
@@ -3531,7 +3534,7 @@ function apiPlugin() {
                   if (sourceOnly.has) { res.end(JSON.stringify({ needsChoice: true, context: 'join', dataDir: next, sourceOnly })); return }
                 }
                 fs.mkdirSync(next, { recursive: true })
-                if (prevReachable) for (const entry of DATA_ENTRIES) {
+                if (prevReachable) for (const entry of carriedEntries(DATA_ENTRIES)) {
                   const from = path.join(prev, entry)
                   const to = path.join(next, entry)
                   if (!fs.existsSync(from)) continue

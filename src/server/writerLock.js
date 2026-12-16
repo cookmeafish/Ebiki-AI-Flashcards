@@ -51,6 +51,20 @@ export function createExclusive(fs, file, text, tag = `${process.pid}-${crypto.r
   } finally { try { fs.rmSync(tmp, { force: true }) } catch { /* harmless */ } }
 }
 
+// One tick of the server's 10 s lock timer: a held lock beats (a failed beat = lost); a refused or missing one is
+// tried again at once, so a server refused while another held the lock becomes the writer within one tick of that
+// holder stopping (it waited for the 6-hour heartbeat before), and a won lock signs right away (`onWon`).
+export function lockTick({ lock, holdLock, onWon, onLost }) {
+  if (lock?.ok) {
+    if (lock.beat()) return 'held'
+    onLost()
+    return 'lost'
+  }
+  if (!holdLock()) return 'refused'
+  onWon()
+  return 'won'
+}
+
 export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port, now = () => Date.now(), fs, isPidAlive = defaultIsPidAlive, staleMs = LOCK_STALE_MS, token: given }) {
   const file = path.join(dir, LOCK_FILE)
   const here = path.resolve(dir)
@@ -65,7 +79,22 @@ export function acquireWriterLock({ dir, deviceId, pid = process.pid, host, port
   // The short mutex: true when taken. A busy one is left alone unless it is MUTEX_STALE_MS old (wall clock vs mtime).
   const takeMutex = () => {
     try { createExclusive(fs, mutex, tag, tag); return true } catch (e) { if (e?.code !== 'EEXIST') return false }
-    try { if (Date.now() - fs.statSync(mutex).mtimeMs > MUTEX_STALE_MS) { rmQuiet(mutex); createExclusive(fs, mutex, tag, tag); return true } } catch { /* busy */ }
+    // Stale: judged by its content, then moved to a name only we use and checked again there, so a second taker that
+    // judged the SAME old mutex can never remove the fresh one the first taker made (it is put back untouched).
+    try {
+      const seen = readRaw(mutex)
+      if (seen === null || Date.now() - fs.statSync(mutex).mtimeMs <= MUTEX_STALE_MS) return false
+      const aside = `${mutex}.${tag}.stale.tmp`
+      fs.renameSync(mutex, aside)
+      if (readRaw(aside) !== seen) {
+        try { fs.linkSync(aside, mutex) } catch { /* a third taker already holds it */ }
+        rmQuiet(aside)
+        return false
+      }
+      rmQuiet(aside)
+      createExclusive(fs, mutex, tag, tag)
+      return true
+    } catch { /* busy */ }
     return false
   }
   const dropMutex = () => { if (readRaw(mutex) === tag) rmQuiet(mutex) }

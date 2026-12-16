@@ -5,7 +5,23 @@ import os from 'os'
 import path from 'path'
 import { spawn } from 'child_process'
 import { pathToFileURL, fileURLToPath } from 'url'
-import { acquireWriterLock, LOCK_FILE } from './writerLock.js'
+import { acquireWriterLock, LOCK_FILE, lockTick } from './writerLock.js'
+
+describe('the 10 s lock timer (L2: a refused server waited up to 6 hours for its next try)', () => {
+  const run = (lock, wins) => {
+    const calls = []
+    const r = lockTick({ lock, holdLock: () => { calls.push('hold'); return wins }, onWon: () => calls.push('won'), onLost: () => calls.push('lost') })
+    return { r, calls }
+  }
+  it('a held lock beats; a failed beat is reported lost', () => {
+    expect(run({ ok: true, beat: () => true }, false)).toEqual({ r: 'held', calls: [] })
+    expect(run({ ok: true, beat: () => false }, false)).toEqual({ r: 'lost', calls: ['lost'] })
+  })
+  it('a refused or missing lock is tried again at once, and a win signs right away', () => {
+    expect(run({ ok: false }, false)).toEqual({ r: 'refused', calls: ['hold'] })
+    expect(run(null, true)).toEqual({ r: 'won', calls: ['hold', 'won'] })
+  })
+})
 
 let dir
 let clock
@@ -163,6 +179,22 @@ describe('writer lock', () => {
     const r = lock({ pid: 4200, port: 3001, fs: racy })
     expect(r.ok).toBe(false)
     expect(onDisk()).toMatchObject({ pid: 4300, token: 'fresh' })
+  })
+
+  it('two takers of one stale mutex: the late one never removes the fresh mutex the first one made (L3)', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const f = path.join(dir, LOCK_FILE)
+    const m = f + '.mutex'
+    // a dead holder's lock and its stale takeover mutex (a server died inside the few-millisecond section)
+    fs.writeFileSync(f, JSON.stringify({ deviceId: 'k3m9q2x7ab', pid: 4100, host: 'desk-one', port: 3000, beatAt: clock - 60_000, token: 'dead', dir }))
+    fs.writeFileSync(m, 'dead-tag')
+    const old = new Date(Date.now() - 60_000)
+    fs.utimesSync(m, old, old)
+    let race = true
+    // right after we judge the mutex stale, the other taker clears it and makes its own fresh one
+    const racy = { ...fs, statSync: (p, ...r) => { const st = fs.statSync(p, ...r); if (race && p === m) { race = false; fs.rmSync(m); fs.writeFileSync(m, 'other-taker-tag') } return st } }
+    lock({ pid: 4200, port: 3001, fs: racy })
+    expect(fs.readFileSync(m, 'utf8')).toBe('other-taker-tag')
   })
 
   it('a lock file that could not be read before the takeover is never deleted unchecked', () => {

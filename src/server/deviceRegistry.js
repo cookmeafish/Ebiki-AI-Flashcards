@@ -62,6 +62,23 @@ export function writeHeartbeat({ dataDir, identity, appVersion, label, now = () 
   return { ok: true, file, record: rec }
 }
 
+// devices/ describes the computers that use ONE folder, so a folder switch never copies or merges it into another
+// (a return's copy-down listed every share computer in the app folder, and a later join brought deleted ones back).
+// The app folder's own devices/ still moves into and out of its stash with the rest (that is the same folder).
+export const FOLDER_OWN_ENTRIES = [DEVICES_DIR]
+export const carriedEntries = (entries) => entries.filter((e) => !FOLDER_OWN_ENTRIES.includes(e))
+
+// Which signatures still count as using this folder: seen within `maxAgeMs` (a renamed or retired computer leaves its
+// old file behind forever, so presence alone proves nothing). A file that cannot be read or dated, or a date ahead of
+// this clock, counts as active: a failed read is never taken as "that computer is gone".
+export const ACTIVE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000
+export function activeDevices(list, now, { maxAgeMs = ACTIVE_MAX_AGE_MS } = {}) {
+  return list.map((d) => {
+    const t = Date.parse(d.lastSeen || '')
+    return { ...d, active: !d.ok || !Number.isFinite(t) || now - t <= maxAgeMs }
+  })
+}
+
 // Every device file in the folder, raw (no judging of clocks or versions): [{ deviceId, ok, appVersion, lastSeen,
 // label }], an unreadable file as ok: false. No devices/ = []; any other listing failure throws (the route answers
 // 500, never an empty list that would read as "no other computers").

@@ -4,7 +4,38 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import fs from 'fs'
 import os from 'os'
 import path from 'path'
-import { writeHeartbeat, listDevices, heartbeatAllowed, DEVICES_DIR } from './deviceRegistry.js'
+import { writeHeartbeat, listDevices, heartbeatAllowed, DEVICES_DIR, activeDevices, ACTIVE_MAX_AGE_MS, carriedEntries, FOLDER_OWN_ENTRIES } from './deviceRegistry.js'
+
+describe('devices/ stays with its folder (L1: join and return copies brought back stale signatures)', () => {
+  it('the entries copied or merged on a folder switch leave devices/ out and keep the rest in order', () => {
+    expect(carriedEntries(['config.json', 'modes', DEVICES_DIR, 'chats'])).toEqual(['config.json', 'modes', 'chats'])
+    expect(FOLDER_OWN_ENTRIES).toEqual([DEVICES_DIR])
+  })
+})
+
+describe('which devices still use the folder (L5: a renamed computer leaves a ghost signature)', () => {
+  const now = Date.parse('2027-03-01T12:00:00Z')
+  const day = 24 * 3600 * 1000
+  const row = (deviceId, lastSeen, ok = true) => ({ deviceId, ok, appVersion: '1.0.0', lastSeen, label: '' })
+  it('a signature seen within the window is active, an older one is not', () => {
+    const out = activeDevices([row('a1', new Date(now - day).toISOString()), row('b2', new Date(now - ACTIVE_MAX_AGE_MS - day).toISOString())], now)
+    expect(out.map((d) => [d.deviceId, d.active])).toEqual([['a1', true], ['b2', false]])
+  })
+  it('the window is 14 days by default and can be set', () => {
+    expect(ACTIVE_MAX_AGE_MS).toBe(14 * day)
+    expect(activeDevices([row('a1', new Date(now - 3 * day).toISOString())], now, { maxAgeMs: 2 * day })[0].active).toBe(false)
+  })
+  it('what cannot be read or dated counts as active (never a failed read taken as "gone")', () => {
+    const out = activeDevices([row('c3', '', false), row('d4', 'not a date'), row('e5', new Date(now + 2 * day).toISOString())], now)
+    expect(out.every((d) => d.active)).toBe(true)
+  })
+  it('keeps every field and never mutates its input', () => {
+    const list = [row('a1', new Date(now).toISOString())]
+    const out = activeDevices(list, now)
+    expect(out[0]).toMatchObject({ deviceId: 'a1', appVersion: '1.0.0', active: true })
+    expect(list[0].active).toBeUndefined()
+  })
+})
 
 const readUtf8 = (f) => fs.readFileSync(f, 'utf8').replace(/^﻿/, '')
 const writeFileAtomic = (f, s) => { fs.writeFileSync(f + '.t.tmp', s); fs.renameSync(f + '.t.tmp', f) }
