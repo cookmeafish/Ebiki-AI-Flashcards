@@ -7,6 +7,7 @@ import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import { builtinModules } from 'module'
+import { execFileSync } from 'child_process'
 import { SHRIMP } from './config/shrimp'
 import { CORE_NAV } from './shell/layout'
 import { MOTIFS } from './features/legends/map'
@@ -194,13 +195,62 @@ describe('paths match the disk with exact case (Linux is case-sensitive)', () =>
         if (e.isFile() && CODE.test(e.name)) {
           const stem = e.name.replace(/(\.test)?\.(m?jsx?|cjs|tsx?)$/, '$1')
           const key = stem.toLowerCase()
-          if (stems.has(key) && stems.get(key) !== stem) clashes.push(`${path.relative(ROOT, dir)}: ${stems.get(key)}.* / ${e.name}`)
-          if (!stems.has(key)) stems.set(key, stem)
+          // Also the SAME stem with two code extensions (ExamReview.js beside ExamReview.jsx): an import without the
+          // extension silently takes whichever the bundler tries first (.js before .jsx), on every system.
+          if (stems.has(key)) clashes.push(`${path.relative(ROOT, dir)}: ${stems.get(key)} / ${e.name}`)
+          else stems.set(key, e.name)
         }
         if (e.isDirectory()) visit(path.join(dir, e.name))
       }
     }
     for (const d of SCAN) visit(path.join(ROOT, d))
     expect(clashes).toEqual([])
+  })
+})
+
+// ── PORTABLE NAMES: every file a user's checkout gets must also exist on Windows ──────────────────────────────────
+// Windows refuses device names (CON, PRN, AUX, NUL, COM1-9, LPT1-9) with ANY extension ("nul.txt", "con.tar.gz"), drops
+// a trailing dot or space, and forbids : * ? " < > | and control characters (a backslash is a folder separator
+// there). A checkout with one of them fails on a user's machine, and the launcher's update then fails too. Paths are
+// capped at PATH_MAX_REL characters from the repo root, so `C:\Users\<name>\...\Ebiki\` + the path stays under
+// Windows' 260-character limit. Scanned: every file git tracks plus new ones not ignored (git ls-files), not only src/.
+const PATH_MAX_REL = 200
+const RESERVED = /^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])$/i
+function windowsNameProblem(segment) {
+  if (!segment) return 'empty name'
+  if (RESERVED.test(segment.split('.')[0].trimEnd())) return 'reserved device name on Windows'
+  if (/[. ]$/.test(segment)) return 'ends with a dot or a space'
+  if (/[:*?"<>|\\]/.test(segment)) return 'has a character Windows forbids (: * ? " < > | \\)'
+  if (/[\u0000-\u001f]/.test(segment)) return 'has a control character'
+  return null
+}
+function portablePathProblems(rel, max = PATH_MAX_REL) {
+  const out = []
+  for (const seg of rel.split('/')) { const p = windowsNameProblem(seg); if (p) out.push(`${rel}: "${seg}" ${p}`) }
+  if (rel.length > max) out.push(`${rel}: ${rel.length} characters, over ${max}`)
+  return out
+}
+
+describe('every path in the repo works on Windows', () => {
+  it('the checker catches each Windows rule', () => {
+    for (const bad of ['CON', 'con', 'nul.txt', 'Aux.tar.gz', 'COM1', 'lpt9.md', 'COM¹.js', 'prn .txt', 'name.', 'name ', 'a:b', 'what?', 'a*b', 'x"y', 'a<b', 'a>b', 'a|b', 'a\\b', 'tab\there']) {
+      expect(windowsNameProblem(bad), bad).not.toBe(null)
+    }
+    for (const ok of ['console.js', 'context.md', 'nullable.js', 'auxiliary.svg', 'com10.txt', 'lpt.md', 'COM.js', '.gitattributes', 'a b.txt', 'Install Ebiki.bat', 'ExamReview.jsx']) {
+      expect(windowsNameProblem(ok), ok).toBe(null)
+    }
+    expect(portablePathProblems('src/a.js')).toEqual([])
+    expect(portablePathProblems('docs/' + 'x'.repeat(200))).toHaveLength(1)
+    expect(portablePathProblems('docs/nul/a.txt')[0]).toMatch(/reserved/)
+  })
+
+  it(`no tracked path has a name Windows refuses, and none is over ${PATH_MAX_REL} characters`, () => {
+    let out
+    try { out = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 }) } catch { return } // no git here (an unpacked copy): nothing to check
+    const files = out.toString('utf8').split('\0').filter(Boolean)
+    expect(files.length).toBeGreaterThan(1000)
+    const longest = files.reduce((a, b) => (b.length > a.length ? b : a), '')
+    expect(longest.length).toBeGreaterThan(40) // measured, not assumed: today about 90
+    expect(files.flatMap((f) => portablePathProblems(f))).toEqual([])
   })
 })

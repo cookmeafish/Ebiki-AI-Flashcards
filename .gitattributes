@@ -3,3 +3,4 @@
 # Linux, and this repo has core.autocrlf=true on at least one contributor's
 # Windows machine.
 *.sh text eol=lf
+.githooks/* text eol=lf

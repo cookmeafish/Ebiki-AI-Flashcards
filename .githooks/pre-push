@@ -1,0 +1,6 @@
+#!/bin/sh
+# Release gate (scripts/pre-push.mjs): a push that updates master runs scripts/release-check.mjs on the exact commit
+# pushed (tests, build, smoke) and is refused if any fails. Pushes to other branches pass straight through.
+# Turn the repo's hooks on once per clone:  git config core.hooksPath .githooks
+# Git for Windows runs this with its own sh, so it works there too.
+exec node "$(git rev-parse --show-toplevel)/scripts/pre-push.mjs" "$@"
