@@ -2971,6 +2971,10 @@ function apiPlugin() {
             const reachable = !shared || await dataEntriesPresentAsync(dir)
             if (DATA_DIR !== dir || !heartbeatAllowed({ ...base, offline: offlineActive, switching: datadirSwitching, switchedAt: datadirSwitchedAt, now: Date.now(), reachable })) return
             if (!lock?.ok || !lock.isOurs()) return // taken over during the probe: the new writer signs
+            // Decided again right before each signature (the writer alone, cheap reads): two same-name machines that kept
+            // the upgraded id at the same instant split here, before both sign under it (deviceIdentity.js tie-break).
+            decideIdentity(true)
+            if (!identity) return
             const r = writeHeartbeat({ dataDir: dataPath(), identity, appVersion, label: deviceHost, fs, writeFileAtomic, readUtf8 })
             if (r.ok) failSaid.clear()
             else if (!failSaid.has(r.reason)) { failSaid.add(r.reason); console.log('[Devices] did not sign the data folder:', r.reason, r.error || '') }

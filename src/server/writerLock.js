@@ -60,13 +60,20 @@ function sameFile(fs, a, b) {
 // a file only we name, made in `mine` and looked for through `other` (two mounts of one share have different devices
 // and may report no inode: review A2 H1 took the lock and minted an id on every tick). A missing or unreadable
 // `other`, or a probe that cannot be made, is NOT the same folder.
-export function sameFolder(fs, mine, other) {
+// A probe not seen at first is looked for once more after a pause while `other` exists: a Windows network share may
+// answer from a cached folder listing for a few seconds (review B3 L5); a wrong "not the same" there minted an id.
+export function sameFolder(fs, mine, other, { wait = () => pause(1500) } = {}) {
   if (typeof other !== 'string' || !other) return false
   if (path.resolve(mine) === path.resolve(other)) return true
   if (sameFile(fs, mine, other)) return true
   const name = `.same-${crypto.randomBytes(6).toString('hex')}.probe`
   try { createExclusive(fs, path.join(mine, name), 'probe', name) } catch { return false }
-  try { return fs.existsSync(path.join(other, name)) } catch { return false } finally { try { fs.rmSync(path.join(mine, name), { force: true }) } catch { /* harmless */ } }
+  try {
+    if (fs.existsSync(path.join(other, name))) return true
+    if (!fs.existsSync(other)) return false
+    wait()
+    return fs.existsSync(path.join(other, name))
+  } catch { return false } finally { try { fs.rmSync(path.join(mine, name), { force: true }) } catch { /* harmless */ } }
 }
 
 // The same MACHINE as us: same host name and the same machine hash (two records without one, both from a server that

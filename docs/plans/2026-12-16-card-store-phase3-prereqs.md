@@ -138,7 +138,23 @@ host name a new folder each time (B2 N-M2), and one folder reached by two mounts
   back-off for a refused server (one small read every 10 s); the old `.ebiki-store/anki-mirror/` is left for older
   builds (rebuildable, deletable).
 
+### Third round (A3, B3)
+[A3](../reviews/2026-12-16-p3prep-review-a3.md), [B3](../reviews/2026-12-16-p3prep-review-b3.md): no high left.
+- **Fixed:** two same-name machines that keep the upgraded id at the same instant (A3 M1, B3 L4): an entry marked
+  `upgradedFrom` is checked against the other store folders at every decision, and the writer decides again right
+  before each signature; the larger machine hash takes a new id. A probe not seen at first is looked for once more
+  after 1.5 s (B3 L5: a Windows network share's cached listing).
+- **Accepted as low, written down:** two servers of one machine starting in the same instant, one unable to read the
+  machine id, both stay writers for that session (A3 L1, B3 L2: only the mirror; a server without an id records
+  nothing, gate below); two same-name machines that BOTH cannot read their machine id share the host folder and its
+  lock (A3 L2, B3 L1: neither has an id, only the mirror rebuilds); a lock without a machine hash whose pid happens to
+  be alive here keeps this server reading only until that lock goes stale (B3 L3: the safe direction); a probe left by
+  a crash between create and remove (A3 L3: sweep with the tmp sweep in Phase 3). The stale-mutex window stays low ONLY
+  while Phase 3 never relies on that mutex alone for the outbox (A3).
+
 ### Gates Phase 3 must pass before it writes a single answer to an outbox (oversight conditions 2 and 3)
+- **The outbox never relies on the writer lock's takeover mutex alone** (A3: its put-back window can admit two
+  takers); appends must be safe on their own (one writer proven at append time, or append-only records that merge).
 - **A server with no device id (machine id unreadable) records no answer to an outbox**, and says so in the app.
 - **A server that only reads never treats the store folder's mirror as its own Anki** (B2 N-M3): with per-machine
   folders this needs two servers of one machine; the reader must not answer from the writer's mirror without the same

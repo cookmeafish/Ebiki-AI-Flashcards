@@ -97,18 +97,19 @@ export function loadIdentity({ file, dir, hostname, machineHash: mh = '', legacy
     if (!legacyFile) return null
     try { const v = JSON.parse(readUtf8(legacyFile)); const e = v?.byHost?.[host] ?? (v?.hostname === host ? v : null); return validEntry(e) ? e : null } catch { return null }
   }
-  // An id held by another store folder beside ours (another machine sharing this app folder).
-  const heldBySibling = (id) => {
+  // The machine keys of other store folders beside ours (other machines sharing this app folder) holding `id`.
+  const siblingHolders = (id) => {
     const own = path.dirname(path.resolve(file))
     const root = path.dirname(own)
     let names = []
-    try { names = fs.readdirSync(root) } catch { return false }
-    return names.some((n) => {
+    try { names = fs.readdirSync(root) } catch { return [] }
+    return names.flatMap((n) => {
       const d = path.join(root, n)
-      if (d === own) return false
-      try { return Object.values(JSON.parse(readUtf8(path.join(d, path.basename(file))))?.byMachine || {}).some((e) => e?.deviceId === id) } catch { return false }
+      if (d === own) return []
+      try { return Object.entries(JSON.parse(readUtf8(path.join(d, path.basename(file))))?.byMachine || {}).filter(([, e]) => e?.deviceId === id).map(([k2]) => k2) } catch { return [] }
     })
   }
+  const heldBySibling = (id) => siblingHolders(id).length > 0
   const fresh = (copiedFrom) => {
     let deviceId = randomId()
     if (!ID_RE.test(deviceId || '') || deviceId === copiedFrom) deviceId = newDeviceId()
@@ -158,6 +159,15 @@ export function loadIdentity({ file, dir, hostname, machineHash: mh = '', legacy
     }
     const e = fresh(old?.deviceId)
     save({ [key]: e })
+    return answer(e, true)
+  }
+
+  // An id kept from the upgrade is checked again at every decision: two same-name machines that both adopted it at
+  // the same instant (the sibling check above is not atomic across machines: reviews A3 M1, B3 L4) are told apart by
+  // a fixed tie-break, the larger machine hash taking a new id, so both reach the same answer without talking.
+  if (write && entry.upgradedFrom && siblingHolders(entry.deviceId).some((other) => other < key)) {
+    const e = fresh(entry.deviceId)
+    save({ [k]: e })
     return answer(e, true)
   }
 

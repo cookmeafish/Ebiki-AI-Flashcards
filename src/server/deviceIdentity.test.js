@@ -108,6 +108,21 @@ describe('the writer decides the id', () => {
     fs.writeFileSync(path.join(other, HOST_IDENTITY_FILE), JSON.stringify({ byMachine: { [MB]: { deviceId: 'zzzzzzzzzz' } } }))
     expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })
   })
+  it('two same-name machines that BOTH adopted the older id at the same instant: at the next decision the larger hash takes a new id, the smaller keeps it (reviews A3 M1, B3 L4)', () => {
+    const at = (h) => path.join(app, '.ebiki-store', 'machine-' + h)
+    const both = { byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', hostname: 'lab-box', dir: fs.realpathSync(app) } } }
+    fs.writeFileSync(path.join(app, IDENTITY_FILE), JSON.stringify(both))
+    const [lo, hi] = [MA, MB].sort()
+    for (const h of [lo, hi]) {
+      fs.mkdirSync(at(h), { recursive: true })
+      fs.writeFileSync(path.join(at(h), HOST_IDENTITY_FILE), JSON.stringify({ byMachine: { [h]: { deviceId: 'zzzzzzzzzz', dir: fs.realpathSync(app), hostname: 'lab-box', upgradedFrom: IDENTITY_FILE } } }))
+    }
+    const decide = (h) => loadIdentity({ file: path.join(at(h), HOST_IDENTITY_FILE), dir: app, hostname: 'lab-box', machineHash: h, legacyFile: path.join(app, IDENTITY_FILE), fs, readUtf8, writeFileAtomic, randomId, write: true, pause: () => {} })
+    expect(decide(lo)).toMatchObject({ deviceId: 'zzzzzzzzzz', minted: false })
+    expect(decide(hi)).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })
+    expect(decide(lo)).toMatchObject({ deviceId: 'zzzzzzzzzz', minted: false })
+    expect(decide(hi)).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: false })
+  })
   it('the older entry for another folder (a copy that carried store-device.json) is only copiedFrom', () => {
     fs.writeFileSync(path.join(app, IDENTITY_FILE), JSON.stringify({ byHost: { 'lab-box': { deviceId: 'zzzzzzzzzz', hostname: 'lab-box', dir: '/somewhere/else/ebiki' } } }))
     expect(load()).toMatchObject({ deviceId: 'aaaaaaaaaa', minted: true, copiedFrom: 'zzzzzzzzzz' })

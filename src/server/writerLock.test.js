@@ -143,6 +143,13 @@ describe('the same folder by two mounts (review A2 H1: no inode match across mou
     expect(lock({ pid: 4200, port: 3001, fs: noInode }).ok).toBe(false)
     expect(fs.readdirSync(dir).filter((n) => n.includes('probe'))).toEqual([])
   })
+  it('sameFolder looks once more after a pause when the probe is not seen at first (a network share\'s cache, review B3 L5)', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    fs.symlinkSync(dir, dir + '-lagged', 'dir')
+    let misses = 1
+    const lagged = { ...fs, statSync: (p, ...r) => { const s = fs.statSync(p, ...r); return Object.assign(Object.create(Object.getPrototypeOf(s)), s, { ino: 0 }) }, existsSync: (p) => (String(p).endsWith('.probe') && misses-- > 0 ? false : fs.existsSync(p)) }
+    expect(sameFolder(lagged, dir, dir + '-lagged', { wait: () => {} })).toBe(true)
+  })
   it('sameFolder: equal paths, a link, a probe; another folder or a missing one is not the same', () => {
     fs.mkdirSync(dir, { recursive: true })
     const other = dir + '-copy'
