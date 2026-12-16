@@ -683,18 +683,18 @@
   "src": "card key points (more hands-on than a tabletop); chapter d3 section \"Recovery testing: tabletop exercises and simulations\""
  },
  "i3-4-a631748a.2": {
-  "t2": "closest: none close; differs: this picks a simulated attack to measure behaviour, against training, discussion and log review.",
+  "t2": "closest: i3-4-a631748a.1 (simulation versus tabletop in the abstract); differs: here three limits in the stem (staff must really rebuild, the live system stays untouched, no real work on the spare servers) rule out the other three test types in turn.",
   "facts": [
-   "fake invoice email sent to staff",
-   "counts who open it",
-   "checks whether the filter flags it"
+   "proof staff can rebuild from backups on spare servers",
+   "no change to the live system during a test",
+   "spare servers may not take patient work"
   ],
   "decoys": {
-   "A tabletop exercise": "a learner who thinks any planned security exercise is a tabletop picks this",
-   "A parallel processing test": "a learner who thinks a test running beside real mail is parallel processing picks this",
-   "A failover test": "a learner who links every recovery test with a switchover picks this"
+   "A tabletop exercise": "a learner who thinks the cheapest, safest test always fits picks this",
+   "A failover test": "a learner who reads any test of rebuilding a system as a failover picks this",
+   "Running patient work on both systems at once": "a learner who sees spare servers and assumes they should run beside production picks this"
   },
-  "src": "card key points (simulated attacks such as a fake phishing campaign that shows who clicks and whether filters catch it)"
+  "src": "card definition and key points (simulation: people act out the response in a controlled setting, production unaffected); chapter d3 \"Recovery tests compared\" table and \"Recovery testing: parallel processing and failover tests\" (parallel runs real work, failover switches operations)"
  },
  "i3-4-a631748a.3": {
   "t2": "closest: i3-4-8d6ad6a0.3 (record and fix what a test found); differs: here a timed result misses the goal, and the decision is fix and re-run instead of accepting or jumping to failover.",

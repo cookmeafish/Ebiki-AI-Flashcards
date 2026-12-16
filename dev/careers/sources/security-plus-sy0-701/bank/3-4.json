@@ -4836,6 +4836,57 @@
     }
   },
   {
+    "id": "i3-4-a631748a.2",
+    "item": "i3-4-a631748a",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1r0am93",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A clinic's IT team needs proof that its staff can rebuild the appointment system from backups on spare servers. Clinic policy forbids any change to the live system during a test, and the spare servers may not take any patient work.",
+    "bullets": [],
+    "ask": "Which recovery test fits these limits?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A tabletop exercise",
+        "ok": false,
+        "item": "i3-4-596a4f90",
+        "why": "A tabletop only talks the rebuild through, so it gives no proof that staff can actually do it."
+      },
+      {
+        "t": "A failover test",
+        "ok": false,
+        "item": "i3-4-d282abd1",
+        "why": "A failover moves users off the live system, which the policy forbids during a test."
+      },
+      {
+        "t": "A simulation",
+        "ok": true,
+        "item": "i3-4-a631748a",
+        "why": "Staff carry out the rebuild for real on spare servers while the live system and patient work are left alone."
+      },
+      {
+        "t": "Running patient work on both systems at once",
+        "ok": false,
+        "item": null,
+        "why": "Running the same patient work on the spare servers beside the live system is a parallel test, and the spare servers may not take patient work."
+      }
+    ],
+    "detail": "can rebuild the appointment system from backups on spare servers",
+    "runner": null,
+    "edge": null,
+    "explain": "A simulation has people perform their recovery duties in a controlled setting that leaves production alone. It proves hands-on steps a tabletop cannot, without the live switch of a failover or the real work of a parallel test.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Recovery tests compared: tabletop vs simulation vs parallel processing vs failover"
+    }
+  },
+  {
     "id": "i3-4-a631748a.3",
     "item": "i3-4-a631748a",
     "obj": "3.4",
