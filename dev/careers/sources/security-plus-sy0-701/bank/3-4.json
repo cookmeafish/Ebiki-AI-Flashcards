@@ -4840,7 +4840,7 @@
     "item": "i3-4-a631748a",
     "obj": "3.4",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1r0am93",
     "kind": "scenario",
     "level": 1,
@@ -4871,10 +4871,10 @@
         "why": "Staff carry out the rebuild for real on spare servers while the live system and patient work are left alone."
       },
       {
-        "t": "Running patient work on both systems at once",
+        "t": "Mirroring each day's transactions onto the spare servers",
         "ok": false,
         "item": null,
-        "why": "Running the same patient work on the spare servers beside the live system is a parallel test, and the spare servers may not take patient work."
+        "why": "Feeding real transactions to the spare servers beside the live system is a parallel run, and the spare servers may not take patient work."
       }
     ],
     "detail": "can rebuild the appointment system from backups on spare servers",
