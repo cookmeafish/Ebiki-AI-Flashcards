@@ -51,6 +51,7 @@ const ModeStudio = lazyComponent(() => import('./components/ModeStudio'), { pref
 import { registry, EVENTS, SLOT, FeatureContext, FeatureSlot, OptionalFeaturesCard, requestIntent } from './features'
 import { useLearner, readLearner } from './features/kit/learnerStore'
 import { readPracticeLog } from './features/kit/practiceLogStore'
+import { warmPastWrong, readyPastWrong, pastWrongFor, lastMissFor, fixOldDue, fixOldQuestion, FIX_OLD } from './features/kit/pastWrong'
 import { createLearnerContextCache, LC as LEARNER_LC } from './features/kit/learnerContext'
 import { learnerContextFor, discoverEvidence, headForms as headFormsOf } from './features/kit/learnerContextUse'
 import { gatherLearnerContext } from './features/kit/learnerContextGather'
@@ -9335,6 +9336,16 @@ Return ONLY a JSON array (no markdown):
         return ladderFinish(xs, ladderTiers, card, isLanguage, !!wantChoices)
       }
     }
+    // "FIX YOUR OLD ANSWER" (kit/pastWrong.js): a matured card missed before gets, on about one day in three, its old
+    // question again beside what the learner wrote then. No AI call; it cannot leak (the learner wrote it).
+    if (ladderTiers && ladderTiers.length === 1 && ladderTiers[0] >= FIX_OLD.minTier && fixOldDue(card?.cardId ?? getCardFront(card), new Date().toLocaleDateString('en-CA'))) {
+      await readyPastWrong(activeModeIdRef.current)
+      const miss = lastMissFor(activeModeIdRef.current, getCardFront(card))
+      if (miss) {
+        const fq = fixOldQuestion(miss, { t: tLiveRef.current, tier: ladderTiers[0] })
+        if (fq) { await waitForChoicePool(); return ladderFinish([fq], ladderTiers, card, isLanguage, !!wantChoices) }
+      }
+    }
     if (ladderTiers && ladderTiers.length === 1 && ladderTiers[0] === 0 && !(Number(card?.ord) > 0)) {
       // langFromName answers OCR codes ('spa'); the app's languages are matched by their English name.
       const lbl = langFromName(quizLang)?.label
@@ -9393,6 +9404,7 @@ Return ONLY a JSON array (no markdown):
     const sid = studySessionRef.current
     if (choicePoolWaitRef.current.session === sid && choicePoolWaitRef.current.done) return
     choicePoolWaitRef.current = { session: sid, done: false }
+    warmPastWrong(activeModeIdRef.current).catch(() => {}) // the learner's past wrong answers, read once per session
     const started = Date.now()
     const ready = () => {
       const snap = learnerSnapsRef.current.get(String(activeModeIdRef.current ?? '')) || null
@@ -9447,7 +9459,11 @@ Return ONLY a JSON array (no markdown):
     const snapNow = learnerSnapsRef.current.get(String(activeModeIdRef.current ?? '')) || null
     const deckNowName = studyDeckLiveRef.current || ankiDeck || ''
     const deckSize = snapNow?.deck?.ok && (!deckNowName || snapNow.deck.name === deckNowName || String(deckNowName).startsWith(`${snapNow.deck.name}::`)) && Number(snapNow.deck.total) > 0 ? Number(snapNow.deck.total) : Infinity
-    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix, deckSize }
+    // The learner's own past wrong answers for this card (kit/pastWrong.js, from the Mistake Gym; choicePool's guards
+    // still judge each), and the tier for option closeness: far options early, close ones once the card matured.
+    // A general deck keeps only short ones (a typed explanation is no option beside a term).
+    const pastWrong = pastWrongFor(activeModeIdRef.current, front).filter((a) => isLanguage || a.split(/\s+/).length <= 4)
+    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix, deckSize, tier: Number.isFinite(q.tier) ? q.tier : null, pastWrong }
     let plan = planChoices(base)
     let noHint = !!q.noHint
     const misses = (p) => !p || p.loose

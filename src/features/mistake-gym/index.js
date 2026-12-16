@@ -2,8 +2,12 @@
 // the pattern behind them is one click away in the Practice hub. Never touches the review schedule.
 import { EVENTS } from '../events'
 import GymScreen, { GymBadge } from './GymScreen'
-import { updateMistakes, configureGym, GYM_FEATURE_ID } from './store'
+import { updateMistakes, configureGym, loadMistakes, GYM_FEATURE_ID } from './store'
 import { addMisses } from './mistakes'
+import { registerPastWrongSource } from '../kit/pastWrong'
+
+// The misses kept here are the learner's own past wrong answers: Study offers them back as options (kit/pastWrong.js).
+registerPastWrongSource(GYM_FEATURE_ID, async (modeId) => (await loadMistakes(modeId))?.items || [])
 
 export default {
   id: GYM_FEATURE_ID,
