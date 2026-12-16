@@ -14,7 +14,7 @@ describe('reuseSettings', () => {
   it('clamps the per-card maximum', () => {
     expect(reuseSettings({ maxPerCard: 0 }).maxPerCard).toBe(1)
     expect(reuseSettings({ maxPerCard: 999 }).maxPerCard).toBe(50)
-    expect(reuseSettings({ maxPerCard: 'abc' }).maxPerCard).toBe(10)
+    expect(reuseSettings({ maxPerCard: 'abc' }).maxPerCard).toBe(2)
   })
 })
 
@@ -186,6 +186,17 @@ describe('createQuestionReuse', () => {
     await h.reuse({ ...card, _relearn: true }, parts, 1, gen('r'))
     await h.reuse({ note: 7 }, parts, 1, gen('d'))
     expect(h.save).not.toHaveBeenCalled()
+  })
+  it('the default keeps 2 per STAGE: a full stage reuses, the next stage still gets its own', async () => {
+    const h = harness({ enabled: true })
+    const t2 = { ...parts, perCard: 1, tier: 2 }
+    const t3 = { ...parts, perCard: 1, tier: 3 }
+    const g = vi.fn(async () => [q(`n${g.mock.calls.length}`)])
+    await h.reuse(card, t2, 1, g); await h.reuse(card, t2, 1, g)
+    await h.reuse(card, t2, 1, g) // stage 2 holds 2: asked again, no new one
+    expect(g).toHaveBeenCalledTimes(2)
+    await h.reuse(card, t3, 1, g) // stage 3 is empty: a new one
+    expect(g).toHaveBeenCalledTimes(3)
   })
   it('keeps each deck separate', async () => {
     const h = harness({ enabled: true, maxPerCard: 1 })

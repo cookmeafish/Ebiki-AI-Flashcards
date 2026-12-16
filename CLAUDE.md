@@ -2620,7 +2620,9 @@ calls `generate()`, tested); **only the user turns it on** (Settings > AI & cost
   when Anki's list is unknown), confirm-gated, bumps `questionBankEpochRef`. The route is
   `src/server/questionBankRoute.js` (`createQuestionBankRoute`, end-to-end tests on a temp folder).
 - `withQuestionReuse` wraps the `*Fresh` generators: new sets until `maxPerCard`, then saved sets least-recently-asked
-  (MC reshuffled), no AI call. A cleared cap box means the default 10, never 1; a damaged set (no question text) is
+  (MC reshuffled), no AI call. The cap counts per card AND STAGE (the tier is in `sig`); default 2 (owner 2026-12-15:
+  "2 variants per stage", written as cards come up, never all at once); a number the user set stays. A cleared cap
+  box means the default, never 1; a damaged set (no question text) is
   neither counted nor asked (`pickSavedSet` `usable`).
 - A set matches on `text` (front + back, **ignoring the audio embed's `[sound:]`/🔊 credit**, else the first play
   retired the questions) + `sig` (kind, languages, typed/MC, word hints, count, dialect). Changed `text` drops old

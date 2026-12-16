@@ -167,8 +167,9 @@ describe('question reuse, client + real handler', () => {
 
 describe('reuseSettings', () => {
   it('a cleared cap means the default, not 1', () => {
-    expect(reuseSettings({ enabled: true, maxPerCard: null }).maxPerCard).toBe(10)
-    expect(reuseSettings({ enabled: true, maxPerCard: '' }).maxPerCard).toBe(10)
+    expect(reuseSettings({ enabled: true, maxPerCard: null }).maxPerCard).toBe(2)
+    expect(reuseSettings({ enabled: true, maxPerCard: '' }).maxPerCard).toBe(2)
+    expect(reuseSettings({ enabled: true, maxPerCard: 10 }).maxPerCard).toBe(10) // a number the user set stays
     expect(reuseSettings({ enabled: true, maxPerCard: '4' }).maxPerCard).toBe(4)
   })
 })

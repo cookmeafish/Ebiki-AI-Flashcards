@@ -17,7 +17,9 @@ import { MAX_TIER } from './questionTier'
 //
 // Pure helpers here; the fetches are thin wrappers at the bottom.
 
-export const QUESTION_REUSE_DEFAULT = { enabled: false, maxPerCard: 10 }
+// 2 per card and STAGE (owner 2026-12-15, question delivery design section 9: "2 variants per stage", written gradually
+// as cards come up): the tier is part of each set's key, so the cap counts per stage. A number the user set stays.
+export const QUESTION_REUSE_DEFAULT = { enabled: false, maxPerCard: 2 }
 export const REUSE_MIN = 1
 export const REUSE_MAX = 50
 const MAX_SETS_PER_CARD = 40 // across every sig, newest kept: a file can't grow without bound

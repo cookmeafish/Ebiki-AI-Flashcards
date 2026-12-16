@@ -8,6 +8,7 @@ import { LaunchModeOptions, choiceProps } from './LaunchModeChoice'
 import ChatGptSignIn, { SubscriptionNote, companyTabs, companyOf } from './ChatGptSignIn'
 import { apiFetch } from '../platform'
 import { imeActive } from '../utils/keys'
+import { QUESTION_REUSE_DEFAULT } from '../utils/questionBank'
 
 // First-run, Ebi-guided onboarding. Hand-holds a new user through:
 // language → appearance → AI provider+key → first study mode → done.
@@ -338,7 +339,7 @@ export default function OnboardingWizard(p) {
           {setQuestionReuse && (
             <label style={{ display: 'inline-flex', alignItems: 'flex-start', gap: 8, marginTop: 14, maxWidth: 480, textAlign: 'left', cursor: 'pointer' }}>
               <input type="checkbox" checked={!!questionReuse?.enabled}
-                onChange={(e) => setQuestionReuse((prev) => ({ maxPerCard: 10, ...(prev || {}), enabled: e.target.checked }))}
+                onChange={(e) => setQuestionReuse((prev) => ({ maxPerCard: QUESTION_REUSE_DEFAULT.maxPerCard, ...(prev || {}), enabled: e.target.checked }))}
                 style={{ width: 16, height: 16, marginTop: 2, accentColor: C.brand, cursor: 'pointer' }} />
               <span>
                 <span style={{ fontSize: 13, color: C.ink, fontWeight: 700 }}>{t('obReuseToggle')}</span>

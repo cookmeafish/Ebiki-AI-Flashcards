@@ -22,6 +22,7 @@ import { UsageDetails } from './TokenUsageMeter'
 import { jobOverridesOf, chatModelsOnly } from '../config/aiJobs'
 import { descriptionChangePatch } from '../utils/teachStyle'
 import DeckStylePicker from './DeckStylePicker'
+import { QUESTION_REUSE_DEFAULT } from '../utils/questionBank'
 
 // ── Data folder (optional shared data directory) ──
 // Self-contained: talks to /api/datadir directly. The data-folder pointer is
@@ -819,7 +820,7 @@ export default function SettingsModal(p) {
     setAiModels((prev) => { const n = { ...prev }; delete n[provider]; return n })
     setCustomRoles((c) => Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith(`${provider}:`))))
   }
-  const reuse = questionReuse || { enabled: false, maxPerCard: 10 }
+  const reuse = questionReuse || QUESTION_REUSE_DEFAULT
   // "Clear saved questions" deck: an explicit target (it may name another deck, on purpose), starting at the selected
   // deck; never "the first deck" (2026-12-13).
   const clearDeckValue = ankiDecks.includes(clearDeck) ? clearDeck : (ankiDecks.includes(ankiDeck) ? ankiDeck : '')
