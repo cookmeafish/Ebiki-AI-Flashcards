@@ -44,7 +44,9 @@ async function ankiRequest(action, params = {}) {
     if (data.code) e.code = data.code // 'timeoutChange' = the change is still queued in Anki: a retry would repeat it
     throw e
   }
-  if (!data) throw new Error(ankiText('anki_errEmpty', 'Anki sent an empty reply. Check that Anki is open, then try again.'))
+  // AnkiConnect (version 6) always sends a `result` key, null for actions that return nothing. A reply without one is
+  // not AnkiConnect (a proxy or stand-in answering something else): callers reading `result.length` threw engine text.
+  if (!data || typeof data !== 'object' || !('result' in data)) throw new Error(ankiText('anki_errEmpty', 'Anki sent an empty reply. Check that Anki is open, then try again.'))
   return data.result
 }
 

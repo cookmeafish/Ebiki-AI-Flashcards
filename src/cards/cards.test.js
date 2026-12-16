@@ -323,6 +323,13 @@ describe('Anki adapter writes', () => {
     const err = await ankiBackend.getDecks().catch((e) => e)
     expect(err.code).toBe('timeoutChange')
   })
+  it('a reply with no result field (not AnkiConnect) is a readable error, never engine text from reading undefined', async () => {
+    fakeAnki({})
+    globalThis.fetch = vi.fn(async () => ({ json: async () => ({ ok: true }) }))
+    const err = await ankiBackend.findCards({ deck: 'Some Deck' }).catch((e) => e)
+    expect(err).toBeInstanceOf(Error)
+    expect(err.message).not.toMatch(/cannot read|undefined/i)
+  })
   it('syncSoon: a burst becomes ONE sync after the quiet period, and a steady drip still syncs by the max wait', async () => {
     vi.useFakeTimers()
     try {
