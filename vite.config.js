@@ -15,6 +15,9 @@ import { createEbiImages } from './src/server/ebi-images.js'
 import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
+import { identityPath, machineFingerprint, loadIdentity } from './src/server/deviceIdentity.js'
+import { acquireWriterLock, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
+import { writeHeartbeat, listDevices, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
@@ -112,7 +115,8 @@ function rememberAppLanguage(lang) {
   try { writeFileAtomic(APP_LANG_POINTER, JSON.stringify({ lang }) + '\n') } catch (e) { console.warn('[Config] could not save applang.json:', e.message) }
 }
 // Features add their own data folders (src/features/server.js), so removing a feature removes its entry.
-const DATA_ENTRIES = ['config.json', 'ankiformat.json', 'keys.json', 'modes', 'decks', 'chats', 'discover', 'cache', ...featureDataEntries()]
+// `devices`: each computer's signature (src/server/deviceRegistry.js); only ever ADDED, nothing old is rewritten.
+const DATA_ENTRIES = ['config.json', 'ankiformat.json', 'keys.json', 'modes', 'decks', 'chats', 'discover', 'cache', 'devices', ...featureDataEntries()]
 function resolveDataDir() {
   const env = (process.env.EBIKI_DATA_DIR || '').trim()
   if (env) return path.resolve(env)
@@ -609,6 +613,12 @@ let datadirSwitchedAt = 0 // when the last switch finished (see the DATA_ROUTES 
 let offlineReconciling = false
 let ankiConnectInstallWaiters = null // /api/ankiconnect POST: responses waiting on the running install // /api/offline POST (merge or discard) in progress // /api/datadir POST in progress (one switch at a time)
 let offlineSince = null
+// Set by the device registry (configureServer): signs a folder just switched to.
+let onDataFolderSwitched = () => {}
+// The device registry's writer lock is released on exit by ONE hook, registered once (a restarted config re-runs
+// configureServer; each run used to add another exit listener).
+let releaseDeviceLock = () => {}
+let deviceExitHooked = false
 
 // Probing a dead mapped drive is slow (SMB timeouts), and every data request asks.
 // Cache the answer briefly so a page load doesn't stack dozens of probes. The
@@ -2764,7 +2774,7 @@ function apiPlugin() {
       // NOT guarded on purpose: /api/datadir (the way back to the app folder),
       // /api/keys, /api/log, /api/anki, /api/update, /api/ankiconnect, /api/anki-focus,
       // /api/web-search, /api/tts.
-      const DATA_ROUTES = ['/config', '/ankiformat', '/modes', '/deck-migration', '/knowledge-sections', '/deck-progress', '/discover-store', '/question-bank', '/chats', '/chat-load', ...featureDataRoutes()]
+      const DATA_ROUTES = ['/config', '/ankiformat', '/modes', '/deck-migration', '/knowledge-sections', '/deck-progress', '/discover-store', '/question-bank', '/chats', '/chat-load', '/devices', ...featureDataRoutes()]
       server.middlewares.use('/api', async (req, res, next) => {
         // Matched like connect matches a mount (src/server/dataGuard.js): case-insensitive (/api/Players reaches the
         // players handler) and followed by "/" or "." (/api/config.x reaches the config handler too).
@@ -2809,6 +2819,93 @@ function apiPlugin() {
       })
       // Feature routes (src/features/server.js), AFTER the guard so their data routes are fronted by it.
       registerFeatureRoutes(server, { dataPath, readUtf8, writeFileAtomic, appRoot: APP_ROOT, fs, path, crypto })
+
+      // ── The device registry (plan docs/plans/2026-12-16-own-card-store.md, Phase 1) ──
+      // This computer's id (src/server/deviceIdentity.js, store-device.json in the app folder or EBIKI_LOCAL_DIR), one
+      // writer per computer (src/server/writerLock.js, .ebiki-store/.writer: a second server here runs and reads, never
+      // signs) and the signature devices/<id>.json in the data folder (src/server/deviceRegistry.js), at start, every
+      // 6 hours and after a folder switch. Only ONLINE: a share that is down or in offline mode is skipped (never
+      // written to .local-offline/, never re-created), and so is the 3 s after a folder switch. Off under vitest.
+      // GET /api/devices lists every device in the folder (a data route: behind the unreachable-share guard).
+      {
+        let identity = null
+        let lock = null
+        let refusedSaid = ''
+        const failSaid = new Set()
+        const localDir = (process.env.EBIKI_LOCAL_DIR || SELF_DIR).replace(/[\\/]+$/, '')
+        const lockDir = path.join(localDir, STORE_LOCAL_DIR)
+        let appVersion = ''
+        try { appVersion = JSON.parse(readUtf8(path.join(SELF_DIR, 'package.json'))).version || '' } catch { /* no declared version */ }
+        if (!process.env.VITEST) {
+          try {
+            const hostname = os.hostname()
+            identity = loadIdentity({ file: identityPath(SELF_DIR), dir: localDir, hostname, fingerprint: machineFingerprint({ hostname, selfDir: localDir, fs }), fs, readUtf8, writeFileAtomic })
+            if (identity.minted) console.log('[Devices] this computer is', identity.deviceId + (identity.copiedFrom ? ` (a copied app folder: was ${identity.copiedFrom})` : ''))
+          } catch (e) { console.log('[Devices] no device id (store-device.json could not be read or written):', e?.message || e) }
+        }
+        let myToken // kept across a lost lock: acquire takes back a record that still carries our pid and token
+        const holdLock = () => {
+          // Checked ON DISK before each write, never the cached answer: a takeover since the last beat means not ours.
+          if (lock?.ok) {
+            if (lock.isOurs()) return true
+            console.log('[Devices] the writer lock moved to another server')
+            lock = null
+          }
+          const port = server.httpServer?.address?.()?.port
+          try {
+            lock = acquireWriterLock({ dir: lockDir, deviceId: identity.deviceId, host: os.hostname(), port, fs, token: myToken })
+            if (lock.ok) myToken = lock.token
+          } catch (e) { lock = null; if (refusedSaid !== 'error') { refusedSaid = 'error'; console.log('[Devices] writer lock unavailable:', e?.message || e) } return false }
+          if (lock.ok) { if (refusedSaid !== 'writer') console.log('[Devices] this server is the writer for', identity.deviceId); refusedSaid = 'writer'; return true }
+          const who = `${lock.holder.port || '?'}/${lock.holder.pid || '?'}`
+          if (refusedSaid !== who) { refusedSaid = who; console.log(`[Devices] another Ebiki server on this computer (port ${lock.holder.port ?? 'unknown'}, pid ${lock.holder.pid ?? 'unknown'}) is the writer; this one reads only and does not sign the data folder`) }
+          return false
+        }
+        let beating = false
+        const heartbeat = async () => {
+          if (!identity || beating) return
+          beating = true
+          try {
+            if (!holdLock()) return
+            const dir = DATA_DIR
+            const shared = dir !== APP_ROOT
+            const base = { holdsLock: true, offline: offlineActive, switching: datadirSwitching, switchedAt: datadirSwitchedAt, now: Date.now() }
+            if (!heartbeatAllowed({ ...base, reachable: true })) return
+            // A shared folder gets a FRESH probe (like a data-route write): a cached "online" right after the share
+            // vanished must not write into an empty mount point.
+            const reachable = !shared || await dataEntriesPresentAsync(dir)
+            if (DATA_DIR !== dir || !heartbeatAllowed({ ...base, offline: offlineActive, switching: datadirSwitching, switchedAt: datadirSwitchedAt, now: Date.now(), reachable })) return
+            if (!lock?.ok || !lock.isOurs()) return // taken over during the probe: the new writer signs
+            const r = writeHeartbeat({ dataDir: dataPath(), identity, appVersion, label: os.hostname(), fs, writeFileAtomic, readUtf8 })
+            if (r.ok) failSaid.clear()
+            else if (!failSaid.has(r.reason)) { failSaid.add(r.reason); console.log('[Devices] did not sign the data folder:', r.reason, r.error || '') }
+          } catch (e) { console.log('[Devices] heartbeat failed:', e?.message || e) } finally { beating = false }
+        }
+        onDataFolderSwitched = () => { const t = setTimeout(() => { heartbeat() }, SWITCH_QUIET_MS + 1000); t.unref?.() }
+        if (identity && server.httpServer) {
+          // EBIKI_DEVICE_BEAT_MS: a shorter period for the fixture check only (dev/data-fixtures/device-registry-check.mjs).
+          const every = Number(process.env.EBIKI_DEVICE_BEAT_MS) > 0 ? Number(process.env.EBIKI_DEVICE_BEAT_MS) : HEARTBEAT_MS
+          let beatTimer = null
+          let lockTimer = null
+          const start = () => {
+            const first = setTimeout(() => { heartbeat() }, 1000); first.unref?.()
+            beatTimer = setInterval(() => { heartbeat() }, every); beatTimer.unref?.()
+            lockTimer = setInterval(() => { if (lock?.ok && !lock.beat()) { console.log('[Devices] lost the writer lock'); lock = null } }, LOCK_BEAT_MS); lockTimer.unref?.()
+          }
+          if (server.httpServer.listening) start(); else server.httpServer.once('listening', start)
+          const release = () => { try { if (lock?.ok) lock.release() } catch { /* best effort */ } lock = null }
+          releaseDeviceLock = release // the one exit hook (module level) releases whatever this server holds now
+          if (!deviceExitHooked) { deviceExitHooked = true; process.once('exit', () => releaseDeviceLock()) }
+          server.httpServer.once('close', () => { clearInterval(beatTimer); clearInterval(lockTimer); release() })
+        }
+        server.middlewares.use('/api/devices', (req, res) => {
+          res.setHeader('Content-Type', 'application/json')
+          if (req.method !== 'GET') { res.statusCode = 405; res.end(JSON.stringify({ error: 'GET only' })); return }
+          try {
+            res.end(JSON.stringify({ devices: listDevices({ dataDir: dataPath(), fs, readUtf8 }), self: identity?.deviceId || null, writer: !!lock?.ok }))
+          } catch (e) { res.statusCode = 500; res.end(JSON.stringify({ error: 'could not read the device list' })) }
+        })
+      }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small
       // WebP copies in the machine-local .cache/ebi/ (gitignored), served at /assets/ebi/<file>. Copies are made
@@ -3377,6 +3474,7 @@ function apiPlugin() {
               // A snapshot of the NEW folder at once: waiting for the 10-minute timer left the old folder's
               // snapshot as the only one if the new share went down meanwhile.
               if (next !== APP_ROOT) setTimeout(() => { runBackup().catch(() => {}) }, 2000)
+              onDataFolderSwitched() // sign the new folder too (device registry), after the 3 s write freeze
               const merged = acc.added + acc.merged   // items brought in or combined
               const keptBoth = acc.keptBoth           // conflicting files kept as a second copy
               console.log('[Data dir] switched to', next, restored ? "(restored this computer's data)" : '', merge === true ? `(added ${acc.added}, combined ${acc.merged}, kept-both ${acc.keptBoth})` : copied.length ? `(copied: ${copied.join(', ')})` : '')
@@ -3416,7 +3514,7 @@ function apiPlugin() {
 const ROOT_GLOB = SELF_DIR.split(path.sep).join('/')
 const APP_ROOT_WATCH_IGNORED = [
   ...DATA_ENTRIES.flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
-  ...['logs', 'electron/last-capture.png', 'launchmode.json', 'active-deck.json', 'chatgpt-auth.json', '.deps-installed', '.npm-install-pending', '.update-snooze',
+  ...['logs', 'electron/last-capture.png', 'launchmode.json', 'active-deck.json', 'store-device.json', '.ebiki-store','chatgpt-auth.json', '.deps-installed', '.npm-install-pending', '.update-snooze',
     '.anki-update-declined', '.app-ready', '.app-status', '.app-splash', '.app-answer', '.launcher.lock.d', '.env.bak', '.env.cleared', '.env.declined']
     .flatMap((e) => [`${ROOT_GLOB}/${e}`, `${ROOT_GLOB}/${e}/**`]),
 ]

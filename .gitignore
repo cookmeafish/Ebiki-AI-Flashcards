@@ -33,6 +33,12 @@ discover-mode-plan.md
 .app-splash
 launchmode.json
 active-deck.json
+# This computer's store id and its writer lock (src/server/deviceIdentity.js, writerLock.js), machine-local
+store-device.json
+store-device.json.corrupt-*
+.ebiki-store/
+# Each computer's signature in the data folder (src/server/deviceRegistry.js): data, never pushed
+/devices/
 # "Sign in with ChatGPT" tokens for THIS computer (src/server/chatgptAuth.js): never commit
 chatgpt-auth.json*
 # The app language for the launcher/splash (machine-local copy, written by the server)

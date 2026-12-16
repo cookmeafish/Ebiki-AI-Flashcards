@@ -217,6 +217,12 @@ may answer `{needsChoice, context:'join'|'return', sourceOnly}`; the client re-P
   (`setAnkiDeck`, `saveModes`, `updateModeById`, config autosave bail), clears `configHealthyRef`, reloads after
   1.5s. **New data writers must honor `dataSwitchingRef`** (chat delete, knowledge delete/toggle/upload do). The
   server refuses non-GET `DATA_ROUTES` writes for 3s after a switch (`datadirSwitchedAt`).
+- **`devices/<id>.json` = each computer's signature** (id, app version, name, first/last seen; plan
+  `docs/plans/2026-12-16-own-card-store.md` Phase 1): id in machine-local `store-device.json` (`deviceIdentity.js`: a
+  copied app folder mints a new id, `copiedFrom`), ONE writer per computer (`.ebiki-store/.writer`, `writerLock.js`:
+  a second server on the same computer runs and reads, never signs), written by `deviceRegistry.js` at start, every 6h
+  and after a switch, only online (fresh probe, never offline or within 3s of a switch, never an unreadable own file).
+  `GET /api/devices`. Proof: `dev/data-fixtures/device-registry-check.mjs`.
 
 ### API keys: local file, shared copy, self-healing backup
 - `.env` is pinned to the CODE folder (`SELF_DIR`), never `path.resolve('.')` (a share cwd would get the key);
@@ -2101,7 +2107,7 @@ Capacitor (web UI in a WebView) or React Native (UI rebuilt, logic reused). Both
   Features are chosen per platform in `src/features/index.js`.
 - **Routes an on-device router must answer**: `config`, `modes`, `modes/knowledge`, `knowledge-sections`,
   `ankiformat`, `deck-progress`, `discover-store`, `question-bank`, `chats`, `chat-load`, `keys`, `players`,
-  `player-local`, `feature-data`, `usage`, `log`, `web-search` (CORS-free), `tts`, `anki` (AnkiConnect-like backend
+  `player-local`, `feature-data`, `devices`, `usage`, `log`, `web-search` (CORS-free), `tts`, `anki` (AnkiConnect-like backend
   only). **Desktop-only** ("not available"): `alive`, `alive-ws` (WebSocket), `bye`, `datadir`, `offline`,
   `sync-backup`, `update`, `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
   overlay's XP relay), `ankiconnect`, `anki-focus`, `anki-start`, `chatgpt` (the ChatGPT plan sign-in; a phone

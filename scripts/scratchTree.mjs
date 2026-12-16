@@ -10,7 +10,7 @@ import path from 'path'
 // Never copied: dependencies (linked instead), git data, build output, caches, machine-local and user data folders.
 export const SKIP_TOP = new Set(['node_modules', '.git', 'dist', '.ebiki-build', '.ebiki-build.tmp', '.cache', 'logs',
   '.scratch', '.local-sync', '.local-home', '.local-offline', 'modes', 'decks', 'chats', 'discover', 'cache', 'features',
-  'players'])
+  'players', 'devices', '.ebiki-store'])
 // Never linked from node_modules: Vite's and other tools' caches belong to the copy.
 export const SKIP_NM = new Set(['.vite', '.cache', '.vitest'])
 
