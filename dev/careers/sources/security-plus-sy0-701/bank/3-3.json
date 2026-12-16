@@ -3172,6 +3172,57 @@
     }
   },
   {
+    "id": "i3-3-6e60aacd.4",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT manager at an online florist learns that the florist passed its yearly assessment against the card industry standard for the card numbers it stores. She must explain to the owners what the result shows.",
+    "bullets": [],
+    "ask": "What does the passed assessment show?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The florist's card data is safe from current attacks",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Compliance rules set minimum controls; a pass does not show protection against attacks those controls leave open."
+      },
+      {
+        "t": "The florist has the minimum controls the standard requires",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Compliance requirements set minimum controls, and the assessment checks that they are in place; meeting them does not by itself make the data secure."
+      },
+      {
+        "t": "The florist has controls beyond what the standard requires",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "An assessment checks the required controls; a pass says nothing about controls past that minimum."
+      },
+      {
+        "t": "The florist meets the privacy laws on its customer data too",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "One record can fall under several sets of rules; the card standard assessment checks the card data controls, not what privacy laws such as the GDPR require."
+      }
+    ],
+    "detail": "passed its yearly assessment against the card industry standard",
+    "runner": null,
+    "edge": null,
+    "explain": "Compliance requirements set minimum controls. Passing an assessment shows that minimum is met; it does not prove the data is secure, show controls beyond the minimum, or cover other rules that apply to the same data, such as privacy laws.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
     "id": "i3-3-6e60aacd.5",
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
