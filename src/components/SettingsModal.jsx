@@ -1424,6 +1424,9 @@ export default function SettingsModal(p) {
       <DataFolderCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} onChanged={onDataFolderChanged} />
       <UpdatesCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} serverDown={serverDown} />
       <DeckMoveCard t={t} card={card} fieldLabel={fieldLabel} hint={hint} confirmDialog={confirmDialog} onRestored={onDataFolderChanged} />
+      {/* Cards contributed by features for their own data (src/features, settingsCards with section 'data'): undo of a
+          feature's one-time conversion (Legends: the course mini guardians). */}
+      {renderFeatureSettings?.('data', { card, fieldLabel, hint })}
     </div>
   )
 

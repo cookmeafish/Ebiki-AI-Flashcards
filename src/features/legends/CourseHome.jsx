@@ -108,6 +108,11 @@ function Hero({ ctx, map, hero, narrow, split, onContinue }) {
     const part = (area.regions || []).find((r) => r.id === hero.node.region)?.n || 1
     title = t('lgc_guardianReady', { n: part, name: guardianName(t, area, hero.node) })
     line = t('lgc_guardianReadyLine', { q: hero.node.count || CAREER.regionQuestions }); cta = t('lgc_fight'); minutes = hero.minutes
+  } else if (hero.kind === 'mid') {
+    // A mini guardian halfway through a long Part: a short check on the lessons just done before the rest opens.
+    const part = (area.regions || []).find((r) => r.id === hero.node.region)?.n || 1
+    title = hero.node.bossName ? t('lgc_midReady', { n: part, name: hero.node.bossName }) : t('lgc_midReadyPlain', { n: part })
+    line = t('lgc_midReadyLine', { q: hero.node.count || CAREER.midMin, l: hero.midLessons || 0 }); cta = t('lgc_fight'); minutes = hero.minutes
   } else if (hero.kind === 'islandBoss') {
     title = t('lgc_islandBossReady', { name: bossName(t, area) }); line = t('lgc_islandBossReadyLine', { q: hero.node.count || CAREER.raidQuestions }); cta = t('lgc_fight'); minutes = hero.minutes
   } else {
@@ -119,7 +124,7 @@ function Hero({ ctx, map, hero, narrow, split, onContinue }) {
     <div data-hero-guardian="" style={{ display: 'flex', gap: narrow ? 10 : 12, alignItems: 'center', background: C.surfaceSunken, borderRadius: narrow ? 12 : 14, padding: narrow ? '8px 10px' : '12px 14px' }}>
       <span style={{ width: narrow ? 30 : 40, height: narrow ? 30 : 40, borderRadius: '50%', flex: 'none', display: 'grid', placeItems: 'center', color: acc, background: tint(acc, 18), border: `2px solid ${acc}` }}><Icon name="crown" size={narrow ? 14 : 18} /></span>
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontWeight: 800, color: C.ink, fontSize: narrow ? 12.5 : 14, overflowWrap: 'anywhere' }}>{t('lgc_nextGuardian', { name: guardianName(t, area, hero.guardian.node) })}</div>
+        <div style={{ fontWeight: 800, color: C.ink, fontSize: narrow ? 12.5 : 14, overflowWrap: 'anywhere' }}>{hero.guardian.mid && !hero.guardian.node.bossName ? t('lgc_midNextPlain') : t(hero.guardian.mid ? 'lgc_midNext' : 'lgc_nextGuardian', { name: guardianName(t, area, hero.guardian.node) })}</div>
         <div style={{ fontSize: narrow ? 11.5 : 12.5, color: C.inkDim, overflowWrap: 'anywhere' }}>{hero.guardian.lessonsAway === 1 ? t('lgc_lessonsAwayOne', { n: 1, boss: bossName(t, area) }) : t('lgc_lessonsAway', { n: hero.guardian.lessonsAway, boss: bossName(t, area) })}</div>
       </div>
     </div>

@@ -108,6 +108,44 @@ function GuardianRow({ t, area, part, x, acc, cheat, onOpen, phone }) {
     </div>
   )
 }
+// A MINI GUARDIAN on the path, after the last lesson of its stretch (docs/plans/2026-12-16-legends-redesign.md, Task 11):
+// a small portrait, a "Mini" pill, its name and what it asks. Passed with the guardian (a course converted after the
+// Part was done) reads muted; a catch-up one (lessons after it were already done) says Optional.
+function MiniRow({ t, area, mini, x, acc, cheat, onOpen, phone }) {
+  const m = mini.node
+  const locked = m.status === 'locked'
+  const done = m.status === 'done'
+  const passed = done && m.passed === 'guardian'
+  const q = m.count || CAREER.midMin
+  const range = { q, a: mini.from, b: mini.to }
+  const line = passed ? t('lgc_midPassed') : done ? t('lgc_guardianBeaten') : m.optional ? t('lgc_midOptional', range) : t('lgc_midLine', range)
+  const size = phone ? 40 : 44
+  return (
+    <div data-step={m.id} data-mini={passed ? 'passed' : done ? 'beaten' : locked ? 'locked' : m.optional ? 'optional' : 'open'}
+      style={{ display: 'flex', gap: 12, alignItems: 'center', minHeight: phone ? 66 : 76, paddingLeft: Math.max(0, x - 4), opacity: passed ? 0.72 : 1 }}>
+      <div style={{ position: 'relative', flex: 'none' }}>
+        <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', background: C.surfaceSunken, border: `2px solid ${done ? C.success : locked ? C.borderStrong : acc}`, display: 'grid', placeItems: 'center' }}>
+          {m.motif ? <LegendsArt kind="bosses" motif={m.motif} height={size - 4} width={size - 4} round={0} locked={locked} /> : <Icon name="shield" size={size / 2} color={acc} />}
+        </div>
+        {locked && <LockBadge size={20} style={{ position: 'absolute', right: -4, bottom: -4 }} />}
+        {done && <span aria-hidden="true" style={{ position: 'absolute', right: -4, bottom: -4, width: 20, height: 20, borderRadius: '50%', display: 'grid', placeItems: 'center', background: C.successFill, color: C.white, border: `2px solid ${C.surface}` }}><Icon name="check" size={11} stroke={3} /></span>}
+      </div>
+      <div style={{ minWidth: 0, display: 'grid', gap: 2 }}>
+        <span style={{ display: 'flex', gap: 6, alignItems: 'center', minWidth: 0 }}>
+          {m.bossName && <span style={{ fontSize: 10.5, fontWeight: 900, color: acc, background: tint(acc, 12), border: `1px solid color-mix(in srgb, ${acc} 35%, transparent)`, borderRadius: 999, padding: '1px 7px', flex: 'none' }}>{t('lgc_midPill')}</span>}
+          <b style={{ fontSize: phone ? 13 : 14, color: locked ? C.inkDim : C.ink, overflowWrap: 'break-word', minWidth: 0 }}>{guardianName(t, area, m)}</b>
+        </span>
+        <span style={{ fontSize: phone ? 11.5 : 12, color: C.inkFaint, fontWeight: 700 }}>{line}</span>
+        {(!locked || cheat) && !passed && (
+          <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
+            {!locked && <button type="button" className="btn-press" onClick={() => onOpen(area, m)} aria-label={`${t('lgc_fight')}: ${t('lgc_midLabel')} ${guardianName(t, area, m)}`} style={{ ...fightBtn(acc), fontSize: 12.5, padding: '5px 12px' }}>{done ? t('lgc_fightAgain') : t('lgc_fight')}</button>}
+            {locked && cheat && <CheatButton onClick={() => onOpen(area, m)}>⚡ {t('lgc_testFight')}</CheatButton>}
+          </span>
+        )}
+      </div>
+    </div>
+  )
+}
 const fightBtn = (acc) => ({ font: `800 13.5px ${FONT.body}`, color: acc, background: tint(acc, 8), border: `1px solid color-mix(in srgb, ${acc} 55%, transparent)`, borderRadius: 12, padding: '7px 14px', cursor: 'pointer' })
 const lockedBtn = { font: `800 13.5px ${FONT.body}`, color: C.inkDim, background: 'transparent', border: `1px dashed ${C.borderStrong}`, borderRadius: 12, padding: '7px 14px', cursor: 'default', opacity: 0.75, display: 'inline-flex', gap: 6, alignItems: 'center' }
 
@@ -141,10 +179,16 @@ function PartCard({ t, area, part, open, onToggle, acc, phone, cheat, onOpen, cu
       </h3>
       {open && (
         <div style={{ padding: phone ? '4px 12px 16px' : '6px 20px 20px' }}>
-          {part.lessons.map((l, i) => (
-            <LessonNode key={l.node.id} t={t} area={area} l={l} nm={names[i]} topicStart={starts[i]} acc={acc} phone={phone} cheat={cheat} onOpen={onOpen} cur={l.node.id === curId}
-              x={Math.round(swing + Math.sin(i * 0.9) * swing)} />
-          ))}
+          {part.lessons.map((l, i) => {
+            const mini = (part.minis || []).find((mm) => mm.after === l.node.id)
+            return (
+              <div key={l.node.id} style={{ display: 'contents' }}>
+                <LessonNode t={t} area={area} l={l} nm={names[i]} topicStart={starts[i]} acc={acc} phone={phone} cheat={cheat} onOpen={onOpen} cur={l.node.id === curId}
+                  x={Math.round(swing + Math.sin(i * 0.9) * swing)} />
+                {mini && <MiniRow t={t} area={area} mini={mini} acc={acc} phone={phone} cheat={cheat} onOpen={onOpen} x={Math.round(swing + Math.sin((i + 0.5) * 0.9) * swing)} />}
+              </div>
+            )
+          })}
           <GuardianRow t={t} area={area} part={part} acc={acc} phone={phone} cheat={cheat} onOpen={onOpen} x={Math.round(swing + Math.sin(part.lessons.length * 0.9) * swing)} />
         </div>
       )}

@@ -16,7 +16,7 @@ import { newLearner, applyLearnerDelta, deltaFor, bandFor, LEVEL_MAX } from '../
 import { recordPractice } from '../kit'
 import { readEvidence, judgeLevelFromEvidence } from '../kit/evidenceJudge'
 import { knownTile, knownThinText } from './knownReason'
-import { useLegendsMap, updateMap, configureLegends, clearStep, claimReward, rewardKeyFor, LEGENDS_ID, useParkedMaps, switchMapKind, moveCourse } from './store'
+import { useLegendsMap, updateMap, configureLegends, clearStep, claimReward, rewardKeyFor, LEGENDS_ID, useParkedMaps, switchMapKind, moveCourse, convertCourseMids } from './store'
 import { applyLegendaryResult, createMap, applyNodeResult, needsDetail, needsMoreAreas, starsFor, logDay, journeyDay, OPTIONAL_KINDS, regradeItem, nextAdventureStep } from './map'
 import { recheckStrike, fightCtx } from '../kit'
 import DeckNote from '../kit/DeckNote'
@@ -31,7 +31,7 @@ import { cardSourceOf, deckNeedsMore, appendDeckAreas, genIsDefault } from './ca
 import Placement from './PlacementExam'
 import MapView, { adventureStepLabel } from './MapView'
 import { loadCareer, availableCareers, regionBossName, careerStepLabel } from './CareerMap'
-import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, refreshCourseText, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
+import { CAREERS, buildCareerMap, careerMatches, careerSampleMax, isCareerMap, careerFor, courseCtx, courseModes, clearsIsland, careerFight, careerHasProgress, raidLook, addAcronymTrack, refreshCourseText, needsMids, CAREER_LAYOUT, ACRONYM_ORDER, nextCareerStep } from './career'
 import { chooseCourseDeck, prepareCourseDeck } from './deck'
 import NodeRun, { ItemAddList, NewQuestionsButton, ScrollTop } from './NodeRun'
 import EditPanel from './EditPanel'
@@ -135,7 +135,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
   useActivityBusy(holding)
   const bossWin = node.kind === 'boss' && passed
   const regionN = node.stage === 'region' ? (area.regions || []).find((r) => r.id === node.region)?.n || null : null
-  const bossName = node.stage === 'region' ? regionBossName(t, area, node) : node.stage === 'final' ? '' : area.bossName || ''
+  const bossName = node.stage === 'region' || node.stage === 'mid' ? regionBossName(t, area, node) : node.stage === 'final' ? '' : area.bossName || ''
   const actions = (
     <div data-toast-avoid="" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
       {!passed && <ChunkyButton onClick={onRetry} color={C.warning}>↻ {t('lg_tryAgain')}</ChunkyButton>}
@@ -203,7 +203,7 @@ function Result({ ctx, modeId, result, onBack, onRetry, onNewQuestions, next = n
       {node.kind === 'boss' && passed && node.stage !== 'final' && (
         <Card style={{ width: '100%', boxSizing: 'border-box', textAlign: 'left' }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: C.ink, marginBottom: 8 }}>{t('lg_bossCards')}</div>
-          <ItemAddList ctx={ctx} modeId={modeId} areaId={area.id} itemIds={node.stage === 'region' ? node.itemIds || [] : area.items.map((it) => it.id)} folded />
+          <ItemAddList ctx={ctx} modeId={modeId} areaId={area.id} itemIds={node.stage === 'region' || node.stage === 'mid' ? [...(node.mixIds || []), ...(node.itemIds || [])] : area.items.map((it) => it.id)} folded />
         </Card>
       )}
       {res.answers?.length > 0 && <AllAnswers ctx={ctx} modeId={modeId} area={area} answers={res.answers} fight={fight} />}
@@ -248,6 +248,8 @@ export default function LegendsScreen() {
   // A course saved before the acronym track gets it added (progress untouched).
   const careerCheckedRef = useRef(new Set())
   const guideCheckedRef = useRef(new Set())
+  const midsTriedRef = useRef(new Set())
+  const midsToldRef = useRef(false)
   useEffect(() => {
     if (!isCareerMap(map)) return undefined
     const rebuild = (map.career?.layout || 1) < CAREER_LAYOUT && !careerHasProgress(map)
@@ -255,6 +257,16 @@ export default function LegendsScreen() {
     // acronyms: addAcronymTrack appends them); nothing is written when nothing changed.
     const current = map.career?.acronyms && (map.career.acronymOrder || 0) >= ACRONYM_ORDER && map.career.acronymCount
     const checkKey = `${modeId}|${map.career?.id}`
+    // MINI GUARDIANS (the conversion 'career-mid-bosses', store.js convertCourseMids): a course saved before them gets
+    // them once, backed up first. Tried once per open of the screen; a failed write says so once and is tried again
+    // at the next open.
+    if (needsMids(map) && !midsTriedRef.current.has(checkKey)) {
+      midsTriedRef.current.add(checkKey)
+      const pinnedMids = modeId
+      convertCourseMids(pinnedMids).then((r) => {
+        if (r === 'failed' && pinnedMids === modeIdRef.current && !midsToldRef.current) { midsToldRef.current = true; rawCtx.notify?.(rawCtx.t('lgc_midsNotSaved')) }
+      })
+    }
     if (!rebuild && current && careerCheckedRef.current.has(checkKey)) return undefined
     // The course's STUDY GUIDE in the mode's knowledge base (Ebi reads it everywhere), once per mode and page life:
     // installed on the first visit, updated when a newer one ships, never brought back after the learner deleted it

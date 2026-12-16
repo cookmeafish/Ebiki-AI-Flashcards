@@ -2,16 +2,19 @@
 // island page and Help read these: lessons are the unit, guardians (a Part's boss) and the island boss weigh more, and
 // "Exam ready" weighs each island by its share of the exam. Nothing here writes or renames stored data: the new words
 // (Island, Part, Lesson, Guardian, Island boss, Final exam) are display only over the saved map.
-import { isFinalArea, isAcronymTrack, careerRegions, careerSections, currentIsland, nextCareerStep, careerHasProgress, CAREER_TOPIC_ART, CAREER } from './career.js'
+import { isFinalArea, isAcronymTrack, careerRegions, careerSections, currentIsland, nextCareerStep, careerHasProgress, isMid, CAREER_TOPIC_ART, CAREER } from './career.js'
 import { PASS } from './map.js'
 import { itemSections } from '../kit/itemSections.js'
 import { QUIZ_SIZE } from './prompt.js'
 
 // How much a beaten guardian and a beaten island boss count in Exam ready, in lessons.
 export const GUARDIAN_WEIGHT = 3
+// A mini guardian (a split Part's check over one stretch). A mini added as already passed (its guardian was beaten
+// first) counts as beaten, so a learner's percent never drops for work already done.
+export const MID_WEIGHT = 2
 export const ISLAND_BOSS_WEIGHT = 6
 // Minutes, for "About N minutes" / "About N hours" (estimates, always said with "About").
-export const MINUTES = { perCard: 1, quizBase: 3, guardian: 10, islandBoss: 15, final: 20 }
+export const MINUTES = { perCard: 1, quizBase: 3, mid: 6, guardian: 10, islandBoss: 15, final: 20 }
 
 // ONE ACCENT PER ISLAND (the review: too much red). Token names (CareerMap resolves them to C.*); brand red is kept for
 // "you are here". Per course in package order, else by the island's place.
@@ -32,7 +35,7 @@ export function islandNumber(map, area) {
 
 const isLesson = (n) => !n.optional && !isAcronymTrack(n) && n.kind !== 'boss' && n.kind !== 'checkpoint' && n.kind !== 'weak'
 const isGuardian = (n) => (n.kind === 'boss' && n.stage === 'region') || n.kind === 'checkpoint'
-const isIslandBoss = (n) => n.kind === 'boss' && n.stage !== 'region'
+const isIslandBoss = (n) => n.kind === 'boss' && n.stage !== 'region' && !isMid(n)
 const isCard = (it) => it && it.kind !== 'brief' && it.kind !== 'acronym'
 
 export const lessonsOf = (area) => (area?.nodes || []).filter(isLesson)
@@ -46,11 +49,12 @@ export function islandProgress(area, map = null) {
   const done = lessons.filter((n) => n.status === 'done')
   const guardians = nodes.filter(isGuardian)
   const boss = nodes.find(isIslandBoss) || null
+  const minis = nodes.filter(isMid)
   const items = (area?.items || []).filter(isCard)
   const taught = new Set(done.flatMap((n) => n.itemIds || []))
   const learned = items.filter((it) => taught.has(it.id)).length
   const inDeck = items.filter((it) => it.cardNoteId).length
-  const minutes = lessons.reduce((m, n) => m + lessonMinutes((n.itemIds || []).length), 0) + guardians.length * MINUTES.guardian + (boss ? MINUTES.islandBoss : 0)
+  const minutes = lessons.reduce((m, n) => m + lessonMinutes((n.itemIds || []).length), 0) + guardians.length * MINUTES.guardian + minis.filter((n) => n.status !== 'done').length * MINUTES.mid + (boss ? MINUTES.islandBoss : 0)
   const topics = (area?.sections || []).map((s) => {
     const own = lessons.filter((n) => n.section === s.id)
     return { id: s.id, short: s.short || s.title || s.id, done: own.length > 0 && own.every((n) => n.status === 'done') }
@@ -62,6 +66,7 @@ export function islandProgress(area, map = null) {
   return {
     lessons: lessons.length, lessonsDone: done.length,
     guardians: guardians.length, guardiansBeaten: guardians.filter((n) => n.status === 'done').length,
+    minis: minis.length, minisBeaten: minis.filter((n) => n.status === 'done').length,
     boss, bossBeaten: !!boss && boss.status === 'done',
     cards: items.length, cardsLearned: learned, cardsInDeck: inDeck,
     weight: Number(area?.weight) || 0, hours: Math.max(1, Math.round(minutes / 60)),
@@ -82,8 +87,8 @@ export function examReady(map) {
     out.lessons += p.lessons; out.lessonsDone += p.lessonsDone
     out.guardians += p.guardians; out.guardiansBeaten += p.guardiansBeaten
     if (p.boss) { out.bosses++; if (p.bossBeaten) out.bossesBeaten++ }
-    const total = p.lessons + p.guardians * GUARDIAN_WEIGHT + (p.boss ? ISLAND_BOSS_WEIGHT : 0)
-    const got = p.lessonsDone + p.guardiansBeaten * GUARDIAN_WEIGHT + (p.bossBeaten ? ISLAND_BOSS_WEIGHT : 0)
+    const total = p.lessons + p.guardians * GUARDIAN_WEIGHT + p.minis * MID_WEIGHT + (p.boss ? ISLAND_BOSS_WEIGHT : 0)
+    const got = p.lessonsDone + p.guardiansBeaten * GUARDIAN_WEIGHT + p.minisBeaten * MID_WEIGHT + (p.bossBeaten ? ISLAND_BOSS_WEIGHT : 0)
     const w = anyWeight ? Number(a.weight) || 0 : 1
     sumW += w; sum += w * (total ? got / total : 0)
   }
@@ -110,21 +115,27 @@ export function courseHero(map) {
   const { area, node, region } = next
   const lessons = lessonsOf(area)
   const fresh = (map.areas || []).every((a) => !(a.nodes || []).some((n) => n.status === 'done'))
-  const kind = isFinalArea(area) ? 'final' : node.kind === 'boss' ? (node.stage === 'region' ? 'guardian' : 'islandBoss') : node.kind === 'checkpoint' ? 'guardian' : 'lesson'
+  const kind = isFinalArea(area) ? 'final' : isMid(node) ? 'mid' : node.kind === 'boss' ? (node.stage === 'region' ? 'guardian' : 'islandBoss') : node.kind === 'checkpoint' ? 'guardian' : 'lesson'
   const byId = new Map((area.items || []).map((it) => [it.id, it]))
   const cards = (node.itemIds || []).map((id) => byId.get(id)).filter(isCard).map((it) => ({ id: it.id, front: it.front, meaning: itemMeaning(it) }))
-  // The next guardian on this island and how many lessons stand before it (its Part's lessons not done yet).
+  // The next boss on this island of either kind (a required mini of this lesson's leg, else the Part's guardian) and
+  // how many lessons stand before it. `mid`: it is a mini.
   let guardian = null
   if (kind === 'lesson') {
     const key = region?.id || null
-    const g = (area.nodes || []).find((n) => isGuardian(n) && n.status !== 'done' && (key ? n.region === key : n.section === node.section))
-    if (g) guardian = { node: g, lessonsAway: lessons.filter((n) => n.status !== 'done' && (key ? n.region === key : n.section === node.section)).length }
+    const inPart = (n) => (key ? n.region === key : n.section === node.section)
+    const leg = node.leg || 1
+    const mini = key ? (area.nodes || []).find((n) => isMid(n) && n.region === key && n.leg === leg && !n.optional && n.status !== 'done') : null
+    const g = mini || (area.nodes || []).find((n) => isGuardian(n) && n.status !== 'done' && inPart(n))
+    if (g) guardian = { node: g, mid: !!mini, lessonsAway: lessons.filter((n) => n.status !== 'done' && inPart(n) && (!mini || (n.leg || 1) === leg)).length }
   }
+  // A mini: how many lessons it covers (its leg's lessons).
+  const midLessons = kind === 'mid' ? lessons.filter((n) => n.region === node.region && (n.leg || 1) === node.leg).length : 0
   return {
     kind, area, node, region: region || null, fresh,
     lessonNo: kind === 'lesson' ? lessons.indexOf(node) + 1 : 0, lessonsTotal: lessons.length,
-    cards, quiz: QUIZ_SIZE.learn, minutes: kind === 'lesson' ? lessonMinutes(cards.length) : kind === 'guardian' ? MINUTES.guardian : kind === 'final' ? MINUTES.final : MINUTES.islandBoss,
-    guardian,
+    cards, quiz: QUIZ_SIZE.learn, minutes: kind === 'lesson' ? lessonMinutes(cards.length) : kind === 'mid' ? MINUTES.mid : kind === 'guardian' ? MINUTES.guardian : kind === 'final' ? MINUTES.final : MINUTES.islandBoss,
+    guardian, midLessons,
   }
 }
 
@@ -155,13 +166,18 @@ export function islandParts(area, current = null) {
   const no = new Map(lessons.map((n, i) => [n.id, i + 1]))
   const lesson = (n) => ({ node: n, no: no.get(n.id) || 0, cards: (n.itemIds || []).filter((id) => isCard((area.items || []).find((it) => it.id === id))).length })
   const groups = area?.regions?.length
-    ? careerRegions(area).map((r) => ({ id: r.id, n: r.n, objectives: r.sections, nodes: r.nodes.filter(isLesson), guardian: r.boss }))
-    : careerSections(area).map((s, i) => ({ id: s.id, n: i + 1, objectives: [s], nodes: s.nodes.filter(isLesson), guardian: s.checkpoint }))
+    ? careerRegions(area).map((r) => ({ id: r.id, n: r.n, objectives: r.sections, nodes: r.nodes.filter(isLesson), guardian: r.boss, minis: r.minis || [] }))
+    : careerSections(area).map((s, i) => ({ id: s.id, n: i + 1, objectives: [s], nodes: s.nodes.filter(isLesson), guardian: s.checkpoint, minis: [] }))
   return groups.map((g) => {
     const list = g.nodes.map(lesson)
     const lessonsDone = list.filter((x) => x.node.status === 'done').length
     const done = g.guardian ? g.guardian.status === 'done' : list.length > 0 && lessonsDone === list.length
-    return { id: g.id, n: g.n, objectives: g.objectives, lessons: list, lessonsDone, guardian: g.guardian || null, state: done ? 'done' : g.id === current ? 'current' : 'todo' }
+    // Its mini guardians: each after the last lesson of its leg (`after` = that lesson's id), over lessons from..to.
+    const minis = g.minis.map((m) => {
+      const leg = list.filter((x) => (x.node.leg || 1) === m.leg)
+      return { node: m, after: leg.at(-1)?.node.id || null, from: leg[0]?.no || 0, to: leg.at(-1)?.no || 0 }
+    }).filter((m) => m.after)
+    return { id: g.id, n: g.n, objectives: g.objectives, lessons: list, lessonsDone, guardian: g.guardian || null, minis, state: done ? 'done' : g.id === current ? 'current' : 'todo' }
   })
 }
 

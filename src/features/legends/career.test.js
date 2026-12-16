@@ -5,6 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import { shapePackage, buildCareerMap, careerQuizItems, careerMatches, careerSampleMax, CAREERS, CAREER, CAREER_MAP_VERSION, isCareerMap, nextCareerStep, courseCtx, courseModes,
   cutRegions, careerRegions, currentRegion, regionBossesLeft, careerFight, raidLook, careerHasProgress, addAcronymTrack, ACRONYM_TIERS, ACRONYM_ORDER, acronymProgress, mustKnowCovered, pickCourseDeck, courseDeckNames, CAREER_LAYOUT, CAREER_RAID_MOTIFS, CAREER_FINAL_MOTIF, FINAL_AREA_ID } from './career'
+import { splitStretches, midCount, guardianCount, addMidBosses, removeMidBosses, isMid, clearsIsland, CAREER_MID_BOSSES, CAREER_REGION_BOSSES, normalizeCareerNodes } from './career'
 import { cheatCompleteNode, cheatCompleteArea, cheatResetNode } from './cheats'
 import { normalizeMap, shapeMap, applyNodeResult, needsMoreAreas, needsDetail, passRatio, PASS, MAP_VERSION, MOTIFS } from './map'
 
@@ -101,7 +102,7 @@ describe('the built map', () => {
     expect(back.areas.at(-1)).toMatchObject({ final: true, status: 'locked' })
     expect(back.areas.at(-1).nodes[0]).toMatchObject({ stage: 'final', motif: CAREER_FINAL_MOTIF, count: CAREER.finalQuestions })
     expect(back.areas[0].regions).toEqual([{ id: 'r1', n: 1, sections: ['1.1', '1.2'] }])
-    expect(back.areas[0].nodes.find((n) => n.stage === 'region')).toMatchObject({ region: 'r1', count: CAREER.regionQuestions })
+    expect(back.areas[0].nodes.find((n) => n.stage === 'region')).toMatchObject({ region: 'r1', count: CAREER.regionQuestions }) // an unsplit Part keeps its guardian as it was
     expect(back.career.layout).toBe(CAREER_LAYOUT)
   })
   it('never needs AI detail or extra areas', () => {
@@ -478,7 +479,8 @@ describe('the shipped Security+ course', () => {
       for (const r of a.regions) {
         const own = a.nodes.filter((n) => n.region === r.id)
         expect(own.at(-1)).toMatchObject({ kind: 'boss', stage: 'region' })
-        expect([...own.at(-1).itemIds].sort()).toEqual([...new Set(own.slice(0, -1).flatMap((n) => n.itemIds))].sort())
+        // The guardian asks its last stretch, plus a mix of the earlier ones: together every card of the Part.
+        expect([...own.at(-1).itemIds, ...(own.at(-1).mixIds || [])].sort()).toEqual([...new Set(own.filter((n) => n.kind === 'learn').flatMap((n) => n.itemIds))].sort())
         expect(own[0].status).toBe('open')
       }
       expect(a.nodes.slice(-2).map((n) => n.kind)).toEqual(['weak', 'boss'])
@@ -732,5 +734,272 @@ describe('refreshCourseText: an island\'s blurb follows the shipped package', ()
     const out = refreshCourseText(map, { areas: [{ id: 'a1', theme: 'x', story: ['new'] }, { id: 'a2', theme: 'y', story: ['s'] }] })
     expect(out.areas[0].story).toEqual(['new'])
     expect(out.areas[1]).toBe(map.areas[1])
+  })
+})
+
+// ── MINI GUARDIANS (docs/plans/2026-12-16-legends-redesign.md, Task 11) ──────────────────────────────────────────
+// A Part of more than CAREER.splitFrom new cards is cut at lesson edges into stretches of at most CAREER.stretchMax,
+// each but the last ending in a mini guardian. Saved courses get them by a pure, convergent re-layout.
+describe('mini guardians on the shipped course', () => {
+  const pkg = shapePackage(JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../public/careers/security-plus-sy0-701.json'), 'utf8')))
+  const m = normalizeMap(buildCareerMap(pkg, { modeId: 1, subject: { name: 'Security+' } }))
+  const islands = m.areas.filter((a) => !a.final)
+  const byIsland = islands.map((a) => {
+    const byId = new Map(a.items.map((it) => [it.id, it]))
+    const cards = (n) => n.itemIds.filter((id) => !['brief', 'acronym'].includes(byId.get(id)?.kind)).length
+    return a.regions.map((r) => {
+      const own = a.nodes.filter((n) => n.region === r.id)
+      const lessons = own.filter((n) => n.kind === 'learn')
+      const legs = [...new Set(lessons.map((n) => n.leg || 1))]
+      return { a, r, own, lessons, minis: own.filter(isMid), guardian: own.find((n) => n.stage === 'region'), stretches: legs.map((l) => lessons.filter((n) => (n.leg || 1) === l).reduce((s, n) => s + cards(n), 0)) }
+    })
+  })
+  const parts = byIsland.flat()
+  it('cuts every Part as measured: stretches of at most 18 cards, Parts of 22 unsplit, exactly 26 minis', () => {
+    expect(parts.map((p) => p.stretches.join('+'))).toEqual(['14+16', '13+14', '16+14', '14+15', '22', '16+17', '15+14', '10+13+14', '13+11+11',
+      '18+17', '18+16', '14+16', '17+15', '11+15', '14+15', '15+15', '16+16', '18+17', '18+16', '16+18', '18+16', '18+18', '13+16', '14+17', '12+13', '22', '22'])
+    for (const p of parts) {
+      const total = p.stretches.reduce((s, x) => s + x, 0)
+      if (total <= CAREER.splitFrom) expect(p.stretches).toHaveLength(1)
+      else for (const s of p.stretches) expect(s).toBeLessThanOrEqual(CAREER.stretchMax)
+      expect(p.minis).toHaveLength(p.stretches.length - 1)
+    }
+    expect(parts.reduce((n, p) => n + p.minis.length, 0)).toBe(26)
+  })
+  it('cuts at lesson edges: a mini sits right after the last lesson of its leg, the next leg starts after it, the guardian ends the Part', () => {
+    for (const p of parts) {
+      for (const mini of p.minis) {
+        const at = p.own.indexOf(mini)
+        expect(p.own[at - 1]).toMatchObject({ kind: 'learn', leg: mini.leg })
+        expect(p.own[at + 1]).toMatchObject({ kind: 'learn', leg: mini.leg + 1 })
+        expect(mini.id).toBe(`${p.a.id}-${p.r.id}-m${mini.leg}`)
+      }
+      expect(p.own.at(-1)).toBe(p.guardian)
+      // Every lesson keeps its id and order: the course's lesson ids are untouched.
+      expect(p.lessons.map((n) => n.id)).toEqual(p.lessons.map((n) => n.id).sort((x, y) => p.own.indexOf(p.own.find((z) => z.id === x)) - p.own.indexOf(p.own.find((z) => z.id === y))))
+    }
+  })
+  it('counts: a mini asks 8 to 12, a guardian 12 to 20 and never fewer than any mini of its Part; the mix comes only from earlier legs', () => {
+    for (const p of parts) {
+      const g = p.guardian
+      expect(g.count).toBeGreaterThanOrEqual(CAREER.guardianMin); expect(g.count).toBeLessThanOrEqual(CAREER.guardianMax)
+      for (const mini of p.minis) {
+        expect(mini.count).toBeGreaterThanOrEqual(CAREER.midMin); expect(mini.count).toBeLessThanOrEqual(CAREER.midMax)
+        expect(mini.count).toBe(midCount(mini.itemIds.length))
+        expect(g.count).toBeGreaterThanOrEqual(mini.count)
+        const legIds = new Set(p.lessons.filter((n) => n.leg === mini.leg).flatMap((n) => n.itemIds))
+        expect(mini.itemIds.every((id) => legIds.has(id))).toBe(true)
+      }
+      const lastLeg = Math.max(...p.lessons.map((n) => n.leg || 1))
+      const lastIds = new Set(p.lessons.filter((n) => (n.leg || 1) === lastLeg).flatMap((n) => n.itemIds))
+      expect(g.itemIds.every((id) => lastIds.has(id))).toBe(true)
+      expect((g.mixIds || []).every((id) => !lastIds.has(id) && p.lessons.some((n) => (n.leg || 1) < lastLeg && n.itemIds.includes(id)))).toBe(true)
+      expect(g.count).toBe(guardianCount(p.stretches.at(-1), p.stretches.slice(0, -1).reduce((s, x) => s + x, 0)))
+    }
+    // The plan's worked examples.
+    expect([midCount(10), midCount(14), midCount(18)]).toEqual([8, 10, 12])
+    expect([guardianCount(16, 14), guardianCount(18, 18), guardianCount(14, 23), guardianCount(22)]).toEqual([14, 17, 15, 15])
+  })
+  it('art: no mini shares a drawing with anything on its island, the 8 unused drawings go first, none appears over twice, every name is its own', () => {
+    const minis = islands.flatMap((a) => a.nodes.filter(isMid))
+    for (const a of islands) {
+      const own = a.nodes.filter(isMid).map((n) => n.motif)
+      const others = [a.motif, ...a.nodes.filter((n) => n.stage === 'region').map((n) => n.motif)]
+      expect(new Set(own).size).toBe(own.length)
+      for (const mo of own) expect(others).not.toContain(mo)
+    }
+    const usedBefore = new Set([...islands.map((a) => a.motif), ...islands.flatMap((a) => a.nodes.filter((n) => n.stage === 'region').map((n) => n.motif))])
+    const unused = MOTIFS.filter((mo) => !usedBefore.has(mo))
+    expect(unused).toHaveLength(8)
+    expect([...minis.slice(0, 8).map((n) => n.motif)].sort()).toEqual([...unused].sort())
+    const all = [...islands.map((a) => a.motif), ...islands.flatMap((a) => a.nodes.filter((n) => n.stage === 'region' || isMid(n)).map((n) => n.motif))]
+    const times = all.reduce((o, mo) => ({ ...o, [mo]: (o[mo] || 0) + 1 }), {})
+    expect(Object.entries(times).filter(([, k]) => k > 2)).toEqual([])
+    for (const mo of minis.map((n) => n.motif)) expect(MOTIFS).toContain(mo)
+    const names = minis.map((n) => n.bossName)
+    expect(names.every((x) => typeof x === 'string' && x.length > 4)).toBe(true)
+    expect(new Set(names).size).toBe(names.length)
+    const guardianNames = new Set(CAREER_REGION_BOSSES.flat().map((b) => b.name))
+    for (const x of names) { expect(guardianNames.has(x)).toBe(false); expect(x).not.toMatch(/[—–]/) }
+    // The table has exactly one entry per mini (no stale or missing names).
+    expect(CAREER_MID_BOSSES.map((isl) => isl.map((part) => part.length))).toEqual(byIsland.map((isl) => isl.map((p) => p.minis.length)))
+  })
+})
+
+// A small course with ONE split Part: 6 lessons of 4 cards (24 > 22) = two legs of 3 lessons, one mini between.
+const midItems = Array.from({ length: 24 }, (_, i) => item(`m${i}`, '1.1'))
+const MID_PKG = {
+  id: 'mid-course', title: 'Mid course', version: '1',
+  areas: [
+    { id: 'm1', number: '1.0', title: 'Island one', weight: 50, theme: 't', motif: 'castle', palette: 'original', bossName: 'Keeper',
+      sections: [{ id: '1.1', title: 'Objective', short: 'Obj' }], items: midItems,
+      lessons: Array.from({ length: 6 }, (_, l) => ({ section: '1.1', title: `L${l + 1}`, itemIds: midItems.slice(l * 4, l * 4 + 4).map((it) => it.id) })) },
+    { id: 'm2', number: '2.0', title: 'Island two', weight: 50, theme: 't', motif: 'lab', palette: 'original', bossName: 'Other',
+      sections: [{ id: '2.1', title: 'Objective two', short: 'Two' }], items: [item('z1', '2.1'), item('z2', '2.1')],
+      lessons: [{ section: '2.1', title: 'Z', itemIds: ['z1', 'z2'] }] },
+  ],
+}
+const midMap = () => normalizeMap(buildCareerMap(shapePackage(MID_PKG), { modeId: 5, subject: { name: 'Course' } }, 1000))
+// The same course as a build before minis wrote it (version 2): no minis, no legs, the guardian over the whole Part.
+const legacy = (m) => {
+  const { mids: _m, ...career } = m.career
+  return normalizeMap({ ...m, version: 2, career, areas: m.areas.map((a) => ({ ...a, nodes: a.nodes.filter((n) => !isMid(n)).map((n) => {
+    const { leg: _l, mixIds: _x, mix: _y, ...rest } = n
+    return n.stage === 'region' ? { ...rest, itemIds: [...new Set(a.nodes.filter((x) => x.region === n.region && x.kind === 'learn').flatMap((x) => x.itemIds))], count: CAREER.regionQuestions } : rest
+  }) })) })
+}
+const LESSONS = ['1.1-l1', '1.1-l2', '1.1-l3', '1.1-l4', '1.1-l5', '1.1-l6'].map((x) => `m1-${x}`)
+// A saved v2 map in a given state: these lessons done (any subset), the guardian beaten, the island cleared.
+const stateOf = (doneSet, guardian, island) => {
+  const base = legacy(midMap())
+  const done = (n) => ({ ...n, status: 'done', stars: 2, bestScore: 0.9, attempts: 1 })
+  return normalizeMap({ ...base, areas: base.areas.map((a) => (a.id !== 'm1' ? a : {
+    ...a, status: island ? 'done' : a.status,
+    nodes: a.nodes.map((n) => (doneSet.has(n.id) || (guardian && n.stage === 'region') || (island && n.stage === 'raid') ? done(n) : n)),
+  })) })
+}
+const subsets = () => {
+  const out = []
+  for (let mask = 0; mask < 64; mask++) for (const g of [false, true]) for (const isl of [false, true]) {
+    if (isl && !g) continue // an island is cleared only after its guardian
+    out.push({ done: new Set(LESSONS.filter((_, i) => mask & (1 << i))), g, isl, mask })
+  }
+  return out
+}
+const m1 = (m) => m.areas.find((a) => a.id === 'm1')
+const midOf = (m) => m1(m).nodes.find(isMid)
+
+describe('addMidBosses / removeMidBosses (saved courses get their minis safely)', () => {
+  it('a new course is built with its mini (version 3, marker set, two legs)', () => {
+    const m = midMap()
+    expect(m.version).toBe(3)
+    expect(m.career.mids).toBe(1)
+    expect(m1(m).nodes.map((n) => n.leg || 0).slice(0, 7)).toEqual([1, 1, 1, 1, 2, 2, 2])
+    expect(midOf(m)).toMatchObject({ id: 'm1-r1-m1', kind: 'boss', stage: 'mid', leg: 1, count: midCount(12), status: 'locked' })
+    expect(m.areas.find((a) => a.id === 'm2').nodes.some(isMid)).toBe(false)
+  })
+  it('keeps every done lesson, star, score, beaten guardian and island status exactly, over EVERY subset of progress', () => {
+    for (const s of subsets()) {
+      const before = stateOf(s.done, s.g, s.isl)
+      const after = addMidBosses(before)
+      const was = new Map(m1(before).nodes.map((n) => [n.id, n]))
+      for (const n of m1(after).nodes) {
+        if (isMid(n)) continue
+        const old = was.get(n.id)
+        expect(old, n.id).toBeTruthy()
+        if (old.status === 'done' && old.stage === 'region') expect(n).toBe(old) // a beaten guardian: the same object
+        if (old.status === 'done') { expect(n.status).toBe('done'); expect([n.stars, n.bestScore, n.attempts]).toEqual([old.stars, old.bestScore, old.attempts]) }
+      }
+      expect(m1(after).nodes.filter((n) => !isMid(n)).map((n) => n.id)).toEqual(m1(before).nodes.map((n) => n.id))
+      expect(m1(after).status).toBe(m1(before).status)
+      expect(after.areas.find((a) => a.id === 'm2')).toBe(before.areas.find((a) => a.id === 'm2'))
+      // Laid out again, still nothing done is undone.
+      const shown = normalizeMap(after)
+      for (const n of m1(before).nodes.filter((x) => x.status === 'done')) expect(m1(shown).nodes.find((x) => x.id === n.id).status).toBe('done')
+    }
+  })
+  it('is idempotent and convergent: a second run changes nothing, and a run over a half-written result finishes the same', () => {
+    for (const s of subsets()) {
+      const once = addMidBosses(stateOf(s.done, s.g, s.isl))
+      expect(addMidBosses(once)).toBe(once)
+      const shown = normalizeMap(once)
+      expect(addMidBosses(shown)).toBe(shown)
+      const { mids: _m, ...career } = once.career
+      expect(addMidBosses({ ...once, career })).toEqual(once) // the marker lost: the same minis, never a second one
+    }
+  })
+  it('decides each mini from the progress: passed with the guardian, catch-up when a later lesson is done, else required', () => {
+    for (const s of subsets()) {
+      const mini = midOf(addMidBosses(stateOf(s.done, s.g, s.isl)))
+      const laterDone = [3, 4, 5].some((i) => s.mask & (1 << i))
+      if (s.g || s.isl) expect(mini).toMatchObject({ status: 'done', passed: 'guardian', stars: 0, attempts: 0 })
+      else if (laterDone) expect(mini).toMatchObject({ optional: true, status: 'open' })
+      else expect(mini.optional).toBe(false)
+    }
+  })
+  it('an unbeaten guardian gets its new count, last stretch and mix; removeMidBosses gives back the map as it was (plus midsOff)', () => {
+    for (const s of subsets()) {
+      const before = stateOf(s.done, s.g, s.isl)
+      const after = addMidBosses(before)
+      const g = m1(after).nodes.find((n) => n.stage === 'region')
+      if (!s.g) expect(g).toMatchObject({ count: guardianCount(12, 12), mix: 2, itemIds: midItems.slice(12).map((it) => it.id), mixIds: midItems.slice(0, 12).map((it) => it.id) })
+      const back = removeMidBosses(after, before)
+      const { midsOff, ...career } = back.career
+      expect(midsOff).toBe(true)
+      expect({ ...back, career }).toEqual(before)
+      expect(addMidBosses(back)).toBe(back) // undone stays undone
+    }
+  })
+  it('undo keeps every lesson and guardian done since the minis came', () => {
+    const before = stateOf(new Set(), false, false)
+    let m = normalizeMap(addMidBosses(before))
+    for (const id of [...LESSONS.slice(0, 3), 'm1-r1-m1', ...LESSONS.slice(3), 'm1-r1-boss']) m = cheatCompleteNode(m, 'm1', id, 2000)
+    const back = normalizeMap(removeMidBosses(m, before))
+    expect(m1(back).nodes.some(isMid)).toBe(false)
+    for (const id of [...LESSONS, 'm1-r1-boss']) expect(m1(back).nodes.find((n) => n.id === id).status).toBe('done')
+    expect(m1(back).nodes.every((n) => n.leg == null)).toBe(true)
+    expect(back.version).toBe(2)
+  })
+})
+
+describe('the climb with a mini guardian', () => {
+  const st = (m, id) => m1(m).nodes.find((n) => n.id === id).status
+  it('leg 2 waits for the mini; the mini opens after its leg; the guardian waits for the required mini', () => {
+    let m = midMap()
+    expect([st(m, LESSONS[0]), st(m, LESSONS[3]), st(m, 'm1-r1-m1'), st(m, 'm1-r1-boss')]).toEqual(['open', 'locked', 'locked', 'locked'])
+    for (const id of LESSONS.slice(0, 3)) m = cheatCompleteNode(m, 'm1', id, 1000)
+    expect([st(m, 'm1-r1-m1'), st(m, LESSONS[3])]).toEqual(['open', 'locked'])
+    // A cheat finishing leg 2 without the mini still leaves the guardian locked.
+    let skip = m
+    for (const id of LESSONS.slice(3)) skip = cheatCompleteNode(skip, 'm1', id, 1000)
+    expect(st(skip, 'm1-r1-boss')).toBe('locked')
+    const win = applyNodeResult(m, 'm1', 'm1-r1-m1', { total: 10, correct: 10 })
+    expect(win.passed).toBe(true)
+    expect(win.areaDone).toBe(false) // a mini never clears its island
+    expect(m1(win.map).status).not.toBe('done')
+    expect(st(win.map, LESSONS[3])).toBe('open')
+    m = win.map
+    for (const id of LESSONS.slice(3)) m = cheatCompleteNode(m, 'm1', id, 1000)
+    expect(st(m, 'm1-r1-boss')).toBe('open')
+  })
+  it('a catch-up mini is open, never blocks the guardian, and the raid ignores it', () => {
+    const m = normalizeMap(addMidBosses(stateOf(new Set(LESSONS), false, false)))
+    expect(midOf(m)).toMatchObject({ optional: true, status: 'open' })
+    expect(st(m, 'm1-r1-boss')).toBe('open')
+  })
+  it('a mini is never an island boss: clearsIsland and raidLook say no, the cheat finish keeps the island open', () => {
+    const mini = midOf(midMap())
+    expect(clearsIsland(mini)).toBe(false)
+    expect(raidLook(mini)).toBe(false)
+    const m = cheatCompleteNode(midMap(), 'm1', mini.id, 1000)
+    expect(m1(m).status).not.toBe('done')
+    expect(normalizeCareerNodes(m1(midMap()).nodes, 'open').find((n) => n.stage === 'raid').status).toBe('locked')
+  })
+  it('the next step is the mini once its leg is done', () => {
+    let m = midMap()
+    for (const id of LESSONS.slice(0, 3)) m = cheatCompleteNode(m, 'm1', id, 1000)
+    expect(nextCareerStep(m.areas).node.id).toBe('m1-r1-m1')
+  })
+  it('a guardian of a split Part samples its last stretch plus `mix` items from the earlier legs, shakiest first', () => {
+    const m = midMap()
+    const g = m1(m).nodes.find((n) => n.stage === 'region')
+    const items = careerQuizItems(m1(m), g, { max: CAREER.regionItems, rand: () => 0.5 })
+    expect(items).toHaveLength(12 + g.mix)
+    expect(items.filter((it) => g.mixIds.includes(it.id))).toHaveLength(g.mix)
+  })
+})
+
+describe('a mini course is version 3: a build that reads only version 2 leaves it alone', () => {
+  it('CAREER_MAP_VERSION is 3 and a v2 reader returns null for a course with minis', async () => {
+    expect(CAREER_MAP_VERSION).toBe(3)
+    const { vi } = await import('vitest')
+    vi.resetModules()
+    vi.doMock('./career', async (orig) => ({ ...(await orig()), CAREER_MAP_VERSION: 2 }))
+    const old = await import('./map')
+    expect(old.MAP_VERSION_READ).toBe(2)
+    expect(old.shapeMap(JSON.parse(JSON.stringify(midMap())))).toBe(null)
+    expect(old.shapeMap(JSON.parse(JSON.stringify(legacy(midMap()))))).not.toBe(null)
+    vi.doUnmock('./career')
+    vi.resetModules()
   })
 })

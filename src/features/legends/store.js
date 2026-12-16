@@ -4,8 +4,8 @@
 // under the new mode).
 import { useEffect, useSyncExternalStore } from 'react'
 import { featureStore } from '../storage'
-import { shapeMap } from './map'
-import { isCareerMap } from './career'
+import { shapeMap, normalizeMap } from './map'
+import { isCareerMap, addMidBosses, removeMidBosses } from './career'
 import { mapKindOf } from './cardSource'
 import { fnv } from './hash.js'
 
@@ -54,6 +54,9 @@ export function updateMap(modeId, fn) {
     if (!r.ok) return undefined
     const next = fn(r.value)
     if (next === r.value) return r.value
+    // A course with mini guardians written here for the first time (a new course, a rebuilt unplayed one) is one an
+    // older build cannot read either: the conversion's marker names the mode too, so the update rollback knows.
+    if (next?.career?.mids && !r.value?.career?.mids) await markMids(modeId, { at: Date.now(), undone: false, fresh: true }).catch(() => false)
     if (!(await store.write(key, next ?? null))) return undefined
     cache.set(key, next ?? null)
     notify()
@@ -129,6 +132,8 @@ export function moveCourse(fromId, toId) {
     const dst = await ensure(to, { fresh: true })
     if (!dst.ok) return false
     const course = { ...src.value, modeId: toId }
+    // Its mini guardians move with it: the marker names the new mode too (Undo and the update rollback find it).
+    if (course.career?.mids) await markMids(toId, { at: Date.now(), undone: false, movedFrom: String(fromId) }).catch(() => false)
     if (isCareerMap(dst.value)) {
       if (!(await park(parkKey(toId, 'course'), course))) return false
     } else {
@@ -146,6 +151,85 @@ export function moveCourse(fromId, toId) {
   })
   chain = run.catch(() => {})
   return run.catch(() => false)
+}
+
+// ── MINI GUARDIANS: the one-time conversion of saved courses (src/server/dataConversions.js 'career-mid-bosses') ──
+// A course saved before mini guardians gets them by the pure, convergent addMidBosses (./career.js). Before the first
+// write: the map exactly as stored is copied to map-<mode>-pre-mids (checked by reading it back; an existing copy is
+// REUSED, never overwritten: after a crash it still holds the map from before), then the marker
+// features/legends/career-mids.json names the mode (the update guard sees it: an older build cannot read a version-3
+// course), then the map is written. Anything unreadable or unwritable stops it with the map untouched; the course
+// check tries again at the next open. Undo: undoCourseMids (Settings > Data & updates; scripts/undo-career-mids.mjs).
+export const MIDS_MARKER_KEY = 'career-mids'
+export const midsBackupKey = (modeId) => `${keyFor(modeId)}-pre-mids`
+const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+async function markMids(modeId, patch) {
+  const r = await store.read(MIDS_MARKER_KEY)
+  if (!r.ok) return false
+  const modes = r.value && typeof r.value.modes === 'object' && r.value.modes ? r.value.modes : {}
+  const id = String(modeId)
+  return store.write(MIDS_MARKER_KEY, { v: 1, modes: { ...modes, [id]: { ...(modes[id] || {}), ...patch } } })
+}
+// → 'done' (converted now) | 'none' (nothing to do: no course, already converted, undone, layout 1) | 'failed'
+export function convertCourseMids(modeId, now = Date.now()) {
+  const key = keyFor(modeId)
+  const run = chain.then(async () => {
+    const r = await store.read(key)
+    if (!r.ok) return 'failed'
+    const shaped = r.value == null ? null : shapeMap(r.value)
+    if (!isCareerMap(shaped)) return 'none'
+    const added = addMidBosses(shaped)
+    if (added === shaped) return 'none'
+    const next = normalizeMap({ ...added, updatedAt: now })
+    const bkey = midsBackupKey(modeId)
+    const b = await store.read(bkey)
+    if (!b.ok) return 'failed'
+    if (b.value == null) {
+      if (!(await store.write(bkey, r.value))) return 'failed'
+      const check = await store.read(bkey)
+      if (!check.ok || !sameJson(check.value, r.value)) return 'failed'
+    }
+    if (!(await markMids(modeId, { at: now, undone: false }))) return 'failed'
+    if (!(await store.write(key, next))) return 'failed'
+    cache.set(key, next); failed.delete(key); notify()
+    return 'done'
+  })
+  chain = run.catch(() => {})
+  return run.catch(() => 'failed')
+}
+// Undo one mode: its course (shown or parked) loses its minis, keeps every lesson and guardian done since, and is
+// marked so they are not added again. → 'done' | 'none' | 'failed'
+export function undoCourseMids(modeId, now = Date.now()) {
+  const run = chain.then(async () => {
+    const b = await store.read(midsBackupKey(modeId))
+    if (!b.ok) return 'failed'
+    const backup = b.value == null ? null : shapeMap(b.value)
+    let did = 'none'
+    for (const k of [keyFor(modeId), parkKey(modeId, 'course')]) {
+      const r = await store.read(k)
+      if (!r.ok) return 'failed'
+      const shaped = r.value == null ? null : shapeMap(r.value)
+      if (!isCareerMap(shaped)) continue
+      const back = removeMidBosses(shaped, backup)
+      if (back === shaped) continue
+      const next = normalizeMap({ ...back, updatedAt: now })
+      if (!(await store.write(k, next))) return 'failed'
+      if (k === keyFor(modeId)) { cache.set(k, next); failed.delete(k) } else parked.set(k, next)
+      did = 'done'
+    }
+    if (did === 'done' || backup) await markMids(modeId, { undone: true, undoneAt: now })
+    notify()
+    return did
+  })
+  chain = run.catch(() => {})
+  return run.catch(() => 'failed')
+}
+// The modes the marker names as converted and not undone (Settings shows Undo only then). → { ok, modes: [id] }
+export async function midsConverted() {
+  const r = await store.read(MIDS_MARKER_KEY)
+  if (!r.ok) return { ok: false, modes: [] }
+  const modes = r.value?.modes && typeof r.value.modes === 'object' ? r.value.modes : {}
+  return { ok: true, modes: Object.entries(modes).filter(([, v]) => v && !v.undone).map(([id]) => id) }
 }
 
 // ── One-time rewards ────────────────────────────────────────────────────────────────────────────────────────

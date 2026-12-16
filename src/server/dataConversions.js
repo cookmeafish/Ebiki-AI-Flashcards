@@ -25,4 +25,21 @@ export const DATA_CONVERSIONS = [
     fixtureCheck: 'dev/data-fixtures/deck-move-check.mjs',
     plan: 'docs/plans/2026-12-13-safe-deck-conversion.md',
   },
+  {
+    id: 'career-mid-bosses',
+    since: '1.106.0',
+    what: 'mini guardians in saved Legends courses',
+    // Written (features/legends/career-mids.json) before the first converted course is saved; it names each mode.
+    marker: 'features/legends/career-mids.json',
+    // A converted course is version 3: an older build reads it as "from a newer build" (its Legends course is
+    // unreadable there until updated), so rolling back over it is not automatic.
+    olderBuild: 'refuses',
+    // The stored shape that changed is a Legends map, not the data folder's layout: its fixtures are map states.
+    fixtureKind: 'legends-map',
+    files: ['src/features/legends/career.js', 'src/features/legends/store.js'],
+    tests: ['src/features/legends/career.test.js', 'src/features/legends/careerProgress.test.js', 'src/features/legends/store-park.test.js', 'scripts/undo-career-mids.test.js'],
+    undo: { settings: 'src/features/legends/MidsUndoCard.jsx', command: 'scripts/undo-career-mids.mjs' },
+    fixtureCheck: 'dev/data-fixtures/career-mids-check.mjs',
+    plan: 'docs/plans/2026-12-16-legends-redesign.md',
+  },
 ]

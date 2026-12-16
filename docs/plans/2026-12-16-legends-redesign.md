@@ -256,7 +256,7 @@ The Hydra and other raid drawings depend on ability state classes; locked states
   Generate's "More options" (kinds, level, new cards per lesson) are prompt lines only; at their defaults the prompts
   are byte-identical (tested).
 
-### Task 11: Mid-part bosses (mini guardians) (owner request 2026-12-16; DESIGN, not built)
+### Task 11: Mid-part bosses (mini guardians) (owner request 2026-12-16; built 1.106.0, review open)
 **Why:** a Part teaches 22 to 37 new cards, then one 15-question guardian. The owner judges by new cards: "basically
 all of them need it". **Files:** `career.js`, `careerProgress.js`, `CareerMap.jsx`/`IslandScreen.jsx`, `CourseHome.jsx`,
 `map.js` (version read), `src/server/dataConversions.js`, `src/i18n/locales/*.js`, tests.
@@ -354,16 +354,18 @@ in a small "mini" frame (clearly its scout, but not distinct). No new art either
   `lgc_midReady`, `lgc_midLine`, `lgc_midNext`, `lgc_midPassed`, `lgc_midOptional`, `lgc_midsNotSaved`.
 
 **6. Failing-first tests** (`career.test.js`, `careerProgress.test.js`, `store-park.test.js`, `dataConversions.test.js`):
-- [ ] On the shipped package: every stretch ≤ 18 cards, Parts ≤ 22 unsplit, exactly 26 minis, cuts at lesson edges.
-- [ ] Counts: mini in 8..12, guardian in 12..20, guardian ≥ every mini of its Part, mix drawn only from earlier legs.
-- [ ] Art: no mini shares a motif with anything on its island; unused motifs first; no motif over twice; names unique.
-- [ ] `addMidBosses` keeps every done lesson, star, bestScore, beaten guardian and island status byte-identical;
+- [x] On the shipped package: every stretch ≤ 18 cards, Parts ≤ 22 unsplit, exactly 26 minis, cuts at lesson edges.
+- [x] Counts: mini in 8..12, guardian in 12..20, guardian ≥ every mini of its Part, mix drawn only from earlier legs.
+- [x] Art: no mini shares a motif with anything on its island; unused motifs first; no motif over twice; names unique.
+- [x] `addMidBosses` keeps every done lesson, star, bestScore, beaten guardian and island status byte-identical;
   idempotent; convergent over every subset; catch-up and passed states as above; `removeMidBosses` round-trips.
-- [ ] Climb: leg 2 locked until the required mini; guardian waits for required minis; a mini never clears an island.
-- [ ] `CAREER_MAP_VERSION` 3; a version-2 reader (MAP_VERSION_READ 2) returns null for it.
-- [ ] Exam ready never lower for a map whose done Parts gained passed minis; `courseHero` returns kind `mid`.
-- [ ] i18n: the `lgc_mid*` keys in all four locales (`locales.test.js`).
-- [ ] Then `npx vitest run`, `npx vite build`, screenshots looked at, an independent review.
+- [x] Climb: leg 2 locked until the required mini; guardian waits for required minis; a mini never clears an island.
+- [x] `CAREER_MAP_VERSION` 3; a version-2 reader (MAP_VERSION_READ 2) returns null for it.
+- [x] Exam ready never lower for a map whose done Parts gained passed minis; `courseHero` returns kind `mid`.
+- [x] i18n: the `lgc_mid*` keys in all four locales (`locales.test.js`).
+- [ ] Then `npx vitest run`, `npx vite build`, screenshots looked at, an independent review. (Built 1.106.0: tests,
+  build and screenshots done; the conversion proven by `dev/data-fixtures/career-mids-check.mjs`, 11 invented
+  folders PASS; the independent review is still open.)
 
 **Open for the owner:** (a) art fallback: repeats across islands (recommended) or the guardian's drawing in a mini
 frame; (b) the three 22-card Parts: leave them (recommended) or split them into 11 + 11.

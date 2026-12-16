@@ -61,6 +61,24 @@ for (const lang of LANGUAGES) {
 }
 
 // The launcher, installer, splash and app window read the `ln_*` keys from a generated copy.
+// Mini guardians (docs/plans/2026-12-16-legends-redesign.md, Task 11): their words in every language, no dashes.
+describe('mini guardian words', () => {
+  const KEYS = ['lgc_midLabel', 'lgc_midPill', 'lgc_midReady', 'lgc_midReadyPlain','lgc_midReadyLine', 'lgc_midLine', 'lgc_midNext', 'lgc_midNextPlain','lgc_midPassed', 'lgc_midOptional', 'lgc_midsNotSaved',
+    'lgc_midsUndoTitle', 'lgc_midsUndoText', 'lgc_midsUndo', 'lgc_midsUndoConfirm', 'lgc_midsUndone', 'lgc_midsUndoNone', 'lgc_midsUndoFailed']
+  it('are in all four locales, translated, with no dashes', () => {
+    expect(LANGUAGES.map((l) => l.code).sort()).toEqual(['en', 'es', 'ja', 'zh'])
+    for (const l of LANGUAGES) for (const k of KEYS) {
+      expect(typeof l.strings[k], `${l.code}.${k}`).toBe('string')
+      expect(l.strings[k], `${l.code}.${k}`).not.toMatch(DASHES)
+      if (l.code !== 'en' && k !== 'lgc_midPill') expect(l.strings[k], `${l.code}.${k} translated`).not.toBe(base[k])
+    }
+    expect(base.lgc_midLabel).toBe('Mini guardian')
+    expect(LANGUAGES.find((l) => l.code === 'es').strings.lgc_midLabel).toBe('Miniguardián')
+    expect(LANGUAGES.find((l) => l.code === 'ja').strings.lgc_midLabel).toBe('ミニガーディアン')
+    expect(LANGUAGES.find((l) => l.code === 'zh').strings.lgc_midLabel).toBe('小守卫')
+  })
+})
+
 describe('launcher text (scripts/launcher-strings.json)', () => {
   it('matches the locale files (run `npm run i18n:launcher` after editing ln_* keys)', async () => {
     const { buildLauncherStrings, OUT } = await import('../../scripts/build-launcher-strings.mjs')

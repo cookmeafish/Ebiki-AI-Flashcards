@@ -3,12 +3,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const disk = new Map()
+const failReads = new Set() // keys whose read fails (a share down, a damaged file)
+const failWrites = new Set() // keys whose write fails (read-only, offline)
 vi.mock('../storage', () => ({
   featureStore: () => {
     const readOk = new Set()
     return {
-      async read(key) { readOk.add(key); return { ok: true, value: disk.has(key) ? structuredClone(disk.get(key)) : null } },
-      async write(key, value) { if (!readOk.has(key)) return false; if (value == null) disk.delete(key); else disk.set(key, structuredClone(value)); return true },
+      async read(key) { if (failReads.has(key)) return { ok: false, value: null }; readOk.add(key); return { ok: true, value: disk.has(key) ? structuredClone(disk.get(key)) : null } },
+      async write(key, value) { if (!readOk.has(key) || failWrites.has(key)) return false; if (value == null) disk.delete(key); else disk.set(key, structuredClone(value)); return true },
       canWrite: (key) => readOk.has(key),
     }
   },
@@ -94,5 +96,107 @@ describe('generated cards and the deck\'s own cards in one deck', () => {
     expect(await moveCourse(33, 31)).toBe(true)
     expect(disk.get('park-31-deck').source).toBe('deck')
     expect(disk.has('park-31-adventure')).toBe(false)
+  })
+})
+
+// MINI GUARDIANS: the one-time conversion of a saved course (store.js convertCourseMids / undoCourseMids; the
+// 'career-mid-bosses' entry in src/server/dataConversions.js). Backed up first and checked; the backup reused after a
+// crash; nothing written over an unreadable map; a failed write leaves the map as it was; undo keeps progress.
+describe('mini guardians conversion', () => {
+  const S = () => import('./store')
+  const C = () => import('./career')
+  const it8 = (id, sec) => ({ id, kind: 'term', front: `F ${id}`, back: `B ${id}`, section: sec })
+  const items = Array.from({ length: 24 }, (_, i) => it8(`q${i}`, '1.1'))
+  const PKG = { id: 'mid-test', title: 'Mid test', version: '1', areas: [{ id: 'k1', number: '1.0', title: 'Isle', weight: 1, theme: 't', motif: 'castle', palette: 'original', bossName: 'B',
+    sections: [{ id: '1.1', title: 'Obj', short: 'Obj' }], items, lessons: Array.from({ length: 6 }, (_, l) => ({ section: '1.1', title: `L${l}`, itemIds: items.slice(l * 4, l * 4 + 4).map((x) => x.id) })) }] }
+  // A course as a build before minis saved it: version 2, no minis, no legs; the first `done` lessons finished.
+  const oldCourse = async (modeId, done = 0) => {
+    const { shapePackage, buildCareerMap, isMid } = await C()
+    const m = buildCareerMap(shapePackage(PKG), { modeId, subject: { name: 'x' } }, 1000)
+    const { mids: _m, ...career } = m.career
+    let k = 0
+    return { ...m, version: 2, career, areas: m.areas.map((a) => ({ ...a, nodes: a.nodes.filter((n) => !isMid(n)).map((n) => {
+      const { leg: _l, mixIds: _x, mix: _y, ...rest } = n
+      if (n.kind === 'learn' && !n.optional && k++ < done) return { ...rest, status: 'done', stars: 3, bestScore: 1, attempts: 1 }
+      return n.stage === 'region' ? { ...rest, itemIds: items.map((x) => x.id), count: 15 } : rest
+    }) })) }
+  }
+  beforeEach(() => { failReads.clear(); failWrites.clear() })
+  const minis = (m) => m.areas.flatMap((a) => a.nodes.filter((n) => n.stage === 'mid'))
+
+  it('backs up the map exactly as stored, names the mode in the marker, then writes the course with its minis', async () => {
+    const { convertCourseMids } = await S()
+    const old = await oldCourse(41, 2)
+    disk.set('map-41', old)
+    expect(await convertCourseMids(41, 5000)).toBe('done')
+    expect(disk.get('map-41-pre-mids')).toEqual(old)
+    expect(disk.get('career-mids').modes['41']).toMatchObject({ at: 5000, undone: false })
+    const now = disk.get('map-41')
+    expect(now.version).toBe(3)
+    expect(minis(now)).toHaveLength(1)
+    expect(now.areas[0].nodes.filter((n) => n.status === 'done' && n.kind === 'learn')).toHaveLength(2)
+    expect(await convertCourseMids(41)).toBe('none') // once only
+  })
+  it('a new course with minis written by this build names its mode in the marker too (the update rollback knows), and Undo works without a backup', async () => {
+    const { updateMap: up, undoCourseMids, midsConverted } = await S()
+    const { shapePackage, buildCareerMap } = await C()
+    await up(47, () => buildCareerMap(shapePackage(PKG), { modeId: 47, subject: { name: 'x' } }, 1000))
+    expect(disk.get('career-mids').modes['47']).toMatchObject({ fresh: true, undone: false })
+    expect((await midsConverted()).modes).toContain('47')
+    expect(await undoCourseMids(47)).toBe('done')
+    expect(minis(disk.get('map-47'))).toHaveLength(0)
+    expect(disk.get('map-47').areas[0].nodes.find((n) => n.stage === 'region').itemIds).toHaveLength(24)
+  })
+  it('reuses a backup left by a crash (never overwrites it with a half-converted map)', async () => {
+    const { convertCourseMids } = await S()
+    const old = await oldCourse(42)
+    disk.set('map-42', old); disk.set('map-42-pre-mids', { ...old, marker: 'the first backup' })
+    expect(await convertCourseMids(42)).toBe('done')
+    expect(disk.get('map-42-pre-mids').marker).toBe('the first backup')
+  })
+  it('an unreadable map, backup or marker, or a failed write: nothing changes and it says failed (tried again next open)', async () => {
+    const { convertCourseMids } = await S()
+    for (const [kind, key] of [['read', 'map-43'], ['read', 'map-43-pre-mids'], ['read', 'career-mids'], ['write', 'map-43-pre-mids'], ['write', 'career-mids'], ['write', 'map-43']]) {
+      disk.clear(); failReads.clear(); failWrites.clear()
+      const old = await oldCourse(43, 1)
+      disk.set('map-43', old)
+      ;(kind === 'read' ? failReads : failWrites).add(key)
+      expect(await convertCourseMids(43), `${kind} ${key}`).toBe('failed')
+      expect(disk.get('map-43'), `${kind} ${key}`).toEqual(old)
+      failReads.clear(); failWrites.clear()
+      expect(await convertCourseMids(43), `retry after ${kind} ${key}`).toBe('done')
+    }
+  })
+  it('a map from a newer build or a damaged one is never converted or written', async () => {
+    const { convertCourseMids } = await S()
+    const newer = { ...(await oldCourse(44)), version: 99 }
+    disk.set('map-44', newer)
+    expect(await convertCourseMids(44)).toBe('none')
+    expect(disk.get('map-44')).toEqual(newer)
+    expect(disk.has('map-44-pre-mids')).toBe(false)
+    disk.set('map-45', { garbage: true })
+    expect(await convertCourseMids(45)).toBe('none')
+    expect(disk.get('map-45')).toEqual({ garbage: true })
+  })
+  it('undo drops the minis, keeps progress made since, marks it undone and is never re-converted; a parked course is undone too', async () => {
+    const { convertCourseMids, undoCourseMids, midsConverted } = await S()
+    disk.set('map-46', await oldCourse(46, 1))
+    expect(await convertCourseMids(46)).toBe('done')
+    expect((await midsConverted()).modes).toContain('46')
+    const m = disk.get('map-46')
+    disk.set('map-46', { ...m, areas: m.areas.map((a) => ({ ...a, nodes: a.nodes.map((n) => (n.id === 'k1-1.1-l2' ? { ...n, status: 'done' } : n)) })) })
+    // Park it (the learner switched to an adventure), then undo from Settings.
+    expect(await switchMapKind(46, 'adventure')).toBe(true)
+    expect(minis(disk.get('park-46-course'))).toHaveLength(1)
+    expect(await undoCourseMids(46)).toBe('done')
+    const back = disk.get('park-46-course')
+    expect(minis(back)).toHaveLength(0)
+    expect(back.career.midsOff).toBe(true)
+    expect(back.version).toBe(2)
+    expect(back.areas[0].nodes.find((n) => n.id === 'k1-1.1-l2').status).toBe('done')
+    expect(back.areas[0].nodes.find((n) => n.stage === 'region')).toMatchObject({ count: 15 })
+    expect((await midsConverted()).modes).not.toContain('46')
+    expect(await switchMapKind(46, 'course')).toBe(true)
+    expect(await convertCourseMids(46)).toBe('none')
   })
 })

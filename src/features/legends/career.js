@@ -19,7 +19,10 @@
 
 import { shapeTeachStyle } from '../../utils/teachStyle.js'
 
-export const CAREER_MAP_VERSION = 2 // a career map: an older build (MAP_VERSION 1) reads it as "newer", never rewrites it
+// A career map: an older build (MAP_VERSION 1) reads it as "newer", never rewrites it. 3 = mini guardians (stage
+// 'mid'): a build reading only 2 would take a mini for the island boss (any boss not 'region') and clear the island on
+// beating it, so it reads a course with minis as "from a newer build" (never written) until it is updated.
+export const CAREER_MAP_VERSION = 3
 export const CAREER = {
   lessonMax: 4, checkpointItems: 24, checkpointQuestions: 12, bossItems: 30,
   // THE BOSS LADDER (the owner: a domain is a month or two of study, so one boss per domain was far too slow; Legends
@@ -30,6 +33,13 @@ export const CAREER = {
   raidItems: 60, raidQuestions: 25,
   finalItems: 90, finalQuestions: 30,
   acronymLesson: 8, acronymDrill: 15, acronymDrillAll: 25, // the acronym track: lessons of 8, a core drill of 15, a drill of 25 over all
+  // MINI GUARDIANS (the owner, 2026-12-16: up to 37 new cards before a Part's one guardian is too long). A Part of more
+  // than splitFrom new cards is cut at lesson edges into the fewest STRETCHES of at most stretchMax cards; every
+  // stretch but the last ends in a mini guardian over that stretch only. Why 22 and 18: the owner's band is 12 to 18
+  // cards, and a 22-card Part cut in two would make stretches of 10 to 11.
+  stretchMax: 18, splitFrom: 22,
+  midShare: 0.7, midMin: 8, midMax: 12, // a mini: round(0.7 x its cards) questions, 8 to 12
+  mixShare: 0.2, mixMin: 2, guardianMin: 12, guardianMax: 20, // a guardian: 0.7 x its last stretch + a mix of the earlier ones
 }
 // Has the learner played any step of this course (a finished step, or any attempt)? A course without is safe to rebuild.
 export const careerHasProgress = (map) => Object.keys(map?.days || {}).length > 0 || (map?.helpers?.scroll || 0) > 0 || (map?.helpers?.shield || 0) > 0
@@ -97,10 +107,10 @@ export const CAREER_LAYOUT = 2 // 1 = objective checkpoints + one boss; 2 = regi
 export const FINAL_AREA_ID = 'final'
 // Quiz kinds over a whole objective, region or island: written from a SAMPLE of its items (CAREER.*Items), never all.
 export const careerSampleMax = (kind, stage = '') => (kind === 'checkpoint' ? CAREER.checkpointItems
-  : kind === 'boss' ? (stage === 'region' ? CAREER.regionItems : stage === 'raid' ? CAREER.raidItems : stage === 'final' ? CAREER.finalItems : CAREER.bossItems)
+  : kind === 'boss' ? (stage === 'region' ? CAREER.regionItems : stage === 'mid' ? CAREER.stretchMax : stage === 'raid' ? CAREER.raidItems : stage === 'final' ? CAREER.finalItems : CAREER.bossItems)
   : kind === 'legendary' ? CAREER.bossItems : 0)
 // A fight that clears its island: the raid (or an older course's single boss) and the final raid; a region boss never does.
-export const clearsIsland = (node) => node?.kind === 'boss' && node.stage !== 'region'
+export const clearsIsland = (node) => node?.kind === 'boss' && node.stage !== 'region' && node.stage !== 'mid'
 export const isFinalArea = (area) => !!area?.final
 
 // Cut an island's lessons (in objective order) into regions that are FAIR to study (the owner: never "2 new things,
@@ -135,6 +145,165 @@ export function cutRegions(sections, lessons, { target = CAREER.regionTarget } =
   const cuts = []
   for (let j = k, i = n; j > 0; j--) { const h = from[j][i]; cuts.unshift([h, i]); i = h }
   return cuts.map(([h, i]) => seq.slice(h, i))
+}
+
+// ── MINI GUARDIANS (docs/plans/2026-12-16-legends-redesign.md, Task 11) ──────────────────────────────────────────
+// A Part's lessons, by their new cards (`weights`), cut into STRETCHES: one stretch while the Part has at most
+// CAREER.splitFrom cards, else the fewest stretches of at most CAREER.stretchMax, as even by cards as possible (an
+// exact search over the cut points at lesson edges, like cutRegions). → [[firstIndex, endIndex), ...] (pure, tested).
+export function splitStretches(weights, { max = CAREER.stretchMax, from = CAREER.splitFrom } = {}) {
+  const w = (weights || []).map((x) => Math.max(0, Number(x) || 0))
+  const n = w.length
+  if (!n) return []
+  const pre = [0]; for (const x of w) pre.push(pre[pre.length - 1] + x)
+  const total = pre[n]
+  if (total <= from || n < 2) return [[0, n]]
+  const cut = (k) => {
+    const avg = total / k
+    const best = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(Infinity))
+    const back = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(-1))
+    best[0][0] = 0
+    for (let j = 1; j <= k; j++) {
+      for (let i = j; i <= n - (k - j); i++) {
+        for (let h = j - 1; h < i; h++) {
+          if (best[j - 1][h] === Infinity) continue
+          const c = best[j - 1][h] + (pre[i] - pre[h] - avg) ** 2
+          if (c < best[j][i]) { best[j][i] = c; back[j][i] = h }
+        }
+      }
+    }
+    const out = []
+    for (let j = k, i = n; j > 0; j--) { const h = back[j][i]; out.unshift([h, i]); i = h }
+    return out
+  }
+  let k = Math.min(n, Math.ceil(total / max))
+  let parts = cut(k)
+  while (k < n && Math.max(...parts.map(([a, b]) => pre[b] - pre[a])) > max) parts = cut(++k)
+  return parts
+}
+const clampN = (x, lo, hi) => Math.max(lo, Math.min(hi, x))
+// Questions in a mini over a stretch of `c` new cards: 10 cards -> 8, 14 -> 10, 18 -> 12.
+export const midCount = (c) => clampN(Math.round(CAREER.midShare * c), CAREER.midMin, CAREER.midMax)
+// Mix questions a guardian draws from its Part's earlier stretches (0 when the Part is not split).
+export const guardianMix = (cBefore) => (cBefore > 0 ? Math.max(CAREER.mixMin, Math.round(CAREER.mixShare * cBefore)) : 0)
+// Questions in a guardian: 0.7 x its last stretch plus the mix, 12 to 20 (its minimum is a mini's maximum, so a mini is
+// never the longer fight). An unsplit 22-card Part: 15.
+export const guardianCount = (cLast, cBefore = 0) => clampN(Math.round(CAREER.midShare * cLast) + guardianMix(cBefore), CAREER.guardianMin, CAREER.guardianMax)
+export const MID_STAGE = 'mid'
+export const isMid = (n) => n?.kind === 'boss' && n.stage === MID_STAGE
+// The Part's guardian (a region boss), never a mini.
+export const isGuardianNode = (n) => n?.kind === 'boss' && n.stage === 'region'
+// The island's own boss (the raid, or an older course's single boss) and the final: never a guardian or a mini.
+export const isIslandBossNode = (n) => n?.kind === 'boss' && n.stage !== 'region' && n.stage !== MID_STAGE
+
+// EVERY MINI IS ITS OWN BOSS: a Legends drawing and a topic name per island in package order, Part by Part, one entry
+// per mini of that Part. Drawings repeat across islands but never within one (a mini never shares a drawing with a
+// guardian, a mini or the motif of its island), the eight drawings no guardian or island uses go first, and none
+// appears more than twice in the course (career.test.js). No new art: boss drawing is paused.
+export const CAREER_MID_BOSSES = [
+  [[['forest', 'The Triad Scout']], [['ocean', 'The Fence Prowler']], [['sky', 'The Version Herald']], [['desert', 'The Hash Nomad']]],
+  [[], [['carnival', 'The Vector Juggler']], [['arcade', 'The Glitch Gamer']], [['sweets', 'The Malware Baker'], ['primeval', 'The Network Beast']], [['city', 'The Indicator Clerk'], ['mountains', 'The Mitigation Climber']]],
+  [[['lab', 'The Blueprint Tinkerer']], [['stage', 'The Zone Usher']], [['volcano', 'The Data Smelter']], [['swamp', 'The Failover Toad']]],
+  [[['ice', 'The Baseline Frost']], [['castle', 'The Sandbox Steward']], [['graveyard', 'The Scan Ghoul']], [['space', 'The Monitor Satellite']], [['clockwork', 'The Firewall Tinker']], [['underworld', 'The Federation Shade']], [['moonlit', 'The Script Owlet']], [['pirate', 'The Evidence Mate']]],
+  [[['jungle', 'The Policy Parrot']], [['fungal', 'The Assessment Mold']], [['dojo', 'The Impact Student']], [['crystal', 'The Penalty Shard']], [], []],
+].map((island) => island.map((part) => part.map(([motif, name]) => ({ motif, name }))))
+// The motifs a mini may take on an island (none of its guardians' or its own), for a course with no entry.
+const MID_FALLBACK = ['forest', 'ocean', 'sky', 'desert', 'carnival', 'arcade', 'sweets', 'primeval', 'city', 'mountains', 'lab', 'stage', 'volcano', 'swamp', 'ice', 'castle']
+// The mini `k` (1-based) of Part `n` on island `islandIndex`: { motif, name } (name '' = the generic "Mini guardian").
+export function midBossFor(islandIndex, n, k, { avoid = [] } = {}) {
+  const own = CAREER_MID_BOSSES[islandIndex]?.[n - 1]?.[k - 1]
+  if (own) return own
+  const free = MID_FALLBACK.filter((m) => !avoid.includes(m))
+  return { motif: free[(islandIndex * 5 + n * 2 + k) % Math.max(1, free.length)] || 'forest', name: '' }
+}
+
+const cardIdsOf = (area, ids) => {
+  const byId = new Map((area?.items || []).map((it) => [it.id, it]))
+  return (ids || []).filter((id) => { const it = byId.get(id); return it && it.kind !== 'brief' && it.kind !== 'acronym' })
+}
+const regionLessons = (area, rid) => (area.nodes || []).filter((n) => n.region === rid && n.kind === 'learn' && !n.optional && !isAcronymTrack(n))
+// ADD THE MINIS to a course map (pure, convergent, idempotent; the marker `career.mids`). Never moves or renames a
+// lesson, region or guardian id: it inserts `${area}-${region}-m${k}` after the last lesson of each stretch but the
+// last, and gives the lessons of a split Part their `leg` (1, 2, 3). Progress decides each mini:
+//   - the Part's guardian beaten, or the island cleared: the mini is done (`passed: 'guardian'`, no stars, nothing paid);
+//   - a lesson after it already done: optional, a "catch-up" (open, never blocks, counts once beaten);
+//   - else required (opens when its leg's lessons are done; the next leg waits for it).
+// A guardian not beaten yet gets its new count, `itemIds` (its last stretch) and `mixIds` (the earlier stretches); a
+// beaten one is left exactly as it was. Layout-1 courses (no regions) and an undone course (`midsOff`) stay as they are.
+// Does this saved course still need its minis (the conversion's quick check; addMidBosses decides for real)?
+export const needsMids = (map) => isCareerMap(map) && !map.career.mids && !map.career.midsOff && (map.areas || []).some((a) => (a.regions || []).length)
+export function addMidBosses(map) {
+  if (!isCareerMap(map) || map.career.mids || map.career.midsOff) return map
+  if (!(map.areas || []).some((a) => (a.regions || []).length)) return map
+  const islands = map.areas.filter((a) => !isFinalArea(a))
+  const areas = map.areas.map((area) => {
+    if (isFinalArea(area) || !(area.regions || []).length) return area
+    const ai = islands.indexOf(area)
+    const avoid = [area.motif, ...(area.nodes || []).filter(isGuardianNode).map((g) => g.motif)].filter(Boolean)
+    let nodes = [...(area.nodes || [])]
+    for (const r of area.regions) {
+      const lessons = regionLessons({ ...area, nodes }, r.id)
+      if (!lessons.length || nodes.some((n) => isMid(n) && n.region === r.id)) continue
+      const cards = lessons.map((l) => cardIdsOf(area, l.itemIds))
+      const parts = splitStretches(cards.map((c) => c.length))
+      if (parts.length < 2) continue // an unsplit Part stays exactly as it was (its guardian included)
+      const legOf = new Map()
+      parts.forEach(([a, b], j) => { for (let i = a; i < b; i++) legOf.set(lessons[i].id, j + 1) })
+      const stretchIds = parts.map(([a, b]) => [...new Set(cards.slice(a, b).flat())])
+      const g = nodes.find((n) => isGuardianNode(n) && n.region === r.id)
+      const guardianBeaten = g?.status === 'done' || area.status === 'done'
+      nodes = nodes.map((n) => {
+        if (legOf.has(n.id)) return { ...n, leg: legOf.get(n.id) }
+        if (n === g && g.status !== 'done') {
+          const last = stretchIds[stretchIds.length - 1]
+          const before = stretchIds.slice(0, -1).flat()
+          const { mixIds: _m, mix: _x, ...rest } = n
+          return { ...rest, itemIds: last, count: guardianCount(last.length, before.length), ...(before.length ? { mixIds: before, mix: guardianMix(before.length) } : {}) }
+        }
+        return n
+      })
+      for (let j = 0; j < parts.length - 1; j++) {
+        const lastLesson = lessons[parts[j][1] - 1]
+        const laterDone = lessons.slice(parts[j][1]).some((l) => l.status === 'done')
+        const own = midBossFor(ai, r.n || 1, j + 1, { avoid })
+        const mid = node(area.id, `${r.id}-m${j + 1}`, {
+          kind: 'boss', stage: MID_STAGE, region: r.id, leg: j + 1, itemIds: stretchIds[j], count: midCount(stretchIds[j].length), motif: own.motif,
+          ...(own.name ? { bossName: own.name } : {}),
+          ...(guardianBeaten ? { status: 'done', passed: 'guardian' } : laterDone ? { optional: true, status: 'open' } : {}),
+        })
+        const at = nodes.findIndex((n) => n.id === lastLesson.id)
+        nodes = [...nodes.slice(0, at + 1), mid, ...nodes.slice(at + 1)]
+      }
+    }
+    return nodes.length === (area.nodes || []).length && nodes.every((n, i) => n === area.nodes[i]) ? area : { ...area, nodes }
+  })
+  return { ...map, version: Math.max(Number(map.version) || 0, CAREER_MAP_VERSION), areas, career: { ...map.career, mids: 1 } }
+}
+// UNDO THE MINIS (Settings > Data & updates, scripts/undo-career-mids.mjs): drops the mini nodes and the lessons' `leg`,
+// gives every guardian NOT beaten yet its fields from the backup taken before the minis were added (`backup`, the
+// map as it was; without one, its whole Part as before), keeps every lesson and guardian done since, and marks the
+// course `midsOff` so the minis are not added again. Pure; a map with no minis comes back unchanged.
+export function removeMidBosses(map, backup = null) {
+  if (!isCareerMap(map) || !(map.career.mids || (map.areas || []).some((a) => (a.nodes || []).some(isMid)))) return map
+  const before = new Map((backup?.areas || []).flatMap((a) => (a.nodes || []).map((n) => [n.id, n])))
+  const areas = map.areas.map((area) => {
+    if (!(area.nodes || []).some((n) => isMid(n) || n.leg != null || n.mixIds)) return area
+    const nodes = area.nodes.filter((n) => !isMid(n)).map((n) => {
+      if (isGuardianNode(n) && n.status !== 'done') {
+        const old = before.get(n.id)
+        const { mixIds: _m, mix: _x, ...rest } = n
+        if (old) return { ...rest, itemIds: old.itemIds, count: old.count, ...(old.mixIds ? { mixIds: old.mixIds, mix: old.mix } : {}) }
+        const all = [...new Set(regionLessons(area, n.region).flatMap((l) => cardIdsOf(area, l.itemIds)))]
+        return { ...rest, itemIds: all.length ? all : n.itemIds, count: CAREER.regionQuestions }
+      }
+      if (n.leg == null) return n
+      const { leg: _l, ...rest } = n
+      return rest
+    })
+    return { ...area, nodes }
+  })
+  const { mids: _mids, ...career } = map.career
+  return { ...map, version: Number(backup?.version) || 2, areas, career: { ...career, midsOff: true } }
 }
 
 // The courses this build knows. `match`: a mode whose name or description is about it gets the tile first.
@@ -382,11 +551,13 @@ export function buildCareerMap(pkg, { modeId, subject, start = null }, now = Dat
     number: '', weight: 0, sections: [], regions: [], bossName: '', story: [], canDo: [], items: [],
     nodes: [node(FINAL_AREA_ID, 'raid', { kind: 'boss', stage: 'final', motif: CAREER_FINAL_MOTIF, count: CAREER.finalQuestions, itemIds: [] })],
   }
-  return {
+  // Built with its mini guardians (nothing done yet: every mini is required), then laid out again with them.
+  const built = addMidBosses({
     version: CAREER_MAP_VERSION, modeId, career: { id: pkg.id, title: pkg.title, version: pkg.version, layout: CAREER_LAYOUT, acronyms: true, acronymCount: pkgAcronymCount(pkg), ...(pkg.areas.some((a) => (a.acronyms || []).some((x) => x.tier)) ? { acronymOrder: ACRONYM_ORDER } : {}) },
     subject: { name: String(subject?.name || ''), description: String(subject?.description || '') },
     createdAt: now, updatedAt: now, start, areas: [...areas, final], helpers: { scroll: 0, shield: 0 }, days: {},
-  }
+  })
+  return { ...built, version: CAREER_MAP_VERSION, areas: built.areas.map((a) => (isFinalArea(a) ? a : { ...a, nodes: normalizeCareerNodes(a.nodes, 'open') })) }
 }
 
 // THE CAREER LADDER (normalizeMap calls it for a career map): islands never lock; inside an island every region is
@@ -395,10 +566,14 @@ export function buildCareerMap(pkg, { modeId, subject, start = null }, now = Dat
 // to its checkpoint the same way. The final raid's area is opened or locked by the map (careerAreaStatus).
 export function normalizeCareerNodes(nodes, areaStatus) {
   const blocked = new Set()
-  const isRaid = (n) => n.kind === 'boss' && n.stage !== 'region'
+  const isRaid = isIslandBossNode
   const required = nodes.filter((n) => !n.optional && !isRaid(n) && n.kind !== 'weak')
   const allDone = required.every((n) => n.status === 'done')
-  const regionDone = (r) => nodes.filter((n) => n.region === r && n.kind !== 'boss').every((n) => n.status === 'done')
+  // A guardian waits for its Part's lessons and its REQUIRED minis (a catch-up mini never blocks).
+  const regionDone = (r) => nodes.filter((n) => n.region === r && !isGuardianNode(n) && !isRaid(n) && !(isMid(n) && n.optional)).every((n) => n.status === 'done')
+  // A mini opens when the lessons of its leg are done; a leg's lessons wait for the previous leg's required mini.
+  const legDone = (r, leg) => nodes.filter((n) => n.region === r && !n.optional && n.kind === 'learn' && (n.leg || 1) === leg).every((n) => n.status === 'done')
+  const midBefore = (r, leg) => nodes.find((n) => isMid(n) && n.region === r && n.leg === leg - 1)
   return nodes.map((n) => {
     if (n.status === 'done') return n
     if (areaStatus === 'done') return { ...n, status: 'open' }
@@ -406,9 +581,14 @@ export function normalizeCareerNodes(nodes, areaStatus) {
     if (n.stage === 'final') return { ...n, status: 'open' }
     if (isRaid(n)) return { ...n, status: allDone ? 'open' : 'locked' }
     if (n.kind === 'weak') return { ...n, status: allDone ? 'open' : 'locked' }
-    if (n.kind === 'boss') return { ...n, status: regionDone(n.region) ? 'open' : 'locked' }
     if (n.optional) return { ...n, status: 'open' }
-    const key = n.region || n.section || ''
+    if (isMid(n)) return { ...n, status: legDone(n.region, n.leg || 1) ? 'open' : 'locked' }
+    if (n.kind === 'boss') return { ...n, status: regionDone(n.region) ? 'open' : 'locked' }
+    if (n.region && (n.leg || 1) > 1) {
+      const gate = midBefore(n.region, n.leg)
+      if (gate && !gate.optional && gate.status !== 'done') return { ...n, status: 'locked' }
+    }
+    const key = n.region ? `${n.region}|${n.leg || 1}` : n.section || ''
     if (blocked.has(key)) return { ...n, status: 'locked' }
     blocked.add(key)
     return { ...n, status: 'open' }
@@ -427,9 +607,10 @@ export function careerRegions(area) {
   return (area?.regions || []).map((r) => {
     const own = nodes.filter((n) => n.region === r.id)
     const lessons = own.filter((n) => n.kind !== 'boss')
-    const boss = own.find((n) => n.kind === 'boss') || null
+    const boss = own.find((n) => n.kind === 'boss' && n.stage !== 'mid') || null
+    const minis = own.filter((n) => n.kind === 'boss' && n.stage === 'mid')
     const sections = (r.sections || []).map((id) => (area.sections || []).find((s) => s.id === id)).filter(Boolean)
-    return { ...r, sections, nodes: own, lessons: lessons.length, lessonsDone: lessons.filter((n) => n.status === 'done').length, boss, done: !!boss && boss.status === 'done' }
+    return { ...r, sections, nodes: own, lessons: lessons.length, lessonsDone: lessons.filter((n) => n.status === 'done').length, boss, minis, done: !!boss && boss.status === 'done' }
   })
 }
 export const regionBossesLeft = (area) => careerRegions(area).filter((r) => r.boss && !r.done).length
@@ -443,7 +624,7 @@ export function currentRegion(area) {
 // → { area, node } (the node of the final raid lists every island's items).
 export function careerFight(area, node, areas, { regionName = '', finalName = '' } = {}) {
   if (node?.kind !== 'boss' || !node.stage) return { area, node }
-  if (node.stage === 'region') return { area: { ...area, motif: node.motif || area.motif, bossName: node.bossName || regionName || area.bossName }, node }
+  if (node.stage === 'region' || node.stage === 'mid') return { area: { ...area, motif: node.motif || area.motif, bossName: node.bossName || regionName || area.bossName }, node }
   if (node.stage === 'raid') return { area: { ...area, motif: node.motif || area.motif }, node }
   const islands = (areas || []).filter((a) => !isFinalArea(a))
   const items = islands.flatMap((a) => a.items || [])
@@ -453,7 +634,7 @@ export function careerFight(area, node, areas, { regionName = '', finalName = ''
   }
 }
 // Is this fight drawn as a RAID boss (raid art, three phases)?
-export const raidLook = (node) => node?.kind === 'boss' && (node.stage === 'raid' || node.stage === 'final')
+export const raidLook = (node) => node?.kind === 'boss' && node.stage !== 'mid' && node.stage !== 'region' && (node.stage === 'raid' || node.stage === 'final')
 
 // Per objective: { id, title, short, lessons, lessonsDone, checkpoint (node|null), done } (the island page's cards).
 export function careerSections(area) {
@@ -499,7 +680,7 @@ export function nextCareerStep(areas) {
       if (node) return { area, node, section: sec, region: null }
     }
   }
-  const boss = (area.nodes || []).find((n) => n.kind === 'boss' && n.stage !== 'region' && n.status === 'open')
+  const boss = (area.nodes || []).find((n) => isIslandBossNode(n) && n.status === 'open')
   return boss ? { area, node: boss, section: null, region: null } : null
 }
 
@@ -509,6 +690,14 @@ const shaky = (it) => (it.seen ? (it.right || 0) / it.seen : -1)
 // The items a checkpoint or boss quiz is written from: at most `max`, shakiest first; a boss spreads them over the
 // objectives by their size (every objective gets at least one). `rand` makes ties and the boss's spread vary per attempt.
 export function careerQuizItems(area, node, { max, rand = Math.random } = {}) {
+  // A guardian of a split Part: its last stretch plus `mix` items drawn shakiest first from the earlier stretches.
+  if ((node?.mixIds || []).length && node.mix > 0) {
+    const byIdM = new Map((area?.items || []).map((it) => [it.id, it]))
+    const mixPool = node.mixIds.map((id) => byIdM.get(id)).filter((it) => it && it.kind !== 'brief')
+    const mixed = mixPool.map((it) => ({ it, k: shaky(it), r: rand() })).sort((a, b) => a.k - b.k || a.r - b.r).slice(0, Math.min(node.mix, max)).map((x) => x.it)
+    const { mixIds: _m, mix: _x, ...own } = node
+    return [...careerQuizItems(area, own, { max: max - mixed.length, rand }), ...mixed]
+  }
   const byId = new Map((area?.items || []).map((it) => [it.id, it]))
   const pool = (node?.itemIds || []).map((id) => byId.get(id)).filter((it) => it && it.kind !== 'brief') // a briefing is never quizzed
   if (pool.length <= max) return pool

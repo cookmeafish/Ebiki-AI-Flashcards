@@ -52,10 +52,31 @@ describe('every one-time data conversion is listed and ships what the rule asks'
     'broken folder (corrupt, BOM, no id, unreadable chat)': /'broken'/,
     'read-only folder': /readonly: true/,
   }
+  // A conversion of a FEATURE's stored shape (fixtureKind) is proven on every shape that feature ever saved instead:
+  // for a Legends map, every stage a course can be in when the new build first opens it, a course a build of the
+  // first layout saved, a parked one, a damaged one, one from a newer build, and a read-only folder. The
+  // data-folder eras above are the deck move's (its check runs them, and it runs first at every start).
+  const FIXTURE_ERAS_BY_KIND = {
+    'legends-map': {
+      'a course nobody started': /'course-fresh'/,
+      'a course stopped inside a Part, before the new split': /'course-mid-part'/,
+      'a course past the split point': /'course-past-split'/,
+      'a Part whose guardian is beaten': /'course-guardian-beaten'/,
+      'an island cleared': /'course-island-cleared'/,
+      'the final raid open': /'course-final-open'/,
+      'a parked course': /'course-parked'/,
+      'a course of the first layout (objectives, checkpoints)': /'course-layout-1'/,
+      'a damaged map file': /'course-corrupt'/,
+      'a map from a newer build': /'course-newer'/,
+      'read-only folder': /readonly: true/,
+    },
+  }
   it('each fixture check covers a jump from EVERY older release shape, and checks the conversion is silent', () => {
     for (const c of DATA_CONVERSIONS) {
       const src = fs.readFileSync(path.join(ROOT, c.fixtureCheck), 'utf8')
-      for (const [era, re] of Object.entries(FIXTURE_ERAS)) expect(src, `${c.id}: no fixture for ${era}`).toMatch(re)
+      const eras = c.fixtureKind ? FIXTURE_ERAS_BY_KIND[c.fixtureKind] : FIXTURE_ERAS
+      expect(eras, `${c.id}: unknown fixtureKind ${c.fixtureKind}`).toBeTruthy()
+      for (const [era, re] of Object.entries(eras)) expect(src, `${c.id}: no fixture for ${era}`).toMatch(re)
       expect(src, `${c.id}: the fixture check does not hold the conversion silent on success`).toMatch(/SILENT when it works/)
     }
   })

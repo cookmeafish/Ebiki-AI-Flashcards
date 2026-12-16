@@ -8,6 +8,7 @@ import LevelCard from './LevelCard'
 import { LEGENDS_ID } from './store'
 import { CheatSettingsCard } from './CheatUI'
 import LegendsSettingsCard from './SettingsCard'
+import MidsUndoCard from './MidsUndoCard'
 import HelpBridge from './HelpBridge'
 import { EVENTS } from '../events'
 import { peekMap, updateMap, configureLegends } from './store'
@@ -46,6 +47,8 @@ export default {
   settingsCards: [
     { id: 'legends-settings', section: 'general', order: 85, Component: LegendsSettingsCard },
     { id: 'legends-cheats', section: 'general', order: 90, Component: CheatSettingsCard },
+    // Settings > Data & updates: Undo of the course mini guardians conversion (shown only after it ran).
+    { id: 'legends-mids-undo', section: 'data', order: 50, Component: MidsUndoCard },
   ],
   on: {
     // A Legends item's card answered in Study counts for the item (codex, Weak spots). Only when the map is already

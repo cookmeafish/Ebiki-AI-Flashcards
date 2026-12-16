@@ -26,7 +26,9 @@ export async function availableCareers(list) {
 }
 
 // A region boss's name ("Region 2 Guardian"), the same on the map, the Continue card and in the fight.
-export const regionBossName = (t, area, node) => node?.bossName || t('lg_regionBossName', { n: (area?.regions || []).find((r) => r.id === node?.region)?.n || 1 })
+// A mini guardian with no name of its own (a course without a names row) is just "Mini guardian".
+export const regionBossName = (t, area, node) => node?.bossName || (node?.stage === 'mid' ? t('lgc_midLabel')
+  : t('lg_regionBossName', { n: (area?.regions || []).find((r) => r.id === node?.region)?.n || 1 }))
 
 // SCROLL AND FOCUS inside the SCREEN's own scroll box (<main>'s scroller), never scrollIntoView (it also scrolled the
 // page root: the header left the window). Positions from getBoundingClientRect are real pixels, scrollTop is layout
@@ -110,7 +112,8 @@ function BriefingBody({ t, what, points, example, style }) {
 // The name of a course's next step (nextCareerStep's answer), shared by the Continue card and the result's Next button.
 // `icon: false` drops the leading picture (a button label and a screen reader name: "blue book" was read out).
 export function careerStepLabel(t, { area, node, section }, { icon = true } = {}) {
-  const [pic, text] = node.stage === 'region' ? ['⚔️', `${t('lg_regionBoss')}: ${regionBossName(t, area, node)}`]
+  const [pic, text] = node.stage === 'mid' ? ['⚔️', node.bossName ? `${t('lgc_midLabel')}: ${node.bossName}` : t('lgc_midLabel')]
+    : node.stage === 'region' ? ['⚔️', `${t('lg_regionBoss')}: ${regionBossName(t, area, node)}`]
     : node.stage === 'final' ? ['👑', `${t('lg_finalRaid')}: ${t('lg_finalRaidName')}`]
     : node.kind === 'boss' ? ['🐉', `${node.stage === 'raid' ? t('lg_careerRaid') : t('lg_careerBoss')}: ${area.bossName || t('lg_boss')}`]
     : node.kind === 'checkpoint' ? ['🚩', `${t('lg_careerCheckpoint')}: ${section?.short || ''}`] : ['📘', t('lg_continueLesson', { title: node.title })]

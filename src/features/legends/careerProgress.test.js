@@ -3,10 +3,10 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
-import { shapePackage, buildCareerMap, isFinalArea, CAREER_LAYOUT, CAREER } from './career'
+import { shapePackage, buildCareerMap, isFinalArea, addMidBosses, isMid, CAREER_LAYOUT, CAREER } from './career'
 import { normalizeMap, PASS } from './map'
 import { cheatCompleteNode, cheatCompleteArea } from './cheats'
-import { islandProgress, examReady, courseHero, islandParts, finalFacts, journeyLineKey, islandAccent, lessonsOf, topicsLine, acronymFacts, courseCards, islandNumber, courseNotice, noticeSeenPatch, GUARDIAN_WEIGHT, ISLAND_BOSS_WEIGHT } from './careerProgress'
+import { islandProgress, examReady, courseHero, islandParts, finalFacts, journeyLineKey, islandAccent, lessonsOf, topicsLine, acronymFacts, courseCards, islandNumber, courseNotice, noticeSeenPatch, GUARDIAN_WEIGHT, ISLAND_BOSS_WEIGHT, MID_WEIGHT, MINUTES } from './careerProgress'
 
 const PKG = shapePackage(JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../public/careers/security-plus-sy0-701.json'), 'utf8')))
 const fresh = () => normalizeMap(buildCareerMap(PKG, { modeId: 7, subject: { name: 'Course' } }, 1000))
@@ -98,8 +98,10 @@ describe('courseHero', () => {
     expect(h.cards.length).toBeGreaterThan(0)
     expect(h.cards.every((c) => c.front && typeof c.meaning === 'string')).toBe(true)
     expect(h.minutes).toBeGreaterThanOrEqual(3)
-    expect(h.guardian?.node.stage).toBe('region')
-    expect(h.guardian.lessonsAway).toBeGreaterThan(0)
+    // The next boss of either kind: island 1's first Part is split, so its mini guardian, after the first leg.
+    expect(h.guardian?.node.stage).toBe('mid')
+    expect(h.guardian.mid).toBe(true)
+    expect(h.guardian.lessonsAway).toBe(lessonsOf(islands(fresh())[0]).filter((n) => n.region === 'r1' && n.leg === 1).length)
   })
   it('mid course: the next lesson number on its island, not fresh', () => {
     const h = courseHero(doLessons(fresh(), 0, 4))
@@ -240,5 +242,66 @@ describe('courseNotice: the first-run intro and the "new names" note, each shown
   })
   it('dismissing either marks both seen', () => {
     expect(noticeSeenPatch()).toEqual({ courseIntroSeen: true, courseNamesSeen: true })
+  })
+})
+
+// MINI GUARDIANS (Task 11): Exam ready, the hero and the island's Parts.
+describe('mini guardians in the course progress', () => {
+  // The course as a build before minis saved it (version 2): no minis, no legs, each guardian over its whole Part.
+  const legacy = (m) => {
+    const { mids: _m, ...career } = m.career
+    return normalizeMap({ ...m, version: 2, career, areas: m.areas.map((a) => ({ ...a, nodes: a.nodes.filter((n) => !isMid(n)).map((n) => {
+      const { leg: _l, mixIds: _x, mix: _y, ...rest } = n
+      return n.stage === 'region' ? { ...rest, itemIds: [...new Set(a.nodes.filter((x) => x.region === n.region && x.kind === 'learn').flatMap((x) => x.itemIds))], count: CAREER.regionQuestions } : rest
+    }) })) })
+  }
+  // Finish a whole Part (its lessons and guardian) on an old map, without its minis.
+  const finishPart = (m, ai, rid) => {
+    let map = m
+    const a = islands(map)[ai]
+    for (const n of a.nodes.filter((x) => x.region === rid && x.kind === 'learn')) map = cheatCompleteNode(map, a.id, n.id, 1000)
+    return cheatCompleteNode(map, a.id, islands(map)[ai].nodes.find((x) => x.region === rid && x.stage === 'region').id, 1000)
+  }
+  it('Exam ready is never lower once done Parts gain their passed minis (the plan: work already done keeps its percent)', () => {
+    const states = [legacy(fresh()), finishPart(legacy(fresh()), 0, 'r1'), finishPart(finishPart(legacy(fresh()), 0, 'r1'), 1, 'r4'), cheatCompleteArea(legacy(fresh()), islands(fresh())[2].id, 1000)]
+    for (const old of states) {
+      const now = normalizeMap(addMidBosses(old))
+      expect(examReady(now).pct).toBeGreaterThanOrEqual(examReady(old).pct)
+    }
+  })
+  it('a passed mini counts as beaten; MID_WEIGHT is below a guardian\'s', () => {
+    expect(MID_WEIGHT).toBeLessThan(GUARDIAN_WEIGHT)
+    const now = normalizeMap(addMidBosses(finishPart(legacy(fresh()), 0, 'r1')))
+    const p = islandProgress(islands(now)[0], now)
+    expect(p.minis).toBeGreaterThan(0)
+    expect(p.minisBeaten).toBe(1)
+    expect(p.boss.stage).toBe('raid')
+  })
+  it('the hero is kind "mid" once a leg is done, with its lessons and a "mini" next line before it', () => {
+    const m = fresh()
+    const a = islands(m)[0]
+    const leg1 = lessonsOf(a).filter((n) => n.region === 'r1' && n.leg === 1).length
+    const before = courseHero(doLessons(m, 0, leg1 - 1))
+    expect(before.kind).toBe('lesson')
+    expect(before.guardian).toMatchObject({ mid: true, lessonsAway: 1 })
+    const h = courseHero(doLessons(m, 0, leg1))
+    expect(h.kind).toBe('mid')
+    expect(h.node.stage).toBe('mid')
+    expect(h.midLessons).toBe(leg1)
+    expect(h.minutes).toBe(MINUTES.mid)
+  })
+  it('islandParts lists each Part\'s minis after the last lesson of their leg, with its lesson range', () => {
+    const m = fresh()
+    const parts = islandParts(islands(m)[1])
+    const split3 = parts.find((p) => p.minis.length === 2)
+    expect(split3).toBeTruthy()
+    for (const mini of split3.minis) {
+      const leg = split3.lessons.filter((l) => l.node.leg === mini.node.leg)
+      expect(mini.after).toBe(leg.at(-1).node.id)
+      expect([mini.from, mini.to]).toEqual([leg[0].no, leg.at(-1).no])
+    }
+    expect(parts.find((p) => p.minis.length === 0)).toBeTruthy() // the unsplit 22-card Part
+    // A mini is never counted as a lesson.
+    expect(parts.flatMap((p) => p.lessons).some((l) => l.node.kind === 'boss')).toBe(false)
   })
 })

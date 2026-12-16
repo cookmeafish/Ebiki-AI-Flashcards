@@ -16,7 +16,7 @@
 //                 (descKey: one or two sentences on what the screen is for, shown in the sidebar flyout on hover
 //                 or focus; required by features.test.js)
 //                 (visible gets { registry, featureSettings } and hides the entry while false)
-//   settingsCards [{ id, section, order, Component }] cards in Settings (section: 'general' for now)
+//   settingsCards [{ id, section, order, Component }] cards in Settings (section: 'general', or 'data' = Data & updates)
 //   practiceActivities [{ id, order, icon, titleKey, descKey, Screen, Badge? }] tiles in the Practice hub;
 //                 Screen gets { onExit, params }, Badge renders a small count (or nothing)
 //   practiceHero  [{ id, order, activity, Component }] ONE big full-width card at the top of the Practice hub (today's

@@ -40,7 +40,7 @@ export function islandRowFacts(area, map) {
   const req = required(area)
   const done = req.filter((n) => n.status === 'done').length
   const total = req.length
-  const bosses = (area?.nodes || []).filter((n) => n.kind === 'boss')
+  const bosses = (area?.nodes || []).filter((n) => n.kind === 'boss' && n.stage !== 'mid') // guardians and the island boss (minis are counted on the island page)
   const facts = { done, total, state: 'new', region: null, bosses: bosses.length, bossesBeaten: bosses.filter((n) => n.status === 'done').length }
   if (area?.status === 'done') return { ...facts, state: 'cleared' }
   if (currentIsland(map?.areas)?.id !== area?.id) return facts
