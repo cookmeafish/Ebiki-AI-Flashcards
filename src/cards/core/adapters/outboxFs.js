@@ -29,8 +29,8 @@ export function appendItem({ storeDir, item, fs }) {
   fs.mkdirSync(outboxDir(storeDir), { recursive: true })
   const tmp = `${file}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`
   const text = JSON.stringify(item)
-  fs.writeFileSync(tmp, text)
   try {
+    fs.writeFileSync(tmp, text) // a full disk throws here: the finally removes the torn temp file
     try {
       fs.linkSync(tmp, file)
     } catch (e) {

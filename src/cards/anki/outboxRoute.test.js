@@ -54,6 +54,19 @@ describe('POST /append', () => {
     const again = await call(handler, 'POST', '/append', { items: [answer('a1')] })
     expect(again.json).toEqual({ ok: true, appended: [], existed: ['a1'] })
   })
+  it('a full disk mid-batch: 503, no torn file left, and sending the batch again keeps each answer once', async () => {
+    let writes = 0
+    const full = { ...fs, writeFileSync(f, text, opts) { if (String(f).endsWith('.tmp') && ++writes === 2) { fs.writeFileSync(f, String(text).slice(0, 5)); const e = new Error('no space'); e.code = 'ENOSPC'; throw e } return fs.writeFileSync(f, text, opts) } }
+    const { handler } = route({ fs: full })
+    const r = await call(handler, 'POST', '/append', { items: [answer('a1'), answer('a2', { cardId: 6 })] })
+    expect(r.status).toBe(503)
+    const files = fs.readdirSync(path.join(dir, 'outbox'))
+    expect(files.filter((f) => f.endsWith('.tmp'))).toEqual([])
+    const again = await call(handler, 'POST', '/append', { items: [answer('a1'), answer('a2', { cardId: 6 })] })
+    expect(again.json).toEqual({ ok: true, appended: ['a2'], existed: ['a1'] })
+    const its = readItems({ storeDir: dir, fs, readUtf8 })
+    expect([its.items.map((i) => i.key).sort(), its.damaged]).toEqual([['a1', 'a2'], 0])
+  })
   it('G2: with no device id it refuses and writes nothing', async () => {
     const { handler } = route({ deviceId: () => null })
     const r = await call(handler, 'POST', '/append', { items: [answer('a1')] })

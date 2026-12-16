@@ -83,6 +83,31 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
     to pending with `waitDue`; the drain sends it only once Anki lists the card as due, else it waits, never refused
     again in a loop).
 
+11. **Anki's day is read, not guessed.** After each LIVE mirror refresh the lock holder stores `anki-day.json` (Anki's
+    day number, from a card with `prop:due=0`, and the `is:due` list as a fallback), keyed by the collection. Offline,
+    `dayNumberNow` advances it by the 4 AM rollover; a clock that went back means "unknown", and then only the stored
+    due list counts. New cards offline: up to the deck's new-card count saved at the last online start
+    (`ebiki-new-limit`), unknown = none.
+12. **`pickOfflineQuestion` was dropped.** Only Anki is closed, not the AI: questions come from the normal generator
+    (and saved sets when question reuse is on), so a second picker would only differ from Study.
+13. **No upgrade conversion (Task G is not needed).** The outbox is new storage that nothing older reads. A stored
+    session snapshot from an older build syncs through the page path as before; its uncertain cards always keep the
+    direct path (its revlog check), never the queue. A rollback leaves `.ebiki-store/.../outbox/` untouched (an older
+    build never reads it), and the waiting answers are sent once this build runs again.
+14. **Built differently from the tasks above:** the page reaches the queue only through the card layer's `answerQueue`
+    capability (`queueStatus`, `queueSetOn`, `queueAppend`, `queueResolve`, `queueRun`, `queueDecks`,
+    `queueDueCards`; `cards.test.js` forbids `/api/anki*` in app code). Two more routes: `GET /decks` (deck names
+    from the copy while Anki is closed) and `POST /run` (the page saw Anki come back). The queue card lives in
+    Settings > Anki & audio (`AnswerQueueCard.jsx`). The header counter opens it. While Anki is closed the sync button
+    reads "Save N for Anki now" and graded cards say "Waiting for Anki", never "Synced".
+15. **Task H, as run:** `dev/fake-anki/outbox-check.mjs` (30 checks) covers steps 1, 3 (Anki closed between sessions,
+    then reopened) and 6 (the phone scenario), plus the screenshots. Unit tests cover the rest: G2 no device id and no
+    collection (`outboxRoute.test.js`), G4 a reader server appending (same), G1 two processes appending at once and a
+    damaged file (`outboxFs.test.js`), G5 adoption (same), another collection (`outboxDrain.test.js`), a full disk
+    mid-batch (`outboxRoute.test.js`: 503, no torn file, the resend keeps each answer once). Step 10 is moot
+    (decision 13). Not covered in the real app: Anki killed in the middle of a send (a unit test covers a crash mid-send: an
+    answer left "sending" is settled from Anki's log, never sent twice).
+
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).
 
