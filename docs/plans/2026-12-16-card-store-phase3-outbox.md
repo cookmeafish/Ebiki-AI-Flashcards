@@ -1,0 +1,191 @@
+# Card store Phase 3: answers through the outbox, studying from the mirror, offline
+
+status: open (sent to oversight for sight before any code)
+
+Parent: [own card store](2026-12-16-own-card-store.md), Task 6. Built on
+[Phase 2 mirror](2026-12-16-card-store-phase2-mirror.md) and [Phase 3 prerequisites](2026-12-16-card-store-phase3-prereqs.md).
+Owner answers A1 (Anki is the one master) and A2 (portable modules) apply.
+
+## The five recorded conditions (oversight), each with the test that proves it
+Nothing here writes a single answer to an outbox until all five pass.
+
+| # | Condition | Test that proves it (fails first, then passes) |
+|---|---|---|
+| G1 | The outbox never relies on the writer lock's takeover mutex alone. | `outboxStore.test.js` "two writers append at once": two adapters on one folder append 200 answers each, interleaved, with the lock flipping between them mid-run; every answer is on disk exactly once and none is overwritten. Appends are one file per answer created with an exclusive create (`wx`), so two servers can never clobber each other, lock or no lock. Only the drain needs the lock, and it re-checks the lock before every send. |
+| G2 | A server with no device id records no answer to an outbox, and the app says so before studying. | `outboxRoute.test.js` "no device id": the append route answers 409 `{code:'noDeviceId'}` and writes nothing; `dev/data-fixtures/outbox-check.mjs` step 2 starts a server with an unreadable machine id and sees the start screen notice (`cs_noDeviceId`) BEFORE the first card, with no answer accepted. |
+| G3 | A server that only reads never treats the mirror as its own Anki. | `outboxDrain.test.js` "collection key": an item stamped with key K is never sent while the live Anki answers key K2 (another profile, a replaced collection); it stays `pending` with `wrongCollection`, nothing is marked refused. `mirrorRead.test.js`: study reads come from the mirror only when the mirror's key is this computer's current key; a reader server never refreshes or writes the mirror. |
+| G4 | A read-only computer never takes an answer and drops it. | `outbox-check.mjs` step 4, two simulated machines on one shared app folder plus a second server on one of them (3 servers, 2 Ankis faked), all three answering 50 cards each: every one of the 150 answers ends either in the right fake Anki's review log exactly once or in an outbox that its own writer will send (counted by key); none in another machine's outbox, none lost. |
+| G5 | An outbox left by a renamed computer is adopted and drained. | `outboxStore.test.js` "renamed computer": answers queued in `host-<old>/outbox/` whose identity names this machine's hash are moved into this machine's outbox (exclusive create, then the old file removed) and drained once; a `host-*` folder of ANOTHER machine hash is never touched. `outbox-check.mjs` step 5 repeats it with a real server restart under a new host name. |
+
+## For the owner, in short
+- **What changes:** studying no longer stops when Anki is closed. Answers are kept safely on this computer and go
+  into Anki when it opens, each exactly once. Anki is still the record.
+- **If the phone got there first:** Ebiki never forces its answer over a review Anki already has. It keeps Anki's,
+  shows the card in a short list, and asks.
+- **Without internet or an AI key:** saved questions, then questions made from the card itself, then a flip card.
+- **Risk:** a card answered twice (the worst case: intervals compound). Every rule below exists to stop that.
+
+**Goal:** in Anki mode, every answer goes through a durable per-machine outbox drained by the one writer server,
+studying continues from the mirror while Anki is closed, and nothing is lost, doubled or forced over Anki.
+**Done when:**
+- G1 to G5 tests pass (table above);
+- `npx vitest run`, `npx vite build`, `npm run smoke`, `device-registry-check.mjs`, the mirror check and the new
+  `outbox-check.mjs` pass;
+- the phone scenario of the User journey passes in the real app against the fake AnkiConnect (Task H);
+- two independent reviews, each given the CODE (not this plan's conclusions), every high and medium fixed;
+- a journey walk of the real app against "User journey" by an agent that did not build it, every item pass;
+- oversight has seen it before the merge.
+**Approach:** below. **Confidence:** 7/10. Main risks: the reviewer-window answering run from the server (same code
+as today, new caller) and the upgrade from a live session with unsent ratings.
+
+## Decisions (and why)
+1. **The answer engine is today's, moved, not rewritten.** `recordRatings` / `correctRating` (src/cards/anki/index.js
+   lines 506 to 719) move into `src/cards/anki/record.js` taking `ask(action, params)` instead of `ankiRequest`.
+   The page keeps calling them through `srs.*` (unchanged behaviour while Anki mode is live and the outbox is off),
+   the server drain calls the same code with its own `ask` to AnkiConnect. Every at-most-once rule (reviewer first,
+   `markUncertain` BEFORE each call, a thrown call never retried, revlog `ease >= 1` settle, the not-due guard, the
+   one-step fallback from `preSchedule`) stays in ONE place. AnkiConnect v1 `scheduling.answer` stays a later option.
+   Revlog ids of the fallback paths become key-derived (`revlogIdFor(key)`), never `Date.now()+n`.
+2. **One file per answer, not one append-only file** (parent plan said `anki-outbox.jsonl`). `outbox/<key>.json`,
+   created with an exclusive create: G1 without the mutex, G4 for a second server on the same machine (it appends,
+   only the lock holder drains), and a torn write damages one answer, never the queue. State changes (`sending`,
+   `uncertain`, `done`, `conflict`, `refused`) are written ONLY by the lock holder through `writeFileAtomic` into the
+   same file, re-reading it first.
+3. **The outbox lives in this machine's store folder** (`.ebiki-store/machine-<hash>/outbox/`), machine-local, never
+   on the data share, never in a JOIN, backup or offline reconcile.
+4. **Send only after Anki has pulled AnkiWeb** (angle e, most dangerous): when the AnkiWeb probe says signed in, the
+   drain runs `sync` and waits for it before the first send of a run; if the sync fails the queue waits with
+   `waitingAnkiWeb` and a "Send anyway" button. Signed out: no wait.
+5. **The conflict rule is one sentence:** an item is a conflict when Anki's review log for its card holds a real
+   answer (`ease >= 1`) newer than `basedOnAt` (when Ebiki read the card state the question was built from) that is
+   not ours (not one of our uncertain-send windows, not a key-derived id). Checked right before each send, after the
+   AnkiWeb pull. "Record it anyway" adds one follow-up review stepped from Anki's CURRENT interval (the correction
+   path), never a second full answer.
+6. **A card with a waiting answer is not offered again** until that answer settles (one card never has two pending
+   answers); the due list is worked out from the mirror against today, with waiting answers counted against the deck's
+   daily limits.
+7. **Default off behind a switch for one release** (`cardStore.outbox`, machine-local, Settings > Cards & Anki and the
+   cheat card): the shadow period of Phase 2 repeated for writes. The next release turns it on after a clean log.
+
+## Context (files the tasks touch)
+- `src/cards/anki/index.js` 506-719 (`recordRatings`, `correctRating`), `src/cards/contract.js` (`oneStepInterval`,
+  method list), `src/cards/index.js` (facade).
+- `src/App.jsx` 13296-13470 (`doSyncRatings`, guards `studySyncedIdsRef`, `preSyncInfoRef`, `uncertainSyncRef`,
+  `persistSyncGuards`, `syncChainRef`, `correctSyncedRating`), the study start (`beginStudy`, about 9891 to 9926), the
+  session snapshot restore (about 10301).
+- `src/cards/anki/mirror.js`, `mirrorRoute.js`, `src/cards/core/mirrorPlan.js`, `adapters/fsNode.js` (mirror key =
+  profile + oldest note id, `readCurrentKey`).
+- `src/server/writerLock.js` (`lockLooksHeld`, `storeDirFor`), `src/server/deviceIdentity.js`, `vite.config.js` device
+  block (lock, identity, `lockDir`).
+- `src/server/dataConversions.js` (the conversion list), `src/platform/platform.test.js` `PURE_APP`.
+- Fake AnkiConnect of the mirror check (`dev/data-fixtures/`), reused and extended with a review log, profiles, a
+  `sync` that brings in "phone" reviews, and a kill switch.
+
+## Tasks (L = local AI ticket, a whole pure module with its tests, each test file under 30 s; C = written by Claude)
+
+### Task A (L1): `src/cards/core/outbox.js`, the pure state machine + tests
+`newItem({ key, kind, cardId, deck, ease, rating, answeredAt, basedOnAt, preSchedule, collectionKey, deviceId })`,
+`transition(item, event)` over `pending → sending → done | uncertain | conflict | refused`, `uncertain → done |
+pending` (settled by the revlog), `conflict → pending (recordAnyway) | dropped`, `refused → dropped`; illegal moves
+throw. `isConflict(item, reviews, ours)` = decision 5. `nextToSend(items, { collectionKey, now })` = oldest
+`pending` first by `answeredAt`, skipping other collections, one item per card. `settleFromRevlog(item, rows)`.
+`revlogIdFor(key)` (stable, unique per key, inside Anki's ms range). In `PURE_APP`. Tests list every transition,
+both conflict directions (phone first, Ebiki first), and the same card twice.
+
+### Task B (L2): `src/cards/core/overlay.js` + `src/utils/offlineQuestion.js` + tests
+`overlay(mirrorCards, items)`: a card with a waiting answer shows answered with `waiting: true`; a `done` item retires
+once the mirror's card `mod` is newer than the send. `dueFromMirror(cards, { today, limits, waiting })` (decision 6).
+`pickOfflineQuestion(card, { bank, tier, signature, exact })` = saved set at the tier, a saved set at a lower tier
+(chip `savedQuestion`), a no-AI question (`exactQuestion.js` or the choice pool), else a flip card (Again to Good;
+never Easy, angle b). Both in `PURE_APP`.
+
+### Task C (C): move the answer engine into `src/cards/anki/record.js`
+Verbatim move with `ask` injected; key-derived revlog ids. Proof: `cards.test.js` and a new `record.test.js` run the
+SAME scripted AnkiConnect conversations through the page path and the server path and get identical calls.
+
+### Task D (C): store adapter and drain (`src/cards/core/adapters/outboxFs.js`, `src/cards/anki/outboxDrain.js`)
+Exclusive-create append, read-all with damaged files set aside as `.corrupt-<stamp>` (counted, never "empty"),
+state writes by the lock holder only, G5 adoption at start. The drain: lock held, not switching, Anki reachable, live
+collection key equals the item's (G3), AnkiWeb pulled (decision 4), then per item: conflict check, `sending` written,
+`record.js`, outcome written. Runs at start, when Anki becomes reachable (send at once, angle a), after each append,
+every 60 s while items wait. Tests: G1, G3, G5, crash at every step resuming without a second answer.
+
+### Task E (C): routes `/api/anki-outbox` (machine-local, desktop only, not a data route)
+`POST /append` (G2: 409 with no device id), `GET /status` (counts by state, oldest age, `waitingAnkiWeb`,
+`wrongCollection` with both profile names), `POST /resolve {key, action: recordAnyway|drop|sendAnyway}`. Added to the
+CLAUDE.md desktop-only route list and the api guard tests.
+
+### Task F (C): the page
+Behind `cardStore.outbox`: `doSyncRatings` appends instead of driving Anki (the same "lock after the grace window"
+moment; `syncedIds` now means "in the outbox"); study start and pulls read the mirror plus overlay when Anki is
+unreachable; post-lock corrections append `correctRating` items. One waiting counter in the header, the start screen
+line, toasts, the conflict list in Settings > Cards & Anki (`CardStoreCard.jsx`), all four locales, no dashes.
+
+### Task G (C): the upgrade conversion
+`outboxFromSession` (listed in `dataConversions.js`, `olderBuild: 'refuses'` while items wait): a stored study
+snapshot with unsynced ratings becomes outbox items, `uncertainSync` cards as `uncertain` (never new), `syncedIds`
+skipped; once per snapshot (marker in the snapshot), proven on invented snapshots of the last three releases, a
+damaged one and one mid-sync. A rollback with items waiting keeps them (the update guard's refuse rule).
+
+### Task H (C): `dev/data-fixtures/outbox-check.mjs`, real app, own ports, invented data
+Steps: (1) online study, every answer once in the fake revlog; (2) no device id (G2); (3) Anki killed mid-session
+and mid-send, restarted: study continues, each answer once; (4) G4 three servers; (5) G5 rename; (6) the phone
+scenario below; (7) another profile; (8) a damaged item file; (9) disk full on append; (10) upgrade from a live
+snapshot. Screenshots at desktop and phone width, both themes, of the counter, start line, conflict list.
+
+## User journey (merged from three fresh angle agents that had not seen the code, 2026-12-16)
+Angles: (a) first-time learner in Anki mode, (b) returning learner with years of history whose Anki is closed,
+(e) what can go wrong, led by oversight's phone scenario. Each item names the angle that raised it.
+
+**Studying with Anki closed**
+1. Before the first card, one calm line, no red wall: "Anki is closed. Keep studying: your answers are saved here and
+   go into Anki when it opens." (a)
+2. One header counter "N answers waiting for Anki" and a small grey "waiting for Anki" on a graded card, no badge pile;
+   a tap shows the list. (a, b)
+3. Due counts say "as of <time>" while they come from the copy; the start screen says how old the copy is after a long
+   gap ("Cards last read from Anki 3 days ago"). (a, b)
+4. Lid closed or the page reloaded mid-session: the same waiting count comes back, never a reload box. (a)
+5. When Anki opens, sending starts at once (not on the 5-minute cycle), then one green toast "N answers sent to
+   Anki" and the counter goes. (a)
+6. While answers wait: "Until these are sent, don't review the same cards in Anki or on your phone." (a, b)
+7. No key or no internet: one line "Offline: simpler questions for now"; a flip card never offers Easy. (a, b)
+
+**A returning learner's data**
+8. First start after the update: one short notice ("Answers now wait on this computer until Anki takes them. Anki is
+   still the record."), no setting changed, no long freeze. (b)
+9. A session left open from the old version keeps its ratings: already sent stays locked, an uncertain send stays
+   uncertain, nothing is sent twice. (b)
+10. Edits keep images, audio and markup, and never land over a newer change made in Anki. (b)
+
+**What can go wrong: the phone scenario** (20 answered offline, 6 of them also reviewed on the phone, then Anki opens)
+11. Ebiki waits for Anki's AnkiWeb pull first; if AnkiWeb can't be reached: "Waiting for AnkiWeb" + "Send anyway". (e)
+12. The 14 answered only in Ebiki: sent in answer order, each once, marked "Saved in Anki". (e)
+13. The 6 answered on both: nothing added. One toast points to the list; each row names the card, when it was reviewed
+    elsewhere and Ebiki's answer, in plain words: "You also reviewed this on another device. Anki kept that review."
+    Buttons "Keep Anki's (recommended)" and "Add mine too" (a follow-up review, never a second full answer). Nothing
+    applies without a click. (a, b, e)
+14. Cards reviewed only on the phone: they leave Ebiki's due list at the next refresh, no message. (e)
+
+**Other failures**
+15. Anki closed or the computer off mid-send: the answer shows "checking"; settled from Anki's review log, never resent
+    blindly. (e)
+16. Anki on another profile: "Anki is open on profile X. These answers belong to Y. Switch profiles in Anki to send
+    them." Nothing is marked refused. (a, b, e)
+17. A deleted note: "This card was deleted in Anki, so this answer can't be saved. Nothing else is affected." Anki's
+    reason behind Details; Drop only on a click. (a, e)
+18. A computer that can't identify itself: told BEFORE studying, with what to do; never after a session. (a)
+19. Disk full: an answer shows saved only once it is on disk; else "Couldn't save this answer" and it stays in the page
+    to retry. (e)
+20. A damaged queue file: the readable answers kept, the damaged one set aside, a notice with the count. (e)
+21. An update or a rollback while answers wait: they stay and still go in once. (b, e)
+
+## Reviews and walk
+- Two independent reviewers (Opus), each given the code and the G1 to G5 table, not this plan's reasoning: one on
+  Tasks A, C, D, E (the at-most-once path), one on F, G (the page and the conversion). Written to `docs/reviews/`.
+- Journey walk: a fresh agent walks items 1 to 21 in the real app (Task H's server and fake Anki), desktop and phone
+  width, and writes pass or fail per item to `docs/reviews/`; a separate judge reads the screens as the learner would.
+
+## Local AI tickets
+L1 (Task A) and L2 (Task B): whole pure modules with tests written by Claude first (failing, then proven passable on a
+scratch reference), each test file under 30 s, `test_command` `npx vitest run <file>`. Everything touching Anki, disk,
+the lock or the page is written by Claude: it is the data-safety path and cannot be checked by those tests alone.
