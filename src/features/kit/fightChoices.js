@@ -35,7 +35,9 @@ export function withPoolChoices(q, { card = null, pool = [], isLanguage = false,
   // the fresh-options retry (kit/choiceCheck.js) runs the SAME guard ("buen día" for "buenos días" got through without it).
   const guarded = (r) => ({ ...r, _guard: guardOf(meaning, head, entries) })
   const ai = q.alt && Array.isArray(q.alt.choices) && Number.isInteger(q.alt.answerIdx) ? { choices: q.alt.choices, answerIdx: q.alt.answerIdx } : null
-  const base = { answer: accepted[0], accepted, isLanguage, entries, head, meaning, pos: posOf(card.front, card.back), ai, typedSeen: true }
+  // `noFlip`: THE FLIP (Study only) asks another question (the term for a meaning); a fight keeps its typed question,
+  // so a flip set would mark the card's term "right" for "What does X stand for?".
+  const base = { answer: accepted[0], accepted, isLanguage, entries, head, meaning, pos: posOf(card.front, card.back), ai, typedSeen: true, noFlip: true }
   // Never the meaning form in a fight: the typed question (always seen first) names the meaning.
   let plan = planChoices(base)
   let noHint = false

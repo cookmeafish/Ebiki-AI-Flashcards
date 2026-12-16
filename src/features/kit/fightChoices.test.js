@@ -124,4 +124,14 @@ describe('fight choices: never a lone answer', () => {
     const out = withPoolChoices(q, { card: { front: 'SSH port', back: '22' }, pool: [], isLanguage: false, t, rnd: fixed })
     expect([...out.alt.choices].sort()).toEqual(['22', '23'])
   })
+  // THE FLIP (Study only, choicePool.js) asks a DIFFERENT question (the term for a meaning). A fight keeps its typed
+  // question, so a flip set would put the card's term in as the "right" option of "What does X stand for?".
+  it('never takes a flip set: the right option stays the typed question\'s answer', () => {
+    const terms = [['HSM', 'a box that keeps keys for many servers'], ['FDE', 'the whole disk encrypted'], ['MFA', 'two or more proofs of identity'], ['VPN', 'an encrypted tunnel']].map(([front, back]) => ({ front, back }))
+    const q = { kind: 'typed', prompt: 'What does TPM stand for?', accepted: ['Trusted Platform Module'], open: false, alt: { choices: ['Trusted Platform Module', 'Trusted Platform Modules', 'trusted platform module', 'Trusted platform module'], answerIdx: 0 } }
+    const out = withPoolChoices(q, { card: { front: 'TPM', back: 'a chip on the board that stores the device keys' }, pool: terms, isLanguage: false, t, rnd: fixed })
+    expect(out.alt?.from).not.toBe('flip')
+    if (out.alt) expect(out.alt.choices[out.alt.answerIdx]).toBe('Trusted Platform Module')
+    expect(out.alt?.choices || []).not.toContain('TPM')
+  })
 })

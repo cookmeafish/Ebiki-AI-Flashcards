@@ -65,6 +65,7 @@ import { focusUnlessCovered } from './utils/focusGuard'
 import Sidebar from './shell/Sidebar'
 import Rail from './shell/Rail'
 import { SHELL, CORE_NAV, railWanted, useViewportWidth, isPhoneWidth } from './shell/layout'
+import { choiceOneColumn } from './utils/choiceLayout'
 const OnboardingWizard = lazyComponent(() => import('./components/OnboardingWizard'), { prefetchMs: 4000 })
 import Dropdown from './components/Dropdown'
 import DeckSwitch, { openHeaderDeckPicker } from './components/DeckSwitch'
@@ -10927,9 +10928,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const renderChoiceButtons = (choices, { picked = null, answerIdx = null, onPick = null, held = false } = {}) => {
     const letters = ['A', 'B', 'C', 'D', 'E', 'F']
     // One column for long options, and at phone width for any option past a short word (two columns broke
-    // "pasaporte" into "pasa / porte").
-    const longest = Math.max(0, ...choices.map((c) => String(c).length))
-    const oneColumn = longest > 42 || (isPhoneWidth(viewportW) && longest > 8)
+    // "pasaporte" into "pasa / porte", then "escribió" into "escrib / ió": utils/choiceLayout.js).
+    const oneColumn = choiceOneColumn(choices, { phone: isPhoneWidth(viewportW) })
     const reveal = picked !== null
     return (
       <div style={{ display: 'grid', gridTemplateColumns: oneColumn ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))', gap: 8 }}>{/* minmax(0): a tile never pushes its column past the card (at phone width "pantalones" did) */}
