@@ -130,10 +130,11 @@ export const storableQuestion = (q) => {
   const { question, type, hint1, hint2, acceptedAnswers, glosses, pose, pbq, tier } = q
   // A MEANING form's options are meanings (a session-only plan: utils/choicePool.js): never saved as a word
   // question's options.
-  const meaningForm = q.choiceMode === 'meaning'
+  // The FLIP's options are terms for a different question (the meaning shown): session-only too.
+  const meaningForm = q.choiceMode === 'meaning' || q.choiceMode === 'flip'
   const choices = meaningForm ? null : q.choices
   const answerIdx = meaningForm ? null : q.answerIdx
-  return { question, type, hint1, hint2, acceptedAnswers, glosses, pose, choices, answerIdx, ...(pbq ? { pbq } : {}), ...(Number.isFinite(tier) ? { tier } : {}) }
+  return { question, type, hint1, hint2, acceptedAnswers, glosses, pose, choices, answerIdx, ...(pbq ? { pbq } : {}), ...(Number.isFinite(tier) ? { tier } : {}), ...(q.forcesForm === true ? { forcesForm: true } : {}) }
 }
 
 // A reused multiple-choice question gets its options in a new order (the right answer must not sit in

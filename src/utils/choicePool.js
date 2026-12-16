@@ -356,7 +356,9 @@ export function rankMeanings(meaning, entries = [], { pos = '', head = '' } = {}
 //   shownPrefix the folded tokens of a LONGER prefix the learner saw (a retry hint, a bought Hint), else the hint's own
 //   tier        passed to both rankDistractors calls (see there)
 //   pastWrong   the learner's own earlier wrong answers for this card: at most 2 kept, first among the options
-export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null, deckSize = Infinity, tier = null, pastWrong = null } = {}) {
+//   forcedForm  language mode: the model's other-FORM options of the answer join the word picks (after past wrongs and deck words)
+//   noFlip      the learner already saw the term (the typed question names it): no flip
+export function planChoices({ answer = '', accepted = [], isLanguage = false, entries = [], head = '', meaning = '', pos = '', ai = null, need = MIN_DISTRACTORS, hintSeen = true, typedSeen = hintSeen, allowMeaning = false, shownPrefix = null, deckSize = Infinity, tier = null, pastWrong = null, forcedForm = false, noFlip = false } = {}) {
   const small = Number.isFinite(deckSize) && deckSize < SMALL_DECK
   // Shown as the card writes it ("TPM", not the lowercased accepted answer "tpm"); the others follow its case.
   const a0 = str(answer)
@@ -371,7 +373,9 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
   const poolMeaning = new Map(own.map((e) => [compactKey(e.word), e.meaning]))
   // In a language mode a model option has the answer's number of words too (a one-word option beside "buenos días"
   // and "bien dicho" stood out).
+  // The headword itself is never a fair option when the answer is an inflected form of it ("comer" for "comió").
   const fairAi = (c, right, { loose = false } = {}) => (!isLanguage || words(c).length === words(right).length) &&
+    !(isLanguage && head && key(head) !== key(a) && key(c) === key(head)) &&
     optionIsFair(c, right, { accepted: acc, meaning, poolMeaning, loose })
   const done = (kind, right, list, extra = {}) => ({ kind, choices: [right, ...list.slice(0, need)], answerIdx: 0, spare: list.slice(need), ...extra })
   // The learner's earlier wrong answers: at most 2, in order, skipping empties, duplicates (by key), the answer's or
@@ -394,6 +398,19 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
     // Deck terms only when the answer IS the card's term ("TPM" for the TPM card): for "What does TPM stand for?" other
     // cards' terms (Secure Boot, FDE) are no rivals to "Trusted Platform Module", and the right one stood out.
     const isTerm = !head || key(head) === key(a0) || key(cardWord(head)) === key(a0)
+    // THE FLIP: when the answer is NOT the card's term ("What does TPM stand for?", head "TPM"), the term itself is a
+    // fair prompt: ask for it with the meaning as the question, the other deck terms as distractors. Only when the
+    // meaning does not already contain the term (it would give it away). Language mode never flips.
+    const flip = () => {
+      if (noFlip || isTerm || !head || !termShaped(head)) return null
+      const meaningText = str(meaning)
+      if (!meaningText) return null
+      const hw = str(head).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      if (new RegExp(`(^|[^\\p{L}\\p{N}])${hw}([^\\p{L}\\p{N}]|$)`, 'iu').test(meaningText)) return null
+      // The meaning overlap guard too: a deck card meaning the same thing (an alias of the term) is no wrong option.
+      const terms = rankDistractors(head, own, { general: true, tier, meaning: meaningText, accepted: [head] })
+      return terms.length >= need ? done('flip', str(head), terms, { word: str(head), prompt: meaningText }) : null
+    }
     // SIBLINGS FIRST (a CompTIA "Port 22" among deck terms "802.11ac, TLS 1.3, IPv6" was the only port): when the
     // model offers a fair option of the answer's own family ("Port 23"; "RAID 6"; "IPv4") and 2+ fair ones in all, the
     // model's set leads (its family first).
@@ -409,13 +426,13 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
       const merged = [...pw, ...deck.filter((p) => !pw.some((q) => key(q) === key(p)))]
       if (merged.length >= need) return done('word', a, merged)
     }
-    if (!aiOk) return null
+    if (!aiOk) return flip()
     const right = str(ai.choices[ai.answerIdx])
     const fair = ai.choices.map(str).filter((c, i) => i !== ai.answerIdx && !smallOut(c) && fairAi(c, right, { loose: true }))
-    if (small) return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : null
-    // Fewer than 2 fair: the model's set as it is, marked `raw` (Study's buildChoices and the option check judge it;
-    // fights keep only the fair ones: fairModelOptions).
-    return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : rawSet(ai)
+    if (small) return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : flip()
+    // Fewer than 2 fair: the flip first (the term is the better prompt), then the model's set as it is, marked `raw`
+    // (Study's buildChoices and the option check judge it; fights keep only the fair ones: fairModelOptions).
+    return fair.length >= Math.min(need, 2) ? done('ai', right, fair) : (flip() || rawSet(ai))
   }
   // The letters the learner has SEEN: the prefix hint (or a longer one: a retry hint, a bought Hint), none when the
   // choices open first or the question shows no hint (`hintSeen: false`).
@@ -429,6 +446,18 @@ export function planChoices({ answer = '', accepted = [], isLanguage = false, en
   const pw = pickPast((c) => sharesPrefix(c, prefix) && fairAi(c, a))
   const deck = headAnswer ? rankDistractors(a, own, { prefix, pos, meaning, accepted, tier }) : []
   const picks = [...pw, ...deck.filter((p) => !pw.some((q) => key(q) === key(p)))]
+  // FORCED FORM (forcedForm): the model's options that are OTHER FORMS of the answer ("comí", "comer" for "comió") join the
+  // picks, after the past wrongs and the deck's words. aiOk0, not aiOk: a small deck still gets them.
+  if (forcedForm && aiOk0) {
+    const start = (x, y) => { let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++; return i }
+    const ka = key(a), kh = head ? key(head) : ''
+    for (const [i, c] of ai.choices.map(str).entries()) {
+      const kc = key(c)
+      if (i === ai.answerIdx || !kc || accKeys.has(kc) || picks.some((p) => key(p) === kc)) continue
+      if (words(c).length !== words(a).length || !sharesPrefix(c, prefix)) continue
+      if (sameLemma(c, a) || closeForm(c, a) || start(kc, ka) >= 3 || (kh && start(kc, kh) >= 3)) picks.push(c)
+    }
+  }
   if (picks.length >= need) return done('word', a, picks)
   // The MEANING form only when nothing typed was shown first (`typedSeen: false`): the typed question names the
   // meaning ("How do you say 'dog'"), so after it the right meaning would stand out. `allowMeaning`: the caller's last

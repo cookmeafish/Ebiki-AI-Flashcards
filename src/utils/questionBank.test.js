@@ -101,6 +101,13 @@ describe('replaceQuestion / storableQuestion / reshuffleChoices', () => {
     expect('choicePrompt' in s).toBe(false)
     expect(storableQuestion({ ...q('a'), choices: ['perro', 'pato', 'pan'], answerIdx: 0 }).choices).toEqual(['perro', 'pato', 'pan'])
   })
+  it('never saves a flip\'s options (terms for another question), keeps forcesForm', () => {
+    const s = storableQuestion({ ...q('a'), choices: ['TPM', 'HSM', 'FDE', 'VPN'], answerIdx: 0, choiceMode: 'flip', choicePrompt: 'Which term is this? a chip' })
+    expect(s.choices).toBe(null)
+    expect(s.answerIdx).toBe(null)
+    expect(storableQuestion({ ...q('a'), forcesForm: true }).forcesForm).toBe(true)
+    expect('forcesForm' in storableQuestion(q('a'))).toBe(false)
+  })
   it('fixes the saved copy of one question', () => {
     const bank = addSet(null, key, [q('a1'), q('a2')], 1)
     const id = bank.sets[0].id

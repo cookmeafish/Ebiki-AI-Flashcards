@@ -51,6 +51,9 @@ const ModeStudio = lazyComponent(() => import('./components/ModeStudio'), { pref
 import { registry, EVENTS, SLOT, FeatureContext, FeatureSlot, OptionalFeaturesCard, requestIntent } from './features'
 import { useLearner, readLearner } from './features/kit/learnerStore'
 import { readPracticeLog } from './features/kit/practiceLogStore'
+import { createBatcher } from './utils/questionBatch'
+// Look-ahead batching (step 10) stays OFF until real batched replies are judged against single ones per deck style.
+const QUESTION_BATCH_ON = false
 import { warmPastWrong, readyPastWrong, pastWrongFor, lastMissFor, fixOldDue, fixOldQuestion, FIX_OLD } from './features/kit/pastWrong'
 import { createLearnerContextCache, LC as LEARNER_LC } from './features/kit/learnerContext'
 import { learnerContextFor, discoverEvidence, headForms as headFormsOf } from './features/kit/learnerContextUse'
@@ -8967,6 +8970,13 @@ Return ONLY a JSON array (no markdown):
   // below (leak check, letter cue, rewrites, give-up set) applies to each part as to a whole set.
   // `extra` (the question ladder's review pass): { reviewNote } is told to the model as a rejection to fix;
   // { fallbackOnly } returns the safe give-up question at once (a question the review rejected twice).
+  // ONE CALL FOR THE LOOK-AHEAD CARDS (utils/questionBatch.js): first attempts that arrive within 300 ms share a call
+  // (at most 3 cards, the cardsAtOnce default). The call always uses the live key and model (a ref, never a stale render).
+  const questionBatchCallRef = useRef(null)
+  questionBatchCallRef.current = (system, user, opts = {}) => aiCall(apiKey, system, user, resolveJobModel('study.questions'), opts.batch ? { maxTokens: 8000 } : {})
+  const questionBatcherRef = useRef(null)
+  if (!questionBatcherRef.current) questionBatcherRef.current = createBatcher({ call: (s, u, o) => questionBatchCallRef.current(s, u, o), waitMs: 300, max: 3 })
+  const questionBatcher = questionBatcherRef.current
   const generateQuestionsFresh = async (card, rules, studyLang, knowledgeContext, wantChoices = false, split = null, extra = {}) => {
     const front = getCardFront(card)
     const back = getCardBack(card)
@@ -9089,7 +9099,8 @@ Return ONLY a JSON array (no markdown):
     const generalBlock = isLanguage ? '' : `\nGENERAL STUDY MODE: REQUIRED:\n- This is a general study mode for the subject "${activeMode.name}"${activeMode.description ? ` (${activeMode.description})` : ''}. It is NOT a language course.\n- Match the question style to what the subject actually IS: exam-style for certifications, applied "what would you do/use" for practical skills and procedures, notation/theory for music or math, cause/effect for science or history. The card and the subject decide, never force one template onto every subject.\n- Write EVERY question, instruction, and all framing in ${quizLang} (that is the language Ebi speaks to this student).\n- Do NOT generate language-learning questions: never ask the student to translate, never ask "how do you say X in <language>", never ask "in <language>, what word/noun/verb…", and never quiz a word's gender, article, or conjugation. Speaking ${quizLang} does not make this a ${quizLang} course, it is still purely about "${activeMode.name}".\n- Even if a card's term is written in another language, test the underlying CONCEPT, fact, or meaning, not vocabulary translation. The expected answer is the term/concept exactly as it appears on the card (subject terms/proper names stay as-is on the card, untranslated).\n`
     const languageBlock = isLanguage ? `\nLANGUAGE MODE: REQUIRED:\n- The student is LEARNING ${learnLang}. The EXPECTED ANSWER is ALWAYS the ${learnLang} word/phrase on the card, regardless of which side it's on.\n- Identify the ${learnLang} word on the card (the one NOT written in ${userLang}), that is the answer. The ${userLang} side is just the meaning/hint.\n- "acceptedAnswers" MUST contain the ${learnLang} word (lowercase, plus close variants with/without accents). NEVER put the ${userLang} meaning in acceptedAnswers.\n- EBI SPEAKS ${quizLang}: write all instructions, question framing, and feedback in ${quizLang}.${sameLang ? '' : ` EXCEPTION: a fill-in-the-blank/example SENTENCE that must contain the ${learnLang} answer stays in ${learnLang} (you cannot blank a ${learnLang} word out of a ${quizLang} sentence), only the wrapper instruction around it is in ${quizLang}.`}\n- LANGUAGE NAMES = ENDONYMS: whenever a question written in ${quizLang} names a language, use that language's OWN name (its endonym), NEVER the English name. So a Spanish question says "en español" (never "en Spanish"), a French one "en français", Japanese "日本語で", German "auf Deutsch". Do NOT drop English language names into non-English text.\n- Treat the word in its BROADEST everyday meaning. If the card text doesn't pin down a specific domain, do NOT restrict questions to specialized contexts (programming, medicine, law, military, etc.). Example: "puntero" alone could be a clock hand, laser pointer, finger, or mouse cursor, don't assume programming.\n- BUT if the card text explicitly indicates a domain (e.g. back says "Pointer (C/C++)", tag mentions a field), quiz within that domain.\n- PREFERRED-TERM AWARENESS: if the card's back notes that a DIFFERENT ${learnLang} word is more common for one of its meanings (a "Uso:"-style line naming a preferred synonym, e.g. barro's card noting that everyday speech prefers "lodo" for mud), do NOT build questions that present the headword as the default word for THAT meaning, quiz the meanings the headword IS the default term for instead, and let the cue's sense note reflect the word's own core sense.${dialectRule()}${wantHints ? `\n- WORD HINTS: for EACH question, also return a "glosses" object giving a SHORT translation (1-3 words) for EVERY word shown in the question text, INCLUDING short function words (articles, pronouns, prepositions, conjunctions: "se", "el", "que", "y", "no", …) and the words inside any parenthetical (…) cue, EXCEPT ONLY the answer word, the blank, quoted single letters, and any word whose translation would reveal the answer: a ${learnLang} word gets a short ${userLang} meaning, a ${userLang} word gets its ${learnLang} equivalent. Every key must be ONE single word, spelled EXACTLY as it appears in the question (keep accents). Skip bare punctuation and numbers. Missing words leave the learner unable to read that part of the question, cover them ALL.` : ''}\n` : ''
 
-    const prompt = `Card front: "${front}"\nCard back: "${back}"\n${languageBlock}${generalBlock}${choicesBlock}\n${orderRules}${goalBlock}\n\nCRITICAL RULES:\n- Questions must require the SPECIFIC answer on this card, synonyms are NOT acceptable for recall/fill_blank questions\n- NEVER construct a question whose only purpose is to directly name the answer (e.g. "what noun corresponds to adjective X?" when that noun IS the answer)\n- THE ANSWER MUST NEVER APPEAR IN THE QUESTION TEXT: not the target word, not ANY acceptedAnswers entry, not inside the parenthetical sense cue. Writing "(rollo antiguo de papel o pergamino…)" when the answer IS "pergamino" destroys the question. Describe the sense WITHOUT the word or its inflected forms; if you can't, take a different angle instead.${callTiers?.some(tierTeaches) ? ' EXCEPTION: a TIER 0 (MEET) teaching question shows the word on purpose in its teaching part (that is how it teaches); every other question never does.' : ''}\n- ${CLEAR_ANSWER_RULE}\n- ${TEACHING_STYLE_RULE}\n- Each question must test a DIFFERENT angle${isLanguage ? `\n- AMBIGUITY SELF-CHECK (apply to EVERY recall/fill_blank question before finalizing): mentally substitute 2 to 3 plausible alternative ${learnLang} words, ESPECIALLY synonyms, into the question. If ANY of them still fit after reading the WHOLE question, it is INVALID and you MUST fix it. THE REQUIRED FIX: embed a compact parenthetical cue in ${quizLang} right at the blank that names the target word's precise meaning/nuance, ${cueChoices ? 'but NO first letter: this is a multiple-choice session, where the options already disambiguate and a letter would give the answer away. This inline sense cue is PART OF the question text and is mandatory for EVERY recall/fill_blank question' : `(never letters of the answer: the app adds a hint of its first letters to every typed question; ONLY an answer written in Han characters or kana gets the first sound of its reading in quotes from you). This inline cue is PART OF the question text and is mandatory for EVERY recall/fill_blank question`}, a bare sentence is never enough. (The separate hint1/hint2 fields are revealed only on demand and do NOT count as disambiguation.) A blank surrounded only by a GENERIC predicate that many words satisfy is INVALID until you add the cue. Prefer a slightly over-specified question with a clear cue over an elegant but ambiguous one.\n  - BAD: "Al ver al depredador, la gacela ___ a toda velocidad para salvar su vida." Target "huye", but "corre", "escapa", "salta" all fit. INVALID.\n  - GOOD: "Al ver al depredador, la gacela ___ (escapar de un peligro) a toda velocidad para salvar su vida.", the cue pins "huye".\n  - BAD: "Sienten una atracción ___: él la quiere a ella y ella lo quiere a él por igual." Target "recíproca", but "mutua" fits equally. INVALID.\n  - GOOD: "Sienten una atracción ___ (correspondida por ambos, en los dos sentidos): él la quiere a ella y ella lo quiere a él por igual.", the cue pins "recíproca".` : `\n- AMBIGUITY SELF-CHECK (apply to EVERY recall/fill_blank question): if another term from this subject would also fit, add a compact parenthetical cue in ${quizLang} at the blank naming the precise concept or context. Never a letter of the answer and never the term itself: a blind recall must stay blind.`}\n- For language cards: test usage in sentences, grammatical properties, contextual usage\n- For conceptual cards: test application, process, comparison\n\n${questionPrompt}${qPrefsBlock}${levelBlock}${learnerCtxBlock}\n\n${isLanguage ? `Phrase every question and its framing in ${quizLang} (target-language sentences that hold the ${learnLang} answer stay in ${learnLang}).` : `Write all questions in ${quizLang}.`}${knowledgeContext}\n\nReturn a JSON array of exactly ${count} objects:\n[\n  {\n    "question": "the question text",\n    "type": "recall" | "fill_blank" | "explanation",\n    "hint1": "a short extra clue in ${quizLang} about the meaning or the context (never letters of the answer, never its length), null for explanation",\n    "hint2": null,\n    "acceptedAnswers": ["answer1", "answer2"] (lowercase; exact words that are correct; the main answer FIRST; empty for explanation),\n    ${goalField(isLanguage)},${(wantChoices || dual) ? `\n    "choices": ["option1", "option2", "option3", "option4"] (exactly 4; one correct + 3 plausible-but-wrong distractors),\n    "answerIdx": 0 (index of the correct option in "choices"),` : ''}${wantHints ? `\n    "glosses": { "<non-answer word from the question>": "<short translation>" } (single-word keys exactly as written in the question, covering EVERY word incl. function words and cue words, excluding only the answer/blank; {} if none),` : ''}\n    "pose": one mascot pose name that best fits this question's topic, chosen ONLY from: ${POSE_NAMES.join(', ')} (use "default" if none fit)\n  }\n]\nOutput ONLY raw JSON array. No markdown, no backticks.`
+    const prompt = `Card front: "${front}"\nCard back: "${back}"\n${languageBlock}${generalBlock}${choicesBlock}\n${orderRules}${goalBlock}\n\nCRITICAL RULES:\n- Questions must require the SPECIFIC answer on this card, synonyms are NOT acceptable for recall/fill_blank questions\n- NEVER construct a question whose only purpose is to directly name the answer (e.g. "what noun corresponds to adjective X?" when that noun IS the answer)\n- THE ANSWER MUST NEVER APPEAR IN THE QUESTION TEXT: not the target word, not ANY acceptedAnswers entry, not inside the parenthetical sense cue. Writing "(rollo antiguo de papel o pergamino…)" when the answer IS "pergamino" destroys the question. Describe the sense WITHOUT the word or its inflected forms; if you can't, take a different angle instead.${callTiers?.some(tierTeaches) ? ' EXCEPTION: a TIER 0 (MEET) teaching question shows the word on purpose in its teaching part (that is how it teaches); every other question never does.' : ''}\n- ${CLEAR_ANSWER_RULE}\n- ${TEACHING_STYLE_RULE}\n- Each question must test a DIFFERENT angle${isLanguage ? `\n- AMBIGUITY SELF-CHECK (apply to EVERY recall/fill_blank question before finalizing): mentally substitute 2 to 3 plausible alternative ${learnLang} words, ESPECIALLY synonyms, into the question. If ANY of them still fit after reading the WHOLE question, it is INVALID and you MUST fix it. THE REQUIRED FIX: embed a compact parenthetical cue in ${quizLang} right at the blank that names the target word's precise meaning/nuance, ${cueChoices ? 'but NO first letter: this is a multiple-choice session, where the options already disambiguate and a letter would give the answer away. This inline sense cue is PART OF the question text and is mandatory for EVERY recall/fill_blank question' : `(never letters of the answer: the app adds a hint of its first letters to every typed question; ONLY an answer written in Han characters or kana gets the first sound of its reading in quotes from you). This inline cue is PART OF the question text and is mandatory for EVERY recall/fill_blank question`}, a bare sentence is never enough. (The separate hint1/hint2 fields are revealed only on demand and do NOT count as disambiguation.) A blank surrounded only by a GENERIC predicate that many words satisfy is INVALID until you add the cue. Prefer a slightly over-specified question with a clear cue over an elegant but ambiguous one.\n  - BAD: "Al ver al depredador, la gacela ___ a toda velocidad para salvar su vida." Target "huye", but "corre", "escapa", "salta" all fit. INVALID.\n  - GOOD: "Al ver al depredador, la gacela ___ (escapar de un peligro) a toda velocidad para salvar su vida.", the cue pins "huye".\n  - BAD: "Sienten una atracción ___: él la quiere a ella y ella lo quiere a él por igual." Target "recíproca", but "mutua" fits equally. INVALID.\n  - GOOD: "Sienten una atracción ___ (correspondida por ambos, en los dos sentidos): él la quiere a ella y ella lo quiere a él por igual.", the cue pins "recíproca".` : `\n- AMBIGUITY SELF-CHECK (apply to EVERY recall/fill_blank question): if another term from this subject would also fit, add a compact parenthetical cue in ${quizLang} at the blank naming the precise concept or context. Never a letter of the answer and never the term itself: a blind recall must stay blind.`}\n- For language cards: test usage in sentences, grammatical properties, contextual usage\n- For conceptual cards: test application, process, comparison\n\n${questionPrompt}${qPrefsBlock}${levelBlock}${learnerCtxBlock}\n\n${isLanguage ? `Phrase every question and its framing in ${quizLang} (target-language sentences that hold the ${learnLang} answer stay in ${learnLang}).` : `Write all questions in ${quizLang}.`}${knowledgeContext}\n\nReturn a JSON array of exactly ${count} objects:\n[\n  {\n    "question": "the question text",\n    "type": "recall" | "fill_blank" | "explanation",\n    "hint1": "a short extra clue in ${quizLang} about the meaning or the context (never letters of the answer, never its length), null for explanation",\n    "hint2": null,\n    "acceptedAnswers": ["answer1", "answer2"] (lowercase; exact words that are correct; the main answer FIRST; empty for explanation),\n    ${goalField(isLanguage)},${(wantChoices || dual) ? `\n    "choices": ["option1", "option2", "option3", "option4"] (exactly 4; one correct + 3 plausible-but-wrong distractors),\n    "answerIdx": 0 (index of the correct option in "choices"),${isLanguage ? `
+    "forcesForm": true ONLY on a fill_blank whose sentence's grammar allows exactly ONE form of the word (its tense, person, gender or number fixed by the words around the blank); then your wrong options may be OTHER FORMS of the same word. Omit it otherwise,` : ''}` : ''}${wantHints ? `\n    "glosses": { "<non-answer word from the question>": "<short translation>" } (single-word keys exactly as written in the question, covering EVERY word incl. function words and cue words, excluding only the answer/blank; {} if none),` : ''}\n    "pose": one mascot pose name that best fits this question's topic, chosen ONLY from: ${POSE_NAMES.join(', ')} (use "default" if none fit)\n  }\n]\nOutput ONLY raw JSON array. No markdown, no backticks.`
 
     // Generate → leak-check → REGENERATE (up to twice, with the violation named) so the question
     // reads naturally without the answer; the scrub is only the absolute last resort so a leak can
@@ -9117,7 +9128,13 @@ Return ONLY a JSON array (no markdown):
     })
     for (let attempt = extra.fallbackOnly ? 3 : 0; attempt < 3; attempt++) {
     try {
-      const text = await aiCall(apiKey, 'You generate structured flashcard quiz questions. Always respond with a valid JSON array of objects.', prompt + leakRetryNote, resolveJobModel('study.questions'))
+      const qSystem = 'You generate structured flashcard quiz questions. Always respond with a valid JSON array of objects.'
+      // A look-ahead card's FIRST attempt may share one call with the other look-ahead cards (85 to 90% of the prompt
+      // is the same); its part is checked exactly like a reply of its own, and a missing part or a failed batch makes
+      // the card's own call at once. Retries (with a note) always go alone.
+      const text = QUESTION_BATCH_ON && extra.batch && attempt === 0 && !leakRetryNote
+        ? await questionBatcher.ask(qSystem, prompt).catch(() => aiCall(apiKey, qSystem, prompt, resolveJobModel('study.questions')))
+        : await aiCall(apiKey, qSystem, prompt + leakRetryNote, resolveJobModel('study.questions'))
       const parsed = asList(parseAiJson(text), ['question']) // wrapped in one key, or one row alone, is still the list
       // An empty array is a failed generation too: a card with no questions can never be asked or finished.
       if (!Array.isArray(parsed) || !parsed.length) throw new Error('not array')
@@ -9144,6 +9161,8 @@ Return ONLY a JSON array (no markdown):
           answerIdx,
           goal: (q && typeof q === 'object' && shapeGoal(q.goal, isLanguage)) || goal, // the writer's goal when it is a valid one, else the card's
           ...(callTiers ? { tier: tierAt(qi) } : {}),
+          // The sentence allows one form of the word: other forms may be wrong options (planStudyChoices checks it).
+          ...(isLanguage && q && typeof q === 'object' && (q.forcesForm === true || /^true$/i.test(String(q.forcesForm ?? '').trim())) ? { forcesForm: true } : {}),
         }
       })
 
@@ -9313,7 +9332,9 @@ Return ONLY a JSON array (no markdown):
   // written by itself first; with the ladder's one question the guarded question goes out before the review pass
   // ends. The promise still resolves with the WHOLE, reviewed set, which is what question reuse saves (and what the
   // first card swaps to while unanswered); a saved set is used as is (onFirst never runs).
-  const generateQuestionsForCard = async (card, rules, studyLang, knowledgeContext, wantChoices = false, onFirst = null) => {
+  // `lookAhead`: a background card written ahead of the learner (never the first card): its first call may share one
+  // AI call with the other look-ahead cards (utils/questionBatch.js, step 10 of the question delivery plan).
+  const generateQuestionsForCard = async (card, rules, studyLang, knowledgeContext, wantChoices = false, onFirst = null, { lookAhead = false } = {}) => {
     const isLanguage = activeMode.type === 'language'
     const learnLang = isLanguage ? (studyLang || learnLangName()) : userLangName()
     const quizLang = isLanguage ? (rules.quizLanguage || studyLang || learnLang) : (rules.quizLanguage || userLangName())
@@ -9381,7 +9402,7 @@ Return ONLY a JSON array (no markdown):
           handOver(qs)
           return reviewed(qs)
         })()
-      : (async () => reviewed(await generateQuestionsFresh(card, rules, studyLang, knowledgeContext, wantChoices)))()))
+      : (async () => reviewed(await generateQuestionsFresh(card, rules, studyLang, knowledgeContext, wantChoices, null, { batch: lookAhead })))()))
     await waitForChoicePool()
     // Every set the ladder hands out (fresh, repaired, give-up, or saved before the ladder: it matches tier 2) leaves
     // with its tier, its choices and its prefix hint.
@@ -9464,7 +9485,12 @@ Return ONLY a JSON array (no markdown):
     // still judge each), and the tier for option closeness: far options early, close ones once the card matured.
     // A general deck keeps only short ones (a typed explanation is no option beside a term).
     const pastWrong = pastWrongFor(activeModeIdRef.current, front).filter((a) => isLanguage || a.split(/\s+/).length <= 4)
-    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix, deckSize, tier: Number.isFinite(q.tier) ? q.tier : null, pastWrong }
+    const base = { answer, accepted, isLanguage, entries, head, meaning: cardMeaning(swap ? front : back, { head, label }), pos: posOf(front, back), ai, hintSeen: hinted, typedSeen: !opensOnChoices, shownPrefix, deckSize, tier: Number.isFinite(q.tier) ? q.tier : null, pastWrong,
+      // FORM OPTIONS (step 4): the writer says the sentence allows one form; trusted only on a blank at the context-gap
+      // tiers (3+). The option check still judges every option.
+      forcedForm: isLanguage && q.forcesForm === true && /_{2,}/.test(String(q.question || '')) && Number(q.tier) >= 3,
+      // THE FLIP asks for the card's term: never after a typed question that already showed it ("What does TPM stand for?").
+      noFlip: !opensOnChoices && !!head && (() => { const f = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''); return f(q.question).includes(f(head)) })() }
     let plan = planChoices(base)
     let noHint = !!q.noHint
     const misses = (p) => !p || p.loose
@@ -9484,6 +9510,11 @@ Return ONLY a JSON array (no markdown):
     if (!plan) return marked
     // Fewer than 2 fair wrong options: none at all (the background options call may bring fair ones), never a coin toss.
     if (plan.loose && plan.choices.length < 3) return { ...marked, choices: null, answerIdx: null, choiceSpare: undefined }
+    // THE FLIP (step 6, general decks): the card's meaning shown, its term picked among the deck's terms.
+    if (plan.kind === 'flip') {
+      const built = buildChoices(plan.choices, plan.answerIdx, [plan.word])
+      return built ? { ...marked, choices: built.choices, answerIdx: built.answerIdx, choiceMode: 'flip', choicePrompt: tLiveRef.current('qt_flipPick', { m: plan.prompt }), choiceSpare: plan.spare || [], choicesChecked: undefined } : marked
+    }
     if (plan.kind === 'meaning') {
       const built = buildChoices(plan.choices, plan.answerIdx, [])
       return built ? { ...marked, choices: built.choices.map((o) => stripDashes(o)), answerIdx: built.answerIdx, choiceMode: 'meaning', choicePrompt: tLiveRef.current('qt_meaningPick', { w: plan.word }), choiceSpare: (plan.spare || []).map((o) => stripDashes(o)), choicesChecked: undefined } : marked
@@ -9699,7 +9730,9 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const getQuestionText = (q) => (typeof q === 'string' ? q : q?.question || '')
   // The question its CHOICES answer: the meaning form's own ("What does "perro" mean?"), else the question with every
   // letter hint taken out (its letters would pick the tile).
-  const choiceQuestionText = (q) => (q && typeof q === 'object' && q.choiceMode === 'meaning' && q.choicePrompt ? String(q.choicePrompt) : choicePromptFor(getQuestionText(q), q?.acceptedAnswers, q?.choices)) // the hint stays when every option shares it
+  // The meaning form and the flip ask their OWN question (choicePrompt), not the typed one.
+  const promptedChoice = (q) => !!q && typeof q === 'object' && (q.choiceMode === 'meaning' || q.choiceMode === 'flip')
+  const choiceQuestionText = (q) => (promptedChoice(q) && q.choicePrompt ? String(q.choicePrompt) : choicePromptFor(getQuestionText(q), q?.acceptedAnswers, q?.choices)) // the hint stays when every option shares it
 
   const getCardFront = (card) => {
     const fields = card.fields ? Object.values(card.fields) : []
@@ -10072,7 +10105,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
           if (!stillThisSession()) return
           const plan = adaptivePlan(card, rules, mcSession, mode)
           const depth = depthPlan(card, rules, mode)
-          const questions = await generateQuestionsForCard(card, depth.rules, studyLang, knowledgeContext, mcSession || plan.mc)
+          const questions = await generateQuestionsForCard(card, depth.rules, studyLang, knowledgeContext, mcSession || plan.mc, null, { lookAhead: true })
           if (!stillThisSession()) return
           setStudyCardState(prev => [...prev, {
             cardId: card.cardId, front: getCardFront(card), back: getCardBack(card),
@@ -10112,10 +10145,13 @@ Output ONLY raw JSON. No markdown, no backticks.`
       const misses = (cs.results || []).map((r, qi) => {
         if (!r || r.correct || cs.skipped) return null
         const q = cs.questions?.[qi]
-        const qText = typeof q === 'string' ? q : q?.question || ''
+        // A pick on the MEANING form or THE FLIP answered another question (the word for a meaning, the term for a
+        // definition): the miss records THAT question and its right option, never the typed one's answers.
+        const prompted = promptedChoice(q) && cs.byChoice?.[qi] === true &&Array.isArray(q.choices) && q.choices[q.answerIdx] != null
+        const qText = prompted ? choiceQuestionText(q) : typeof q === 'string' ? q : q?.question || ''
         const answer = String(cs.answers?.[qi] ?? '')
         if (!qText || !answer || answer === '(skipped)') return null
-        const expected = (typeof q === 'object' && (q.acceptedAnswers || []).join(' / ')) || ''
+        const expected = prompted ? String(q.choices[q.answerIdx]) : (typeof q === 'object' && (q.acceptedAnswers || []).join(' / ')) || ''
         return { question: qText, answer, expected, feedback: String(r.feedback || '') }
       }).filter(Boolean)
       emitOnce(`graded:${studyRunIdRef.current}:${cs.cardId || cs.front}:${cs.relearn ? 'r' : ''}`, EVENTS.CARD_GRADED, {
@@ -12445,7 +12481,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     const shownBefore = typeof live?.choiceView?.[qi] === 'boolean'
     const lq = live?.questions?.[qi]
     // A meaning form planned earlier is planned afresh too (word choices win once the deck can supply them).
-    const fresh = lq && lq.choiceMode === 'meaning' ? { ...lq, choiceMode: undefined, choicePrompt: undefined, choices: null, answerIdx: null } : lq
+    const fresh = lq && promptedChoice(lq) ? { ...lq, choiceMode: undefined, choicePrompt: undefined, choices: null, answerIdx: null } : lq
     // Options the option check already passed stand (a re-plan would show unchecked ones), unless a longer prefix shows.
     let replanned = on && live && !shownBefore && lq && typeof lq === 'object' && !(lq.choicesChecked && !(studyHintLevel > 0)) && !(Number.isFinite(lq.tier) && tierOpen(lq.tier, activeMode.type === 'language'))
       ? planStudyChoices({ ...fresh, choiceFrom: undefined }, live, activeMode.type === 'language', { hintOnScreen: true, longer: studyHintLevel > 0 }) : null
@@ -12907,7 +12943,7 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       batch.push({ cardId: cs.cardId, qi, q, text: getQuestionText(q), choices: q.choices })
     }
     if (!batch.length) return
-    const items = batch.map((b) => ({ question: b.q.choiceMode === 'meaning' && b.q.choicePrompt ? b.q.choicePrompt : choiceQuestionText(b.q), answer: b.q.choices[b.q.answerIdx], options: b.q.choices }))
+    const items = batch.map((b) => ({ question: promptedChoice(b.q) && b.q.choicePrompt ? b.q.choicePrompt : choiceQuestionText(b.q), answer: b.q.choices[b.q.answerIdx], options: b.q.choices }))
     const holdKeys = batch.map((b) => optionHoldKey(sid, b.cardId, b.qi, b.choices))
     setOptionHold((prev) => ({ ...prev, ...Object.fromEntries(holdKeys.map((k) => [k, true])) }))
     setTimeout(() => releaseOptionHold(holdKeys), OPTION_CHECK_HOLD_MS)
