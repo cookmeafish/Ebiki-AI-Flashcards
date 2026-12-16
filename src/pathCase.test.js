@@ -175,4 +175,32 @@ describe('paths match the disk with exact case (Linux is case-sensitive)', () =>
     const bad = urls.filter((u) => caseState(path.join(PUBLIC, u)) !== 'ok').map((u) => `${u} (${caseState(path.join(PUBLIC, u))})`)
     expect(bad).toEqual([])
   })
+
+  // Windows and macOS see one file where Linux sees two. Two names in one folder that differ only by case, or two
+  // code files whose names WITHOUT the extension differ only by case (Foo.jsx beside foo.js: an import of './Foo'
+  // resolved to foo.js on Windows and crashed the screen), work on Linux and break there.
+  it('no two names in one folder differ only by case (also code files without their extension)', () => {
+    const clashes = []
+    const visit = (dir) => {
+      let entries
+      try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { return }
+      const full = new Map()
+      const stems = new Map()
+      for (const e of entries) {
+        if (SKIP_DIR.has(e.name)) continue
+        const low = e.name.toLowerCase()
+        if (full.has(low) && full.get(low) !== e.name) clashes.push(`${path.relative(ROOT, dir)}: ${full.get(low)} / ${e.name}`)
+        full.set(low, e.name)
+        if (e.isFile() && CODE.test(e.name)) {
+          const stem = e.name.replace(/(\.test)?\.(m?jsx?|cjs|tsx?)$/, '$1')
+          const key = stem.toLowerCase()
+          if (stems.has(key) && stems.get(key) !== stem) clashes.push(`${path.relative(ROOT, dir)}: ${stems.get(key)}.* / ${e.name}`)
+          if (!stems.has(key)) stems.set(key, stem)
+        }
+        if (e.isDirectory()) visit(path.join(dir, e.name))
+      }
+    }
+    for (const d of SCAN) visit(path.join(ROOT, d))
+    expect(clashes).toEqual([])
+  })
 })

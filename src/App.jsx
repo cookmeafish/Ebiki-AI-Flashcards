@@ -163,6 +163,17 @@ const FEEDBACK_CAT_ORDER = ['praise', 'correction', 'grammar', 'terminology', 'd
 
 // parseAiJson (robust JSON out of an AI reply) lives in src/utils/aiJson.js.
 
+// A screen that crashed the app (ErrorBoundary writes 'ebiki-crash-at') is the saved activeTab, so every reload
+// reopened it and crashed again. Within this window after a crash the load opens Study instead, once.
+const CRASH_TAB_FALLBACK_MS = 10 * 60 * 1000
+function crashedRecently() {
+  try {
+    const at = Number(localStorage.getItem('ebiki-crash-at'))
+    localStorage.removeItem('ebiki-crash-at')
+    return Number.isFinite(at) && at > 0 && Date.now() - at < CRASH_TAB_FALLBACK_MS
+  } catch { return false }
+}
+
 // ONE JSON object embedded in an AI reply's tag (<anki-card>, <action>). Strict first, so a well-formed
 // object parses exactly as before; then the tolerant parser, so a stray comma or a word of commentary
 // inside the tag no longer makes a card silently vanish or an action ("mark all correct") silently do
@@ -2833,7 +2844,7 @@ export default function App() {
       // The overlay is the Picture surface. Restoring another tab there ran that tab's background work
       // (Discover init, chat-suggestion backfill, deck loads) invisibly: duplicate AI calls and writes.
       if (isOverlay) setActiveTab('picture')
-      else if (config.activeTab) setActiveTab(config.activeTab)
+      else if (config.activeTab) setActiveTab(crashedRecently() ? 'study' : config.activeTab)
       // If the data source (e.g. a shared Y:) was unreachable, the config came
       // back empty NOT because there's no data but because the read failed. Mark
       // it unhealthy so the autosave below never writes defaults over the real

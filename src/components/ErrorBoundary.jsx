@@ -28,6 +28,9 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, info) {
     console.error('[Ebiki] render crash:', error, info?.componentStack)
+    // The screen that crashed is the saved activeTab, so the next load would open it and crash again, every reload.
+    // App reads this mark once and opens Study instead (CRASH_TAB_FALLBACK_MS).
+    try { localStorage.setItem('ebiki-crash-at', String(Date.now())) } catch { /* storage unavailable */ }
     try {
       const lang = crashLang()
       if (!isLocaleLoaded(lang)) loadLocale(lang).then((ok) => { if (ok && this.state.error) this.forceUpdate() }).catch(() => {})

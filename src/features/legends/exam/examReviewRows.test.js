@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { reviewEntry, reviewIndexes, reviewCounts, REVIEW_FILTERS } from './examReview.js'
+import { reviewEntry, reviewIndexes, reviewCounts, REVIEW_FILTERS } from './examReviewRows.js'
 
 // Invented questions: q0 single answer (stored right index 2), q1 select-2 (stored right 0 and 3), q2 single (right 1).
 const q0 = { id: 'a.1', obj: '1.2', kind: 'scenario', stem: 'A clinic logs badge use.', bullets: ['One'], ask: 'Which control is this?', artifact: null, neg: false, word: '', pick: 1,

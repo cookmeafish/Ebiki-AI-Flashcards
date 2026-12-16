@@ -1,13 +1,13 @@
 // THE MOCK EXAM REVIEW (docs/plans/2026-11-16-exam-format-questions.md D7.7, D2.5): every question of a finished
 // exam with the learner's answer, the right answer and the explanation, shown only AFTER Submit (never during the
-// exam). Filters: all, missed, not answered, flagged, and one domain. The entries come from examReview.js (pure);
+// exam). Filters: all, missed, not answered, flagged, and one domain. The entries come from examReviewRows.js (pure);
 // letters are the ones the learner saw (display order), never the stored order.
 // Each question opens the course card it tests in a layer (Back or Esc closes only the layer, focus returns to its
 // button): the lesson card itself, with Learn it, a memory hook and Add to deck. Not built yet: Report (D2.6).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { C, FONT, RADIUS } from '../../../config/tokens'
 import { ChunkyButton, Card, Modal } from '../../ui'
-import { reviewEntry, reviewIndexes, reviewCounts } from './examReview'
+import { reviewEntry, reviewIndexes, reviewCounts } from './examReviewRows'
 import { ItemCard } from '../NodeRun'
 import { liveItems } from '../deck'
 import { learnNeighbours } from '../career'
