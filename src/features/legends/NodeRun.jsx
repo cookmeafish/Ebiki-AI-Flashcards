@@ -317,7 +317,7 @@ function Story({ ctx, scene, onDone, onQuit }) {
   )
 }
 
-// Cheat mode puts "Win now" / "Fail now" above any step; both finish it through the normal path (rewards included,
+// Cheat mode puts "Win now" / "Fail now" under any step; both finish it through the normal path (rewards included,
 // so they can be tested).
 // "These questions are bad": a quiet link under the result and above a running quiz.
 export function NewQuestionsButton({ t, onClick }) {
@@ -336,12 +336,13 @@ export default function NodeRun(props) {
   const n = Math.max(1, ids.length)
   const end = (win) => onFinish({ total: n, correct: win ? n : 0, items: ids.map((itemId) => ({ itemId, correct: win })), misses: [] })
   return (
-    <div style={{ display: 'grid', gap: 10 }}>
-      <CheatRow>
+    // Under the step, never above it: at the top they pushed the lesson down on a phone.
+    <div style={{ display: 'grid', gap: 8 }}>
+      <div><NodeRunBody {...props} /></div>
+      <CheatRow style={{ justifyContent: 'flex-end' }}>
         <CheatButton onClick={() => end(true)}>⚡ {ctx.t('lg_cheatWin')}</CheatButton>
         <CheatButton onClick={() => end(false)}>⚡ {ctx.t('lg_cheatLose')}</CheatButton>
       </CheatRow>
-      <div><NodeRunBody {...props} /></div>
     </div>
   )
 }

@@ -129,7 +129,28 @@ function CareerBanner({ map, area, height: tall }) {
 }
 
 // ONE LOCKED LOOK for every fight button (a bright red disabled button looked ready to fight): locked = a grey outline.
-export const fightLook = (locked, color) => (locked ? { color: C.inkDim, variant: 'ghost' } : { color, variant: 'solid' })
+// A locked one is dimmed with a dashed edge, a 🔒 in its label and "Locked" for a screen reader (an undimmed grey
+// outline read as one more ordinary button); the reason it is locked is said beside it.
+export const LOCKED_STYLE = { opacity: 0.55, borderStyle: 'dashed' }
+export const fightLook = (locked, color, style = {}) => (locked
+  ? { color: C.inkDim, variant: 'ghost', style: { ...style, ...LOCKED_STYLE } }
+  : { color, variant: 'solid', style })
+
+// EVERY fight button on the course map. Three looks: open (the real button), locked (the locked look, disabled), and
+// locked under CHEAT MODE: the purple dashed test-tool pill (CheatButton) that opens it anyway, so a test bypass never
+// looks like a real, ready button (both used to be the same big button apart from a ⚡).
+// `open`: an unlocked button's own look ({ variant, color }), default the solid fight look in `color`.
+function FightButton({ t, locked, cheat, color, icon, label, onClick, step, style, open }) {
+  if (locked && cheat) {
+    return <span data-step={step} data-cheat-open=""><CheatButton tip={t('lg_cheatOpenLocked')} onClick={onClick}>⚡ {label}</CheatButton></span>
+  }
+  const look = locked ? fightLook(true, color, style) : open ? { ...open, style } : fightLook(false, color, style)
+  return (
+    <ChunkyButton {...look} data-step={step} aria-label={locked ? `${label} (${t('lg_locked')})` : undefined} disabled={locked} onClick={onClick}>
+      {locked ? '🔒' : icon} {label}
+    </ChunkyButton>
+  )
+}
 
 const ISLAND_COMPACT_BELOW = 520 // px of the island grid's width: below it, island cards show no picture
 const ISLAND_TINY_BELOW = 300   // px of the island page's width: a phone at a high zoom
@@ -497,7 +518,7 @@ function RegionBossRow({ t, area, region, node, colors, cheat, onOpen }) {
         <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 16, color: C.ink }}>{regionBossName(t, area, node)} {done ? '👑' : ''}</div>
         <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 600 }}>{locked ? `🔒 ${t('lg_regionBossLocked')}` : t('lg_regionBossDesc', { q: node.count || CAREER.regionQuestions })}</div>
       </div>
-      <ChunkyButton {...fightLook(locked, C.danger)} disabled={locked && !cheat} onClick={onOpen} style={{ fontSize: 13, padding: '8px 14px' }}>{locked && cheat ? '⚡' : '⚔️'} {done ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
+      <FightButton t={t} locked={locked} cheat={cheat} color={C.danger} icon="⚔️" label={done ? t('lg_careerBossAgain') : t('lg_careerBossFight')} onClick={onOpen} style={{ fontSize: 13, padding: '8px 14px' }} />
       {cheat && !done && <CheatButton tip={t('lg_cheatCompleteStep')} onClick={() => cheat.completeStep(area.id, node.id)}>⚡✓</CheatButton>}
     </div>
   )
@@ -549,7 +570,7 @@ export function FinalRaidCard({ t, map, onOpen, cheat, tight = false }) {
         <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{locked ? `🔒 ${t('lg_finalRaidLocked', { i: cleared, n: islands.length })}` : done ? t('lg_finalRaidDone') : t('lg_finalRaidDesc', { q: node.count || CAREER.finalQuestions, n: islands.length })}</div>
       </div>
       {/* Locked under cheat mode: the grey locked look with ⚡ (the bypass), never a solid ready-to-fight button. */}
-      <ChunkyButton {...fightLook(locked, C.warning)} disabled={locked && !cheat} onClick={() => onOpen(area, node)}>{locked && cheat ? '⚡' : '👑'} {done ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
+      <FightButton t={t} locked={locked} cheat={cheat} color={C.warning} icon="👑" label={done ? t('lg_careerBossAgain') : t('lg_careerBossFight')} onClick={() => onOpen(area, node)} />
     </div>
   )
 }
@@ -626,6 +647,7 @@ function BossCard({ t, area, colors, onOpen, onLegendary, ctx, cheat }) {
   const raid = boss.stage === 'raid'
   const left = raid ? regionBossesLeft(area) : checkpointsLeft(area)
   const locked = boss.status === 'locked'
+  const weakLocked = !!weak && weak.status === 'locked'
   return (
     <div style={{ borderRadius: RADIUS.lg, padding: 14, background: `color-mix(in srgb, ${colors.sky} 35%, ${C.surface})`, ...depthBorder(colors.deep, { bottomColor: shade(colors.deep, 30) }), display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -635,12 +657,12 @@ function BossCard({ t, area, colors, onOpen, onLegendary, ctx, cheat }) {
           <div style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: 19, color: C.ink }}>{area.bossName || t('lg_boss')}</div>
           <div style={{ fontSize: 13, color: C.inkDim, fontWeight: 600 }}>{raid ? t('lg_careerRaidDesc', { q: boss.count || CAREER.raidQuestions }) : t('lg_careerBossDesc', { n: QUIZ_SIZE.boss, k: CAREER.bossItems })}</div>
           {locked && <div style={{ fontSize: 13, color: C.ink, fontWeight: 800, marginTop: 4 }}>🔒 {raid ? t('lg_careerRaidLocked', { n: left }) : t('lg_careerBossLocked', { n: left })}</div>}
+          {weakLocked && <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 700, marginTop: 2 }}>🔒 {t('lg_weakLocked')}</div>}
         </div>
       </div>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        {weak && <ChunkyButton variant="ghost" color={C.warning} data-step={weak.id} disabled={weak.status === 'locked' && !cheat} onClick={() => onOpen(area, weak)}>🎯 {t('lg_kind_weak')}{area.bonusLife ? ' 💖' : ''}</ChunkyButton>}
-        {/* Locked, it is a plain grey outline (a bright red disabled button looked ready to fight). */}
-        <ChunkyButton {...fightLook(locked, C.danger)} data-step={boss.id} disabled={locked && !cheat} onClick={() => onOpen(area, boss)}>{locked && cheat ? '⚡' : '⚔️'} {boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')}</ChunkyButton>
+        {weak && <FightButton t={t} locked={weakLocked} cheat={cheat} color={C.warning} open={{ variant: 'ghost', color: C.warning }} icon="🎯" label={`${t('lg_kind_weak')}${area.bonusLife ? ' 💖' : ''}`} step={weak.id} onClick={() => onOpen(area, weak)} />}
+        <FightButton t={t} locked={locked} cheat={cheat} color={C.danger} icon="⚔️" label={boss.status === 'done' ? t('lg_careerBossAgain') : t('lg_careerBossFight')} step={boss.id} onClick={() => onOpen(area, boss)} />
         {area.status === 'done' && (
           <ChunkyButton variant="ghost" color={C.purple} data-step={`${area.id}-legendary`} disabled={!ctx.ai.hasKey} onClick={() => onLegendary(area)}>🏅 {area.legendary ? t('lg_legendaryAgain') : t('lg_legendaryStart')}</ChunkyButton>
         )}

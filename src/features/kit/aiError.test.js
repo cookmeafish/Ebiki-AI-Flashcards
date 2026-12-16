@@ -59,3 +59,29 @@ describe('describeAiError (the app toast) and ctxErrorText', () => {
     expect(ctxErrorText(null, new Error('plain'))).toBe('plain')
   })
 })
+
+describe('a program error never reaches the learner raw', () => {
+  it('maps a JS runtime error to the friendly unexpected line', () => {
+    const typeErr = (() => { try { return undefined.length } catch (e) { return e } })()
+    expect(aiErrorText(t, typeErr)).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new ReferenceError('foo is not defined'))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new RangeError('Maximum call stack size exceeded'))).toBe('aiErr_unexpected')
+    // The same message after crossing a boundary as a plain Error, or a bare string.
+    expect(aiErrorText(t, new Error("Cannot read properties of undefined (reading 'length')"))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, "Cannot read properties of null (reading 'map')")).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new Error('x.map is not a function'))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new Error("undefined is not an object (evaluating 'a.b')"))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new Error('cards is not iterable'))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, new SyntaxError('Unexpected token < in JSON at position 0'))).toBe('aiErr_unexpected')
+    expect(ctxErrorText({ t }, typeErr)).toBe('aiErr_unexpected')
+  })
+  it("keeps network failures and an activity's own translated message", () => {
+    expect(aiErrorText(t, new TypeError('Failed to fetch'))).toBe('aiErr_network')
+    expect(aiErrorText(t, new Error('Anki is closed. Open it and try again.'))).toBe('Anki is closed. Open it and try again.')
+    expect(aiErrorText(t, new Error('Ebi could not write the questions. Try again.'))).toBe('Ebi could not write the questions. Try again.')
+  })
+  it('an empty error is never a blank bubble', () => {
+    expect(aiErrorText(t, new Error(''))).toBe('aiErr_unexpected')
+    expect(aiErrorText(t, { message: '  ' })).toBe('aiErr_unexpected')
+  })
+})

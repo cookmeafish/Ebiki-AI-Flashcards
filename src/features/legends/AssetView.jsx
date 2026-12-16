@@ -436,6 +436,18 @@ const IMPACT_DEMOS = [
 ]
 // The demo arena is PINNED by default (the owner: like a spreadsheet's frozen row, as high as it can go under the app
 // header); the choice is remembered per device.
+// The live arena's demo controls: test tools, so quiet sentence-case pills (ChunkyButton's all-caps game look overridden),
+// each kind in a group that folds away.
+const DEMO_BTN = { fontSize: 11.5, padding: '4px 9px', textTransform: 'none', letterSpacing: 0, fontWeight: 700 }
+function DemoGroup({ label, children, ...rest }) {
+  const data = Object.fromEntries(Object.entries(rest).filter(([k]) => k.startsWith('data-')))
+  return (
+    <details open {...data} style={{ minWidth: 0 }}>
+      <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 800, color: C.inkDim, padding: '2px 0', width: 'fit-content' }}>{label}</summary>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 6 }}>{children}</div>
+    </details>
+  )
+}
 const ARENA_PIN_KEY = 'ebiki-assets-arena-pinned'
 const PIN_ROOM = 110 // layout px the Pin button needs beside the arena (the longest label, "Unpin" / "取消固定", plus the gap)
 const readPinned = () => { try { return platform.kv.get(ARENA_PIN_KEY) !== '0' } catch { return true } }
@@ -521,7 +533,9 @@ function PhaseDemo({ t, area, motif, getZoom, shot, onClearShot, step, setStep, 
   // Quiet: the last moment stays as it was (swapping it would replay that moment), only the row fills.
   const resetHearts = () => setHearts((h) => demoHeartsFull(h))
   const allFull = hearts.lost === 0 && hearts.gold === hearts.goldOf
-  const heartBtn = { fontSize: 11.5, padding: '5px 9px' }
+  // A test tool, not the game: small sentence-case pills, each kind in its own folding group (all-caps coloured buttons
+  // read as loud game buttons and, on a phone, wrapped one per line into a very long list).
+  const heartBtn = DEMO_BTN
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 10 }}>
       {/* Frozen at the top like a spreadsheet's frozen row (the owner): the demo rows below grow long, and scrolling to
@@ -532,54 +546,49 @@ function PhaseDemo({ t, area, motif, getZoom, shot, onClearShot, step, setStep, 
           style={{ ...S.ghostBtn, position: 'absolute', ...(pinBeside ? { top: 0, left: 'calc(100% + 8px)' } : { bottom: 6, right: 6, zIndex: 6 }), fontSize: 11, padding: '4px 9px', whiteSpace: 'nowrap', color: C.purple, borderColor: `color-mix(in srgb, ${C.purple} 35%, transparent)`, background: C.bg }}>
           📌{pinBeside ? ` ${t(pinned ? 'lg_assetsUnpin' : 'lg_assetsPin')}` : ''}
         </button>
-        <BossArena key={motif} t={t} area={area} name={motif} need={hp} lives={total} state={state} phases={RAID.phases} ability={ability} getZoom={getZoom} kind="raids" power={cast} armed={armedShown} proc={procDemo} />
+        <BossArena key={motif} t={t} area={area} name={raidBossName(t, motif)} need={hp} lives={total} state={state} phases={RAID.phases} ability={ability} getZoom={getZoom} kind="raids" power={cast} armed={armedShown} proc={procDemo} />
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <ChunkyButton variant="ghost" color={C.danger} onClick={() => { onClearShot(); setImpact(null); setRefund(null); setStep((n) => (n + 1) % RAID.phases) }} style={{ fontSize: 12, padding: '6px 10px' }}>⚔️ {t('lg_assetsNextPhase')}</ChunkyButton>
+        <ChunkyButton variant="ghost" color={C.danger} onClick={() => { onClearShot(); setImpact(null); setRefund(null); setStep((n) => (n + 1) % RAID.phases) }} style={DEMO_BTN}>⚔️ {t('lg_assetsNextPhase')}</ChunkyButton>
       </div>
       {/* THE HEARTS: each boss attack takes the next heart from the end of the row (Steadfast's gold ones first). */}
-      <div data-hearts-demo="" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.inkDim }}>{t('lg_assetsHearts', { n: left, max: total + hearts.goldOf })}</span>
+      <DemoGroup label={t('lg_assetsHearts', { n: left, max: total + hearts.goldOf })} data-hearts-demo="">
         {IMPACT_DEMOS.filter((d) => d[2].lives > 0).map(([id, key, d]) => (
           <ChunkyButton key={id} variant="ghost" color={C.danger} data-hearts-attack={id} disabled={left === 0} onClick={() => blow(id, d.lives)} style={heartBtn}>{t(key)}</ChunkyButton>
         ))}
         <ChunkyButton variant="ghost" color={C.success} data-hearts-gain="" disabled={allFull} onClick={gain} style={heartBtn}>💖 {t('lg_assetsHeartGain')}</ChunkyButton>
         <ChunkyButton variant="ghost" color={C.inkDim} data-hearts-reset="" disabled={allFull} onClick={resetHearts} style={heartBtn}>↺ {t('lg_assetsHeartsReset')}</ChunkyButton>
         {left === 0 && <span data-hearts-out="" style={{ flex: '1 1 220px', minWidth: 0, fontSize: 12, fontWeight: 700, color: C.danger, lineHeight: 1.35 }}>{t('lg_assetsHeartsOut')}</span>}
-      </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.inkDim }}>{t('lg_assetsImpact')}</span>
+      </DemoGroup>
+      <DemoGroup label={t('lg_assetsImpact')}>
         {/* the boss's attacks live in the HEARTS row above (they take real hearts) */}
         {IMPACT_DEMOS.filter((d) => !(d[2].lives > 0)).map(([id, key]) => (
           <ChunkyButton key={id} variant="ghost" color={id === 'ko' ? C.danger : C.purple} data-impact-demo={id}
-            onClick={() => { onClearShot(); setRefund(null); setArmedDemo({}); if (id === 'wind') setHearts((h) => { let x = h; for (let k = 0; k < WIND_HEARTS; k++) x = demoGain(x).hearts; return x }); setImpact((x) => ({ id, n: (x?.n || 0) + 1 })) }} style={{ fontSize: 11.5, padding: '5px 9px' }}>{t(key, id === 'wind' ? { n: WIND_HEARTS } : {})}</ChunkyButton>
+            onClick={() => { onClearShot(); setRefund(null); setArmedDemo({}); if (id === 'wind') setHearts((h) => { let x = h; for (let k = 0; k < WIND_HEARTS; k++) x = demoGain(x).hearts; return x }); setImpact((x) => ({ id, n: (x?.n || 0) + 1 })) }} style={DEMO_BTN}>{t(key, id === 'wind' ? { n: WIND_HEARTS } : {})}</ChunkyButton>
         ))}
-      </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.inkDim }}>{t('lg_assetsPowers')}</span>
+      </DemoGroup>
+      <DemoGroup label={t('lg_assetsPowers')}>
         {POWER_IDS.map((id) => (
           <ChunkyButton key={id} variant="ghost" color={C.info} data-power-demo={id}
-            onClick={() => setCast((x) => ({ id, n: (x?.n || 0) + 1 }))} style={{ fontSize: 11.5, padding: '5px 9px', display: 'inline-flex', alignItems: 'center', gap: 5 }}><PowerIcon id={id} size={16} /> {t(`lg_pow_${id}`)}</ChunkyButton>
+            onClick={() => setCast((x) => ({ id, n: (x?.n || 0) + 1 }))} style={{ ...DEMO_BTN, display: 'inline-flex', alignItems: 'center', gap: 5 }}><PowerIcon id={id} size={16} /> {t(`lg_pow_${id}`)}</ChunkyButton>
         ))}
-      </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.inkDim }}>{t('lg_assetsPowersArmed')}</span>
+      </DemoGroup>
+      <DemoGroup label={t('lg_assetsPowersArmed')}>
         {Object.keys(POWER_ARMED).map((id) => {
           const v = id === 'steadfast' ? (hearts.goldOf || 0) : armedDemo[id]
           const on = v === true || Number(v) > 0
           return (
-            <ChunkyButton key={id} variant={on ? undefined : 'ghost'} color={C.purple} data-power-armed-demo={id} onClick={() => stepArmed(id)} style={{ fontSize: 11.5, padding: '5px 9px', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <ChunkyButton key={id} variant={on ? undefined : 'ghost'} color={C.purple} data-power-armed-demo={id} onClick={() => stepArmed(id)} style={{ ...DEMO_BTN, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               {POWERS[id]?.icon} {t(`lg_pow_${id}`)}{typeof v === 'number' && v > 0 ? ` ${v}` : ''}
             </ChunkyButton>
           )
         })}
-      </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 900, letterSpacing: '.06em', textTransform: 'uppercase', color: C.inkDim }}>{t('lg_assetsPowersProc')}</span>
+      </DemoGroup>
+      <DemoGroup label={t('lg_assetsPowersProc')}>
         {Object.keys(POWER_PROC).map((id) => (
-          <ChunkyButton key={id} variant="ghost" color={C.warning} data-power-proc-demo={id} onClick={() => setProcDemo((x) => ({ id, n: (x?.n || 0) + 1 }))} style={{ fontSize: 11.5, padding: '5px 9px' }}>{POWERS[id]?.icon} {t(`lg_pow_${id}`)}</ChunkyButton>
+          <ChunkyButton key={id} variant="ghost" color={C.warning} data-power-proc-demo={id} onClick={() => setProcDemo((x) => ({ id, n: (x?.n || 0) + 1 }))} style={DEMO_BTN}>{POWERS[id]?.icon} {t(`lg_pow_${id}`)}</ChunkyButton>
         ))}
-      </div>
+      </DemoGroup>
       {children}
     </div>
   )

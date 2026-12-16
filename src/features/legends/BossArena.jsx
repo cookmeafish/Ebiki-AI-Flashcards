@@ -31,7 +31,7 @@ import { RaidBand, BAND_CSS, BAND_STYLE } from './RaidBand'
 // compositor runs it; the old `filter: drop-shadow` pulse repainted and re-layerized the whole page every frame, 13 to
 // 25 ms a frame in the asset view). false: the old drop-shadow pulse, exactly as before.
 export const INTRO_EYES_GLOW_LAYER = false
-export const BOSS = { intro: 190, arena: 120, arenaCompact: 68, arenaSlim: 40 } // px: the boss on the intro card, and above the questions
+export const BOSS = { intro: 190, arena: 120, arenaCompact: 68, arenaMax: 170, arenaSlim: 40 } // px: the boss on the intro card, and above the questions
 // The power stage (a cast, a power's hit): the lower part of the boss box, as a share of its height.
 const POWER_STAGE = 0.5
 // Where the power stage sits: the lower half, unless the boss's impact style names a box for this phase
@@ -575,15 +575,35 @@ function usePhaseShift(phase) {
   return shift
 }
 
-function useShortWindow(getZoom) {
-  const measure = () => (typeof window === 'undefined' ? false : window.innerHeight / ((getZoom && getZoom()) || 1) < ARENA_COMPACT_BELOW)
-  const [short, setShort] = useState(measure)
+// The window's size in layout px (after the app zoom): { w, h }, kept current on resize.
+function useWindowLayoutSize(getZoom) {
+  const measure = () => {
+    if (typeof window === 'undefined') return { w: 0, h: 0 }
+    const z = (getZoom && getZoom()) || 1
+    return { w: window.innerWidth / z, h: window.innerHeight / z }
+  }
+  const [size, setSize] = useState(measure)
   useEffect(() => {
-    const on = () => setShort(measure())
+    const on = () => setSize(measure())
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
   }, [])
-  return short
+  return size
+}
+// THE BOSS'S SIZE ABOVE THE QUESTIONS follows the window (the owner: on a desktop the boss was a 68 px thumbnail in a
+// flat strip, "the whole point of a fight is tiny"): a share of the window's layout height, at least the old compact
+// size and at most BOSS.arenaMax; a narrow (phone) window takes a smaller share, since there the info wraps under the
+// boss. The arena pin (useArenaPin) still falls back to the slim strip when even this does not fit.
+export const ARENA_INFO_MAX = 460 // layout px: the name, health bar, hearts and ability column beside the boss
+export const ARENA_BOSS_SHARE = 0.18
+export const ARENA_BOSS_SHARE_NARROW = 0.1 // more and the whole arena no longer fit a phone: it fell to the slim strip
+export const ARENA_NARROW_BELOW = 480 // layout px of window width
+export const ARENA_SHORT_BELOW = 540 // layout px of window height: a really short window keeps the small boss so the question fits
+export function arenaBossPx(h, w = Infinity) {
+  if (!(h > 0)) return BOSS.arena
+  if (h < ARENA_SHORT_BELOW && w >= ARENA_NARROW_BELOW) return BOSS.arenaCompact
+  const share = w < ARENA_NARROW_BELOW ? ARENA_BOSS_SHARE_NARROW : ARENA_BOSS_SHARE
+  return Math.round(Math.max(BOSS.arenaCompact, Math.min(BOSS.arenaMax, h * share)))
 }
 
 // The fight above the questions. `state` = the fight (fight.js: damage, lives lost, combo, the last strike), `need`
@@ -618,7 +638,9 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
   const motion = useArtMotionAlways()
   const still = useArtStill()
   const quiet = focus || still // no shake, bob, flash or ability effect (still: the owner's no-animation switch)
-  const compact = useShortWindow(getZoom)
+  const win = useWindowLayoutSize(getZoom)
+  const compact = win.h > 0 && win.h < ARENA_COMPACT_BELOW // tighter text and gaps on a short window
+  const bossPx = arenaBossPx(win.h, win.w)
   const st = state || newFight()
   const hp = healthLeft(st, need)
   const down = hp === 0
@@ -752,7 +774,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
   const idleKey = !down && animOk && abMod?.idle ? abMod.idle(abS, abCtx) : ''
   const fxSize = juice.size
   const abFloater = last?.fx && floaterKeyFor(ability, last.fx) ? `${last.damage ? `-${last.damage} ` : ''}${t(floaterKeyFor(ability, last.fx), last.fxVars || {})}` : ''
-  const abFloaterFit = abilityFloaterFit(abFloater, compact ? BOSS.arenaCompact : BOSS.arena, floaterPxFor(fxSize, abFloater))
+  const abFloaterFit = abilityFloaterFit(abFloater, bossPx, floaterPxFor(fxSize, abFloater))
   const shakeSpec = juice.shake ? JUICE.shake[juice.shake] : null
   const flashSpec = juice.flash ? JUICE.flash[juice.flash] : null
   const abCssText = abMod ? abilityCss(ability, abAttrs) : ''
@@ -793,8 +815,8 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
         </div>
         <div style={{ flex: '1 1 0', minWidth: 0, display: 'grid', gap: 3 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: FONT.display, fontWeight: 900, fontSize: 13.5, color: C.ink }}>{down ? `🏆 ${t('lg_bossDown')}` : `${rage ? '😡' : '👑'} ${name || area.title}`}</span>
-            {!down && rage && <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 900, color: C.danger }}>{phases > 2 ? t('lg_fightPhase', { n: phase }) : t('lg_fightRage')}</span>}
+            {/* Two lines before an ellipsis: on a phone one line left "The Ho…" of the boss's name. */}
+            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflowWrap: 'anywhere', lineHeight: 1.15, fontFamily: FONT.display, fontWeight: 900, fontSize: 13, color: C.ink }}>{down ? `🏆 ${t('lg_bossDown')}` : `${rage ? '😡' : '👑'} ${name || area.title}`}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
           <div role="progressbar" aria-valuemin={0} aria-valuemax={need} aria-valuenow={hp} aria-label={t('lg_bossHpLabel')}
@@ -803,6 +825,8 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
             <BarMarks marks={abMarks} need={need} />
           </div>
           <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 800, color: C.inkDim, whiteSpace: 'nowrap' }}>{t('lg_bossHp', { hp, max: need })}</span>
+          {/* the phase sits by the health, not the name: beside the name it left a phone only "The…" */}
+          {!down && rage && <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 900, color: C.danger, whiteSpace: 'nowrap' }}>{phases > 2 ? t('lg_fightPhase', { n: phase }) : t('lg_fightRage')}</span>}
           </div>
         </div>
         {/* the hearts and what is armed, beside the bar (a third row made the strip too tall for a 900x700 window at zoom 2) */}
@@ -824,7 +848,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
     )
   }
   return (
-    <div ref={rootRef} data-motif={area.motif} data-moment={juice.show && juice.moment ? juice.moment : undefined} data-assault-on={assault && !quiet ? 1 : undefined} data-down={down && !juice.pendKo ? 1 : undefined} className={(motion ? 'lg-boss lg-motion' : 'lg-boss') + (animOk ? '' : ' lg-fx-off')} data-phase={phase} data-fx={fxNow || undefined} data-fx-pending={!fxNow && juice.pend ? juice.pend : undefined} data-fx-size={fxNow ? fxSize : undefined} {...abAttrs} style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: compact ? 10 : 16, padding: compact ? '0 12px 0 0' : '0 14px 0 0', borderRadius: RADIUS.lg,
+    <div ref={rootRef} data-motif={area.motif} data-moment={juice.show && juice.moment ? juice.moment : undefined} data-assault-on={assault && !quiet ? 1 : undefined} data-down={down && !juice.pendKo ? 1 : undefined} className={(motion ? 'lg-boss lg-motion' : 'lg-boss') + (animOk ? '' : ' lg-fx-off')} data-phase={phase} data-fx={fxNow || undefined} data-fx-pending={!fxNow && juice.pend ? juice.pend : undefined} data-fx-size={fxNow ? fxSize : undefined} {...abAttrs} style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: compact ? 10 : 16, padding: compact ? '0 12px 8px' : '0 14px 10px', borderRadius: RADIUS.lg,
       background: `color-mix(in srgb, ${C.danger} ${rage ? 14 : 7}%, ${C.surface})`, border: `2px solid color-mix(in srgb, ${C.danger} ${rage ? 60 : 30}%, ${C.border})`, transition: 'background .4s, border-color .4s',
       // The shake moves the ARENA box only (the question card below never moves).
       animation: assaultShake || (shakeSpec ? `lgJuiceShake${juice.shake} ${shakeSpec.ms}ms linear` : undefined) }}>
@@ -834,7 +858,7 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
       {abCssText && <style>{abCssText}</style>}
       {/* F2 flash: a 25% white veil over the arena for one frame */}
       {flashSpec?.veil && <div key={`v${juice.n}`} aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', background: '#fff', opacity: 0, animation: `lgJuiceVeil ${flashSpec.veilMs}ms steps(1, end)`, pointerEvents: 'none', zIndex: 3 }} />}
-      <div ref={bossBoxRef} style={{ position: 'relative', flexShrink: 0, margin: headroomPx(compact ? BOSS.arenaCompact : BOSS.arena) }}>
+      <div ref={bossBoxRef} style={{ position: 'relative', flexShrink: 0, margin: headroomPx(bossPx) }}>
         <div key={`s${shift}`} style={{ animation: shift && !quiet ? 'lgPhaseShift 1s ease-out both' : 'none' }}>
         <div key={`b${last?.n || 0}`} style={{ animation: down ? ((raidBody && bodyAnimation(raidBody, 'ko', koClock.ms, JUICE.delay)) || (kind === 'raids' ? 'none' : 'lgBossDown .6s ease-out both')) : quiet ? 'none' : (raidBody && moment && bodyAnimation(raidBody, moment)) || (hitNow ?((raidBody && bodyAnimation(raidBody, 'hit')) || 'lgBossHit .5s ease-out') : missNow ? ((raidBody && bodyAnimation(raidBody, 'strike')) || 'lgBossLunge .45s ease-out') : 'none'),
           filter: down ? 'grayscale(.8) opacity(.6)' : rage ? `drop-shadow(0 0 10px ${C.danger}) saturate(1.3)` : 'none' }}>
@@ -849,8 +873,8 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
               dragged the "raids/hydra.svg" tag up past the arena's bottom edge, a stray piece under the defeated boss. */}
           <ArtLabels.Provider value={false}>
           {kind === 'bosses'
-            ? <BossArt area={area} size={compact ? BOSS.arenaCompact : BOSS.arena} animated={down ? false : 'idle'} roomed />
-            : <LegendsArt kind={kind} motif={area.motif} palette={area.palette} height={compact ? BOSS.arenaCompact : BOSS.arena} width={compact ? BOSS.arenaCompact : BOSS.arena} round={0} animated={down ? false : 'idle'} phase={phase} roomed />}
+            ? <BossArt area={area} size={bossPx} animated={down ? false : 'idle'} roomed />
+            : <LegendsArt kind={kind} motif={area.motif} palette={area.palette} height={bossPx} width={bossPx} round={0} animated={down ? false : 'idle'} phase={phase} roomed />}
           </ArtLabels.Provider>
           </div>
           </div>
@@ -913,7 +937,9 @@ export function BossArena({ t, area, name = '', need, lives, bonus = 0, state, p
         )}
       </div>
       {/* flex-basis 150px: beside the boss when there is room, else below it (a phone at zoom 2 squeezed it to 0px). */}
-      <div style={{ flex: '1 1 150px', minWidth: 0, display: 'grid', gap: compact ? 4 : 8 }}>
+      {/* At most ARENA_INFO_MAX wide, so on a wide window the boss and its bar sit together in the middle, never a long
+          empty bar running away from a small boss. */}
+      <div style={{ flex: '1 1 150px', minWidth: 0, maxWidth: ARENA_INFO_MAX, display: 'grid', gap: compact ? 4 : 8 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
           <span style={{ fontFamily: FONT.display, fontWeight: 900, fontSize: compact ? 15 : 17, color: C.ink }}>{down ? `🏆 ${t('lg_bossDown')}` : `${rage ? '😡' : '👑'} ${name || area.title}`}</span>
           <span style={{ marginLeft: 'auto', fontSize: 12, fontWeight: 800, color: C.inkDim }}>{t('lg_bossHp', { hp, max: need })}</span>

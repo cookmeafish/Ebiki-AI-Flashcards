@@ -44,10 +44,29 @@ export function describeAiError(t, e) {
   return info ? tr(t, info) : null
 }
 
-// What an activity shows: the friendly text, or the error's own message when it isn't a provider failure.
+// A PROGRAM error (a bug, or data in a shape the code did not expect), never something the learner can act on: shown
+// raw it was English engine text ("Cannot read properties of undefined (reading 'length')") in Ebi's bubble. Matched
+// by the error's class AND by the engine's wording (the same message often crosses a boundary as a plain Error or a
+// string). A network TypeError ("Failed to fetch") is a provider failure and is classified before this.
+const PROGRAM_NAMES = new Set(['TypeError', 'ReferenceError', 'RangeError', 'SyntaxError', 'EvalError', 'URIError'])
+const PROGRAM_RE = /cannot read propert|cannot set propert|is not a function|is not defined|is not iterable|is not a constructor|undefined is not an object|null is not an object|maximum call stack|unexpected token|unexpected end of json|is not valid json|cannot access '[^']*' before initialization|invalid array length/i
+export function isProgramError(e) {
+  if (PROGRAM_NAMES.has(e?.name)) return true
+  return PROGRAM_RE.test(String(e?.message ?? e ?? ''))
+}
+
+// What an activity shows: the friendly text, or the error's own message when it isn't a provider failure. A program
+// error or an empty one shows the friendly "something went wrong" line, never engine text or a blank bubble.
 export function aiErrorText(t, e) {
   const info = aiErrorInfo(e)
-  return info ? tr(t, info) : String(e?.message ?? e ?? '').trim()
+  if (info) return tr(t, info)
+  if (e == null) return '' // no error at all (a caller clearing its message)
+  const own = String(e?.message ?? e ?? '').trim()
+  if (!own || isProgramError(e)) {
+    console.warn('[ebiki] unexpected error shown as a friendly line:', e) // always logged, so a developer can still find it
+    return tr(t, { key: 'aiErr_unexpected' })
+  }
+  return own
 }
 
 // The same through a feature context (ctx.ai.errorText), falling back to the feature's own t.
