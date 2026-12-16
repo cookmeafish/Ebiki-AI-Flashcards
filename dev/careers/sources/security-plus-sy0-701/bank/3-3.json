@@ -2640,5 +2640,274 @@
       "card": "definition",
       "chapter": "Permission restrictions as a method to secure data"
     }
+  },
+  {
+    "id": "i3-3-6e60aacd.0",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "The owner of a small online shop for climbing gear stores customers' full card numbers to make repeat orders quicker. She tells a new IT consultant that the card numbers are not regulated data, because no law in her country covers card numbers.",
+    "bullets": [],
+    "ask": "Which response should the consultant give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "They are regulated: a card industry standard governs them",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Regulated data is governed by laws or binding industry rules, and PCI DSS, an industry standard rather than a law, governs stored card numbers."
+      },
+      {
+        "t": "They are not regulated: only laws make data regulated",
+        "ok": false,
+        "item": "i3-3-6e60aacd",
+        "why": "Binding industry rules make data regulated too; PCI DSS covers card data without being a law."
+      },
+      {
+        "t": "They are regulated only once she labels them confidential",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "Regulated is a data type set by the rules that apply to the data; a classification label is the organization's own sensitivity rating."
+      },
+      {
+        "t": "They are not regulated: card numbers count as financial data",
+        "ok": false,
+        "item": "i3-3-c159a912",
+        "why": "Customer card numbers are financial information and regulated data at once; one record can be of several types."
+      }
+    ],
+    "detail": "no law in her country covers card numbers",
+    "runner": null,
+    "edge": null,
+    "explain": "Regulated data is data whose handling laws or binding industry rules govern. Cardholder data falls under PCI DSS, an industry contract standard rather than a law, so stored card numbers are regulated data.",
+    "source": {
+      "card": "definition",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-6e60aacd.1",
+    "item": "i3-3-6e60aacd",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "11asu3k",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A compliance analyst at a ski resort reviews this excerpt from the resort's data inventory.",
+    "bullets": [],
+    "ask": "Which line lists regulated data?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "snow_mix.xlsx    additive recipe for snowmaking, known to two engineers under NDA",
+        "guest_profiles   names, home addresses and passport numbers of hotel guests",
+        "lease_dispute/   letters between the resort and its lawyers about a land lease",
+        "pass_codes       QR codes printed on day passes, each holding a pass number"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-3-3c9301a3",
+        "why": "A recipe kept secret by a few staff under NDAs is a trade secret, protected by secrecy rather than by rules on handling data."
+      },
+      {
+        "t": "Line 2",
+        "ok": true,
+        "item": "i3-3-6e60aacd",
+        "why": "Names with home addresses and passport numbers are personal data (PII), which privacy laws govern, so this is regulated data."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-3-d41dd4fe",
+        "why": "Letters with lawyers are legal information: often privileged and confidential, a different data type from regulated data."
+      },
+      {
+        "t": "Line 4",
+        "ok": false,
+        "item": "i3-3-2670b1ac",
+        "why": "Codes that need a scanner to read are non-human-readable data, and a pass number on its own identifies no person."
+      }
+    ],
+    "detail": "names, home addresses and passport numbers of hotel guests",
+    "runner": null,
+    "edge": null,
+    "explain": "Regulated data is data whose handling laws or industry rules govern, such as personal data (PII) under privacy laws. Trade secrets, legal information and machine-readable codes are other data types.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Regulated data (personal data, health data and cardholder data)"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.0",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A privacy officer at a language school in Spain is asked whether student records may be copied to an analytics vendor in a country outside the EU. The records fall under the GDPR.",
+    "bullets": [],
+    "ask": "Which answer should the privacy officer give?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Allowed if the records are labelled confidential first",
+        "ok": false,
+        "item": "i3-3-0f30e211",
+        "why": "A label is the school's own sensitivity rating; it does not meet the legal conditions on sending personal data abroad."
+      },
+      {
+        "t": "Allowed if the vendor blocks sign-ins from any other country",
+        "ok": false,
+        "item": "i3-3-413e22f2",
+        "why": "Blocking sign-ins by country limits who reaches the copy; the transfer itself still has to meet the GDPR's conditions."
+      },
+      {
+        "t": "Allowed if the vendor's country protects them adequately",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "The GDPR lets personal data leave the EU only under set conditions, such as adequate protection in the receiving country."
+      },
+      {
+        "t": "Allowed if the records are encrypted before they leave",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encrypting data does not remove the legal duties that follow it; the transfer conditions still apply."
+      }
+    ],
+    "detail": "copied to an analytics vendor in a country outside the EU",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty means the laws of the place where data is collected or stored apply to it. The GDPR allows personal data out of the EU only under set conditions, such as adequate protection where it goes; labels, location blocks and encryption do not replace them.",
+    "source": {
+      "card": "example",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-d95f8fa0.1",
+    "item": "i3-3-d95f8fa0",
+    "obj": "3.3",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1vwaabq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A product lead at a fitness app maker in Canada starts selling the app to customers in the EU. All customer data stays on servers in Canada, so she plans to follow Canadian privacy law alone.",
+    "bullets": [],
+    "ask": "Which statement about her plan is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "EU rules apply once a copy of the data is stored there",
+        "ok": false,
+        "item": "i3-3-d95f8fa0",
+        "why": "Laws follow where data is collected as well as where it is stored, so no copy in the EU is needed."
+      },
+      {
+        "t": "Canadian law alone applies once the data is encrypted",
+        "ok": false,
+        "item": "i3-3-e4630a19",
+        "why": "Encryption protects the data but does not change which laws apply to it."
+      },
+      {
+        "t": "Canadian law alone applies if each sign-in is geolocated",
+        "ok": false,
+        "item": "i3-3-20391df6",
+        "why": "Geolocation finds where a user is; it does not decide which laws govern the data."
+      },
+      {
+        "t": "EU rules apply too, since the data is collected in the EU",
+        "ok": true,
+        "item": "i3-3-d95f8fa0",
+        "why": "Data is subject to the laws of the place where it is collected as well as where it is stored."
+      }
+    ],
+    "detail": "All customer data stays on servers in Canada",
+    "runner": null,
+    "edge": null,
+    "explain": "Data sovereignty means data is subject to the laws of the country or region where it is stored or collected. Keeping the servers at home does not take data collected from EU customers out of EU rules.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data sovereignty (laws that follow data location)"
+    }
+  },
+  {
+    "id": "i3-3-0f30e211.0",
+    "item": "i3-3-0f30e211",
+    "obj": "3.3",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "12mjc4k",
+    "kind": "definition",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the confidential data classification?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "No harm if disclosed, so anyone may read it",
+        "ok": false,
+        "item": "i3-3-d363f9b9",
+        "why": "Data meant for anyone, whose disclosure causes no harm, is public."
+      },
+      {
+        "t": "Operations stop without it, so uptime comes first",
+        "ok": false,
+        "item": "i3-3-91773ec7",
+        "why": "Data the organization cannot run without, protected for availability and integrity, is critical."
+      },
+      {
+        "t": "Serious harm if disclosed, so reading it needs approval",
+        "ok": true,
+        "item": "i3-3-0f30e211",
+        "why": "Confidential data would seriously harm the organization or people if disclosed, and access must be specifically approved."
+      },
+      {
+        "t": "Severe harm if disclosed, so only named people may read it",
+        "ok": false,
+        "item": "i3-3-2d14d5c2",
+        "why": "The tightest access, limited to specific named people, often under an NDA, is the restricted label."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Confidential data would seriously harm the organization or individuals if disclosed, so access needs specific approval on a need-to-know basis. Restricted is tighter still, public needs no secrecy, and critical is about availability.",
+    "source": {
+      "card": "definition",
+      "chapter": "Data classification labels: public, private, sensitive, confidential, restricted, critical"
+    }
   }
 ]

@@ -48,5 +48,71 @@
   "i3-3-00111565.7": "Closest: i2-1-5d300acf.9 (rights piling up after job moves). This sets up a new share: start from no access and grant to groups.",
   "i3-3-00111565.8": "Closest: i3-3-00111565.6 (an ACL entry with too much access). This finds one person able to both add and approve, so separation of duties.",
   "i3-3-00111565.9": "Closest: i3-3-a3ea2955.4 (logging inside a segment). This picks access logging with alerts to report openings outside the usual days.",
-  "i3-3-413e22f2.8": "Closest: i2-4-fb7f69a2.6 and .7 (a VPN or proxy makes a real user look far away, a false positive). Here the users really are abroad and the decision is how the restriction acts on them: extra verification from unusual places instead of a block. In 3.3, .7 asks how attackers pass the block, the opposite failure."
+  "i3-3-413e22f2.8": "Closest: i2-4-fb7f69a2.6 and .7 (a VPN or proxy makes a real user look far away, a false positive). Here the users really are abroad and the decision is how the restriction acts on them: extra verification from unusual places instead of a block. In 3.3, .7 asks how attackers pass the block, the opposite failure.",
+  "i3-3-6e60aacd.0": {
+    "t2": "closest: i1-4-27320b93.7 (tokens shrink PCI scope, duties remain); differs: this decides that an industry standard, not only a law, makes card data regulated.",
+    "facts": [
+      "shop stores full card numbers",
+      "owner says no law in her country covers card numbers"
+    ],
+    "decoys": {
+      "They are not regulated: only laws make data regulated": "a learner who thinks regulated means governed by a law picks this",
+      "They are regulated only once she labels them confidential": "a learner who mixes data types with classification labels picks this",
+      "They are not regulated: card numbers count as financial data": "a learner who thinks a record has only one data type picks this"
+    },
+    "src": "card definition (\"governed by laws or industry rules\") and key points (\"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\": \"Cardholder data: the Payment Card Industry Data Security Standard (PCI DSS), an industry contract standard rather than a law\""
+  },
+  "i3-3-6e60aacd.1": {
+    "t2": "closest: i3-3-c9e2e81c.0 (regulated data only as a decoy against data states); none close as a decision. differs: this reads an inventory and tells regulated personal data from trade secret, legal and machine-readable data types.",
+    "facts": [
+      "line 1 recipe under NDA",
+      "line 2 names, addresses, passport numbers",
+      "line 3 letters with lawyers",
+      "line 4 QR codes with pass numbers"
+    ],
+    "decoys": {
+      "Line 1": "a learner who counts anything under an NDA as regulated picks this",
+      "Line 3": "a learner who thinks anything to do with law is regulated data picks this",
+      "Line 4": "a learner who thinks codes on passes hold personal data picks this"
+    },
+    "src": "card key points (\"Examples: PII (GDPR, state laws)\"); chapter d3 \"Regulated data\": \"The common kinds are personally identifiable information (PII), protected health information (PHI) and payment cardholder data\"; decoy types from \"Trade secrets and intellectual property\", \"Legal information and financial information\", \"Human-readable vs non-human-readable data\""
+  },
+  "i3-3-d95f8fa0.0": {
+    "t2": "closest: i3-4-381665e2.3 (a law keeps a recovery site in the country) and i3-3-e4630a19.3 (encryption leaves a storage-location duty); differs: this asks the condition under which personal data may leave the EU at all (adequate protection where it goes).",
+    "facts": [
+      "school in Spain",
+      "records copied to a vendor in a country outside the EU",
+      "records fall under the GDPR"
+    ],
+    "decoys": {
+      "Allowed if the records are labelled confidential first": "a learner who thinks a sensitivity label settles legal duties picks this",
+      "Allowed if the vendor blocks sign-ins from any other country": "a learner who mixes the location control with the location law picks this",
+      "Allowed if the records are encrypted before they leave": "a learner who thinks encryption lifts legal duties picks this"
+    },
+    "src": "card example (\"GDPR restricts transferring EU residents' personal data to countries without adequate protection\"); chapter d3 \"Data sovereignty\": \"personal data may leave for another country only under set conditions, so that protection travels with the data\"; \"Encrypting data does not remove sovereignty duties\""
+  },
+  "i3-3-d95f8fa0.1": {
+    "t2": "closest: i3-4-381665e2.3 (law on where data is stored decides a recovery site); differs: this decides that the place where data is COLLECTED brings its laws even when storage stays at home.",
+    "facts": [
+      "maker in Canada sells to customers in the EU",
+      "all data on servers in Canada",
+      "plans to follow Canadian law alone"
+    ],
+    "decoys": {
+      "EU rules apply once a copy of the data is stored there": "a learner who thinks only the storage place counts picks this",
+      "Canadian law alone applies once the data is encrypted": "a learner who thinks encryption lifts legal duties picks this",
+      "Canadian law alone applies if each sign-in is geolocated": "a learner who mixes geolocation with sovereignty picks this"
+    },
+    "src": "card definition (\"subject to the laws of the country where it is stored or collected\"); chapter d3 \"Data sovereignty\": \"Find out which laws apply to each data set: where the people it describes live and where it will be stored and processed\""
+  },
+  "i3-3-0f30e211.0": {
+    "t2": "closest: none close (no earlier bank asks a classification label); differs: this asks what the confidential label means against restricted, public and critical.",
+    "facts": [],
+    "decoys": {
+      "No harm if disclosed, so anyone may read it": "a learner who mixes the lowest label with confidential picks this",
+      "Operations stop without it, so uptime comes first": "a learner who mixes critical with confidential picks this",
+      "Severe harm if disclosed, so only named people may read it": "a learner who mixes the tightest label with confidential picks this"
+    },
+    "src": "card definition (\"Highly sensitive data whose disclosure could seriously harm ... Access must be specifically approved\"); chapter d3 \"Data classification labels\" table rows Confidential, Restricted, Public, Critical"
+  }
 }
