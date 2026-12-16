@@ -172,15 +172,16 @@
     "src": "card key points (\"PHI (HIPAA)\", \"PII (GDPR, state laws)\", \"cardholder data (PCI DSS)\"); chapter d3 \"Regulated data\", Common regimes 1 to 4; 45 CFR 164.404 (govinfo.gov, read this run): a covered entity \"shall, following the discovery of a breach of unsecured protected health information, notify each individual\""
   },
   "i3-3-6e60aacd.4": {
-    "t2": "closest: i1-4-27320b93.7 (tokenizing card numbers shrinks scope but leaves compliance duties); differs: this decides what a passed compliance assessment proves: the required minimum controls, not that the data is secure.",
+    "t2": "closest: i1-4-27320b93.7 (tokenizing card numbers shrinks scope but leaves compliance duties); differs: this decides what a passed compliance assessment proves: the required minimum controls, not that the data is secure. Round 2 (reviewer fix): the owners call the work done, and the records hold names and addresses, so neither decoy is ruled out by the stem.",
     "facts": [
-      "online florist that stores card numbers",
-      "passed its yearly assessment against the card industry standard"
+      "passed its yearly assessment against the card industry standard",
+      "customer records hold names, home addresses and card numbers",
+      "the owners say the security work is now done"
     ],
     "decoys": {
       "The florist's card data is safe from current attacks": "a learner who reads compliance as a security guarantee picks this",
-      "The florist has controls beyond what the standard requires": "a learner who reads a pass as a high score rather than a minimum met picks this",
-      "The florist meets the privacy laws on its customer data too": "a learner who thinks one pass covers every set of rules on the same data picks this"
+      "Security work past the standard's rules is no longer needed": "a learner who reads a passed check as the end of security work picks this",
+      "The records also meet the privacy laws that apply to them": "a learner who thinks one pass covers every set of rules on the same data picks this"
     },
     "src": "card key points (\"compliance requirements set minimum controls\"); chapter d3 \"Regulated data\", Common confusions: \"One record can be regulated under several regimes at once. Compliance sets a minimum; it does not guarantee security.\""
   },

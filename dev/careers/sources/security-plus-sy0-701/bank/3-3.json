@@ -3176,16 +3176,16 @@
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "11asu3k",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An IT manager at an online florist learns that the florist passed its yearly assessment against the card industry standard for the card numbers it stores. She must explain to the owners what the result shows.",
+    "stem": "An IT manager at an online florist learns that the florist passed its yearly assessment against the card industry standard for its customer records, which hold names, home addresses and card numbers. The owners say the security work is now done.",
     "bullets": [],
-    "ask": "What does the passed assessment show?",
+    "ask": "Which statement about the result is accurate?",
     "artifact": null,
     "options": [
       {
@@ -3201,13 +3201,13 @@
         "why": "Compliance requirements set minimum controls, and the assessment checks that they are in place; meeting them does not by itself make the data secure."
       },
       {
-        "t": "The florist has controls beyond what the standard requires",
+        "t": "Security work past the standard's rules is no longer needed",
         "ok": false,
         "item": "i3-3-6e60aacd",
-        "why": "An assessment checks the required controls; a pass says nothing about controls past that minimum."
+        "why": "Compliance sets a minimum; risks the required controls leave open still need work."
       },
       {
-        "t": "The florist meets the privacy laws on its customer data too",
+        "t": "The records also meet the privacy laws that apply to them",
         "ok": false,
         "item": "i3-3-6e60aacd",
         "why": "One record can fall under several sets of rules; the card standard assessment checks the card data controls, not what privacy laws such as the GDPR require."
