@@ -53,6 +53,11 @@ ticked and the checks pass, set `status: done`.
   or run to make reference numbers. Only a documented behavior that is ambiguous AND changes due dates becomes a
   question for the owner, one case at a time, before any Anki run is even proposed. None so far (see "Scheduler
   sources").
+- 2026-12-16, vetted: `ts-fsrs` 6.0.1 (MIT; npm registry and its GitHub repo agree, maintained: release 2026-11-22,
+  repo pushed 2026-12-15, ~473k weekly downloads; used independently by other flashcard apps). Its one dependency
+  `@open-spaced-repetition/srs-kit` 1.0.1 is BSD-3-Clause: ship its notice. Both allow commercial use. Still to check
+  in Phase 4: which FSRS version 6.x defaults to (the README badge says v6; Context says FSRS-7) and a vulnerability
+  database lookup.
 - Phase 1 stays: the mirror makes the writer lock MORE needed (two servers on one computer replaying one outbox
   would answer a card in Anki twice), and Ebiki mode on a shared folder still needs device ids and the old-build gate.
 
