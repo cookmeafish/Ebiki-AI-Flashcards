@@ -116,12 +116,12 @@
     "src": "card definition (\"Highly sensitive data whose disclosure could seriously harm ... Access must be specifically approved\"); chapter d3 \"Data classification labels\" table rows Confidential, Restricted, Public, Critical"
   },
   "i3-3-82b44cee.0": {
-    "t2": "closest: i3-3-45097d84.0 (what a classification label is); differs: this asks what a data type drives (which laws and standards apply), with the organization's sensitivity rating as a decoy, which no row asks as the key. Round 3: ask narrowed to the chapter's \"What it drives\" row, and the label decoy names the organization's rating so it no longer reads as a type answer.",
+    "t2": "closest: i3-3-45097d84.0 (what a classification label is); differs: this asks what a data type drives (which laws and standards apply), with the organization's sensitivity rating as a decoy, which no row asks as the key. Round 3: ask narrowed to the chapter's \"What it drives\" row, and the label decoy names the organization's rating so it no longer reads as a type answer. Oversight hold: the sensitivity decoy was a defensible second answer (type feeds the rating), replaced by geolocation.",
     "facts": [],
     "decoys": {
-      "How the organization rates the data's sensitivity": "a learner who mixes data types with classification labels picks this",
       "Whether the data is stored, moving or being processed": "a learner who mixes types with data states picks this",
-      "Which users are granted access to the data": "a learner who thinks a type sets access picks this"
+      "Which users are granted access to the data": "a learner who thinks a type sets access picks this",
+      "Which country the data is stored in": "a learner who mixes up data type with geolocation picks this"
     },
     "src": "card key points (\"The type drives which laws and protections apply\"); chapter d3 \"Data types vs data classifications (comparison)\" table: \"What it drives: Which laws and standards apply\"; \"Who decides: Law, contract and the nature of the data\" against \"The organization's policy, applied by the data owner\""
   },

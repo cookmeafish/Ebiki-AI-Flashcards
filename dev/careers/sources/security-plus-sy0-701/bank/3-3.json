@@ -2915,7 +2915,7 @@
     "item": "i3-3-82b44cee",
     "obj": "3.3",
     "slot": 0,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "1wlpyu1",
     "kind": "definition",
     "level": 2,
@@ -2928,10 +2928,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "How the organization rates the data's sensitivity",
+        "t": "Which country the data is stored in",
         "ok": false,
-        "item": "i3-3-45097d84",
-        "why": "The organization rates sensitivity under its own policy, through the label the data owner assigns; a type comes from law, contract and the nature of the data."
+        "item": "i3-3-20391df6",
+        "why": "Where data sits is its geolocation, a choice of storage site; the type says what kind of data it is, wherever it is kept."
       },
       {
         "t": "Whether the data is stored, moving or being processed",
