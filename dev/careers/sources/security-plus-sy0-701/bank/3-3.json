@@ -3176,7 +3176,7 @@
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
     "slot": 4,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "11asu3k",
     "kind": "scenario",
     "level": 1,
@@ -3201,10 +3201,10 @@
         "why": "Rules set a minimum; threats the minimum does not cover remain."
       },
       {
-        "t": "The chain's patient data is no longer regulated data",
+        "t": "The chain's controls go beyond what the rules require",
         "ok": false,
-        "item": "i3-3-82b44cee",
-        "why": "Passing an audit does not change what the data is or which laws cover it."
+        "item": "i3-3-6e60aacd",
+        "why": "An audit checks the required minimum; a pass does not show controls beyond it."
       },
       {
         "t": "The chain has no more breach notice duties for the year",
@@ -3278,7 +3278,7 @@
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
     "slot": 6,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "11asu3k",
     "kind": "scenario",
     "level": 2,
@@ -3315,10 +3315,10 @@
         "why": "Rules on regulated data can require telling the people affected."
       },
       {
-        "t": "Loss of value from plans rivals can now read",
+        "t": "Loss of legal protection for the exposed data",
         "ok": false,
         "item": "i3-3-3c9301a3",
-        "why": "That cost comes from the first breach, whose planning notes rivals could use."
+        "why": "Trade secret protection can be lost on disclosure, which fits the planning notes; customer details are regulated personal data, whose added costs are fines and notices."
       }
     ],
     "detail": "travel insurance policy numbers",
@@ -6526,7 +6526,7 @@
     "item": "i3-3-261a4576",
     "obj": "3.3",
     "slot": 2,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "pun6zf",
     "kind": "scenario",
     "level": 2,
@@ -6541,7 +6541,7 @@
       {
         "t": "Data sovereignty",
         "ok": true,
-        "item": "i3-3-261a4576",
+        "item": "i3-3-d95f8fa0",
         "why": "Data is subject to the laws where it is stored, so a move abroad changes which laws apply."
       },
       {
@@ -6553,7 +6553,7 @@
       {
         "t": "Geolocation",
         "ok": true,
-        "item": "i3-3-261a4576",
+        "item": "i3-3-20391df6",
         "why": "Geolocation is the physical location of the data, which the move changes."
       },
       {
@@ -6563,10 +6563,10 @@
         "why": "The type follows the content, which stays the same."
       },
       {
-        "t": "Human-readable form",
+        "t": "Data state",
         "ok": false,
-        "item": "i3-3-2670b1ac",
-        "why": "Copying data to another region does not change whether people can read it directly."
+        "item": "i3-3-ce081e9d",
+        "why": "The data is at rest on a server before and after the move; only the copy on its way is in transit."
       }
     ],
     "detail": "to a cloud region in another country",
