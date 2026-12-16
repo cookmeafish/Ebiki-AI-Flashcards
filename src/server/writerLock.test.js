@@ -5,7 +5,25 @@ import os from 'os'
 import path from 'path'
 import { spawn } from 'child_process'
 import { pathToFileURL, fileURLToPath } from 'url'
-import { acquireWriterLock, LOCK_FILE, lockTick } from './writerLock.js'
+import { acquireWriterLock, LOCK_FILE, lockTick, deviceStoreDir, STORE_LOCAL_DIR } from './writerLock.js'
+
+describe('a store folder per device (an app folder shared by two computers had ONE lock: the second could never write)', () => {
+  it('is .ebiki-store/<deviceId> inside the local folder', () => {
+    expect(deviceStoreDir('/opt/ebiki/', 'k3m9q2x7ab')).toBe(path.join('/opt/ebiki', STORE_LOCAL_DIR, 'k3m9q2x7ab'))
+  })
+  it('refuses an id that is not a device id (never a path built from anything else)', () => {
+    for (const bad of ['', '..', '../x', 'a/b', 'K3M9Q2X7AB', 'short', null, undefined]) expect(() => deviceStoreDir('/opt/ebiki', bad)).toThrow()
+  })
+  it('two computers in one app folder each hold their own lock at the same time; a second server on one computer is refused', () => {
+    const local = fs.mkdtempSync(path.join(os.tmpdir(), 'wlock-shared-'))
+    alive.add(4100); alive.add(4200); alive.add(4300)
+    const a = acquireWriterLock({ dir: deviceStoreDir(local, 'aaaaaaaaaa'), deviceId: 'aaaaaaaaaa', pid: 4100, host: 'desk-one', port: 3000, now, fs, isPidAlive })
+    const b = acquireWriterLock({ dir: deviceStoreDir(local, 'bbbbbbbbbb'), deviceId: 'bbbbbbbbbb', pid: 4200, host: 'desk-two', port: 3000, now, fs, isPidAlive })
+    expect([a.ok, b.ok]).toEqual([true, true])
+    const a2 = acquireWriterLock({ dir: deviceStoreDir(local, 'aaaaaaaaaa'), deviceId: 'aaaaaaaaaa', pid: 4300, host: 'desk-one', port: 3001, now, fs, isPidAlive })
+    expect(a2.ok).toBe(false)
+  })
+})
 
 describe('the 10 s lock timer (L2: a refused server waited up to 6 hours for its next try)', () => {
   const run = (lock, wins) => {

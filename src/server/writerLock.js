@@ -27,6 +27,15 @@ import path from 'path'
 export const LOCK_FILE = '.writer'
 // The lock's folder in this computer's app folder (or EBIKI_LOCAL_DIR), gitignored. Later phases keep the local store here.
 export const STORE_LOCAL_DIR = '.ebiki-store'
+// Each computer's OWN store folder, `.ebiki-store/<deviceId>/` (its writer lock, its Anki mirror and, from Phase 3,
+// the outbox of answers not yet in Anki). An app folder shared by two computers had one lock for both, so the second
+// could never write, and one outbox there would mix two computers' answers. Two servers on ONE computer share the
+// device id, so they still share one lock. Only a real device id (10 base32 characters) ever becomes a path.
+// Phase 2's `.ebiki-store/anki-mirror/` is a rebuildable copy of Anki, left to older builds; nothing is moved.
+export function deviceStoreDir(localDir, deviceId) {
+  if (!/^[0-9a-z]{10}$/.test(String(deviceId ?? ''))) throw new Error('not a device id')
+  return path.join(String(localDir).replace(/[\\/]+$/, ''), STORE_LOCAL_DIR, deviceId)
+}
 export const LOCK_STALE_MS = 30000
 export const LOCK_BEAT_MS = 10000
 export const MUTEX_STALE_MS = 5000

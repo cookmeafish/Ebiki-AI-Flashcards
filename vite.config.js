@@ -16,7 +16,7 @@ import { limitBody } from './src/server/bodyLimit.js'
 import { guardMode, isDataRoute } from './src/server/dataGuard.js'
 import { activeDeckPath, resolveActiveDeck, writeActiveDeck } from './src/server/activeDeck.js'
 import { identityPath, machineFingerprint, loadIdentity, machineHash, readMachineId } from './src/server/deviceIdentity.js'
-import { acquireWriterLock, lockTick, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
+import { acquireWriterLock, lockTick, deviceStoreDir, LOCK_BEAT_MS, STORE_LOCAL_DIR } from './src/server/writerLock.js'
 import { writeHeartbeat, listDevices, activeDevices, carriedEntries, heartbeatAllowed, HEARTBEAT_MS, SWITCH_QUIET_MS } from './src/server/deviceRegistry.js'
 import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
@@ -2896,16 +2896,21 @@ function apiPlugin() {
         let refusedSaid = ''
         const failSaid = new Set()
         const localDir = (process.env.EBIKI_LOCAL_DIR || SELF_DIR).replace(/[\\/]+$/, '')
-        const lockDir = path.join(localDir, STORE_LOCAL_DIR)
+        // This computer's own store folder, .ebiki-store/<deviceId>/ (writerLock.js deviceStoreDir), set once the id is
+        // known: an app folder shared by two computers gives each its own lock and mirror. No id = no writer.
+        let lockDir = null
+        // EBIKI_DEVICE_HOST: for the fixture check only (two "computers" sharing one app folder on one test machine).
+        const deviceHost = process.env.EBIKI_DEVICE_HOST || os.hostname()
         let appVersion = ''
         try { appVersion = JSON.parse(readUtf8(path.join(SELF_DIR, 'package.json'))).version || '' } catch { /* no declared version */ }
         if (!process.env.VITEST) {
           try {
-            const hostname = os.hostname()
+            const hostname = deviceHost
             // The machine id joins the identity only HASHED (two cloned computers with one host name and path); the raw
             // id is never kept, logged or shown. 3 s cap; '' when unreadable (the saved id is then kept as is).
             const mh = machineHash(readMachineId({ platform: process.platform, readFile: (f) => fs.readFileSync(f, 'utf8'), exec: (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 3000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }) }))
             identity = loadIdentity({ file: identityPath(SELF_DIR), dir: localDir, hostname, fingerprint: machineFingerprint({ hostname, selfDir: localDir, fs }), machineHash: mh, fs, readUtf8, writeFileAtomic })
+            lockDir = deviceStoreDir(localDir, identity.deviceId)
             if (identity.minted) console.log('[Devices] this computer is', identity.deviceId + (identity.copiedFrom ? ` (a copied app folder: was ${identity.copiedFrom})` : ''))
           } catch (e) { console.log('[Devices] no device id (store-device.json could not be read or written):', e?.message || e) }
         }
@@ -2919,7 +2924,7 @@ function apiPlugin() {
           }
           const port = server.httpServer?.address?.()?.port
           try {
-            lock = acquireWriterLock({ dir: lockDir, deviceId: identity.deviceId, host: os.hostname(), port, fs, token: myToken })
+            lock = acquireWriterLock({ dir: lockDir, deviceId: identity.deviceId, host: deviceHost, port, fs, token: myToken })
             if (lock.ok) myToken = lock.token
           } catch (e) { lock = null; if (refusedSaid !== 'error') { refusedSaid = 'error'; console.log('[Devices] writer lock unavailable:', e?.message || e) } return false }
           if (lock.ok) { if (refusedSaid !== 'writer') console.log('[Devices] this server is the writer for', identity.deviceId); refusedSaid = 'writer'; return true }
@@ -2942,7 +2947,7 @@ function apiPlugin() {
             const reachable = !shared || await dataEntriesPresentAsync(dir)
             if (DATA_DIR !== dir || !heartbeatAllowed({ ...base, offline: offlineActive, switching: datadirSwitching, switchedAt: datadirSwitchedAt, now: Date.now(), reachable })) return
             if (!lock?.ok || !lock.isOurs()) return // taken over during the probe: the new writer signs
-            const r = writeHeartbeat({ dataDir: dataPath(), identity, appVersion, label: os.hostname(), fs, writeFileAtomic, readUtf8 })
+            const r = writeHeartbeat({ dataDir: dataPath(), identity, appVersion, label: deviceHost, fs, writeFileAtomic, readUtf8 })
             if (r.ok) failSaid.clear()
             else if (!failSaid.has(r.reason)) { failSaid.add(r.reason); console.log('[Devices] did not sign the data folder:', r.reason, r.error || '') }
           } catch (e) { console.log('[Devices] heartbeat failed:', e?.message || e) } finally { beating = false }
@@ -2998,7 +3003,7 @@ function apiPlugin() {
           const mirrorStart = () => { const t = setTimeout(() => { runMirror().catch(() => {}) }, startMs); t.unref?.() }
           if (server.httpServer?.listening) mirrorStart(); else server.httpServer?.once('listening', mirrorStart)
         }
-        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
+        server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir || path.join(localDir, STORE_LOCAL_DIR, 'no-device'), logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
       }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small

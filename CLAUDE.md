@@ -219,10 +219,13 @@ may answer `{needsChoice, context:'join'|'return', sourceOnly}`; the client re-P
   server refuses non-GET `DATA_ROUTES` writes for 3s after a switch (`datadirSwitchedAt`).
 - **`devices/<id>.json` = each computer's signature** (id, app version, name, first/last seen; plan
   `docs/plans/2026-12-16-own-card-store.md` Phase 1): id in machine-local `store-device.json` (`deviceIdentity.js`: a
-  copied app folder mints a new id, `copiedFrom`), ONE writer per computer (`.ebiki-store/.writer`, `writerLock.js`:
-  a second server on the same computer runs and reads, never signs), written by `deviceRegistry.js` at start, every 6h
-  and after a switch, only online (fresh probe, never offline or within 3s of a switch, never an unreadable own file).
-  `GET /api/devices`. Proof: `dev/data-fixtures/device-registry-check.mjs`.
+  copied app folder mints a new id, `copiedFrom`; the machine id joins it only HASHED, never kept or logged raw),
+  ONE writer per computer (`.ebiki-store/<deviceId>/.writer`, `writerLock.js` `deviceStoreDir`: each computer's OWN
+  store folder, so two computers sharing an app folder each write; a second server on the same computer runs and
+  reads, never signs; a refused one retries every 10 s), written by `deviceRegistry.js` at start, every 6h and after a
+  switch, only online (fresh probe, never offline or within 3s of a switch, never an unreadable own file).
+  `GET /api/devices` (`active` = seen in 14 days). `devices/` is never copied or merged by a folder join or return
+  (`carriedEntries`). Proof: `dev/data-fixtures/device-registry-check.mjs`.
 
 ### API keys: local file, shared copy, self-healing backup
 - `.env` is pinned to the CODE folder (`SELF_DIR`), never `path.resolve('.')` (a share cwd would get the key);

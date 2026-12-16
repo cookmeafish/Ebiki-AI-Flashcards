@@ -58,8 +58,9 @@ the merge. Boss generation stays paused.
   so two computers never share an id.
 - Phase 2's `.ebiki-store/anki-mirror/` is a rebuildable copy: the new build ignores it and builds its own (no data
   conversion needed; nothing in it is the learner's). An older build on the same computer keeps using the old lock and
-  mirror, which holds no answers, so nothing is lost; Phase 3's outbox exists only in the new layout. Listed in
-  `dataConversions.js` as a no-op entry with `olderBuild: 'ok'` so the rollback guard knows.
+  mirror, which holds no answers, so nothing is lost; Phase 3's outbox exists only in the new layout. CHANGED while
+  building: NOT listed in `dataConversions.js`. Nothing is converted or moved, and an entry there must carry a
+  marker, an undo and a fixture check (its test fails a no-op entry); a rolled-back build simply uses the old place.
 - Tests: two device ids in one app folder both hold their own lock at once; one device's mirror and outbox paths never
   touch another's; a second server on the same computer is still refused.
 - Real-app check: two servers with different `EBIKI_LOCAL_DIR` device ids over ONE app folder both refresh their own
@@ -71,6 +72,18 @@ the merge. Boss generation stays paused.
 2. P4, P5 written directly (vite.config.js wiring is not a good ticket).
 3. P7 after P1 merges into the branch.
 4. Full checks, device-registry check, mirror check; two independent data-safety reviewers; fixes; oversight; merge.
+
+## What changed while building (2026-12-16)
+- Sizing (oversight): P1 + P2 went as ONE local AI ticket (T1216-192051-9922, first attempt passed). P3 to P6 were each
+  under about 30 lines, so they were written directly. Rough cost of the ticket: spec, tests and review about 14k
+  tokens against about 9k to write it directly (estimates, not measured).
+- P1: an older entry gets a NEW id once rather than keeping it (an earlier clone shared that id; nothing is keyed by
+  it yet, so the cost is one stale signature that ages out). Review found a copy onto another machine at another path
+  read as a move: an entry saved by another machine is now never moved (test first). A moved entry records the hash.
+- P6: the "renamed computer drops out" rule was left out: `copiedFrom` also marks a live copy, so it would hide a
+  computer still in use. Aging out by `lastSeen` alone.
+- P4, P7 real-app steps added to `device-registry-check.mjs` (sections 5 and 6; `EBIKI_DEVICE_HOST`, fixture only).
+  P5 has a unit test of the copy list only: the join/return switch is not driven by the real-app check.
 
 ## Done when
 - [ ] P1 to P7 landed, each with a test that failed first (named in the commit).

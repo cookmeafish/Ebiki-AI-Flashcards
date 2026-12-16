@@ -36,9 +36,9 @@ const dir = (name) => { const d = path.join(WORK, name); fs.mkdirSync(d, { recur
 const devicesIn = (d) => { try { return fs.readdirSync(path.join(d, 'devices')).filter((n) => n.endsWith('.json')).sort() } catch { return [] } }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 
-async function start(port, { data, local }) {
-  const env = { ...process.env, EBIKI_DATA_DIR: data, EBIKI_LOCAL_DIR: local, EBIKI_ENV_DIR: dir(`env-${port}`), EBIKI_DEVICE_BEAT_MS: '1500' }
-  for (const k of ['EBIKI_AUTO_EXIT', 'EBIKI_OPEN', 'EBIKI_EXTRA_HOSTS', 'EBIKI_BUILT', 'VITEST']) delete env[k]
+async function start(port, { data, local, host, beatMs = '1500' }) {
+  const env = { ...process.env, EBIKI_DATA_DIR: data, EBIKI_LOCAL_DIR: local, EBIKI_ENV_DIR: dir(`env-${port}`), ...(beatMs ? { EBIKI_DEVICE_BEAT_MS: beatMs } : {}), ...(host ? { EBIKI_DEVICE_HOST: host } : {}) }
+  for (const k of ['EBIKI_AUTO_EXIT', 'EBIKI_OPEN', 'EBIKI_EXTRA_HOSTS', 'EBIKI_BUILT', 'VITEST', ...(beatMs ? [] : ['EBIKI_DEVICE_BEAT_MS']), ...(host ? [] : ['EBIKI_DEVICE_HOST'])]) delete env[k]
   env.EBIKI_BUILT = '0'
   const s = { port, log: '', child: null }
   s.child = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(port), '--strictPort'], { cwd: APP, env, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -144,6 +144,37 @@ async function main() {
   check('read-only app folder: no device id, the server runs and reads', /no device id/.test(s5.log) && d5.status === 200 && d5.body.self === null && devicesIn(share5).length === 0)
   await stop(s5)
   fs.chmodSync(roLocal, 0o755)
+
+  // ── 5. a refused server takes the lock within a lock tick, with the normal 6-hour heartbeat ───────────────────
+  const share6 = dataFolder('share6')
+  const local6 = dir('pc6-local')
+  const s6 = await start(3026, { data: share6, local: local6, beatMs: '' })
+  await sleep(3000)
+  const s7 = await start(3027, { data: share6, local: local6, beatMs: '' })
+  await sleep(3000)
+  check('normal heartbeat: the second server is refused', !/this server is the writer/.test(s7.log))
+  await stop(s6)
+  let took = false
+  for (let i = 0; i < 25 && !took; i++) { await sleep(1000); took = /this server is the writer/.test(s7.log) }
+  check('normal heartbeat: when the writer stops, the refused one becomes the writer within 25 s (not 6 hours)', took)
+  const sig7 = readJson(path.join(share6, 'devices', devicesIn(share6)[0]))
+  check('normal heartbeat: and signs right away', Date.now() - Date.parse(sig7.lastSeen) < 30000)
+  await stop(s7)
+
+  // ── 6. two computers sharing ONE app folder each write their own store folder ───────────────────────────────
+  const share8 = dataFolder('share8')
+  const sharedLocal = dir('shared-app-folder')
+  const a = await start(3028, { data: share8, local: sharedLocal, host: 'fixture-desk-one' })
+  const b = await start(3029, { data: share8, local: sharedLocal, host: 'fixture-desk-two' })
+  await sleep(5000)
+  const ids8 = devicesIn(share8).map((f) => f.slice(0, -5))
+  check('shared app folder: two computers, two ids', ids8.length === 2, ids8.join(','))
+  check('shared app folder: BOTH are writers (each its own lock)', /this server is the writer/.test(a.log) && /this server is the writer/.test(b.log))
+  const stores = fs.readdirSync(path.join(sharedLocal, '.ebiki-store')).filter((n) => !n.startsWith('.')).sort()
+  check('shared app folder: one store folder per id, each with its own lock', ids8.every((id) => stores.includes(id) && fs.existsSync(path.join(sharedLocal, '.ebiki-store', id, '.writer'))), stores.join(','))
+  check('shared app folder: no lock left at the old shared place', !fs.existsSync(path.join(sharedLocal, '.ebiki-store', '.writer')))
+  await stop(a)
+  await stop(b)
 }
 
 try { await main() } catch (e) { check('the run itself', false, e?.stack || String(e)) }
