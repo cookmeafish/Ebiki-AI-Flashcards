@@ -2155,7 +2155,7 @@ Capacitor (web UI in a WebView) or React Native (UI rebuilt, logic reused). Both
   `player-local`, `feature-data`, `devices`, `usage`, `log`, `web-search` (CORS-free), `tts`, `anki` (AnkiConnect-like backend
   only). **Desktop-only** ("not available"): `alive`, `alive-ws` (WebSocket), `bye`, `datadir`, `offline`,
   `sync-backup`, `update`, `update-health` (the update rollback), `anki-mirror` (the card store's Anki mirror shadow
-  check), `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
+  check), `anki-outbox` (answers queued for this computer's Anki; a phone build queues its own), `launchmode`, `launch-overlay`, `overlay-hide`, `overlay-screenshot`, `game-inbox` (the
   overlay's XP relay), `ankiconnect`, `anki-focus`, `anki-start`, `chatgpt` (the ChatGPT plan sign-in; a phone
   build needs its own OAuth redirect), `deck-migration` (one-time move to one record per deck; a phone build has no
   older data). Keep this list current when adding a route.

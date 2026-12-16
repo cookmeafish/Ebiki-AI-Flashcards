@@ -24,6 +24,10 @@ import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' //
 import { createAnkiProxy } from './src/server/ankiProxy.js'
 import { createAnkiAsk, createMirrorRefresher } from './src/cards/anki/mirror.js' // the Anki mirror (card store Phase 2)
 import { createAnkiMirrorRoute } from './src/cards/anki/mirrorRoute.js'
+import { createOutboxDrain } from './src/cards/anki/outboxDrain.js' // the answer outbox (card store Phase 3)
+import { createOutboxRoute } from './src/cards/anki/outboxRoute.js'
+import { adoptOutboxes } from './src/cards/core/adapters/outboxFs.js'
+import { readCurrentKey, loadMeta } from './src/cards/core/adapters/fsNode.js'
 // AnkiConnect's port: 8765 unless EBIKI_ANKI_PORT moves it (a fake AnkiConnect for checks, dev/fake-anki).
 const ANKI_PORT = Number(process.env.EBIKI_ANKI_PORT) > 0 ? Number(process.env.EBIKI_ANKI_PORT) : 8765
 import { mergeUsage } from './src/server/usageMerge.js'
@@ -3032,6 +3036,47 @@ function apiPlugin() {
           if (server.httpServer?.listening) mirrorStart(); else server.httpServer?.once('listening', mirrorStart)
         }
         server.middlewares.use('/api/anki-mirror', createAnkiMirrorRoute({ storeDir: lockDir, logFile: path.join(localDir, 'logs', 'anki-mirror.log'), fs, readUtf8, refresh: runMirror }))
+
+        // ── The answer outbox (plan docs/plans/2026-12-16-card-store-phase3-outbox.md) ──
+        // .ebiki-store/machine-<hash>/outbox/: one file per queued answer, machine-local, never on the share. Any server
+        // of this computer appends (the page, when the per-computer switch is on); only the writer above sends, through
+        // the same engine the page uses (src/cards/anki/record.js), after a live mirror refresh names the collection.
+        const currentMirrorKey = () => { const c = readCurrentKey({ storeDir: lockDir, fs, readUtf8 }); return c.ok ? c.key : null }
+        const mirrorReadAt = () => { const k = currentMirrorKey(); if (!k) return 0; const m = loadMeta({ storeDir: lockDir, key: k, fs, readUtf8 }); return m.ok && m.meta ? Number(m.meta.readAt) || 0 : 0 }
+        const outboxHolds = () => !!lock?.ok && lock.isOurs()
+        let outboxDrain = null
+        if (deviceOn && runMirror) {
+          outboxDrain = createOutboxDrain({
+            storeDir: lockDir, ask: createAnkiAsk({ request: http.request, port: ANKI_PORT }), fs, readUtf8, writeFileAtomic,
+            holdsLock: outboxHolds, switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS,
+            refresh: runMirror, mirrorReadAt, log: (line) => console.log('[Anki outbox]', line),
+          })
+          const said = { last: '' }
+          const drainNow = (opts) => outboxDrain.run(opts).then((r) => {
+            const line = `${r.done}${r.reason ? `: ${r.reason}` : ''}${r.sent ? ` (${r.sent} sent)` : ''}`
+            if (r.done !== 'idle' && line !== said.last) { said.last = line; console.log('[Anki outbox]', line) }
+            return r
+          })
+          // At start (after a renamed computer's answers are adopted, G5) and every minute while answers wait: the
+          // run is cheap when nothing waits (a folder listing) and never touches Anki then.
+          const outboxStart = () => {
+            try {
+              const a = adoptOutboxes({ storeRoot, storeDir: lockDir, machineHash: mh, fs, readUtf8 })
+              if (a.adopted) console.log('[Anki outbox] adopted', a.adopted, 'answers left under this computer\'s old name')
+            } catch (e) { console.log('[Anki outbox] could not look for answers under an old name:', e?.message || e) }
+            const every = Number(process.env.EBIKI_OUTBOX_EVERY_MS) > 0 ? Number(process.env.EBIKI_OUTBOX_EVERY_MS) : 60000
+            const t = setInterval(() => { if (outboxHolds()) drainNow().catch(() => {}) }, every); t.unref?.()
+            server.httpServer?.once('close', () => clearInterval(t))
+          }
+          if (server.httpServer?.listening) outboxStart(); else server.httpServer?.once('listening', outboxStart)
+          outboxDrain.runLogged = drainNow
+        }
+        // Registered always (like the mirror route); with no drain (tests) appends still need a device id, and nothing sends.
+        server.middlewares.use('/api/anki-outbox', createOutboxRoute({
+          storeDir: lockDir, fs, readUtf8, writeFileAtomic,
+          drain: outboxDrain && { run: outboxDrain.runLogged, status: () => outboxDrain.status(), resolve: (k, a) => outboxDrain.resolve(k, a) },
+          deviceId: () => identity?.deviceId || null, collectionKey: currentMirrorKey, isWriter: outboxHolds,
+        }))
       }
 
       // Ebi's pictures, resized automatically (src/server/ebi-images.js): originals in public/assets/shrimp/, small

@@ -1,0 +1,94 @@
+// /api/anki-outbox (plan docs/plans/2026-12-16-card-store-phase3-outbox.md, Task E). Machine-local and desktop only:
+// not a data route (the outbox never lives on the share). Any server of this computer may APPEND (one file per answer,
+// G1/G4); only the writer sends (the drain) and only the writer changes an answer's state (resolve).
+//   POST /append  { items: [answer] }        -> { ok, appended, existed } | 409 { code: noDeviceId | noCollection } | 400
+//   GET  /status                             -> { ok, enabled, writer, hasDeviceId, counts, waitingAnkiWeb, ... }
+//   POST /resolve { key, action }            -> drop | recordAnyway | keepForLater (writer only) ; { action: sendAnyway }
+//   GET  /setting  POST /setting { on }      -> the per-computer switch (decision 7), off by default
+// The page never chooses the device id, the collection or the state: the server stamps them.
+import path from 'path'
+import { newItem } from '../core/outbox.js'
+import { appendItem } from '../core/adapters/outboxFs.js'
+
+const KEY_RE = /^[A-Za-z0-9_-]{1,100}$/
+const PAGE_FIELDS = ['key', 'kind', 'cardId', 'deck', 'ease', 'rating', 'answeredAt', 'basedOnAt', 'preSchedule']
+const ACTIONS = new Set(['drop', 'recordAnyway', 'keepForLater'])
+
+export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, maxBody = 1024 * 1024 }) {
+  const settingFile = path.join(storeDir, 'outbox-setting.json')
+  const enabled = () => { try { return JSON.parse(readUtf8(settingFile))?.on === true } catch { return false } }
+  const send = (res, status, json) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(json)) }
+  const readBody = (req) => new Promise((resolve) => {
+    let body = ''
+    let size = 0
+    let over = false
+    req.on('data', (c) => { size += c.length; if (size > maxBody) over = true; else body += c })
+    req.on('end', () => {
+      if (over) return resolve({ over: true })
+      try { resolve({ json: JSON.parse(body) }) } catch { resolve({ bad: true }) }
+    })
+    req.on('error', () => resolve({ bad: true }))
+  })
+  const wake = (opts) => Promise.resolve().then(() => drain?.run(opts)).catch(() => {})
+
+  return async function outboxRoute(req, res) {
+    const url = (req.url || '').split('?')[0].replace(/\/$/, '')
+    try {
+      if (req.method === 'GET' && url === '/status') {
+        const s = drain ? drain.status() : { ok: true, counts: {} }
+        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId() })
+      }
+      if (req.method === 'GET' && url === '/setting') return send(res, 200, { on: enabled() })
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' })
+      const body = await readBody(req)
+      if (body.over) return send(res, 413, { error: 'too large' })
+      if (body.bad || !body.json || typeof body.json !== 'object') return send(res, 400, { error: 'not JSON' })
+      const b = body.json
+
+      if (url === '/setting') {
+        if (typeof b.on !== 'boolean') return send(res, 400, { error: 'on must be true or false' })
+        fs.mkdirSync(storeDir, { recursive: true })
+        writeFileAtomic(settingFile, JSON.stringify({ on: b.on }))
+        return send(res, 200, { on: b.on })
+      }
+
+      if (url === '/append') {
+        const id = deviceId()
+        if (!id) return send(res, 409, { code: 'noDeviceId' }) // G2: nothing is recorded without a device id
+        const key = collectionKey()
+        if (!key) return send(res, 409, { code: 'noCollection' })
+        if (!Array.isArray(b.items) || !b.items.length || b.items.length > 500) return send(res, 400, { error: 'items' })
+        let made
+        try {
+          made = b.items.map((a) => {
+            if (!a || typeof a !== 'object' || !KEY_RE.test(String(a.key || ''))) throw new Error('bad key')
+            const picked = Object.fromEntries(PAGE_FIELDS.filter((f) => f in a).map((f) => [f, a[f]]))
+            return newItem({ ...picked, deviceId: id, collectionKey: key })
+          })
+        } catch (e) { return send(res, 400, { error: e?.message || 'bad answer' }) }
+        const appended = []
+        const existed = []
+        for (const it of made) (appendItem({ storeDir, item: it, fs }).existed ? existed : appended).push(it.key)
+        if (appended.length) wake()
+        return send(res, 200, { ok: true, appended, existed })
+      }
+
+      if (url === '/resolve') {
+        if (!drain) return send(res, 409, { code: 'notWriter' })
+        if (b.action === 'sendAnyway') {
+          if (!isWriter()) return send(res, 409, { code: 'notWriter' })
+          const r = await drain.run({ sendAnyway: true })
+          return send(res, 200, { ok: true, result: r })
+        }
+        if (!ACTIONS.has(b.action) || !KEY_RE.test(String(b.key || ''))) return send(res, 400, { error: 'action' })
+        if (!isWriter()) return send(res, 409, { code: 'notWriter' })
+        try { drain.resolve(b.key, b.action) } catch (e) { return send(res, 409, { code: 'illegal', error: e?.message }) }
+        wake()
+        return send(res, 200, { ok: true })
+      }
+      return send(res, 404, { error: 'not found' })
+    } catch (e) {
+      return send(res, 503, { error: e?.message || 'outbox unavailable' })
+    }
+  }
+}
