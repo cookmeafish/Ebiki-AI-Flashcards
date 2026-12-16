@@ -112,6 +112,21 @@ describe('readItems', () => {
     expect(readItems({ storeDir: store, fs, readUtf8, setAside: false }).damaged).toBe(1)
     expect(readItems({ storeDir: store, fs, readUtf8, now: () => Date.now() + 8 * 86_400_000 }).damaged).toBe(0)
   })
+  it('the holder clears a temp file left by a crash mid-append once it is old; a fresh one and a reader leave it', () => {
+    fs.mkdirSync(outboxDir(store), { recursive: true })
+    const stale = path.join(outboxDir(store), 'k1.json.123.abc.tmp')
+    const fresh = path.join(outboxDir(store), 'k2.json.124.def.tmp')
+    fs.writeFileSync(stale, '{"key":"k1"')
+    fs.writeFileSync(fresh, '{"key":"k2"')
+    const old = (Date.now() - 60_000) / 1000
+    fs.utimesSync(stale, old, old)
+    readItems({ storeDir: store, fs, readUtf8, setAside: false })
+    expect(fs.existsSync(stale)).toBe(true) // a reader (not the holder) never deletes
+    const r = readItems({ storeDir: store, fs, readUtf8 })
+    expect(r).toMatchObject({ ok: true, items: [], damaged: 0 })
+    expect(fs.existsSync(stale)).toBe(false)
+    expect(fs.existsSync(fresh)).toBe(true)
+  })
   it('a file still being written (fresh and torn) is skipped this time, never set aside', () => {
     fs.mkdirSync(outboxDir(store), { recursive: true })
     const torn = path.join(outboxDir(store), 'k9.json')
