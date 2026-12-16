@@ -1678,49 +1678,49 @@
     "item": "i3-4-09c1e446",
     "obj": "3.4",
     "slot": 2,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "5rgr69",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "Floodwater closes a parts supplier's main data center, and its staff move to the warm site the supplier pays for.",
+    "stem": "A distributor keeps a warm site equipped for its order system. Over three years the order database has grown to four times its size.",
     "bullets": [],
-    "ask": "Which step must come before work can resume at the warm site?",
+    "ask": "What does this growth change about recovery at the warm site?",
     "artifact": null,
     "options": [
       {
-        "t": "Installing servers delivered after the disaster",
-        "ok": false,
-        "item": "i3-4-1b23bdb2",
-        "why": "Bringing in servers after the disaster is a cold site; a warm site already has its equipment."
-      },
-      {
-        "t": "Restoring the latest backups onto its servers",
+        "t": "How long the site takes to resume orders",
         "ok": true,
         "item": "i3-4-09c1e446",
-        "why": "A warm site has its equipment but not current data, so backups are restored before the systems can run."
+        "why": "A warm site's data is restored from backups before it runs, so more data means a longer restore and a later restart."
       },
       {
-        "t": "Switching users to the systems already running there",
+        "t": "How many recent orders a disaster would lose",
         "ok": false,
-        "item": "i3-4-cd363a96",
-        "why": "Systems already running with current data are a hot site; a warm site waits with its data still to load."
+        "item": null,
+        "why": "Lost orders depend on when the last backup was taken, not on how big the database is."
       },
       {
-        "t": "Waiting for replication to bring its data current",
+        "t": "How far the site's replica trails production",
         "ok": false,
         "item": "i3-4-cd363a96",
-        "why": "Replication keeps a hot site current; a warm site is fed from backups, not a live copy."
+        "why": "A warm site is not kept current by replication; its data is restored from backups when it is needed."
+      },
+      {
+        "t": "How often the order backups must run",
+        "ok": false,
+        "item": null,
+        "why": "How often backups run follows how much recent data the business accepts to lose, not the database's size."
       }
     ],
-    "detail": "move to the warm site",
+    "detail": "grown to four times its size",
     "runner": null,
     "edge": null,
-    "explain": "A warm site has some or all of its hardware and connections in place, but its data is not current: backups are restored and the setup finished before it can run, which is why it takes hours to days.",
+    "explain": "A warm site has its equipment but not current data: backups are restored before it can run. The time to resume therefore grows with the amount of data to restore, which is why a warm site is quoted at hours to days.",
     "source": {
-      "card": "example",
+      "card": "definition",
       "chapter": "Hot site, warm site and cold site (recovery site comparison)"
     }
   },
@@ -1827,57 +1827,6 @@
     }
   },
   {
-    "id": "i3-4-09c1e446.5",
-    "item": "i3-4-09c1e446",
-    "obj": "3.4",
-    "slot": 5,
-    "rev": 3,
-    "cardSig": "5rgr69",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A wholesaler's warm site is equipped for its order system. A new business impact analysis says orders must be taken again within 15 minutes of losing the main site.",
-    "bullets": [],
-    "ask": "Which assessment of the warm site against this target is accurate?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "It meets it: the servers are already in place",
-        "ok": false,
-        "item": "i3-4-09c1e446",
-        "why": "Servers in place still need setup and a restore from backups, which takes hours, not minutes."
-      },
-      {
-        "t": "It meets it if backups run every 15 minutes",
-        "ok": false,
-        "item": "i3-4-51b563e0",
-        "why": "Backup frequency limits how much data is lost; it does not shorten the restore and setup."
-      },
-      {
-        "t": "It falls short: setup and restores take hours, not minutes",
-        "ok": true,
-        "item": "i3-4-09c1e446",
-        "why": "A warm site restores data and finishes setup before it runs, so it resumes in hours to days."
-      },
-      {
-        "t": "It falls short: warm sites are meant for minor systems",
-        "ok": false,
-        "item": "i3-4-09c1e446",
-        "why": "The system's importance is not the problem; the time to restore and set up the site is."
-      }
-    ],
-    "detail": "within 15 minutes",
-    "runner": null,
-    "edge": null,
-    "explain": "A warm site has equipment but not current data, so recovery there takes hours to days. A target of minutes needs a site that is already running with current data, a hot site. Backing up more often changes the data lost, not the time to resume.",
-    "source": {
-      "card": "definition",
-      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
-    }
-  },
-  {
     "id": "i3-4-381665e2.0",
     "item": "i3-4-381665e2",
     "obj": "3.4",
@@ -1933,7 +1882,7 @@
     "item": "i3-4-381665e2",
     "obj": "3.4",
     "slot": 1,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "115rmmb",
     "kind": "definition",
     "level": 1,
@@ -1942,38 +1891,38 @@
     "neg": false,
     "stem": "",
     "bullets": [],
-    "ask": "What sets the minimum distance for dispersed copies?",
+    "ask": "Which of the following describes an availability zone in a cloud provider's layout?",
     "artifact": null,
     "options": [
       {
-        "t": "The area the main site's hazards could reach",
+        "t": "A data center group with its own power, inside one region",
         "ok": true,
         "item": "i3-4-381665e2",
-        "why": "The alternate site and backups go outside the area that the hazards able to strike the main site could affect."
+        "why": "A zone is a separate group of data centers inside one region, with power, cooling and networking independent of the other zones."
       },
       {
-        "t": "The delay the copying link can tolerate",
+        "t": "An area holding several of a provider's data center groups",
         "ok": false,
         "item": "i3-4-381665e2",
-        "why": "Delay grows with distance, so it limits how far a copy can go, not how far it must go."
+        "why": "An area holding several data center groups is a region; the zones are the groups inside it."
       },
       {
-        "t": "The borders the data must stay within",
+        "t": "A single server room sharing one power feed and network",
         "ok": false,
         "item": "i3-4-381665e2",
-        "why": "Data sovereignty rules cap where a copy may go; they do not say how far it must be."
+        "why": "A zone is a whole data center group with independent power and networking, not one room on a shared feed."
       },
       {
-        "t": "A fixed figure from a published standard",
+        "t": "A customer's own data center linked to a provider's region",
         "ok": false,
-        "item": "i3-4-381665e2",
-        "why": "No single figure fits every site; the hazards around the main site decide."
+        "item": null,
+        "why": "A customer's own site joined to a region is a hybrid setup; zones belong to the provider."
       }
     ],
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "Dispersion starts from the main site's regional hazards: the alternate site and at least one backup go outside the area those hazards could affect. Latency and data sovereignty pull the other way, limiting how far copies can go.",
+    "explain": "Availability zones are separate data center groups inside one cloud region, each with independent power, cooling and networking, so a local failure in one leaves the others running. A region holds several zones; surviving a region-wide event takes a second region.",
     "source": {
       "card": "keyPoints",
       "chapter": "Geographic dispersion of sites and backups"
@@ -6478,50 +6427,50 @@
     "item": "i3-4-379545dc",
     "obj": "3.4",
     "slot": 4,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "1ijgzbr",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "After a disk failure, a travel agency restored its booking data from last night's backup onto a new server. The rebuild then stalled for two days while staff tried to get the booking application running on it.",
+    "stem": "An accounting firm uploads its only backups every hour to cloud storage. At a peer firm, ransomware used a stolen administrator login to erase that firm's cloud backups.",
     "bullets": [],
-    "ask": "What should the agency's backups also have covered?",
+    "ask": "Which setting would keep the firm's copies safe from that attack?",
     "artifact": null,
     "options": [
       {
-        "t": "The application's older data versions",
-        "ok": false,
-        "item": "i3-4-379545dc",
-        "why": "The data was already restored; what was missing was the software to run it."
-      },
-      {
-        "t": "The application's installers and licenses",
+        "t": "Locking each copy against change for 30 days",
         "ok": true,
         "item": "i3-4-379545dc",
-        "why": "Backups cover the systems as well as the data, so the program can be reinstalled and run on a new server."
+        "why": "A copy locked for a set time cannot be changed or erased, even with an administrator login, so it survives the attack."
       },
       {
-        "t": "The application's error logs",
+        "t": "Keeping 30 days of earlier versions of each copy",
         "ok": false,
-        "item": null,
-        "why": "Logs show what happened; they cannot reinstall the program."
+        "item": "i3-4-379545dc",
+        "why": "Earlier versions sit in the same storage, and the stolen login can delete them along with the latest copy."
       },
       {
-        "t": "The application's usage reports",
+        "t": "Encrypting each copy before it is uploaded",
         "ok": false,
-        "item": null,
-        "why": "Reports describe how the program was used; they install nothing."
+        "item": "i3-4-95d90355",
+        "why": "Encryption keeps the copies secret, but the stolen login can still erase them."
+      },
+      {
+        "t": "Copying each upload to another region of the account",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "The other region is reached with the same login, so the attacker can erase those copies too."
       }
     ],
-    "detail": "get the booking application running",
+    "detail": "used a stolen administrator login to erase",
     "runner": null,
     "edge": null,
-    "explain": "Backups are copies of data and systems. Installers and licenses are kept along with the data, so a system can be rebuilt on new hardware, not only its data restored.",
+    "explain": "Ransomware that holds an administrator login erases every copy that login can reach, wherever it is. An immutable copy, locked against change or deletion for a set time, survives it. Earlier versions, encryption and another region all stay within the login's reach.",
     "source": {
-      "card": "definition",
-      "chapter": "Backup recovery and restore testing"
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
     }
   },
   {
@@ -7971,7 +7920,7 @@
     "item": "i3-4-0c39a8dc",
     "obj": "3.4",
     "slot": 3,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "117gyz",
     "kind": "scenario",
     "level": 1,
@@ -7996,10 +7945,10 @@
         "why": "Restoring while the way in is still open lets the attackers hit the restored systems again."
       },
       {
-        "t": "First restore onto new hardware, then close the way in",
+        "t": "First restore the most critical systems, then the rest",
         "ok": false,
         "item": "i3-4-0c39a8dc",
-        "why": "New hardware does not close the way in; the attackers can reach the restored systems the same way."
+        "why": "Priority order is right for the restores, but with the way in still open each restored system can be hit again."
       },
       {
         "t": "First wipe and reinstall the systems, then restore",
@@ -8073,7 +8022,7 @@
     "item": "i3-4-0c39a8dc",
     "obj": "3.4",
     "slot": 5,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "117gyz",
     "kind": "scenario",
     "level": 2,
@@ -8086,10 +8035,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Golden images built to start on the new models",
+        "t": "Golden images tested on the models a supplier stocks",
         "ok": true,
         "item": "i3-4-0c39a8dc",
-        "why": "Images prepared for the hardware that will be available start on it, so systems can be rebuilt there."
+        "why": "Images checked against the hardware that can be bought after a disaster run on it, so the servers can be rebuilt."
       },
       {
         "t": "Disk images taken with the servers shut down",
@@ -8375,57 +8324,6 @@
     }
   },
   {
-    "id": "i3-4-f4565630.5",
-    "item": "i3-4-f4565630",
-    "obj": "3.4",
-    "slot": 5,
-    "rev": 3,
-    "cardSig": "lt9vtt",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A mail-order retailer is building a recovery site 2,500 km from its main data center. Its plan allows up to five minutes of lost orders, and order entry must not slow down.",
-    "bullets": [],
-    "ask": "Which replication setting fits, and what does it accept?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Asynchronous, accepting that orders in transit can be lost",
-        "ok": true,
-        "item": "i3-4-f4565630",
-        "why": "Writes are confirmed at once and sent afterwards, so long distance adds no delay and only changes still on the way are at risk."
-      },
-      {
-        "t": "Asynchronous, accepting no loss of a confirmed order",
-        "ok": false,
-        "item": "i3-4-f4565630",
-        "why": "No loss of a confirmed order is what synchronous replication gives; asynchronous can lose changes still on the way."
-      },
-      {
-        "t": "Synchronous, accepting no loss of a confirmed order",
-        "ok": false,
-        "item": "i3-4-f4565630",
-        "why": "Each write would wait for the site 2,500 km away, slowing every order the plan says must not slow."
-      },
-      {
-        "t": "Synchronous, accepting that orders in transit can be lost",
-        "ok": false,
-        "item": "i3-4-f4565630",
-        "why": "Synchronous replication confirms a write only once both sites have it, so nothing confirmed is in transit."
-      }
-    ],
-    "detail": "up to five minutes of lost orders",
-    "runner": null,
-    "edge": null,
-    "explain": "The mode follows the recovery point objective and the distance. Synchronous replication loses nothing but needs a short, low-delay link; asynchronous works over long distances without slowing writes, at the cost of the changes still in flight.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Replication (synchronous and asynchronous)"
-    }
-  },
-  {
     "id": "i3-4-48d966c0.0",
     "item": "i3-4-48d966c0",
     "obj": "3.4",
@@ -8481,7 +8379,7 @@
     "item": "i3-4-48d966c0",
     "obj": "3.4",
     "slot": 1,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "rf5vsn",
     "kind": "definition",
     "level": 1,
@@ -8509,7 +8407,7 @@
         "t": "It logs the change, then applies it at restart",
         "ok": false,
         "item": "i3-4-48d966c0",
-        "why": "The change is applied right away; the journal is read at restart only to finish or undo interrupted changes."
+        "why": "The change is applied in normal running; the journal is read at restart only to finish or undo interrupted changes."
       },
       {
         "t": "It applies the change, then logs it at a checkpoint",
@@ -8930,57 +8828,6 @@
     "runner": null,
     "edge": null,
     "explain": "Dual power supplies only help if they are fed independently. Critical equipment gets its supplies on separate circuits, so one tripped circuit does not take it down.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "UPS vs generator vs redundant power (comparison)"
-    }
-  },
-  {
-    "id": "i3-4-627a7b0d.4",
-    "item": "i3-4-627a7b0d",
-    "obj": "3.4",
-    "slot": 4,
-    "rev": 3,
-    "cardSig": "9jf102",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A data center manager proposes dropping the generator. Every server has dual power supplies on separate circuits, fed by two utility feeds through a UPS.",
-    "bullets": [],
-    "ask": "Which assessment of the manager's proposal is accurate?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "It holds: two utility feeds rarely fail at once",
-        "ok": false,
-        "item": "i3-4-627a7b0d",
-        "why": "A storm or grid failure can cut every feed in the area at once, and then every supply loses power."
-      },
-      {
-        "t": "It holds: the UPS can stand in for the generator",
-        "ok": false,
-        "item": "i3-4-adfa5a90",
-        "why": "A UPS lasts minutes; an outage of hours or days needs a generator behind it."
-      },
-      {
-        "t": "It fails: supplies and feeds all stop without utility power",
-        "ok": true,
-        "item": "i3-4-627a7b0d",
-        "why": "Dual supplies, circuits and feeds cover the failure of one of them; none of them makes power when the utility is down."
-      },
-      {
-        "t": "It fails: the generator also covers failed power supplies",
-        "ok": false,
-        "item": "i3-4-0dbb5d2d",
-        "why": "A failed supply inside a server is covered by its second supply; the generator covers loss of utility power."
-      }
-    ],
-    "detail": "fed by two utility feeds through a UPS",
-    "runner": null,
-    "edge": null,
-    "explain": "Each power layer covers a different failure. Redundant supplies, circuits and feeds keep a server up when one of them fails, but do nothing if all utility power is lost; the UPS bridges minutes and the generator runs for hours or days.",
     "source": {
       "card": "keyPoints",
       "chapter": "UPS vs generator vs redundant power (comparison)"
