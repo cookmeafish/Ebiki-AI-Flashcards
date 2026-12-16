@@ -15,7 +15,7 @@ mirrors it) and A2 (portable modules) apply.
 **Goal:** a machine-local mirror of the Anki collection, refreshed by the one writer server, and a shadow check that
 logs every difference between the mirror's answer and Anki's live answer.
 **Done when:**
-- `npx vitest run src/cards/core src/server/ankiMirror` passes, including: a failed read and a partial read leave the
+- `npx vitest run src/cards` passes, including: a failed read and a partial read leave the
   mirror unchanged; a new collection key parks the old mirror;
 - `npx vitest run` and `npx vite build` pass;
 - a drive against the fake AnkiConnect (Task D) studies, edits and adds cards with ZERO lines in
@@ -63,7 +63,8 @@ reps, lapses, left, mod`), `notes.json` (by note id: `noteId, modelName, tags, f
 - Tests: each keep reason; park; add, change and drop; a second plan over the applied result changes nothing.
 - Added to `PURE_APP` in `src/platform/platform.test.js`.
 
-### Task B: disk adapter and refresher (`src/cards/core/adapters/fsNode.js`, `src/server/ankiMirror.js` + tests)
+### Task B: disk adapter and refresher (`src/cards/core/adapters/fsNode.js`, `src/cards/anki/mirror.js` + tests; it sits in the Anki backend because the
+facade test allows Anki search syntax only there, and the page never imports it)
 - `loadMirror(dir)`: an unreadable or damaged file is `{ ok: false }`, and the refresh then does nothing (never
   rebuilds over it until a full read succeeds AND the old files are set aside as `.corrupt-<stamp>`).
 - `refreshMirror({ ask, load, save, now })`: `ask(action, params)` calls AnkiConnect. First `getActiveProfile` (null
