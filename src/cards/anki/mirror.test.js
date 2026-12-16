@@ -205,6 +205,16 @@ describe('refreshMirror: files', () => {
     expect(parked.some((p) => p.includes('-corrupt-'))).toBe(true)
     expect(Object.keys(mirror().cards)).toHaveLength(3)
   })
+  it('a mirror file held open for a moment (a passing read error) never shrinks or parks the mirror', async () => {
+    await run(fakeAnki().ask)
+    let fails = 1
+    const flaky = (f) => { if (fails && f.endsWith('cards.json')) { fails--; const e = new Error('busy'); e.code = 'EBUSY'; throw e } return readUtf8(f) }
+    const r = await run(fakeAnki({ cardOver: { 21: { interval: 70, mod: 1700000100 } } }).ask, { readUtf8: flaky })
+    expect(r.done).not.toBe('kept')
+    expect(Object.keys(mirror().cards).sort()).toEqual(['21', '22', '23'])
+    expect(mirror().cards[21].interval).toBe(70)
+    expect(fs.existsSync(path.join(mirrorRoot(storeDir), '.parked'))).toBe(false)
+  })
   it('a damaged current.json is replaced after a good read', async () => {
     await run(fakeAnki().ask)
     fs.writeFileSync(path.join(mirrorRoot(storeDir), 'current.json'), 'nonsense')

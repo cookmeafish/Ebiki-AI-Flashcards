@@ -102,10 +102,14 @@ export async function refreshMirror({ ask, storeDir, fs, readUtf8, writeFileAtom
   let switched = false
   if (resolved.key !== mirror?.key) {
     // Another collection (a profile switch, or one replaced): its own folder, never mixed into this one.
+    // Also the current key whose first load failed: loaded once more, since a file held open for a moment (antivirus,
+    // the other server's route) is not damage. Only a second failure counts as damaged.
     switched = !!mirror
     const there = loadMirror({ storeDir, key: resolved.key, fs, readUtf8 })
-    if (there.ok) base = there.mirror
-    else { base = null; damaged = { key: resolved.key, error: there.error } }
+    if (there.ok) {
+      base = there.mirror
+      if (damaged?.key === resolved.key) damaged = null
+    } else { base = null; damaged = { key: resolved.key, error: there.error } }
     if (!read.full) {
       read = await readFromAnki({ ask, full: true, known: base, pause })
       if (!read.ok) return { done: 'kept', reason: read.error }
@@ -117,7 +121,7 @@ export async function refreshMirror({ ask, storeDir, fs, readUtf8, writeFileAtom
   if (!holds(holdsLock)) return { done: 'skipped', reason: 'lost the writer lock during the read' }
   if (holds(switching)) return { done: 'skipped', reason: 'data folder switching' }
   if (damaged?.key) parkMirror({ storeDir, key: damaged.key, why: 'corrupt', fs, now })
-  const next = applyChanges(damaged?.key === resolved.key ? null : base, plan)
+  const next = applyChanges(base, plan) // the same base the plan was made against (else only changed rows survive)
   if (plan.same && !damaged && !switched) saveMeta({ storeDir, mirror: next, fs, writeFileAtomic })
   else saveMirror({ storeDir, mirror: next, fs, writeFileAtomic })
   if (switched || damaged) pruneMirrors({ storeDir, keepKey: resolved.key, fs })

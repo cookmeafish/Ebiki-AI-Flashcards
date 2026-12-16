@@ -135,6 +135,16 @@ every diff. Tasks C and D touch the live study path and the real app, so I write
   - error text never quotes file contents; a damaged `current.json` is rewritten after a good read (A, B L2);
   - the log follows `EBIKI_LOCAL_DIR` (A); the page hook skips answers over 200 rows and posts after the caller has its
     answer (B L3); a template added to a known note re-reads that note (B L6).
+- Reviewer A's second pass (data safety, on the fix diff) confirmed every fix and found N1: a passing read error
+  (a file held open) made the rebuild save only the changed rows. Fixed with a failing test first (the plan is applied
+  to the base it was made against; a mirror that loads on a second try is not damaged), and A confirmed it closed.
+  Left (low, bounded to 2 copies): a passing read error in the same refresh as the oldest note's deletion still parks
+  a good mirror, which costs one re-read.
 - Not changed: `writeFileAtomic`'s non-atomic fallback is the app-wide helper (A low; out of this phase); an app folder
-  on a share shares its mirror (A low; the same holds for every machine-local file there); no "Anki reachable again"
+  on a share shares its mirror (A low; the same holds for every machine-local file there). In Phase 2 the mirror is
+  only a rebuildable copy of Anki: no answer is ever stored in it (answers go to Anki live), and only the server
+  holding that folder's writer lock writes, so the worst case is a mirror read from the other computer's Anki, i.e.
+  false diffs in the log and a re-read. It can lose no learner answer. DUE BEFORE PHASE 3, like M2: the outbox that will
+  hold answers before they reach Anki must be per device (keyed by device id, never one file in a shared app folder),
+  or a second computer's write could lose an answer; no "Anki reachable again"
   trigger yet (B L4: a page report or the 5-minute timer starts the next read).

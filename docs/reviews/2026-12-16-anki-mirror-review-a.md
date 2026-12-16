@@ -129,3 +129,81 @@ key folder (same profile name and oldest note after an AnkiWeb sync). Rare setup
   Connect does not route `/api/anki-mirror` into the `/api/anki` proxy (prefix ends at `/` or `.`).
 - **The page hook** (src/cards/anki/index.js) is fire and forget, at most once per action per 10 s, never awaited,
   and cannot throw into the study path.
+
+## Second pass (fixes in 63965d6d8..6868e5eae)
+
+Read `git diff 63965d6d8 6868e5eae -- src/cards vite.config.js` against the plan's "Done (2026-12-16)" list. One
+scenario was run in a scratch store (outside the repo) with the real `refreshMirror` and fsNode adapter and a stub
+AnkiConnect; nothing in the worktree was changed except this section.
+
+### Earlier findings
+
+| Finding | Verdict | Notes |
+|---|---|---|
+| M1 `.parked` without bound | Confirmed, with one gap | A profile switch now moves `current.json` to that key's own folder (mirror.js:103-113); nothing is parked. Parks happen only for a damaged copy after a good read, newest 2 kept; at most 3 mirror folders (fsNode.js:105-117). Deleting the oldest note keeps the key while half the notes are shared (mirrorPlan.js:39-53). Gap: a TRANSIENT read error (EBUSY/EPERM/EMFILE) still counts as damaged and parks a good mirror (fsNode.js:29, mirror.js:94); it is now bounded, so it is low. It is also the trigger for N1 below. |
+| M2 empty guard bypassed | Confirmed | `resolveKey` keeps on empty id lists from the SAME profile over a mirror with rows (mirrorPlan.js:42), before any key change; the plan repeats the check (:62). An empty answer from a DIFFERENT profile becomes that profile's own folder; the first mirror's folder stays untouched. |
+| M3 forced refresh unlimited | Confirmed | At most once a minute (mirrorRoute.js `FORCED_EVERY_MS`); the parsed mirror is reused until meta.json's gen or readAt changes. |
+| L1 lock only at start | Confirmed | `holdsLock` and `switching` are asked again right before the park/save (mirror.js:117-118); the park, save and prune after it are synchronous, so nothing can move in between. |
+| L2 mixed generations | Confirmed | cards.json and notes.json carry `{ gen, rows }`, meta.json the same gen; a load with any mismatch or no gen is damaged (fsNode.js:62-63). Crash after cards.json: loads as damaged and is rebuilt after a good read. Crash after meta but before current.json on a switch: current.json still names the old, intact folder; the new folder is complete and is found by key next time. |
+| L4 card text in errors | Confirmed | `readJson` never passes `e.message` from JSON.parse on (fsNode.js:27-31). |
+| L5 log path | Confirmed | The log follows `localDir` (vite.config.js). |
+| L3, L6 | Not changed, as the plan says | Unchanged risk, still low. |
+
+### Points asked about
+
+- **pruneMirrors (fsNode.js:105-117): confirmed safe.** It deletes only (a) entries inside `anki-mirror/.parked`
+  past the newest 2 and (b) non-dot DIRECTORIES directly inside `anki-mirror/` other than `keyDirName(keepKey)`,
+  past the newest 2 by mtime. Names come from `readdirSync` (no separators), `withFileTypes` skips symlinks and files
+  (current.json), and the call is made only right after `saveMirror`/`saveMeta` wrote `current.json` = `keepKey`
+  (mirror.js:121-123), so the current mirror is never removed and nothing outside `anki-mirror/` is reachable. A
+  locked file on Windows stops the prune quietly (best effort). Removing a fourth profile's mirror is by design (a
+  copy of Anki, rebuilt on that profile's next read).
+- **Switched branch: confirmed.** The old mirror is never parked or written; the new key's folder is loaded as the
+  base, a failed load there is parked only for that key, and an incremental read is redone as a full read before
+  planning over the new base.
+- **Damaged branch: NOT confirmed; see N1.**
+- **saveMeta same-generation write: confirmed.** Used only when `plan.same && !damaged && !switched`, i.e. no row,
+  deck or note-type name changed against the base just loaded and verified; `applyChanges` keeps that base's `gen`,
+  so meta.json is rewritten with the gen cards.json and notes.json already carry; a missing gen or folder falls back
+  to a full `saveMirror`. A crash during it leaves the old meta (atomic rename).
+- **Generation check in loadMirror: confirmed** (see L2 above). A format-1 mirror from the earlier build loads as
+  damaged and is parked once after a good read (bounded to 2): acceptable for an unreleased cache.
+- **Lock asked again before the write: confirmed** (L1 above).
+
+### New finding
+
+**N1 (medium). A transient read error makes the refresh save a mirror that holds only the changed rows.**
+mirror.js:94, 106-108, 114, 120.
+Sequence: the first `loadMirror` of the current key fails for a passing reason (cards.json held open: EBUSY or
+EPERM on Windows from antivirus or the second, read-only Ebiki server's route). `damaged = { key: cur.key }`,
+`mirror = null`, so a full read runs. Since `mirror` is null, `resolved.key !== mirror?.key` is true, so the same
+folder is loaded again as `there`; by now the file is free, it loads fine, and `base` = the whole good mirror, but
+`damaged` is NOT cleared. The plan is computed against that full `base` (so `putCards` holds only rows that differ
+from it), then line 120 applies it to `null` because `damaged.key === resolved.key`. The saved mirror holds only the
+changed rows, with a fresh gen and `fullAt = now`, and loads as valid; the good copy is parked.
+Reproduced in a scratch store: 5 cards in the mirror, one card's mod changed in Anki, cards.json read fails once ->
+result `rebuilt`, saved mirror has **1 card**, `ok: true`, `fullAt` set. The next refresh puts the missing rows back
+(an incremental read treats a row the mirror lacks as changed), so today it is a few minutes of a wrong mirror and
+diff lines in the log. In Phase 3, where the app answers from the mirror, that would be missing cards served as
+truth.
+Fix: plan over exactly the base that is applied. For example, when `there` loads ok for `damaged.key`, clear
+`damaged` (the folder is fine), or compute `const applyBase = damaged?.key === resolved.key ? null : base` before
+`planMirrorRefresh` and pass `applyBase` to both. Add a test: current mirror's first load throws EBUSY, second load
+succeeds, Anki has one changed card -> every card is still in the saved mirror (and, ideally, nothing parked).
+Also consider one retry of a read error (not a parse error) before calling a mirror damaged, which closes the M1 gap.
+
+### N1 fix check (uncommitted change to src/cards/anki/mirror.js)
+
+- **N1: closed.** `applyChanges(base, plan)` now uses the same `base` passed to `planMirrorRefresh`, on every branch:
+  current key (base = loaded mirror), switch (base = that key's folder or null), damaged (base = null), and
+  retried load (base = the reloaded mirror). No branch plans against one base and applies to another. The scratch
+  scenario that left 1 of 5 cards now keeps all 5 and parks nothing; `npx vitest run src/cards` 98 passed.
+- **M1 gap: closed for the usual case, with one narrow case left (low).** A passing read error on the current key is
+  retried once (after the Anki read) and, if the retry succeeds, nothing is parked and the refresh saves normally
+  (`saveMeta` with the same gen when nothing changed, which is consistent because base is the reloaded mirror).
+  Left: the retry loads `resolved.key`, which with `mirror = null` is `collectionKey(...)` (profile + smallest LIVE note
+  id). If the mirror kept an older key because its oldest note was deleted (the "mostly shared" rule), the keys differ,
+  the retry looks in an empty folder, and the good mirror is still parked and rebuilt under the new key. Nothing is
+  wrong in the result (a full read over an empty base), only one needless park (bounded to 2) and a key change. Fix if
+  wanted: when `damaged.key` is set, retry `loadMirror(damaged.key)` itself and, if it loads, use it as `mirror` before
+  `resolveKey`.
