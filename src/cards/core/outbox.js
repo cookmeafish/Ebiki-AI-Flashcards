@@ -52,7 +52,8 @@ export function transition(item, ev, at) {
   if (ev.type === 'send') out.sentAt = at
   if (ev.type === 'recorded') out.sentEase = ev.ease
   if (ev.type === 'refused') out.reason = ev.reason
-  if (ev.type === 'conflict') out.otherReview = ev.review
+  // A new conflict asks the learner again: an earlier "Add mine too" and its saved reading no longer stand.
+  if (ev.type === 'conflict') { out.otherReview = ev.review; delete out.recordAnyway; delete out.followUpPre }
   if (ev.type === 'recordAnyway') out.recordAnyway = true
   if (ev.type === 'keepForLater') { out.waitDue = true; delete out.reason }
   return out

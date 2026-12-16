@@ -13498,7 +13498,8 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }
     const directOnly = ratingsToSync.filter((cs) => !maybeQueued(cs) && !studySyncedIdsRef.current.has(cs.cardId))
     if (directOnly.length < ratingsToSync.length) {
-      if (!directOnly.length) return { synced: 0, failed: 0 }
+      // Only cards still in doubt are left: not saved, so leaving the session asks first (never a quiet loss).
+      if (!directOnly.length) return ratingsToSync.some(maybeQueued) ? { synced: 0, failed: 0, offline: true, notSaved: true } : { synced: 0, failed: 0 }
       ratingsToSync = directOnly
     }
 
@@ -13621,11 +13622,24 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       // noDeviceId / noCollection: said on the study screen, and the answers take the direct path instead
       if (body.status === 409 && body.code) {
         // A refusal wrote nothing: this call's own marks go. A card marked by an EARLIER call whose reply was lost
-        // may be in the queue: it leaves the mark only when the queue's status says it holds no answer for it.
+        // may be in the queue: it leaves the mark only when the queue's status lists no item under ITS key (by key,
+        // never by card: another session's settled item for the card kept the mark all session).
         for (const cs of list) if (!markedBefore.has(cs.cardId)) outboxMaybeRef.current.delete(cs.cardId)
         if (markedBefore.size) {
           const s = await srs.queueStatus()
-          if (s?.ok && Array.isArray(s.heldCards)) { const held = new Set(s.heldCards); for (const id of markedBefore) if (!held.has(id)) outboxMaybeRef.current.delete(id) }
+          if (s?.ok && Array.isArray(s.keys)) {
+            const keys = new Set(s.keys)
+            for (const id of markedBefore) {
+              if (!keys.has(`r-${run}-${id}`)) { outboxMaybeRef.current.delete(id); continue }
+              // It IS in the queue: handed over, the queue sends it (with the switch off too). Locked here like any hand-off.
+              studySyncedIdsRef.current.add(id)
+              outboxHandedRef.current.set(id, Date.now())
+              const mark = (c) => (c.cardId === id && !c.noSync ? { ...c, synced: true, outbox: true } : c)
+              studyCardStateRef.current = studyCardStateRef.current.map(mark)
+              setStudyCardState((prev) => prev.map(mark))
+              outboxMaybeRef.current.delete(id)
+            }
+          }
         }
         try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { /* see above */ }
         setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code }

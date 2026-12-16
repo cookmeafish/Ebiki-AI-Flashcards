@@ -384,6 +384,32 @@ describe('at-most-once on the Add mine too and correction paths (review of the f
     expect(items().k6.state).toBe('pending')
     expect(answers(anki.calls)).toEqual([])
   })
+  it('a kept follow-up never steps over a review made elsewhere after the one the learner accepted: back to the learner', async () => {
+    const accepted = 1_700_000_300_000
+    const later = 1_700_000_800_000 // the phone reviewed the card again while the follow-up waited
+    const anki = fakeAnki({ log: { 8: [{ id: accepted, ease: 1 }, { id: later, ease: 3 }] } })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: { ...conflicted('k8', 8), followUpPre: { interval: 4, factor: 2300 } } })
+    await drainWith(anki).run()
+    const k8 = items().k8
+    expect(k8).toMatchObject({ state: 'conflict', otherReview: { id: later } })
+    expect(k8.recordAnyway).toBeUndefined()
+    expect(k8.followUpPre).toBeUndefined() // a new "Add mine too" reads the card again
+    expect(steps(anki)).toEqual([])
+  })
+  it('a correction queued after its dropped answer was removed goes too, never sent for an answer Anki never got', async () => {
+    const anki = fakeAnki({ due: [9] })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: transition(transition(item('r9', 9), { type: 'conflict', review: { id: 9, ease: 3 } }, 1), { type: 'drop' }, 2) })
+    await drainWith(anki, { mirrorReadAt: () => Date.now() + 10 ** 12 }).run() // the copy was read long after: removed
+    expect(items().r9).toBeUndefined()
+    put(correction('c9', 9, 'r9'))
+    await drainWith(anki).run()
+    expect(items().c9.state).toBe('dropped')
+    expect(answers(anki.calls)).toEqual([])
+  })
+  it('the status lists every answer key on disk (the page clears its marks by key, not by card)', () => {
+    put(item('r-1-10', 10), item('r-2-10', 10))
+    expect(drainWith(fakeAnki()).status().keys.sort()).toEqual(['r-1-10', 'r-2-10'])
+  })
   it('Add mine too for a card deleted since: refused as deleted (an empty cardsInfo entry), never retried forever', async () => {
     const anki = fakeAnki({ deleted: [7] })
     writeItem({ storeDir: dir, fs, writeFileAtomic, item: conflicted('k7', 7) })

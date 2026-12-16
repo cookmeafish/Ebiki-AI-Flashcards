@@ -13,7 +13,7 @@
 import { recordRatingsWith, correctRatingWith } from './record.js'
 import { compileQuery } from './query.js'
 import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor, correctionHeld, mayRemove } from '../core/outbox.js'
-import { readItems, writeItem, removeItem } from '../core/adapters/outboxFs.js'
+import { readItems, writeItem, removeItem, droppedKeys } from '../core/adapters/outboxFs.js'
 
 export const PULL_EVERY_MS = 10 * 60 * 1000
 const LIVE = new Set(['unchanged', 'updated', 'switched', 'rebuilt']) // refresh outcomes that read the live Anki
@@ -56,6 +56,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
     if (!holdsLock()) return { done: 'skipped', reason: 'not the writer' }
     if (switching()) return { done: 'skipped', reason: 'data folder switching' }
     let { items } = load()
+    const dropped = droppedKeys({ storeDir, fs, now, prune: true }) // answers dropped and already removed
 
     // 2. settled answers leave
     const readAt = mirrorReadAt() || 0
@@ -104,12 +105,15 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       // A correction whose answer was dropped (also one queued after the drop) has nothing to correct: it goes too,
       // instead of waiting forever for an answer that will never be in Anki.
       const answer = it.kind === 'correctRating' && it.forKey ? items.find((i) => i.key === it.forKey) : null
-      if (answer?.state === 'dropped') { step(it, { type: 'dropWith' }); continue }
+      const answerDropped = answer ? answer.state === 'dropped' : it.kind === 'correctRating' && !!it.forKey && dropped.has(it.forKey)
+      if (answerDropped) { step(it, { type: 'dropWith' }); continue }
       if (correctionHeld(it, items)) continue // its answer is not in Anki yet: the correction waits with it
-      // A correction of an answer the learner chose to add ("Add mine too"): the review elsewhere that made it a
-      // conflict was already seen and accepted, so only a review newer than that one asks again.
-      const seen = answer?.recordAnyway && Number(answer.otherReview?.id) > it.basedOnAt ? { ...it, basedOnAt: Number(answer.otherReview.id) } : it
-      const other = isConflict(seen, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
+      // "Add mine too", and a correction of such an answer: the review elsewhere that made it a conflict was already
+      // seen and accepted, so only a review NEWER than that one asks again (a follow-up kept from days ago must not
+      // step over the phone's later review: it goes back to the learner as a conflict, its saved reading cleared).
+      const accepted = it.recordAnyway ? it : answer?.recordAnyway ? answer : null
+      const base = accepted ? Math.max(it.basedOnAt, Number(accepted.otherReview?.id) || 0) : it.basedOnAt
+      const other = isConflict({ ...it, recordAnyway: false, basedOnAt: base }, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
       if (other) { step(it, { type: 'conflict', review: other }); continue }
       if (it.kind === 'correctRating' && !it.preSchedule && !answer?.followUpPre) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
       if (it.waitDue) {
@@ -243,6 +247,9 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       const other = liveKey ? waiting.filter((i) => i.collectionKey !== liveKey).length : 0
       return {
         ok: true, counts, damaged: r.damaged, waitingAnkiWeb,
+        // Every answer key on disk: the page clears a "maybe queued" mark by ITS key (another session's item for the
+        // same card kept a mark by card id for the whole session).
+        keys: r.items.map((i) => i.key),
         oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
         // Which cards wait (the learner asked "which ones?"): the newest 50, answers only (a correction rides with its).
         waitingList: waiting.filter((i) => i.kind === 'rating').sort((a, b) => b.answeredAt - a.answeredAt).slice(0, 50)

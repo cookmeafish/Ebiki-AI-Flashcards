@@ -70,3 +70,54 @@ Scope: read-only review of `git diff 53ecac771..15e9aef4e`, code only; I edited 
 | 4 | A dropped answer holds its correction forever | Partly confirmed | Resolve "drop" already drops the answer's pending corrections (`dropWith`, since 53ecac771). The gap: a correction queued AFTER the drop; the drain now drops it too. | outboxDrain "a correction waits while its answer is a conflict, and is dropped with it"; "a correction queued after its answer was dropped goes with it" (new, fails on 15e9aef4e) |
 | 5 | A correction after "Add mine too" rewrites the other device's review | Confirmed, fixed | The correction steps from the answer's `followUpPre`. Writing the test found a second bug: such a correction was always a conflict (the accepted review elsewhere, and the answer's own key-derived row, counted against it). Now the accepted review is the baseline and `oursFor` knows the key-derived rows. | outboxDrain "a correction of an Add mine too answer steps from that answer's reading..." (fails on 15e9aef4e) |
 | 6 | "deleted" on a profile switch; follow-up path retried a deleted card forever | Confirmed, fixed | A missing card is refused as deleted only after a fresh read shows the same collection; the follow-up path tests `!c.cardId` like the batch path. | outboxDrain "every card reading as missing because the profile changed mid-send..." and "Add mine too for a card deleted since..." (both fail on 15e9aef4e) |
+
+
+## Second pass (`git diff 9e83eebd4..c0470af5f`), unchanged
+
+Verdict: no, not yet safe to merge for at-most-once, because of finding A. Finding A is the only one I would hold the merge for; B and C are small fixes worth taking in the same pass. I edited nothing; this is a read of `git diff 9e83eebd4..c0470af5f` plus the surrounding code in c0470af5f.
+
+**Status of my six findings**
+1. Closed for a lost reply or a crash. `followUpPre` is saved before the first send, so a resend writes the same interval. `settleFromRevlog` and `oursFor` now recognise our own key-derived review row, so the resend is settled as recorded. The fix opens one new risk (A below).
+2. Closed. A card whose hand-off got no reply never takes the direct path. The `ratingsToSync` reassignment is correct: `directOnly` excludes both marked and already-handed cards, and the switch-on case returns before the direct path. The marks survive a reload, and `runId` is restored from the snapshot, so a retry uses the same key and gets `existed`.
+3. Closed. `beginStudy` sets `studyBasedOnAtRef` from `r.readAt` on the `/offline-cards` branch (Appc.jsx:9915), keeps it in the snapshot, and both the answer and the correction appends use it.
+4. Closed while the dropped answer's file still exists (`dropWith`). One gap remains (B below).
+5. Closed. The correction steps from the answer's `followUpPre`, and its conflict baseline is the accepted `otherReview.id`.
+6. Closed. "Deleted" is decided only after `sameCollection()`. A follow-up uses the `!c.cardId` test, so an `{}` reply reads as missing.
+
+**New findings, most important first**
+
+**A. MEDIUM: a saved `followUpPre` can overwrite a later review from another device.** outboxDrain.js, the `followUp` branch, and outbox.js `isConflict`, which returns false for any `recordAnyway` item.
+- Scenario: "Add mine too", then `followUpPre` is saved. `setDueDate` throws because Anki closes. The item goes `uncertain`, finds no row, and goes back to `pending`.
+- Days later the phone reviews the card again. The next run skips the conflict check and steps from the old `followUpPre`. That rewrites the schedule the phone's newer review set, the overwrite finding 2 of my last pass warned about, now through "Add mine too".
+- Before this change, the follow-up read the schedule fresh on each attempt (which caused double steps); now it can be stale.
+- Fix: give the follow-up the same baseline as the correction. Check conflicts for reviews newer than `otherReview.id` and not ours, instead of skipping the check. If there is one, return the item to `conflict` and clear `followUpPre`.
+
+**B. LOW-MEDIUM: a correction queued after its dropped answer was removed is sent anyway.** outbox.js `correctionHeld`: an answer missing from disk means "free to go".
+- Scenario: the learner drops a conflict from Settings or another window. More than 10 minutes later, once the copy is read, `mayRemove` deletes the dropped answer.
+- The learner then overturns that card's grade in the still-open session. `correctSyncedRating` does not check `outboxDropped`; the mark is set only in the window that clicked. The correction finds no answer and goes out.
+- Result: a correction review added to a card that never got our answer, stepped from the pre-session schedule.
+- Fix, either:
+  - keep a small tombstone (key and outcome) when an answer is removed, and have `correctionHeld` or the drain drop a correction whose answer's tombstone says `dropped`;
+  - or have `/append` refuse a correction whose `forKey` is not in the queue and was never done.
+
+**C. LOW: a card can stay marked for the whole session, and its answer can be lost when the session ends.** App.jsx about line 13628.
+- After a 409, an earlier mark clears only if `heldCards` does not list the card. `heldCards` is per card, not per key, so another session's `done` or `dropped` item for that card keeps the mark. A failed `queueStatus` does too.
+- While the 409 lasts (`noDeviceId` lasts the whole server session), the card is retried through the queue, never sent directly, never handed.
+- `exitStudy` and `beginStudy` clear the marks, and the answer may never be recorded.
+- This is not a double. It is a quiet loss, unless the exit's unsynced warning catches these cards; I did not check that.
+- Fix: have `/status` report the held keys (`r-<run>-<card>`) and clear by key. When a card stays marked at exit, say so instead of dropping it.
+
+**Checked and fine**
+- Saving `followUpPre` before the send: a failed save throws before anything goes to Anki (the run fails, nothing is sent), and a crash after the save reuses the same reading.
+- `sameCollection()` in the middle of a send under the lease: it runs before any batch item is marked `sending`. A busy or failed refresh reads as "not the same", so the safe outcome follows: the batch stops, and nothing is refused as deleted. It never re-enters the drain, and the reviewer lease is not needed for the mirror read. Its only cost is time: a full mirror refresh holds the lease.
+- `dropWith` is legal only from pending, conflict or refused, never from `sending` or `uncertain`.
+- A correction of an "Add mine too" answer: the follow-up's own row is in `oursFor` through the key-derived id, so it is not a false conflict.
+- The `notSaved` return with the switch on never reaches the direct path. With the switch off, only the marked cards are kept from the direct path.
+
+## Verdicts (second pass)
+
+| # | Finding | Verdict | What was done | Proof |
+|---|---|---|---|---|
+| A | A kept follow-up's saved reading steps over a later review elsewhere | Confirmed, fixed | A follow-up and a correction of one are checked for reviews newer than the accepted `otherReview.id`; one found makes the item a conflict again and clears `recordAnyway` and `followUpPre`. | outboxDrain "a kept follow-up never steps over a review made elsewhere after the one the learner accepted" (fails on c0470af5f) |
+| B | A correction queued after its dropped answer was removed is sent | Confirmed, fixed | `removeItem` leaves `outbox/dropped/<key>` for a dropped answer (30 days, pruned by the holder); the drain drops a correction whose answer is gone and marked dropped. | outboxDrain "a correction queued after its dropped answer was removed goes too" (fails on c0470af5f) |
+| C | A mark cleared by card, not key; a quiet loss at exit | Confirmed, fixed | The status lists every key; the page clears its mark by `r-<run>-<card>` and locks a card found in the queue as handed over. A sync that leaves only marked cards answers "not saved", so `exitStudy` asks before leaving. | outboxDrain "the status lists every answer key on disk" (fails on c0470af5f); outbox-check D |

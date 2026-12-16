@@ -134,7 +134,31 @@ export function removeItem({ storeDir, item, fs, now = () => Date.now() }) {
   if (!item || !SETTLED.has(item.state)) throw new Error(`outbox: will not remove an answer that is ${item?.state}`)
   const file = itemFile(storeDir, item.key)
   logLine({ storeDir, fs, line: { key: item.key, cardId: item.cardId, outcome: item.state, ...(item.sentEase ? { ease: item.sentEase } : {}), at: now() } })
+  // A dropped answer leaves a marker (its key, empty) for DROPPED_KEEP_MS: a correction of it queued later (from a
+  // session still open in another window) finds that its answer never went into Anki and goes too, instead of
+  // reading "no answer on disk" as "settled, free to go" (at-most-once review 2026-12-16). Written BEFORE the removal.
+  if (item.state === 'dropped') {
+    fs.mkdirSync(droppedDir(storeDir), { recursive: true })
+    fs.writeFileSync(path.join(droppedDir(storeDir), item.key), '')
+  }
   try { fs.unlinkSync(file) } catch (e) { if (e?.code !== 'ENOENT') throw e }
+}
+
+export const DROPPED_KEEP_MS = 30 * 24 * 3_600_000 // longer than any study session lives
+const droppedDir = (storeDir) => path.join(outboxDir(storeDir), 'dropped')
+// Keys of dropped answers removed in the last DROPPED_KEEP_MS. The holder (`prune`) clears older markers.
+export function droppedKeys({ storeDir, fs, now = () => Date.now(), prune = false }) {
+  const dir = droppedDir(storeDir)
+  let names = []
+  try { names = fs.readdirSync(dir) } catch { return new Set() }
+  const out = new Set()
+  for (const name of names) {
+    let age = 0
+    try { age = now() - fs.statSync(path.join(dir, name)).mtimeMs } catch { continue }
+    if (age < DROPPED_KEEP_MS) out.add(name)
+    else if (prune) { try { fs.unlinkSync(path.join(dir, name)) } catch { /* next time */ } }
+  }
+  return out
 }
 
 // G5: answers left in a host-name folder (`host-*`) whose identity names THIS machine's hash are moved into this

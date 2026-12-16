@@ -184,6 +184,14 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
       profile switched mid-send made every card read as missing); the follow-up path uses the same test.
     - 3: already fixed (P1, decision 16): an offline session's `basedOnAt` is the copy's read time.
     Proof: six drain tests that fail on the old code, outbox-check scenario D (a lost hand-off, then the switch off).
+    Confirm pass on those fixes (`9e83eebd4..c0470af5f`): findings 1 to 6 closed; three new ones, fixed:
+    - A: a kept "Add mine too" (and a correction of one) is checked for reviews elsewhere NEWER than the one the
+      learner accepted; one found makes it a conflict again, its saved reading cleared (`transition` conflict drops
+      `recordAnyway` and `followUpPre`). A follow-up kept for days never steps over the phone's later review.
+    - B: a dropped answer leaves a marker (`outbox/dropped/<key>`, 30 days) when its file is removed; a correction
+      queued later for it is dropped, never sent for an answer Anki never got.
+    - C: the status lists every key on disk; the page clears a "maybe queued" mark by its own key (a card in the queue
+      is locked as handed over). A card still in doubt makes the sync answer "not saved", so leaving the session asks.
 
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).
