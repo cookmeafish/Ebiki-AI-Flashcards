@@ -143,6 +143,14 @@ describe('the same folder by two mounts (review A2 H1: no inode match across mou
     expect(lock({ pid: 4200, port: 3001, fs: noInode }).ok).toBe(false)
     expect(fs.readdirSync(dir).filter((n) => n.includes('probe'))).toEqual([])
   })
+  it('lockLooksHeld sees the holder\'s own lock through its other mount path without a probe or a pause (review A3 round 4)', () => {
+    fs.mkdirSync(dir, { recursive: true })
+    const alt = dir + '-mount2'
+    fs.symlinkSync(dir, alt, 'dir')
+    fs.writeFileSync(path.join(dir, LOCK_FILE), JSON.stringify({ pid: 4100, port: 3000, host: 'desk-one', beatAt: clock, token: 'theirs', dir: alt }))
+    const noInode = { ...fs, statSync: (p, ...r) => { const s = fs.statSync(p, ...r); return Object.assign(Object.create(Object.getPrototypeOf(s)), s, { ino: 0 }) } }
+    expect(lockLooksHeld({ dir, token: 'mine', now, fs: noInode })).toMatchObject({ pid: 4100 })
+  })
   it('sameFolder looks once more after a pause when the probe is not seen at first (a network share\'s cache, review B3 L5)', () => {
     fs.mkdirSync(dir, { recursive: true })
     fs.symlinkSync(dir, dir + '-lagged', 'dir')

@@ -90,3 +90,27 @@ Raw machine id: still never written, logged or shown. The new `EBIKI_DEVICE_MACH
   is never used. On the same machine: the copy check mints, the carried lock is taken over after the probe fails.
 - An older build's `.ebiki-store/.writer` (no `machineHash`, same host) refuses this server while fresh and alive.
 - Unreadable machine id: no device id, nothing written to `identity.json`, the data folder not signed.
+
+## Round 4: commit 4470e6559 (A3 M1 tie-break, B3 L5 probe retry)
+Scope: `git diff 99c3ae3d7 4470e6559`. `npx vitest run src/server`: all pass. Repro:
+`/tmp/claude-1000/s/787807346055/scratchpad/rev2/upgrade4.mjs` (three same-name machines adopt the Phase 1 id at the
+same instant, then decide 12 more times in mixed order) and `upgrade.mjs` re-run.
+
+- **A3 M1: fixed.** After the race all three hold `k7k7k7k7k7`; at the next decision the two larger hashes mint and
+  the smallest keeps it. Over 12 decisions each machine had exactly ONE id (`k7k7k7k7k7  q76mx59jmj  t3hawsbebk`).
+  `upgrade.mjs`: "later starts keep it: A k7k7k7k7k7  B 0r18mftggt".
+- **No flip-back.** A minted entry carries `copiedFrom`, never `upgradedFrom`, so it is never re-judged; the smallest
+  hash only re-mints if a SMALLER key holds the id, and those keep it. The order is fixed (hex strings), so every
+  machine reaches the same answer in any order.
+- **Both new is possible in one harmless case only:** a store folder left by a machine that no longer runs (retired, or
+  carried in by a copy) with a smaller hash holding the id makes every live machine mint. Then the old id belongs to
+  no live machine and its signature ages out. Not a safety problem.
+- **The signing re-check** (vite.config.js heartbeat, `decideIdentity(true)` after `isOurs()`) closes the window before
+  the first signature: the adoptions are saved synchronously, so the second decision a second later sees them.
+- **Probe retry: one cost, no new safety risk.** The 1.5 s wait is `Atomics.wait` on the main thread. It runs only when
+  the probe is not seen at first and the other folder exists: once for a genuinely copied folder (a carried lock or the
+  identity copy check). It runs every 10 s only for a refused server on a second mount whose listing keeps lagging,
+  because `lockLooksHeld` has no probe and sends it to `acquireWriterLock` every tick. Then all requests stall 1.5 s
+  every 10 s. Low; fix by letting `lockLooksHeld` accept a holder of this machine (`machineHash` equal) whose `dir`
+  differs, so only a stale or copied lock reaches the probe. The retry also lowers the risk it was added for: a missed
+  probe on a lagging share would otherwise take over a live lock.

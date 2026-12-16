@@ -86,10 +86,17 @@ const sameMachine = (h, host, machineHash) => h.host === host && (h.machineHash 
 export function lockLooksHeld({ dir, token, now = () => Date.now(), fs, staleMs = LOCK_STALE_MS }) {
   try {
     const file = path.join(dir, LOCK_FILE)
-    const h = JSON.parse(fs.readFileSync(file, 'utf8'))
+    const raw = fs.readFileSync(file, 'utf8')
+    const h = JSON.parse(raw)
     if (!h || h.token === token || !Number.isFinite(h.beatAt) || Math.abs(now() - h.beatAt) >= staleMs) return false
-    if (typeof h.dir !== 'string' || (path.resolve(h.dir) !== path.resolve(dir) && !sameFile(fs, path.join(h.dir, LOCK_FILE), file))) return false
-    return h
+    if (typeof h.dir !== 'string') return false
+    if (path.resolve(h.dir) === path.resolve(dir) || sameFile(fs, path.join(h.dir, LOCK_FILE), file)) return h
+    // Another path: the holder's own lock read through it, byte for byte, is this very lock (a second mount with no
+    // inode to compare); no probe and no pause on every tick (review A3 round 4). A copy's carried lock differs from
+    // the live original after its next beat, and then goes to the real acquire.
+    let there = null
+    try { there = fs.readFileSync(path.join(h.dir, LOCK_FILE), 'utf8') } catch { /* not reachable from here */ }
+    return there === raw ? h : false
   } catch { return false }
 }
 export const LOCK_STALE_MS = 30000
