@@ -10,7 +10,7 @@ The first question for every item: could a reader who knows NO security pick the
 
 ## Two tiers (oversight, 2026-12-14)
 - **MUST**: the question is wrong, ambiguous (two options fit), gives the key away, or repeats a deciding fact
-  already asked. That is T2, T3, T5, T6, T8, and the T7 lines marked MUST. Shipped banks are re-checked on MUST only.
+  already asked. That is T2, T3, T5, T6, T8, T10, and the T7 lines marked MUST. Shipped banks are re-checked on MUST only.
 - **SHOULD**: exam-realism polish. That is T1, T4, and the T7 lines marked SHOULD (an off-scene decoy, for example).
 - New writing passes both tiers. The fail rate a batch is judged on counts only MUST (target about 10% or below);
   SHOULD fails are fixed before the stamp but not counted. Report the tier beside each type: `T7 (SHOULD)`.
@@ -144,6 +144,8 @@ a neighbor, spot the sign, order steps).
   artifact showing the same thing) is still the same decision.
 - Allowed (oversight, 2026-12-14): one question's decoy may be another question's deciding point inside the same card,
   as long as it is clearly wrong in this question's scene.
+- SHOULD (oversight, 2026-12-16): no more than 2 questions per card turn on the same deciding fact or trade-off, even
+  when each passes by opposite requirements; a third moves to another key point of the card.
 - Ruling (oversight, 2026-12-14): a repeat needs the same DECIDING FACT. The same key with a different deciding fact
   (a definition, then correcting a misconception about the term) passes. A select-two whose keys are the deciding
   facts of two sibling questions repeats them.
@@ -162,6 +164,11 @@ it. The blind solver's twoFit flags go here (oversight, 2026-12-14).
 - "SY0-701 lists" as exam framing in a stem or ask (never in a why or explain).
 - A key that is the plain meaning of the term or everyday object being tested.
 
+## T10. Tests what the course never teaches (MUST, oversight 2026-12-16)
+Rule: the key and the deciding fact must be taught by the card or its chapter. A true fact found only in a source
+(a NIST sentence, a vendor document) is not enough: a learner who studied the course cannot know it. Sources confirm
+what the course teaches; they never stand in for it. Rewrite the question to card or chapter content.
+
 ## How to report
-One row per question: id | PASS or FAIL | type (T1 to T8) | exact fix text. A FAIL with no type is not a fail; a
+One row per question: id | PASS or FAIL | type (T1 to T10) | exact fix text. A FAIL with no type is not a fail; a
 judgment the rubric does not cover goes in a separate "Rubric gaps" list for oversight, never silently into the count.
