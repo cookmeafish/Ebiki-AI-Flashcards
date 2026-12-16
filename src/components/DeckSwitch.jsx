@@ -52,7 +52,7 @@ const srOnly = { position: 'absolute', width: 1, height: 1, padding: 0, margin: 
 // live region says after the deck changes (any cause: this picker, a "Choose a deck" button, another window).
 export default function DeckSwitch({ value, options, onChange, ariaLabel, namedLabel, nowLabel, placeholder = '', tip, onSettings, settingsLabel, offlineLabel, getZoom, compact = false, offline = false }) {
   const picked = options.find((o) => o.value === value)
-  const current = picked?.label || ''
+  const current = picked?.title || picked?.label || '' // a sub-deck's full path (its label is the short name)
   // The segment's color says the state: green for a deck in Anki, amber for one missing or none linked (the entry's own
   // color), neutral while nothing is chosen.
   const stateColor = picked ? (picked.color || C.success) : C.inkDim

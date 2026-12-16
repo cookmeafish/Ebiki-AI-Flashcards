@@ -60,7 +60,7 @@ import { learnerContextFor, discoverEvidence, headForms as headFormsOf } from '.
 import { gatherLearnerContext } from './features/kit/learnerContextGather'
 import { learnerLine } from './features/kit/learner'
 import { describeAiError as describeAiErrorText, aiErrorText } from './features/kit/aiError'
-import { toastClearance, TOAST_BASE } from './utils/toastClearance'
+import { toastLift, TOAST_BASE } from './utils/toastClearance'
 import { focusUnlessCovered } from './utils/focusGuard'
 import Sidebar from './shell/Sidebar'
 import Rail from './shell/Rail'
@@ -81,6 +81,7 @@ import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, car
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
 import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries } from './utils/deckRecords'
+import { deckTreeLabel } from './utils/deckTree'
 import { planDeckMigration } from './utils/deckMigration' // one-time (2026-12-13): see runDeckMigration
 import { readBlob, readBlobChecked, writeBlob, setBlobWritesPaused, storageKey as blobStoreKey, DEFAULT_LEDGER } from './discover/storage'
 import { buildProfilePrompt, buildSuggestionPrompt, buildVerifyPrompt } from './discover/prompts'
@@ -697,7 +698,9 @@ export default function App() {
       const rects = Array.from(document.querySelectorAll('[data-composer]'), (el) => el.getBoundingClientRect())
       // `data-toast-avoid`: a screen's main button; kept clear only while it sits low on the screen.
       const avoid = Array.from(document.querySelectorAll('[data-toast-avoid]'), (el) => el.getBoundingClientRect())
-      setToastBottom(toastClearance(rects, window.innerHeight, parseFloat(document.body.style.zoom) || 1, { avoid }))
+      const z = parseFloat(document.body.style.zoom) || 1
+      // A phone: just above the bottom bar (only a composer lifts it; main buttons lifted it mid-page, over content).
+      setToastBottom(toastLift({ composers: rects, avoid, viewportH: window.innerHeight, zoom: z, phone: isPhoneWidth(window.innerWidth / z), barHeight: SHELL.barHeight }))
     }
     measure()
     const iv = setInterval(measure, 600) // a tab switch or a growing textarea moves the composer
@@ -1463,6 +1466,10 @@ export default function App() {
   const [chatTabWebSearch, setChatTabWebSearch] = useState(false)
   // Chat composer "+" menu (learning-focused options) + an optional attached image for the next message.
   const [chatPlusOpen, setChatPlusOpen] = useState(false)
+  // Phone: the saved chats open as a drop-down list under a "Chats" button (a sideways strip of cut titles, each with
+  // an x, was the list before).
+  const [chatListOpen, setChatListOpen] = useState(false)
+  useEffect(() => { setChatListOpen(false) }, [chatTabSessionId, activeTab]) // a chat picked, or another screen
   // The "+" menu closes on Esc and on any tab change (it stayed open behind the other tabs, with no way out
   // but its own button).
   useEffect(() => {
@@ -13778,12 +13785,17 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     // Settings with no deck are named by what they are, never by the record's internal name (numbered when several).
     const unlinkedIds = entries.filter((e) => e.unlinked).map((e) => String(e.recordId))
     const unlinkedLabel = (id) => (unlinkedIds.length > 1 ? t('deck_noDeckEntryN', { n: unlinkedIds.indexOf(String(id)) + 1 }) : t('deck_noDeckEntry'))
-    const options = entries.map((e) => ({
-      value: valueOf(e),
-      label: e.unlinked ? unlinkedLabel(e.recordId) : e.deck, // a missing deck is being made in Anki: shown as itself
-      icon: '🗂️',
-      color: e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
-    }))
+    const options = entries.map((e) => {
+      // A sub-deck by its short name, indented under its parent; its full path stays searchable and on hover.
+      const tree = e.unlinked ? null : deckTreeLabel(e.deck)
+      return {
+        value: valueOf(e),
+        label: e.unlinked ? unlinkedLabel(e.recordId) : tree.short, // a missing deck is being made in Anki: shown as itself
+        ...(tree && tree.depth ? { indent: tree.depth, search: tree.full, title: tree.full } : {}),
+        icon: '🗂️',
+        color: e.unlinked ? 'var(--c-warning)' : 'var(--c-success)',
+      }
+    })
     const mine = entries.find((e) => String(e.recordId) === String(activeModeId))
       || entries.find((e) => e.deck && ankiDeck && e.deck.toLowerCase() === ankiDeck.toLowerCase())
     if (options.length) options.push({ value: '__new__', label: t('deck_newMenu'), icon: '➕', color: 'var(--c-ink-dim)', divider: true, keep: true })
@@ -16179,6 +16191,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
   // It took 3 to 4 rows at 900px and zoom 2, a third of the window.
   const compactHeader = viewportW < 760
   const phoneHeader = compactHeader && isPhoneWidth(viewportW) // the bottom-bar layout: the header packs tighter still
+  const openSettingsHome = () => { if (DECK_PANES.has(settingsCategory)) setSettingsCategory('general'); setSettingsOpen(true) }
+  // Phone: Settings lives in the bottom bar's More sheet (the header keeps one row), with the "no key" dot.
+  const barExtras = phoneHeader ? [{ id: '__settings', icon: '⚙️', label: t('settingsTitle'), onPick: openSettingsHome, dot: !apiKey }] : []
   const showRail = shellOn && viewportW >= SHELL.railHideBelow && (railWanted(activeTab, { studyActive }) || !!featureScreen?.rail)
 
   // Wait for config + modes before the first real paint so the saved tab/mode are already
@@ -16471,9 +16486,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
         background: S.app.background,
       } : {
         // Divide out the body zoom so the root still fills exactly one viewport
-        // (otherwise 100vh × zoom overflows and vh-centered layouts sit too low).
-        ...S.app, height: 'calc(100vh / var(--app-zoom))',
+        // (otherwise 100vh × zoom overflows and vh-centered layouts sit too low). The height itself is the
+        // `.app-root` rule (global <style>): 100dvh where supported (a phone's browser bar), and the root CLIPS its
+        // overflow, so nothing can make the page itself scroll and float the phone's bottom bar mid-screen.
+        ...S.app, height: undefined,
       }}
+      className={isOverlay ? undefined : 'app-root'}
     >
       <input
         ref={fileInputRef}
@@ -16606,7 +16624,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           Electron mode so the cluster (position:absolute, escaping that padding) never sits over
           real header content (Settings/language) - both this and the cluster's own width must
           stay in sync, which is why it's one constant instead of two guessed numbers. */}
-      {!isOverlay && <header {...(wizardShown ? { inert: '', 'aria-hidden': true } : {})} style={{ ...S.header, ...(compactHeader ? { padding: '8px 12px', gap: 6 } : {}), ...(phoneHeader ? { padding: '6px 10px', gap: 6, justifyContent: 'flex-start' } : {}), ...(isElectronApp ? { paddingRight: (phoneHeader ? 10 : compactHeader ? 12 : 20) + WIN_CTRL_W } : {}) }}>
+      {!isOverlay && <header {...(wizardShown ? { inert: '', 'aria-hidden': true } : {})} className={phoneHeader ? 'hdr-phone' : undefined} style={{ ...S.header, ...(compactHeader ? { padding: '8px 12px', gap: 6 } : {}), ...(phoneHeader ? { padding: '6px 10px', gap: 6, justifyContent: 'flex-start' } : {}), ...(isElectronApp ? { paddingRight: (phoneHeader ? 10 : compactHeader ? 12 : 20) + WIN_CTRL_W } : {}) }}>
         {/* Drag handle for the Electron app window (electron/main.cjs, frame:false so
             there is no native title bar left to grab or restore-from-maximized with). Sits INSIDE
             the header (position:relative) so it stays visually seamless (no separate colored
@@ -16627,7 +16645,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
         <div style={phoneHeader ? { display: 'contents' } : S.headerLeft}>
           {/* App mark: the frame glyph on a lit brand tile (UI overhaul). */}
           <span aria-hidden="true" style={{
-            width: phoneHeader ? 26 : 30, height: phoneHeader ? 26 : 30, borderRadius: 9, display: 'grid', placeItems: 'center', flexShrink: 0,
+            width: 30, height: 30, borderRadius: 9, display: phoneHeader ? 'none' : 'grid', placeItems: 'center', flexShrink: 0,
             background: 'linear-gradient(145deg, var(--c-brand-soft), var(--c-brand) 55%, var(--c-brand-dark))',
             boxShadow: 'inset 0 1px 0 rgba(255,255,255,.3), var(--sh-sm)',
           }}>
@@ -16641,9 +16659,19 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           {/* Talk to Ebi — opens Ebi's chat (replaces the old floating shrimp button). Not "Ask Ebi":
               Ebi also ACTS on requests (bulk edits, dialect, preferences), not just answers. */}
           <button onClick={() => setAskEbiSignal((n) => n + 1)} data-tip={t('hdr_talkToEbiTip')} className={phoneHeader ? 'ui-btn tip tip-b tip-r' : 'ui-btn tip tip-b'} aria-label={t('hdr_talkToEbi')}
-            style={{ ...S.ghostBtn, marginLeft: compactHeader ? 2 : 8, color: 'var(--c-ink)', borderColor: 'var(--c-border)', background: 'var(--c-surface)', borderRadius: 999, padding: phoneHeader ? '6px 9px' : '7px 15px 7px 12px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: phoneHeader ? 6 : 8, boxShadow: 'var(--sh-sm)' }}>
-            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--c-brand)', boxShadow: '0 0 0 3px var(--c-brand-tint)' }} />
-            {phoneHeader ? <span aria-hidden="true" style={{ lineHeight: 1 }}>💬</span> : t('hdr_talkToEbi')}
+            style={{ ...S.ghostBtn, marginLeft: phoneHeader ? 0 : compactHeader ? 2 : 8, color: 'var(--c-ink)', borderColor: 'var(--c-border)', background: 'var(--c-surface)', borderRadius: 999, padding: phoneHeader ? 0 : '7px 15px 7px 12px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: phoneHeader ? 4 : 8, boxShadow: 'var(--sh-sm)', ...(phoneHeader ? { flex: 'none', position: 'relative', width: 36, height: 36, justifyContent: 'center' } : {}) }}>
+            {/* Phone: Ebi's own picture with a speech bubble on it (talk to Ebi), so the deck name keeps the room; a
+                red dot beside a bare speech bubble read as nothing in particular. The label stays in aria-label and
+                the tooltip. */}
+            {phoneHeader
+              ? <>
+                  <img src={shrimpUrl(poseFile('happy'))} alt="" aria-hidden="true" draggable={false} width={28} height={28} style={{ display: 'block', objectFit: 'contain' }} />
+                  <span aria-hidden="true" style={{ position: 'absolute', right: -3, top: -3, minWidth: 16, height: 16, borderRadius: 8, background: 'var(--c-brand-fill)', color: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 0 0 2px var(--c-surface)' }}>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /></svg>
+                  </span>
+                </>
+              : <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--c-brand)', boxShadow: '0 0 0 3px var(--c-brand-tint)' }} />}
+            {!phoneHeader && t('hdr_talkToEbi')}
           </button>
           {onboarded && <FeatureSlot registry={registry} name={SLOT.HEADER} />}
         </div>
@@ -16674,7 +16702,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               Settings stays the right-most control, consistent with the other tabs) */}
           {activeTab === 'picture' && (
             <>
-              <div style={S.captureGroup}>
+              <div style={phoneHeader ? { ...S.captureGroup, order: 4 } : S.captureGroup}>
                 <button onClick={captureScreen} disabled={loading} style={S.captureBtn}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ marginRight: 7 }}>
                     <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"
@@ -16711,6 +16739,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 color: overlayRunning ? 'var(--c-success)' : 'var(--c-ink-dim)',
                 borderColor: overlayRunning ? 'rgba(24,169,87,0.3)' : 'var(--c-border)',
                 background: overlayRunning ? 'rgba(24,169,87,0.08)' : 'transparent',
+                // Phone width: the desktop-only overlay toggle stays in a wider window (the header keeps fewer rows).
+                ...(phoneHeader ? { display: 'none' } : {}),
               }}>
                 {overlayRunning ? '\u25CF' : '\u25CB'} {t('overlay')}
               </button>
@@ -16721,9 +16751,9 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
 
           {/* The deck picker (DeckSwitch): the user only picks a deck; its teaching settings come with it (the button
               beside it opens them). Anki closed: the decks Ebiki knows still show and stay pickable.
-              Phone width: the picker is the header's LAST row, alone at full width (order 10); the gear joins the first
-              row (order 5). */}
-          <div style={phoneHeader ? { display: 'flex', order: 10, flex: '1 1 100%', minWidth: 0 } : { display: 'contents' }}>
+              Phone width: ONE header row: Ask Ebi, the picker taking the room left (order 3), the streak chip; Settings
+              moves into the bottom bar's More sheet (a full second row for the picker took 110px). */}
+          <div style={phoneHeader ? { display: 'flex', order: 3, flex: '1 1 0', minWidth: 0 } : { display: 'contents' }}>
           <DeckSwitch
             compact={phoneHeader}
             getZoom={getZoom}
@@ -16740,10 +16770,10 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
           </div>
 
           {/* Single Settings entry \u2014 opens the unified modal (right-most, like every tab) */}
-          <button onClick={() => { if (DECK_PANES.has(settingsCategory)) setSettingsCategory('general'); setSettingsOpen(true) }} title={t('settingsTitle')} aria-label={t('settingsTitle')} className="ui-btn" style={{ ...S.ghostBtn, position: 'relative', padding: '6px 10px', color: 'var(--c-ink-dim)', ...(phoneHeader ? { order: 5, marginLeft: 'auto' } : {}) }}>
+          {!(phoneHeader && shellOn) && <button onClick={openSettingsHome} title={t('settingsTitle')} aria-label={t('settingsTitle')} className="ui-btn" style={{ ...S.ghostBtn, position: 'relative', padding: '6px 10px', color: 'var(--c-ink-dim)', ...(phoneHeader ? { order: 5, marginLeft: 'auto' } : {}) }}>
             {'\u2699\uFE0F'}{!compactHeader && <> {t('settingsTitle')}</>}
             {!apiKey && <span style={{ position: 'absolute', top: 4, right: 4, width: 7, height: 7, borderRadius: '50%', background: 'var(--c-danger)' }} />}
-          </button>
+          </button>}
           {/* Minimize/maximize/close - frame:false took the native ones with it. ALWAYS
               position:absolute, top:0, right:0 - flush to the window's actual top-right corner,
               exactly like every native app, and NEVER moves regardless of what the header's
@@ -16881,7 +16911,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
 
       {/* ── Shell row: sidebar | screen | rail (in the overlay these wrappers vanish: display contents) ── */}
       <div style={shellOn ? { flex: 1, display: 'flex', minHeight: 0 } : { display: 'contents' }}>
-      {shellOn && <Sidebar items={navItems} active={activeTab} onPick={pickTab} collapsed={sidebarCollapsed} onToggle={sidebarForced ? null : toggleSidebar} toggleLabel={t(sidebarCollapsed ? 'nav_sidebarExpand' : 'nav_sidebarCollapse')} getZoom={getZoom} />}
+      {shellOn && <Sidebar items={navItems} active={activeTab} onPick={pickTab} collapsed={sidebarCollapsed} onToggle={sidebarForced ? null : toggleSidebar} toggleLabel={t(sidebarCollapsed ? 'nav_sidebarExpand' : 'nav_sidebarCollapse')} getZoom={getZoom} bar={isPhoneWidth(viewportW)} extras={barExtras} moreLabel={t('nav_more')} />}
       <div style={shellOn ? { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', minHeight: 0 } : { display: 'contents' }}>
       {/* A screen contributed by a feature (navItems slot). */}
       {featureScreen?.Screen && <main style={S.main}><featureScreen.Screen /></main>}
@@ -17911,12 +17941,18 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
         // screen: Ebi's reply wrapped one word per line and the composer's text box was narrower than a word.
         <main className={isPhoneWidth(viewportW) ? 'ch-phone' : undefined} style={{ ...S.main, display: 'flex', padding: 0, overflow: 'hidden', containerType: 'inline-size', containerName: 'chmain' }}>
           {/* Session sidebar (width in CSS: `.ch-list` narrows on small windows, else Send ran past the composer) */}
-          <div className="ch-list" style={{ borderRight: '1px solid var(--c-border)', display: 'flex', flexDirection: 'column', flexShrink: 0, background: 'color-mix(in srgb, var(--c-surface) 55%, transparent)' }}>
+          <div className="ch-list" data-open={chatListOpen && isPhoneWidth(viewportW) ? '' : undefined} style={{ borderRight: '1px solid var(--c-border)', display: 'flex', flexDirection: 'column', flexShrink: 0, background: 'color-mix(in srgb, var(--c-surface) 55%, transparent)' }}>
             {/* Second pass: a slim drawer. New chat is a quiet full-width row (the composer is the primary action). */}
-            <button onClick={chatTabNewChat} className="ui-btn ch-new" style={{ ...S.ghostBtn, margin: '14px 12px 10px', borderRadius: 12, fontSize: 13, padding: '10px 12px', justifyContent: 'center', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--c-ink)', boxShadow: 'var(--sh-sm)' }}>
+            <button onClick={() => { setChatListOpen(false); chatTabNewChat() }} className="ui-btn ch-new" style={{ ...S.ghostBtn, margin: '14px 12px 10px', borderRadius: 12, fontSize: 13, padding: '10px 12px', justifyContent: 'center', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--c-ink)', boxShadow: 'var(--sh-sm)' }}>
               {t('newChat')}
             </button>
-            <div className="ch-sessions" style={{ flex: 1, overflow: 'auto', padding: '0 10px 10px' }}>
+            {/* Phone only (CSS): opens the saved chats as a list over the conversation. */}
+            <button type="button" className="ui-btn ch-drawer-btn" aria-expanded={chatListOpen} aria-controls="ebiki-chat-list" onClick={() => setChatListOpen((o) => !o)}
+              style={{ ...S.ghostBtn, display: 'none', alignItems: 'center', gap: 6, fontSize: 12, padding: '7px 10px', margin: '6px 8px 6px auto', borderRadius: 12, color: 'var(--c-ink)' }}>
+              {t('chat_savedChats')}
+              <span aria-hidden="true" style={{ fontSize: 10, transform: chatListOpen ? 'rotate(180deg)' : 'none' }}>▾</span>
+            </button>
+            <div id="ebiki-chat-list" className="ch-sessions" style={{ flex: 1, overflow: 'auto', padding: '0 10px 10px' }}>
               {/* The selected deck's chats (and older untagged ones); the open chat always shows. */}
               {chatTabSessions.filter((s) => !s.mode || s.mode === activeMode.name || s.id === chatTabSessionId).map(s => (
                 // The row stays mouse-clickable anywhere; keyboard and screen readers reach the chat through the title BUTTON
@@ -18114,7 +18150,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
             </div>
 
             {/* Input bar */}
-            <div style={{ padding: '6px max(16px, calc((100% - 880px) / 2)) 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="ch-dock" style={{ padding: '6px max(16px, calc((100% - 880px) / 2)) 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {/* Attach deck row — the dropdown when nothing is attached, the confirmation chip in
                   the SAME spot once a deck is attached (so the pick registers where you clicked). */}
               {chatTabAttachedDeck ? (
@@ -18156,7 +18192,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 <input ref={chatImageInputRef} type="file" accept="image/*" style={{ display: 'none' }}
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) attachChatImageFile(f); e.target.value = ''; setChatPlusOpen(false) }} />
                 {/* "+" learning-focused options menu */}
-                <button onClick={() => { const open = !chatPlusOpen; setChatPlusOpen(open); if (open && apiKey && !availableModels[provider]) refreshModels(provider) }} title={t('chatMenu_options')}
+                <button onClick={() => { const open = !chatPlusOpen; setChatPlusOpen(open); if (open && apiKey && !availableModels[provider]) refreshModels(provider) }} title={t('chatMenu_options')} aria-label={t('chatMenu_options')} className="ch-tool"
                   style={{ background: chatPlusOpen ? 'var(--c-brand-tint)' : 'var(--c-surface-alt)', border: `1px solid ${chatPlusOpen ? 'var(--c-brand-line)' : 'transparent'}`, color: chatPlusOpen ? 'var(--c-brand)' : 'var(--c-ink-dim)', borderRadius: 14, width: 40, height: 40, flexShrink: 0, cursor: 'pointer', fontSize: 20, lineHeight: 1, fontFamily: 'inherit', fontWeight: 700 }}>+</button>
                 {chatPlusOpen && (() => {
                   const prefs = activeMode.chatPrefs || {}
@@ -18253,16 +18289,18 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                 {/* Buttons contributed by features (chatComposerItems slot), e.g. voice mode's microphone. */}
                 {registry.slot(SLOT.CHAT_COMPOSER, (it) => !it.visible || it.visible(featureCtxRef.current)).map((it) => (
                   <button key={`${it.feature}:${it.id}`} type="button" onClick={() => it.onPick?.(featureCtxRef.current)} disabled={chatTabLoading}
-                    aria-label={t(it.labelKey)} className="tip btn-press" data-tip={t(it.labelKey)}
+                    aria-label={t(it.labelKey)} className="tip btn-press ch-tool" data-tip={t(it.labelKey)}
                     style={{ ...S.ghostBtn, borderRadius: 14, width: 44, height: 44, padding: 0, flexShrink: 0, fontSize: 19, lineHeight: 1, color: 'var(--c-brand)', borderColor: 'color-mix(in srgb, var(--c-brand) 35%, transparent)', opacity: chatTabLoading ? 0.5 : 1, cursor: chatTabLoading ? 'default' : 'pointer' }}>{it.icon}</button>
                 ))}
                 <button
                   onClick={() => sendChatTabMessage()}
                   disabled={chatTabLoading || (!chatTabInput.trim() && !chatTabImage)}
-                  className="btn-press ch-send"
+                  className="btn-press ch-send" aria-label={t('chat_send')}
                   style={{ ...S.captureBtn, borderRadius: 14, padding: '11px 20px', flexShrink: 0, opacity: chatTabLoading || (!chatTabInput.trim() && !chatTabImage) ? 0.45 : 1 }}
                 >
-                  {t('chat_send')}
+                  {/* A narrow composer shows the arrow alone (CSS), so the text box keeps the width. */}
+                  <span className="ch-send-text">{t('chat_send')}</span>
+                  <svg className="ch-send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'none' }}><path d="M12 19V5M5 12l7-7 7 7" /></svg>
                 </button>
               </div>
             </div>
@@ -20261,6 +20299,15 @@ ${PALETTE_CSS}
           color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); white-space: nowrap; }
         select.rate-chip { appearance: auto; font-family: inherit; cursor: pointer; padding: 3px 6px 3px 10px; }
 
+        /* The app root fills exactly the visible window: dvh follows a phone browser's bar (vh is the TALLEST size, so
+           the bottom bar hid under the browser's own bar). overflow: clip (not hidden: never scrollable, even by
+           scrollIntoView or focus) so the page itself never scrolls and floats the bottom bar mid-screen. */
+        .app-root { height: calc(100vh / var(--app-zoom, 1)); height: calc(100dvh / var(--app-zoom, 1)); overflow: clip; }
+        /* Phone header: one row. A feature's header chip (the streak) packs tight so the deck name keeps the room. */
+        .hdr-phone [data-header-chip] { margin-left: 0 !important; padding: 4px 9px !important; gap: 6px !important; font-size: 13px !important; min-height: 34px !important; flex: none; }
+        /* Its second part (the day's XP goal) stays in its label, tooltip and panel: the deck name needs the width. */
+        .hdr-phone [data-header-chip] > span:nth-child(2) { display: none; }
+
         /* Chat: a floating composer. */
         /* Toasts on a phone: one readable width each (the stack spans the window). */
         .toast-stack-phone > * { width: min(calc(92vw / var(--app-zoom, 1)), 420px); max-width: calc(92vw / var(--app-zoom, 1)) !important; box-sizing: border-box; }
@@ -20286,7 +20333,18 @@ ${PALETTE_CSS}
         .ch-phone .ch-new { flex: none; margin: 6px 4px 6px 8px !important; padding: 7px 10px !important; font-size: 12px !important; }
         .ch-phone .ch-sessions { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; padding: 6px 8px 6px 2px !important; }
         .ch-phone .chat-session { flex: none; max-width: 150px; margin-bottom: 0 !important; }
-        @container chcol (max-width: 330px) { .ch-globe { display: none; } .ch-send { padding: 11px 12px !important; } }
+        /* Phone: the saved chats are a drop-down list under a "Chats" button, one full title per row. */
+        .ch-phone .ch-list { position: relative; z-index: 5; }
+        .ch-phone .ch-dock { padding: 4px 8px 10px !important; }
+        .ch-phone .ch-composer { padding: 6px; gap: 4px !important; }
+        .ch-phone .ch-drawer-btn { display: inline-flex !important; }
+        .ch-phone .ch-sessions { display: none !important; }
+        .ch-phone .ch-list[data-open] .ch-sessions { display: block !important; position: absolute; top: 100%; left: 0; right: 0; max-height: 60vh; max-height: calc(60dvh / var(--app-zoom, 1)); overflow-y: auto; padding: 6px 8px 8px !important;
+          background: var(--c-surface-raised); border-bottom: 1px solid var(--c-border); box-shadow: var(--sh-lg); }
+        .ch-phone .ch-list[data-open] .chat-session { max-width: none; margin-bottom: 2px !important; padding: 11px 10px 11px 12px !important; }
+        /* A narrow composer: the tools and Send shrink to icons, the text box keeps the width. */
+        @container chcol (max-width: 330px) { .ch-globe { display: none; } .ch-send { padding: 0 !important; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; } .ch-send-text { display: none; } .ch-send-icon { display: block !important; }
+          .ch-tool { width: 36px !important; height: 36px !important; font-size: 17px !important; border-radius: 12px !important; } }
         /* Settings: below this width the sidebar folds to icons (labels stay for screen readers). */
         .set-side { width: 220px; }
         @container setm (max-width: 640px) {
@@ -20299,11 +20357,19 @@ ${PALETTE_CSS}
            the side column left the pane under 90px). */
         @media (max-width: 520px) {
           .settings-modal { width: calc(100vw / var(--app-zoom, 1)) !important; height: calc(100vh / var(--app-zoom, 1)) !important; border-radius: 0 !important; flex-direction: column; }
-          .settings-modal .set-side { width: auto; display: flex; align-items: center; gap: 2px; overflow-x: auto; overflow-y: hidden; padding: 6px 8px !important; border-right: none !important; border-bottom: 1px solid var(--c-border); flex-shrink: 0; }
-          .settings-modal .set-side > div:not(.set-side-title) { display: flex; gap: 2px; margin: 0 !important; } /* the title is a div too: this rule outranked its hiding, and its width pushed the last icon off screen */
-          .settings-modal .set-side-title, .settings-modal .set-side-group, .settings-modal .set-side-label { display: none; }
-          .settings-modal .set-side-item { width: 40px !important; flex: none; justify-content: center; padding: 8px 0 !important; margin: 0 !important; }
+          /* The panes as a LABELED two-column grid under a "Settings" title with Close beside it: a strip of bare emoji
+             (gear, brain, speaker, floppy) said nothing, and Close took a row of its own. */
+          .settings-modal { position: relative; flex: none; height: calc(100dvh / var(--app-zoom, 1)) !important; }
+          /* The backdrop's padding squeezed the "full-screen" sheet (it is a flex item): side margins on a phone. */
+          div:has(> .settings-modal) { padding: 0 !important; }
+          .settings-modal .set-side { width: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; overflow: visible; padding: 8px 10px 10px !important; border-right: none !important; border-bottom: 1px solid var(--c-border); flex-shrink: 0; }
+          .settings-modal .set-side > div:not(.set-side-title) { display: contents; } /* the title is a div too */
+          .settings-modal .set-side-title { display: block; grid-column: 1 / -1; font-size: 18px !important; padding: 4px 80px 4px 4px !important; }
+          .settings-modal .set-side-group { display: none; }
+          .settings-modal .set-side-label { display: inline; min-width: 0; white-space: normal; line-height: 1.15; overflow-wrap: anywhere; } /* wraps: "Data & updates" was cut to "Data & upd..." */
+          .settings-modal .set-side-item { width: auto !important; min-width: 0; justify-content: flex-start; padding: 8px 8px !important; margin: 0 !important; font-size: 12.5px !important; }
           .settings-modal .set-content { padding: 4px 12px 22px !important; }
+          .settings-modal:has(.set-side:not([hidden])) .set-close { position: absolute; top: 8px; right: 10px; padding: 0 !important; z-index: 1; }
         }
         .ch-composer:focus-within { border-color: color-mix(in srgb, var(--c-brand) 45%, var(--c-border)); }
         /* :focus too: the global input:focus ring (later in this sheet) drew a second red box inside the composer's own focus border. */

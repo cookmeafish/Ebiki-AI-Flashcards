@@ -16,13 +16,17 @@ import { imeActive } from '../utils/keys'
 //  - is placed in LAYOUT px (real px from getBoundingClientRect / body zoom), matching the tooltip
 //    convention elsewhere, so it lands correctly under the app's `body { zoom (the app zoom, --app-zoom) }`.
 //
-// options: [{ value, label, icon?, color?, divider? }]. `divider:true` draws a separator above the row.
+// options: [{ value, label, icon?, color?, divider?, indent?, search?, title? }]. `divider:true` draws a separator above
+// the row; `indent` (a level, 0 = none) moves the row right under its parent (Anki sub-decks); `search` is the text the
+// filter matches (default the label: a sub-deck shown by its short name is still found by its full path); `title` is
+// the row's full name on hover.
 // `ariaLabel` names the button for screen readers; `wrapStyle` merges into the wrapper (e.g. `minWidth: 0`
 // so the button can shrink and ellipsize inside a flex row).
 // The menu's own host element under <html> (outside the body's zoom): React warns about rendering a <div> straight
 // into <html> ("div cannot appear as a child of html"). The host is unstyled, so the menu's position:fixed is still
 // relative to the viewport.
 const TYPE_AHEAD_MS = 700 // letters typed within this gap build one search ("sp" finds "Spanish")
+const MENU_ROOM = 300 // CSS px of width a menu gets (when the window has it) before its rows ellipsize
 const dropdownHost = () => {
   let h = document.getElementById('ebiki-dropdown-host')
   if (!h) { h = document.createElement('div'); h.id = 'ebiki-dropdown-host'; document.documentElement.appendChild(h) }
@@ -35,7 +39,7 @@ const fold = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLo
 export default function Dropdown({ value, onChange, options: allOptions, style = {}, menuAlign = 'left', title, getZoom, ariaLabel, wrapStyle, filterable = false, filterLabel = '', placeholder = '' }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const options = filterable && query ? allOptions.filter((o) => o.keep || fold(o.label).includes(fold(query))) : allOptions
+  const options = filterable && query ? allOptions.filter((o) => o.keep || fold(o.search ?? o.label).includes(fold(query))) : allOptions
   const [menu, setMenu] = useState({ left: 0, top: undefined, bottom: undefined, width: 0, maxH: 300 })
   const wrapRef = useRef(null)
   const btnRef = useRef(null)
@@ -68,6 +72,10 @@ export default function Dropdown({ value, onChange, options: allOptions, style =
     const avail = Math.max(160, up ? above : below)     // real px of vertical room
     let left = menuAlign === 'right' ? (r.right - r.width) : r.left
     left = Math.max(M, Math.min(left, vw - r.width - M))
+    // Near the right edge (a phone header's deck picker), slide the menu left so its names get MENU_ROOM px instead
+    // of being cut to "Common Phrasal V...".
+    const want = Math.min(vw - 2 * M, MENU_ROOM * z)
+    if (vw - left - M < want) left = Math.max(M, vw - M - want)
     // Intrinsic sizes = visual room / z (transform scales them back up to the room).
     setMenu({
       left,
@@ -204,9 +212,9 @@ export default function Dropdown({ value, onChange, options: allOptions, style =
             const lit = i === active && !selected
             return (
               <div key={o.value} id={`${baseId}-o${i}`} role="option" aria-selected={selected}
-                onClick={() => pick(o)}
+                onClick={() => pick(o)} title={o.title || undefined}
                 style={{
-                  padding: '7px 10px', borderRadius: 8, cursor: 'pointer', whiteSpace: 'nowrap', fontSize: 13,
+                  padding: '7px 10px', paddingLeft: 10 + 14 * (o.indent > 0 && !query ? Math.min(o.indent, 4) : 0), borderRadius: 8, cursor: 'pointer', whiteSpace: 'nowrap', fontSize: 13,
                   overflow: 'hidden', textOverflow: 'ellipsis',
                   fontWeight: selected ? 700 : 500, color: o.color || 'var(--c-ink)',
                   background: selected ? 'var(--c-brand-tint)' : lit ? 'var(--c-surface-alt)' : 'transparent',
@@ -215,7 +223,7 @@ export default function Dropdown({ value, onChange, options: allOptions, style =
                   marginTop: o.divider ? 4 : 0, paddingTop: o.divider ? 8 : 6,
                 }}
                 onMouseEnter={() => { setActive(i); setKbd(false) }}>
-                {o.icon ? `${o.icon} ` : ''}{o.label}
+                {o.icon ? `${o.icon} ` : ''}{query && o.search ? o.search : o.label}{/* filtering: the full name, no tree left to read it from */}
               </div>
             )
           })}

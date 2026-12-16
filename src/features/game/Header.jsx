@@ -25,7 +25,7 @@ export function StreakChip() {
   const goal = g.player.goalXp || DEFAULT_GOAL
   const lit = s.todayDone
   return (
-    <button type="button" onClick={() => openGamePanel('streak')} className="ui-btn tip tip-b"
+    <button type="button" onClick={() => openGamePanel('streak')} className="ui-btn tip tip-b" data-header-chip=""
       aria-label={`${tCount(t, 'game_streakChip', s.streak)} · ${t('game_goalProgress', { xp, goal })}`}
       data-tip={`${tCount(t, 'game_streakChip', s.streak)} · ${t('game_goalProgress', { xp, goal })}`}
       style={{

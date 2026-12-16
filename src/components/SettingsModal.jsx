@@ -1474,7 +1474,7 @@ export default function SettingsModal(p) {
         {/* minHeight 0 here and on the pane: on a phone the modal is a column, and without it this column grew to the
             pane's full height inside the clipped modal, so the pane could not scroll (most of a deck's settings unreachable). */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 14px 0' }}>
+          <div className="set-close" style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 14px 0' }}>
             <button onClick={onClose} style={{ ...S.ghostBtn, fontSize: 12, padding: '4px 12px' }}>{t('close')}</button>
           </div>
           {/* key: a new pane starts at the top, not at the previous pane's scroll position. */}

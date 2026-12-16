@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toastClearance, TOAST_BASE } from './toastClearance'
+import { toastClearance, toastLift, TOAST_BASE, TOAST_GAP } from './toastClearance'
 
 const rect = (top, height, width = 600) => ({ top, bottom: top + height, height, width })
 
@@ -24,5 +24,20 @@ describe('toastClearance', () => {
   })
   it('takes the highest of several', () => {
     expect(toastClearance([rect(760, 40), rect(700, 100)], 800, 1)).toBe(108)
+  })
+})
+
+describe('toastLift (phone vs desktop)', () => {
+  const button = rect(560, 50) // a screen's main button in the lower half of an 844px window
+  it('on a phone the stack sits just above the bottom bar, whatever buttons are low on the page', () => {
+    expect(toastLift({ avoid: [button], viewportH: 844, zoom: 1.35, phone: true, barHeight: 58 })).toBe(58 + TOAST_GAP)
+  })
+  it('on a phone a composer above the bar still lifts it', () => {
+    const composer = rect(700, 66) // real px, above the bar
+    expect(toastLift({ composers: [composer], viewportH: 844, zoom: 1.35, phone: true, barHeight: 58 })).toBe(Math.round((844 - 700) / 1.35 + TOAST_GAP))
+  })
+  it('on a desktop the main button is kept clear as before', () => {
+    expect(toastLift({ avoid: [button], viewportH: 844, zoom: 1 })).toBe(toastClearance([], 844, 1, { avoid: [button] }))
+    expect(toastLift({ avoid: [button], viewportH: 844, zoom: 1 })).toBeGreaterThan(TOAST_BASE)
   })
 })

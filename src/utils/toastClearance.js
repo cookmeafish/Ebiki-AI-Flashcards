@@ -26,3 +26,11 @@ export function toastClearance(rects, viewportH, zoom = 1, { base = TOAST_BASE, 
   const cap = (vh / z) * maxShare
   return Math.round(Math.min(lift, Math.max(base, cap)))
 }
+
+// The stack's lift for the window it is in. On a PHONE (bottom bar) the toasts sit just above the bar and only a
+// composer lifts them: a screen's main button (`avoid`) lifted them into the middle of the page, over the content
+// (an island page, the Practice cards). Elsewhere: toastClearance as before.
+export function toastLift({ composers = [], avoid = [], viewportH, zoom = 1, phone = false, barHeight = 0 } = {}) {
+  if (!phone) return toastClearance(composers, viewportH, zoom, { avoid })
+  return toastClearance(composers, viewportH, zoom, { base: barHeight + TOAST_GAP })
+}

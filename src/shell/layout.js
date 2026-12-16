@@ -30,6 +30,33 @@ export const railWanted = (tab, { studyActive } = {}) => (tab === 'study' && !st
 // A phone-width window (CSS px after the zoom): the sidebar becomes a bottom bar, the rail never shows.
 export const isPhoneWidth = (w) => w < SHELL.phoneBelow
 
+// The phone bottom bar: at most BAR_SLOTS slots, each with its icon AND a label. When the screens don't all fit, the
+// first ones (in sidebar order) keep their slot and the last slot becomes "More", which opens the rest. A bar of 9
+// icons scrolled sideways, with no labels and some always cut off at an edge.
+export const BAR_SLOTS = 5
+
+// The More sheet's Esc: closes it (returning focus to More) unless something else handled the key or an app dialog /
+// top overlay is up (its own Esc wins). dialogUp: such an element exists.
+export const moreEscCloses = ({ key, defaultPrevented = false, dialogUp = false } = {}) => key === 'Escape' && !defaultPrevented && !dialogUp
+// What a pick from the More sheet does, and where focus goes (the sheet's buttons vanish, so focus must land
+// somewhere real): an extra (Settings) runs its action with focus back on More; another screen opens with focus in
+// it; the current screen just closes the sheet, focus back on More.
+export function morePick(it, active) {
+  if (it && typeof it.onPick === 'function') return { action: 'run', focus: 'more' }
+  if (!it || it.id === active) return { action: 'none', focus: 'more' }
+  return { action: 'open', focus: 'screen' }
+}
+// items: sorted nav items; active: the current screen's id. Returns { shown, more, moreActive }: `more` is empty when
+// every screen fits; moreActive says the current screen is one of the hidden ones (the More slot is then current).
+export function barSlots(items, active, max = BAR_SLOTS) {
+  const list = Array.isArray(items) ? items : []
+  const cap = Math.max(2, Math.floor(max) || BAR_SLOTS)
+  if (list.length <= cap) return { shown: list, more: [], moreActive: false }
+  const shown = list.slice(0, cap - 1)
+  const more = list.slice(cap - 1)
+  return { shown, more, moreActive: more.some((it) => it.id === active) }
+}
+
 // Viewport width in CSS px (after the body zoom), live.
 export function useViewportWidth(getZoom) {
   const read = () => (typeof window === 'undefined' ? 1280 : window.innerWidth / ((getZoom && getZoom()) || 1))

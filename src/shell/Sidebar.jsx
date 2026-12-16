@@ -7,7 +7,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { C, FONT, RADIUS, SHADOW } from '../config/tokens'
-import { SHELL, isPhoneWidth, useViewportWidth } from './layout'
+import { SHELL, isPhoneWidth, useViewportWidth, barSlots, moreEscCloses, morePick } from './layout'
+import { useNavLayer } from '../nav/react'
 
 const ROW_H = 46
 const ICON_SIZE = 22
@@ -76,14 +77,26 @@ function NavFlyout({ anchor, title, desc, z }) {
   )
 }
 
-// PHONE WIDTH (SHELL.phoneBelow): the nav becomes a BOTTOM BAR of icon buttons (a side column took a third of a
-// phone's width). The shell row is flipped to a column with the nav last (column-reverse on the nav's parent), so the
-// bar sits under the screen; it scrolls sideways when the icons don't fit and keeps the current one in view. No
-// flyouts there (touch has no hover). `bar` lets the App decide; left out, the Sidebar measures the window itself.
-const BAR_BTN = 48 // touch target height (CSS px)
-const BAR_BTN_W = 44 // narrowest button: on a phone a cut-off icon at the edge shows the bar scrolls
+// PHONE WIDTH (SHELL.phoneBelow): the nav becomes a BOTTOM BAR (a side column took a third of a phone's width). The
+// shell row is flipped to a column with the nav last (column-reverse on the nav's parent), so the bar sits under the
+// screen. At most BAR_SLOTS slots, each an icon WITH its label (barSlots, layout.js): the first screens keep a slot,
+// the rest (plus `extras`, e.g. Settings) open from the last slot, "More", as a sheet over the bar. A bar of 9 bare
+// icons scrolled sideways and always cut one off at an edge. No flyouts there (touch has no hover). `bar` lets the
+// App decide; left out, the Sidebar measures the window itself.
+const BAR_BTN = 50 // touch target height (CSS px)
+const BAR_ART = 24 // icon size in the bar (the label sits under it)
+const MORE_ID = 'ebiki-nav-more'
 
-export default function Sidebar({ items, active, onPick, collapsed, onToggle, toggleLabel, getZoom, bar }) {
+// One bar slot: icon over a short label. `dot` marks something waiting (Settings without a key).
+function BarIcon({ it }) {
+  return it.art
+    ? <img src={`/assets/nav/${it.art}.svg`} alt="" aria-hidden="true" draggable={false} width={BAR_ART} height={BAR_ART} style={{ display: 'block' }} />
+    : <span aria-hidden="true" style={{ fontSize: BAR_ART - 3, lineHeight: `${BAR_ART}px`, height: BAR_ART }}>{it.icon}</span>
+}
+const dotStyle = { position: 'absolute', top: 4, right: 'calc(50% - 18px)', width: 7, height: 7, borderRadius: '50%', background: C.danger }
+const barLabel = { fontSize: 10.5, fontWeight: 800, lineHeight: 1.1, maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: '.01em' }
+
+export default function Sidebar({ items, active, onPick, collapsed, onToggle, toggleLabel, getZoom, bar, extras = [], moreLabel = 'More' }) {
   const viewportW = useViewportWidth(getZoom)
   const asBar = typeof bar === 'boolean' ? bar : isPhoneWidth(viewportW)
   const [tip, setTip] = useState(null) // { key, title, desc, anchor, z }
@@ -141,41 +154,102 @@ export default function Sidebar({ items, active, onPick, collapsed, onToggle, to
     row.style.flexDirection = 'column-reverse'
     return () => { row.style.flexDirection = before }
   }, [asBar])
-  // Bar mode: keep the current screen's icon in view (scrolls the bar only, never the page).
-  useLayoutEffect(() => {
-    const nav = navRef.current
-    if (!asBar || !nav) return
-    const cur = nav.querySelector('[aria-current="page"]')
-    if (!cur) return
-    const left = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2
-    nav.scrollLeft = Math.max(0, left)
-  }, [asBar, active, items.length])
+  // Bar mode: the More sheet. Closes on a pick, Esc, a tap outside, Back (a nav layer), a screen change or leaving
+  // bar mode; Esc puts the focus back on More.
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreBtnRef = useRef(null)
+  const sheetRef = useRef(null)
+  const closeMore = useCallback((refocus) => { setMoreOpen(false); if (refocus) moreBtnRef.current?.focus() }, [])
+  useNavLayer('shell.more', asBar && moreOpen, () => setMoreOpen(false))
+  useEffect(() => { setMoreOpen(false) }, [active, asBar])
+  useEffect(() => {
+    if (!moreOpen) return undefined
+    const onKey = (e) => {
+      const dialogUp = !!document.querySelector('[data-app-dialog],[data-top-overlay]') // its own Esc wins
+      if (moreEscCloses({ key: e.key, defaultPrevented: e.defaultPrevented, dialogUp })) { e.preventDefault(); closeMore(true) }
+    }
+    const onDown = (e) => { if (!navRef.current?.contains(e.target)) closeMore(false) }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('pointerdown', onDown, true)
+    sheetRef.current?.querySelector('button')?.focus({ preventScroll: true })
+    return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('pointerdown', onDown, true) }
+  }, [moreOpen, closeMore])
 
   if (asBar) {
+    const all = [...items, ...extras]
+    const { shown, more, moreActive } = barSlots(all, active)
+    const pick = (it, e) => {
+      setMoreOpen(false)
+      if (it.onPick) { it.onPick(); return } // an extra (Settings): an action, not a screen
+      if (it.id !== active) { onPick(it.id); if (e.detail === 0) focusScreen() }
+    }
+    // A pick from the More sheet: its button vanishes with the sheet, so focus goes to the new screen or back to More
+    // (never dropped to <body>).
+    const pickFromSheet = (it) => {
+      const plan = morePick(it, active)
+      closeMore(plan.focus === 'more')
+      if (plan.action === 'run') it.onPick()
+      else if (plan.action === 'open') { onPick(it.id); focusScreen() }
+    }
+    const slot = (on) => ({
+      flex: '1 1 0', minWidth: 0, height: BAR_BTN, padding: '4px 2px 3px', boxSizing: 'border-box', position: 'relative',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, borderRadius: RADIUS.md,
+      border: `1px solid ${on ? C.border : 'transparent'}`, background: on ? C.surfaceRaised : 'transparent',
+      ...(on ? { boxShadow: `inset 0 -3px 0 ${C.brand}` } : {}), cursor: on ? 'default' : 'pointer',
+      color: on ? C.brandText : C.inkDim, fontFamily: FONT.body,
+    })
+    const moreDot = more.some((it) => it.dot)
     return (
       <nav ref={navRef} aria-label="Ebiki" data-nav-bar="" style={{
         width: '100%', height: SHELL.barHeight, flexShrink: 0, boxSizing: 'border-box', padding: '3px 6px',
         borderTop: `1px solid ${C.border}`, display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2,
-        overflowX: 'auto', overflowY: 'hidden', scrollbarWidth: 'none', background: C.surface,
+        background: C.surface, position: 'relative', zIndex: 30,
       }}>
-        {items.map((it) => {
+        {shown.map((it) => {
           const on = it.id === active
           return (
-            <button key={it.id} onClick={(e) => { if (!on) { onPick(it.id); if (e.detail === 0) focusScreen() } }}
+            <button key={it.id} type="button" data-nav-id={it.id} onClick={(e) => pick(it, e)}
               aria-current={on ? 'page' : undefined} aria-label={it.label}
-              className={on ? 'ui-tab-current' : 'click-dim'}
-              style={{
-                flex: `1 0 ${BAR_BTN_W}px`, minWidth: BAR_BTN_W, height: BAR_BTN, padding: 0, boxSizing: 'border-box',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: RADIUS.md,
-                border: `1px solid ${on ? C.border : 'transparent'}`, background: on ? C.surfaceRaised : 'transparent',
-                ...(on ? { boxShadow: `inset 0 -3px 0 ${C.brand}` } : {}), cursor: on ? 'default' : 'pointer',
-              }}>
-              {it.art
-                ? <img src={`/assets/nav/${it.art}.svg`} alt="" aria-hidden="true" draggable={false} width={ART_SIZE} height={ART_SIZE} style={{ display: 'block' }} />
-                : <span aria-hidden="true" style={{ fontSize: ICON_SIZE, lineHeight: 1 }}>{it.icon}</span>}
+              className={on ? 'ui-tab-current' : 'click-dim'} style={slot(on)}>
+              <BarIcon it={it} />
+              <span aria-hidden="true" style={barLabel}>{it.label}</span>
+              {it.dot && <span aria-hidden="true" style={dotStyle} />}
             </button>
           )
         })}
+        {more.length > 0 && (
+          <button ref={moreBtnRef} type="button" data-nav-more="" onClick={() => setMoreOpen((o) => !o)}
+            aria-expanded={moreOpen} aria-controls={MORE_ID} aria-haspopup="dialog"
+            aria-label={moreActive ? `${moreLabel}: ${all.find((it) => it.id === active)?.label || ''}` : moreLabel}
+            aria-current={moreActive ? 'page' : undefined}
+            className={moreActive || moreOpen ? 'ui-tab-current' : 'click-dim'} style={{ ...slot(moreActive || moreOpen), cursor: 'pointer' }}>
+            <svg width={BAR_ART} height={BAR_ART} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style={{ display: 'block' }}>
+              <circle cx="5" cy="12" r="2.3" /><circle cx="12" cy="12" r="2.3" /><circle cx="19" cy="12" r="2.3" />
+            </svg>
+            <span aria-hidden="true" style={barLabel}>{moreLabel}</span>
+            {moreDot && <span aria-hidden="true" style={dotStyle} />}
+          </button>
+        )}
+        {moreOpen && more.length > 0 && (
+          <div ref={sheetRef} id={MORE_ID} role="dialog" aria-label={moreLabel} className="ui-pop" style={{
+            position: 'absolute', left: 6, right: 6, bottom: 'calc(100% + 6px)', boxSizing: 'border-box', padding: 8,
+            display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6,
+            background: C.surfaceRaised, border: `1px solid ${C.border}`, borderRadius: RADIUS.lg, boxShadow: SHADOW.lg,
+          }}>
+            {more.map((it) => {
+              const on = it.id === active
+              return (
+                <button key={it.id} type="button" data-nav-more-item={it.id} onClick={() => pickFromSheet(it)}
+                  aria-current={on ? 'page' : undefined} aria-label={it.label}
+                  className={on ? 'ui-tab-current' : 'click-dim'} style={{ ...slot(on), height: 64, gap: 5 }}>
+                  <BarIcon it={it} />
+                  <span aria-hidden="true" style={{ ...barLabel, fontSize: 11.5 }}>{it.label}</span>
+                  {it.dot && <span aria-hidden="true" style={dotStyle} />}
+                </button>
+              )
+            })}
+          </div>
+        )}
       </nav>
     )
   }
@@ -190,7 +264,7 @@ export default function Sidebar({ items, active, onPick, collapsed, onToggle, to
       {items.map((it) => {
         const on = it.id === active
         return (
-          <button key={it.id} onClick={(e) => { hide(); if (!on) { onPick(it.id); if (e.detail === 0) focusScreen() } }} aria-current={on ? 'page' : undefined} aria-label={it.label}
+          <button key={it.id} data-nav-id={it.id} onClick={(e) => { hide(); if (!on) { onPick(it.id); if (e.detail === 0) focusScreen() } }} aria-current={on ? 'page' : undefined} aria-label={it.label}
             className={on ? 'ui-tab-current' : 'click-dim'}
             {...tipProps(it.id, it.label, it.desc)}
             style={{

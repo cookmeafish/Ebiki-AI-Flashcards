@@ -546,6 +546,7 @@ export default {
   ankiWebThanks: 'Signed in. Your cards back up to AnkiWeb from now on.',
   checkingAnki: 'Checking Anki connection...',
   newChat: '+ New Chat',
+  chat_savedChats: 'Chats',
 
   // Deck tab
   deckBrowser: 'Deck Browser',
@@ -683,6 +684,7 @@ export default {
   aiErr_network: 'Could not reach the AI provider. Check your connection and try again.',
   aiErr_generic: 'AI request failed ({msg}).',
   aiErr_blocked: 'The AI declined to answer this one (its safety filter). Try again, or say it another way.',
+  aiErr_unexpected: 'Something went wrong on our side, not yours. Try again; if it keeps happening, restart Ebiki.',
   paste: 'Paste', pasteKeyHint: 'Paste your key from the clipboard',
   keyPasteHint: 'Paste your key here (Ctrl+V) and it checks automatically.',
   keyPrefixWarn: 'This does not look like a valid key (expected to start with "{prefix}").',
@@ -2937,6 +2939,7 @@ export default {
   lg_cheatNewQsDone: "New questions will be made next time.",
   lg_cheatWin: "Win now",
   lg_cheatLose: "Fail now",
+  lg_cheatOpenLocked: "Cheat mode: open it while it is still locked",
   lg_deckFor: "Cards go to:",
   lg_pickDeckFirst: 'Pick a deck first:',
   lg_deckChoose: "Choose a deck",
@@ -2969,6 +2972,7 @@ export default {
   lg_weakEarned: "+1 extra life!",
   lg_weakEarnedSub: "This island's boss fight starts with one more heart.",
   lg_weakAlready: "You already have the extra life for this boss.",
+  lg_weakLocked: "Weak spots opens together with the boss.",
   lg_legendary: "Legendary",
   lg_legendaryStart: "Legendary challenge",
   lg_legendaryAgain: "Legendary again",
@@ -3212,6 +3216,7 @@ export default {
   nav_leaveActivity: "Leave this activity?",
   nav_sidebarCollapse: "Collapse",
   nav_sidebarExpand: "Expand sidebar",
+  nav_more: "More",
   nav_railCollapse: "Hide panel",
   nav_railExpand: "Show panel",
   // Sidebar flyout: what each core screen is for (src/shell/Sidebar.jsx)
