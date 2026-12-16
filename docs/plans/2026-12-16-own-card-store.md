@@ -31,8 +31,8 @@ owner's answers of 2026-12-16 (A1 Anki mode mirrors Anki, Anki is the truth; A2 
 portable; A3 Ebiki by default, Anki mode when Anki is there and chosen; A4 build the scheduler from published
 documentation and permissive code, never Anki's). The design draft and its critique
 lived in the session scratchpad; everything this plan uses from them is carried here.
-**Assumptions:** (0) A4 is settled by documentation, see "Scheduler sources". (1) "unless anki is there": when onboarding finds Anki on the computer, the Anki tile is preselected;
-with no Anki, Ebiki is preselected. (2) Computers sharing one data folder use one mode (config key `cardStore`);
+**Assumptions:** (0) A4 is settled by documentation, see "Scheduler sources". (1) The owner, 2026-12-16: "dont complicate it. if the user already has anki then likely the user already knows if
+they wanna use it or not": no Anki detection and no preselect; the step shows both options plainly and the user picks. (2) Computers sharing one data folder use one mode (config key `cardStore`);
 a JOIN with a different mode asks. (3) The mirror is per computer (each computer's Anki is its own truth, synced by
 AnkiWeb), never on the share.
 **Confidence:** 8/10 for Phase 1 (Tasks 1 to 4) from this file and the repo. Main risk: the identity fingerprint
@@ -303,15 +303,15 @@ triple check for Anki users.
 **Uses / provides:** uses Tasks 3, 6 and 7. Shared `config.json` `cardStore: 'ebiki' | 'anki'`; missing and
 onboarded = `anki` (existing users unchanged, never written by default); new users default to `ebiki`. The step shows
 two tiles: "Keep cards in Ebiki" (works now, offline, nothing to install, no phone app yet) and "Use my Anki" (Anki
-stays the boss, Ebiki mirrors it; AnkiWeb and Anki's phone apps; AnkiMobile is paid). Anki found on the computer
-preselects "Use my Anki", else "Keep cards in Ebiki". A machine-local `cardstore.json` mirror tells the launchers;
+stays the boss, Ebiki mirrors it; AnkiWeb and Anki's phone apps; AnkiMobile is paid). Nothing is detected or
+preselected (owner, 2026-12-16): each tile states its short benefits and the user picks. A machine-local `cardstore.json` mirror tells the launchers;
 an Ebiki-mode computer never installs, starts or updates Anki. JOIN with a different `cardStore` asks. Choosing
 `ebiki` on a shared folder is refused while `listDevices` shows a computer seen in the last 30 days on an older
 version, named. Every `ankiConnected` gate (about 120), banner and the Help prompt gets a decision.
 - [ ] 1. Run the six user-angle agents, merge into the phase plan's User journey, then write it.
 - [ ] 2. Run `npx vitest run` and `npm run smoke`: pass, including a fresh profile with no key and no Anki.
-- [ ] 3. Run `npm run drive` at desktop and phone width, both themes, with and without a fake Anki: expect the right
-  tile preselected, no Anki prompt for an Ebiki-mode user; journey walk and quality verdict written.
+- [ ] 3. Run `npm run drive` at desktop and phone width, both themes, with and without a fake Anki: expect both tiles
+  shown plainly with nothing preselected, no Anki prompt for an Ebiki-mode user; journey walk and quality verdict written.
 
 ### Task 9: Phase 6: moving between Anki mode and Ebiki mode
 **Files:** create `src/cards/core/sm2.js` + reference cases, `src/cards/ebiki/import/fromMirror.js`,
@@ -350,7 +350,7 @@ decks, FSRS optimizer, shared checkpoints. Two-way merge between Ebiki and Anki 
 
 ## User journey (preliminary)
 The angle agents have not run yet; Tasks 6 and 8 run them before their plans. Raised so far: (a) first-time user
-with no Anki: Ebiki mode preselected, studies with no install, no key, offline; (b) returning Anki user: nothing
+with no Anki: picks Ebiki mode, studies with no install, no key, offline; (b) returning Anki user: nothing
 changes unasked, answers given with Anki closed are never lost, a move keeps every saved question and hook; (e) what
 can go wrong: Anki closed, another Anki profile, a phone review racing an offline answer, two servers, an old Ebiki on
 the share, a damaged file; (c) phone user: told the Ebiki store has no phone app yet; (f) power user: conflict list,
