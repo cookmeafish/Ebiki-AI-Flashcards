@@ -38,4 +38,49 @@ server and a real page in Playwright's bundled Chromium (muted). It prints `PASS
 | O | in-app update whose new launcher is busy (status updates) for 27 s, past the 20 s quiet limit | never "launcher failed", probation passes |
 | P | fonts blocked (offline) and the entry module answering 504 once | the boot watchdog reloads, nothing posted, probation passes |
 
-Windows (`launch.ps1`, the splash, `launch-ebiki.vbs`, Electron) is not covered here: see the plan's owner check list.
+Windows (`launch.ps1`, the splash, `launch-ebiki.vbs`, Electron) is not covered by `check.mjs`: run
+`windows-check.ps1` below on a Windows PC.
+
+## Windows: windows-check.ps1
+
+One scenario through the REAL Windows launcher: `scripts\launch.ps1` applies a release that throws at start, the
+hidden watcher sees two failed starts and rolls back, and `launch-ebiki.vbs` relaunches the old version. From the
+repository folder on the Windows PC (Node.js and Git on PATH, `npm install` done in the checkout):
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File dev\update-rollback\windows-check.ps1 -Root D:\projects\ebiki-rollback-test -Clean
+```
+
+It runs the scenario twice: in `-Root`, and in `<Root>!bang` (a `!` in the folder name, which cmd's delayed
+expansion used to eat). `-SkipBang` runs only the first. `-Clean` removes the folders an earlier run of this check
+left (only folders it made: each holds `.check-owner.txt`; any other existing folder is refused). `-SelfTest` runs only
+the pure parts, anywhere (`pwsh -File ... -SelfTest` on Linux too; without it, Linux prints SKIP for the Windows
+parts). About 5 minutes per folder. Exit code 0 = PASS.
+
+How it stays away from the real app:
+- `-Root` is a fresh checkout of the source's current commit whose `origin` is a bare repository in
+  `-Root\.check\remote.git` (no link back to the source repository or GitHub). Only that fake origin's `master` moves.
+- `node_modules` is made of junctions into the source's `node_modules` (except `electron`), and a fake `npm.cmd` in
+  `-Root\.check\bin` makes `npm install` a no-op, so nothing is downloaded or written there. The clean-up removes
+  the junctions one by one before deleting the folder, so the source's packages are never followed.
+- A free port from 3101 (`EBIKI_PORT`, never 3000); `EBIKI_DATA_DIR`, `EBIKI_LOCAL_DIR`, `EBIKI_ENV_DIR` in
+  `-Root\.check`; `EBIKI_BUILT=0`; the short `EBIKI_ROLLBACK_TEST` limits of `check.mjs`.
+- The test's "old" release adds two hooks, on only with `EBIKI_CHECK_HOOKS=1`: `Open-App` opens no window or tab,
+  and Anki is not started. No installed Chrome and no Electron run: the two "app windows" are copies of `node.exe`
+  named `electron.exe`, one in the clone and one in the sibling folder `<Root>-dev`.
+- The update question is answered the way the splash does it: the check creates `.app-splash`, watches
+  `.app-status` for `PROMPT|` and writes `yes` to `.app-answer`. The relaunch through `launch-ebiki.vbs` shows the
+  real splash briefly; it closes itself. The launcher's mutex is the real one: don't start Ebiki itself while the
+  check runs.
+- Everything it started (server, watcher, splash, fakes) is stopped at the end; the folders stay for a look.
+
+It prints PASS or FAIL per line:
+
+| | Checked |
+|---|---|
+| a | the clone's fake Electron is stopped by the rollback; the one in `<Root>-dev` survives |
+| b | the launcher's `!EBIKI_DEVLOG!` wrapper wrote `[ebiki-start]` and a non-zero `[ebiki-exit]` for the bad release into the clone's `logs\dev.log` (also with a `!` in the path), and both failed starts are there |
+| c | the hidden watcher ran: `update.log` has its "start at <sha>: exitBeforeListen" and "rolling back" lines, the record says `rolledBack`, the guard copy is in `.update-guard\` |
+| d | HEAD is back at the old sha; `.update-skip` pins the bad one |
+| e | after the relaunch the test port serves the old sha, started by the launcher |
+| f | `.app-status` showed, in order: checking for updates, the `PROMPT|` question, starting the server, then (relaunch) `@ln_starting`, the rolled-back line, starting the server; the answer came through the splash file, never a popup |
