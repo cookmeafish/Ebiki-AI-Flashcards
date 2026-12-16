@@ -7665,7 +7665,7 @@
     "item": "i3-4-4a34f17a",
     "obj": "3.4",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "gea1f4",
     "kind": "scenario",
     "level": 2,
@@ -7681,7 +7681,7 @@
         "t": "Apply the patches it missed",
         "ok": true,
         "item": "i3-4-4a34f17a",
-        "why": "A rolled-back system is missing every fix since the snapshot, so it is patched before it goes back into use."
+        "why": "Rolling back removes every fix installed after the snapshot, so those fixes are applied again before the system serves users."
       },
       {
         "t": "Take a new snapshot and return it to service at once",
@@ -7705,7 +7705,7 @@
     "detail": "a snapshot taken five weeks earlier",
     "runner": null,
     "edge": null,
-    "explain": "Rolling back to an old snapshot also rolls back patches and fixes. The restored system is brought up to date before it goes back into use.",
+    "explain": "A rollback to an old snapshot also removes the patches and fixes installed since. The administrator applies them again before the server takes work.",
     "source": {
       "card": "keyPoints",
       "chapter": "Snapshots (point-in-time rollback copies)"

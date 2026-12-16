@@ -24,7 +24,7 @@ describe('bank/t2 and bank/stamps stay out of the shipped bank', () => {
       fs.writeFileSync(path.join(dir, 'src', 'bank', 't2', '7-1.json'), JSON.stringify(Object.fromEntries(qs.map((q) => [q.id, `${MARKER} closest: none; differs by its own decision.`]))))
       const out = execFileSync(process.execPath, [path.join(HERE, 'build-bank.mjs'), 'beekeeping-fixture', '--src', path.join(dir, 'src'),
         '--package', path.join(dir, 'src', 'beekeeping-fixture.json'), '--out', path.join(dir, 'bank'), '--reviews', path.join(dir, 'reviews'),
-        '--allow-short', '--phrases', path.join(dir, 'none.json')], { encoding: 'utf8' })
+        '--allow-short', '--no-private', '--phrases', path.join(dir, 'none.json')], { encoding: 'utf8' })
       expect(out.trim().split('\n').pop()).toBe('no problems')
       expect(out).not.toContain(MARKER)
       expect(fs.readdirSync(path.join(dir, 'bank')).sort()).toEqual(['manifest.json', 'q-7-1.json'])

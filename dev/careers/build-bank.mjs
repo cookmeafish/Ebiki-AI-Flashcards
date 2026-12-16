@@ -27,7 +27,7 @@ import { outlineGrams, verbatimProblems, proseProblems } from './verbatim.mjs'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const argv = process.argv.slice(2)
 const id = argv[0]
-if (!id || id.startsWith('--')) { console.error('usage: node dev/careers/build-bank.mjs <course-id> [--allow-short] [--preview] [--src dir] [--package file] [--out dir] [--reviews dir] [--phrases file]'); process.exit(2) }
+if (!id || id.startsWith('--')) { console.error('usage: node dev/careers/build-bank.mjs <course-id> [--allow-short] [--preview] [--src dir] [--package file] [--out dir] [--reviews dir] [--phrases file] [--no-private]'); process.exit(2) }
 const opt = (name, dflt) => { const i = argv.indexOf(name); return i > 0 && argv[i + 1] ? path.resolve(argv[i + 1]) : dflt }
 const SRC = opt('--src', path.join(ROOT, 'dev', 'careers', 'sources', id))
 const PKG = opt('--package', path.join(ROOT, 'public', 'careers', `${id}.json`))
@@ -36,6 +36,7 @@ const REVIEWS = opt('--reviews', path.join(ROOT, 'docs', 'reviews'))
 const PHRASES = opt('--phrases', path.join(ROOT, 'dev', 'careers', 'private', 'forbidden-phrases.json'))
 const preview = argv.includes('--preview')
 const allowShort = argv.includes('--allow-short')
+const noPrivate = argv.includes('--no-private')
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''))
 
 const pkg = readJson(PKG)
@@ -78,7 +79,13 @@ if (fs.existsSync(PHRASES)) {
   const p = readJson(PHRASES).phrases
   if (!Array.isArray(p) || p.some((x) => typeof x !== 'string')) { console.error(`${PHRASES}: expected { "phrases": [string] }`); process.exit(1) }
   phrases = p
-} else console.log(`warning: no forbidden phrase list (${path.relative(ROOT, PHRASES).replace(/\\/g, '/')}), that check is skipped`)
+} else if (noPrivate) console.log(`warning: no forbidden phrase list (${path.relative(ROOT, PHRASES).replace(/\\/g, '/')}), that check is skipped (--no-private)`)
+else {
+  // A worktree or scratch copy lacks the gitignored list. As a warning it was filtered out and a stamped question went
+  // past the check (2026-12-16), so a missing list is an error unless --no-private says the skip is intended.
+  console.error(`no forbidden phrase list at ${path.relative(ROOT, PHRASES).replace(/\\/g, '/')}: pass --phrases <file> (the main checkout's dev/careers/private/forbidden-phrases.json), or --no-private to skip that check on purpose`)
+  process.exit(1)
+}
 
 const previous = { manifest: null, files: {} }
 if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) {

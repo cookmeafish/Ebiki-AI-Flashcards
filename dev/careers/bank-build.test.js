@@ -217,9 +217,24 @@ describe('build-bank.mjs and bank-stamp.mjs from the command line', () => {
   const args = (dir, extra = []) => ['beekeeping-fixture', '--src', path.join(dir, 'src'), '--package', path.join(dir, 'src', 'beekeeping-fixture.json'),
     '--out', path.join(dir, 'bank'), '--reviews', path.join(dir, 'reviews'), '--allow-short', ...extra]
 
-  it('prints "no problems" and writes the bank; a missing phrase list is one warning', () => {
+  it('a missing phrase list STOPS the build unless --no-private says the skip is intended', () => {
     const dir = tempCopy()
     const r = run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')]))
+    expect(r.code).toBe(1)
+    expect(r.out).toMatch(/no forbidden phrase list .*--no-private/)
+    expect(fs.existsSync(path.join(dir, 'bank'))).toBe(false)
+  }, 30000)
+  it('a missing outline is a C19 problem, so nothing is written', () => {
+    const dir = tempCopy()
+    fs.rmSync(path.join(dir, 'src', 'outline.md'))
+    const r = run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')]))
+    expect(r.code).toBe(1)
+    expect(r.out).toMatch(/C19 own words: the outline is missing/)
+    expect(fs.existsSync(path.join(dir, 'bank'))).toBe(false)
+  }, 30000)
+  it('prints "no problems" and writes the bank; with --no-private a missing phrase list is one warning', () => {
+    const dir = tempCopy()
+    const r = run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')]))
     expect(r.code).toBe(0)
     expect(r.out).toMatch(/warning: no forbidden phrase list/)
     expect(r.out.trim().split('\n').pop()).toBe('no problems')
@@ -242,9 +257,9 @@ describe('build-bank.mjs and bank-stamp.mjs from the command line', () => {
     const qs = JSON.parse(fs.readFileSync(qf, 'utf8'))
     qs[0].explain = 'A queen excluder lets workers through and keeps the queen below.'
     fs.writeFileSync(qf, JSON.stringify(qs, null, 1))
-    expect(run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')])).out).toMatch(/C21 i7-1-a1c3e5f7\.0: changed after p1, p2, p3, p4, oversight/)
+    expect(run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')])).out).toMatch(/C21 i7-1-a1c3e5f7\.0: changed after p1, p2, p3, p4, oversight/)
     for (const p of ['p1', 'p2', 'p3', 'p4', 'oversight']) expect(run('bank-stamp.mjs', [p, '7.1', 'i7-1-a1c3e5f7.0', '--src', path.join(dir, 'src')]).out).toMatch(/stamped .* on 1 question/)
-    expect(run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')])).code).toBe(0)
+    expect(run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')])).code).toBe(0)
   }, 60000)
   it('a blind-solve mismatch blocks p2 and the build until the text changes; a later agreeing solver does not settle it', () => {
     const dir = tempCopy()
@@ -255,14 +270,14 @@ describe('build-bank.mjs and bank-stamp.mjs from the command line', () => {
     const again = run('bank-stamp.mjs', ['p2', '7.1', id, ...src])
     expect(again.code).toBe(1)
     expect(again.out).toMatch(/not stamped i7-1-a1c3e5f7\.0: a blind solver picked another answer/)
-    expect(run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')])).out).toMatch(/C21 i7-1-a1c3e5f7\.0: a blind solver picked another answer on this exact text/)
+    expect(run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')])).out).toMatch(/C21 i7-1-a1c3e5f7\.0: a blind solver picked another answer on this exact text/)
     // The rewrite: the text changes, every pass is stamped again, and it ships.
     const qf = path.join(dir, 'src', 'bank', '7-1.json')
     const qs = JSON.parse(fs.readFileSync(qf, 'utf8'))
     qs[0].explain = 'A queen excluder lets workers through and keeps the bigger queen below it.'
     fs.writeFileSync(qf, JSON.stringify(qs, null, 1))
     for (const p of ['p1', 'p2', 'p3', 'p4', 'oversight']) expect(run('bank-stamp.mjs', [p, '7.1', id, ...src]).code).toBe(0)
-    expect(run('build-bank.mjs', args(dir, ['--phrases', path.join(dir, 'none.json')])).code).toBe(0)
+    expect(run('build-bank.mjs', args(dir, ['--no-private', '--phrases', path.join(dir, 'none.json')])).code).toBe(0)
   }, 90000)
 })
 

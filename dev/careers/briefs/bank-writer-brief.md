@@ -93,6 +93,10 @@ question once per line below.
 - Your private source copy: the `--src` folder named in your task (make it by copying
   `dev/careers/sources/security-plus-sy0-701` there). Write ONLY `<your src>/bank/2-2.json` (your cards only). Never
   edit anything in the repo.
+- In a worktree or scratch copy the private phrase list and the outline are missing (gitignored): pass
+  `--phrases /data/projects/Ebiki-AI-Flashcards/dev/careers/private/forbidden-phrases.json` and copy the main checkout's
+  `dev/careers/sources/<course>/outline.md` into your src. The build stops without the list (2026-12-16); never pass
+  `--no-private` on a check that decides a merge or a stamp.
 - Check as you go: `node dev/careers/build-bank.mjs security-plus-sy0-701 --preview --allow-short --src <your src>`
   (run from the repo root). Ignore C21 lines (stamps come later) and C22 lines for the other writer's cards. Fix
   every other problem; read every C10 warning and make sure none is a key tell. Keep your generator script in your
