@@ -31,6 +31,12 @@ describe('C22 one level 1 scenario, only with its reason', () => {
     expect(ONE_L1_SCENARIO_RE.test(REASON.toLowerCase())).toBe(true)
     expect(ONE_L1_SCENARIO_RE.test(OTHER)).toBe(false)
   })
+  it('the resists-a-fair-frame reason counts only with its failed frames and logs named', () => {
+    const RESISTS = 'The glaze-fit decision resists a fair level-1 frame; 3 frames failed (logs r2-r4).'
+    expect(ONE_L1_SCENARIO_RE.test(RESISTS)).toBe(true)
+    expect(c22(cardQs(7), RESISTS)).toEqual([])
+    expect(ONE_L1_SCENARIO_RE.test('The glaze-fit decision resists a fair level-1 frame.')).toBe(false)
+  })
   it('7 questions with 2 level 1 definitions and 1 level 1 scenario pass with the reason', () => {
     expect(c22(cardQs(7), REASON)).toEqual([])
   })

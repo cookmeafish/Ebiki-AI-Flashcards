@@ -981,8 +981,10 @@ export function cardNamedAcronyms(entries, ctx) {
   }
   return { ok, problems }
 }
-// A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14).
-export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats/i
+// A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14),
+// or that the card's decision resists a fair level 1 frame after three failed frames, named by their review logs
+// (oversight, 2026-12-16: "resists a fair level-1 frame; 3 frames failed (logs r4-r6)").
+export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats|resists a fair level-1 frame; \d+ frames failed \(logs [^)]+\)/i
 // An OVERVIEW card whose every decision its child cards ask may ship with 3 questions and no level 1 mix (oversight,
 // 2026-12-16), only when its reason says "an overview whose decisions its child cards ask", names the asking questions
 // by id (the overlap reason), AND every named question's card sits under this card in the outline (child or

@@ -3172,57 +3172,6 @@
     }
   },
   {
-    "id": "i3-3-6e60aacd.4",
-    "item": "i3-3-6e60aacd",
-    "obj": "3.3",
-    "slot": 4,
-    "rev": 3,
-    "cardSig": "11asu3k",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "An online florist has just passed its yearly assessment against the card industry standard for the card numbers it stores. The owners now want to stop all security spending until next year's assessment, and ask the IT manager for advice.",
-    "bullets": [],
-    "ask": "What should the IT manager advise?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Pause security spending until the next assessment",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "A pass shows the required minimum was met on the day; threats and gaps keep changing between assessments."
-      },
-      {
-        "t": "Buy breach insurance in place of new security work",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Insurance pays for some losses after a breach; it does not stop one, and the controls the risks need still have to be kept up."
-      },
-      {
-        "t": "Run the same assessment more often instead",
-        "ok": false,
-        "item": "i3-3-6e60aacd",
-        "why": "Repeating the check confirms the same minimum controls more often; it adds no protection against risks the standard leaves open."
-      },
-      {
-        "t": "Keep funding controls for risks the rules leave open",
-        "ok": true,
-        "item": "i3-3-6e60aacd",
-        "why": "Compliance requirements set minimum controls; risks the standard does not cover still need their own controls and budget."
-      }
-    ],
-    "detail": "stop all security spending until next year's assessment",
-    "runner": null,
-    "edge": null,
-    "explain": "Compliance requirements set minimum controls. A passed assessment shows that minimum was met; it does not make the data secure, so the controls the business's own risks need are kept up and funded between assessments.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Regulated data (personal data, health data and cardholder data)"
-    }
-  },
-  {
     "id": "i3-3-6e60aacd.5",
     "item": "i3-3-6e60aacd",
     "obj": "3.3",
