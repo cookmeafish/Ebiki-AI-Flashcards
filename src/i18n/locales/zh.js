@@ -621,7 +621,7 @@ export default {
   set_intelNormal: '普通',
   set_intelNormalDesc: '均衡且快速（{model}）',
   set_intelOptimized: '优化',
-  set_intelOptimizedDesc: '简单任务用低成本模型，只有制卡才用最强的模型。',
+  set_intelOptimizedDesc: '简单任务用低成本模型，只有制卡才用最强的模型。每张卡每个阶段还会保存 2 道题，并用选择题学习。',
   set_intelCustom: '自定义', set_intelCustomDesc: '你在下方按功能的选择。',
   set_testConnections: '测试连接', set_testConnectionsHint: '检查当前你的密钥能实际调用哪些模型',
   set_testing: '测试中…', set_deciding: 'Ebi 正在为该预设挑选最合适的模型…', set_choosing: '选择中…',

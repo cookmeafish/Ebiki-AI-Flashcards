@@ -621,7 +621,7 @@ export default {
   set_intelNormal: 'Normal',
   set_intelNormalDesc: 'Equilibrado y rápido ({model})',
   set_intelOptimized: 'Optimizado',
-  set_intelOptimizedDesc: 'Modelos de bajo costo para tareas simples, los más potentes solo para crear tarjetas.',
+  set_intelOptimizedDesc: 'Modelos de bajo costo para tareas simples, los más potentes solo para crear tarjetas. Además guarda 2 preguntas por tarjeta y etapa y estudia con opción múltiple.',
   set_intelCustom: 'Personalizado', set_intelCustomDesc: 'Tus elecciones por función de abajo.',
   set_testConnections: 'Probar conexiones', set_testConnectionsHint: 'Comprueba qué modelos responden ahora mismo con tu clave',
   set_testing: 'Probando…', set_deciding: 'Ebi está eligiendo los mejores modelos para este preajuste…', set_choosing: 'eligiendo…',

@@ -621,7 +621,7 @@ export default {
   set_intelNormal: 'ノーマル',
   set_intelNormalDesc: 'バランスが良く高速（{model}）',
   set_intelOptimized: '最適化',
-  set_intelOptimizedDesc: '簡単な処理は低コストのモデル、カード作成だけ最も強いモデル。',
+  set_intelOptimizedDesc: '簡単な処理は低コストのモデル、カード作成だけ最も強いモデル。さらにカードと段階ごとに問題を 2 問保存し、選択式で学習します。',
   set_intelCustom: 'カスタム', set_intelCustomDesc: '下の機能ごとの独自設定。',
   set_testConnections: '接続テスト', set_testConnectionsHint: '今このキーで実際に使えるモデルを確認',
   set_testing: 'テスト中…', set_deciding: 'Ebi がこのプリセットに最適なモデルを選んでいます…', set_choosing: '選択中…',

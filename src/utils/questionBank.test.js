@@ -1,5 +1,18 @@
 import { describe, it, expect, vi } from 'vitest'
-import { reuseSettings, questionSignature, cardTextKey, pickSavedSet, addSet, markAsked, replaceQuestion, savedQuestionCount, storableQuestion, reshuffleChoices, createQuestionReuse, updateBank } from './questionBank'
+
+describe('the token-saving preset brings saved questions and multiple choice (presetStudyDefaults)', () => {
+  it('picking Optimized turns reuse on (keeping the cap) and Study to choices', () => {
+    expect(presetStudyDefaults('normal', 'optimized', { enabled: false, maxPerCard: 3 })).toEqual({ reuse: { enabled: true, maxPerCard: 3 }, style: 'choices' })
+  })
+  it('leaving Optimized brings fresh typed questions back', () => {
+    expect(presetStudyDefaults('optimized', 'max', { enabled: true, maxPerCard: 2 })).toEqual({ reuse: { enabled: false, maxPerCard: 2 }, style: 'typed' })
+  })
+  it('other moves and re-picks change nothing (the checkbox and answer style stay overrides)', () => {
+    expect(presetStudyDefaults('normal', 'max', { enabled: true })).toBe(null)
+    expect(presetStudyDefaults('optimized', 'optimized', { enabled: false })).toBe(null)
+  })
+})
+import { presetStudyDefaults, reuseSettings, questionSignature, cardTextKey, pickSavedSet, addSet, markAsked, replaceQuestion, savedQuestionCount, storableQuestion, reshuffleChoices, createQuestionReuse, updateBank } from './questionBank'
 
 const q = (text) => ({ question: text, type: 'recall', acceptedAnswers: ['x'] })
 const parts = { front: 'perro', back: 'dog', learnLang: 'Spanish', quizLang: 'English', perCard: 3 }

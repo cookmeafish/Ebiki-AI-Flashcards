@@ -86,7 +86,7 @@ import { readBlob, readBlobChecked, writeBlob, setBlobWritesPaused, storageKey a
 import { buildProfilePrompt, buildSuggestionPrompt, buildVerifyPrompt } from './discover/prompts'
 import { mergeLedgers, mergeGrammarLogs } from './discover/merge'
 import PbqQuestion from './components/PbqQuestion'
-import { QUESTION_REUSE_DEFAULT, reuseSettings, replaceQuestion, storableQuestion, clearBank, createQuestionReuse, mergeGlosses, updateBank } from './utils/questionBank'
+import { QUESTION_REUSE_DEFAULT, reuseSettings, presetStudyDefaults, replaceQuestion, storableQuestion, clearBank, createQuestionReuse, mergeGlosses, updateBank } from './utils/questionBank'
 import { compilePbq, itemKey as pbqItemKey, reshufflePbq, pbqRatingScore, checkCitations, studentView, parseSolverAnswer, gradePbq, compareToKey, PBQ_GEN_SYSTEM, PBQ_SOLVER_SYSTEM, PBQ_JUDGE_SYSTEM, buildGeneratorPrompt as buildPbqGeneratorPrompt, buildSolverPrompt as buildPbqSolverPrompt, buildJudgePrompt as buildPbqJudgePrompt } from './pbq/engine'
 import { apiFetch, platform } from './platform'
 import { planFollow } from './utils/deckFollow'
@@ -2588,6 +2588,13 @@ export default function App() {
   // Switch preset: apply the cached plan INSTANTLY (ROLE_DEFAULTS reads it the moment intelligence
   // flips), then refresh in the background only if new models appeared / it was never decided.
   const selectIntelligence = (preset) => {
+    // The token-saving preset brings saved questions and multiple choice; leaving it brings fresh typed ones back.
+    const study = presetStudyDefaults(aiStateRef.current.intelligence || 'normal', preset, questionReuseRef.current)
+    if (study) {
+      setQuestionReuse(study.reuse)
+      setStudyAnswerStyle(study.style)
+      try { localStorage.setItem('ebiki-study-style', study.style) } catch { /* private mode: this session only */ }
+    }
     setIntelligence(preset)
     ensurePresetPlan(aiStateRef.current.provider, preset)
   }

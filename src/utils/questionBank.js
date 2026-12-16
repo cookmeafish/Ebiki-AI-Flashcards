@@ -34,6 +34,19 @@ export function reuseSettings(raw) {
   }
 }
 
+// THE TOKEN-SAVING PRESET (the owner, 2026-12-16: "the most optimized mode for tokens ... generates a few variations
+// of the questions and then thats it", "it should only do multiple choice"): PICKING Optimized turns question reuse on
+// (2 per stage) and Study to multiple choice; picking another preset after it turns both back to fresh typed
+// questions. Only on a pick (never on load), and the reuse checkbox and the answer style stay as overrides afterwards.
+// → { reuse, style } to apply, or null when nothing changes.
+export function presetStudyDefaults(from, to, reuse) {
+  if (from === to) return null
+  const r = reuseSettings(reuse)
+  if (to === 'optimized') return { reuse: { ...r, enabled: true }, style: 'choices' }
+  if (from === 'optimized') return { reuse: { ...r, enabled: false }, style: 'typed' }
+  return null
+}
+
 // Short, stable hash (FNV-1a, 32-bit) as hex.
 export function hashText(s) {
   let h = 0x811c9dc5

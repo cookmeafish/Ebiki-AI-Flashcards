@@ -672,7 +672,7 @@ export default {
   set_intelNormal: 'Normal',
   set_intelNormalDesc: 'Balanced and fast ({model})',
   set_intelOptimized: 'Optimized',
-  set_intelOptimizedDesc: 'Low-cost models for simple tasks, the strongest only for card making.',
+  set_intelOptimizedDesc: 'Low-cost models for simple tasks, the strongest only for card making. Also saves 2 questions per card and stage and studies with multiple choice.',
   set_intelCustom: 'Custom', set_intelCustomDesc: 'Your own per-feature picks below.',
   set_testConnections: 'Test connections', set_testConnectionsHint: 'Check which models actually respond on your key right now',
   set_testing: 'Testing…', set_deciding: 'Ebi is choosing the best models for this preset…', set_choosing: 'choosing…',
