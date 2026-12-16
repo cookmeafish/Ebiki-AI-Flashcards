@@ -22,10 +22,13 @@ import { createQuestionBankRoute } from './src/server/questionBankRoute.js'
 import { createUpdateHealthRoute, noteExit as noteUpdateExit } from './src/server/updateHealth.js' // the update rollback
 import { createDeckMigrationRoute } from './src/server/deckMigrationRoute.js' // one-time (2026-12-13), see the file
 import { createAnkiProxy } from './src/server/ankiProxy.js'
+import { createReviewerLease } from './src/cards/anki/reviewerLease.js'
+// One driver of Anki's review window at a time: the page (through /api/anki) or the answer outbox's drain.
+const reviewerLease = createReviewerLease()
 import { createAnkiAsk, createMirrorRefresher } from './src/cards/anki/mirror.js' // the Anki mirror (card store Phase 2)
 import { createAnkiMirrorRoute } from './src/cards/anki/mirrorRoute.js'
 import { createOutboxDrain } from './src/cards/anki/outboxDrain.js' // the answer outbox (card store Phase 3)
-import { createOutboxRoute, recordAnkiDay } from './src/cards/anki/outboxRoute.js'
+import { createOutboxRoute, recordAnkiDay, outboxEnabled } from './src/cards/anki/outboxRoute.js'
 import { adoptOutboxes, readItems } from './src/cards/core/adapters/outboxFs.js'
 import { readCurrentKey, loadMeta, loadMirror } from './src/cards/core/adapters/fsNode.js'
 import { waitingCardIds } from './src/cards/core/overlay.js'
@@ -2827,7 +2830,7 @@ function apiPlugin() {
       })
 
       // AnkiConnect proxy: src/server/ankiProxy.js (timeouts, notRunning/timeout/timeoutChange/closed codes; tested).
-      server.middlewares.use('/api/anki', createAnkiProxy({ request: http.request, port: ANKI_PORT }))
+      server.middlewares.use('/api/anki', createAnkiProxy({ request: http.request, port: ANKI_PORT, lease: reviewerLease }))
 
 
       // ── Offline-share guard for every data-backed endpoint ──────────────────
@@ -3050,7 +3053,8 @@ function apiPlugin() {
         const outboxHolds = () => !!lock?.ok && lock.isOurs()
         const currentMirror = () => { const k = currentMirrorKey(); return k ? loadMirror({ storeDir: lockDir, key: k, fs, readUtf8 }) : { ok: true, mirror: null } }
         afterMirrorRefresh = async (r, ask) => {
-          if (!['unchanged', 'updated', 'switched', 'rebuilt'].includes(r?.done) || !r.key || !outboxHolds()) return
+          // Only with the switch on: two whole-collection searches per mirror read are the outbox's cost, never everyone's.
+          if (!['unchanged', 'updated', 'switched', 'rebuilt'].includes(r?.done) || !r.key || !outboxHolds() || !outboxEnabled({ storeDir: lockDir, readUtf8 })) return
           const m = loadMirror({ storeDir: lockDir, key: r.key, fs, readUtf8 })
           if (m.ok && m.mirror) await recordAnkiDay({ ask, storeDir: lockDir, key: r.key, cards: m.mirror.cards, fs, writeFileAtomic })
         }
@@ -3060,7 +3064,7 @@ function apiPlugin() {
           outboxDrain = createOutboxDrain({
             storeDir: lockDir, ask: createAnkiAsk({ request: http.request, port: ANKI_PORT }), fs, readUtf8, writeFileAtomic,
             holdsLock: outboxHolds, switching: () => datadirSwitching || Date.now() - (datadirSwitchedAt || 0) < SWITCH_QUIET_MS,
-            refresh: runMirror, mirrorReadAt, log: (line) => console.log('[Anki outbox]', line),
+            refresh: runMirror, mirrorReadAt, log: (line) => console.log('[Anki outbox]', line), lease: reviewerLease,
           })
           const said = { last: '' }
           const drainNow = (opts) => outboxDrain.run(opts).then((r) => {
@@ -3070,13 +3074,20 @@ function apiPlugin() {
           })
           // At start (after a renamed computer's answers are adopted, G5) and every minute while answers wait: the
           // run is cheap when nothing waits (a folder listing) and never touches Anki then.
-          const outboxStart = () => {
+          let adopted = false
+          const adoptOnce = () => {
+            if (adopted || !outboxHolds()) return // only the lock holder moves answer files
+            adopted = true
             try {
               const a = adoptOutboxes({ storeRoot, storeDir: lockDir, machineHash: mh, fs, readUtf8 })
               if (a.adopted) console.log('[Anki outbox] adopted', a.adopted, 'answers left under this computer\'s old name')
             } catch (e) { console.log('[Anki outbox] could not look for answers under an old name:', e?.message || e) }
+          }
+          const outboxStart = () => {
+            adoptOnce()
             const every = Number(process.env.EBIKI_OUTBOX_EVERY_MS) > 0 ? Number(process.env.EBIKI_OUTBOX_EVERY_MS) : 60000
-            const t = setInterval(() => { if (outboxHolds()) drainNow().catch(() => {}) }, every); t.unref?.()
+            // A server that takes the lock later adopts then (G5), before its first send.
+            const t = setInterval(() => { if (outboxHolds()) { adoptOnce(); drainNow().catch(() => {}) } }, every); t.unref?.()
             server.httpServer?.once('close', () => clearInterval(t))
           }
           if (server.httpServer?.listening) outboxStart(); else server.httpServer?.once('listening', outboxStart)
@@ -3088,6 +3099,8 @@ function apiPlugin() {
           drain: outboxDrain && { run: outboxDrain.runLogged, status: () => outboxDrain.status(), resolve: (k, a) => outboxDrain.resolve(k, a) },
           deviceId: () => identity?.deviceId || null, collectionKey: currentMirrorKey, isWriter: outboxHolds,
           loadMirror: currentMirror, waiting: waitingNow,
+          // Switched on: read the copy and Anki's day now, not at the next timer.
+          onEnabled: () => { if (runMirror && outboxHolds()) runMirror().catch(() => {}) },
         }))
       }
 

@@ -32,12 +32,16 @@ export function inDeck(card, deck) {
 // Anki's order up to newLimit (0 when unknown: never more than Anki would introduce). Without a day number the due
 // list read with the mirror (dueIds) stands in, and known is false.
 export function dueFromMirror(cards, { deck, todayNum = null, dueIds = null, nowSec = 0, newLimit = 0, waiting = new Set() } = {}) {
-  const list = Object.values(cards || {}).filter((c) => c && inDeck(c, deck) && !waiting.has(c.cardId) && c.queue >= 0)
+  const inThisDeck = Object.values(cards || {}).filter((c) => c && inDeck(c, deck) && c.queue >= 0)
+  const list = inThisDeck.filter((c) => !waiting.has(c.cardId))
   const known = Number.isFinite(todayNum)
   const dueSet = new Set(dueIds || [])
   const learning = list.filter((c) => c.queue === 1 && c.due <= nowSec).sort((a, b) => a.due - b.due)
   const reviews = list.filter((c) => (c.queue === 2 || c.queue === 3) && (known ? c.due <= todayNum : dueSet.has(c.cardId))).sort((a, b) => a.due - b.due)
-  const limit = Math.max(0, Math.floor(Number(newLimit) || 0))
+  // New cards already answered offline (waiting for Anki) used up part of today's allowance: a second offline session
+  // the same day never brings in a fresh batch on top.
+  const spent = inThisDeck.filter((c) => c.queue === 0 && waiting.has(c.cardId)).length
+  const limit = Math.max(0, Math.floor(Number(newLimit) || 0) - spent)
   const fresh = list.filter((c) => c.queue === 0).sort((a, b) => a.due - b.due || a.cardId - b.cardId).slice(0, limit)
   const due = [...learning, ...reviews].map((c) => c.cardId)
   const freshIds = fresh.map((c) => c.cardId)

@@ -108,6 +108,33 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
     (decision 13). Not covered in the real app: Anki killed in the middle of a send (a unit test covers a crash mid-send: an
     answer left "sending" is settled from Anki's log, never sent twice).
 
+16. **Fixes from the two reviews (2026-12-16).** Server half:
+    - S1: one driver of Anki's review window at a time. `src/cards/anki/reviewerLease.js`: the page's reviewer calls
+      through `/api/anki` hold it for 5 s; the drain waits for a quiet page (up to 60 s, else "waiting").
+    - S2: a correction carries `forKey`, waits while its answer is not in Anki (`correctionHeld`), and is dropped with
+      it. Its `basedOnAt` is the answer's.
+    - S3: a done answer stays while another item for its card is open (`mayRemove`).
+    - S4: the page sends the collection its session read; another one is a 409 `collectionChanged`, and the answers
+      take the direct path.
+    - S5: a failed state save inside the engine never throws into it. It answered a card twice through the fallback
+      (a test fails without the fix).
+    - S6: Anki's day is read only with the switch on, and at once when it goes on.
+    - S7: runs asked for while one runs join one waiting run.
+    - S8: a status read moves nothing; only the lock holder adopts.
+    - S9: the holder clears stale `.tmp` files.
+
+    Page half:
+    - P1: an offline session's `basedOnAt` is its copy's read time, kept in the snapshot.
+    - P3: a card shows "Synced" only after a status read asked after its hand-off. A dropped answer shows "Not added to
+      Anki".
+    - P4: waiting new cards count against the new-card limit.
+    - P5: with the switch off, waiting answers still show, are polled, and stay out of new sessions.
+    - P6: a failed status read refuses the start.
+    - P7: a resend keeps the queued rating and the card shows it.
+    - P9: refusal reasons are worded, and "Save now" with the queue unreachable says so and retries.
+    - P10: the offline card list is capped with its ids (500).
+    - Known limit (P8): the offline day rollover assumes Anki's default 4 am.
+
 **Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
 written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).
 
@@ -229,7 +256,7 @@ Angles: (a) first-time learner in Anki mode, (b) returning learner with years of
 ## Reviews and walk
 - Two independent reviewers (Opus), each given the code and the G1 to G5 table, not this plan's reasoning: one on
   Tasks A, C, D, E (the at-most-once path), one on F, G (the page and the conversion). Written to `docs/reviews/`.
-- Journey walk: a fresh agent walks items 1 to 21 in the real app (Task H's server and fake Anki), desktop and phone
+- Journey walk: a fresh agent walks items 1 to 22 in the real app (Task H's server and fake Anki), desktop and phone
   width, and writes pass or fail per item to `docs/reviews/`; a separate judge reads the screens as the learner would.
 
 ## Local AI tickets

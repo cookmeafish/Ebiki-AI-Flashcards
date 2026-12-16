@@ -17,7 +17,8 @@ const ask = async (path, body) => {
 
 export const queueStatus = () => ask('/status')
 export const queueSetOn = (on) => ask('/setting', { on: !!on })
-export const queueAppend = (items) => ask('/append', { items })
+// collectionKey: the collection the session's cards came from (the server refuses them for another one).
+export const queueAppend = (items, { collectionKey = null } = {}) => ask('/append', collectionKey ? { items, collectionKey } : { items })
 export const queueResolve = (key, action) => ask('/resolve', key ? { key, action } : { action })
 export const queueRun = () => ask('/run', {})
 export const queueDecks = () => ask('/decks')

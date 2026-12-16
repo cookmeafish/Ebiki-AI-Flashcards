@@ -6,6 +6,8 @@
 //                  caller must not retry it blindly (that made duplicate cards)
 //   closed         Anki closed the connection mid-reply (quit or crashed)
 // Pure of the dev server: the caller passes http.request, so tests run it against a fake AnkiConnect.
+import { drivesReviewer } from '../cards/anki/reviewerLease.js'
+
 export const ANKI_TIMEOUT_MS = 2 * 60 * 1000
 // Only a collection sync can legitimately take minutes (a first full download).
 export const ANKI_SYNC_TIMEOUT_MS = 15 * 60 * 1000
@@ -56,7 +58,9 @@ export function ankiProxyError(err, action) {
 }
 export const ANKI_CLOSED = { code: 'closed', error: 'Anki closed the connection before answering. Check that Anki is still open, then try again.' }
 
-export function createAnkiProxy({ request, hostname = '127.0.0.1', port = 8765, log = console, limitMs = ankiLimitMs }) {
+// `lease` (src/cards/anki/reviewerLease.js): a request that drives Anki's reviewer waits while the answer outbox's drain
+// drives it, so the two never answer each other's cards.
+export function createAnkiProxy({ request, hostname = '127.0.0.1', port = 8765, log = console, limitMs = ankiLimitMs, lease = null }) {
   return (req, res) => {
     if (req.method !== 'POST') { res.statusCode = 405; res.end(''); return }
     const answer = (obj) => {
@@ -65,6 +69,10 @@ export function createAnkiProxy({ request, hostname = '127.0.0.1', port = 8765, 
       res.end(typeof obj === 'string' ? obj : JSON.stringify(obj))
     }
     const forward = (bodyStr) => {
+      if (lease && drivesReviewer(bodyStr)) { lease.pageTouch().then(() => send(bodyStr), () => send(bodyStr)); return }
+      send(bodyStr)
+    }
+    const send = (bodyStr) => {
       const refused = refusedAnkiAction(bodyStr)
       if (refused) {
         log.log('[Anki proxy] refused an action that reaches outside the collection:', refused)

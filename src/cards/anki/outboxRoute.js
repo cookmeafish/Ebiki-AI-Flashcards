@@ -29,12 +29,15 @@ export function readAnkiDay({ storeDir, key, readUtf8 }) {
 const CARD_FIELDS = ['cardId', 'note', 'type', 'queue', 'due', 'interval', 'factor', 'reps', 'lapses', 'left', 'mod', 'deckName', 'modelName', 'fields']
 
 const KEY_RE = /^[A-Za-z0-9_-]{1,100}$/
-const PAGE_FIELDS = ['key', 'kind', 'cardId', 'deck', 'ease', 'rating', 'answeredAt', 'basedOnAt', 'preSchedule']
+const PAGE_FIELDS = ['key', 'kind', 'cardId', 'deck', 'ease', 'rating', 'answeredAt', 'basedOnAt', 'preSchedule', 'forKey']
 const ACTIONS = new Set(['drop', 'recordAnyway', 'keepForLater'])
 
-export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, loadMirror = () => ({ ok: true, mirror: null }), waiting = () => new Set(), maxBody = 1024 * 1024 }) {
+// The per-computer switch (decision 7): off unless this computer's store says on.
+export const outboxEnabled = ({ storeDir, readUtf8 }) => { try { return JSON.parse(readUtf8(path.join(storeDir, 'outbox-setting.json')))?.on === true } catch { return false } }
+
+export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, drain, deviceId, collectionKey, isWriter, loadMirror = () => ({ ok: true, mirror: null }), waiting = () => new Set(), onEnabled = null, maxBody = 1024 * 1024 }) {
   const settingFile = path.join(storeDir, 'outbox-setting.json')
-  const enabled = () => { try { return JSON.parse(readUtf8(settingFile))?.on === true } catch { return false } }
+  const enabled = () => outboxEnabled({ storeDir, readUtf8 })
   const send = (res, status, json) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(json)) }
   const readBody = (req) => new Promise((resolve) => {
     let body = ''
@@ -54,7 +57,7 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
     try {
       if (req.method === 'GET' && url === '/status') {
         const s = drain ? drain.status() : { ok: true, counts: {} }
-        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()] })
+        return send(res, 200, { ...s, enabled: enabled(), writer: !!isWriter(), hasDeviceId: !!deviceId(), waitingCards: [...waiting()], collectionKey: collectionKey() || null, readAt: Date.now() })
       }
       if (req.method === 'GET' && url === '/setting') return send(res, 200, { on: enabled() })
       if (req.method === 'GET' && url === '/decks') {
@@ -76,8 +79,9 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         const day = readAnkiDay({ storeDir, key: m.mirror.key, readUtf8 })
         const now = Date.now()
         const r = dueFromMirror(m.mirror.cards, { deck, todayNum: dayNumberNow(day, now), dueIds: day?.dueIds, nowSec: Math.floor(now / 1000), newLimit: Number(q.get('newLimit')) || 0, waiting: waiting() })
-        const cards = r.ids.slice(0, 100).map((id) => Object.fromEntries(CARD_FIELDS.filter((f) => f in m.mirror.cards[id]).map((f) => [f, m.mirror.cards[id][f]])))
-        return send(res, 200, { ok: true, ids: r.ids, due: r.due, known: r.known, cards, readAt: m.mirror.readAt ?? null })
+        const cards = r.ids.slice(0, 500).map((id) => Object.fromEntries(CARD_FIELDS.filter((f) => f in m.mirror.cards[id]).map((f) => [f, m.mirror.cards[id][f]])))
+        // ids are capped with their cards, so the page never picks a card it has no copy of.
+        return send(res, 200, { ok: true, ids: r.ids.slice(0, 500), due: r.due.filter((id) => r.ids.indexOf(id) < 500), known: r.known, cards, readAt: m.mirror.readAt ?? null, collectionKey: m.mirror.key ?? null })
       }
       if (req.method !== 'POST') return send(res, 405, { error: 'method' })
       const body = await readBody(req)
@@ -89,6 +93,9 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         if (typeof b.on !== 'boolean') return send(res, 400, { error: 'on must be true or false' })
         fs.mkdirSync(storeDir, { recursive: true })
         writeFileAtomic(settingFile, JSON.stringify({ on: b.on }))
+        // Switched on: a run now reads Anki's day with the copy, so a session started soon after with Anki closed
+        // already knows what is due (the day is read only while the switch is on).
+        if (b.on) Promise.resolve().then(() => onEnabled?.()).catch(() => {})
         return send(res, 200, { on: b.on })
       }
 
@@ -97,12 +104,16 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         if (!id) return send(res, 409, { code: 'noDeviceId' }) // G2: nothing is recorded without a device id
         const key = collectionKey()
         if (!key) return send(res, 409, { code: 'noCollection' })
+        // The collection the session's cards came from (review 2026-12-16): Anki switched to another profile meanwhile,
+        // so these card ids belong elsewhere. Refused; the page keeps the answers on its own path.
+        if (typeof b.collectionKey === 'string' && b.collectionKey && b.collectionKey !== key) return send(res, 409, { code: 'collectionChanged' })
         if (!Array.isArray(b.items) || !b.items.length || b.items.length > 500) return send(res, 400, { error: 'items' })
         let made
         try {
           made = b.items.map((a) => {
             if (!a || typeof a !== 'object' || !KEY_RE.test(String(a.key || ''))) throw new Error('bad key')
             const picked = Object.fromEntries(PAGE_FIELDS.filter((f) => f in a).map((f) => [f, a[f]]))
+            if ('forKey' in picked && !KEY_RE.test(String(picked.forKey || ''))) throw new Error('bad forKey')
             // The card's front, short, only so the learner's list can name it ("You also reviewed <front> elsewhere").
             if (typeof a.front === 'string' && a.front.trim()) picked.front = a.front.trim().slice(0, 120)
             return newItem({ ...picked, deviceId: id, collectionKey: key })
@@ -112,7 +123,13 @@ export function createOutboxRoute({ storeDir, fs, readUtf8, writeFileAtomic, dra
         const existed = []
         for (const it of made) (appendItem({ storeDir, item: it, fs }).existed ? existed : appended).push(it.key)
         if (appended.length) wake()
-        return send(res, 200, { ok: true, appended, existed })
+        // An answer already queued keeps what was queued (a resend after a reload, maybe with a changed rating): the
+        // page is told the queued rating so it shows what Anki will get.
+        const existedAs = {}
+        for (const k of existed) {
+          try { const q = JSON.parse(readUtf8(path.join(storeDir, 'outbox', `${k}.json`))); existedAs[k] = { ease: q.ease, rating: q.rating, state: q.state } } catch { /* settled and removed */ }
+        }
+        return send(res, 200, { ok: true, appended, existed, existedAs })
       }
 
       if (url === '/run') {

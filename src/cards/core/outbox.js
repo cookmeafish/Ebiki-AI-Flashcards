@@ -32,6 +32,7 @@ const MOVES = {
   conflict: { pending: 'conflict' },
   recordAnyway: { conflict: 'pending' },
   drop: { conflict: 'dropped', refused: 'dropped' }, // only on the learner's click
+  dropWith: { pending: 'dropped', conflict: 'dropped', refused: 'dropped' }, // a correction whose answer was dropped
   keepForLater: { refused: 'pending' }, // only a notDue refusal: sent once Anki shows the card as due again
   settled: { uncertain: null }, // to done or pending, by what the review log shows
 }
@@ -80,6 +81,23 @@ export function nextToSend(items, { collectionKey }) {
     .filter((i) => i.state === 'pending' && i.collectionKey === collectionKey && !busy.has(i.cardId))
     .sort((a, b) => a.answeredAt - b.answeredAt || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
     .filter((i) => (seen.has(i.cardId) ? false : (seen.add(i.cardId), true)))
+}
+
+// A correction (`forKey` = the answer it corrects) goes only after that answer is in Anki: while the answer waits, is
+// in doubt, is a conflict or was refused, the correction waits with it (review 2026-12-16: a correction of an answer
+// Anki never got rewrote the phone's schedule). An answer no longer on disk was settled and removed: free to go.
+export function correctionHeld(item, items) {
+  if (item.kind !== 'correctRating' || !item.forKey) return false
+  const answer = items.find((i) => i.key === item.forKey)
+  return !!answer && answer.state !== 'done'
+}
+
+// A settled answer may leave its file only when nothing else for that card is still on its way: a later correction
+// needs it to know its own review in Anki's log (else its own answer read as a review elsewhere).
+export function mayRemove(item, items, mirrorReadAt) {
+  if (item.state === 'dropped') return true
+  if (item.state !== 'done' || !(mirrorReadAt > (item.changedAt || 0))) return false
+  return !items.some((i) => i !== item && i.cardId === item.cardId && i.state !== 'done' && i.state !== 'dropped')
 }
 
 // An uncertain send: recorded when the log holds a real answer from the send time on (1 s grace for clock rounding).

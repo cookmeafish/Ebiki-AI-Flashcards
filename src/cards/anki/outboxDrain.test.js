@@ -25,7 +25,7 @@ const put = (...its) => its.forEach((it) => appendItem({ storeDir: dir, item: it
 const items = () => Object.fromEntries(readItems({ storeDir: dir, fs, readUtf8 }).items.map((x) => [x.key, x]))
 
 // A fake Anki: the reviewer presents every card it is asked about that is still due; an answer writes a review row.
-function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0 } = {}) {
+function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0, staleSearch = false, hidden = false } = {}) {
   const calls = []
   const state = { due: new Set(due), log, current: null, queue: [] }
   const ask = async (action, params = {}) => {
@@ -36,7 +36,7 @@ function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0 } = {}) {
         if (sync === 'signedOut') throw new Error('sync: auth not configured')
         throw new Error('network unreachable')
       case 'getReviewsOfCards': return Object.fromEntries(params.cards.map((c) => [String(c), state.log[c] || []]))
-      case 'guiDeckReview': state.queue = [...state.due]; return true
+      case 'guiDeckReview': state.queue = hidden ? [] : [...state.due]; return true
       case 'guiCurrentCard': return state.queue.length ? { cardId: state.queue[0], buttons: [1, 2, 3, 4] } : null
       case 'guiShowAnswer': return true
       case 'guiAnswerCard': {
@@ -47,8 +47,13 @@ function fakeAnki({ due = [], log = {}, sync = 'ok', throwAnswer = 0 } = {}) {
         return true
       }
       case 'guiDeckBrowser': return true
-      case 'findCards': { const id = Number(/cid:(\d+)/.exec(params.query)?.[1]); return state.due.has(id) ? [id] : [] }
-      case 'answerCards': throw new Error('not at top of queue')
+      // staleSearch: Anki's search still lists the card as due a moment after its answer (it lags behind the reviewer).
+      case 'findCards': { const id = Number(/cid:(\d+)/.exec(params.query)?.[1]); return state.due.has(id) || staleSearch ? [id] : [] }
+      // hidden: the reviewer never presents the card (a new card not at the top), but a direct answer works.
+      case 'answerCards':
+        if (!hidden) throw new Error('not at top of queue')
+        for (const a of params.answers) { state.due.delete(a.cardId); (state.log[a.cardId] ||= []).push({ id: clock++, ease: a.ease }) }
+        return [true]
       case 'setDueDate': return true
       case 'insertReviews': for (const r of params.reviews) (state.log[r[1]] ||= []).push({ id: r[0], ease: r[3] }); return true
       default: throw new Error(`unexpected ${action}`)
@@ -259,7 +264,98 @@ describe('settled answers leave (decision 8)', () => {
   })
 })
 
+describe('corrections follow their answer (review 2026-12-16)', () => {
+  const correction = (key, cardId, forKey, over = {}) => item(key, cardId, { kind: 'correctRating', ease: 4, rating: 'easy', forKey, answeredAt: 1_700_000_200_000 + cardId, ...over })
+  it('a correction waits while its answer is a conflict, and is dropped with it', async () => {
+    const anki = fakeAnki({ due: [1] })
+    writeItem({ storeDir: dir, fs, writeFileAtomic, item: transition(item('r1', 1), { type: 'conflict', review: { id: 9, ease: 3 } }, 1) })
+    put(correction('c1', 1, 'r1'))
+    const d = drainWith(anki)
+    await d.run()
+    expect(items().c1.state).toBe('pending')
+    expect(answers(anki.calls)).toEqual([])
+    d.resolve('r1', 'drop')
+    expect([items().r1.state, items().c1.state]).toEqual(['dropped', 'dropped'])
+    await d.run()
+    expect(answers(anki.calls)).toEqual([])
+  })
+  it('once its answer is in Anki the correction goes, and its own answer in the log is never read as a review elsewhere', async () => {
+    const anki = fakeAnki({ due: [1] })
+    put(item('r1', 1), correction('c1', 1, 'r1'))
+    const readAt = Date.now() + 10 ** 12 // the mirror is read after everything: a lone done answer could leave
+    const d = drainWith(anki, { mirrorReadAt: () => readAt })
+    await d.run()
+    expect([items().r1.state, items().c1.state]).toEqual(['done', 'pending'])
+    await d.run()
+    expect(items().c1.state).toBe('done')
+    expect(answers(anki.calls)).toHaveLength(2) // the answer, then the correction's one review
+    await d.run()
+    expect(items().r1).toBeUndefined() // nothing left for the card: now it may go
+  })
+})
+
+describe('never answered twice when a state write fails', () => {
+  it('a full disk after Anki recorded the answer: the item stays "sending" and the next run settles it from the log', async () => {
+    // The fallback path (the reviewer never showed the card, a direct answer worked): a save that threw there sent the
+    // engine on to its next fallback, which answered the card a second time.
+    const anki = fakeAnki({ due: [1], staleSearch: true, hidden: true })
+    put(item('k1', 1))
+    let fail = true
+    const flaky = (f, text) => { if (fail && String(text).includes('"state":"done"')) throw Object.assign(new Error('no space'), { code: 'ENOSPC' }); writeFileAtomic(f, text) }
+    await drainWith(anki, { writeFileAtomic: flaky }).run()
+    expect(answers(anki.calls)).toHaveLength(1)
+    expect(items().k1.state).toBe('sending')
+    fail = false
+    await drainWith(anki, { writeFileAtomic: flaky }).run()
+    expect(items().k1.state).toBe('done')
+    expect(answers(anki.calls)).toHaveLength(1)
+  })
+})
+
+describe('runs and the reviewer', () => {
+  it('asks made while a run is going join one waiting run instead of piling up', async () => {
+    const anki = fakeAnki({ due: [1] })
+    put(item('k1', 1))
+    let refreshes = 0
+    const d = drainWith(anki, { refresh: async () => { refreshes++; return { done: 'unchanged', key: KEY } } })
+    const runs = [d.run(), d.run(), d.run(), d.run()]
+    expect(runs[2]).toBe(runs[1])
+    expect(runs[3]).toBe(runs[1])
+    await Promise.all(runs)
+    expect(refreshes).toBeLessThanOrEqual(2)
+  })
+  it('the send waits while the page drives the reviewer, and the page waits while the drain sends', async () => {
+    const { createReviewerLease } = await import('./reviewerLease.js')
+    let t = 0
+    const lease = createReviewerLease({ now: () => t, sleep: async (ms) => { t += ms }, holdMs: 5000, waitMs: 60000 })
+    await lease.pageTouch() // the page is mid-review
+    const anki = fakeAnki({ due: [1] })
+    put(item('k1', 1))
+    const before = t
+    await drainWith(anki, { lease }).run()
+    expect(t - before).toBeGreaterThanOrEqual(5000) // waited out the page's window
+    expect(items().k1.state).toBe('done')
+    // A page that keeps driving the reviewer for longer than waitMs: the drain sends nothing this run.
+    const busy = createReviewerLease({ now: () => t, sleep: async (ms) => { t += ms; busy.pageTouch() }, holdMs: 5000, waitMs: 20000 })
+    await busy.pageTouch()
+    put(item('k2', 2))
+    anki.state.due.add(2)
+    const r = await drainWith(anki, { lease: busy }).run()
+    expect(r.done).toBe('waiting')
+    expect(items().k2.state).toBe('pending')
+  })
+})
+
 describe('status', () => {
+  it('reads without moving anything: a damaged file is counted, never set aside, by a status read', () => {
+    fs.mkdirSync(path.join(dir, 'outbox'), { recursive: true })
+    const bad = path.join(dir, 'outbox', 'bad.json')
+    fs.writeFileSync(bad, '{torn')
+    fs.utimesSync(bad, new Date(0), new Date(0))
+    const s = drainWith(fakeAnki()).status()
+    expect(s.damaged).toBe(1)
+    expect(fs.existsSync(bad)).toBe(true)
+  })
   it('counts by state, with the oldest waiting answer', async () => {
     put(item('k1', 1), item('k2', 2))
     writeItem({ storeDir: dir, fs, writeFileAtomic, item: transition(item('k3', 3), { type: 'conflict', review: { id: 1, ease: 3 } }, 1) })

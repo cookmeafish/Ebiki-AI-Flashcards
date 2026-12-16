@@ -64,6 +64,12 @@ export function readItems({ storeDir, fs, readUtf8, now = () => Date.now(), setA
   let damaged = 0
   let busy = 0
   for (const name of names) {
+    if (setAside && name.endsWith('.tmp')) {
+      // A temp file left by a crash mid-append: the holder clears it once it is surely not a write in progress.
+      const file = path.join(dir, name)
+      try { if (now() - fs.statSync(file).mtimeMs >= BUSY_MS) fs.unlinkSync(file) } catch { /* gone or kept for next time */ }
+      continue
+    }
     if (!name.endsWith('.json')) continue
     const file = path.join(dir, name)
     let v = null

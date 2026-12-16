@@ -57,6 +57,11 @@ describe('dueFromMirror', () => {
     expect(r.fresh).toEqual([])
     expect(r.known).toBe(false)
   })
+  it('new cards answered offline and still waiting count against the limit: a second session never adds a fresh batch', () => {
+    expect(dueFromMirror(cards, { deck: 'Invented', todayNum: 100, nowSec: 0, newLimit: 2 }).fresh).toEqual([4, 3])
+    expect(dueFromMirror(cards, { deck: 'Invented', todayNum: 100, nowSec: 0, newLimit: 2, waiting: new Set([4]) }).fresh).toEqual([3])
+    expect(dueFromMirror(cards, { deck: 'Invented', todayNum: 100, nowSec: 0, newLimit: 2, waiting: new Set([4, 3]) }).fresh).toEqual([])
+  })
   it('an unknown new-card limit offers no new cards (never more than Anki would)', () => {
     expect(dueFromMirror(cards, { deck: 'Invented', todayNum: 100, nowSec: 0 }).fresh).toEqual([])
   })

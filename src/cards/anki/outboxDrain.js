@@ -12,18 +12,21 @@
 //      CONFLICT (kept for the learner); else `sending` is written, then the engine answers it.
 import { recordRatingsWith, correctRatingWith } from './record.js'
 import { compileQuery } from './query.js'
-import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor } from '../core/outbox.js'
+import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor, correctionHeld, mayRemove } from '../core/outbox.js'
 import { readItems, writeItem, removeItem } from '../core/adapters/outboxFs.js'
 
 export const PULL_EVERY_MS = 10 * 60 * 1000
 const LIVE = new Set(['unchanged', 'updated', 'switched', 'rebuilt']) // refresh outcomes that read the live Anki
 const signedOut = (e) => /auth not configured/i.test(String(e?.message || e || ''))
 
-export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic, holdsLock, switching, refresh, mirrorReadAt = () => 0, now = () => Date.now(), sleep, log = () => {} }) {
+// `lease` (reviewerLease.js): the send holds Anki's review window, so a page driving the reviewer through
+// /api/anki (Study's direct path, a raid, Ebi Call) never interleaves with it.
+export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic, holdsLock, switching, refresh, mirrorReadAt = () => 0, now = () => Date.now(), sleep, log = () => {}, lease = null }) {
   let lastPullAt = -Infinity
   let waitingAnkiWeb = false
   let liveKey = null
   let running = null
+  let queued = null // a run asked for while one runs: later asks join it instead of piling up
 
   const load = () => {
     const r = readItems({ storeDir, fs, readUtf8, now })
@@ -54,9 +57,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
 
     // 2. settled answers leave
     const readAt = mirrorReadAt() || 0
-    for (const it of items) {
-      if (it.state === 'dropped' || (it.state === 'done' && readAt > (it.changedAt || 0))) removeItem({ storeDir, item: it, fs, now })
-    }
+    for (const it of items) if (mayRemove(it, items, readAt)) removeItem({ storeDir, item: it, fs, now })
     items = load().items
     if (!items.some((i) => i.state === 'pending' || i.state === 'sending' || i.state === 'uncertain')) return { done: 'idle' }
 
@@ -98,6 +99,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
     const rows = await reviewsOf([...new Set(todo.map((i) => i.cardId))])
     const ready = []
     for (const it of todo) {
+      if (correctionHeld(it, items)) continue // its answer is not in Anki yet: the correction waits with it
       const other = isConflict(it, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
       if (other) { step(it, { type: 'conflict', review: other }); continue }
       if (it.kind === 'correctRating' && !it.preSchedule) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
@@ -109,6 +111,13 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       }
       ready.push(it)
     }
+    if (!ready.length) return { done: 'sent', sent: 0 }
+    if (!lease) return { done: 'sent', sent: await sendReady(ready) }
+    const held = await lease.drainRun(() => sendReady(ready))
+    return held.ran ? { done: 'sent', sent: held.value } : { done: 'waiting', reason: 'Anki busy with a review on this computer' }
+  }
+
+  async function sendReady(ready) {
     let sent = 0
     // Corrections one by one; answers grouped by deck in answer order (the reviewer runs per deck).
     const groups = []
@@ -132,7 +141,14 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       }
       const byCard = new Map(g.items.map((it) => [it.cardId, step(it, { type: 'send' })]))
       const notDue = new Set()
-      const settle = (cardId, ev) => { const it = byCard.get(cardId); if (it) { byCard.delete(cardId); step(it, ev) } }
+      // A failed state write (a full disk) must never throw into the engine: its fallback would answer the card again.
+      // The item stays `sending` on disk and the next run settles it from Anki's log.
+      const settle = (cardId, ev) => {
+        const it = byCard.get(cardId)
+        if (!it) return false
+        byCard.delete(cardId)
+        try { step(it, ev); return true } catch (e) { log(`could not save ${it.key} (${ev.type}): ${e?.message}`); return false }
+      }
       const out = await recordRatingsWith(ask, {
         deck: g.deck,
         ratings: g.items.map((it) => ({ cardId: it.cardId, ease: it.ease, rating: it.rating, front: `card ${it.cardId}` })),
@@ -142,7 +158,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         hooks: {
           recorded: (cs) => {
             if (notDue.has(cs.cardId)) settle(cs.cardId, { type: 'refused', reason: 'notDue' })
-            else { settle(cs.cardId, { type: 'recorded', ease: cs.ease }); sent++ }
+            else if (settle(cs.cardId, { type: 'recorded', ease: cs.ease })) sent++
           },
           notOurs: (cardId) => notDue.add(cardId),
           markUncertain: () => {}, // the item's own `sending` state is the mark
@@ -158,14 +174,20 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
   }
 
   return {
-    // One run at a time; a run asked for while one runs waits for it and then runs.
+    // One run at a time. A run asked for while one runs waits for it and then runs; any more asks meanwhile join that
+    // waiting run (every append and timer tick used to add a run, each a full mirror refresh). Send anyway always
+    // gets its own run (it changes what the run does).
     run(opts) {
-      const go = () => runOnce(opts).catch((e) => { log(`drain failed: ${e?.message || e}`); return { done: 'failed', reason: e?.message } })
-      running = (running || Promise.resolve()).then(go, go)
-      return running
+      if (queued && !opts?.sendAnyway) return queued
+      const go = () => { if (queued === mine) queued = null; return runOnce(opts).catch((e) => { log(`drain failed: ${e?.message || e}`); return { done: 'failed', reason: e?.message } }) }
+      const mine = (running || Promise.resolve()).then(go, go)
+      if (running && !opts?.sendAnyway) queued = mine
+      running = mine
+      return mine
     },
     status() {
-      const r = readItems({ storeDir, fs, readUtf8, now })
+      // Read only: whatever server asks, nothing is moved or set aside here (only the holder's runs do that).
+      const r = readItems({ storeDir, fs, readUtf8, now, setAside: false })
       if (!r.ok) return { ok: false, error: r.error }
       const counts = {}
       for (const i of r.items) counts[i.state] = (counts[i.state] || 0) + 1
@@ -176,7 +198,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
         oldestAt: waiting.length ? Math.min(...waiting.map((i) => i.answeredAt)) : null,
         wrongCollection: other ? { live: liveKey, waiting: other } : null,
         attention: r.items.filter((i) => i.state === 'conflict' || i.state === 'refused')
-          .map(({ key, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview })),
+          .map(({ key, kind, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview }) => ({ key, kind, cardId, deck, front, ease, rating, answeredAt, state, reason, otherReview })),
       }
     },
     // The learner's click on a conflict or a refused answer. Only the lock holder writes.
@@ -184,7 +206,12 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       if (!holdsLock()) throw new Error('only the writer resolves outbox answers')
       const it = load().items.find((i) => i.key === key)
       if (!it) throw new Error(`no outbox answer ${key}`)
-      if (action === 'drop') return step(it, { type: 'drop' })
+      if (action === 'drop') {
+        const out = step(it, { type: 'drop' })
+        // A correction of an answer that will never be in Anki has nothing to correct: it goes with it.
+        for (const c of load().items) if (c.forKey === key && ['pending', 'conflict', 'refused'].includes(c.state)) step(c, { type: 'dropWith' })
+        return out
+      }
       if (action === 'recordAnyway') return step(it, { type: 'recordAnyway' })
       if (action === 'keepForLater') return step(it, { type: 'keepForLater' })
       throw new Error(`unknown action ${action}`)

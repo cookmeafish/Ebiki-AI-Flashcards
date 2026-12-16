@@ -46,13 +46,14 @@ describe('POST /append', () => {
     const { handler, runs } = route()
     const r = await call(handler, 'POST', '/append', { items: [answer('a1'), answer('a2', { cardId: 6 })] })
     expect(r.status).toBe(200)
-    expect(r.json).toEqual({ ok: true, appended: ['a1', 'a2'], existed: [] })
+    expect(r.json).toEqual({ ok: true, appended: ['a1', 'a2'], existed: [], existedAs: {} })
     const its = readItems({ storeDir: dir, fs, readUtf8 }).items
     expect(its.map((i) => [i.key, i.deviceId, i.collectionKey, i.state])).toEqual([['a1', 'dev-a', 'profA:1', 'pending'], ['a2', 'dev-a', 'profA:1', 'pending']])
     await new Promise((res) => setTimeout(res, 0))
     expect(runs.length).toBe(1)
-    const again = await call(handler, 'POST', '/append', { items: [answer('a1')] })
-    expect(again.json).toEqual({ ok: true, appended: [], existed: ['a1'] })
+    // A resend after a reload with the rating changed meanwhile: the queued rating stands and the page is told it.
+    const again = await call(handler, 'POST', '/append', { items: [answer('a1', { ease: 4, rating: 'easy' })] })
+    expect(again.json).toEqual({ ok: true, appended: [], existed: ['a1'], existedAs: { a1: { ease: 3, rating: 'good', state: 'pending' } } })
   })
   it('a full disk mid-batch: 503, no torn file left, and sending the batch again keeps each answer once', async () => {
     let writes = 0
@@ -63,9 +64,17 @@ describe('POST /append', () => {
     const files = fs.readdirSync(path.join(dir, 'outbox'))
     expect(files.filter((f) => f.endsWith('.tmp'))).toEqual([])
     const again = await call(handler, 'POST', '/append', { items: [answer('a1'), answer('a2', { cardId: 6 })] })
-    expect(again.json).toEqual({ ok: true, appended: ['a2'], existed: ['a1'] })
+    expect(again.json).toMatchObject({ ok: true, appended: ['a2'], existed: ['a1'] })
     const its = readItems({ storeDir: dir, fs, readUtf8 })
     expect([its.items.map((i) => i.key).sort(), its.damaged]).toEqual([['a1', 'a2'], 0])
+  })
+  it('answers for a collection other than the current one are refused (Anki switched profile mid-session)', async () => {
+    const { handler } = route()
+    const r = await call(handler, 'POST', '/append', { collectionKey: 'profB:2', items: [answer('a1')] })
+    expect([r.status, r.json.code]).toEqual([409, 'collectionChanged'])
+    expect(readItems({ storeDir: dir, fs, readUtf8 }).items).toEqual([])
+    const same = await call(handler, 'POST', '/append', { collectionKey: 'profA:1', items: [answer('a1')] })
+    expect(same.status).toBe(200)
   })
   it('G2: with no device id it refuses and writes nothing', async () => {
     const { handler } = route({ deviceId: () => null })

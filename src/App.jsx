@@ -9870,6 +9870,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
     // the NEXT session's screen (a stale "Loading…" kept Start disabled; "Nothing due" named the old deck).
     const mine = () => sid === studySessionRef.current
     studyRunIdRef.current = Date.now()
+    studyBasedOnAtRef.current = studyRunIdRef.current // a session read live: its start (an offline one: its copy's read)
+    studyCollectionKeyRef.current = null
     const stillThisSession = () => sid === studySessionRef.current && !studyWrappingUpRef.current && !studyEndedRef.current
     studySyncedIdsRef.current = new Set() // fresh session — reset the once-per-session answer guard
     preSyncInfoRef.current = new Map() // fresh pre-review schedule snapshots (post-lock corrections)
@@ -9887,15 +9889,26 @@ Output ONLY raw JSON. No markdown, no backticks.`
       // asked again (two answers for one review). Recording sessions only; a drill reads Anki as before.
       let offline = null
       let waitingCards = new Set()
-      if (outboxOnRef.current && mode !== 'conjugations') {
+      // With the switch off but answers from before still waiting, those cards stay out of the session too (Anki still
+      // shows them due until the queue sends them).
+      const outboxHasItems = outboxSeenRef.current.waiting > 0 || outboxSeenRef.current.attention > 0
+      if ((outboxOnRef.current || outboxHasItems) && mode !== 'conjugations') {
         const s = await srs.queueStatus()
+        if (!mine()) return
+        // Not knowing which cards wait would offer a card answered offline a second time: no start on a failed read.
+        if (!s?.ok) { setAnkiError(t('outbox_statusUnread')); setStudyLoading(false); return }
         waitingCards = new Set(Array.isArray(s?.waitingCards) ? s.waitingCards : [])
-        if (ankiConnected === false) {
+        studyCollectionKeyRef.current = s.collectionKey || null
+        if (ankiConnected === false && outboxOnRef.current) {
           const limits = (() => { try { return JSON.parse(localStorage.getItem('ebiki-new-limit') || '{}') } catch { return {} } })()
           const r = await srs.queueDueCards({ deck, newLimit: Number(limits[deck]) || 0 })
           if (!mine()) return
           if (!r?.ok) { setAnkiError(t(r?.code === 'noMirror' ? 'outbox_noMirror' : 'outbox_mirrorUnreadable')); setStudyLoading(false); return }
           offline = r // the start screen already said so (outbox_ankiClosedKeepStudying): no toast over the session
+          // The cards come from this computer's copy, read at r.readAt: a review elsewhere after THAT is a conflict
+          // (the session start would hide one made between the copy's read and the start).
+          if (Number(r.readAt) > 0) studyBasedOnAtRef.current = Number(r.readAt)
+          if (r.collectionKey) studyCollectionKeyRef.current = r.collectionKey
         }
       }
       // Pull the latest schedule from AnkiWeb FIRST so reviews done on another device (phone, etc.)
@@ -10205,6 +10218,10 @@ Output ONLY raw JSON. No markdown, no backticks.`
   const studySessionRef = useRef(0)
   // Stable id of the running session (survives a resume, unlike studySessionRef): keys its Stats entry.
   const studyRunIdRef = useRef(0)
+  // The answer queue's view of this session: when its cards' schedule was read (a review elsewhere after it is a
+  // conflict) and which Anki collection they came from (a profile switch since makes the queue refuse them).
+  const studyBasedOnAtRef = useRef(0)
+  const studyCollectionKeyRef = useRef(null)
   // Every NEW card (any surface) is created here, so features hear about it once.
   const addNewCard = async (...args) => {
     const id = await srs.addNote(...args)
@@ -10361,6 +10378,8 @@ Output ONLY raw JSON. No markdown, no backticks.`
           else if (cq.questionIdx < (cs.questionIdx || 0)) cq = { ...cq, questionIdx: cs.questionIdx } // the answer typed there was not saved
         }
         studyRunIdRef.current = s.runId || s.savedAt || Date.now()
+        studyBasedOnAtRef.current = Number(s.basedOnAt) > 0 ? Number(s.basedOnAt) : studyRunIdRef.current
+        studyCollectionKeyRef.current = typeof s.collectionKey === 'string' ? s.collectionKey : null
         studyActiveAtRef.current = lastActiveAt(s) || Date.now(); studyActSigRef.current = null // the restored state is the baseline
         studyAbandonedRef.current = abandoned // reopened only to send its ratings (see the abandoned-session check)
         // The cursor moves BEFORE a card's questions exist (beginStudy's background generations, every
@@ -10445,6 +10464,7 @@ Output ONLY raw JSON. No markdown, no backticks.`
           studyAnswerStyle, studyPracticeSync,
           studyWrappingUp, // a refresh used to undo Wrap Up: new cards were pulled again
           runId: studyRunIdRef.current,
+          basedOnAt: studyBasedOnAtRef.current, collectionKey: studyCollectionKeyRef.current, // the answer queue's view
           syncedIds: [...studySyncedIdsRef.current], // see markSynced
           // Each synced card's schedule from BEFORE its review: a correction after a reload otherwise
           // stepped from the live interval, which already includes the review (100d Good -> 250d, then
@@ -13336,25 +13356,45 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   const [outboxProblem, setOutboxProblem] = useState(null)
   const outboxSeenRef = useRef({ read: false, waiting: 0, attention: 0 })
   // A graded card handed to the queue and not in Anki yet shows a grey "waiting for Anki", never "Synced" (journey item 2).
-  const outboxWaitsFor = (cs) => !!cs?.outbox && Array.isArray(outboxStatus?.waitingCards) && outboxStatus.waitingCards.includes(cs.cardId)
+  // A card counts as in Anki only once a status read ASKED AFTER its hand-off no longer lists it (before any such read,
+  // or after a failed one, it still waits). A card the learner dropped from the queue never shows "Synced".
+  const outboxHandedRef = useRef(new Map()) // cardId -> when its answer was handed to the queue
+  const outboxDroppedRef = useRef(new Set())
+  // null = in Anki (the plain "Synced" badge), 'waiting', or 'dropped' (the learner kept Anki's review or dropped it).
+  const outboxBadge = (cs) => {
+    if (!cs?.outbox) return null
+    if (outboxDroppedRef.current.has(cs.cardId)) return 'dropped'
+    const handed = outboxHandedRef.current.get(cs.cardId) || 0
+    if (!outboxStatus || !(outboxStatus._askedAt > handed)) return 'waiting'
+    if (Array.isArray(outboxStatus.waitingCards) && outboxStatus.waitingCards.includes(cs.cardId)) return 'waiting'
+    // Not waiting, but listed as needing the learner (a conflict, a refusal): not in Anki either.
+    if (Array.isArray(outboxStatus.attention) && outboxStatus.attention.some((a) => a.cardId === cs.cardId && a.kind !== 'correctRating')) return 'waiting'
+    return null
+  }
   const refreshOutboxStatus = useCallback(() => {
     if (!hasCapability('answerQueue')) return
+    const askedAt = Date.now()
     srs.queueStatus().then((s) => {
       if (!s || typeof s !== 'object' || !s.ok) return
+      s = { ...s, _askedAt: askedAt }
       outboxOnRef.current = s.enabled === true
       setOutboxOnState(s.enabled === true)
       setOutboxStatus(s)
       // One toast when answers went in, and one when a new answer needs the learner (journey items 5 and 13).
       const prev = outboxSeenRef.current
       const sentNow = s.counts ? (prev.waiting - ((s.counts.pending || 0) + (s.counts.sending || 0) + (s.counts.uncertain || 0))) - Math.max(0, (s.attention?.length || 0) - prev.attention) : 0
-      if (prev.read && s.enabled && sentNow > 0) setSuccessNotice(tLiveRef.current(sentNow === 1 ? 'outbox_sentOne' : 'outbox_sent', { n: sentNow }))
-      if (prev.read && s.enabled && (s.attention?.length || 0) > prev.attention) raiseNotice(tLiveRef.current('outbox_needsYou'))
+      if (prev.read && sentNow > 0) setSuccessNotice(tLiveRef.current(sentNow === 1 ? 'outbox_sentOne' : 'outbox_sent', { n: sentNow }))
+      if (prev.read && (s.attention?.length || 0) > prev.attention) raiseNotice(tLiveRef.current('outbox_needsYou'))
       outboxSeenRef.current = { read: true, waiting: (s.counts?.pending || 0) + (s.counts?.sending || 0) + (s.counts?.uncertain || 0), attention: s.attention?.length || 0 }
     }).catch(() => {})
   }, [])
   useEffect(() => {
     refreshOutboxStatus()
-    const t = setInterval(() => { if (outboxOnRef.current && !platform.isHidden?.()) refreshOutboxStatus() }, 30000)
+    // Polled while the switch is on, or while answers saved before it went off still wait or need the learner.
+    const t = setInterval(() => {
+      const seen = outboxSeenRef.current
+      if ((outboxOnRef.current || seen.waiting > 0 || seen.attention > 0) && !platform.isHidden?.()) refreshOutboxStatus()
+    }, 30000)
     return () => clearInterval(t)
   }, [refreshOutboxStatus])
   // Anki came back: the waiting answers go in now, not on the next minute (journey item 5); the status follows.
@@ -13371,6 +13411,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
   }, [refreshOutboxStatus])
   const resolveOutbox = useCallback(async (key, action) => {
     const r = await srs.queueResolve(key, action)
+    // An answer dropped here never reaches Anki: its card in this session says so instead of "Synced".
+    const m = /^r-\d+-(\d+)$/.exec(String(key))
+    if (r.ok && action === 'drop' && m) outboxDroppedRef.current.add(Number(m[1]))
     refreshOutboxStatus()
     return r.ok
   }, [refreshOutboxStatus])
@@ -13539,9 +13582,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       const c = byId.get(cs.cardId)
       const pre = c && Number.isFinite(c.interval) && Number.isFinite(c.factor) ? { interval: c.interval, factor: c.factor } : null
       if (pre && !preSyncInfoRef.current.has(cs.cardId)) preSyncInfoRef.current.set(cs.cardId, pre)
-      return { key: `r-${run}-${cs.cardId}`, kind: 'rating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease: cs.ease, rating: cs.rating, answeredAt: Number(cs.gradedAt) || Date.now(), basedOnAt: Number(studyRunIdRef.current) || 0, preSchedule: pre }
+      return { key: `r-${run}-${cs.cardId}`, kind: 'rating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease: cs.ease, rating: cs.rating, answeredAt: Number(cs.gradedAt) || Date.now(), basedOnAt: Number(studyBasedOnAtRef.current) || Number(studyRunIdRef.current) || 0, preSchedule: pre }
     })
-    const body = await srs.queueAppend(items)
+    const body = await srs.queueAppend(items, { collectionKey: studyCollectionKeyRef.current })
     if (!body.ok) {
       // noDeviceId / noCollection: said on the study screen, and the answers take the direct path instead
       if (body.status === 409 && body.code) { setOutboxProblem(body.code); return { synced: 0, failed: 0, refused: body.code } }
@@ -13556,8 +13599,18 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     }
     try { const raw = localStorage.getItem('ebiki-study-session'); if (raw) persistSyncGuards(raw) } catch { try { localStorage.removeItem('ebiki-study-session') } catch {} }
     const ids = new Set(done.map((cs) => cs.cardId))
-    studyCardStateRef.current = studyCardStateRef.current.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c)
-    setStudyCardState((prev) => prev.map((c) => (ids.has(c.cardId) && !c.noSync) ? { ...c, synced: true, outbox: true } : c))
+    // An answer queued before (a resend after a reload) keeps the rating that was queued: the card shows that one.
+    const queuedAs = new Map()
+    for (const cs of done) { const q = body.existedAs?.[`r-${run}-${cs.cardId}`]; if (q && Number.isFinite(q.ease)) queuedAs.set(cs.cardId, q) }
+    const handedAt = Date.now()
+    for (const id of ids) outboxHandedRef.current.set(id, handedAt)
+    const mark = (c) => {
+      if (!ids.has(c.cardId) || c.noSync) return c
+      const q = queuedAs.get(c.cardId)
+      return { ...c, synced: true, outbox: true, ...(q ? { ease: q.ease, rating: q.rating } : {}) }
+    }
+    studyCardStateRef.current = studyCardStateRef.current.map(mark)
+    setStudyCardState((prev) => prev.map(mark))
     refreshOutboxStatus()
     return { synced: done.length, failed: 0, queued: true }
   }
@@ -13590,7 +13643,10 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (!src) throw new Error(tLiveRef.current('fbr_noPreSchedule'))
       if (cs.outbox) {
         // Handed to the outbox: the correction queues behind the answer (same card, sent after it, once).
-        const res = await srs.queueAppend([{ key: `c-${String(studyRunIdRef.current || Date.now())}-${cs.cardId}`, kind: 'correctRating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease, rating: ['again', 'hard', 'good', 'easy'][ease - 1], answeredAt: Date.now(), basedOnAt: Date.now(), preSchedule: src }])
+        // forKey ties it to its answer: it waits until that answer is in Anki and goes with it if the answer is
+        // dropped. basedOnAt is the answer's: only reviews elsewhere count as conflicts, never the answer itself.
+        const run = String(studyRunIdRef.current || Date.now())
+        const res = await srs.queueAppend([{ key: `c-${run}-${cs.cardId}`, forKey: `r-${run}-${cs.cardId}`, kind: 'correctRating', cardId: cs.cardId, deck: studyDeckLiveRef.current, front: String(cs.front || ''), ease, rating: ['again', 'hard', 'good', 'easy'][ease - 1], answeredAt: Date.now(), basedOnAt: Number(studyBasedOnAtRef.current) || Number(studyRunIdRef.current) || Date.now(), preSchedule: src }], { collectionKey: studyCollectionKeyRef.current })
         if (!res.ok) throw new Error(tLiveRef.current('fbr_ankiUnreachable'))
         refreshOutboxStatus()
         return { queued: true }
@@ -13619,6 +13675,9 @@ Your output keeps: the same method, the same language (${explainLang}), the same
     try {
       const r = await syncRatingsToAnki()
       if (r.synced > 0) { setStudySyncNotification(r.queued ? 'queued' : true); setTimeout(() => setStudySyncNotification(false), 4000) }
+      // The queue could not be reached with Anki closed: nothing was lost (the answers stay pending), and the timer
+      // tries again instead of the button seeming to do nothing.
+      if (r.offline && !r.synced) { setStudySyncError(t('outbox_syncWhenOpen')); setTimeout(() => setStudyPullTick((n) => n + 1), 61000) }
       lastSyncFailAtRef.current = r.failed > 0 ? Date.now() : 0
       if (r.failed > 0) {
         setTimeout(() => setStudyPullTick((n) => n + 1), 61000) // re-arm the auto-sync after the backoff
@@ -16827,7 +16886,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
               : <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--c-brand)', boxShadow: '0 0 0 3px var(--c-brand-tint)' }} />}
             {!phoneHeader && t('hdr_talkToEbi')}
           </button>
-          {outboxOn && outboxWaitingN(outboxStatus) > 0 && (
+          {outboxWaitingN(outboxStatus) > 0 && ( // also with the switch off: answers saved before still go in
             <button data-outbox-counter onClick={() => { setSettingsCategory('anki'); setSettingsOpen(true) }} className="ui-btn tip tip-b"
               data-tip={t('outbox_counterTip')}
               style={{ ...S.ghostBtn, fontSize: 11, color: 'var(--c-warning)', borderColor: 'color-mix(in srgb, var(--c-warning) 35%, transparent)', borderRadius: 999, whiteSpace: 'nowrap' }}>
@@ -19464,7 +19523,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                               // Locked: this rating is committed to Anki and can no longer change (no again→easy lapse).
                               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                                 <span className="rate-chip" style={{ '--tone': ratingColors[cs.rating] || 'var(--c-ink-dim)' }}>{ratingLabel(cs.rating)}</span>
-                                {outboxWaitsFor(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
+                                {outboxBadge(cs) === 'dropped' ? <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_droppedBadge')}</span>
+                                : outboxBadge(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
                                 : <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>}
                               </span>
                             ) : (
@@ -19568,7 +19628,8 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           // Already committed to Anki — locked so a correction can't double-answer (again→easy lapse).
                           <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <span className="rate-chip" style={{ '--tone': ratingColors[cs.rating] || 'var(--c-ink-dim)' }}>{ratingLabel(cs.rating)}</span>
-                            {outboxWaitsFor(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
+                            {outboxBadge(cs) === 'dropped' ? <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_droppedBadge')}</span>
+                            : outboxBadge(cs) ? <span title={t('outbox_waitingBadgeTip')} style={{ fontSize: 11, fontWeight: 700, color: 'var(--c-ink-dim)' }}>{t('outbox_waitingBadge')}</span>
                                 : <span title={cs.ankiCorrected ? t('study_syncedCorrectedTip') : t('study_syncedLockedTip')} style={{ fontSize: 11, fontWeight: 800, color: 'var(--c-success)' }}>{t('study_synced')}{cs.ankiCorrected ? ' ✎' : ''}</span>}
                           </span>
                         ) : (

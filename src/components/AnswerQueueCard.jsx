@@ -13,6 +13,7 @@ function rowText(t, a) {
   const rating = word.charAt(0) + word.slice(1).toLowerCase()
   if (a.state === 'conflict') return t('outbox_conflictLine', { card, rating, when: when(a.otherReview?.id || a.answeredAt) })
   if (a.reason === 'notDue') return t('outbox_notDueLine', { card, rating })
+  if (a.reason === 'noPreSchedule') return t('outbox_noPreScheduleLine', { card, rating })
   return t('outbox_refusedLine', { card, rating, reason: a.reason || '' })
 }
 
@@ -30,9 +31,11 @@ export default function AnswerQueueCard({ t, card, fieldLabel, hint, on, status,
         <span style={{ fontSize: 12, color: C.ink, fontWeight: 600 }}>{t('outbox_toggle')}</span>
       </label>
       <div style={hint}>{t('outbox_desc')}</div>
-      {on && (
+      {/* Answers saved before the switch went off still go in (and still need the learner): shown either way. */}
+      {(on || waiting > 0 || attention.length > 0) && (
         <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {problem === 'noDeviceId' && <div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_noDeviceId')}</div>}
+          {problem === 'collectionChanged' && <div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_collectionChanged')}</div>}
+          {problem === 'noDeviceId' &&<div style={{ fontSize: 12, color: C.warning, fontWeight: 600 }}>{t('outbox_noDeviceId')}</div>}
           <div style={{ fontSize: 12, color: C.ink }}>
             {waiting ? t(waiting === 1 ? 'outbox_waitingOne' : 'outbox_waiting', { n: waiting }) : attention.length ? t(attention.length === 1 ? 'outbox_needsYouListOne' : 'outbox_needsYouList', { n: attention.length }) : t('outbox_none')}
           </div>
