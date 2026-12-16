@@ -68,6 +68,14 @@ describe('transition', () => {
     expect(again.recordAnyway).toBe(true)
     expect(step(c, { type: 'drop' }).state).toBe('dropped')
   })
+  it('a notDue refusal can be kept for later: back to pending, waiting for the card to be due', () => {
+    const r = step(base(), { type: 'send' }, { type: 'refused', reason: 'notDue' })
+    const kept = step(r, { type: 'keepForLater' })
+    expect(kept.state).toBe('pending')
+    expect(kept.waitDue).toBe(true)
+    const other = step(base(), { type: 'refused', reason: 'note deleted' })
+    expect(() => transition(other, { type: 'keepForLater' }, 1)).toThrow()
+  })
   it('refuses every illegal move', () => {
     const p = base()
     const illegal = [

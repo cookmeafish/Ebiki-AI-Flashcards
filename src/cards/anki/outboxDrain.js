@@ -11,6 +11,7 @@
 //   6. per card, oldest answer first: a review elsewhere newer than the card state the question was built from is a
 //      CONFLICT (kept for the learner); else `sending` is written, then the engine answers it.
 import { recordRatingsWith, correctRatingWith } from './record.js'
+import { compileQuery } from './query.js'
 import { transition, isConflict, nextToSend, settleFromRevlog, revlogIdFor } from '../core/outbox.js'
 import { readItems, writeItem, removeItem } from '../core/adapters/outboxFs.js'
 
@@ -100,6 +101,12 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       const other = isConflict(it, rows[it.cardId], oursFor(it.cardId, items, rows[it.cardId]))
       if (other) { step(it, { type: 'conflict', review: other }); continue }
       if (it.kind === 'correctRating' && !it.preSchedule) { step(it, { type: 'refused', reason: 'noPreSchedule' }); continue }
+      if (it.waitDue) {
+        // Kept by the learner for when Anki shows the card again: sent only once Anki lists it as due or new.
+        let due = []
+        try { due = await ask('findCards', { query: compileQuery({ cardId: it.cardId, state: 'dueOrNew', excludeSuspended: true, excludeBuried: true }) }) } catch { due = [] }
+        if (!Array.isArray(due) || !due.length) continue
+      }
       ready.push(it)
     }
     let sent = 0
@@ -179,6 +186,7 @@ export function createOutboxDrain({ storeDir, ask, fs, readUtf8, writeFileAtomic
       if (!it) throw new Error(`no outbox answer ${key}`)
       if (action === 'drop') return step(it, { type: 'drop' })
       if (action === 'recordAnyway') return step(it, { type: 'recordAnyway' })
+      if (action === 'keepForLater') return step(it, { type: 'keepForLater' })
       throw new Error(`unknown action ${action}`)
     },
   }

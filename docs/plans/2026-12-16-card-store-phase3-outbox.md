@@ -77,6 +77,15 @@ as today, new caller) and the upgrade from a live session with unsent ratings.
    AnkiWeb unreachable and a newer phone review already in the local revlog, Send anyway turns that item into a
    `conflict` and sends nothing for it; an item for another collection stays `pending`.
 
+10. **A card Anki no longer shows as due is `refused` (reason `notDue`), never silently done** (stricter than today's
+    page path, which counts it as recorded; accepted by oversight 2026-12-16, named in the merge message). The learner
+    can ACT on it: one plain line why, "Drop it" or "Keep it for when Anki shows the card again" (`keepForLater`: back
+    to pending with `waitDue`; the drain sends it only once Anki lists the card as due, else it waits, never refused
+    again in a loop).
+
+**Lesson (oversight, 2026-12-16):** a pure module under about 60 lines whose proving reference IS the module is
+written directly, not sent as a local AI ticket (Task A: the reference was smaller than its test file).
+
 ## Context (files the tasks touch)
 - `src/cards/anki/index.js` 506-719 (`recordRatings`, `correctRating`), `src/cards/contract.js` (`oneStepInterval`,
   method list), `src/cards/index.js` (facade).
@@ -188,6 +197,9 @@ Angles: (a) first-time learner in Anki mode, (b) returning learner with years of
     to retry. (e)
 20. A damaged queue file: the readable answers kept, the damaged one set aside, a notice with the count. (e)
 21. An update or a rollback while answers wait: they stay and still go in once. (b, e)
+22. A card Anki no longer shows as due: "Anki isn't asking for this card right now, so this answer wasn't added."
+    Choices "Drop it" and "Keep it for when Anki shows the card again"; a kept one goes in once the card is due, never
+    asked again meanwhile. (oversight)
 
 ## Reviews and walk
 - Two independent reviewers (Opus), each given the code and the G1 to G5 table, not this plan's reasoning: one on

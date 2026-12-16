@@ -32,6 +32,7 @@ const MOVES = {
   conflict: { pending: 'conflict' },
   recordAnyway: { conflict: 'pending' },
   drop: { conflict: 'dropped', refused: 'dropped' }, // only on the learner's click
+  keepForLater: { refused: 'pending' }, // only a notDue refusal: sent once Anki shows the card as due again
   settled: { uncertain: null }, // to done or pending, by what the review log shows
 }
 
@@ -39,6 +40,7 @@ const MOVES = {
 export function transition(item, ev, at) {
   const m = MOVES[ev?.type]
   if (!m || !(item.state in m)) throw new Error(`outbox item ${item?.key}: illegal ${ev?.type} from ${item?.state}`)
+  if (ev.type === 'keepForLater' && item.reason !== 'notDue') throw new Error(`outbox item ${item.key}: only a notDue refusal waits for the card`)
   const out = { ...item, changedAt: at }
   if (ev.type === 'settled') {
     out.state = ev.recorded ? 'done' : 'pending'
@@ -51,6 +53,7 @@ export function transition(item, ev, at) {
   if (ev.type === 'refused') out.reason = ev.reason
   if (ev.type === 'conflict') out.otherReview = ev.review
   if (ev.type === 'recordAnyway') out.recordAnyway = true
+  if (ev.type === 'keepForLater') { out.waitDue = true; delete out.reason }
   return out
 }
 

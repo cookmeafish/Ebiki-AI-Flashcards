@@ -205,6 +205,25 @@ describe('a send in doubt', () => {
   })
 })
 
+describe('keep for when Anki shows the card again (decision 10)', () => {
+  it('waits while the card is not due (never refused again), goes in once it is', async () => {
+    const anki = fakeAnki({ due: [] })
+    put(item('k1', 1))
+    const d = drainWith(anki)
+    await d.run()
+    expect(items().k1.state).toBe('refused')
+    d.resolve('k1', 'keepForLater')
+    await d.run()
+    expect(items().k1).toMatchObject({ state: 'pending', waitDue: true })
+    expect(answers(anki.calls)).toEqual([])
+    expect(d.status().counts.pending).toBe(1)
+    anki.state.due.add(1)
+    await d.run()
+    expect(items().k1.state).toBe('done')
+    expect(answers(anki.calls)).toHaveLength(1)
+  })
+})
+
 describe('corrections', () => {
   it('a correctRating item adds one follow-up review with the key-derived id', async () => {
     const anki = fakeAnki()
