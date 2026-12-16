@@ -135,7 +135,7 @@ async function main() {
     const r = screenResult(name, current)
     current = null
     results.push(r)
-    console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${name}`)
+    console.log(`smoke: checked ${name}`) // progress only: PASS/FAIL is printed once, in the summary
     // A crash screen replaces the whole app: reload so the next screen is judged on its own.
     if (!r.ok && await page.$('[data-ebiki-crash]').catch(() => null)) {
       current = []
@@ -221,7 +221,11 @@ async function loadChromium() {
     console.log('smoke: installing playwright-core into', DEPS, '(first run only)')
     fs.mkdirSync(DEPS, { recursive: true })
     const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-    const r = spawnSync(npm, ['install', '--no-fund', '--no-audit', 'playwright-core'], { cwd: DEPS, stdio: 'inherit', shell: process.platform === 'win32' })
+    // Windows runs npm.cmd through a shell; one command string there (args beside shell:true warn DEP0190 on new Node).
+    const install = 'install --no-fund --no-audit playwright-core'
+    const r = process.platform === 'win32'
+      ? spawnSync(`${npm} ${install}`, { cwd: DEPS, stdio: 'inherit', shell: true })
+      : spawnSync(npm, install.split(' '), { cwd: DEPS, stdio: 'inherit' })
     if (r.status !== 0 || !fs.existsSync(entry)) throw new Error('could not install playwright-core')
   }
   const { chromium } = await import(pathToFileURL(entry).href)
