@@ -320,6 +320,312 @@
     }
   },
   {
+    "id": "i3-4-61e60577.0",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes the difference between load balancing and clustering?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Load balancing spreads requests; clustered nodes act as one",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "A load balancer sends requests to independent servers, while cluster nodes know each other and work as one system."
+      },
+      {
+        "t": "Load balancing copies data; clustered nodes share requests",
+        "ok": false,
+        "item": null,
+        "why": "Copying data to another place is replication; a load balancer moves requests, not data."
+      },
+      {
+        "t": "Load balancing needs shared storage; clustering does not",
+        "ok": false,
+        "item": null,
+        "why": "It is the other way round: cluster nodes often share storage, while load-balanced servers usually keep their own."
+      },
+      {
+        "t": "Load balancing guards data; clustering guards the network",
+        "ok": false,
+        "item": null,
+        "why": "Both keep a service available when a server fails; neither is a data or network protection as such."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Behind a load balancer the servers are independent and unaware of each other. A cluster links its nodes into one logical system, often on shared storage, so one node can take over another's work.",
+    "source": {
+      "card": "definition",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
+    "id": "i3-4-61e60577.1",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which method does each design usually use to notice a failed server?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Heartbeats for load balancing, health checks for clusters",
+        "ok": false,
+        "item": null,
+        "why": "This swaps them: a load balancer probes servers with health checks, and cluster nodes exchange heartbeats."
+      },
+      {
+        "t": "Health checks for load balancing, heartbeats for clusters",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "The load balancer probes each server, while cluster nodes exchange heartbeat signals with each other."
+      },
+      {
+        "t": "User reports for load balancing, health checks for clusters",
+        "ok": false,
+        "item": null,
+        "why": "A load balancer tests servers itself rather than waiting for complaints, and cluster nodes watch each other by heartbeat."
+      },
+      {
+        "t": "Manual checks for load balancing, heartbeats for clusters",
+        "ok": false,
+        "item": null,
+        "why": "A load balancer finds a failed server automatically; an administrator's check would leave users on a dead server."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A load balancer runs health checks against each server and drops one that stops answering. Cluster nodes exchange heartbeat signals, usually over a private network, and take over the roles of a node that goes quiet.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
+    "id": "i3-4-61e60577.2",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A ticket seller runs its booking website on web servers that keep no session data of their own. Traffic doubles before big concerts, and the team wants to add servers quickly when that happens.",
+    "bullets": [],
+    "ask": "Which design fits these web servers?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A failover cluster of the web servers",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "A cluster suits one service with shared data; these servers hold no data, so cluster coordination adds cost without benefit."
+      },
+      {
+        "t": "One larger server sized for the peak",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "One server sized for the peak is still a single point of failure and cannot grow by simply adding machines."
+      },
+      {
+        "t": "A load balancer in front of the servers",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "Servers that keep no data scale best behind a load balancer: more servers can join the pool as traffic grows."
+      },
+      {
+        "t": "A standby server that waits idle",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "An idle standby covers a failure but adds no capacity for the concert peaks."
+      }
+    ],
+    "detail": "keep no session data of their own",
+    "runner": null,
+    "edge": null,
+    "explain": "Stateless servers that share no data are independent, so a load balancer can spread requests over them and more can join as traffic grows. Clustering is for a service whose nodes must share state.",
+    "source": {
+      "card": "example",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
+    "id": "i3-4-61e60577.3",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A logistics firm runs its order database on two servers attached to one storage array. If the active server fails, the other must carry on with the same data at once, and the two must never hold different versions of an order.",
+    "bullets": [],
+    "ask": "Which design fits the database?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Two independent servers behind a load balancer",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Two independent copies taking writes could disagree about an order, which the firm forbids."
+      },
+      {
+        "t": "A failover cluster of the two servers",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "Cluster nodes share the storage and act as one system, so the other node takes over the same data."
+      },
+      {
+        "t": "A load balancer with health checks on both",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "Health checks drop a failed server but do not move one server's role and shared data to the other."
+      },
+      {
+        "t": "A nightly copy of the database to the other",
+        "ok": false,
+        "item": null,
+        "why": "A nightly copy would leave the other server up to a day behind, not carrying on with the same data."
+      }
+    ],
+    "detail": "the two must never hold different versions of an order",
+    "runner": null,
+    "edge": null,
+    "explain": "Independent servers each holding their own copy of a database would soon disagree, so a database is clustered. Its nodes coordinate over shared storage, and a surviving node takes over the failed one's role with the same data.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
+    "id": "i3-4-61e60577.4",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A two-node database cluster at a payroll provider lost the private link between its nodes. Each node concluded the other had failed, and both went on accepting writes, so the records split into two versions.",
+    "bullets": [],
+    "ask": "Which cluster feature prevents this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A quorum that a node must hold to run",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "A node may run only while it holds the quorum of votes, so a split leaves at most one half working."
+      },
+      {
+        "t": "A faster heartbeat between the nodes",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Faster heartbeats would notice the lost link sooner, but each node would still decide the other had failed."
+      },
+      {
+        "t": "A health check from a load balancer",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer's health check does not stop two cluster nodes from both claiming the database."
+      },
+      {
+        "t": "Active/active mode on both nodes",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "In active/active mode both nodes already carry load; it does not decide which half runs after a split."
+      }
+    ],
+    "detail": "both went on accepting writes",
+    "runner": null,
+    "edge": null,
+    "explain": "A quorum is the minimum number of votes a cluster needs to operate. When the nodes lose contact, only the side holding the quorum keeps running, so the cluster never runs as two conflicting halves.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
+    "id": "i3-4-61e60577.5",
+    "item": "i3-4-61e60577",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "klvtf1",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A finance director at an insurer asks why one of the two costly servers in the claims database cluster does no work at all unless the other fails.",
+    "bullets": [],
+    "ask": "Which change answers that concern while keeping the cluster?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding a third cluster node that also waits",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Another waiting node adds more idle hardware, the cost the director objects to."
+      },
+      {
+        "t": "Running the cluster active/active",
+        "ok": true,
+        "item": "i3-4-61e60577",
+        "why": "In active/active mode every node carries load, so no server sits idle while still covering a failure."
+      },
+      {
+        "t": "Replacing the nodes with one server",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "One server removes the idle node but also the cover, so the cluster is gone."
+      },
+      {
+        "t": "Moving the standby to another site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A standby elsewhere still waits idle; the move changes where it sits, not whether it works."
+      }
+    ],
+    "detail": "does no work at all unless the other fails",
+    "runner": null,
+    "edge": null,
+    "explain": "In active/passive mode a standby node waits idle, which is simpler but leaves hardware unused. In active/active mode every node carries load while still able to take over a failed node's work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Load balancing vs clustering (high availability)"
+    }
+  },
+  {
     "id": "i3-4-33c884d9.0",
     "item": "i3-4-33c884d9",
     "obj": "3.4",
@@ -1263,6 +1569,618 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.0",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a warm site?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A site with equipment in place and data still to restore",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "A warm site has hardware and connections but not current data, so backups are restored before use."
+      },
+      {
+        "t": "A site running a current copy of the systems at all times",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A site running current copies at all times is a hot site."
+      },
+      {
+        "t": "A site with power and network lines but no equipment",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "Space, power and lines without equipment is a cold site."
+      },
+      {
+        "t": "A site in a vehicle driven to where it is needed",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "A transportable unit is a mobile site."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A warm site has some or all of its equipment and connections in place but not current data. Recovery restores backups and finishes the setup, which takes hours to days.",
+    "source": {
+      "card": "definition",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.1",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about a warm site is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Its data must be restored before it can run the work",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "The equipment is there, but the data is not current, so backups are restored and setup finished first."
+      },
+      {
+        "t": "It takes over the work within seconds of a failure",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A takeover within seconds needs current data already running, which is a hot site or a cluster."
+      },
+      {
+        "t": "It needs its servers delivered before recovery starts",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "Delivering equipment first is what a cold site needs."
+      },
+      {
+        "t": "It costs more to keep than a hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A warm site sits between hot and cold in cost; a hot site costs the most."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A warm site sits between hot and cold: its equipment is in place, but data is restored from backups and setup finished before it can run the work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.2",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A regional airline rents a recovery room with servers and network gear already installed. After a disaster, its staff would load the most recent backup tapes onto those servers before taking bookings again.",
+    "bullets": [],
+    "ask": "Which type of recovery site is this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A hot site",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A hot site already runs current data; here the data has to be loaded from tapes first."
+      },
+      {
+        "t": "A cold site",
+        "ok": false,
+        "item": "i3-4-1b23bdb2",
+        "why": "A cold site has no servers; here they are already installed."
+      },
+      {
+        "t": "A mobile site",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "A mobile site is a transportable unit; this is a rented room."
+      },
+      {
+        "t": "A warm site",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "Installed equipment with data restored from backups before use is a warm site."
+      }
+    ],
+    "detail": "servers and network gear already installed",
+    "runner": null,
+    "edge": null,
+    "explain": "Equipment in place with data loaded from backups at the time of recovery is the mark of a warm site, between a cold site (no equipment) and a hot site (current data already running).",
+    "source": {
+      "card": "example",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.3",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A law firm's warm site would be restored from the firm's nightly backup.",
+    "bullets": [],
+    "ask": "Which data should the firm expect to lose if the main office is destroyed in the afternoon?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Nothing at all",
+        "ok": false,
+        "item": null,
+        "why": "Losing nothing needs a current copy, as at a hot site; a warm site restores from the last backup."
+      },
+      {
+        "t": "The day's work up to the disaster",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "A warm site starts from the last nightly backup, so the work done since then is lost."
+      },
+      {
+        "t": "Every record the firm holds",
+        "ok": false,
+        "item": null,
+        "why": "The nightly backup is restored at the warm site, so only later work is lost."
+      },
+      {
+        "t": "Only the last few minutes of work",
+        "ok": false,
+        "item": null,
+        "why": "A loss of minutes needs near-current copies such as replication, not a nightly backup."
+      }
+    ],
+    "detail": "restored from the firm's nightly backup",
+    "runner": null,
+    "edge": null,
+    "explain": "A warm site's data is not current: it is restored from the latest backup, so anything changed after that backup is lost. Matching the backup method to the site is part of choosing one.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.4",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "At a yearly drill, a retailer's warm site could not run the restored sales system: its servers had missed a year of operating system and database updates that production had received.",
+    "bullets": [],
+    "ask": "What should the retailer change?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Patching it whenever the main site is patched",
+        "ok": true,
+        "item": "i3-4-09c1e446",
+        "why": "Equipment that waits at a warm site must stay matched to production, or restored data and applications will not run."
+      },
+      {
+        "t": "Replicate the sales data to the warm site as it changes",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Current data would not help: the servers could not run the system at all."
+      },
+      {
+        "t": "Move the warm site farther from the main office",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance protects against regional disasters; it does nothing for servers that are out of date."
+      },
+      {
+        "t": "Restore the backups more often during the year",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "More restores would fail the same way while the servers stay behind production."
+      }
+    ],
+    "detail": "its servers had missed a year of operating system and database updates",
+    "runner": null,
+    "edge": null,
+    "explain": "A warm site has equipment that is only partly configured, so it needs upkeep: its systems must stay compatible with what production runs, and testing the site finds gaps like this before a disaster does.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-09c1e446.5",
+    "item": "i3-4-09c1e446",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "5rgr69",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A charity's plan restores its donor system at a warm site 200 km away. Its nightly backups are written to a backup server in the main office's server room, and nowhere else.",
+    "bullets": [],
+    "ask": "Which gap in this plan should be fixed?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The warm site has no servers kept running",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A warm site is not meant to run all the time; that would make it hot and cost more."
+      },
+      {
+        "t": "The backups would be lost along with the main office",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "The warm site depends on backups that survive the main site; copies only in the main office would burn with it."
+      },
+      {
+        "t": "The warm site is too far from the main office",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance keeps the site out of the same disaster; 200 km is a strength here."
+      },
+      {
+        "t": "The nightly backups run too rarely",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Nightly backups match a warm site; the problem is where they are kept, not how often."
+      }
+    ],
+    "detail": "and nowhere else",
+    "runner": null,
+    "edge": null,
+    "explain": "A warm site starts from backups, so those backups must survive whatever destroys the main site. Contingency guidance says backup media should be stored offsite or at the alternate site.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Hot site, warm site and cold site (recovery site comparison)"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.0",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes geographic dispersion?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sites and backups placed apart to escape one disaster",
+        "ok": true,
+        "item": "i3-4-381665e2",
+        "why": "Sites and backup copies spread far enough apart are not all lost to one regional event."
+      },
+      {
+        "t": "Spreading user requests over several servers in one room",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Spreading requests over servers is load balancing."
+      },
+      {
+        "t": "Using products from different makers for the same job",
+        "ok": false,
+        "item": null,
+        "why": "Different products for one job is platform diversity."
+      },
+      {
+        "t": "Keeping a fully equipped site ready to take over",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "A ready, equipped site is a hot site; it may or may not be far away."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Geographic dispersion spreads data centers, recovery sites and backup copies over a wide enough area that no single regional disaster, a storm, a quake or a grid collapse, reaches all of them.",
+    "source": {
+      "card": "definition",
+      "chapter": "Geographic dispersion of sites and backups"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.1",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about geographic dispersion is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "More distance between sites is always better",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance adds delay to copies and can cross legal borders, so more is not always better."
+      },
+      {
+        "t": "Two zones of one region survive a regional disaster",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Zones in one region share its regional events; surviving those needs another region."
+      },
+      {
+        "t": "It guards against regional events, not copied corruption",
+        "ok": true,
+        "item": "i3-4-381665e2",
+        "why": "Distance protects against disasters at a place; corrupted data copied to every site reaches them all."
+      },
+      {
+        "t": "It removes the need for point-in-time backups",
+        "ok": false,
+        "item": null,
+        "why": "Only point-in-time copies can go back before corruption or deletion, wherever the sites are."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Dispersion addresses disasters that strike a place. Data corruption is not tied to a place: if it is copied to every site, distance does not help, and only point-in-time copies can go back before it.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geographic dispersion of sites and backups"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.2",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A credit union keeps its main data center and its hot site in two business parks 6 km apart. Both sit along the same active earthquake fault.",
+    "bullets": [],
+    "ask": "Which weakness does this setup have?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The hot site costs more than the credit union needs",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Cost is a separate question; the setup's danger is one earthquake hitting both sites."
+      },
+      {
+        "t": "The hot site could fall in the same earthquake",
+        "ok": true,
+        "item": "i3-4-381665e2",
+        "why": "Sites this close on one fault share the same regional disaster, so the hot site may fall with the main one."
+      },
+      {
+        "t": "The hot site cannot keep its data current",
+        "ok": false,
+        "item": "i3-4-cd363a96",
+        "why": "Data can be kept current at any distance; nothing here says it is not."
+      },
+      {
+        "t": "The hot site's building is not earthquake rated",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "A stronger building may still lose power, roads and lines in the same earthquake; the risk is sharing the area."
+      }
+    ],
+    "detail": "Both sit along the same active earthquake fault",
+    "runner": null,
+    "edge": null,
+    "explain": "Geographic dispersion means the recovery site sits outside the area a regional hazard could affect. Two sites on the same fault line can be lost to one earthquake, however ready the second site is.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geographic dispersion of sites and backups"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.3",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A health insurer wants its recovery data center as far from headquarters as possible and plans to rent one in another country. National law requires member health records to stay inside the country.",
+    "bullets": [],
+    "ask": "Which limit decides against this plan?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Latency over long distances",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance can slow some replication, but the law here forbids the site outright."
+      },
+      {
+        "t": "The cost of a second data center",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "The insurer plans to pay for a site either way; the law is what rules this one out."
+      },
+      {
+        "t": "Data sovereignty rules",
+        "ok": true,
+        "item": "i3-4-381665e2",
+        "why": "Laws on where data may be kept can require the distant site to stay inside the same country."
+      },
+      {
+        "t": "The time staff need to travel there",
+        "ok": false,
+        "item": "i3-4-33c884d9",
+        "why": "Travel time matters, but the law forbids moving the records abroad at all."
+      }
+    ],
+    "detail": "National law requires member health records to stay inside the country",
+    "runner": null,
+    "edge": null,
+    "explain": "More distance is not always better. Data sovereignty rules can require a recovery site to stay in the same country or region, so dispersion is planned within those legal limits.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geographic dispersion of sites and backups"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.4",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A trading firm must lose no committed trades if its main site fails, so every write must be confirmed at a second site before it completes. It proposes a second site 3,000 km away to escape regional disasters.",
+    "bullets": [],
+    "ask": "Which problem will this design meet?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Each trade will wait on the long round trip",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Waiting for a confirmation from 3,000 km away adds delay to every write, so synchronous copies need shorter distances."
+      },
+      {
+        "t": "The distant site will share the main site's disasters",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "At 3,000 km the second site is well outside the main site's region."
+      },
+      {
+        "t": "The distant site will lose the latest trades on failover",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Losing the latest changes is what asynchronous copies risk; here every write is confirmed first."
+      },
+      {
+        "t": "Data sovereignty will forbid the second site",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Nothing in the plan puts the site in another country."
+      }
+    ],
+    "detail": "every write must be confirmed at a second site before it completes",
+    "runner": null,
+    "edge": null,
+    "explain": "Distance and synchronous copies pull against each other: a write is confirmed only after the far site answers, so long distances slow every write. Designs often keep a nearby synchronous copy and a distant asynchronous one.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geographic dispersion of sites and backups"
+    }
+  },
+  {
+    "id": "i3-4-381665e2.5",
+    "item": "i3-4-381665e2",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "115rmmb",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An online learning platform runs in three availability zones of one cloud region. Its new contract requires the service to survive an event that takes down that whole region.",
+    "bullets": [],
+    "ask": "Which change meets the contract?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Adding a fourth availability zone in the same region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Another zone in the same region is lost in a region-wide event along with the other three."
+      },
+      {
+        "t": "Running a copy of the platform in a second region",
+        "ok": true,
+        "item": "i3-4-381665e2",
+        "why": "Zones protect against a local failure; only another region survives an event across the whole region."
+      },
+      {
+        "t": "Placing a load balancer across the three zones",
+        "ok": false,
+        "item": "i3-2-a4a928bb",
+        "why": "A load balancer in that region fails with it and adds no other location."
+      },
+      {
+        "t": "Moving the platform to larger servers in each zone",
+        "ok": false,
+        "item": "i3-1-3c8bd353",
+        "why": "Bigger servers in the same region go down with it."
+      }
+    ],
+    "detail": "an event that takes down that whole region",
+    "runner": null,
+    "edge": null,
+    "explain": "Availability zones are separate data center groups within one region and protect against a local failure. A region-wide event needs a second region.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Geographic dispersion of sites and backups"
     }
   },
   {
@@ -5349,6 +6267,3704 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Recovery testing: parallel processing and failover tests"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.0",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A second server that takes over when the first one fails",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "A server that takes over keeps the service up; it is a standby, not a copy to restore from."
+      },
+      {
+        "t": "A separate copy kept so data can be restored after a loss",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "A backup is a copy kept apart from the original so it can be restored after loss, corruption or disaster."
+      },
+      {
+        "t": "A record of who opened which files and when",
+        "ok": false,
+        "item": null,
+        "why": "A record of file access is an audit log; it holds no copy of the data."
+      },
+      {
+        "t": "A rule that limits who may change important files",
+        "ok": false,
+        "item": null,
+        "why": "Limiting changes is access control; it keeps no copy to restore."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A backup is a separate copy of data or systems. Its purpose is to bring them back after loss, corruption, ransomware or a disaster.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.1",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following meets the 3-2-1 backup rule?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Three sites, two of them hot, one of them cold",
+        "ok": false,
+        "item": null,
+        "why": "The rule is about copies of data, not about recovery sites."
+      },
+      {
+        "t": "Three backups a day, kept for two weeks, one offsite",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "The rule counts copies and media, not how often backups run or how long they are kept."
+      },
+      {
+        "t": "Three copies, on two media types, one of them offsite",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "The rule is three copies of the data, on two different kinds of media, with one copy offsite."
+      },
+      {
+        "t": "Three administrators, two keys, one approval to restore",
+        "ok": false,
+        "item": null,
+        "why": "The rule is about copies and where they sit, not about who may restore them."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "The 3-2-1 rule keeps three copies of important data (the original and two backups), on two different media types, with one copy offsite.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.2",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A dental group keeps its patient files on a file server, a backup on a network storage box in the same office, and a second backup on another network storage box at its branch across town. All three sit on the same kind of disk storage.",
+    "bullets": [],
+    "ask": "Which part of the 3-2-1 rule is missing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A third copy of the data",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "The file server and the two boxes already make three copies."
+      },
+      {
+        "t": "A copy kept offsite",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "The box at the branch across town is already an offsite copy."
+      },
+      {
+        "t": "A second type of media",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "All three copies sit on the same kind of disk, so one kind of failure could hit them all."
+      },
+      {
+        "t": "A copy encrypted at rest",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption protects copies from being read; it is not part of the 3-2-1 count."
+      }
+    ],
+    "detail": "All three sit on the same kind of disk storage",
+    "runner": null,
+    "edge": null,
+    "explain": "The rule asks for two media types so that one kind of failure does not hit every copy. Three copies on the same kind of disk storage miss that part, even with one of them offsite.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.3",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An engineering firm's backup server is joined to the same domain as its file servers, and the same administrator account manages both. Attackers who took that account encrypted the file servers and then every backup on the backup server.",
+    "bullets": [],
+    "ask": "Which safeguard would have left the firm something to restore?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Running the backups every hour instead of nightly",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Newer backups on the same server would have been encrypted along with the rest."
+      },
+      {
+        "t": "Encrypting every backup with a strong key",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encrypted backups can still be deleted or encrypted again by an account that reaches them."
+      },
+      {
+        "t": "An offline or immutable backup",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "A copy the attackers cannot reach or alter survives when every connected copy is encrypted."
+      },
+      {
+        "t": "A second backup server on the same network",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A second server reachable with the same account would be encrypted the same way."
+      }
+    ],
+    "detail": "the same administrator account manages both",
+    "runner": null,
+    "edge": null,
+    "explain": "Ransomware looks for reachable backups and destroys them first. Keeping at least one copy offline or immutable, locked so it cannot be changed or deleted for a set time, leaves a copy the attacker cannot touch.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.4",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "After a disk failure, a travel agency restored its booking data from last night's backup onto a new server. The rebuild then stalled for two days: nobody could find the installation media or the activation codes for the booking application.",
+    "bullets": [],
+    "ask": "What should the agency's backups also have covered?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Older versions of the booking data",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "The data was restored; what was missing was the software to run it."
+      },
+      {
+        "t": "System programs and their licenses",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "Backups cover system software, licenses and configuration as well as data, so a system can be rebuilt."
+      },
+      {
+        "t": "The access logs of the booking server",
+        "ok": false,
+        "item": null,
+        "why": "Access logs record activity; they would not reinstall the software."
+      },
+      {
+        "t": "A copy of the failed disk as it was",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "An image of a failed disk may not be readable, and the data was already restored."
+      }
+    ],
+    "detail": "nobody could find the installation media or the activation codes",
+    "runner": null,
+    "edge": null,
+    "explain": "Contingency guidance asks organizations to back up system software, drivers, licenses and configuration as well as data, and to keep them at an alternate location, so a system can be rebuilt, not only its data restored.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-379545dc.5",
+    "item": "i3-4-379545dc",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1ijgzbr",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A design agency keeps its nightly backups for seven days. An investigation finds that malware had been hidden on its file server for three weeks before it was noticed, so every backup holds the malware.",
+    "bullets": [],
+    "ask": "Which change to its backups addresses this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Offsite storage of backups",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Offsite copies of infected files are still infected."
+      },
+      {
+        "t": "More backups each day",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More backups within the same seven days would all hold the malware."
+      },
+      {
+        "t": "Encryption of each backup",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption keeps copies secret; the malware would be encrypted along with the files."
+      },
+      {
+        "t": "A longer retention period",
+        "ok": true,
+        "item": "i3-4-379545dc",
+        "why": "Older copies made before the infection let the agency restore clean files; seven days of copies were all infected."
+      }
+    ],
+    "detail": "keeps its nightly backups for seven days",
+    "runner": null,
+    "edge": null,
+    "explain": "How long backups are kept is part of the backup policy. If they are kept only a short time, a problem that goes unnoticed longer than that has no clean copy left to restore from.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.0",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes an offsite backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A copy kept with no network connection at all",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A copy with no connection is offline; it can still sit in the same building."
+      },
+      {
+        "t": "A copy kept on a second disk in the same server",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A second disk in the same server is onsite and is lost with the server."
+      },
+      {
+        "t": "A copy kept at another location or in the cloud",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "An offsite copy sits away from the original's site, so it survives a disaster there."
+      },
+      {
+        "t": "A copy kept on a different type of media",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A different media type is part of the 3-2-1 rule, not the same as offsite."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "An offsite backup is stored at another location or in the cloud, so it survives a fire, flood or theft at the main site.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.1",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement compares onsite and offsite backups accurately?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Offsite copies replace the need for onsite copies",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Offsite copies make everyday restores slow, so both are kept."
+      },
+      {
+        "t": "Onsite copies survive a fire that destroys the main site",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A copy in the same building burns with it; only an offsite copy survives."
+      },
+      {
+        "t": "Offsite copies restore faster than onsite copies",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Offsite copies must be fetched or sent back, so restores take longer."
+      },
+      {
+        "t": "Onsite copies restore faster but share the site's disasters",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "An onsite copy is close at hand for quick restores, but a fire or flood takes it along with the original."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Onsite backups give fast restores but are lost in a site disaster; offsite backups survive it but restore more slowly. Organizations use both.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.2",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A tax office backs up only to a cloud storage service in another region. Staff often delete a single spreadsheet by mistake, and each restore takes hours to come back from the cloud.",
+    "bullets": [],
+    "ask": "Which change fits this need?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A second copy kept onsite",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "A local copy serves small, frequent restores quickly, while the cloud copy still covers a site disaster."
+      },
+      {
+        "t": "Moving the cloud copy to a nearer region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A nearer region may help a little, but every small restore still crosses the internet."
+      },
+      {
+        "t": "Replacing the cloud copy with tapes in a vault",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Tapes in a vault are offsite too, and fetching them is slower still."
+      },
+      {
+        "t": "Running the cloud backup more often",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More frequent backups change how much is lost, not how long a restore takes."
+      }
+    ],
+    "detail": "each restore takes hours to come back from the cloud",
+    "runner": null,
+    "edge": null,
+    "explain": "Onsite copies serve fast everyday restores; offsite copies cover a site disaster. Keeping only one of them leaves either slow restores or no protection from a site loss.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.3",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A fire destroyed a print shop's server room. Its nightly backups were written to a backup appliance on a shelf in the same room.",
+    "bullets": [],
+    "ask": "Which part of its backup plan was missing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A backup appliance with more storage",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A larger appliance in the same room would have burned just the same."
+      },
+      {
+        "t": "Backups taken more often each day",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More frequent copies on the same appliance would have burned with it."
+      },
+      {
+        "t": "A copy stored at another location",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "An offsite copy survives a fire in the server room; every onsite copy was lost."
+      },
+      {
+        "t": "Encryption of each nightly backup",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption protects a copy from being read, not from a fire."
+      }
+    ],
+    "detail": "on a shelf in the same room",
+    "runner": null,
+    "edge": null,
+    "explain": "An onsite copy is lost in the same fire, flood or theft as the original. Only a copy kept offsite survives a disaster at the site.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.4",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An auditor reviews the backup inventory of a law firm whose offices fill one building.",
+    "bullets": [],
+    "ask": "Which line describes a copy that would survive a fire destroying that building?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "nightly copy: disk array in the server room",
+        "weekly tape: fire safe in the building's basement vault",
+        "monthly copy: storage box in the records office, 3rd floor",
+        "nightly copy: cloud storage in another region"
+      ],
+      "mark": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "options": [
+      {
+        "t": "Line 1",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A disk in the server room is onsite and burns with the servers."
+      },
+      {
+        "t": "Line 2",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A vault in the basement of the same building is still onsite, however protected the room is."
+      },
+      {
+        "t": "Line 3",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "An office on another floor is in the same building and is lost in the same fire."
+      },
+      {
+        "t": "Line 4",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "Cloud storage in another region is offsite, away from the building."
+      }
+    ],
+    "detail": "whose offices fill one building",
+    "runner": null,
+    "edge": null,
+    "explain": "Offsite means another location, away from the site's disasters. Another room, floor or basement vault in the same building is still onsite.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-b37aeb7c.5",
+    "item": "i3-4-b37aeb7c",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "ep9wlm",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A clinic backs up every night to an onsite appliance. A courier takes a tape copy to an offsite vault every Friday evening.",
+    "bullets": [],
+    "ask": "Which data is lost if a flood destroys the clinic on a Thursday?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "No data at all",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "The nightly backups sit onsite and are lost in the flood with the clinic."
+      },
+      {
+        "t": "Under one day of work",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Wednesday night's backup was onsite and lost; only the vault's tape survives."
+      },
+      {
+        "t": "About six days of work",
+        "ok": true,
+        "item": "i3-4-b37aeb7c",
+        "why": "Only the offsite tape survives a site disaster, and it was made the Friday before."
+      },
+      {
+        "t": "Every record the clinic holds",
+        "ok": false,
+        "item": null,
+        "why": "A tape in an offsite vault can be restored; that is why it is kept."
+      }
+    ],
+    "detail": "every Friday evening",
+    "runner": null,
+    "edge": null,
+    "explain": "In a site disaster only offsite copies survive, so the age of the newest offsite copy sets the loss. Moving copies offsite more often shrinks that loss.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backups: onsite, offsite and the 3-2-1 rule"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.0",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes backup frequency?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The speed at which a backup is restored",
+        "ok": false,
+        "item": null,
+        "why": "Restore speed is measured against the recovery time objective, not set by frequency."
+      },
+      {
+        "t": "The length of time each backup is kept",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "How long copies are kept is retention, not frequency."
+      },
+      {
+        "t": "The number of copies kept at other sites",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "The number of offsite copies is about location, not frequency."
+      },
+      {
+        "t": "The number of backups taken in a set time",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "Frequency is how often backups run, which sets how much recent data could be lost."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Backup frequency is the interval at which copies are made. The longer the interval, the more recent work a failure can wipe out, so it is set from the recovery point objective.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.1",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following does backup frequency mainly decide?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "How long a restore takes",
+        "ok": false,
+        "item": null,
+        "why": "Restore time depends on the restore method and media; it is judged against the RTO."
+      },
+      {
+        "t": "How much recent data is at risk",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "Data changed after the last backup is lost, so frequency sets the possible loss and is matched to the RPO."
+      },
+      {
+        "t": "How far away the copies are stored",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "Distance depends on the disasters to escape, not on how often copies are made."
+      },
+      {
+        "t": "How strongly the copies are encrypted",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption strength depends on the data's sensitivity, not on frequency."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Frequency drives the recovery point objective: anything changed since the last backup is lost. Restore speed drives the recovery time objective.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.2",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An online shop backs up its order database every night. The owners now say they can lose at most one hour of orders.",
+    "bullets": [],
+    "ask": "Which schedule meets their limit?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A backup every night, kept offsite",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A nightly copy, wherever it is kept, can still lose most of a day of orders."
+      },
+      {
+        "t": "A copy at least once every hour",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "A copy at least every hour means no more than an hour of orders is lost."
+      },
+      {
+        "t": "A full backup every Sunday night",
+        "ok": false,
+        "item": null,
+        "why": "A weekly full could lose a whole week of orders."
+      },
+      {
+        "t": "A backup twice a day, at noon and midnight",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Twelve hours between copies could lose up to twelve hours of orders."
+      }
+    ],
+    "detail": "lose at most one hour of orders",
+    "runner": null,
+    "edge": null,
+    "explain": "Frequency follows the recovery point objective: with a one-hour limit on lost data, some copy (a backup, snapshot or replica) must be made at least every hour.",
+    "source": {
+      "card": "example",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.3",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A museum's archive of scanned catalogs changes only a few times a month. Its curators agree they could lose seven days of changes, and storage is tight.",
+    "bullets": [],
+    "ask": "Which backup schedule fits this archive?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Every hour",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Hourly copies of data that rarely changes spend storage for no gain."
+      },
+      {
+        "t": "Every day",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Daily copies are more than a week's loss limit needs, and storage is tight."
+      },
+      {
+        "t": "Once a week",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "A weekly copy meets a one-week loss limit at the lowest storage cost."
+      },
+      {
+        "t": "Once a year",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "A yearly copy could lose far more than the week the curators accept."
+      }
+    ],
+    "detail": "could lose seven days of changes",
+    "runner": null,
+    "edge": null,
+    "explain": "More frequent backups lose less data but cost more storage and time. Frequency is matched to the loss limit and the data's importance, not set as high as possible.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.4",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A survey firm backs up its project files once a day at 01:00. At 15:30 its file server fails and its disks cannot be read.",
+    "bullets": [],
+    "ask": "Which work is lost when the firm restores from its backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Changes since 15:00",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Changes are lost back to the last backup, which ran at 01:00, not 15:00."
+      },
+      {
+        "t": "Changes since 01:00",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "The restore brings back the files as they were at 01:00, so later work is lost."
+      },
+      {
+        "t": "Changes since the day before",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "The 01:00 backup already holds the previous day's work."
+      },
+      {
+        "t": "No changes at all",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "A once-a-day backup cannot hold the changes made after it ran."
+      }
+    ],
+    "detail": "once a day at 01:00",
+    "runner": null,
+    "edge": null,
+    "explain": "Data changed after the last backup is lost in a restore. With one backup a day, a failure late in the day can cost most of that day's work.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-51b563e0.5",
+    "item": "i3-4-51b563e0",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1iyh295",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A restore drill shows that a school district needs two days to bring back its student records system, while its plan says one day. A manager proposes running the backups every hour instead of nightly.",
+    "bullets": [],
+    "ask": "Which assessment of this proposal is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It fixes the gap, since newer copies restore faster",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "A newer copy restores just as slowly; frequency changes how much is lost, not how long it takes."
+      },
+      {
+        "t": "It fixes the gap, since hourly copies are smaller",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Smaller backups each hour can make a restore longer, since more pieces must be applied."
+      },
+      {
+        "t": "It misses the gap: frequency sets loss, not restore time",
+        "ok": true,
+        "item": "i3-4-51b563e0",
+        "why": "Frequency drives the recovery point; the two-day restore is a recovery time problem that needs a faster restore."
+      },
+      {
+        "t": "It misses the gap, since the plan's one day is unrealistic",
+        "ok": false,
+        "item": null,
+        "why": "The one-day target comes from the business need; changing it to fit a slow restore hides the gap."
+      }
+    ],
+    "detail": "needs two days to bring back its student records system, while its plan says one day",
+    "runner": null,
+    "edge": null,
+    "explain": "Frequency drives the recovery point objective; restore speed drives the recovery time objective. A restore that is too slow needs faster restore methods or media, not more frequent backups.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.0",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes backup encryption?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Checking that each backup copy restores correctly",
+        "ok": false,
+        "item": null,
+        "why": "Checking restores is restore testing, not encryption."
+      },
+      {
+        "t": "Keeping backup copies where no network can reach them",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Copies no network can reach are offline, which is a separate safeguard."
+      },
+      {
+        "t": "Making backup copies unreadable without the right key",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "Encrypted backups cannot be read by whoever finds or steals them without the key."
+      },
+      {
+        "t": "Locking backup copies so they cannot be changed",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Locking copies against change is immutability, not encryption."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Backup encryption protects backup data so that a lost or stolen copy cannot be read. The keys must be protected and still available for recovery.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.1",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about the keys for encrypted backups is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A lost key only slows a restore down",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Without the key the data cannot be decrypted at all, not just more slowly."
+      },
+      {
+        "t": "The backup software can rebuild a lost key from the data",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "If a key could be rebuilt from the data, the encryption would protect nothing."
+      },
+      {
+        "t": "The key is safest stored on the backup media itself",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "A key on the same media hands it to whoever takes the media."
+      },
+      {
+        "t": "Without the key, the backup cannot be restored",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "An encrypted backup is only readable with its key, so losing the key loses the backup."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Losing the key makes an encrypted backup useless. Keys are stored apart from the backups, protected, and themselves backed up so they are available for recovery.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.2",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An IT contractor driving backup drives from a recruitment agency to its offsite store had them stolen from his car. The drives held every candidate's personal records.",
+    "bullets": [],
+    "ask": "Which control would have kept this from becoming a data breach?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Storing the drives offsite more often",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "The drives were on their way offsite; their location did not help once they were stolen."
+      },
+      {
+        "t": "Encrypting the backups with keys kept elsewhere",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "Encrypted drives are unreadable to the thief as long as the keys are kept elsewhere."
+      },
+      {
+        "t": "Locking the backups against changes",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A locked copy can still be read by whoever holds it."
+      },
+      {
+        "t": "Running the backups every hour",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More frequent backups add copies; they do not stop a thief reading these."
+      }
+    ],
+    "detail": "had them stolen from his car",
+    "runner": null,
+    "edge": null,
+    "explain": "Backups often hold everything valuable in one place and travel outside the protected site. Encrypting them, with keys stored elsewhere, keeps a lost or stolen copy from being read.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.3",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A hospital's backup job encrypts each nightly backup tape and writes the key file onto the same tape, so a restore can always find it.",
+    "bullets": [],
+    "ask": "Which change should the hospital make?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Writing the key file at the start of each tape",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Wherever on the tape it sits, a key with the data lets anyone holding the tape decrypt it."
+      },
+      {
+        "t": "Keeping the keys apart from the tapes",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "A key stored with the backup opens it for anyone who takes the tape; keys are kept separately."
+      },
+      {
+        "t": "Encrypting the tapes with a longer key",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "A longer key stored on the same tape is just as easy to use."
+      },
+      {
+        "t": "Sending the tapes offsite each night",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Offsite tapes that carry their own keys can still be read by anyone who gets them."
+      }
+    ],
+    "detail": "writes the key file onto the same tape",
+    "runner": null,
+    "edge": null,
+    "explain": "Encryption keys are kept separate from the backups, in a key management system or escrow, never on the same media. Keys stored with the data protect nothing.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.4",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A law firm's backups are encrypted with keys kept in a separate vault. A partner concludes that the backups are therefore safe from ransomware.",
+    "bullets": [],
+    "ask": "Which correction is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encryption works only when backups run hourly",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Frequency does not change what encryption protects."
+      },
+      {
+        "t": "Encryption works only with keys on the backup server",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Keys on the backup server would weaken the encryption and still not stop deletion."
+      },
+      {
+        "t": "Encryption hides data but does not stop deletion",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "Ransomware that reaches the backups can still delete them or encrypt them again; encryption protects confidentiality only."
+      },
+      {
+        "t": "Encryption works only once copies are offsite",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "An offsite copy reachable over the network can still be deleted or encrypted again."
+      }
+    ],
+    "detail": "therefore safe from ransomware",
+    "runner": null,
+    "edge": null,
+    "explain": "Encryption keeps backup data secret, but it does nothing for availability or integrity: ransomware that reaches the copies can still erase them or lock them again. Offline or immutable copies cover that.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-95d90355.5",
+    "item": "i3-4-95d90355",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "13wofjq",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A clinic sends its nightly backups over the internet to a cloud provider, which encrypts them once they are stored. The backups leave the clinic as plain data.",
+    "bullets": [],
+    "ask": "Which gap should the clinic close?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The backups are not stored at a second provider",
+        "ok": false,
+        "item": "i3-4-08d9118e",
+        "why": "A second provider spreads provider risk; it does not protect the data on the way."
+      },
+      {
+        "t": "The backups are readable while they travel",
+        "ok": true,
+        "item": "i3-4-95d90355",
+        "why": "Encryption at the provider starts only after the data arrives; on the way it can be read if intercepted."
+      },
+      {
+        "t": "The backups are not run more than once a night",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More frequent backups would travel unprotected just the same."
+      },
+      {
+        "t": "The backups are not kept in the clinic as well",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "An onsite copy speeds restores; it does nothing for the copy crossing the internet."
+      }
+    ],
+    "detail": "leave the clinic as plain data",
+    "runner": null,
+    "edge": null,
+    "explain": "Backups are encrypted before or as they are written and in transit to offsite or cloud storage. Encryption only at the destination leaves the data exposed on the way.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup encryption and key handling"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.0",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a snapshot?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A log of each change written before it applies",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Logging changes before they apply is journaling."
+      },
+      {
+        "t": "A live copy kept current at a second site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "A copy kept current elsewhere is replication."
+      },
+      {
+        "t": "A point-in-time copy for a quick rollback",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot captures a system or volume at one moment so it can be rolled back to that moment quickly."
+      },
+      {
+        "t": "A full copy kept on separate media offsite",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A full, separate, offsite copy is an offsite backup."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A snapshot is a point-in-time copy of a system, volume or virtual machine that can be restored quickly. It usually stores only changes since it was taken.",
+    "source": {
+      "card": "definition",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.1",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which statement about how a snapshot is stored is accurate?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It keeps a full copy on separate storage",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "A full copy on separate storage is a backup, not a snapshot."
+      },
+      {
+        "t": "It keeps the changes since it was taken, on the same storage",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot usually records only what changed and lives on the storage it protects."
+      },
+      {
+        "t": "It keeps every change in a log on another server",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "A log of every change is a journal."
+      },
+      {
+        "t": "It keeps nothing until the system is shut down",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot is taken while the system runs, at the moment it is made."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A snapshot usually stores only the changes since it was taken and depends on the original storage. If that storage is unavailable, the snapshots cannot be used, so a snapshot is not a full backup.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.2",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A systems administrator at a newspaper is about to install a large update on the newsroom's content system. If the update breaks it, she wants to be back to the current state within minutes.",
+    "bullets": [],
+    "ask": "Which step should she take first?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Take a snapshot first",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot taken just before the update can be rolled back in minutes if the update fails."
+      },
+      {
+        "t": "Start replication to another site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "A replica would receive the broken update too."
+      },
+      {
+        "t": "Turn on journaling for its disk",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "A journal keeps the file system consistent after a crash; it does not undo an update."
+      },
+      {
+        "t": "Send last night's backup offsite",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Moving a backup offsite does not give a quick way back to the state just before the update."
+      }
+    ],
+    "detail": "back to the current state within minutes",
+    "runner": null,
+    "edge": null,
+    "explain": "Snapshots suit fast rollback before a risky change, such as an update or a configuration change: the system goes back to the moment the snapshot was taken.",
+    "source": {
+      "card": "example",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.3",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A storage array at an architecture firm failed and its disks could not be read. The firm's only protection for its project files was a set of hourly snapshots kept on that array.",
+    "bullets": [],
+    "ask": "Which reason explains why the firm could not restore its files?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The snapshots had no copy apart from the original",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots that store changes on the same array are lost with it; they are not an independent copy."
+      },
+      {
+        "t": "The snapshots were taken too rarely",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Hourly is frequent; the problem is where the snapshots lived."
+      },
+      {
+        "t": "The snapshots were not encrypted",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption keeps copies secret; it would not make lost snapshots readable."
+      },
+      {
+        "t": "The snapshots had replicated the failure",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Copying a fault to another place is a replication problem; these snapshots never left the array."
+      }
+    ],
+    "detail": "a set of hourly snapshots kept on that array",
+    "runner": null,
+    "edge": null,
+    "explain": "Snapshots on the same storage share its failure. They give quick rollback but are not a replacement for a full, separate backup kept elsewhere.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.4",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "After malware reached a payroll server, an administrator rolled it back to a snapshot taken five weeks earlier, before the infection. The server came back clean.",
+    "bullets": [],
+    "ask": "What should the administrator do before returning it to service?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Apply the patches it missed",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "A rolled-back system is missing every fix since the snapshot, so it is patched before it goes back into use."
+      },
+      {
+        "t": "Take a new snapshot and return it to service at once",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot of an unpatched server only preserves the gap."
+      },
+      {
+        "t": "Replicate the clean server to a second site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Copying the server elsewhere copies its missing patches too."
+      },
+      {
+        "t": "Encrypt the server's disks before going live",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption does not close the security holes the missed patches leave."
+      }
+    ],
+    "detail": "a snapshot taken five weeks earlier",
+    "runner": null,
+    "edge": null,
+    "explain": "Rolling back to an old snapshot also rolls back patches and fixes. The restored system is brought up to date before it goes back into use.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-4a34f17a.5",
+    "item": "i3-4-4a34f17a",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "gea1f4",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A virtual machine at a logistics company has run slowly for months. An engineer finds more than forty snapshots of it, the oldest a year old, that nobody has looked at since they were taken.",
+    "bullets": [],
+    "ask": "What should the engineer do?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Delete the obsolete ones",
+        "ok": true,
+        "item": "i3-4-4a34f17a",
+        "why": "Old snapshots that nobody needs pile up changes and slow the machine; obsolete ones are removed."
+      },
+      {
+        "t": "Take a fresh snapshot to replace the oldest one",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "One more snapshot adds to the pile instead of clearing it."
+      },
+      {
+        "t": "Replicate the machine to faster storage",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "A replica carries the same pile of snapshots."
+      },
+      {
+        "t": "Turn on journaling for the machine's disks",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Journaling protects against crashes; it does nothing for a pile of old snapshots."
+      }
+    ],
+    "detail": "more than forty snapshots of it, the oldest a year old",
+    "runner": null,
+    "edge": null,
+    "explain": "Snapshots are kept for a short, planned time. Leaving many of them for months slows the system and uses storage, so obsolete ones are removed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Snapshots (point-in-time rollback copies)"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.0",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes recovery from backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Recording systems and data changes in a log",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "A log of changes is a journal."
+      },
+      {
+        "t": "Copying systems and data to a second site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Copying data to another site is replication or backup, done before a loss."
+      },
+      {
+        "t": "Making systems and data unreadable without a key",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Making data unreadable without a key is encryption."
+      },
+      {
+        "t": "Restoring systems and data to a working state",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "Recovery is putting systems and data back from backups so they work again."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery is restoring systems and data from backups to a working state after a loss, corruption, ransomware or disaster.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.1",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which two targets is a restore from backup judged against?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Backup size and storage cost",
+        "ok": false,
+        "item": null,
+        "why": "Size and cost matter for planning, but a recovery is judged by time and data lost."
+      },
+      {
+        "t": "Mean time between failures and uptime",
+        "ok": false,
+        "item": null,
+        "why": "These describe how often things fail, not how a recovery performed."
+      },
+      {
+        "t": "Recovery time and recovery point objectives",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "A recovery is measured by how long it took against the RTO and how much data was lost against the RPO."
+      },
+      {
+        "t": "Encryption strength and key length",
+        "ok": false,
+        "item": null,
+        "why": "These describe confidentiality, not how well a recovery worked."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A recovery is measured against the recovery time objective (how quickly service must return) and the recovery point objective (how much data may be lost).",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.2",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A university's backup software has reported every job as successful for three years. No one at the university has ever restored anything from those backups.",
+    "bullets": [],
+    "ask": "What should the university do?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Run a test restore and check the result",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "Successful jobs do not prove the data can be restored; only a test restore shows that."
+      },
+      {
+        "t": "Run the backups more often",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "More unverified backups add no proof that any of them restore."
+      },
+      {
+        "t": "Encrypt the existing backups",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encrypting untested backups keeps them secret but still unproven."
+      },
+      {
+        "t": "Move the backups to an offsite store",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Offsite backups that never restore are no better than onsite ones."
+      }
+    ],
+    "detail": "No one at the university has ever restored anything",
+    "runner": null,
+    "edge": null,
+    "explain": "A backup is only useful if it restores. Regular test restores prove the backups work, how long a restore takes, and that the restored data is usable.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.3",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Ransomware encrypted the file servers of an accounting firm on Monday. The team has clean, offline backups from Sunday night, but has not yet found how the attackers got in.",
+    "bullets": [],
+    "ask": "What should the team do before restoring?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Restore the Sunday backups at once",
+        "ok": false,
+        "item": "i3-4-0c39a8dc",
+        "why": "Restoring while the attackers still have a way in lets them encrypt the restored servers again."
+      },
+      {
+        "t": "Make sure the cause is contained",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "The way in is closed first, or the restored systems will be attacked again."
+      },
+      {
+        "t": "Take snapshots of the encrypted servers",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots of encrypted servers capture the damage; they do not make the restore safe."
+      },
+      {
+        "t": "Replicate the backups to another site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Copying the backups elsewhere does not stop the attackers from returning."
+      }
+    ],
+    "detail": "has not yet found how the attackers got in",
+    "runner": null,
+    "edge": null,
+    "explain": "Before restoring, the cause is contained, such as ransomware that is still present, or restored systems will be hit again. Then systems are restored from clean backups in priority order.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.4",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A flood took down every system at a hospital supply company at once. The team can restore only a few systems at a time from backup.",
+    "bullets": [],
+    "ask": "Which order should the restores follow?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The order set by the business impact analysis",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "The impact analysis ranks the systems by how critical they are, so the most needed come back first."
+      },
+      {
+        "t": "The order in which the systems were installed",
+        "ok": false,
+        "item": null,
+        "why": "Installation age says nothing about which systems the business needs first."
+      },
+      {
+        "t": "The smallest systems first, to finish quickly",
+        "ok": false,
+        "item": null,
+        "why": "Quick small restores can leave the critical systems waiting."
+      },
+      {
+        "t": "The order in which the backups were taken",
+        "ok": false,
+        "item": null,
+        "why": "Backup timing does not tell which systems are most critical."
+      }
+    ],
+    "detail": "can restore only a few systems at a time",
+    "runner": null,
+    "edge": null,
+    "explain": "Systems are restored in the priority order the business impact analysis sets, most critical first, so the business gets back what it needs most.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-0c39a8dc.5",
+    "item": "i3-4-0c39a8dc",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "117gyz",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "After a fire, an online retailer tried to restore its web servers from backup onto new hardware. The restore failed: the backup copies of the servers' disks would not start on the new machines.",
+    "bullets": [],
+    "ask": "Which preparation would have avoided this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Standard images and compatible equipment",
+        "ok": true,
+        "item": "i3-4-0c39a8dc",
+        "why": "Prepared golden images and compatible hardware let systems be rebuilt on whatever machines are available."
+      },
+      {
+        "t": "Backups taken several times a day",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "Fresher copies would fail to start on the new hardware the same way."
+      },
+      {
+        "t": "Encryption of every server backup",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption keeps copies secret; it does not make them start on new hardware."
+      },
+      {
+        "t": "Snapshots kept on the original servers",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots on servers lost in the fire burned with them."
+      }
+    ],
+    "detail": "would not start on the new machines",
+    "runner": null,
+    "edge": null,
+    "explain": "Recovery needs more than the data: hardware compatibility and prepared images (golden images) for rebuilding systems are planned ahead, so a restore works on the machines available.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup recovery and restore testing"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.0",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes replication?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Copying data to tape once each night",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "A nightly copy to tape is a scheduled backup."
+      },
+      {
+        "t": "Copying data to another system as it changes",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Replication sends changes to another system, keeping a near-current copy."
+      },
+      {
+        "t": "Recording data changes in a log first",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Writing changes to a log first is journaling."
+      },
+      {
+        "t": "Capturing data at one moment for rollback",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A copy of one moment for rollback is a snapshot."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Replication copies data to another system or site continuously or near continuously, so a near-current copy is ready for fast failover.",
+    "source": {
+      "card": "definition",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.1",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which reason keeps replication alone from being a backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It copies deletions and corruption to the replica as well",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "A mistake or corruption is copied faithfully, so there is no older good copy to go back to."
+      },
+      {
+        "t": "It copies data too slowly to be useful in a failure",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Replication keeps a near-current copy; speed is its strength."
+      },
+      {
+        "t": "It copies data only to tapes that may be lost",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "Replication copies to another system, not to tapes."
+      },
+      {
+        "t": "It copies data without any way to fail over",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Fast failover is what replication is used for."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Replication copies mistakes, deletions and corruption just as faithfully as good data. It complements backups, which keep older point-in-time versions, and does not replace them.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.2",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A stock exchange runs two data centers 20 km apart. It may not lose a single confirmed transaction if the first data center fails.",
+    "bullets": [],
+    "ask": "Which form of replication fits this need?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Synchronous replication",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Synchronous replication confirms each write only after both sites have it, so no confirmed transaction is lost."
+      },
+      {
+        "t": "Asynchronous replication",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Asynchronous replication confirms writes first and copies them later, so the newest ones can be lost."
+      },
+      {
+        "t": "Nightly snapshot copies",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A nightly copy could lose a whole day of transactions."
+      },
+      {
+        "t": "Weekly offsite backups",
+        "ok": false,
+        "item": "i3-4-b37aeb7c",
+        "why": "A weekly copy could lose days of transactions."
+      }
+    ],
+    "detail": "may not lose a single confirmed transaction",
+    "runner": null,
+    "edge": null,
+    "explain": "Synchronous replication writes to both places before a write is confirmed, so the copy has no data loss. It needs low delay, so shorter distances such as these 20 km.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.3",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A ferry company copies its booking database to a site in another country with asynchronous replication. The main site fails without warning.",
+    "bullets": [],
+    "ask": "Which data could the company lose?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Changes that had not yet reached the other site",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Asynchronous replication copies after confirming, so the changes still on the way are lost."
+      },
+      {
+        "t": "Every change since the last nightly backup",
+        "ok": false,
+        "item": "i3-4-51b563e0",
+        "why": "The replica receives changes continuously, not once a night."
+      },
+      {
+        "t": "Nothing, since every change was copied first",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Copying every change before confirming is synchronous, not asynchronous."
+      },
+      {
+        "t": "All bookings, since the replica holds none",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "The replica holds the bookings up to its last update."
+      }
+    ],
+    "detail": "asynchronous replication",
+    "runner": null,
+    "edge": null,
+    "explain": "Asynchronous replication confirms a write first and copies it shortly after. It works over long distances, but a failure can lose the most recent changes not yet copied.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.4",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a failover test, a bank's replica database turned out to be nine hours behind the primary. The replication had been falling behind for weeks without anyone knowing.",
+    "bullets": [],
+    "ask": "What should the bank add?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Monitoring with alerts on replication lag",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Watching how far the replica trails the primary turns a silent gap into an alert before a failover depends on it."
+      },
+      {
+        "t": "A second replica at the same site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Another replica could fall behind just as quietly."
+      },
+      {
+        "t": "A nightly snapshot of the primary",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A nightly snapshot does not show that the replica has fallen behind."
+      },
+      {
+        "t": "Encryption of the replication link",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encrypting the link protects the copy in transit, not how current it is."
+      }
+    ],
+    "detail": "without anyone knowing",
+    "runner": null,
+    "edge": null,
+    "explain": "Replication lag is monitored and alerted on: a replica far behind the primary loses more data on failover, and without monitoring nobody knows until it is needed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-f4565630.5",
+    "item": "i3-4-f4565630",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "lt9vtt",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A retailer replicates its customer database over the internet to a cloud region. The replication traffic is sent in plain text.",
+    "bullets": [],
+    "ask": "What should the retailer change?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Encrypt the replication link",
+        "ok": true,
+        "item": "i3-4-f4565630",
+        "why": "Data crossing the internet is protected in transit so it cannot be read on the way."
+      },
+      {
+        "t": "Switch to synchronous replication",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "The mode changes timing, not whether the traffic can be read."
+      },
+      {
+        "t": "Take snapshots of the replica",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots at the far end do not protect the data on its way there."
+      },
+      {
+        "t": "Move the replica to a nearer region",
+        "ok": false,
+        "item": "i3-4-381665e2",
+        "why": "A nearer region still receives the traffic in plain text."
+      }
+    ],
+    "detail": "sent in plain text",
+    "runner": null,
+    "edge": null,
+    "explain": "Replication links that cross untrusted networks are protected in transit, for example by encryption, because the replica receives everything the primary holds.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Replication (synchronous and asynchronous)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.0",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes journaling?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Capturing the whole disk at one moment",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A copy of one moment is a snapshot."
+      },
+      {
+        "t": "Copying each change to another site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Sending changes to another site is replication."
+      },
+      {
+        "t": "Logging each change before or as it is applied",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "A journal records changes as they happen, so they can be replayed or undone after a crash."
+      },
+      {
+        "t": "Encrypting each change before it is saved",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encrypting changes hides them; it does not let them be replayed."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Journaling records changes in a log before or as they are applied, so a system can replay or roll back to a consistent state after a crash or failure.",
+    "source": {
+      "card": "definition",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.1",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which order does write-ahead journaling follow?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Change applied, then logged once it succeeds",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Logging only after success would leave nothing to replay when a crash cuts the change off."
+      },
+      {
+        "t": "Change logged first, then applied",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "The log is written first, so an interrupted change can be finished or undone from it."
+      },
+      {
+        "t": "Change applied, then logged at the end of the day",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "A daily log would leave every change since the last one unrecoverable."
+      },
+      {
+        "t": "Change logged only if the system crashes",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "A system cannot log a change during a crash it did not expect."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "In write-ahead logging the system writes what it intends to change to the journal first, then changes the data. After a crash it rolls forward completed changes and rolls back unfinished ones.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.2",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A power cut stopped a file server mid-write. When it restarted, its file system was consistent within seconds, without a long disk check.",
+    "bullets": [],
+    "ask": "Which feature made this possible?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Replication",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "Replication keeps a copy elsewhere; it does not repair the server's own file system."
+      },
+      {
+        "t": "A snapshot",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Rolling back to a snapshot would lose the work since it was taken; this server kept it."
+      },
+      {
+        "t": "Journaling",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "A journaling file system replays or rolls back its log after a crash, so it is consistent in seconds."
+      },
+      {
+        "t": "Encryption",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption hides data; it does not make a file system consistent."
+      }
+    ],
+    "detail": "consistent within seconds",
+    "runner": null,
+    "edge": null,
+    "explain": "A journaling file system replays its journal after a crash or power loss, so it returns to a consistent state quickly instead of needing a long check.",
+    "source": {
+      "card": "example",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.3",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A faulty update script ran against a hotel chain's reservation database at 14:05 and damaged thousands of records. The database has a full backup from 02:00 and keeps its transaction logs.",
+    "bullets": [],
+    "ask": "Which recovery loses the least good data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Restore the 02:00 backup and stop there",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Every good change from 02:00 to 14:05 would be lost."
+      },
+      {
+        "t": "Restore 02:00, then replay logs to just before 14:05",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "Replaying the logged changes up to just before the bad script brings back all the good work and none of the damage."
+      },
+      {
+        "t": "Replay the logs on the damaged database to the present",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Replaying up to now would apply the bad script's changes too."
+      },
+      {
+        "t": "Fail over to the replica of the database",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "The replica received the script's damage as well."
+      }
+    ],
+    "detail": "at 14:05",
+    "runner": null,
+    "edge": null,
+    "explain": "Point-in-time recovery restores the last full backup and replays the logged changes up to a chosen moment, such as just before a bad change.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.4",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A database server kept its data files and its journal on the same disk. The disk failed and could not be read.",
+    "bullets": [],
+    "ask": "What does this failure show?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The journal is lost with the data it records",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "A journal on the same disk shares its failure, so journaling is no substitute for a separate backup."
+      },
+      {
+        "t": "The journal should have been encrypted",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption would not have kept the disk readable."
+      },
+      {
+        "t": "The journal should have been replayed sooner",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Replaying the journal cannot happen when the disk holding it is gone."
+      },
+      {
+        "t": "The journal should have been written after the data",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "The order of writes does not matter once the disk is gone."
+      }
+    ],
+    "detail": "on the same disk",
+    "runner": null,
+    "edge": null,
+    "explain": "Journaling protects against a crash in the middle of a write, not against losing the storage itself. The journal must be protected too, and backups are still needed.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-48d966c0.5",
+    "item": "i3-4-48d966c0",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "rf5vsn",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A database team restores last night's full backup and replays the saved transaction logs to rebuild the day's work. One log from 11:00 to 12:00 is missing.",
+    "bullets": [],
+    "ask": "Which point can the replay bring the database up to?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Up to 11:00",
+        "ok": true,
+        "item": "i3-4-48d966c0",
+        "why": "Each log builds on the one before, so the replay stops at the gap: changes after 11:00 cannot be applied."
+      },
+      {
+        "t": "Up to the latest log, skipping the gap",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "Later logs depend on the missing changes, so they cannot be applied in order."
+      },
+      {
+        "t": "Only to the full backup",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "The logs before the gap can still be replayed."
+      },
+      {
+        "t": "Up to 12:00, from the other logs",
+        "ok": false,
+        "item": "i3-4-48d966c0",
+        "why": "The changes from 11:00 to 12:00 are only in the missing log."
+      }
+    ],
+    "detail": "One log from 11:00 to 12:00 is missing",
+    "runner": null,
+    "edge": null,
+    "explain": "Logged changes are replayed in order, each building on the last, so a missing log ends the chain. The logs are protected and checked like backups.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Journaling (change logs for crash recovery)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.0",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes power resilience?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Surge protectors on every outlet",
+        "ok": false,
+        "item": null,
+        "why": "Surge protectors block spikes but store no energy, so they keep nothing running in an outage."
+      },
+      {
+        "t": "Battery, generator and redundant supplies for uptime",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "Power resilience combines a UPS for the short term, generators for long outages and redundant supplies and feeds."
+      },
+      {
+        "t": "A second site that takes over the work",
+        "ok": false,
+        "item": "i3-4-8f93d34f",
+        "why": "Moving work to another site is site resilience, not power resilience."
+      },
+      {
+        "t": "Meters showing how much power each rack draws",
+        "ok": false,
+        "item": null,
+        "why": "Metering shows usage; it adds no power source when the supply fails."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Power resilience keeps systems running when utility power fails: a UPS for short-term power, generators for long outages, and redundant power feeds and supplies.",
+    "source": {
+      "card": "definition",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.1",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a power distribution unit (PDU)?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A unit that feeds power to the equipment in a rack",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "A PDU distributes power to the devices in a rack."
+      },
+      {
+        "t": "A battery that carries the load for a few minutes",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A battery that bridges the first minutes is a UPS."
+      },
+      {
+        "t": "An engine that produces power during long outages",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "An engine for long outages is a generator."
+      },
+      {
+        "t": "A switch that starts the engine when utility power fails",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The device that starts the generator and moves the load is an automatic transfer switch."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Power distribution units deliver power to racks of equipment. Together with dual power supplies and separate feeds they add redundancy close to the equipment.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.2",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A web server at a travel agency went down even though the building had electricity the whole time. The cause was the one part inside it that feeds it electricity, which burned out.",
+    "bullets": [],
+    "ask": "Which addition would have kept this server running?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A second power supply in the server",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "With two supplies feeding the server, one can fail while the other keeps it running."
+      },
+      {
+        "t": "A generator for the building",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator covers a loss of utility power; the building never lost power."
+      },
+      {
+        "t": "A UPS in front of the server",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS feeds the server through its supply; a burned-out supply still stops it."
+      },
+      {
+        "t": "A second feed from the utility",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "A second utility feed still reaches the server through its one burned-out supply."
+      }
+    ],
+    "detail": "the one part inside it that feeds it electricity, which burned out",
+    "runner": null,
+    "edge": null,
+    "explain": "A generator or UPS covers a loss of utility power, not the failure of one supply inside a server. Dual power supplies cover that.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.3",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A storage system at a law firm has two power supplies, but both are plugged into the same circuit. When that circuit's breaker tripped, the storage system went down.",
+    "bullets": [],
+    "ask": "Which change would prevent this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A larger UPS for the storage system",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS behind the tripped circuit loses its input too; a bigger one only lasts longer before it runs out."
+      },
+      {
+        "t": "A generator for the whole building",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The building had utility power; only one circuit was lost."
+      },
+      {
+        "t": "Each supply on its own circuit",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "Supplies on separate circuits let one circuit fail while the other keeps the system up."
+      },
+      {
+        "t": "A third supply on the same circuit",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "A third supply on the same circuit goes down with the other two."
+      }
+    ],
+    "detail": "both are plugged into the same circuit",
+    "runner": null,
+    "edge": null,
+    "explain": "Dual power supplies only help if they are fed independently. Critical equipment gets its supplies on separate circuits, so one tripped circuit does not take it down.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.4",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A facilities manager draws the path power takes to a hospital's imaging servers during a long outage, from the utility to the servers.",
+    "bullets": [],
+    "ask": "Which order should the drawing show?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Generator, then UPS, then dual power supplies",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "The generator sits behind the UPS, which feeds the servers' dual supplies on separate circuits."
+      },
+      {
+        "t": "UPS, then generator, then dual power supplies",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "The generator feeds the UPS, not the other way round; the UPS sits next to the load."
+      },
+      {
+        "t": "Dual power supplies, then UPS, then generator",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "The supplies are inside the servers at the end of the chain."
+      },
+      {
+        "t": "Generator, then dual power supplies, then UPS",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The UPS feeds the servers' supplies; it does not sit after them."
+      }
+    ],
+    "detail": "from the utility to the servers",
+    "runner": null,
+    "edge": null,
+    "explain": "The design gives critical equipment dual power supplies on separate circuits, puts a UPS behind them and a generator behind the UPS. The UPS carries the load instantly while the generator starts.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-627a7b0d.5",
+    "item": "i3-4-627a7b0d",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "9jf102",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "At a broadcaster, the UPS passed its battery test, the generator passed its monthly start test, and the transfer switch passed inspection, each on its own. In the first real outage, the servers lost power while the load moved from the UPS to the generator.",
+    "bullets": [],
+    "ask": "What should the broadcaster change?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Test the whole chain together",
+        "ok": true,
+        "item": "i3-4-627a7b0d",
+        "why": "Parts that pass alone can still fail at the hand-offs; only a test of the full chain shows that."
+      },
+      {
+        "t": "Buy a UPS with a larger battery",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A larger battery does not fix a hand-off that fails."
+      },
+      {
+        "t": "Add a second generator",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A second generator would face the same untested hand-off."
+      },
+      {
+        "t": "Inspect each part twice as often",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "More separate tests would still miss how the parts work together."
+      }
+    ],
+    "detail": "each on its own",
+    "runner": null,
+    "edge": null,
+    "explain": "Each layer alone leaves a gap, and the hand-offs between them can fail too. The whole chain (utility, UPS, transfer switch, generator) is tested together.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "UPS vs generator vs redundant power (comparison)"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.0",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a backup generator?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A second power supply inside each server",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "A second internal supply covers a failed supply, not an outage."
+      },
+      {
+        "t": "A battery-based source of instant power for minutes",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "Instant power for minutes from batteries is a UPS."
+      },
+      {
+        "t": "A fuel-powered source of power for long outages",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator burns fuel to produce power for hours or days, as long as fuel lasts."
+      },
+      {
+        "t": "A unit that feeds power to the equipment in a rack",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Feeding power to a rack is a PDU's job."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A backup generator burns fuel such as diesel, propane or natural gas to make electricity, and keeps going through outages of hours or days while its fuel holds out.",
+    "source": {
+      "card": "definition",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.1",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which reason explains why a generator is paired with a UPS?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "The generator cannot power servers directly",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "Once running, the generator carries the load; the UPS bridges only the gap."
+      },
+      {
+        "t": "The generator cannot run longer than an hour",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "Generators run for hours or days while fuel lasts."
+      },
+      {
+        "t": "The generator produces no power without batteries",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator makes power from fuel; the UPS covers only its start-up."
+      },
+      {
+        "t": "The generator needs time to start",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The UPS carries the load during the seconds the generator takes to start and steady."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A generator takes time to start and stabilize, so a UPS carries the load during that gap. They are partners: the generator is long-term but not instant, the UPS instant but short-term.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.2",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Forecasters warn that a coming ice storm could cut grid power to a county's emergency dispatch center for several days.",
+    "bullets": [],
+    "ask": "Which power source should the center rely on through the outage?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A larger UPS",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "UPS runtime is measured in minutes; batteries sized for days are impractical."
+      },
+      {
+        "t": "A generator with fuel on hand",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator runs for days as long as it is refuelled."
+      },
+      {
+        "t": "Dual power supplies",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Dual supplies cover one failed supply, not a lost grid."
+      },
+      {
+        "t": "A second utility feed",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "A second feed from the same grid is lost in the same storm."
+      }
+    ],
+    "detail": "for several days",
+    "runner": null,
+    "edge": null,
+    "explain": "A storm can leave a whole region without grid power for days, which no battery can bridge. A generator kept supplied with fuel carries an emergency service through it.",
+    "source": {
+      "card": "example",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.3",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A water utility's generator kept its control room running for the first day of a long grid outage, then ran dry. Local suppliers were already committed to other customers.",
+    "bullets": [],
+    "ask": "Which preparation was missing?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A larger UPS behind the generator",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS adds minutes, not the days the outage lasted."
+      },
+      {
+        "t": "A refuelling agreement",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator runs only while fuel lasts, so long events need fuel on site and agreed deliveries."
+      },
+      {
+        "t": "A monthly start test of the generator",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The generator ran fine; it simply had no more fuel."
+      },
+      {
+        "t": "Dual power supplies in the servers",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Dual supplies cover a failed supply, not an empty fuel tank."
+      }
+    ],
+    "detail": "then ran dry",
+    "runner": null,
+    "edge": null,
+    "explain": "Generators need a fuel supply: fuel kept on site and refuelling contracts for long events, arranged before the outage.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.4",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A university starts its data center generator once a month and lets it idle for ten minutes with no equipment attached. In a real outage, it stalled minutes after the load moved onto it.",
+    "bullets": [],
+    "ask": "What should change in how it is checked?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Run it with its full demand on it",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator that only idles is never proven to carry the load; testing under load finds that before an outage."
+      },
+      {
+        "t": "Start it once a week instead",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "More idle starts still never test it with the load connected."
+      },
+      {
+        "t": "Let it idle for an hour each time",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A longer idle run still carries no load."
+      },
+      {
+        "t": "Replace the UPS batteries",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "The UPS did its job; the generator failed once loaded."
+      }
+    ],
+    "detail": "with no equipment attached",
+    "runner": null,
+    "edge": null,
+    "explain": "Generators are tested under real load on a schedule. Ones that are only started idle often fail when the load is put on them.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-0dbb5d2d.5",
+    "item": "i3-4-0dbb5d2d",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1sob6f3",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "During a long outage, a data center's generator kept every server and network device powered. Within an hour the servers began shutting down from heat.",
+    "bullets": [],
+    "ask": "What did the generator plan leave out?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Fuel for more than a day",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The generator was still running; fuel was not the problem."
+      },
+      {
+        "t": "A UPS to bridge the start",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "The servers were powered; they failed from heat, not from a gap."
+      },
+      {
+        "t": "Power for the cooling",
+        "ok": true,
+        "item": "i3-4-0dbb5d2d",
+        "why": "The generator is sized for the whole critical load, cooling included, since servers without cooling overheat."
+      },
+      {
+        "t": "Dual supplies in each server",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Every server had power; a second supply adds nothing against heat."
+      }
+    ],
+    "detail": "began shutting down from heat",
+    "runner": null,
+    "edge": null,
+    "explain": "A generator is sized for the critical load including cooling: servers without air conditioning overheat within minutes even when they have power.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Generators for backup power"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.0",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes an uninterruptible power supply (UPS)?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A fuel-powered engine that gives power for days",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "An engine running on fuel for long outages is a generator."
+      },
+      {
+        "t": "A battery-based device that gives instant power for minutes",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS keeps equipment running the moment power fails, for a short time."
+      },
+      {
+        "t": "A device that blocks voltage spikes with no stored energy",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "Blocking spikes with no stored energy is a surge protector, which is not a UPS."
+      },
+      {
+        "t": "A unit that feeds power to the equipment in a rack",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Feeding power to a rack is a PDU's job."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A UPS holds stored energy, usually in batteries, and takes over the instant mains power is lost. It lasts minutes: long enough for systems to close down cleanly or for a generator to come up.",
+    "source": {
+      "card": "definition",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.1",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which job does a UPS do besides carrying the load in an outage?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "It spreads requests across several servers",
+        "ok": false,
+        "item": "i3-4-61e60577",
+        "why": "Spreading requests is a load balancer's job."
+      },
+      {
+        "t": "It runs the servers for days after a storm",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "Running for days is a generator's job; a UPS lasts minutes."
+      },
+      {
+        "t": "It keeps a copy of the data in its memory",
+        "ok": false,
+        "item": null,
+        "why": "A UPS stores energy, not data."
+      },
+      {
+        "t": "It smooths surges and sags in the incoming power",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS also conditions power, smoothing surges, sags and brownouts."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Besides bridging outages, a UPS smooths power problems such as surges, sags and brownouts, so equipment gets clean power.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.2",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "Power at a small clinic flickers for under a second a few times a month. Each flicker reboots its servers and has corrupted files that were being written.",
+    "bullets": [],
+    "ask": "Which addition solves this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A generator",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator takes time to start; the flicker is over before it could help."
+      },
+      {
+        "t": "A UPS",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "A UPS carries the load instantly, so a flicker of under a second never reaches the servers."
+      },
+      {
+        "t": "A second utility feed",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Both feeds may flicker together, and the switch between them is not instant protection."
+      },
+      {
+        "t": "Nightly backups",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Backups help restore corrupted files but do not stop the reboots."
+      }
+    ],
+    "detail": "for under a second",
+    "runner": null,
+    "edge": null,
+    "explain": "A dip shorter than a second is enough to restart servers and damage files caught mid-write. A UPS takes over the load instantly, so the servers never notice the dip.",
+    "source": {
+      "card": "example",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.3",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A power outage at a design studio lasted longer than its UPS battery. When the battery ran out, the file servers crashed and two databases were damaged. The studio has no generator.",
+    "bullets": [],
+    "ask": "Which change would have protected the data?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Monitoring that triggers a clean shutdown",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "With the UPS connected to monitoring, servers shut down cleanly before the battery is empty."
+      },
+      {
+        "t": "A surge protector in front of the UPS",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A surge protector stores no energy and does nothing about a long outage."
+      },
+      {
+        "t": "A second power supply in each server",
+        "ok": false,
+        "item": "i3-4-627a7b0d",
+        "why": "Two supplies still fail when the battery behind both runs out."
+      },
+      {
+        "t": "Hourly snapshots of the databases",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots help roll back, but the crash would still damage the live databases."
+      }
+    ],
+    "detail": "The studio has no generator",
+    "runner": null,
+    "edge": null,
+    "explain": "Without a generator, a long outage ends when the UPS battery does. Monitoring linked to the UPS tells the servers to close down in order while charge remains.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.4",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A UPS that carried a server room for its planned runtime when new now lasts only a small part of that in tests. Nothing about the load has changed.",
+    "bullets": [],
+    "ask": "What should the team do?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Replace the batteries and keep testing them on schedule",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "Batteries age and hold less charge; they are tested and replaced on a schedule."
+      },
+      {
+        "t": "Add a generator so the UPS is no longer needed",
+        "ok": false,
+        "item": "i3-4-0dbb5d2d",
+        "why": "A generator still needs the UPS to carry the load while it starts."
+      },
+      {
+        "t": "Move the servers onto a surge protector",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A surge protector stores no energy, so it cannot carry the load at all."
+      },
+      {
+        "t": "Switch the UPS to a different design",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "The design changes how the battery is used, not how much charge old batteries hold."
+      }
+    ],
+    "detail": "Nothing about the load has changed",
+    "runner": null,
+    "edge": null,
+    "explain": "UPS runtime is limited by battery capacity and battery ageing, so batteries are tested and replaced on a schedule.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-adfa5a90.5",
+    "item": "i3-4-adfa5a90",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "1wey3sz",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A laboratory instrument restarts its run whenever its power is interrupted, even for the moment a standby UPS takes to switch to battery.",
+    "bullets": [],
+    "ask": "Which UPS design fits this instrument?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Standby UPS",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A standby UPS switches to battery only when power fails, which leaves the brief gap the instrument cannot take."
+      },
+      {
+        "t": "Line-interactive UPS",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A line-interactive UPS corrects voltage but still moves to battery when power fails."
+      },
+      {
+        "t": "Online UPS",
+        "ok": true,
+        "item": "i3-4-adfa5a90",
+        "why": "An online UPS always feeds the load through its inverter, so nothing switches when power fails."
+      },
+      {
+        "t": "Surge protector",
+        "ok": false,
+        "item": "i3-4-adfa5a90",
+        "why": "A surge protector stores no energy and cannot carry the load at all."
+      }
+    ],
+    "detail": "even for the moment a standby UPS takes to switch to battery",
+    "runner": null,
+    "edge": null,
+    "explain": "In an online (double conversion) UPS the load is always fed through the inverter, so a power failure needs no switch and causes no gap.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Uninterruptible power supply (UPS)"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.0",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 0,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes an incremental backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A copy of everything selected",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Copying everything selected is a full backup."
+      },
+      {
+        "t": "A copy of what changed since the last full backup",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Changes since the last full backup is a differential."
+      },
+      {
+        "t": "A copy of what changed since the last backup of any kind",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "An incremental copies only what changed since the most recent backup, full or incremental."
+      },
+      {
+        "t": "A copy of the system at one moment for rollback",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A point-in-time copy for rollback is a snapshot."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "Each incremental picks up only the changes made after the previous backup, whatever its type. That keeps every run small and quick, but a restore must apply the full and then each incremental in turn.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.1",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 1,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "definition",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "",
+    "bullets": [],
+    "ask": "Which of the following describes a differential backup?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A copy of what changed since the last backup of any kind",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Changes since the last backup of any kind is an incremental."
+      },
+      {
+        "t": "A copy of what changed since the last full backup",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "A differential copies everything changed since the last full, so it grows each day until the next full."
+      },
+      {
+        "t": "A copy of everything selected",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Copying everything selected is a full backup."
+      },
+      {
+        "t": "A live copy kept current at a second site",
+        "ok": false,
+        "item": "i3-4-f4565630",
+        "why": "A live copy kept current elsewhere is replication."
+      }
+    ],
+    "detail": "",
+    "runner": null,
+    "edge": null,
+    "explain": "A differential backup copies what changed since the last full backup. It grows each day until the next full, and a restore needs only the full plus the latest differential.",
+    "source": {
+      "card": "definition",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.2",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 2,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A charity runs a full backup every Sunday and an incremental backup every other night. Its database is lost on Thursday morning.",
+    "bullets": [],
+    "ask": "Which backups does the restore need?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Sunday's full only",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "The full alone misses every change made from Monday to Wednesday."
+      },
+      {
+        "t": "Sunday's full and Wednesday's incremental",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Wednesday's incremental holds only Wednesday's changes; Monday's and Tuesday's are in the others."
+      },
+      {
+        "t": "Sunday's full and every incremental since",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "Each incremental holds only its own day's changes, so the full and all of them are applied in order."
+      },
+      {
+        "t": "Wednesday's incremental only",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "An incremental holds only one day's changes and needs the full it builds on."
+      }
+    ],
+    "detail": "an incremental backup every other night",
+    "runner": null,
+    "edge": null,
+    "explain": "An incremental restore needs the last full plus every incremental since, applied in order. That makes it the slowest to restore.",
+    "source": {
+      "card": "example",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.3",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 3,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "scenario",
+    "level": 1,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A small shop's nightly backup window is short, and the shop restores only a few times a year. It runs a full backup each weekend.",
+    "bullets": [],
+    "ask": "Which nightly backup type fits best?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "Full",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "A nightly full is the largest and slowest to make and may not fit the short window."
+      },
+      {
+        "t": "Incremental",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "Incrementals are the fastest and smallest each night; their slower restore matters little when restores are rare."
+      },
+      {
+        "t": "Differential",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "A differential grows each night until the next full, so it takes longer to make as the week goes on."
+      },
+      {
+        "t": "Snapshot",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "A snapshot depends on the original storage and does not replace a backup."
+      }
+    ],
+    "detail": "the shop restores only a few times a year",
+    "runner": null,
+    "edge": null,
+    "explain": "Incrementals are the fastest and smallest to make but the slowest to restore. They fit a short backup window when restores are rare.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.4",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 4,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "artifact",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "A database administrator plans a restore from this backup catalog. One set in the catalog cannot be read.",
+    "bullets": [],
+    "ask": "Which set is the latest the data can be restored to?",
+    "artifact": {
+      "type": "output",
+      "lines": [
+        "set 1, full: OK",
+        "set 2, incremental: OK",
+        "set 3, incremental: unreadable",
+        "set 4, incremental: OK",
+        "set 5, incremental: OK"
+      ],
+      "mark": [
+        2
+      ]
+    },
+    "options": [
+      {
+        "t": "Set 1",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Set 2 is readable and builds on set 1, so the restore can go further."
+      },
+      {
+        "t": "Set 2",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "Each incremental builds on the one before, so the chain stops at the unreadable set 3."
+      },
+      {
+        "t": "Set 4",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Set 4 depends on the changes in set 3, which cannot be read."
+      },
+      {
+        "t": "Set 5",
+        "ok": false,
+        "item": "i3-4-af0a7705",
+        "why": "Set 5 also depends on the missing set 3."
+      }
+    ],
+    "detail": "set 3, incremental: unreadable",
+    "runner": null,
+    "edge": null,
+    "explain": "Incrementals are useless without what they build on: the restore applies the full and each incremental in order, so one unreadable set ends the chain.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
+    }
+  },
+  {
+    "id": "i3-4-af0a7705.5",
+    "item": "i3-4-af0a7705",
+    "obj": "3.4",
+    "slot": 5,
+    "rev": 1,
+    "cardSig": "7ar7jv",
+    "kind": "scenario",
+    "level": 2,
+    "pick": 1,
+    "word": "",
+    "neg": false,
+    "stem": "An agency runs a full backup on the first day of each month and differentials every night after. By the last week, each differential takes nearly as long as the full.",
+    "bullets": [],
+    "ask": "Which change addresses this?",
+    "artifact": null,
+    "options": [
+      {
+        "t": "A weekly full",
+        "ok": true,
+        "item": "i3-4-af0a7705",
+        "why": "A differential grows until the next full, so a weekly full keeps each differential small."
+      },
+      {
+        "t": "Nightly snapshots instead of differentials",
+        "ok": false,
+        "item": "i3-4-4a34f17a",
+        "why": "Snapshots depend on the original storage and do not replace backups."
+      },
+      {
+        "t": "Keeping each differential longer",
+        "ok": false,
+        "item": "i3-4-379545dc",
+        "why": "Keeping them longer does not make them smaller."
+      },
+      {
+        "t": "Encrypting each differential",
+        "ok": false,
+        "item": "i3-4-95d90355",
+        "why": "Encryption does not shrink a backup."
+      }
+    ],
+    "detail": "each differential takes nearly as long as the full",
+    "runner": null,
+    "edge": null,
+    "explain": "A differential grows each day until the next full. Running the full more often, such as weekly, keeps the differentials small; mixes like a weekly full with nightly differentials are common.",
+    "source": {
+      "card": "keyPoints",
+      "chapter": "Backup frequency and full, incremental and differential backups"
     }
   },
   {
