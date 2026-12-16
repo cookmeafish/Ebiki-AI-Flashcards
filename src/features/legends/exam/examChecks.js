@@ -837,6 +837,7 @@ export function ipv6Candidates(s) {
 // `opts.cards` = the card ids whose questions are being built (every quizzable card of each objective present).
 export function checkSet(questions, ctx, { allowShort = false, shortOk = null, shared = {} } = {}) {
   const out = []
+  const knownIds = new Set(questions.map((q) => q.id))
   const byObj = groupBy(questions, (q) => q.obj)
   const byCard = groupBy(questions, (q) => q.item)
 
@@ -915,12 +916,16 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
       continue
     }
     const short = shortOk ? shortOk(cid) : allowShort
-    // A card whose decisions another objective's bank asks may ship with as few as one of each kind at level 1.
-    const mix = typeof short === 'string' && shortNeed(short) === OVERLAP_SHORT_MIN ? 1 : 2
+    const missing = shortReasonIds(short).filter((i) => !knownIds.has(i))
+    if (missing.length) out.push(F('C22', cid, `card ${cid}: its short reason names ${missing.join(', ')}, not in the bank`))
+    // A card whose decisions other questions ask (named by id) may ship with as few as one of each kind at level 1.
+    const overlap = typeof short === 'string' && shortNeed(short, knownIds) === OVERLAP_SHORT_MIN
+    const noL1 = overlap && NO_L1_RE.test(short)
+    const mix = noL1 ? 0 : overlap ? 1 : 2
     // A reason recording that a second level 1 scenario would repeat a decision lowers ONLY the scenario count to 1.
-    const mixS = typeof short === 'string' && ONE_L1_SCENARIO_RE.test(short) ? 1 : mix
+    const mixS = typeof short === 'string' && ONE_L1_SCENARIO_RE.test(short) ? Math.min(1, mix) : mix
     if (d < mix || s < mixS) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mixS} scenario questions at level 1 (has ${d} and ${s})`))
-    const need = typeof short === 'string' ? shortNeed(short) : short ? 6 : 10
+    const need = noL1 ? NO_L1_SHORT_MIN : typeof short === 'string' ? shortNeed(short, knownIds) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
   }
@@ -947,6 +952,11 @@ export function detailsOverlap(a, b) {
 }
 // A short.json reason saying a second level 1 scenario repeats another question's decision (oversight, 2026-12-14).
 export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats/i
+// An OVERVIEW card whose every decision its child cards ask, and whose decoys are taught only in later lessons, may
+// ship with 3 questions and none at level 1 (oversight, 2026-12-16), only when its reason says "no level 1 question
+// fits" AND names the asking questions by id (the overlap reason). Without both it fails as before.
+export const NO_L1_RE = /no level 1 question fits/i
+export const NO_L1_SHORT_MIN = 3
 // True only when objective a sits strictly before objective b (numeric parts: '2.9' before '2.10').
 export function objBefore(a, b) {
   const pa = String(a).split('.')
@@ -981,12 +991,19 @@ export function optionOpening(t) {
 }
 export const shortReasonOk = (r) => typeof r === 'string' && r.trim().length >= SHORT_REASON_MIN
 
-// A card may ship with 4 or 5 questions only when its recorded reason says another objective's bank asks its
-// decisions; a plain short reason keeps 6; no reason keeps 10.
+// A card may ship with 4 or 5 questions only when its recorded reason says "its decisions are asked by" and NAMES the
+// questions that ask them by full id (i1-3-abc0c1a4.5), in any bank, a sibling card's included (oversight
+// 2026-12-16: a bank name alone could not be checked, and a dropped question would leave the reason false). A plain
+// short reason keeps 6; no reason keeps 10. `known` = the ids in the bank: a named id missing there does not count.
 export const OVERLAP_SHORT_MIN = 4
-export function shortNeed(reason) {
+export const SHORT_ID_RE = /\bi\d+-\d+-[0-9a-f]{8}\.\d+\b/g
+export const shortReasonIds = (reason) => (typeof reason === 'string' ? reason.match(SHORT_ID_RE) || [] : [])
+export function shortNeed(reason, known = null) {
   if (typeof reason !== 'string' || reason.trim().length < SHORT_REASON_MIN) return 10
-  if (/its decisions are asked by the \d\.\d bank/i.test(reason)) return OVERLAP_SHORT_MIN
+  if (/its decisions are asked by/i.test(reason)) {
+    const ids = shortReasonIds(reason)
+    if (ids.length && (!known || ids.every((i) => known.has(i)))) return OVERLAP_SHORT_MIN
+  }
   return 6
 }
 

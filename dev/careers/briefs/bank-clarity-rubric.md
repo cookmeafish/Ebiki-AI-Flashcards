@@ -40,8 +40,9 @@ it; a row with the same DECIDING FACT is a T2 fail, whether the earlier question
 or the other way round (oversight, 2026-12-14: "same key" is not required).
 Rule: grep `bank/1-*.json`, `bank/2-*.json` and the rest of the objective for the card's key words before writing. The
 same deciding property (not merely the same topic) already asked elsewhere fails. Ask a different decision, or leave
-the card short with a reason (a card whose decisions are asked by another bank may go to 4 or 5 with the reason "its
-decisions are asked by the N.N bank").
+the card short with a reason (a card whose decisions other questions ask, in any bank or a sibling card, may go to 4
+or 5 with the reason "its decisions are asked by <ids>", naming each such question by full id, e.g. i1-3-abc0c1a4.5;
+oversight 2026-12-16: a bank name alone no longer counts, and the build fails a named id that is not in the bank).
 - Definition questions on a card that shares its concept with an earlier objective's card: allowed only when the ask
   differs from the earlier bank's definition ask (oversight, 2026-12-14).
 - Shared from 1.4 (oversight, 2026-12-14): an overlap card's own slots carry ONLY decisions the earlier bank does not

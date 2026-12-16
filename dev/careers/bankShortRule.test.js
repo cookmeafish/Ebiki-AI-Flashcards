@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest'
 import { shortRule } from './bankBuild.mjs'
 
-const OVERLAP = 'Its decisions are asked by the 1.4 bank: every remaining decision is asked there.'
+const OVERLAP = 'Its decisions are asked by i1-4-0a1b2c3d.2: every remaining decision is asked there.'
 const reasons = { 'i9-1-aaaa0001': OVERLAP, 'i9-1-aaaa0002': 'too short' }
 
 describe('shortRule', () => {

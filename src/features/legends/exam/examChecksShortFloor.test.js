@@ -11,14 +11,24 @@ const kinds = ['definition', 'definition', 'scenario', 'scenario', 'scenario', '
 const card = (n) => kinds.slice(0, n).map((kind, i) => ({ ...potteryLevel1(), cardSig: cardSig(POTTERY_CARDS.crazing), id: `i9-2-4be07a13.${i}`, slot: i, kind, level: i < 4 ? 1 : 2, stem: `Batch ${'abcdefghij'[i]} stem words${'x'.repeat(i)}.` }))
 const countFails = (qs, opts) => checkSet(qs, ctx, opts).filter((f) => f.check === 'C22' && f.id === POTTERY_CARDS.crazing.id && /questions, \d+ needed/.test(f.msg))
 
-const OVERLAP = 'Its decisions are asked by the 1.4 bank: one way back, fixed length and salting are all asked there.'
+// The overlap reason names the questions that ask the card's decisions by full id (oversight 2026-12-16); the fixture
+// names a question of the card itself so the id is in the set under test.
+const OVERLAP = 'Its decisions are asked by i9-2-4be07a13.0: one way back, fixed length and salting are all asked there.'
 const PLAIN = 'The topic is narrow and every further decision would repeat one of these.'
 
 describe('shortNeed: how many questions a short reason allows', () => {
-  it('the overlap reason allows OVERLAP_SHORT_MIN (4)', () => {
+  it('the overlap reason naming a question id allows OVERLAP_SHORT_MIN (4)', () => {
     expect(OVERLAP_SHORT_MIN).toBe(4)
     expect(shortNeed(OVERLAP)).toBe(4)
-    expect(shortNeed('Hashing: its decisions are asked by the 2.4 bank, so four remain.')).toBe(4)
+    expect(shortNeed('Hashing: its decisions are asked by i2-4-0a1b2c3d.5 and i1-4-0a1b2c3d.2, so four remain.')).toBe(4)
+  })
+  it('naming only a bank, with no question id, allows 6 (it cannot be checked)', () => {
+    expect(shortNeed('Its decisions are asked by the 1.4 bank: one way back, fixed length and salting.')).toBe(6)
+  })
+  it('with the bank ids given, a named id missing from them allows 6', () => {
+    const known = new Set(['i2-4-0a1b2c3d.5'])
+    expect(shortNeed('Its decisions are asked by i2-4-0a1b2c3d.5 here.', known)).toBe(4)
+    expect(shortNeed('Its decisions are asked by i2-4-0a1b2c3d.5 and i2-4-0a1b2c3d.9 here.', known)).toBe(6)
   })
   it('any other reason allows 6', () => {
     expect(shortNeed(PLAIN)).toBe(6)
@@ -55,6 +65,12 @@ describe('C22 count with the short floor', () => {
     expect(countFails(card(4), { allowShort: true })).toHaveLength(1)
     expect(countFails(card(6), { allowShort: true })).toEqual([])
   })
+  it('a reason naming a question id that is not in the bank fails C22 and falls back to 6', () => {
+    const gone = 'Its decisions are asked by i9-2-4be07a13.0 and i9-1-deadbeef.3: both ask the rest.'
+    const fails = checkSet(card(4), ctx, withReason(gone)).filter((f) => f.check === 'C22' && f.id === POTTERY_CARDS.crazing.id)
+    expect(fails.some((f) => /names i9-1-deadbeef\.3, not in the bank/.test(f.msg))).toBe(true)
+    expect(fails.some((f) => /4 questions, 6 needed/.test(f.msg))).toBe(true)
+  })
   it('the failure message names the number needed', () => {
     expect(countFails(card(3), withReason(OVERLAP))[0].msg).toMatch(/3 questions, 4 needed/)
     expect(countFails(card(4), withReason(PLAIN))[0].msg).toMatch(/4 questions, 6 needed/)
@@ -75,6 +91,15 @@ describe('C22 level 1 mix with the short floor', () => {
     const r = mixFails(mk([['definition', 1], ['scenario', 2], ['scenario', 2], ['artifact', 2]]), { shortOk: () => OVERLAP })
     expect(r).toHaveLength(1)
     expect(r[0].msg).toMatch(/at least 1 definition and 1 scenario/)
+  })
+  it('"no level 1 question fits" with named ids: 3 questions, none at level 1, pass; without ids it fails', () => {
+    const three = mk([['scenario', 2], ['definition', 2], ['scenario', 2]])
+    const NOL1 = 'No level 1 question fits: its decoys are taught later; its decisions are asked by i9-2-4be07a13.0.'
+    const all = (qs, r) => checkSet(qs, ctx, { shortOk: () => r }).filter((f) => f.check === 'C22' && f.id === POTTERY_CARDS.crazing.id)
+    expect(all(three, NOL1)).toEqual([])
+    expect(all(mk([['scenario', 2], ['definition', 2]]), NOL1).some((f) => /2 questions, 3 needed/.test(f.msg))).toBe(true)
+    const noIds = 'No level 1 question fits: its decoys are taught later, and the 9.1 bank asks the rest.'
+    expect(all(three, noIds).length).toBeGreaterThan(0)
   })
   it('a non-overlap card with 1 and 1 fails, plain reason or none', () => {
     expect(mixFails(mk(oneAndOneSix), { shortOk: () => PLAIN })).toHaveLength(1)
