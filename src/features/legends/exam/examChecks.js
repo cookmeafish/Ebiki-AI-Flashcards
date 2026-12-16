@@ -938,7 +938,7 @@ export function checkSet(questions, ctx, { allowShort = false, shortOk = null, s
     // A reason recording that a second level 1 scenario would repeat a decision lowers ONLY the scenario count to 1.
     const mixS = typeof short === 'string' && ONE_L1_SCENARIO_RE.test(short) ? Math.min(1, mix) : mix
     if (d < mix || s < mixS) out.push(F('C22', cid, `card ${cid}: needs at least ${mix} definition and ${mixS} scenario questions at level 1 (has ${d} and ${s})`))
-    const need = noL1 ? OVERVIEW_SHORT_MIN : typeof short === 'string' ? shortNeed(short, knownIds) : short ? 6 : 10
+    const need = noL1 ? (OVERVIEW_HOLD_RE.test(short) ? OVERVIEW_HOLD_MIN : OVERVIEW_SHORT_MIN) : typeof short === 'string' ? shortNeed(short, knownIds) : short ? 6 : 10
     if (list.length < need) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, ${need} needed${short ? ' (short card)' : shortOk || allowShort ? ' (6 to 9 only with --allow-short and its reason in bank/short.json)' : ''}`))
     if (list.length > 10) out.push(F('C22', cid, `card ${cid}: ${list.length} questions, at most 10`))
   }
@@ -992,6 +992,10 @@ export const ONE_L1_SCENARIO_RE = /a second level 1 scenario repeats|resists a f
 // exception never applies.
 export const OVERVIEW_RE = /an overview whose decisions its child cards ask/i
 export const OVERVIEW_SHORT_MIN = 3
+// An overview that lost a question to an oversight hold may ship at 2, only when its reason (already a valid overview
+// reason) also says "dropped after an oversight hold (logs ...)" (oversight, 2026-12-16). Never below 2.
+export const OVERVIEW_HOLD_RE = /dropped after an oversight hold \(logs [^)]+\)/i
+export const OVERVIEW_HOLD_MIN = 2
 const isUnder = (child, parent) => Array.isArray(child) && Array.isArray(parent) && child.length > parent.length && parent.every((p, i) => String(child[i]).trim().toLowerCase() === String(p).trim().toLowerCase())
 // True only when objective a sits strictly before objective b (numeric parts: '2.9' before '2.10').
 export function objBefore(a, b) {

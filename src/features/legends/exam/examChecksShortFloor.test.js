@@ -2,7 +2,7 @@
 // reason says its decisions are asked by another objective's bank ("its decisions are asked by the 1.4 bank").
 // Every other short card still needs 6, and a card with no recorded reason still needs 10. Pottery fixtures only.
 import { describe, it, expect } from 'vitest'
-import { courseIndex, checkSet, shortNeed, OVERLAP_SHORT_MIN } from './examChecks.js'
+import { courseIndex, checkSet, shortNeed, OVERLAP_SHORT_MIN, OVERVIEW_HOLD_RE, OVERVIEW_HOLD_MIN } from './examChecks.js'
 import { cardSig } from './examQuestion.js'
 import { potteryPackage, potteryLevel1, POTTERY_CARDS, POTTERY_HEADINGS } from './testFixtures.js'
 
@@ -116,6 +116,21 @@ describe('C22 level 1 mix with the short floor', () => {
     it('2 questions still fail at the overview floor of 3', () => {
       const two = [...mk([['scenario', 2], ['definition', 2]]), other(C.shivering, 0)]
       expect(fails(OV(`${C.shivering.id}.0`), cardPaths, two).some((x) => /2 questions, 3 needed/.test(x))).toBe(true)
+    })
+    // Oversight 2026-12-16: an overview may ship at 2 only when its reason also names an oversight hold with its logs.
+    const HOLD = ' One question was dropped after an oversight hold (logs r3, r8).'
+    it('2 questions pass when the reason names an oversight hold with its logs', () => {
+      const two = [...mk([['scenario', 2], ['definition', 2]]), other(C.shivering, 0)]
+      expect(OVERVIEW_HOLD_RE.test(HOLD)).toBe(true)
+      expect(fails(OV(`${C.shivering.id}.0`) + HOLD, cardPaths, two)).toEqual([])
+      expect(fails(OV(`${C.shivering.id}.0`) + ' One question was dropped after an oversight hold.', cardPaths, two).some((x) => /2 questions, 3 needed/.test(x))).toBe(true)
+    })
+    it('1 question always fails, hold or not', () => {
+      const one = [...mk([['scenario', 2]]), other(C.shivering, 0)]
+      expect(fails(OV(`${C.shivering.id}.0`) + HOLD, cardPaths, one).some((x) => /1 questions?, 2 needed/.test(x))).toBe(true)
+    })
+    it('the hold never lowers a plain overlap card', () => {
+      expect(OVERVIEW_HOLD_MIN).toBe(2)
     })
   })
   it('a non-overlap card with 1 and 1 fails, plain reason or none', () => {
