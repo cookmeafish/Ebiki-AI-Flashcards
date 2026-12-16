@@ -15,6 +15,7 @@ import http from 'http'
 import { spawn, spawnSync, execFileSync } from 'child_process'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { listAppFiles, linkNodeModules } from '../../scripts/scratchTree.mjs'
+import { SH_DEV_CMD } from '../../scripts/update-guard.mjs'
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const ROOT = fs.mkdtempSync(path.join(process.env.RB_TMP || os.tmpdir(), 'ebiki-rollback-'))
@@ -140,11 +141,12 @@ function launchNow(s, extraEnv = {}) {
   return new Promise((resolve) => child.on('exit', resolve))
 }
 // A server started the way the launcher starts it (the in-app and already-running scenarios begin with one).
+// The command is the shared one (SH_DEV_CMD: the shell opens dev.log itself, as every starter does).
 function startServerAt(s) {
   fs.mkdirSync(path.join(s.app, 'logs'), { recursive: true })
-  const out = fs.openSync(path.join(s.app, 'logs', 'dev.log'), 'w')
-  fs.writeSync(out, `[ebiki-start] ${s.head()} ${new Date().toISOString()}\n`)
-  const child = spawn('sh', ['-c', 'npm run dev; echo "[ebiki-exit] $?"'], { cwd: s.app, env: { ...s.env, EBIKI_AUTO_EXIT: '1' }, detached: true, stdio: ['ignore', out, out] })
+  const devLog = path.join(s.app, 'logs', 'dev.log')
+  fs.writeFileSync(devLog, `[ebiki-start] ${s.head()} ${new Date().toISOString()}\n`)
+  const child = spawn('sh', ['-c', SH_DEV_CMD], { cwd: s.app, env: { ...s.env, EBIKI_AUTO_EXIT: '1', EBIKI_DEVLOG: devLog }, detached: true, stdio: 'ignore' })
   started.push(child.pid)
   child.unref()
   return child.pid
@@ -233,6 +235,12 @@ S.A = {
     await launch(s)
     await rolledBackTo(s, s.old, NEW)
     if (!/rolling back: 2 failed starts in a row/.test(s.log())) throw new Error('no "rolling back" line')
+    // The second failure is the GUARD'S OWN retry, and its Vite output reached dev.log (on Windows it once did not:
+    // the retry read as a kill and nothing rolled back). Both starts must be judged from their fatal output.
+    if (!/retrying the start once/.test(s.log())) throw new Error('the guard never retried the start (the retry path went untested)')
+    const fatal = s.log().match(new RegExp(`start at ${NEW.slice(0, 7)}: (exitBeforeListen|crashAfterListen) \\(fatal`, 'g')) || []
+    if (fatal.length < 2) throw new Error(`expected both starts judged from a fatal error in dev.log, saw ${fatal.length}`)
+    if (new RegExp(`start at ${NEW.slice(0, 7)}: inconclusive`).test(s.log())) throw new Error('a start of the broken release was inconclusive')
     // F: the pinned release is not offered again...
     await launch(s)
     await waitFor('"not offered" in update.log', () => /not offered: release/.test(s.log()), 2 * MIN)

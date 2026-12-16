@@ -362,7 +362,11 @@ function Invoke-Scenario([string]$app) {
     Report "(b) launcher wrapper: [ebiki-start] and a non-zero [ebiki-exit] for the bad release in logs\dev.log$bang" (Test-WrapperRun $runs $BAD) ("{0} start line(s) in dev.log" -f $runs.Count)
     Report '(b) both failed starts of the bad release are in dev.log' (@($runs | Where-Object { $_.sha -eq $BAD }).Count -ge 2)
     # (c) the hidden watcher ran
-    Report '(c) the watcher recorded the failed starts and rolled back' (($upd -match "start at ${bad7}: (exitBeforeListen|crashAfterListen)") -and ($upd -match 'rolling back:'))
+    # The guard's own retry is the second start: its Vite output must reach dev.log too (2026-12-16: on Windows it
+    # did not, the retry read as a kill and nothing rolled back).
+    $fatal = @([regex]::Matches($upd, "start at ${bad7}: (exitBeforeListen|crashAfterListen) \(fatal")).Count
+    Report '(b) the guard''s retry wrote Vite''s output into dev.log (judged from its fatal error, not as a kill)' (($upd -match 'retrying the start once') -and ($fatal -ge 2) -and -not ($upd -match "start at ${bad7}: inconclusive")) ("{0} start(s) judged from a fatal error" -f $fatal)
+    Report '(c) the watcher recorded the failed starts and rolled back' (($fatal -ge 2) -and ($upd -match 'rolling back:'))
     Report '(c) the record says rolled back, from the known-good guard copy' (($rec -and $rec.state -eq 'rolledBack') -and (Test-Path -LiteralPath (Join-Path $app '.update-guard\update-guard.mjs'))) ("state: {0}" -f $(if ($rec) { $rec.state } else { 'none' }))
     # (d) HEAD back, bad release pinned
     Report '(d) HEAD is back at the old sha' ($rolled -and ((GOut $app rev-parse HEAD) -eq $OLD))

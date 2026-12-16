@@ -615,7 +615,10 @@ A bug fix (a popup hid UNDER the splash, froze launch, then snoozed a week). Don
   the launcher is GONE (2 min) or SILENT past 20 min (status/splash touches, a splash question, its npm install or lock
   are busy signs) or past an hour. A kill, an intentional exit, a port in use (transparent: never breaks a run), a
   logged stack that kept running, ENOSPC/EMFILE/EACCES/EPERM or a dead data share are inconclusive. Only evidence from
-  a server STARTED at the new sha counts. Two in a row = roll back: never under the launcher's npm install
+  a server STARTED at the new sha counts. **Every starter (launch.ps1, launch.sh, the guard's retry) runs ONE command
+  text** (`WIN_DEV_CMD`/`SH_DEV_CMD` in update-guard.mjs, tested equal): the shell opens dev.log itself by its path in
+  `EBIKI_DEVLOG`, never a log handle Node passes down (on Windows Vite's output through one never arrived, the retry
+  read as a kill and nothing rolled back). Two in a row = roll back: never under the launcher's npm install
   (postponed); kill only our processes (Windows: the path goes to PowerShell through the ENVIRONMENT, matched with a
   trailing separator), restore a lone lockfile, keep displaced files in `.update-guard/displaced/`, `reset --hard` old
   (10-min cap; `.git/index.lock` removed only past 60 s with no git alive in the folder, by command line or working folder; retried; "rollback incomplete"

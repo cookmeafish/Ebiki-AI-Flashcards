@@ -346,17 +346,33 @@ export async function installIfNeeded(app, cfg, runner = runInstall) {
   return `install failed (exit ${code}); the next start retries`
 }
 
+// THE dev server command, ONE text for every starter: launch.ps1 and launch.sh carry these exact strings (a test keeps
+// them equal). The SHELL opens logs/dev.log itself, by the path in EBIKI_DEVLOG (read with delayed expansion on
+// Windows, so a "!" or "%" in the folder name stays as it is), and both streams go there. Never a log handle Node
+// passes down: on Windows Vite's output through one never reached dev.log (only cmd's own exit line did), so the
+// guard's retry looked like a kill and a broken release was never rolled back.
+export const DEVLOG_ENV = 'EBIKI_DEVLOG'
+export const WIN_DEV_CMD = 'call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"'
+export const SH_DEV_CMD = 'npm run dev >>"$EBIKI_DEVLOG" 2>&1; echo "[ebiki-exit] $?" >>"$EBIKI_DEVLOG"'
+// How to spawn it. Windows: verbatim, so Node adds no quotes of its own (cmd reads the line exactly as launch.ps1's
+// Start-Process passes it: cmd /v:on /d /c <WIN_DEV_CMD>).
+export function devServerSpawn(win = WIN) {
+  return win
+    ? { file: 'cmd', args: ['/v:on', '/d', '/c', WIN_DEV_CMD], options: { windowsVerbatimArguments: true, windowsHide: true } }
+    : { file: 'sh', args: ['-c', SH_DEV_CMD], options: {} }
+}
+
 // Start the server the way the launchers do: the start line, npm run dev, then the exit line, all into logs/dev.log.
 // APPENDED, never truncated: another starter (the app window's revive) may be writing its own start there.
-export function startServer(app, port) {
+// hooks (tests): spawn, win.
+export function startServer(app, port, hooks = {}) {
   fs.mkdirSync(path.join(app, 'logs'), { recursive: true })
-  const env = { ...process.env, EBIKI_AUTO_EXIT: '1', EBIKI_PORT: String(port) }
-  const out = fs.openSync(appPaths(app).devLog, 'a')
-  // The start line is written here (one ISO time on every platform: cmd's %date% is locale-shaped).
-  fs.writeSync(out, `[ebiki-start] ${git(app, ['rev-parse', 'HEAD'])} ${new Date().toISOString()}\n`)
-  const child = WIN
-    ? spawn('cmd', ['/v:on', '/d', '/c', 'call npm run dev & echo [ebiki-exit] !errorlevel!'], { cwd: app, env, detached: true, windowsHide: true, stdio: ['ignore', out, out] })
-    : spawn('sh', ['-c', 'npm run dev; echo "[ebiki-exit] $?"'], { cwd: app, env, detached: true, stdio: ['ignore', out, out] })
+  const devLog = appPaths(app).devLog
+  const env = { ...process.env, EBIKI_AUTO_EXIT: '1', EBIKI_PORT: String(port), [DEVLOG_ENV]: devLog }
+  // The start line is written here (one ISO time on every platform: cmd's %date% is locale-shaped), then closed.
+  fs.appendFileSync(devLog, `[ebiki-start] ${git(app, ['rev-parse', 'HEAD'])} ${new Date().toISOString()}\n`)
+  const how = devServerSpawn(hooks.win ?? WIN)
+  const child = (hooks.spawn || spawn)(how.file, how.args, { cwd: app, env, detached: true, stdio: 'ignore', ...how.options })
   child.on('error', () => {})
   child.unref()
 }

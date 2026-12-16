@@ -512,7 +512,8 @@ if [ -f "$APP/logs/dev.log" ] && [ "$(wc -c <"$APP/logs/dev.log" 2>/dev/null || 
   mv -f "$APP/logs/dev.log" "$APP/logs/dev.log.old" 2>/dev/null
 fi
 printf -- '---------- launcher start ----------\n[ebiki-start] %s %s\n' "$(git -C "$APP" rev-parse HEAD 2>/dev/null)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$APP/logs/dev.log"
-nohup sh -c 'npm run dev; echo "[ebiki-exit] $?"' >>"$APP/logs/dev.log" 2>&1 200>&- &
+# The same command text as the update guard's retry (SH_DEV_CMD in update-guard.mjs; a test keeps them equal).
+EBIKI_DEVLOG="$APP/logs/dev.log" nohup sh -c 'npm run dev >>"$EBIKI_DEVLOG" 2>&1; echo "[ebiki-exit] $?" >>"$EBIKI_DEVLOG"' >/dev/null 2>&1 200>&- &
 disown
 # A version on probation is watched through this start (from the known-good copy), detached from the launcher.
 if [ -f "$APP/.update-previous" ] && [ -f "$APP/.update-guard/update-guard.mjs" ]; then

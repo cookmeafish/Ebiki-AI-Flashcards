@@ -6,7 +6,7 @@ import { execFileSync, spawnSync, spawn } from 'child_process'
 import {
   arm, armedNew, atStart, doRollback, appPaths, readJson, writeJson, noteLastStart, status,
   commandLineInApp, WIN_INAPP_PS, winAppEnv, winKillScript, markerTimes, installBusy, watcherAlive, watch,
-  gitAlive, launcherAlive,
+  gitAlive, launcherAlive, startServer, WIN_DEV_CMD, SH_DEV_CMD,
 } from './update-guard.mjs'
 import { shapeRecord, settings } from './updateRollback.mjs'
 
@@ -330,10 +330,40 @@ describe.runIf(process.platform === 'linux')('live processes found by their work
   })
 })
 
-describe('startServer on Windows', () => {
-  it('runs npm through `call`, so the exit line is always written (a bare npm.cmd ends the batch)', () => {
-    const src = fs.readFileSync(new URL('./update-guard.mjs', import.meta.url), 'utf8')
-    expect(src).toContain("'call npm run dev & echo [ebiki-exit] !errorlevel!'")
+describe('startServer: the guard\'s retry starts the server exactly like the launchers', () => {
+  const REPO = path.join(path.dirname(new URL(import.meta.url).pathname), '..')
+  const capture = (win) => {
+    const calls = []
+    const fake = (file, args, opts) => { calls.push({ file, args, opts }); return { on() {}, unref() {} } }
+    startServer(app, 3101, { spawn: fake, win })
+    return calls[0]
+  }
+  it('Windows: cmd itself appends BOTH streams to dev.log by its path (never a handle Node passes down)', () => {
+    const c = capture(true)
+    // Node adds no quoting of its own: cmd reads the same line launch.ps1's Start-Process gives it.
+    expect(c.opts.windowsVerbatimArguments).toBe(true)
+    expect([c.file, ...c.args].join(' ')).toBe('cmd /v:on /d /c call npm run dev >> "!EBIKI_DEVLOG!" 2>&1 & echo [ebiki-exit] !errorlevel! >> "!EBIKI_DEVLOG!"')
+    expect(c.opts.stdio).toBe('ignore')
+    expect(c.opts.env.EBIKI_DEVLOG).toBe(path.join(app, 'logs', 'dev.log'))
+    expect(c.opts.env.EBIKI_PORT).toBe('3101')
+    expect(fs.readFileSync(path.join(app, 'logs', 'dev.log'), 'utf8')).toMatch(/^\[ebiki-start\] [0-9a-f]{40} /)
+  })
+  it('one command text: launch.ps1 and launch.sh carry exactly the guard\'s strings', () => {
+    const ps1 = fs.readFileSync(path.join(REPO, 'scripts', 'launch.ps1'), 'utf8')
+    const lsh = fs.readFileSync(path.join(REPO, 'scripts', 'launch.sh'), 'utf8')
+    expect(ps1).toContain(`Start-Process -FilePath 'cmd.exe' -ArgumentList '/v:on', '/d', '/c', '${WIN_DEV_CMD}'`)
+    expect(lsh).toContain(`EBIKI_DEVLOG="$APP/logs/dev.log" nohup sh -c '${SH_DEV_CMD}'`)
+    expect(capture(false).args).toEqual(['-c', SH_DEV_CMD])
+  })
+  it('POSIX, for real: a server that fails at start leaves its output, its errors and the exit line in dev.log', async () => {
+    const bin = path.join(root, 'bin'); fs.mkdirSync(bin)
+    fs.writeFileSync(path.join(bin, 'npm'), '#!/bin/sh\necho "vite output"\necho "failed to load config" >&2\nexit 1\n', { mode: 0o755 })
+    const old = process.env.PATH
+    process.env.PATH = `${bin}${path.delimiter}${old}`
+    try { startServer(app, 3101, { win: false }) } finally { process.env.PATH = old }
+    const log = path.join(app, 'logs', 'dev.log')
+    for (let i = 0; i < 100 && !/\[ebiki-exit\]/.test(fs.readFileSync(log, 'utf8')); i++) await new Promise((r) => setTimeout(r, 50))
+    expect(fs.readFileSync(log, 'utf8')).toMatch(/^\[ebiki-start\] [0-9a-f]{40} \S+\nvite output\nfailed to load config\n\[ebiki-exit\] 1\n$/)
   })
 })
 
