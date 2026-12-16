@@ -447,16 +447,16 @@
     "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"laws such as the US Sarbanes-Oxley Act (SOX), which stress the integrity of financial records\" and \"Integrity is often the leading concern for financial records\""
   },
   "i3-3-c159a912.4": {
-    "t2": "closest: i3-3-6e60aacd.3 (health data under HIPAA); differs: this maps public company reporting to its own laws, a different pairing. Round 3: all four options in one form, each law or standard by its full name (the acronyms fail C14 as untaught words); the HIPAA why no longer claims the law covers an employer's driver records.",
+    "t2": "closest: i3-3-6e60aacd.3 (health data under HIPAA); differs: this maps public company reporting to its own laws, a different pairing. Round 5: all four options are acronyms in one form (\"SOX / PCI DSS / GDPR / HIPAA requirements\"), none stating its scope; SOX and HIPAA pass C14 through bank/card-acronyms.json (each named with its scope on a card back).",
     "facts": [
       "listed on a US stock exchange",
       "asks which rules govern how quarterly results are reported",
       "also takes card payments, serves customers in the EU and keeps drivers' medical records"
     ],
     "decoys": {
-      "The Payment Card Industry Data Security Standard": "a learner who links every financial rule to card data picks this",
-      "The General Data Protection Regulation": "a learner who maps any privacy law onto any data picks this",
-      "The Health Insurance Portability and Accountability Act": "a learner who thinks any data law in the firm covers its results picks this"
+      "PCI DSS requirements": "a learner who links every financial rule to card data picks this",
+      "GDPR requirements": "a learner who maps any privacy law onto any data picks this",
+      "HIPAA requirements": "a learner who thinks any data law in the firm covers its results picks this"
     },
     "src": "card key points (\"public company reporting falls under laws like SOX\"); chapter d3 \"Legal information and financial information\": \"public companies' financial reporting falls under laws such as the US Sarbanes-Oxley Act (SOX)\""
   },
