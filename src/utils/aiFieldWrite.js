@@ -9,12 +9,11 @@
 // line and credit line of the field that the AI's text lacks is put back first, at its place.
 
 import { fieldHtmlToPlain, hasUnkeepableMarkup, keepFieldImages } from './fieldHtml'
-import { fieldSegments, planFieldWrite, hasRichFormatting } from './editorSave'
+import { fieldSegments, planFieldWrite, hasRichFormatting, dropCreditTrailingBr } from './editorSave'
 
 const CREDIT_PIECE = /^<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>$/u
 const SOUND = /\[sound:[^\]]+\]/g // global: match / replace only (never .test: lastIndex)
 const HAS_SOUND = /\[sound:[^\]]+\]/
-const CREDIT_TRAILING_BR = /(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>)<br\s*\/?>(<\/div>)/giu
 // ALL trailing newlines: a credit Anki rewrote as <div>🔊&nbsp;<a>…</a><br></div> reads "🔊 Sp\n", and with one left on
 // it never matched a line, so an unchanged suggestion rebuilt the whole field.
 const plainOf = (html) => fieldHtmlToPlain(html).replace(/\n+$/, '')
@@ -186,6 +185,6 @@ export function planAiFieldWrite({ html, after }) {
   // Anki writes a credit as <div>🔊&nbsp;<a>…</a><br></div>; that last <br> shows nothing but reads as a second line,
   // and the field then failed line matching: a CHANGED suggestion took the whole-field rebuild and lost the credit's
   // link. Dropped from credit pieces only (the card looks the same).
-  const field = String(html || '').replace(CREDIT_TRAILING_BR, '$1$2')
+  const field = dropCreditTrailingBr(html) // also inside planFieldWrite; here so the recording restore sees one line
   return planFieldWrite({ html: field, before: fieldPlain(field), after: restoreAudioLines(field, after) })
 }

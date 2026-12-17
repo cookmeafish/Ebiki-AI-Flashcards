@@ -176,8 +176,14 @@ function changedLine(html, line) {
   return open + leadImgs.join('') + text + tailImgs.join('') + close
 }
 
+// Anki writes a recording's credit as <div>🔊&nbsp;<a>…</a><br></div>. That last <br> shows nothing but reads as a second
+// line, so the field failed line matching and an edit took the whole-field rebuild (the credit lost its link, the div
+// layout was flattened). It is dropped from credit pieces before planning; the card looks the same.
+export const CREDIT_TRAILING_BR = /(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>)<br\s*\/?>(<\/div>)/giu
+export const dropCreditTrailingBr = (html) => String(html || '').replace(CREDIT_TRAILING_BR, '$1$2')
+
 export function planFieldWrite({ html, before, after }) {
-  const orig = String(html || '')
+  const orig = dropCreditTrailingBr(html)
   const edited = String(after ?? '')
   if (edited === String(before ?? '')) return { write: false }
   if (hasUnkeepableMarkup(orig)) return { refuse: 'markup' }

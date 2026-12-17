@@ -276,3 +276,19 @@ describe('fieldSegments', () => {
     expect([...fieldSegments('x<br><div>y</div>')]).toEqual([{ sep: '', html: 'x' }, { sep: '<br>', html: '<div>y</div>' }])
   })
 })
+
+// Anki writes a credit as <div>🔊&nbsp;<a>…</a><br></div>. That last <br> shows nothing, but it split the field's line
+// matching, so an edit took the whole-field rebuild: the credit lost its link and the div layout was flattened.
+describe('a credit Anki wrapped with a trailing <br> keeps its link', () => {
+  const html = '<div>uno</div><div><b>Ej:</b> dos</div><div>[sound:a-invented.mp3]</div><div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a><br></div>'
+  it('an edit to another line writes only that line', () => {
+    const r = save(html, swapLine(0, 'UNO'))
+    expect(r.write).toBe(true)
+    expect(r.html).toContain('<a href="https://example.org/a">Sp</a>')
+    expect(r.html).toContain('<div><b>Ej:</b> dos</div>')
+    expect(r.html.startsWith('<div>UNO</div>')).toBe(true)
+  })
+  it('opened and saved unchanged, nothing is written', () => {
+    expect(save(html, (p) => p).write).toBe(false)
+  })
+})
