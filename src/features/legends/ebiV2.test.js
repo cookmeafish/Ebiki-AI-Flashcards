@@ -50,7 +50,9 @@ describe('Ebi v2 styles from verdicts.json', () => {
 
 describe('Ebi ideas (one pose each) from ideas.json', () => {
   it('keeps safe ids in file order, reads an { ideas } wrapper', () => {
-    expect(shapeEbiIdeas({ ideas: { 'tide-ink': { name: 'Tide ink', family: 'media' }, '../x': {}, bad: 3 } })).toEqual([{ id: 'tide-ink', name: 'Tide ink', idea: '', family: 'media' }])
+    expect(shapeEbiIdeas({ ideas: { 'tide-ink': { name: 'Tide ink', family: 'media' }, '../x': {}, bad: 3 } })).toEqual([{ id: 'tide-ink', name: 'Tide ink', idea: '', family: 'media', experiment: false }])
+    // Off-brief ideas (not mascot-grade) are kept as experiments, shown apart; any other group value is a plain idea.
+    expect(shapeEbiIdeas({ a: { group: 'experiments' }, b: { group: 'x' } }).map((s) => s.experiment)).toEqual([true, false])
     expect(shapeEbiIdeas({ ok: {} }).map((s) => s.id)).toEqual(['ok'])
     expect(shapeEbiIdeas(null)).toEqual([])
     expect(ebiIdeaUrl('ok')).toBe('/assets/ebi-v2/ideas/ok.svg')

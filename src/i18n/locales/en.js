@@ -2842,6 +2842,7 @@ export default {
   lg_ebiIdeasHeading: 'Ideas, 1 pose ({n})',
   lg_ebiIdeasSub: 'One pose each, to compare styles. Favourites get all 14 poses.',
   lg_ebiIdeaNote: 'An idea: only this one pose so far. Pick it as a favourite and it gets all 14 poses.',
+  lg_ebiExperiments: 'Experiments, not mascot style ({n})',
   lg_ebiV2Axis_silhouette: 'Silhouette',
   lg_ebiV2Axis_small: 'Reads small',
   lg_ebiV2Axis_appeal: 'Appeal',

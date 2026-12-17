@@ -2790,6 +2790,7 @@ export default {
   lg_ebiIdeasHeading: 'Ideas, 1 pose ({n})',
   lg_ebiIdeasSub: 'Una pose cada una, para comparar estilos. Las favoritas reciben las 14 poses.',
   lg_ebiIdeaNote: 'Una idea: por ahora solo esta pose. Elígela como favorita y tendrá las 14 poses.',
+  lg_ebiExperiments: 'Experimentos, sin estilo de mascota ({n})',
   lg_ebiV2Axis_silhouette: 'Silueta',
   lg_ebiV2Axis_small: 'Se lee en pequeño',
   lg_ebiV2Axis_appeal: 'Atractivo',

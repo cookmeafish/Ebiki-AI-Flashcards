@@ -128,6 +128,7 @@ function EbiDrafts({ t, stepRef, onPick }) {
   const [pick, setPickState] = useState(readEbiPick)
   const [v2, setV2] = useState(null) // null = loading; [] = none drawn yet
   const [ideas, setIdeas] = useState(null)
+  const [expOpen, setExpOpen] = useState(() => platform.kv.get('ebiki-ebi-exp-open') === '1')
   const [olderOpen, setOlderOpen] = useState(() => platform.kv.get('ebiki-ebi-older-open') === '1')
   useEffect(() => {
     let live = true
@@ -315,12 +316,17 @@ function EbiDrafts({ t, stepRef, onPick }) {
         <div data-ebi-picker="" style={{ display: 'grid', gap: 12 }}>
           {/* Groups: finished sets; one-pose IDEAS (the owner picks favourites, only those get 14 emotes); older drafts. */}
           {[['', [EBI_CURRENT, ...(v2 || []).map((st) => EBI_V2_PREFIX + st.id)]],
-            ['ideas', (ideas || []).map((st) => EBI_IDEA_PREFIX + st.id)],
+            ['ideas', (ideas || []).filter((st) => !st.experiment).map((st) => EBI_IDEA_PREFIX + st.id)],
+            // Off-brief ideas (not mascot-grade), collapsed so the Ideas group shows only mascot-grade ones.
+            ['experiments', (ideas || []).filter((st) => st.experiment).map((st) => EBI_IDEA_PREFIX + st.id)],
             ['older', EBI_DRAFTS.candidates.map((c) => c.id)]].filter(([, ids]) => ids.length).map(([g, ids]) => (
             <div key={g || 'sets'} data-ebi-group={g || 'sets'} style={{ display: 'grid', gap: 8 }}>
               {g === 'ideas' ? <div data-ebi-ideas-heading="" style={{ display: 'grid', gap: 2 }}><div style={h}>{t('lg_ebiIdeasHeading', { n: ids.length })}</div><div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 600 }}>{t('lg_ebiIdeasSub')}</div></div>
+                : g === 'experiments' ? (
+                  <div><button type="button" aria-expanded={expOpen} data-ebi-experiments="" onClick={() => { const n = !expOpen; setExpOpen(n); platform.kv.set('ebiki-ebi-exp-open', n ? '1' : '0') }}
+                    style={{ ...S.ghostBtn, fontSize: 12, padding: '4px 10px', color: C.inkDim }}>{expOpen ? '▾' : '▸'} {t('lg_ebiExperiments', { n: ids.length })}</button></div>)
                 : g ? <div data-ebi-older-heading="" style={h}>{t('lg_ebiDraftsOlder', { n: ids.length })}</div> : null}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 12 }}>
+              {g === 'experiments' && !expOpen ? null : <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 12 }}>
                 {ids.map((id) => {
                   const st = v2Of(id)
                   const idea = ideaOf(id)
@@ -336,7 +342,7 @@ function EbiDrafts({ t, stepRef, onPick }) {
                     </button>
                   )
                 })}
-              </div>
+              </div>}
             </div>
           ))}
         </div>

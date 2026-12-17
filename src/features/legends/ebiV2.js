@@ -47,7 +47,9 @@ export function shapeEbiIdeas(json) {
   const out = []
   for (const [id, s] of Object.entries(src)) {
     if (!SAFE_ID.test(id) || !s || typeof s !== 'object' || Array.isArray(s)) continue
-    out.push({ id, name: s.name ?? id, idea: s.idea ?? '', family: text(s.family) })
+    // group 'experiments' (the owner, 2026-12-17: every idea must be "modern and sleek yet effective like the
+    // current"): off-brief ideas stay viewable apart, collapsed, so the Ideas group shows only mascot-grade ones.
+    out.push({ id, name: s.name ?? id, idea: s.idea ?? '', family: text(s.family), experiment: s.group === 'experiments' })
   }
   return out
 }

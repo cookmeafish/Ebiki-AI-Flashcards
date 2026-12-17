@@ -2790,6 +2790,7 @@ export default {
   lg_ebiIdeasHeading: '创意，1 个姿势（{n}）',
   lg_ebiIdeasSub: '每个只有一个姿势，用来比较风格。选为最爱的会画齐 14 个姿势。',
   lg_ebiIdeaNote: '一个创意：目前只有这一个姿势。选为最爱后会画齐 14 个姿势。',
+  lg_ebiExperiments: '实验稿，不是吉祥物风格（{n}）',
   lg_ebiV2Axis_silhouette: '轮廓',
   lg_ebiV2Axis_small: '小尺寸可读',
   lg_ebiV2Axis_appeal: '吸引力',

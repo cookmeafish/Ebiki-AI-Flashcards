@@ -2790,6 +2790,7 @@ export default {
   lg_ebiIdeasHeading: 'アイデア、ポーズ1つ（{n}）',
   lg_ebiIdeasSub: 'それぞれポーズは1つだけで、スタイルを比べるためのものです。お気に入りには14ポーズすべてを描きます。',
   lg_ebiIdeaNote: 'アイデアです。今はこのポーズだけです。お気に入りに選ぶと14ポーズすべてを描きます。',
+  lg_ebiExperiments: '実験作、マスコット向きではない（{n}）',
   lg_ebiV2Axis_silhouette: 'シルエット',
   lg_ebiV2Axis_small: '小さくても読める',
   lg_ebiV2Axis_appeal: '魅力',
