@@ -153,57 +153,6 @@
     }
   },
   {
-    "id": "i2-5-05529a99.3",
-    "item": "i2-5-05529a99",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "ubhzeh",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "An auditor at a shipping broker finds that a sales rep who once worked in billing, then in claims, can still edit billing and claims records.",
-    "bullets": [],
-    "ask": "Which practice would have prevented this?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Granting only billing rights when the account was made",
-        "ok": false,
-        "item": null,
-        "why": "It started with only billing rights; the extra rights came with later moves and were never removed."
-      },
-      {
-        "t": "Reviewing rights at each job change",
-        "ok": true,
-        "item": "i2-5-05529a99",
-        "why": "A review at each move removes the rights the new job no longer needs."
-      },
-      {
-        "t": "Encryption of the billing records",
-        "ok": false,
-        "item": "i1-4-e6e8fe7f",
-        "why": "The rep is signed in and allowed, so encryption does not stop the edits."
-      },
-      {
-        "t": "A log of every edit made",
-        "ok": false,
-        "item": null,
-        "why": "A log would show the edits afterward but would not remove the leftover rights."
-      }
-    ],
-    "detail": "who once worked in billing, then in claims, can still edit",
-    "runner": null,
-    "edge": null,
-    "explain": "Rights that pile up as people change jobs are permission creep. Regular access reviews, and a review whenever someone changes roles, remove rights the new job no longer needs.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Permissions as a mitigation (file, share and object rights)"
-    }
-  },
-  {
     "id": "i2-5-05529a99.4",
     "item": "i2-5-05529a99",
     "obj": "2.5",
@@ -362,7 +311,7 @@
     "item": "i2-5-14e52b8f",
     "obj": "2.5",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1rkxycf",
     "kind": "scenario",
     "level": 1,
@@ -371,7 +320,7 @@
     "neg": false,
     "stem": "An elections office keeps its ballot tallying computers with no network connection at all. Updates reach them on USB sticks a technician brings in.",
     "bullets": [],
-    "ask": "Which control does this setup still need?",
+    "ask": "Which control covers the way malware can still reach these computers?",
     "artifact": null,
     "options": [
       {
@@ -923,7 +872,7 @@
     "item": "i2-5-426252aa",
     "obj": "2.5",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1n8ijur",
     "kind": "scenario",
     "level": 1,
@@ -942,16 +891,16 @@
         "why": "Least privilege would take away users' rights to change settings; here users can change the timer, and the policy puts it back."
       },
       {
-        "t": "Monitoring of the PCs",
+        "t": "Change approval for the timer",
         "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Monitoring would report the changed timer; this policy puts the setting back by itself."
+        "item": "i1-3-33e7c006",
+        "why": "Change approval reviews a change before it is made; it does not undo a change a user makes on a PC."
       },
       {
-        "t": "Patching of the PCs",
+        "t": "An antivirus scan of each PC",
         "ok": false,
-        "item": "i2-5-c983ca0e",
-        "why": "Patching installs vendor fixes for code flaws; a lock timer is a setting."
+        "item": null,
+        "why": "Antivirus looks for malware; it does not put a changed setting back."
       },
       {
         "t": "Configuration enforcement",
@@ -1025,7 +974,7 @@
     "item": "i2-5-4942a7f7",
     "obj": "2.5",
     "slot": 0,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "huj22e",
     "kind": "definition",
     "level": 1,
@@ -1050,10 +999,10 @@
         "why": "Choosing which fields a database encrypts is an encryption level for data, not a setting turned on for each device."
       },
       {
-        "t": "Encrypting single files a user picks",
+        "t": "Hashing files so any change can be detected",
         "ok": false,
-        "item": "i1-4-c5a77381",
-        "why": "Encrypting files one by one is file encryption a user applies; the hardening step sets disk and protocol encryption on the device."
+        "item": null,
+        "why": "Hashing checks integrity; it does not encrypt anything on the device."
       },
       {
         "t": "Disk and protocol encryption set up on each device",
@@ -1229,14 +1178,14 @@
     "item": "i2-5-62e91e64",
     "obj": "2.5",
     "slot": 4,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1ultque",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security manager at a seafood exporter sees that the endpoint tool alerted on ransomware behavior on a PC but let the process keep running. She wants the same tool to stop such processes next time.",
+    "stem": "A security manager at a seafood exporter sees that the endpoint agent alerted on ransomware behavior on a PC but let the process keep running. She wants such a process stopped on the PC next time.",
     "bullets": [],
     "ask": "Which change meets this need?",
     "artifact": null,
@@ -1260,10 +1209,10 @@
         "why": "With prevention turned on, the tool acts on what it detects instead of only alerting."
       },
       {
-        "t": "Forward the PC's logs to the SIEM in real time",
+        "t": "Keep the EDR agent alerting and page an analyst at once",
         "ok": false,
         "item": null,
-        "why": "Faster logs still only detect."
+        "why": "Even a fast analyst arrives after the process has run; the agent itself must be set to block."
       }
     ],
     "detail": "let the process keep running",
@@ -2283,7 +2232,7 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 2,
@@ -2296,10 +2245,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Direct connections from the guest network are filtered out",
+        "t": "An audit of the records now covers far fewer systems",
         "ok": true,
         "item": "i2-5-a7bcfccc",
-        "why": "The guest network is outside the allowed flow, so its traffic to the records zone is filtered out."
+        "why": "Segmentation shrinks the set of systems that can reach the records, which narrows what an audit of them must cover."
       },
       {
         "t": "Known flaws on the records servers are now fixed",
@@ -2391,7 +2340,7 @@
     "item": "i2-5-a9fb6900",
     "obj": "2.5",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1tqxi6t",
     "kind": "definition",
     "level": 1,
@@ -2404,10 +2353,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "It filters traffic but does not judge what programs do",
+        "t": "It can allow or block traffic for each program on the device",
         "ok": true,
         "item": "i2-5-a9fb6900",
-        "why": "A host firewall allows or blocks traffic; once traffic is allowed it does not watch what processes do, which HIPS or EDR does."
+        "why": "Running on the host, it sees which program owns a connection and can filter by program as well as by address and port."
       },
       {
         "t": "It removes malware that is already running on the host",
@@ -2431,7 +2380,7 @@
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "A host-based firewall filters traffic by program, address, protocol and port on the device it runs on. It does not inspect what processes do; HIPS and EDR do that.",
+    "explain": "A host-based firewall filters traffic on the device it runs on, by program, address, protocol and port, and it keeps filtering on any network the device joins.",
     "source": {
       "card": "keyPoints",
       "chapter": "HIPS vs HIDS vs host-based firewall vs endpoint protection (host defense comparison)"
@@ -2610,16 +2559,16 @@
     "item": "i2-5-a9fb6900",
     "obj": "2.5",
     "slot": 6,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1tqxi6t",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
-    "word": "",
+    "word": "BEST",
     "neg": false,
     "stem": "Help desk staff at an accounting firm keep turning off the firewall on laptops when a tax application cannot connect, and often forget to turn it back on.",
     "bullets": [],
-    "ask": "Which change fits this problem?",
+    "ask": "Which change BEST fits this problem?",
     "artifact": null,
     "options": [
       {
@@ -2638,7 +2587,8 @@
         "t": "Let help desk staff add a local rule for the tax tool",
         "ok": false,
         "item": "i2-5-a9fb6900",
-        "why": "Local rules keep staff able to loosen the firewall, and each laptop drifts its own way."
+        "partly": true,
+        "why": "It would let the tax tool connect, but staff could still loosen or turn off the firewall, and each laptop drifts its own way."
       },
       {
         "t": "Put the laptops in their own network segment",
@@ -2648,8 +2598,8 @@
       }
     ],
     "detail": "keep turning off the firewall on laptops",
-    "runner": null,
-    "edge": null,
+    "runner": 2,
+    "edge": "A local rule would let the tax tool connect, but only central rules stop staff loosening or turning off the firewall again.",
     "explain": "Disabling the firewall to fix an application problem is a classic weakening of hardening. Rules managed centrally keep users from loosening them.",
     "source": {
       "card": "keyPoints",
@@ -2917,7 +2867,7 @@
     "item": "i2-5-b183af4f",
     "obj": "2.5",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1u7tm7w",
     "kind": "scenario",
     "level": 1,
@@ -2930,10 +2880,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Do all the hardening before it connects",
+        "t": "Remove its defaults before it connects",
         "ok": true,
         "item": "i2-5-b183af4f",
-        "why": "Hardening before connection leaves no window in which the factory defaults are exposed; firmware can follow."
+        "why": "Removing the factory defaults first leaves no week in which they are exposed; the firmware update can follow."
       },
       {
         "t": "Add the router to log monitoring before it connects",
@@ -2957,7 +2907,7 @@
     "detail": "then change the factory admin password and turn off unused services at next week's maintenance window",
     "runner": null,
     "edge": null,
-    "explain": "A common mistake is putting a system on the network first and hardening it later. That leaves a window in which the defaults can be attacked, so hardening comes before the first connection.",
+    "explain": "A common mistake is putting a system on the network first and removing its defaults later. That leaves a window in which the defaults can be attacked, so default passwords and unused services are dealt with before the first connection.",
     "source": {
       "card": "keyPoints",
       "chapter": "Hardening techniques overview (attack surface reduction)"
@@ -3274,16 +3224,16 @@
     "item": "i2-5-b8a28279",
     "obj": "2.5",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "oo2cr6",
     "kind": "definition",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "",
+    "stem": "One mitigation decides who or what may reach each network path, file or share, and what each may do there, such as read or write.",
     "bullets": [],
-    "ask": "Which pair of tools does access control use as a mitigation?",
+    "ask": "Which pair of tools does this mitigation use?",
     "artifact": null,
     "options": [
       {
@@ -4043,7 +3993,7 @@
     "item": "i2-5-cd941dca",
     "obj": "2.5",
     "slot": 1,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "17buk6j",
     "kind": "scenario",
     "level": 1,
@@ -4056,10 +4006,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Disable his account and remove his building access",
+        "t": "Remove his rights on the archive folder",
         "ok": false,
         "item": null,
-        "why": "That stops him signing in, but the key he knows still opens the archive if he gets a copy."
+        "why": "Folder rights do not matter if he has a copy of the archive; the key he knows still opens it."
       },
       {
         "t": "Back up the key to a second safe place in case it is lost",
@@ -4087,132 +4037,6 @@
     "source": {
       "card": "keyPoints",
       "chapter": "Encryption as an enterprise mitigation (data at rest and in transit)"
-    }
-  },
-  {
-    "id": "i2-5-cd941dca.2",
-    "item": "i2-5-cd941dca",
-    "obj": "2.5",
-    "slot": 2,
-    "rev": 1,
-    "cardSig": "17buk6j",
-    "kind": "artifact",
-    "level": 2,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "An IT auditor at a home health agency compares the asset inventory with the encryption console to check that every device holding client records is protected.",
-    "bullets": [],
-    "ask": "Which devices need action? (Select TWO)",
-    "artifact": {
-      "type": "output",
-      "lines": [
-        "inventory: devices holding client records (3 Dec)",
-        "  lt0412  lt0413  lt0415  bk0091  srv02",
-        "encryption console: protected volumes (3 Dec)",
-        "  lt0412  lt0415  srv02"
-      ],
-      "mark": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    "options": [
-      {
-        "t": "lt0412",
-        "ok": false,
-        "item": null,
-        "why": "It is in the inventory and protected."
-      },
-      {
-        "t": "lt0413",
-        "ok": true,
-        "item": "i2-5-cd941dca",
-        "why": "It holds client records but has no protected volume, a coverage gap to fix."
-      },
-      {
-        "t": "lt0415",
-        "ok": false,
-        "item": null,
-        "why": "It is in the inventory and protected."
-      },
-      {
-        "t": "bk0091",
-        "ok": true,
-        "item": "i2-5-cd941dca",
-        "why": "It holds client records but has no protected volume, a coverage gap to fix."
-      },
-      {
-        "t": "srv02",
-        "ok": false,
-        "item": null,
-        "why": "It is in the inventory and protected."
-      }
-    ],
-    "detail": "  lt0412  lt0415  srv02",
-    "runner": null,
-    "edge": null,
-    "explain": "Verifying coverage is part of the encryption mitigation: compare what holds sensitive data with what is actually protected, and treat every device missing from the protected list as a finding to fix.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Encryption as an enterprise mitigation (data at rest and in transit)"
-    }
-  },
-  {
-    "id": "i2-5-cd941dca.3",
-    "item": "i2-5-cd941dca",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "17buk6j",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A security lead at a market research firm lists three threats to client survey data and must say which one encryption addresses.",
-    "bullets": [
-      "P: a consultant leaves a laptop with survey files on a train",
-      "Q: a staff member who may open the survey files copies them for a rival",
-      "R: an attacker floods the survey site so clients cannot reach it"
-    ],
-    "ask": "Which threat does encryption address?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "P",
-        "ok": true,
-        "item": "i2-5-cd941dca",
-        "why": "A laptop lost while powered off exposes nothing readable if its disk is encrypted and the key is not with it."
-      },
-      {
-        "t": "Q",
-        "ok": false,
-        "item": null,
-        "why": "The staff member is allowed to open the files, so encryption does not stop the copy; access control and least privilege do."
-      },
-      {
-        "t": "R",
-        "ok": false,
-        "item": null,
-        "why": "A flood harms availability; encryption protects confidentiality."
-      },
-      {
-        "t": "All three of them",
-        "ok": false,
-        "item": null,
-        "why": "Encryption does not stop an allowed user or a flood of traffic."
-      }
-    ],
-    "detail": "leaves a laptop with survey files on a train",
-    "runner": null,
-    "edge": null,
-    "explain": "Encryption keeps lost or stolen data confidential while the key stays safe. It is not a defense against a signed in account that is allowed to read the data, and it does nothing for availability.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Choosing a mitigation (2.5 decision path)"
     }
   },
   {
@@ -4629,7 +4453,7 @@
     "item": "i2-5-decaf6ec",
     "obj": "2.5",
     "slot": 5,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "155b651",
     "kind": "artifact",
     "level": 2,
@@ -4643,9 +4467,9 @@
       "type": "log",
       "lines": [
         "drives: purged, certificate of sanitization filed",
-        "payroll records: kept unchanged on the archive server for 7 years, as the retention rule requires",
+        "payroll records: copied to the archive server, retained 7 years",
         "DNS name payroll-old.example: deleted",
-        "service account svc_payroll_old: password rotated, account still enabled"
+        "service account svc_payroll_old: status active, password rotated"
       ],
       "mark": [
         0,
@@ -4665,7 +4489,7 @@
         "t": "Line 2",
         "ok": false,
         "item": "i2-5-decaf6ec",
-        "why": "Keeping records unchanged for the retention period is part of retiring a system correctly."
+        "why": "Keeping payroll records for a set period is a normal retention step when a system is retired."
       },
       {
         "t": "Line 3",
@@ -4677,10 +4501,10 @@
         "t": "Line 4",
         "ok": true,
         "item": "i2-5-decaf6ec",
-        "why": "Accounts tied to a retired system should be disabled or deleted; a new password still leaves an enabled account someone can sign in with."
+        "why": "Accounts tied to a retired system should be disabled or deleted; a new password still leaves an active account someone can sign in with."
       }
     ],
-    "detail": "service account svc_payroll_old: password rotated, account still enabled",
+    "detail": "service account svc_payroll_old: status active, password rotated",
     "runner": null,
     "edge": null,
     "explain": "Retiring a system also means disabling or deleting the accounts, keys and certificates tied to it. Data kept for a retention rule and sanitized drives are correct outcomes.",

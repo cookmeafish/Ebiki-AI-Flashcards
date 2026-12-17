@@ -34,18 +34,6 @@
       "Move the paralegal into a group of her own": "a learner who blames the person instead of the folder rights picks this"
     }
   },
-  "i2-5-05529a99.3": {
-    "t2": "closest: i1-2-218c54fb.3 (one group change removed all rights); differs: that explains why group based rights left at once, this asks the practice that stops leftover rights piling up.",
-    "facts": [
-      "Card key points: review regularly to remove permission creep",
-      "Chapter: review access regularly and remove rights people no longer need (permission creep)"
-    ],
-    "decoys": {
-      "Encryption of the billing records": "a learner who thinks encryption limits allowed users picks this",
-      "A log of every edit made": "a learner who mixes up recording with preventing picks this",
-      "Granting only billing rights when the account was made": "a learner who thinks setting rights once is enough picks this"
-    }
-  },
   "i2-5-05529a99.4": {
     "t2": "closest: chapter ACL scenario (two app servers reach the database subnet, permissions closest wrong) and i3-3-00111565.2 (view versus change); differs: here the network ACL already exists and the deciding fact is that it cannot separate users on one subnet.",
     "facts": [
@@ -900,29 +888,6 @@
       "Disable his account and remove his building access": "a learner who thinks access ends with the account picks this",
       "Back up the key to a second safe place in case it is lost": "a learner who mixes up key backup with key rotation picks this",
       "Move the archive to a new server": "a learner who thinks moving data changes its key picks this"
-    }
-  },
-  "i2-5-cd941dca.2": {
-    "t2": "closest: i1-4-e6e8fe7f.8 (which line shows data readable on the network); differs: that reads data in transit, this compares an inventory with what the encryption tool protects at rest.",
-    "facts": [
-      "Chapter step 4: verify coverage; unencrypted devices or connections are findings to fix"
-    ],
-    "decoys": {
-      "lt0412": "a learner who picks the first device listed picks this",
-      "lt0415": "a learner who guesses without comparing the lists picks this",
-      "srv02": "a learner who expects servers to be the weak spot picks this"
-    }
-  },
-  "i2-5-cd941dca.3": {
-    "t2": "closest: i1-4-75d0df84.1 (FDE mainly protects lost or stolen devices); differs: that names the FDE threat, this sorts the 2.5 mitigation against insider copying and a flood.",
-    "facts": [
-      "Chapter decision path: data must stay confidential if stolen or intercepted: encryption; not a defense against a logged in account that is allowed to read the data",
-      "Card: protects confidentiality even if data is stolen"
-    ],
-    "decoys": {
-      "Q": "a learner who thinks encryption stops authorized users picks this",
-      "R": "a learner who mixes up confidentiality with availability picks this",
-      "All three of them": "a learner who overrates encryption picks this"
     }
   },
   "i2-5-d4212de4.0": {
