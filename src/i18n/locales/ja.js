@@ -2853,7 +2853,7 @@ export default {
   lg_ebiDraftDesc_classicBold: "より力強い今の Ebi。太めの形と濃い赤の太い輪郭線。白いふちのないステッカー風。",
   lg_ebiDraftsPick: "バリエーションを表示",
   lg_ebiDraftsCurrent: "今の",
-  lg_ebiDraftsAll: "すべて並べる",
+  lg_ebiDraftsAll: "すべてのスタイル",
   lg_ebiDraftName_classicGlossy: "クラシック つやつや",
   lg_ebiDraftDesc_classicGlossy: "キャンディのようなつやの今の Ebi。背中に明るい光の筋、頭としっぽにもきらり。",
   lg_ebiDraftName_classicWarm: "クラシック あたたか",

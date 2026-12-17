@@ -2905,7 +2905,7 @@ export default {
   lg_ebiDraftDesc_classicBold: "The current Ebi, bolder: thicker shapes and a strong deep red outline, like a sticker without the white border.",
   lg_ebiDraftsPick: "Show variation",
   lg_ebiDraftsCurrent: "Current",
-  lg_ebiDraftsAll: "All side by side",
+  lg_ebiDraftsAll: "All styles",
   lg_ebiDraftName_classicGlossy: "Classic glossy",
   lg_ebiDraftDesc_classicGlossy: "The current Ebi with a candy lacquer: a bright glossy streak along the back, a shine on the head and a gleam on the tail.",
   lg_ebiDraftName_classicWarm: "Classic warm",

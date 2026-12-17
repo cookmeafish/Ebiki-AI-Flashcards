@@ -2853,7 +2853,7 @@ export default {
   lg_ebiDraftDesc_classicBold: "El Ebi actual, más marcado: formas más gruesas y un contorno rojo oscuro fuerte, como una pegatina sin borde blanco.",
   lg_ebiDraftsPick: "Mostrar variante",
   lg_ebiDraftsCurrent: "Actual",
-  lg_ebiDraftsAll: "Todas juntas",
+  lg_ebiDraftsAll: "Todos los estilos",
   lg_ebiDraftName_classicGlossy: "Clásico brillante",
   lg_ebiDraftDesc_classicGlossy: "El Ebi actual con laca de caramelo: un brillo intenso a lo largo del lomo, un reflejo en la cabeza y otro en la cola.",
   lg_ebiDraftName_classicWarm: "Clásico cálido",

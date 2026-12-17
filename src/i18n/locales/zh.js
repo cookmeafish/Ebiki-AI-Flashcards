@@ -2853,7 +2853,7 @@ export default {
   lg_ebiDraftDesc_classicBold: "更醒目的现有 Ebi：更粗的形状和深红色粗描边，像没有白边的贴纸。",
   lg_ebiDraftsPick: "显示款式",
   lg_ebiDraftsCurrent: "现在的",
-  lg_ebiDraftsAll: "全部并排",
+  lg_ebiDraftsAll: "全部风格",
   lg_ebiDraftName_classicGlossy: "经典亮面",
   lg_ebiDraftDesc_classicGlossy: "带糖果漆光的现有 Ebi：背上一道明亮的光泽，头上和尾巴上各有一点高光。",
   lg_ebiDraftName_classicWarm: "经典暖色",
