@@ -142,6 +142,38 @@ describe('review cases', () => {
   })
 })
 
+// The confirm passes of the two reviews (2026-12-17).
+describe('confirm-pass cases', () => {
+  it("Anki's blank line can be deleted or typed into", () => {
+    expect(save('ventana<div><br></div><div>otra</div>', () => 'ventana\notra').html).toBe('ventana<div>otra</div>')
+    expect(save('ventana<div><br></div><div>otra</div>', () => 'ventana\nnueva\notra').html).toBe('ventana<div>nueva</div><div>otra</div>')
+    expect(save('<div>uno</div><div><br></div><div>dos</div>', () => 'uno\ndos').html).toBe('<div>uno</div><div>dos</div>')
+    expect(save('<div>uno</div><div><br></div><div>dos</div>', () => 'uno\nmedio\ndos').html).toBe('<div>uno</div><div>medio</div><div>dos</div>')
+  })
+  it("a line rewritten in place keeps its own style and picture, even when no word is shared", () => {
+    expect(save('<div style="text-align: center;">perro</div>', () => 'gato').html).toBe('<div style="text-align: center;">gato</div>')
+    expect(save('<p class="big">perro</p>', () => 'gato').html).toBe('<p class="big">gato</p>')
+    expect(save('<img src="perro.jpg">perro', () => 'gato').html).toBe('<img src="perro.jpg">gato')
+    expect(save('<img src="x.png">uno<br>dos', () => 'otra cosa\ndos').html).toBe('<img src="x.png">otra cosa<br>dos')
+  })
+  it('removing a styled line is refused, never drops its style onto nothing', () => {
+    expect(save('<div style="text-align: center;">perro</div><div>dos</div>', () => 'dos')).toEqual({ refuse: 'formatting' })
+  })
+  it('two lines with one label: the edit pairs with the one it is like, never takes the other\'s style', () => {
+    expect(save('<div style="color:red">Ej: uno</div><div>Ej: dos</div>', () => 'Ej: dos!')).toEqual({ refuse: 'formatting' })
+  })
+  it('removing only the credit line while its recording stays is refused (the attribution link)', () => {
+    expect(save(FIELDS.soundCredit, () => 'window\n[sound:ebiki-ventana.mp3]')).toEqual({ refuse: 'credit' })
+    expect(save(FIELDS.soundCredit, () => 'window')).toEqual({ write: true, html: 'window' })
+  })
+  it('a renamed label is bolded whole, never half', () => {
+    expect(save('<b>Ejemplo</b>: abre', () => 'Ejemplos: abre').html).toBe('<b>Ejemplos:</b> abre')
+  })
+  it('a bold label ending in a space before </b> is still a label', () => {
+    expect(save('<b>Nota:&nbsp;</b>hola', () => 'Nota: adiós').html).toBe('<b>Nota:&nbsp;</b>adiós')
+  })
+})
+
 // Whatever is written reads back as exactly the text the learner typed (would have caught the fused lines).
 describe('round trip: the written field reads back as the typed text', () => {
   const edits = (p) => {

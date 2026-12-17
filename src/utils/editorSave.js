@@ -11,15 +11,16 @@
 //    span, a link...), or a field whose HTML lines cannot be matched to its plain lines while it holds such
 //    formatting, is refused ('formatting'). Furigana, tables, formulas and embeds stay refused as before ('markup').
 // The text of what is written always reads back as exactly what the learner typed (tested).
-// Returns { write: false } | { write: true, html } | { refuse: 'markup' | 'formatting' | 'layout' } ('layout': a list or
-// nested blocks whose lines cannot be matched, holding formatting).
+// Returns { write: false } | { write: true, html } | { refuse: 'markup' | 'formatting' | 'layout' | 'credit' } ('layout':
+// a list or nested blocks whose lines cannot be matched, holding formatting; 'credit': a recording's credit line
+// removed while the recording stays).
 import { fieldHtmlToPlain, escapePlainHtml, hasUnkeepableMarkup, keepFieldImages, fieldImages } from './fieldHtml.js'
 import { splitCardLabel } from './cardLabel.js'
 
 const IMG = /<img\b[^>]*>/gi
 const CREDIT = /<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>/gu
 // A bold LABEL: "<b>Ejemplo:</b>" or "<b>Ejemplo</b>:" (also <strong>, full-width colon). Any other bold is formatting.
-const LABEL_BOLD = String.raw`<(b|strong)>(?:[^<]{1,30}[:：]<\/\2>|[^<]{1,30}<\/\2>(?=\s*[:：]))`
+const LABEL_BOLD = String.raw`<(b|strong)>(?:[^<]{1,30}[:：](?:\s|&nbsp;)*<\/\2>|[^<]{1,30}<\/\2>(?=\s*[:：]))`
 const BOLD_LEAD = new RegExp(String.raw`^(\s*${LABEL_BOLD})`, 'i')
 const WRAP = /^(<(div|p)\b[^>]*>)([\s\S]*)(<\/\2>)$/i
 const isBlock = (html) => WRAP.test(html)
@@ -71,7 +72,8 @@ export const hasRichFormatting = (html) => hasTag(String(html || '')
 // How alike two lines are (0..1): the same "Label:" counts as alike; else the shared start and end.
 function likeness(a, b) {
   const la = splitCardLabel(a), lb = splitCardLabel(b)
-  if (la && lb && la.label.trim().toLowerCase() === lb.label.trim().toLowerCase()) return 1
+  // The same label is alike; two lines with that label are told apart by the text after it.
+  if (la && lb && la.label.trim().toLowerCase() === lb.label.trim().toLowerCase()) return 0.5 + 0.5 * likeness(la.rest, lb.rest)
   const x = a.toLowerCase(), y = b.toLowerCase()
   const max = Math.max(x.length, y.length)
   if (!max) return 1
@@ -102,11 +104,25 @@ function diffLines(a, b) {
     const dels = [], ins = []
     while (k < ops.length && ops[k].op !== 'eq') (ops[k].op === 'del' ? dels : ins).push(ops[k++])
     const pairOf = new Map()
-    let from = 0
-    for (const d of dels) {
-      let best = -1, bestScore = PAIR_MIN
-      for (let x = from; x < ins.length; x++) { const s = likeness(a[d.i], b[ins[x].j]); if (s >= bestScore && (best < 0 || s > bestScore)) { best = x; bestScore = s } }
-      if (best >= 0) { pairOf.set(d, best); from = best + 1 }
+    // As many removed as added lines: each line was rewritten in place (a word replaced by another shares nothing,
+    // and as a removal plus an addition its line's style and picture were lost or moved).
+    if (dels.length === ins.length) dels.forEach((d, x) => pairOf.set(d, x))
+    else {
+      // Otherwise the in-order pairing with the most likeness in total (only pairs at least PAIR_MIN alike): a
+      // first-come pick paired a line with the first one sharing its label, not the one the learner edited.
+      const sc = (p, q) => { const s = likeness(a[dels[p].i], b[ins[q].j]); return s >= PAIR_MIN ? s : -1 }
+      const P = dels.length, Q = ins.length
+      const best = Array.from({ length: P + 1 }, () => new Array(Q + 1).fill(0))
+      for (let p = P - 1; p >= 0; p--) for (let q = Q - 1; q >= 0; q--) {
+        const s = sc(p, q)
+        best[p][q] = Math.max(best[p + 1][q], best[p][q + 1], s >= 0 ? s + best[p + 1][q + 1] : -Infinity)
+      }
+      let p = 0, q = 0
+      while (p < P && q < Q) {
+        const s = sc(p, q)
+        if (s >= 0 && best[p][q] === s + best[p + 1][q + 1]) { pairOf.set(dels[p], q); p++; q++ } else if (best[p][q] === best[p + 1][q]) p++
+        else q++
+      }
     }
     // Emit in the new text's order; an unpaired removed line goes before the next paired one.
     let di = 0
@@ -134,11 +150,13 @@ function changedLine(html, line) {
   const body = inner.replace(IMG, '')
   const bold = body.match(BOLD_LEAD)
   const rest = bold ? body.slice(bold[1].length) : body
-  if (hasTag(rest)) return null // any other tag (a second bold, italic, a span...) would be lost
+  if (hasTag(rest.replace(/^<br\s*\/?>$/i, ''))) return null // any other tag (a second bold, italic, a span...) would be lost; Anki's blank line is <div><br></div>
   let text
   if (bold) {
     const label = fieldHtmlToPlain(bold[1]).trimStart()
-    text = line.startsWith(label) ? bold[1] + escapePlainHtml(line.slice(label.length)) : labelize(escapePlainHtml(line))
+    // The same label: "Ejemplos: abre" is a new label, not "Ejemplo" + "s" (half bold).
+    const same = line.startsWith(label) && (/[:：]\s*$/.test(label) || /^\s*[:：]/.test(line.slice(label.length)))
+    text = same ? bold[1] + escapePlainHtml(line.slice(label.length)) : labelize(escapePlainHtml(line))
   } else text = escapePlainHtml(line) // a line that had no bold label keeps its plain look
   return open + leadImgs.join('') + text + tailImgs.join('') + close
 }
@@ -177,11 +195,18 @@ export function planFieldWrite({ html, before, after }) {
       parts.push({ idx: d.i, html: h })
     } else if (d.op === 'del') {
       const seg = editable[d.i]
-      // The audio credit line goes with its recording when the learner removes them (audio deleted stays deleted).
-      if (seg.html.replace(CREDIT, '') === '') continue
+      // The audio credit line goes with its recording when the learner removes both (audio deleted stays deleted).
+      // Alone, it is refused ('credit'): a recording kept without its credit link would break its CC-BY-SA attribution.
+      if (seg.html.replace(CREDIT, '') === '') {
+        const sound = d.i > 0 ? plains[d.i - 1] : ''
+        if (/^\[sound:/.test(sound) && !newLines.includes(sound)) continue
+        return { refuse: 'credit' }
+      }
       const w = seg.html.match(WRAP)
+      // A line's own style (centred, a class) would go with it: refused, never dropped.
+      if (w && !/^<(div|p)>$/i.test(w[1])) return { refuse: 'formatting' }
       const inner = (w ? w[3] : seg.html).replace(IMG, '')
-      if (hasTag(inner.replace(BOLD_LEAD, ''))) return { refuse: 'formatting' }
+      if (hasTag(inner.replace(BOLD_LEAD, '').replace(/<br\s*\/?>/gi, ''))) return { refuse: 'formatting' } // Anki's blank line is <div><br></div>
       const imgs = fieldImages(seg.html)
       // A picture stays (the editor cannot show it, so removing its line is not removing it).
       if (imgs.length) parts.push({ idx: null, html: (w ? w[1] : '') + imgs.join('') + (w ? w[4] : '') })

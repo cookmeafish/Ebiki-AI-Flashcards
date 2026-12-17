@@ -5580,7 +5580,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       })
       return { out, bad }
     }
-    const refuseText = (kind) => t(kind === 'markup' ? 'deck_keepsMarkup' : kind === 'layout' ? 'deck_keepsLayout' : 'deck_keepsFormatting')
+    const refuseText = (kind) => t(kind === 'markup' ? 'deck_keepsMarkup' : kind === 'layout' ? 'deck_keepsLayout' : kind === 'credit' ? 'deck_keepsCredit' : 'deck_keepsFormatting')
     let { out: htmlFields, bad: unkeepable } = buildHtml(editedNote)
     // The status belongs to the card whose editor is open (saveStatusOwnerRef): a slower save of ANOTHER card
     // used to re-enable this card's Save mid-save, or show its "Save failed" here.

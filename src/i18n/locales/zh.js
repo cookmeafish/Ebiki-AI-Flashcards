@@ -927,7 +927,7 @@ export default {
   shareBackReloadBtn: '立即重新加载',
   offlineOtherFolder: '另一个数据文件夹（{dir}）的离线更改仍在等待处理。在你切换回该文件夹并合并或丢弃它们之前，此文件夹的备份和离线模式已暂停。',
   deck_changedSinceEdit: '打开编辑器后，这张卡片在 Anki 中已被更改（例如添加了音频），因此未保存。请复制你的修改，关闭编辑器，重新打开后粘贴。',
-  deck_keepsMarkup: '这张卡片含有注音、表格或其他格式，Ebiki 只能以纯文本编辑，因此未作更改。请在 Anki 中编辑。', deck_keepsFormatting: '你修改的那一行带有格式（粗体或斜体词、颜色、下划线），Ebiki 只能以纯文本编辑，因此卡片未作更改。请在 Anki 中编辑那一行，或先在 Anki 中去掉它的格式，再在这里编辑。', deck_keepsLayout: '这张卡片的排版（列表，或嵌套在其他行中的行）Ebiki 只能以纯文本编辑，因此未作更改。请在 Anki 中编辑。', deck_notSavedFormatting: '未保存：原因见提示信息。', deck_hookOtherMode: '这张卡片在另一个卡组里。切换到那个卡组才能为它制作记忆钩子。',
+  deck_keepsMarkup: '这张卡片含有注音、表格或其他格式，Ebiki 只能以纯文本编辑，因此未作更改。请在 Anki 中编辑。', deck_keepsFormatting: '你修改的那一行带有格式（粗体或斜体词、颜色、下划线），Ebiki 只能以纯文本编辑，因此卡片未作更改。请在 Anki 中编辑那一行，或先在 Anki 中去掉它的格式，再在这里编辑。', deck_keepsLayout: '这张卡片的排版（列表，或嵌套在其他行中的行）Ebiki 只能以纯文本编辑，因此未作更改。请在 Anki 中编辑。', deck_keepsCredit: '只要录音还在，它的署名行就必须保留（这是其许可要求的），因此卡片未作更改。要删除录音，请把两行都删掉，或者把署名行放回去。', deck_notSavedFormatting: '未保存：原因见提示信息。', deck_hookOtherMode: '这张卡片在另一个卡组里。切换到那个卡组才能为它制作记忆钩子。',
   deck_loadFailed: '无法从 Anki 载入“{deck}”的卡片。如果 Anki 正显示一个窗口，请先回应它，然后重新选择该卡组。',
   mode_gone: '那个卡组的设置已不存在，所以文件没有添加。',
   mode_removeFailed: '卡组设置已删除，但其文件夹“{name}”无法删除：里面有文件正被其他程序打开。请关闭后手动删除该文件夹。',

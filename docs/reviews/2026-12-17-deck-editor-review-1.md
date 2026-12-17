@@ -132,3 +132,18 @@ open-block tag that has no close, or move the field to the fallback path when `f
 | 6 c, d: the fallback turns raw newlines into `<br>` and bolds every label-shaped line | Accepted (low, as before this change) | The fallback is the old rebuild, used only for a field whose lines cannot be matched and which holds no formatting. |
 | 6 e: `x<br><i>x</i>` saved as `x` is refused | Accepted (safe) | Removing the italic line would lose formatting; refusing is the rule. |
 | 6 f: a changed line's `&nbsp;` is written as a space | Accepted (low) | The editor shows it as a space; unchanged lines keep theirs. |
+
+
+## Confirm pass on 77ee7ea55 (2026-12-17)
+
+The reviewer reran its scripts against the fixed code: findings 1, 2, 3, 4, 5 and 6b confirmed fixed (every write in
+its scripts reads back as the typed text). **Verdict: not safe to merge yet**, five new findings, all in the new code:
+
+| Finding | Verdict | Fix and proof (each test fails on 77ee7ea55) |
+|---|---|---|
+| A1 (medium) a styled line (`<div style>`, `<p class>`) whose text is replaced lost its style: the pairing read it as a removal plus an addition | Confirmed, fixed | As many removed as added lines between unchanged ones are rewrites in place (paired by position); a removed line whose wrapper has its own style is refused. Tests "a line rewritten in place keeps its own style and picture" and "removing a styled line is refused". |
+| A2 (medium) two lines with one label: the first one won, so a plain line took the other's style | Confirmed, fixed | Same-label lines are told apart by the text after the label, and the pairing is the in-order one with the most likeness in total (no first-come pick). Test "two lines with one label". |
+| B (medium) removing only the credit line dropped the CC-BY-SA link while the recording stayed | Confirmed, fixed | The credit goes only with its recording; removed alone, the save is refused with its own message (`deck_keepsCredit`, four locales). Test "removing only the credit line while its recording stays is refused". |
+| C (low/medium) a picture moved below a replaced word | Confirmed, fixed | The in-place pairing of A1. Test cases `<img src="perro.jpg">perro` and two pictures. |
+| D (low) a renamed label was half bold | Confirmed, fixed | The kept bold needs the same label followed by its colon. Test "a renamed label is bolded whole". |
+| E (low) `<b>Nota:&nbsp;</b>` was no longer a label | Confirmed, fixed | `LABEL_BOLD` allows spaces after the colon. Test "a bold label ending in a space before </b>". |

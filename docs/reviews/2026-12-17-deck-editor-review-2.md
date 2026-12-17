@@ -50,3 +50,17 @@ Not verified by the reviewer: named entities decoded by the browser's DOMParser 
 | 6 (low) changed-since check covered only the list copy's writes | Confirmed, fixed | `already` and `moved` are computed over every field the learner changed (App.jsx `saveEditNoteNow`). Not unit tested (App wiring); covered by reading and the real-app check. |
 | 7 (low) case C did not prove "not written" | Confirmed, fixed | The check counts `updateNoteFields` per note in the fake Anki; case C asserts the back was never written, case D that the untouched front was not. 18/18. |
 | UI note: the message covers Save on a phone | Accepted (not this change) | The app's shared message placement; unchanged here. |
+
+
+## Confirm pass on 77ee7ea55 (2026-12-17)
+
+The reviewer reran its scripts and confirmed all seven fixes (1 to 7; for 7 it noted no positive control that the
+counter saw D's own write, live by reading the code). **Verdict: not safe to merge yet**, one regression from the fix
+for finding 3:
+
+| Finding | Verdict | Fix and proof (each test fails on 77ee7ea55) |
+|---|---|---|
+| N1 (medium, regression) Anki's blank line `<div><br></div>` could not be deleted or typed into ("bold or italic words") | Confirmed, fixed | The `<br>` of a blank line is not formatting, in the removal and the change checks; and equal counts of removed and added lines are rewrites in place. Test "Anki's blank line can be deleted or typed into" (all four of its rows). |
+| N2 (low) an edited line that shares nothing with its original put its picture on a line of its own | Confirmed, fixed | The in-place pairing. Test case `<img src="x.png">uno<br>dos`. |
+| N3 emptying a field with an italic line is refused | Accepted | The rule: removing a formatted line is refused. |
+| Angle B again: 20 of 50 ordinary edits refused (18 before): the 2 extra are a whole-line bold heading with no colon, now refused instead of silently un-bolded; the 6 list refusals now name the layout. Anki-made blank lines were refused (N1, now fixed). | Accepted | Ebiki-made backs: 0 refusals apart from editing the credit text. |
