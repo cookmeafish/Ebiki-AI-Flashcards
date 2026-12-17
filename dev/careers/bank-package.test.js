@@ -5,11 +5,12 @@ import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { buildBank, validateShipped } from './bankBuild.mjs'
+import { buildBank, validateShipped, courseSideData } from './bankBuild.mjs'
 import { outlineGrams, verbatimProblems } from './verbatim.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC = path.resolve(HERE, '..', '..', 'public', 'careers')
+const SOURCES = path.join(HERE, 'sources')
 const readDir = (dir) => Object.fromEntries(fs.readdirSync(dir).filter((f) => /^q-\d+-\d+\.json$/.test(f)).map((f) => [f, fs.readFileSync(path.join(dir, f), 'utf8')]))
 
 const banks = fs.readdirSync(PUBLIC).filter((id) => fs.existsSync(path.join(PUBLIC, id, 'bank', 'manifest.json')))
@@ -25,7 +26,8 @@ describe('every shipped bank in public/careers', () => {
       const pkg = JSON.parse(fs.readFileSync(path.join(PUBLIC, `${id}.json`), 'utf8'))
       expect(manifest.course).toBe(id)
       // 10 per card, or 6 to 9 for a card whose reason the manifest records (a hand edit down to 6 fails).
-      expect(validateShipped({ manifest, files: readDir(dir), pkg })).toEqual([])
+      // Judged with the course-side data the build used (card paths for C22's overview rule, card-named acronyms for C14).
+      expect(validateShipped({ manifest, files: readDir(dir), pkg, ...courseSideData(path.join(SOURCES, id)) })).toEqual([])
       const listed = new Set(Object.values(manifest.objectives).map((o) => o.file))
       expect(Object.keys(readDir(dir)).filter((f) => !listed.has(f))).toEqual([])
     }, 60_000) // every check over every shipped question (2,338 in rev 9): about 3 s alone, past 5 s under the full parallel suite

@@ -21,7 +21,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { buildBank, cardPathsFrom } from './bankBuild.mjs'
+import { buildBank, courseSideData } from './bankBuild.mjs'
 import { outlineGrams, verbatimProblems, proseProblems } from './verbatim.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -93,17 +93,8 @@ if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) {
   else if (f.endsWith('.json')) previous.files[f] = fs.readFileSync(path.join(OUT, f), 'utf8')
 }
 
-// The outline place of every card (the newest review pass per cards/<prefix>-cards[.rN].json), for C22's overview rule.
-const cardsDir = path.join(SRC, 'cards')
-const newestCards = new Map()
-for (const f of fs.existsSync(cardsDir) ? fs.readdirSync(cardsDir) : []) {
-  const m = f.match(/^(\w+)-cards(?:\.r(\d+))?\.json$/); if (!m) continue
-  const pass = Number(m[2] || 0)
-  if (!newestCards.has(m[1]) || newestCards.get(m[1]).pass < pass) newestCards.set(m[1], { f, pass })
-}
-const cardAcrFile = path.join(bankDir, 'card-acronyms.json')
-const cardAcronyms = fs.existsSync(cardAcrFile) ? readJson(cardAcrFile).acronyms || {} : {}
-const cardPaths = cardPathsFrom([...newestCards.values()].flatMap((x) => readJson(path.join(cardsDir, x.f))))
+// The outline place of every card (C22's overview rule) and the acronyms card backs name (C14).
+const { cardPaths, cardAcronyms } = courseSideData(SRC)
 const r = buildBank({ courseId: id, pkg, sources, stamps, chapters, findCopies, phrases, allowShort, shortReasons, shared, preview, previous, tellsJudged, tellsFail, cardPaths, cardAcronyms })
 for (const w of r.warnings) console.log(`warn ${w}`)
 for (const p of r.problems) console.log(p)
