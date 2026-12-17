@@ -171,3 +171,14 @@ All five third-pass rows confirmed fixed; crossing label pairs, three-line label
 | 3 (low) a line moved past its picture leaves the picture behind | Accepted | The picture stays in place; nothing lost. Regression guard "a picture never joins a line moved from elsewhere" (passes on both). |
 | 4 (low) a 1x1 stretch is always a rewrite in place | Accepted, by design | One line replaced by one line in the same spot is that line rewritten; documented in the code comment. |
 | 5 (low) a duplicated recording lost its credit | Confirmed, fixed | The credit goes only when no copy of its recording is left. Test "a credit stays while a copy of its recording stays". |
+
+## Fifth pass on 666afcd93 (2026-12-17)
+
+Fourth-pass findings 1, 2 and 5 confirmed fixed. Nothing lost or corrupted; what remained is where a kept picture lands.
+**Verdict: not safe to merge yet** (finding 1):
+
+| Finding | Verdict | Fix and proof (each test fails on 666afcd93) |
+|---|---|---|
+| 1 (medium) a picture carried on a near-zero likeness tie | Confirmed, fixed | A picture joins the new line only when that line is clearly like its own (at least 0.3) and strictly more like it than any other removed line; otherwise it keeps its own line at its place. Test "a near tie never carries a picture" (its three rows). |
+| 2 (low/medium) a line moved in from another stretch took a picture through the 1x1 rule | Confirmed, fixed | A new line sharing a label with, or clearly like, a line removed in another stretch is never a rewrite in place, and never receives a picture. Test "a line moved in from elsewhere is never a rewrite in place". |
+| 3 (low, by design) 1x1 rewrites keep a centred style; a picture left above a moved line; crossing same-label pairs put pictures on their own lines | Accepted | Conservative; nothing lost. |

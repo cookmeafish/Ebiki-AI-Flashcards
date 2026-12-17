@@ -85,3 +85,13 @@ to 8b95; 6 extra refusals, all a centred line edited with its neighbour (the doc
 | Finding | Verdict | Fix and proof |
 |---|---|---|
 | P1 (medium) two lines edited at once moved a captioned picture onto a line of its own (an extra blank line on reopening) | Confirmed, fixed | The picture joins the new line that took its line's place (review 1, fourth pass, finding 2). Test "a picture stays with the line that took its line's place" (both of its rows; fails on 56db14e61). |
+
+## Fifth pass on 666afcd93 (2026-12-17)
+
+**Verdict: safe to merge: yes.** P1 confirmed fixed (reads back as typed). Multi-line sweep: 0 read-back failures;
+the stricter label rule refuses no Ebiki-made back (two `Ejemplo:` lines edited, swapped, deleted, added: same output as
+8b95); removing a credit while keeping its recording inside a line is now correctly refused.
+
+| Finding | Verdict | Note |
+|---|---|---|
+| Q1 (low) a picture whose own line is deleted, or whose caption is fully rewritten or moved, keeps a line of its own (shown as an empty line in the editor) | Accepted | The safe choice: a picture is never given to a line it may not belong to (review 1 showed every such guess can be wrong); nothing is lost. After review 1's fifth pass a caption rewritten with no word in common also keeps the picture on its own line (test updated). |

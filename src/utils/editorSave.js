@@ -82,6 +82,8 @@ function likeness(a, b) {
   return (p + q) / max
 }
 
+const PAIR_MIN = 0.3 // "clearly alike": the share of a line kept at its start and end
+
 // Line diff (LCS): ops 'eq' (orig i = new j), 'chg' (orig i became new j), 'del' (orig i), 'ins' (new j), in order.
 function diffLines(a, b) {
   const n = a.length, m = b.length
@@ -98,6 +100,10 @@ function diffLines(a, b) {
   // Between unchanged lines, a removed line and an added one are a CHANGE only when they are alike (the same label, or
   // most of the text), paired in order: paired by position, an edit took another line's bold label or picture.
   const out = []
+  const allDels = ops.filter((o) => o.op === 'del').map((o) => o.i)
+  const labelOf = (t) => { const l = splitCardLabel(t); return l ? l.label.trim().toLowerCase() : null }
+  // A new line that looks like a line removed in ANOTHER stretch was moved there, not written in place of its neighbour.
+  const movedIn = (j, own) => allDels.some((i) => !own.includes(i) && ((labelOf(b[j]) != null && labelOf(b[j]) === labelOf(a[i])) || likeness(a[i], b[j]) >= PAIR_MIN))
   for (let k = 0; k < ops.length;) {
     if (ops[k].op === 'eq') { out.push(ops[k++]); continue }
     const dels = [], ins = []
@@ -107,7 +113,7 @@ function diffLines(a, b) {
     // rewritten here, or lines sharing a "Label:" (wherever they moved, the closest text after the label first).
     // Anything else is a removal plus an addition: a removed line with formatting is refused, its picture is kept.
     const pairOf = new Map() // del index -> ins index
-    if (dels.length === 1 && ins.length === 1) pairOf.set(0, 0)
+    if (dels.length === 1 && ins.length === 1) { if (!movedIn(ins[0].j, [dels[0].i])) pairOf.set(0, 0) }
     else {
       // A label pairs only when it is on ONE removed and ONE added line here (with more, which one was edited is
       // a guess: a review found the guess giving a line another line's style).
@@ -128,8 +134,9 @@ function diffLines(a, b) {
     const unpaired = dels.map((_, p) => p).filter((p) => !pairOf.has(p))
     unpaired.forEach((p) => {
       if (p >= ins.length || delOf.has(p)) return
+      // Only a clear match carries it (a tie, or a shared last letter, is a guess: the picture keeps its own line).
       const mine = likeness(a[dels[p].i], b[ins[p].j])
-      if (unpaired.every((o) => o === p || likeness(a[dels[o].i], b[ins[p].j]) <= mine)) { dels[p] = { ...dels[p], into: ins[p].j }; ins[p] = { ...ins[p], from: dels[p].i } }
+      if (mine >= PAIR_MIN && !movedIn(ins[p].j, dels.map((d) => d.i)) && unpaired.every((o) => o === p || likeness(a[dels[o].i], b[ins[p].j]) < mine)) { dels[p] = { ...dels[p], into: ins[p].j }; ins[p] = { ...ins[p], from: dels[p].i } }
     })
     const done = new Set()
     const flush = (upTo) => dels.forEach((d, p) => { if (p < upTo && !pairOf.has(p) && !done.has(p)) { done.add(p); out.push(d) } })

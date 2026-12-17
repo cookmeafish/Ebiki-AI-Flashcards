@@ -211,8 +211,18 @@ describe('fourth-pass cases', () => {
     const f = 'dog<br><img src="a.jpg"> a picture caption<br>hound'
     expect(save(f, () => 'dog x\n a picture caption x\nhound').html).toBe('dog x<br><img src="a.jpg"> a picture caption x<br>hound')
     expect(save(f, () => 'dog\n a picture caption x\nhound x').html).toBe('dog<br><img src="a.jpg"> a picture caption x<br>hound x')
-    expect(save('<img src="perro.jpg">perro<br>un animal', () => 'gato\nun felino').html).toBe('<img src="perro.jpg">gato<br>un felino')
-    expect(save('<div><img src="p.jpg">perro</div><div>animal</div>', () => 'gato\nfelino').html).toBe('<div><img src="p.jpg">gato</div><div>felino</div>')
+    // A caption rewritten with no word in common is a guess: the picture keeps its own line at its place.
+    expect(save('<img src="perro.jpg">perro<br>un animal', () => 'gato\nun felino').html).toBe('<img src="perro.jpg"><br>gato<br>un felino')
+  })
+  it('a near tie never carries a picture (fifth pass)', () => {
+    expect(save('<img src="perro.jpg">perro<br>gato<br>pez', () => 'felino\ntrucha').html).not.toMatch(/<img[^>]*>felino/)
+    expect(save('<div><img src="perro.jpg">perro</div><div>gato</div><div>pez</div>', () => 'felino\ntrucha').html).not.toMatch(/<img[^>]*>felino/)
+    expect(save('<img src="perro.jpg">perro<br>animal', () => 'gato').html).not.toMatch(/<img[^>]*>gato/)
+  })
+  it('a line moved in from elsewhere is never a rewrite in place (fifth pass)', () => {
+    const r = save('<img src="perro.jpg">perro<br>casa<br>Nota: algo', () => 'Nota: algo nuevo\ncasa').html
+    expect(r).not.toMatch(/<img[^>]*>Nota/)
+    expect(r).toContain('<img src="perro.jpg">')
   })
   it('a picture never joins a line moved from elsewhere', () => {
     const r = save('<img src="p.jpg">perro<br>una frase<br>fin', () => 'una frase larga\ngato\nfin').html
