@@ -201,8 +201,14 @@ export function planFieldWrite({ html, before, after }) {
     if (out === orig) return { write: false }
     // A recording's credit link (CC-BY-SA) the rebuild could not put back (a credit nested inside another block):
     // refused, never written as plain text.
-    const links = orig.match(/<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*(<a[^>]*>[^<]*<\/a>)/gu) || []
-    if (links.some((piece) => !out.includes(piece.replace(/^[\s\S]*?(<a\b)/i, '$1')))) return { refuse: 'credit' }
+    // Counted per link (two recordings may share one), and only for a credit whose own recording is still in the
+    // field: a recording the learner deleted takes its credit with it, as on the line-matched path.
+    const need = new Map()
+    for (const m of orig.matchAll(/(\[sound:[^\]]+\])?(?:\s|&nbsp;|<br\s*\/?>|<\/?div[^>]*>)*<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*(<a[^>]*>[^<]*<\/a>)/gu)) {
+      if (m[1] && !out.includes(m[1])) continue
+      need.set(m[2], (need.get(m[2]) || 0) + 1)
+    }
+    for (const [link, n] of need) if (out.split(link).length - 1 < n) return { refuse: 'credit' }
     return { write: true, html: out }
   }
   const editable = segs.slice(0, end)

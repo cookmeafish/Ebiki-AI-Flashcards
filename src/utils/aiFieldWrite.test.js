@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { restoreAudioLines, planAiFieldWrite, planMergeField, fieldPlain, copyableText } from './aiFieldWrite'
+import { keepFieldImages } from './fieldHtml'
 
 // Invented cards (never the owner's).
 const CREDIT = '<div>\u{1F50A} <a href="https://example.org/f">Speaker · CC BY-SA</a></div>'
@@ -164,6 +165,12 @@ describe('STATUS item 5: a merge dropping a second recording', () => {
     expect(r.html).not.toContain('dostres')
     expect(r.html).toContain('dos tres')
   })
+  // Only between two words: punctuation, scripts written without spaces and entities join as before.
+  for (const [glued, joined] of [['(dos[sound:b.mp3])', '(dos)'], ['dos[sound:b.mp3].', 'dos.'], ['今日[sound:b.mp3]は', '今日は'], ['dos&nbsp;[sound:b.mp3]tres', 'dos&nbsp;tres']]) {
+    it(`(c) ${glued} gets no space`, () => {
+      expect(keepFieldImages(`[sound:a.mp3]${c(1)}${glued}`, [], { oneSound: true, sounds: false })).toBe(`[sound:a.mp3]${c(1)}${joined}`)
+    })
+  }
 })
 
 describe('a merge dropping a second recording never fuses the lines around it', () => {

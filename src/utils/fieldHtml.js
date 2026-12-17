@@ -89,7 +89,11 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
       const lineAfter = after !== '' && !/^(?:<br\s*\/?>|<\/?(?:div|p)\b[^>]*>)/i.test(after)
       if (separated) return lineBefore && lineAfter ? '<br>' : ''
       // Inline, glued between two words ("dos[sound:b]tres", the play button between them): they stay two words.
-      return /[^\s>]$/.test(before) && /^[^\s<]/.test(after) ? ' ' : ''
+      // Only letters or digits on both sides, never a script written without spaces (Han, kana, Thai...), nor next
+      // to punctuation or an entity, where the old join was right.
+      const noSpaces = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u
+      const l = before.slice(-1), r = after.slice(0, 1)
+      return /[\p{L}\p{N}]/u.test(l) && /[\p{L}\p{N}]/u.test(r) && !noSpaces.test(l) && !noSpaces.test(r) ? ' ' : ''
     })
   }
   // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.

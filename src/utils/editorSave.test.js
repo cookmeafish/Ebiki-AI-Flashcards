@@ -292,6 +292,19 @@ describe('a credit nested inside another block never loses its link', () => {
       expect(r.refuse === 'credit' || (r.write && r.html.includes(link))).toBe(true)
     })
   }
+  it('two recordings sharing one credit link: both links kept, or refused', () => {
+    const html = `<div>uno<br>[sound:a.mp3]<div>\u{1F50A}&nbsp;${link}</div>[sound:b.mp3]<br><div>\u{1F50A}&nbsp;${link}</div></div><div>tres</div>`
+    const r = save(html, (p) => p.replace('tres', 'TRES'))
+    expect(r.refuse === 'credit' || (r.write && r.html.split(link).length - 1 === 2)).toBe(true)
+  })
+  it('the learner deleting a nested recording AND its credit is written, as on the line-matched path', () => {
+    const html = `<div>uno<br>[sound:a-invented.mp3]<div>\u{1F50A}&nbsp;${link}</div></div><div>tres</div>`
+    const r = save(html, (p) => p.split('\n').filter((l) => !/sound:|\u{1F50A}/u.test(l)).join('\n'))
+    expect(r.write).toBe(true)
+    expect(r.html).not.toContain('sound:')
+    expect(r.html).toContain('uno')
+    expect(r.html).toContain('tres')
+  })
 })
 
 describe('a credit Anki wrapped with a trailing <br> keeps its link', () => {
