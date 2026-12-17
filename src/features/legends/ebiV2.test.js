@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { shapeEbiV2, localText, ebiV2Average, ebiV2Url, EBI_V2_EMOTES } from './ebiV2'
+import { shapeEbiV2, localText, ebiV2Average, ebiV2Url, EBI_V2_EMOTES, shapeEbiIdeas, ebiIdeaUrl } from './ebiV2'
 
 describe('Ebi v2 styles from verdicts.json', () => {
   it('keeps safe ids in file order with their scores, verdict and reasons', () => {
@@ -44,6 +44,29 @@ describe('Ebi v2 styles from verdicts.json', () => {
         expect(svg.trim().endsWith('</svg>'), `${s.id}/${e} ends with </svg>`).toBe(true)
         expect(/<image\b|<script\b|\bhref\s*=\s*["'](?!#)|url\((?!#)/i.test(svg), `${s.id}/${e} loads nothing`).toBe(false)
       }
+    }
+  })
+})
+
+describe('Ebi ideas (one pose each) from ideas.json', () => {
+  it('keeps safe ids in file order, reads an { ideas } wrapper', () => {
+    expect(shapeEbiIdeas({ ideas: { 'tide-ink': { name: 'Tide ink', family: 'media' }, '../x': {}, bad: 3 } })).toEqual([{ id: 'tide-ink', name: 'Tide ink', idea: '', family: 'media' }])
+    expect(shapeEbiIdeas({ ok: {} }).map((s) => s.id)).toEqual(['ok'])
+    expect(shapeEbiIdeas(null)).toEqual([])
+    expect(ebiIdeaUrl('ok')).toBe('/assets/ebi-v2/ideas/ok.svg')
+  })
+  it('every idea on disk is one safe, well-formed SVG, no id twice with a finished style', () => {
+    const file = path.resolve('public/assets/ebi-v2/ideas.json')
+    if (!fs.existsSync(file)) return
+    const ideas = shapeEbiIdeas(JSON.parse(fs.readFileSync(file, 'utf8')))
+    const styles = new Set(shapeEbiV2(JSON.parse(fs.readFileSync(path.resolve('public/assets/ebi-v2/verdicts.json'), 'utf8'))).map((s) => s.id))
+    for (const s of ideas) {
+      expect(styles.has(s.id), `${s.id} is not also a finished style`).toBe(false)
+      const p = path.join(path.resolve('public'), ebiIdeaUrl(s.id))
+      expect(fs.existsSync(p), `ideas/${s.id}.svg`).toBe(true)
+      const svg = fs.readFileSync(p, 'utf8')
+      expect(svg.trim().endsWith('</svg>'), `${s.id} ends with </svg>`).toBe(true)
+      expect(/<image\b|<script\b|\bhref\s*=\s*["'](?!#)|url\((?!#)|<text\b/i.test(svg), `${s.id} loads nothing, no text`).toBe(false)
     }
   })
 })

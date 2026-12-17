@@ -37,6 +37,21 @@ export function shapeEbiV2(json) {
 }
 
 export const ebiV2Url = (style, emote) => `${EBI_V2_DIR}/${style}/${emote}.svg`
+
+// IDEAS (the owner, 2026-12-17: "lets make 1 variation of each artstyle/character style", then "make me 100 each
+// different"): one default pose per style, shown in the asset view's "All styles" picker so the owner picks favourites
+// by eye; only picked ones get the full 14 emotes. ideas.json = { ideas: { <id>: { name, idea, family } } } (or the
+// map itself), files at ideas/<id>.svg. Same id safety as the styles; file order kept.
+export function shapeEbiIdeas(json) {
+  const src = json && typeof json === 'object' && !Array.isArray(json) ? (json.ideas && typeof json.ideas === 'object' ? json.ideas : json) : {}
+  const out = []
+  for (const [id, s] of Object.entries(src)) {
+    if (!SAFE_ID.test(id) || !s || typeof s !== 'object' || Array.isArray(s)) continue
+    out.push({ id, name: s.name ?? id, idea: s.idea ?? '', family: text(s.family) })
+  }
+  return out
+}
+export const ebiIdeaUrl = (id) => `${EBI_V2_DIR}/ideas/${id}.svg`
 // The average of the scores given (one decimal), or null with none.
 export function ebiV2Average(scores) {
   const v = Object.values(scores || {}).filter((n) => Number.isFinite(n))

@@ -28,7 +28,7 @@ const demoVars = (ability, fx) => ({ n: 2, ...(fxDemoFor(ability, fx)?.fxVars ||
 import { SHRIMP, DEFAULT_SHRIMP, IDLE_SHRIMP, shrimpUrl } from '../../config/shrimp'
 import { S } from '../../styles/theme'
 import { platform } from '../../platform'
-import { EBI_V2_DIR, EBI_V2_EMOTES, EBI_V2_AXES, EBI_V2_PREFIX, shapeEbiV2, localText, ebiV2Url, ebiV2Average } from './ebiV2'
+import { EBI_V2_DIR, EBI_V2_EMOTES, EBI_V2_AXES, EBI_V2_PREFIX, shapeEbiV2, localText, ebiV2Url, ebiV2Average, shapeEbiIdeas, ebiIdeaUrl } from './ebiV2'
 import { useNavEntry, activityBusyNow } from '../registry'
 import RaidRun from './RaidRun'
 import BossFamilies from './BossFamilies' // EXPERIMENTAL boss families tab (removal list: families.js)
@@ -120,21 +120,26 @@ const EBI_ALL = 'all'
 const ebiChoices = (v2 = []) => [EBI_CURRENT, ...v2.map((s) => EBI_V2_PREFIX + s.id), ...EBI_DRAFTS.candidates.map((c) => c.id), EBI_ALL]
 function readEbiPick() {
   const v = platform.kv.get(EBI_PICK_KEY)
-  return v && (ebiChoices().includes(v) || v.startsWith(EBI_V2_PREFIX)) ? v : EBI_CURRENT
+  return v && (ebiChoices().includes(v) || v.startsWith(EBI_V2_PREFIX) || v.startsWith(EBI_IDEA_PREFIX)) ? v : EBI_CURRENT
 }
+// One-pose ideas (ebiV2.js shapeEbiIdeas) are picked as `idea:<id>`, opened from the All styles picker.
+const EBI_IDEA_PREFIX = 'idea:'
 function EbiDrafts({ t, stepRef, onPick }) {
   const [pick, setPickState] = useState(readEbiPick)
   const [v2, setV2] = useState(null) // null = loading; [] = none drawn yet
+  const [ideas, setIdeas] = useState(null)
   const [olderOpen, setOlderOpen] = useState(() => platform.kv.get('ebiki-ebi-older-open') === '1')
   useEffect(() => {
     let live = true
-    fetch(`${EBI_V2_DIR}/verdicts.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((j) => { if (live) setV2(shapeEbiV2(j)) })
+    const get = (f) => fetch(`${EBI_V2_DIR}/${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    get('verdicts.json').then((j) => { if (live) setV2(shapeEbiV2(j)) })
+    get('ideas.json').then((j) => { if (live) setIdeas(shapeEbiIdeas(j)) })
     return () => { live = false }
   }, [])
   useEffect(() => {
     if (v2 && pick.startsWith(EBI_V2_PREFIX) && !v2.some((s) => EBI_V2_PREFIX + s.id === pick)) setPickState(EBI_CURRENT)
-  }, [v2, pick])
+    if (ideas && pick.startsWith(EBI_IDEA_PREFIX) && !ideas.some((s) => EBI_IDEA_PREFIX + s.id === pick)) setPickState(EBI_CURRENT)
+  }, [v2, ideas, pick])
   const lang = (typeof document !== 'undefined' && document.documentElement.lang) || 'en'
   // Ebi's Help hears which variation is on screen.
   useEffect(() => { onPick?.(pick) }, [pick]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -244,7 +249,17 @@ function EbiDrafts({ t, stepRef, onPick }) {
     )
   }
   const v2Of = (id) => (v2 || []).find((s) => EBI_V2_PREFIX + s.id === id)
-  const label = (id) => v2Of(id) ? (localText(v2Of(id).name, lang) || v2Of(id).id) : id === EBI_CURRENT ? t('lg_ebiDraftsCurrent') : id === EBI_ALL ? t('lg_ebiDraftsAll') : t(EBI_DRAFTS.candidates.find((c) => c.id === id).nameKey)
+  const ideaOf = (id) => (ideas || []).find((s) => EBI_IDEA_PREFIX + s.id === id)
+  // An idea: its one pose at every size, name and idea; nothing else exists yet (the owner picks favourites first).
+  const ideaCard = (st) => (
+    <Card key={EBI_IDEA_PREFIX + st.id} style={{ display: 'grid', gap: 14 }}>
+      {head(localText(st.name, lang) || st.id, localText(st.idea, lang), `${EBI_V2_DIR}/ideas/${st.id}.svg`)}
+      <div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 700 }}>{t('lg_ebiIdeaNote')}</div>
+      {sizes((px) => <img src={ebiIdeaUrl(st.id)} alt="" width={px} height={px} draggable={false} style={{ display: 'block', width: px, height: px }} />)}
+      <img src={ebiIdeaUrl(st.id)} alt="" width={256} height={256} draggable={false} style={{ display: 'block', width: 256, height: 256 }} />
+    </Card>
+  )
+  const label = (id) => ideaOf(id) ? (localText(ideaOf(id).name, lang) || ideaOf(id).id) : v2Of(id) ? (localText(v2Of(id).name, lang) || v2Of(id).id) : id === EBI_CURRENT ? t('lg_ebiDraftsCurrent') : id === EBI_ALL ? t('lg_ebiDraftsAll') : t(EBI_DRAFTS.candidates.find((c) => c.id === id).nameKey)
   const chosen = EBI_DRAFTS.candidates.find((c) => c.id === pick)
   return (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -296,18 +311,23 @@ function EbiDrafts({ t, stepRef, onPick }) {
         // EVERY style (the owner: "I DONT SEE ALL THE PREVIOUS STYLES"): Current, the v2 styles, then every older draft
         // under its own small heading, all the same tile size in one scrollable picker.
         <div data-ebi-picker="" style={{ display: 'grid', gap: 12 }}>
-          {[[EBI_CURRENT, ...(v2 || []).map((st) => EBI_V2_PREFIX + st.id)], EBI_DRAFTS.candidates.map((c) => c.id)].map((ids, gi) => (
-            <div key={gi} style={{ display: 'grid', gap: 8 }}>
-              {gi ? <div data-ebi-older-heading="" style={h}>{t('lg_ebiDraftsOlder', { n: ids.length })}</div> : null}
+          {/* Groups: finished sets; one-pose IDEAS (the owner picks favourites, only those get 14 emotes); older drafts. */}
+          {[['', [EBI_CURRENT, ...(v2 || []).map((st) => EBI_V2_PREFIX + st.id)]],
+            ['ideas', (ideas || []).map((st) => EBI_IDEA_PREFIX + st.id)],
+            ['older', EBI_DRAFTS.candidates.map((c) => c.id)]].filter(([, ids]) => ids.length).map(([g, ids]) => (
+            <div key={g || 'sets'} data-ebi-group={g || 'sets'} style={{ display: 'grid', gap: 8 }}>
+              {g === 'ideas' ? <div data-ebi-ideas-heading="" style={{ display: 'grid', gap: 2 }}><div style={h}>{t('lg_ebiIdeasHeading', { n: ids.length })}</div><div style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 600 }}>{t('lg_ebiIdeasSub')}</div></div>
+                : g ? <div data-ebi-older-heading="" style={h}>{t('lg_ebiDraftsOlder', { n: ids.length })}</div> : null}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 12 }}>
                 {ids.map((id) => {
                   const st = v2Of(id)
+                  const idea = ideaOf(id)
                   const avg = st ? ebiV2Average(st.scores) : null
                   return (
                     <button key={id} type="button" onClick={() => setPick(id)} data-ebi-style={id} className="ui-card ui-lift"
                       style={{ display: 'grid', gap: 6, justifyItems: 'center', alignContent: 'start', padding: '12px 8px', borderRadius: RADIUS.md, cursor: 'pointer',
                         border: `2px solid ${st ? C.purple : C.border}`, background: C.surface, color: C.ink, font: 'inherit' }}>
-                      {st ? <img src={ebiV2Url(st.id, 'default')} alt="" width={80} height={80} draggable={false} style={{ display: 'block', width: 80, height: 80 }} />
+                      {st || idea ? <img src={st ? ebiV2Url(st.id, 'default') : ebiIdeaUrl(idea.id)} alt="" width={80} height={80} draggable={false} style={{ display: 'block', width: 80, height: 80 }} />
                         : id === EBI_CURRENT ? current(DEFAULT_SHRIMP, 80) : img(id, 'default', 80)}
                       <span style={{ fontWeight: 800, fontSize: 13.5, textAlign: 'center', overflowWrap: 'anywhere' }}>{label(id)}</span>
                       {avg != null ? <span style={{ fontSize: 11.5, fontWeight: 700, color: C.inkDim }}>{t('lg_ebiV2Average', { n: avg })}</span> : null}
@@ -319,7 +339,7 @@ function EbiDrafts({ t, stepRef, onPick }) {
           ))}
         </div>
       )
-        : v2Of(pick) ? v2Card(v2Of(pick)) : chosen ? draftCard(chosen) : currentCard()}
+        : ideaOf(pick) ? ideaCard(ideaOf(pick)) : v2Of(pick) ? v2Card(v2Of(pick)) : chosen ? draftCard(chosen) : currentCard()}
     </div>
   )
 }
