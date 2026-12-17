@@ -81,7 +81,7 @@ import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choice
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
 import { decodeEntities, fieldHtmlToPlain, escapePlainHtml, fieldImages, hasUnkeepableMarkup, fieldSounds, keepFieldImages } from './utils/fieldHtml'
 import { planFieldWrite } from './utils/editorSave'
-import { planAiFieldWrite, planMergeField } from './utils/aiFieldWrite'
+import { planAiFieldWrite, planMergeField, restoreAudioLines } from './utils/aiFieldWrite'
 import { recordAiEdit } from './utils/aiEditCounts'
 import CopySuggestion from './features/kit/CopySuggestion'
 import { flattenConfig, diffConfig } from './utils/configDiff'
@@ -5966,7 +5966,9 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         )
         const recommendedFields = { ...currentFields }
         if (hasFieldRec) Object.entries(r.recommendedFields).forEach(([k, v]) => {
-          if (k in recommendedFields) recommendedFields[k] = stripAiDashes(cardText(v)) // content is user-facing; only the echoed front stays verbatim. A list/object as text, never "a,b"/"[object Object]"
+          // The recording the model left out goes back in HERE, so the review shows what Accept saves (it was shown
+          // struck out as removed, then kept on save).
+          if (k in recommendedFields) recommendedFields[k] = restoreAudioLines(note.fields[k]?.value || '', stripAiDashes(cardText(v))) // content is user-facing; only the echoed front stays verbatim. A list/object as text, never "a,b"/"[object Object]"
         })
         // Tags: the AI's list REPLACES the card's whole tag set (Anki tags are space-separated,
         // so inner spaces become hyphens). No recommendedTags = tags unchanged.
@@ -6351,7 +6353,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     const triedIds = new Set(updates.map((u) => u.rec.noteId))
     // Saved recs leave; a refused one is marked (its row shows why and a Copy box); a retried one loses an old mark.
     const dropSaved = () => setDeckAnalyzeRecs((prev) => prev.filter((r) => !savedIds.has(r.noteId)).map((r) => (
-      refusedRecs.has(r.noteId) ? { ...r, refused: refusedRecs.get(r.noteId) } : triedIds.has(r.noteId) && r.refused ? { ...r, refused: null } : r)))
+      refusedRecs.has(r.noteId) ? { ...r, refused: refusedRecs.get(r.noteId), accepted: false } : triedIds.has(r.noteId) && r.refused ? { ...r, refused: null } : r)))
 
     if (failures.length > 0) {
       // Keep failed recs in the queue so the user can retry. Drop successfully-saved ones.
