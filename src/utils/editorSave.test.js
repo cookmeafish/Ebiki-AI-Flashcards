@@ -234,6 +234,17 @@ describe('fourth-pass cases', () => {
   })
 })
 
+// Sixth pass (2026-12-17): a line edited while a look-alike elsewhere is deleted is still edited in place.
+describe('sixth-pass cases', () => {
+  it('editing a line while deleting a similar line elsewhere keeps its style, picture and label', () => {
+    expect(save('<div style="text-align:center">Ej: uno</div><div>x</div><div>Ej: dos</div>', () => 'Ej: uno!\nx').html).toBe('<div style="text-align:center">Ej: uno!</div><div>x</div>')
+    expect(save('<div style="text-align:center">casa</div><div>x</div><div>casas</div>', () => 'casa!\nx').html).toBe('<div style="text-align:center">casa!</div><div>x</div>')
+    expect(save('<img src="a.jpg"><b>Ej:</b> uno<br>x<br><b>Ej:</b> dos', () => 'Ej: uno!\nx').html).toBe('<img src="a.jpg"><b>Ej:</b> uno!<br>x')
+    expect(save('<img src="c.jpg">casa<br>x<br>casas', () => 'casa!\nx').html).toBe('<img src="c.jpg">casa!<br>x')
+    expect(save('<b>Ej</b>: uno<br>x<br><b>Ej</b>: dos', () => 'Ej: uno!\nx').html).toBe('<b>Ej</b>: uno!<br>x')
+  })
+})
+
 // Whatever is written reads back as exactly the text the learner typed (would have caught the fused lines).
 describe('round trip: the written field reads back as the typed text', () => {
   const edits = (p) => {

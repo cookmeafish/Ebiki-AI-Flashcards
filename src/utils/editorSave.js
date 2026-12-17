@@ -103,7 +103,11 @@ function diffLines(a, b) {
   const allDels = ops.filter((o) => o.op === 'del').map((o) => o.i)
   const labelOf = (t) => { const l = splitCardLabel(t); return l ? l.label.trim().toLowerCase() : null }
   // A new line that looks like a line removed in ANOTHER stretch was moved there, not written in place of its neighbour.
-  const movedIn = (j, own) => allDels.some((i) => !own.includes(i) && ((labelOf(b[j]) != null && labelOf(b[j]) === labelOf(a[i])) || likeness(a[i], b[j]) >= PAIR_MIN))
+  // Only when MORE like that line than like its own (a sibling sharing its label, deleted meanwhile, is no move).
+  const movedIn = (j, own) => {
+    const mine = Math.max(0, ...own.map((i) => likeness(a[i], b[j])))
+    return allDels.some((i) => !own.includes(i) && likeness(a[i], b[j]) >= PAIR_MIN && likeness(a[i], b[j]) > mine)
+  }
   for (let k = 0; k < ops.length;) {
     if (ops[k].op === 'eq') { out.push(ops[k++]); continue }
     const dels = [], ins = []

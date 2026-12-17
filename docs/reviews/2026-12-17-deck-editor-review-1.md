@@ -182,3 +182,12 @@ Fourth-pass findings 1, 2 and 5 confirmed fixed. Nothing lost or corrupted; what
 | 1 (medium) a picture carried on a near-zero likeness tie | Confirmed, fixed | A picture joins the new line only when that line is clearly like its own (at least 0.3) and strictly more like it than any other removed line; otherwise it keeps its own line at its place. Test "a near tie never carries a picture" (its three rows). |
 | 2 (low/medium) a line moved in from another stretch took a picture through the 1x1 rule | Confirmed, fixed | A new line sharing a label with, or clearly like, a line removed in another stretch is never a rewrite in place, and never receives a picture. Test "a line moved in from elsewhere is never a rewrite in place". |
 | 3 (low, by design) 1x1 rewrites keep a centred style; a picture left above a moved line; crossing same-label pairs put pictures on their own lines | Accepted | Conservative; nothing lost. |
+
+## Sixth pass on 44b36f9f5 (2026-12-17)
+
+**Verdict: safe to merge: yes.** Fifth-pass findings 1 and 2 confirmed fixed; no input found where a save loses or
+corrupts text or formatting or moves a style, label or picture onto another line's text.
+
+| Finding | Verdict | Fix and proof |
+|---|---|---|
+| (low/medium) `movedIn` un-paired ordinary one-line edits when a similar line elsewhere was deleted (refusals, a picture leaving its caption, a label changing form; six rows) | Confirmed, fixed after the pass | A new line counts as moved in only when it is more like the line removed elsewhere than like its own removed line. Test "editing a line while deleting a similar line elsewhere keeps its style, picture and label" (five of the rows; the italic row is refused by the italic rule itself, as intended). Fails on 44b36f9f5; the fifth-pass moved-line test still passes. |
