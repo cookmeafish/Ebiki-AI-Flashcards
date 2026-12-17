@@ -81,6 +81,9 @@ import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choice
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
 import { decodeEntities, fieldHtmlToPlain, escapePlainHtml, fieldImages, hasUnkeepableMarkup, fieldSounds, keepFieldImages } from './utils/fieldHtml'
 import { planFieldWrite } from './utils/editorSave'
+import { planAiFieldWrite, planMergeField } from './utils/aiFieldWrite'
+import { recordAiEdit } from './utils/aiEditCounts'
+import CopySuggestion from './features/kit/CopySuggestion'
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
 import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries } from './utils/deckRecords'
@@ -6286,6 +6289,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     // deck browser, or in Anki itself) would have that edit silently overwritten. If the re-read
     // fails, write as before rather than block the save.
     const plainOf = (v) => fieldHtmlToPlain(v).trim()
+    const refusedRecs = new Map() // noteId -> refusal kind: the rec stays, marked, with its suggestion to copy
     let fresh = null
     try { fresh = new Map(((await srs.notesInfo(updates.map((u) => u.rec.noteId))) || []).filter((n) => n && n.noteId).map((n) => [n.noteId, n])) } catch { fresh = null }
 
@@ -6313,18 +6317,23 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         if (Object.keys(changed).length > 0) {
           const htmlFields = {}
           const origNote = fresh?.get(rec.noteId) || deckBrowserNotes.find((n) => n.noteId === rec.noteId)
-          let unkeepable = false
-          Object.entries(changed).forEach(([k, v]) => {
-            // A field that carried bold "Label:" lines (every card Ebiki makes) keeps that look;
-            // the suggestion is plain text, and writing it as-is un-bolded every label on the card.
-            const origHtml = String(origNote?.fields?.[k]?.value || '')
-            if (hasUnkeepableMarkup(origHtml)) { unkeepable = true; return } // furigana/tables can't come back from plain text
-            const wasLabeled = /<b>[^<]{1,30}[:：]<\/b>/i.test(origHtml)
-            const html = wasLabeled ? cardBackToHtml(escapePlainHtml(v)) : escapePlainHtml(v).replace(/\n/g, '<br>')
-            htmlFields[k] = keepFieldImages(html, [origHtml]) // the review shows text only; a picture must not vanish on Accept
-          })
-          if (unkeepable) { failures.push({ noteId: rec.noteId, error: t('deck_keepsMarkup') }); continue }
-          await srs.updateNoteFields(rec.noteId, htmlFields); markDeckEdited(rec.noteId)
+          // The Deck editor's rule over each field as it is NOW (utils/aiFieldWrite.js): unchanged lines byte for
+          // byte, bold labels, pictures, the recording and its credit kept; a change that would lose formatting is
+          // refused (the suggestion stays in the list with a Copy button), never flattened.
+          let refusedKind = null
+          for (const [k, v] of Object.entries(changed)) {
+            const r = planAiFieldWrite({ html: String(origNote?.fields?.[k]?.value || ''), after: String(v) })
+            if (r.refuse) { refusedKind = r.refuse; break }
+            if (r.write) htmlFields[k] = r.html
+          }
+          if (refusedKind) {
+            recordAiEdit('bulk', refusedKind)
+            refusedRecs.set(rec.noteId, refusedKind)
+            failures.push({ noteId: rec.noteId, error: t(`doc_status_${refusedKind}`) })
+            continue
+          }
+          if (Object.keys(htmlFields).length) { await srs.updateNoteFields(rec.noteId, htmlFields); markDeckEdited(rec.noteId) }
+          recordAiEdit('bulk', 'applied')
         }
         if (tagsChanged) await srs.setNoteTags(rec.noteId, rec.currentTags || [], finalTags)
         successes.push(rec.noteId)
@@ -6339,7 +6348,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     // (partial) threw away suggestions not reviewed yet, recs a still-running batch appended during
     // the save, and ones accepted after this save took its snapshot.
     const savedIds = new Set(successes)
-    const dropSaved = () => setDeckAnalyzeRecs((prev) => prev.filter((r) => !savedIds.has(r.noteId)))
+    const triedIds = new Set(updates.map((u) => u.rec.noteId))
+    // Saved recs leave; a refused one is marked (its row shows why and a Copy box); a retried one loses an old mark.
+    const dropSaved = () => setDeckAnalyzeRecs((prev) => prev.filter((r) => !savedIds.has(r.noteId)).map((r) => (
+      refusedRecs.has(r.noteId) ? { ...r, refused: refusedRecs.get(r.noteId) } : triedIds.has(r.noteId) && r.refused ? { ...r, refused: null } : r)))
 
     if (failures.length > 0) {
       // Keep failed recs in the queue so the user can retry. Drop successfully-saved ones.
@@ -6936,6 +6948,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     let merged = 0
     const mergedKeys = new Set()
     const mergeDeletedIds = new Set() // notes the merges deleted (an editor open on one of them closes)
+    const refusedGroups = new Map() // dupGroupKey -> refusal kind (the group stays, with its merged text to copy)
 
     for (const g of toCommit) {
       try {
@@ -6974,30 +6987,36 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
           if (lostField) { failures.push({ noteIds: g.noteIds, error: t('deck_mergeOtherType') }); continue }
         }
         const htmlFields = {}
-        // A field whose originals had bold "Label:" lines (every card Ebiki makes) keeps them: the merge
-        // is plain text, and writing it back with bare <br>s un-bolded the whole back.
-        const hadLabels = (name) => g.noteIds.some((id) => /<b>[^<]{1,30}[:：]<\/b>/i.test(String(noteById.get(id)?.fields?.[name]?.value || '')))
         const origs = (name) => g.noteIds.map((id) => String(noteById.get(id)?.fields?.[name]?.value || ''))
         const keepHtml = (name) => String(noteById.get(keepId)?.fields?.[name]?.value || '')
         // Only fields whose text CHANGES are rewritten (every field used to be, as plain text: formatting,
         // furigana and images on untouched fields were stripped). A field the merge would EMPTY is left alone.
-        let refused = false
+        let refused = null
         const fieldNames = new Set([...Object.keys(g.mergedFields || {}), ...Object.keys(noteById.get(keepId)?.fields || {})])
         for (const k of fieldNames) {
           const v = g.mergedFields?.[k]
           const changed = v != null && String(v).trim() !== fieldHtmlToPlain(keepHtml(k)).trim() && !(String(v).trim() === '' && fieldHtmlToPlain(keepHtml(k)).trim())
           if (changed) {
-            if (origs(k).some(hasUnkeepableMarkup)) { refused = true; break }
-            const html = hadLabels(k) ? cardBackToHtml(escapePlainHtml(v)) : escapePlainHtml(v).replace(/\n/g, '<br>')
-            htmlFields[k] = keepFieldImages(html, origs(k), { oneSound: true })
+            // The survivor's field is the base (utils/aiFieldWrite.js planMergeField, the Deck editor's rule): its
+            // unchanged lines byte for byte, its labels, pictures, recording and credit kept; a duplicate's formatting
+            // would be flattened, so it refuses; pictures and audio only on a duplicate come over.
+            const r = planMergeField({ keepHtml: keepHtml(k), dupHtmls: origs(k).slice(1), after: String(v) })
+            if (r.refuse) { refused = r.refuse; break }
+            if (r.write) htmlFields[k] = r.html
           } else {
             // Unchanged text: only images that live ONLY on a duplicate are added (they'd go with it).
             const withImgs = keepFieldImages(keepHtml(k), origs(k))
             if (withImgs !== keepHtml(k)) htmlFields[k] = withImgs
           }
         }
-        if (refused) { failures.push({ noteIds: g.noteIds, error: t('deck_keepsMarkup') }); continue }
+        if (refused) {
+          recordAiEdit('merge', refused)
+          refusedGroups.set(dupGroupKey(g), refused)
+          failures.push({ noteIds: g.noteIds, error: t(`doc_status_${refused}`) })
+          continue
+        }
         if (Object.keys(htmlFields).length) { await srs.updateNoteFields(keepId, htmlFields); markDeckEdited(keepId) }
+        recordAiEdit('merge', 'applied')
         // Carry every duplicate's tags onto the survivor (leech, marked, region-*, the user's own):
         // only fields were merged, so the deleted notes' tags vanished with them.
         const groupNotes = g.noteIds.map((id) => noteById.get(id)).filter(Boolean)
@@ -7036,7 +7055,8 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     if (failures.length > 0) {
       setDeckDupError(t('deck_mergeResult', { n: merged, m: toCommit.length, failures: failures.map((f) => `[${f.noteIds.join(',')}] (${f.error})`).join('; ') }))
       await loadDeckNotes(deckBrowserDeckRef.current, { quiet: true }).catch(() => {})
-      setDeckDupGroups((prev) => prev.filter((g) => !mergedKeys.has(g.noteIds[0])))
+      // A refused group stays, marked: its row shows why and the merged text with a Copy button.
+      setDeckDupGroups((prev) => prev.filter((g) => !mergedKeys.has(g.noteIds[0])).map((g) => (refusedGroups.has(dupGroupKey(g)) ? { ...g, refused: refusedGroups.get(dupGroupKey(g)) } : g)))
     } else {
       await loadDeckNotes(deckBrowserDeckRef.current, { quiet: true })
       // Only the merged groups leave the list: groups not reviewed yet stay.
@@ -14788,6 +14808,7 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
           && JSON.stringify(c.answers || []) === JSON.stringify(cs.answers || [])
       }
       let cardEditReceipt = null
+      let cardEditSuggestion = null // a refused card edit's suggested text (shown with a Copy button)
       let prefReceipt = null
 
       for (const match of actionMatches) {
@@ -14832,26 +14853,29 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
                 // Only the sides the reply actually provides: a reply with just a new back used to write an
                 // EMPTY front over the card.
                 const updates = {}
-                let refused = false
-                const side = (v) => (typeof v === 'string' && v.trim() ? sanitizeCardHtml(stripDashesInline(v).replace(/\n/g, '<br>')) : null) // raw AI text: see sanitizeCardHtml
-                const keep = (html, orig) => {
-                  if (hasUnkeepableMarkup(orig)) { refused = true; return null }
-                  let out = keepFieldImages(html, [orig])
-                  const extras = [...(String(orig).match(/\[sound:[^\]]+\]/g) || []), ...(String(orig).match(/<div[^>]*>🔊[\s\S]*?<\/div>/g) || [])]
-                  for (const x of extras) if (!out.includes(x)) out += (x.startsWith('[') ? '<br>' : '') + x
-                  return out
+                let refused = null
+                // The reply as PLAIN text (raw AI text: any tags it wrote are read as text lines, never written as
+                // HTML), then the Deck editor's rule over the field as it is now (utils/aiFieldWrite.js): unchanged
+                // lines byte for byte, the recording and its credit kept, formatting never flattened (refused).
+                const side = (v) => (typeof v === 'string' && v.trim() ? fieldHtmlToPlain(sanitizeCardHtml(stripDashesInline(v).replace(/\n/g, '<br>'))).replace(/\n+$/, '') : null)
+                const plan = (i, text) => {
+                  if (!fields[i] || text == null || refused) return
+                  const r = planAiFieldWrite({ html: String(fields[i][1]?.value || ''), after: text })
+                  if (r.refuse) refused = r.refuse
+                  else if (r.write) updates[fields[i][0]] = r.html
                 }
-                if (fields[0] && side(action.newFront)) { const v = keep(side(action.newFront), fields[0][1]?.value || ''); if (v != null) updates[fields[0][0]] = v }
-                if (fields[1] && side(action.newBack)) {
-                  const orig = String(fields[1][1]?.value || '')
-                  const v = keep(/<b>[^<]{1,30}[:：]<\/b>/i.test(orig) ? sanitizeCardHtml(cardBackToHtml(stripDashesInline(action.newBack))) : side(action.newBack), orig)
-                  if (v != null) updates[fields[1][0]] = v
-                }
+                plan(0, side(action.newFront))
+                plan(1, side(action.newBack))
                 // App-written receipt either way: the reply says "I updated your card" on its own, and a
                 // failure (Anki closed) used to be swallowed silently.
-                if (refused) cardEditReceipt = t('fbr_cardKeepsMarkup')
-                else if (Object.keys(updates).length) {
+                if (refused) {
+                  recordAiEdit('chat', refused)
+                  cardEditReceipt = t(refused === 'markup' ? 'fbr_cardKeepsMarkup' : refused === 'credit' ? 'fbr_cardKeepsCredit' : 'fbr_cardKeepsFormatting')
+                  // The suggestion is kept, with a Copy button, to apply in Anki by hand.
+                  cardEditSuggestion = [{ label: t('doc_front'), text: side(action.newFront) || '' }, { label: t('doc_backSide'), text: side(action.newBack) || '' }]
+                } else if (Object.keys(updates).length) {
                   await srs.updateNoteFields(card.note, updates); srs.syncSoon(); cardEditReceipt = t('fbr_cardUpdated')
+                  recordAiEdit('chat', 'applied')
                   // The session takes the card's NEW text: the next message's prompt still showed the old back, and
                   // a second edit ("also add the plural") wrote over the first. Fail-soft.
                   try {
@@ -14893,7 +14917,7 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
 
       if (feedbackSid === studySessionRef.current) setStudyFeedbackChat(prev => ({ // not onto a new session's card at this index
         ...prev,
-        [cardIdx]: { messages: [...newMessages, { role: 'assistant', text: cleanText + (ankiReceipt ? `\n\n${ankiReceipt}` : '') + (cardEditReceipt ? `\n\n${cardEditReceipt}` : '') + (prefReceipt ? `\n\n${prefReceipt}` : '') }], input: prev[cardIdx]?.input || '', loading: false } // the next message typed meanwhile stays
+        [cardIdx]: { messages: [...newMessages, { role: 'assistant', text: cleanText + (ankiReceipt ? `\n\n${ankiReceipt}` : '') + (cardEditReceipt ? `\n\n${cardEditReceipt}` : '') + (prefReceipt ? `\n\n${prefReceipt}` : ''), ...(cardEditSuggestion ? { suggestion: cardEditSuggestion } : {}) }], input: prev[cardIdx]?.input || '', loading: false } // the next message typed meanwhile stays
       }))
     } catch (err) {
       if (feedbackSid === studySessionRef.current) setStudyFeedbackChat(prev => ({
@@ -16602,12 +16626,13 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
       },
       frontHtml: plainFrontHtml,
       backHtml: plainBackHtml,
-      // A field rewritten from plain text over its CURRENT html: images and audio (with its credit link) are kept;
-      // null when the field holds what plain text cannot (furigana, tables, links): the caller refuses the edit.
-      rewriteField: (origHtml, plain, which = 'back') => {
-        if (hasUnkeepableMarkup(origHtml)) return null
-        return keepFieldImages(which === 'front' ? plainFrontHtml(plain) : plainBackHtml(plain), [String(origHtml || '')])
-      },
+      // An AI suggestion written over a field's CURRENT html with the Deck editor's rule (utils/aiFieldWrite.js):
+      // unchanged lines byte for byte, the recording and its credit always kept, a changed line's formatting kept
+      // only when certain. Returns { write: false } | { write: true, html } | { refuse: kind }; on a refusal the
+      // caller shows the suggestion with a Copy button (kit/CopySuggestion.jsx).
+      rewriteField: (origHtml, plain) => planAiFieldWrite({ html: origHtml, after: plain }),
+      // Counts only, on this computer (utils/aiEditCounts.js): path 'leech' | 'chat' | 'bulk' | 'merge'.
+      recordAiEdit,
       // { front, back, fieldNames } of a note OR a cardsInfo entry, as plain text (line breaks kept).
       noteText: (n) => {
         const fields = Object.entries(n?.fields || {}).sort((a, b) => (a[1]?.order ?? 0) - (b[1]?.order ?? 0))
@@ -17575,6 +17600,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                             <span style={{ color: 'var(--c-purple)' }}>{t('deck_cardNum', { id: rec.noteId })}</span>
                             {rec.reason && <span> · {rec.reason}</span>}
                           </div>
+                          {rec.refused && (
+                            <div data-rec-refused style={{ marginBottom: 8 }}>
+                              <div style={{ fontSize: 11, color: 'var(--c-warning)', fontWeight: 600 }}>{t(`doc_status_${rec.refused}`)}</div>
+                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: rec.recommendedFields[f] !== rec.currentFields?.[f] ? rec.recommendedFields[f] : '' }))} />
+                            </div>
+                          )}
 
                           {fieldNames.map((fieldName) => {
                             const value = rec.recommendedFields[fieldName]
@@ -17728,6 +17759,12 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                             <span style={{ color: 'var(--c-warning)' }}>{t('deck_dupCount', { n: group.noteIds.length })}</span>
                             {group.reason && <span> · {group.reason}</span>}
                           </div>
+                          {group.refused && (
+                            <div data-dup-refused style={{ marginBottom: 8 }}>
+                              <div style={{ fontSize: 11, color: 'var(--c-warning)', fontWeight: 600 }}>{t(`doc_status_${group.refused}`)}</div>
+                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: group.mergedFields[f] }))} />
+                            </div>
+                          )}
 
                           {/* The cards being merged — click a row to expand its full content */}
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
@@ -19570,7 +19607,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                         {!cs.evaluating && (
                           <div style={{ padding: '6px 12px', borderTop: '1px solid var(--c-border)' }}>
                             {(studyFeedbackChat[ci]?.messages || []).map((m, mi) => (
-                              <div key={mi} style={{ fontSize: 11, padding: '4px 8px', marginBottom: 4, borderRadius: 4, background: m.role === 'user' ? 'rgba(223,37,64,.08)' : 'rgba(24,169,87,.05)', color: m.role === 'user' ? 'var(--c-ink)' : 'var(--c-success)' }}>{m.text}</div>
+                              <div key={mi} style={{ fontSize: 11, padding: '4px 8px', marginBottom: 4, borderRadius: 4, background: m.role === 'user' ? 'rgba(223,37,64,.08)' : 'rgba(24,169,87,.05)', color: m.role === 'user' ? 'var(--c-ink)' : 'var(--c-success)' }}>{m.text}{m.suggestion && <CopySuggestion t={t} parts={m.suggestion} />}</div>
                             ))}
                             {studyFeedbackChat[ci]?.loading && <div style={{ fontSize: 10, color: 'var(--c-ink-dim)', padding: '2px 8px' }}>{t('study_thinking')}</div>}
                             <div style={{ display: 'flex', gap: 4 }}>
@@ -19677,6 +19714,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                             color: m.role === 'user' ? 'var(--c-ink)' : 'var(--c-success)',
                           }}>
                             {m.text}
+                            {m.suggestion && <CopySuggestion t={t} parts={m.suggestion} />}
                           </div>
                         ))}
                         {studyFeedbackChat[ci]?.loading && (

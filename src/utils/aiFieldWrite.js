@@ -8,8 +8,8 @@
 // editor's rule a missing line is a line the learner deleted. An AI path never removes audio: every recording
 // line and credit line of the field that the AI's text lacks is put back first, at its place.
 
-import { fieldHtmlToPlain } from './fieldHtml'
-import { fieldSegments, planFieldWrite } from './editorSave'
+import { fieldHtmlToPlain, hasUnkeepableMarkup, keepFieldImages } from './fieldHtml'
+import { fieldSegments, planFieldWrite, hasRichFormatting } from './editorSave'
 
 const CREDIT_PIECE = /^<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>$/u
 const SOUND = /\[sound:[^\]]+\]/g
@@ -44,6 +44,21 @@ export function restoreAudioLines(html, after) {
     out.splice(at >= 0 ? at + 1 : Math.min(i, out.length), 0, p)
   })
   return [...out, ...tail].join('\n')
+}
+
+// A duplicate merge's CHANGED field: the survivor's field is the base (planAiFieldWrite), the duplicates' lines come in
+// as plain text, so a duplicate field holding formatting or markup is refused (it would be flattened); pictures and
+// the recording that live only on a duplicate come over (one recording at most, keepFieldImages).
+// { write: false } | { write: true, html } | { refuse: kind }.
+export function planMergeField({ keepHtml, dupHtmls, after }) {
+  const keep = String(keepHtml || '')
+  const dups = (dupHtmls || []).map((h) => String(h || ''))
+  if ([keep, ...dups].some(hasUnkeepableMarkup)) return { refuse: 'markup' }
+  if (dups.some(hasRichFormatting)) return { refuse: 'formatting' }
+  const r = planAiFieldWrite({ html: keep, after })
+  if (r.refuse) return r
+  const out = keepFieldImages(r.write ? r.html : keep, [keep, ...dups], { oneSound: true })
+  return out === keep ? { write: false } : { write: true, html: out }
 }
 
 // planFieldWrite for an AI suggestion: { write: false } | { write: true, html } | { refuse: kind }.

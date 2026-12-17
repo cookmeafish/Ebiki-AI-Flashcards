@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { restoreAudioLines, planAiFieldWrite, fieldPlain } from './aiFieldWrite'
+import { restoreAudioLines, planAiFieldWrite, planMergeField, fieldPlain } from './aiFieldWrite'
 
 // Invented cards (never the owner's).
 const CREDIT = '<div>\u{1F50A} <a href="https://example.org/f">Speaker · CC BY-SA</a></div>'
@@ -34,5 +34,47 @@ describe('the recording step: an AI path never removes audio', () => {
   })
   it('fieldPlain is the editor\'s starting text', () => {
     expect(fieldPlain('uno<br>dos<br>')).toBe('uno\ndos')
+  })
+})
+
+// What every single-note AI path (bulk Accept, feedback chat, Leech Doctor) writes: the plan's "Done when" fields.
+describe('an AI suggestion keeps what it did not change', () => {
+  it('a bold label stays bold when its line is rewritten; other lines byte for byte', () => {
+    expect(planAiFieldWrite({ html: BACK, after: 'Traducción: ship\nEjemplo: el barco navega' }).html)
+      .toBe('<b>Traducción:</b> ship<br><b>Ejemplo:</b> el barco navega<br>[sound:ebiki-barco.mp3]' + CREDIT)
+  })
+  it('an italic word on a line the AI left alone stays italic', () => {
+    const html = 'ventana<br>una <i>ventana</i> grande'
+    expect(planAiFieldWrite({ html, after: 'window\nuna ventana grande' })).toEqual({ write: true, html: 'window<br>una <i>ventana</i> grande' })
+  })
+  it('a line with formatting the AI changed is refused, never flattened', () => {
+    expect(planAiFieldWrite({ html: 'ventana<br>una <i>ventana</i> grande', after: 'ventana\nuna ventana pequeña' })).toEqual({ refuse: 'formatting' })
+  })
+  it("Anki's <div> lines keep their layout", () => {
+    expect(planAiFieldWrite({ html: '<div>uno</div><div>dos</div><div>tres</div>', after: 'uno\nDOS\ntres' }).html).toBe('<div>uno</div><div>DOS</div><div>tres</div>')
+  })
+  it('a picture in the middle stays where it is', () => {
+    expect(planAiFieldWrite({ html: 'uno<br><img src="p.jpg">dos<br>tres', after: 'uno\ndos\nTRES' }).html).toBe('uno<br><img src="p.jpg">dos<br>TRES')
+  })
+  it('furigana, a table or a link is refused as before', () => {
+    expect(planAiFieldWrite({ html: '<ruby>漢<rt>かん</rt></ruby>', after: 'x' })).toEqual({ refuse: 'markup' })
+  })
+})
+
+describe('a duplicate merge (the survivor is the base)', () => {
+  it('the survivor keeps its labels, recording and credit; the duplicate\'s picture comes over', () => {
+    const r = planMergeField({ keepHtml: BACK, dupHtmls: ['<img src="barco.jpg">boat, ship'], after: 'Traducción: boat, ship\nEjemplo: el barco navega' })
+    expect(r.html).toContain('<b>Traducción:</b> boat, ship<br><b>Ejemplo:</b> el barco navega<br>[sound:ebiki-barco.mp3]' + CREDIT)
+    expect(r.html).toContain('<img src="barco.jpg">')
+  })
+  it('a duplicate holding formatting is refused (its lines would come in flattened)', () => {
+    expect(planMergeField({ keepHtml: 'boat', dupHtmls: ['<i>ship</i>'], after: 'boat\nship' })).toEqual({ refuse: 'formatting' })
+  })
+  it('markup on either side is refused', () => {
+    expect(planMergeField({ keepHtml: 'boat', dupHtmls: ['<table><tr><td>x</td></tr></table>'], after: 'boat\nx' })).toEqual({ refuse: 'markup' })
+  })
+  it('one recording at most: a duplicate\'s second recording does not come over', () => {
+    const r = planMergeField({ keepHtml: BACK, dupHtmls: ['ship<br>[sound:ebiki-ship.mp3]'], after: 'Traducción: boat\nEjemplo: el barco navega\nship' })
+    expect((r.html.match(/\[sound:/g) || []).length).toBe(1)
   })
 })

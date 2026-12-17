@@ -13,6 +13,10 @@ import { findLeeches, parseDiagnoses, MAX_PATIENTS, cardTextOnly, soundTags, fix
 import { readTreated, saveTreated, DOCTOR_FEATURE_ID } from './store'
 import { buildDoctorPrompt, DOCTOR_ROLE, DOCTOR_JOB, DOCTOR_MAX_TOKENS } from './prompt'
 import { aiErrorText } from '../kit/aiError'
+import CopySuggestion from '../kit/CopySuggestion'
+
+// Fix statuses where the suggestion was not written because it would lose the card's formatting.
+const REFUSED = new Set(['markup', 'formatting', 'layout', 'credit'])
 
 const INFO_BATCH = 300        // cardsInfo per request
 const NOTES_BATCH = 100
@@ -156,14 +160,24 @@ export default function LeechScreen({ onExit }) {
       // Built over the field's current html: images, audio and its credit stay; furigana/tables/links refuse the fix.
       const fields = {}
       const orig = (name) => fresh.fields?.[name]?.value || ''
-      const put = (name, text, which) => { const html = ctx.cards.rewriteField(orig(name), text, which); if (html == null) return false; fields[name] = html; return true }
-      if (d.fix.front && d.fix.front !== p.front && !put(p.fieldNames[0], d.fix.front, 'front')) { setDone((x) => ({ ...x, [p.noteId]: 'markup' })); return }
-      if (d.fix.back && d.fix.back !== p.back && p.fieldNames[1] && !put(p.fieldNames[1], d.fix.back, 'back')) { setDone((x) => ({ ...x, [p.noteId]: 'markup' })); return }
+      // The Deck editor's rule: a fix that would lose formatting is refused (its kind names why), never flattened;
+      // the card then shows the suggestion with a Copy button.
+      let refused = null
+      const put = (name, text) => {
+        const r = ctx.cards.rewriteField(orig(name), text)
+        if (r.refuse) { refused = r.refuse; return false }
+        if (r.write) fields[name] = r.html
+        return true
+      }
+      const refuse = () => { ctx.cards.recordAiEdit?.('leech', refused); setDone((x) => ({ ...x, [p.noteId]: refused })) }
+      if (d.fix.front && d.fix.front !== p.front && !put(p.fieldNames[0], d.fix.front)) return refuse()
+      if (d.fix.back && d.fix.back !== p.back && p.fieldNames[1] && !put(p.fieldNames[1], d.fix.back)) return refuse()
       // Every recording must survive: the rewrite brings back only ONE lost [sound:] (a card with two lost the other).
       if (Object.entries(fields).some(([name, html]) => soundTags(orig(name)).some((x) => !html.includes(x)))) { setDone((x) => ({ ...x, [p.noteId]: 'audio' })); return }
       // Nothing writable (a back fix on a one-field note): "applied" would be a lie, and treating it hid the leech.
       if (!Object.keys(fields).length) { setDone((x) => ({ ...x, [p.noteId]: 'failed' })); return }
       await srs.updateNoteFields(p.noteId, fields)
+      ctx.cards.recordAiEdit?.('leech', 'applied')
       // Treated: not a patient again until it lapses after this fix. Filed under the mode it was loaded in.
       const v = visitRef.current
       saveTreated(v.ctx || ctx, v.modeId ?? subject.modeId, p.noteId, p.lapses)
@@ -231,6 +245,11 @@ export default function LeechScreen({ onExit }) {
                         {/* A failed write (Anki closed for a moment) keeps Fix and Keep: the paid diagnosis is not lost. */}
                         {status && (
                           <span style={{ fontSize: 13, fontWeight: 800, color: status === 'applied' || status === 'appliedBack' ? C.success : status === 'skipped' ? C.inkDim : status === 'unsuspendFailed' ? C.warning : C.danger }}>{t(`doc_status_${status}`)}</span>
+                        )}
+                        {REFUSED.has(status) && (
+                          <div style={{ flexBasis: '100%' }}>
+                            <CopySuggestion t={t} parts={[{ label: t('doc_front'), text: d.fix.front !== p.front ? d.fix.front : '' }, { label: t('doc_backSide'), text: d.fix.back !== p.back ? d.fix.back : '' }]} />
+                          </div>
                         )}
                         {(!status || status === 'failed') && (
                           <>

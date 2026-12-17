@@ -93,3 +93,15 @@ describe('text keys built at run time', () => {
     })
   }
 })
+
+// Leech Doctor fix statuses: t(`doc_status_${status}`). Read from the screen's source: every status it sets, plus the
+// refusal kinds (REFUSED) a fix can come back with.
+describe('Leech Doctor fix statuses have their text', () => {
+  it('doc_status_<status>', () => {
+    const src = fs.readFileSync(path.join(SRC, 'features/leech-doctor/LeechScreen.jsx'), 'utf8')
+    const set = [...src.matchAll(/\[p\.noteId\]: '(\w+)'|result = '(\w+)'/g)].map((m) => m[1] || m[2])
+    const refused = [...(src.match(/const REFUSED = new Set\(\[([^\]]*)\]\)/)?.[1] || '').matchAll(/'(\w+)'/g)].map((m) => m[1])
+    expect(refused.length).toBeGreaterThan(0)
+    expect(missing([...new Set([...set, ...refused, 'appliedBack', 'unsuspendFailed'])].map((s) => `doc_status_${s}`))).toEqual([])
+  })
+})

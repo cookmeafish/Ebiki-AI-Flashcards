@@ -9,6 +9,7 @@
 //   onPageHide(fn)     "the app is going away": pagehide here; app background/terminate on phones.
 //   isHidden()         the app is in the background (skip background polling).
 //   randomId()         a random lowercase id.
+//   copyText(text)     put text on the clipboard; resolves true or false (Clipboard API, then a hidden-textarea copy).
 //   speech             device voice: speak(text, lang) (free text to speech), record() (the microphone).
 //   audio              play(blob) an audio clip.
 //   kind               'electron' | 'browser' | whatever a port sets ('ios', 'android').
@@ -135,6 +136,20 @@ const web = {
     return () => { stopped = true; clearTimeout(retry); try { ws?.close() } catch { /* already closed */ } }
   },
   isHidden: () => hasWindow && typeof document !== 'undefined' && !!document.hidden,
+  copyText: async (text) => {
+    try { await navigator.clipboard.writeText(String(text ?? '')); return true } catch { /* no permission, or not a secure page */ }
+    try {
+      const box = document.createElement('textarea')
+      box.value = String(text ?? '')
+      box.setAttribute('readonly', '')
+      box.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+      document.body.appendChild(box)
+      box.select()
+      const ok = document.execCommand('copy')
+      box.remove()
+      return !!ok
+    } catch { return false }
+  },
   randomId: () => (globalThis.crypto?.randomUUID?.() || `${Date.now()}${Math.random()}`).replace(/[^a-z0-9]/gi, '').toLowerCase(),
   onPageHide: (fn) => {
     if (!hasWindow) return () => {}

@@ -1422,6 +1422,15 @@ export default {
   doc_status_changed: 'The card changed since the check, so it was left alone',
   doc_status_failed: 'Could not update the card (is Anki open?)',
   doc_status_markup: "This card holds furigana, a table or a link that plain text would lose, so it was left alone",
+  doc_status_formatting: "The fix changes a line with formatting (bold or italic words, a color, underline) that Ebiki can only write as plain text, so the card was left alone. Copy the fix below and apply it in Anki",
+  doc_status_layout: "This card is laid out in a way (a list, or lines inside other lines) that Ebiki can only write as plain text, so it was left alone. Copy the fix below and apply it in Anki",
+  doc_status_credit: "The fix would remove a recording's credit line while the recording stays, so the card was left alone. Copy the fix below and apply it in Anki",
+  ai_suggestionKept: "Ebi's suggestion, to apply in Anki yourself",
+  ai_copySuggestion: 'Copy',
+  ai_copied: 'Copied',
+  ai_copyFailed: 'Could not copy. Select the text instead',
+  fbr_cardKeepsFormatting: "(Card not changed: a line I'd change has formatting, such as bold or italic words, a color or a list, that I can only write as plain text. Copy my suggestion below and apply it in Anki.)",
+  fbr_cardKeepsCredit: "(Card not changed: my edit would remove a recording's credit line while the recording stays. Copy my suggestion below and apply it in Anki.)",
   doc_status_audio: 'This card has more than one recording and the fix would lose one, so it was left alone',
 
   // ── Ebi Call (src/features/ebi-call/) ──

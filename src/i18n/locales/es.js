@@ -1370,6 +1370,15 @@ export default {
   doc_status_changed: 'La tarjeta cambió desde la revisión, así que no se tocó',
   doc_status_failed: 'No se pudo actualizar la tarjeta (¿está Anki abierto?)',
   doc_status_markup: "Esta tarjeta tiene furigana, una tabla o un enlace que el texto plano perdería, así que no se cambió",
+  doc_status_formatting: "El arreglo cambia una línea con formato (palabras en negrita o cursiva, un color, subrayado) que Ebiki solo puede escribir como texto plano, así que la tarjeta no se cambió. Copia el arreglo de abajo y aplícalo en Anki",
+  doc_status_layout: "Esta tarjeta tiene una disposición (una lista, o líneas dentro de otras líneas) que Ebiki solo puede escribir como texto plano, así que no se cambió. Copia el arreglo de abajo y aplícalo en Anki",
+  doc_status_credit: "El arreglo quitaría la línea de crédito de una grabación que se queda, así que la tarjeta no se cambió. Copia el arreglo de abajo y aplícalo en Anki",
+  ai_suggestionKept: 'La sugerencia de Ebi, para aplicarla tú en Anki',
+  ai_copySuggestion: 'Copiar',
+  ai_copied: 'Copiado',
+  ai_copyFailed: 'No se pudo copiar. Selecciona el texto',
+  fbr_cardKeepsFormatting: '(No cambié la tarjeta: una línea que cambiaría tiene formato, como palabras en negrita o cursiva, un color o una lista, que solo puedo escribir como texto plano. Copia mi sugerencia de abajo y aplícala en Anki.)',
+  fbr_cardKeepsCredit: '(No cambié la tarjeta: mi cambio quitaría la línea de crédito de una grabación que se queda. Copia mi sugerencia de abajo y aplícala en Anki.)',
   doc_status_audio: 'Esta tarjeta tiene más de una grabación y el arreglo perdería una, así que no se cambió',
 
   // ── Ebi Call (src/features/ebi-call/) ──
