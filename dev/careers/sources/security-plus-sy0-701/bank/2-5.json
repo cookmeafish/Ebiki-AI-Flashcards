@@ -872,7 +872,7 @@
     "item": "i2-5-426252aa",
     "obj": "2.5",
     "slot": 3,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "1n8ijur",
     "kind": "scenario",
     "level": 1,
@@ -903,7 +903,7 @@
         "why": "Monitoring would report the changed timer; putting the approved value back at every refresh is enforcement."
       },
       {
-        "t": "Configuration enforcement",
+        "t": "Configuration enforcement of the timer",
         "ok": true,
         "item": "i2-5-426252aa",
         "why": "Applying the approved setting again at each refresh, and so undoing local changes, is enforcement of the baseline over time."
@@ -1127,7 +1127,7 @@
     "item": "i2-5-62e91e64",
     "obj": "2.5",
     "slot": 3,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1ultque",
     "kind": "scenario",
     "level": 1,
@@ -1152,10 +1152,10 @@
         "why": "Monitoring is detective: it shortens the time an attacker goes unnoticed."
       },
       {
-        "t": "Its signatures were too old to catch a new attack",
+        "t": "Its alerts were routed to the wrong team",
         "ok": false,
         "item": null,
-        "why": "It caught this attack within minutes; the issue is that monitoring detects and does not block."
+        "why": "Routing affects how fast people respond; monitoring itself blocks nothing, preventive controls do."
       },
       {
         "t": "Its alert threshold was set too high for it to block",
@@ -2130,7 +2130,7 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 2,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 1,
@@ -2158,7 +2158,7 @@
         "t": "Give each of the VLANs its own DHCP server",
         "ok": false,
         "item": null,
-        "why": "Separate address handouts do not stop traffic between VLANs; only filtering does."
+        "why": "Separate address handouts do not stop traffic between VLANs; filtering at the device joining them does."
       },
       {
         "t": "Block all but the needed flows between VLANs",
@@ -2232,7 +2232,7 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 5,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 2,
@@ -2245,28 +2245,28 @@
     "artifact": null,
     "options": [
       {
-        "t": "Split the controllers across more VLANs on the same switch",
+        "t": "Split the controllers across more VLANs",
         "ok": false,
         "item": "i2-5-a7bcfccc",
-        "why": "More VLANs still live on the one switch whose setting worries the auditor."
+        "why": "More VLANs still run on the one shared switch whose setting worries the auditor."
       },
       {
-        "t": "Put the controllers on their own switches behind a firewall",
+        "t": "Move the controllers to separate switches behind a firewall",
         "ok": true,
         "item": "i2-5-a7bcfccc",
-        "why": "Separate hardware does not depend on one switch's settings, and the firewall still lets the reports through."
+        "why": "Separate hardware does not depend on the shared switch's settings, and the firewall still lets the reports through."
       },
       {
-        "t": "Cut every link between the line and the office",
+        "t": "Encrypt the reports sent from the line to the office",
         "ok": false,
-        "item": "i2-5-14e52b8f",
-        "why": "An air gap would stop the reports the office needs."
+        "item": "i2-5-cd941dca",
+        "why": "Encryption protects the reports' contents; it does not stop a wrong switch setting from joining the networks."
       },
       {
-        "t": "Add filtering rules between the two VLANs on that switch",
+        "t": "Add filtering rules between the two VLANs",
         "ok": false,
         "item": "i2-5-683f8625",
-        "why": "Rules on the shared switch help, but one wrong setting there can still undo them."
+        "why": "The VLANs still share one switch, and one wrong setting there can join them around the rules."
       }
     ],
     "detail": "one wrong setting on that switch could join the two networks",
@@ -2861,7 +2861,7 @@
     "item": "i2-5-b183af4f",
     "obj": "2.5",
     "slot": 1,
-    "rev": 4,
+    "rev": 5,
     "cardSig": "1u7tm7w",
     "kind": "scenario",
     "level": 1,
@@ -2886,10 +2886,10 @@
         "why": "Every day the defaults stay they can be used; the logs show whether they already were."
       },
       {
-        "t": "Update its firmware and leave the settings",
+        "t": "Change its admin password now and leave the services on",
         "ok": false,
-        "item": "i2-5-c983ca0e",
-        "why": "New firmware fixes code flaws; it leaves the factory password and services exposed."
+        "item": "i2-5-b183af4f",
+        "why": "The password is only one default; every factory service left on is still open to attack."
       },
       {
         "t": "Add it to configuration enforcement as it is",
@@ -3885,14 +3885,14 @@
     "item": "i2-5-c983ca0e",
     "obj": "2.5",
     "slot": 6,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1gnvb8c",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An emergency fix for an actively exploited server flaw installs on most servers at a shipping firm but fails on twelve. Those twelve skipped the last six monthly updates. The install log on each of the twelve ends with a missing prerequisite error.",
+    "stem": "An emergency fix for an actively exploited server flaw installs on most servers at a shipping firm but fails on twelve. Those twelve skipped the last six monthly updates. The install log on each of the twelve ends with the same error code.",
     "bullets": [],
     "ask": "Which step lets the fix install?",
     "artifact": null,
@@ -3910,10 +3910,10 @@
         "why": "Patches often build on earlier ones, so the missing updates come first."
       },
       {
-        "t": "Restart the twelve and run the fix again",
+        "t": "Run the fix on the twelve first, then catch up on updates",
         "ok": false,
         "item": null,
-        "why": "A restart does not add the updates the fix depends on."
+        "why": "The fix depends on the earlier updates, so it fails until they are in."
       },
       {
         "t": "Install the fix from a local copy, not the share",
