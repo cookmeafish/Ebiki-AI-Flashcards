@@ -366,7 +366,11 @@ try {
     for (let i = 0; i < 3; i++) { const c = page.getByRole('button', { name: /^continue$/i }); if (await c.count() && await c.first().isVisible()) { await c.first().click().catch(() => {}); await sleep(700) } else break }
     await shot(page, `chat-${front}-before`)
     if ((await head.getAttribute('aria-expanded')) !== 'true') await head.click({ timeout: 15000 })
-    const input = page.locator('input[placeholder^="Fix a typo, flag a bad question"]').last()
+    // THIS card's chat box: the session shuffles the cards, and "the last box on the page" was the other card's
+    // whenever this one came first (the message went to the wrong card). The innermost block holding both the card's
+    // header and a chat box is the card.
+    const chatBox = 'input[placeholder^="Fix a typo, flag a bad question"]'
+    const input = page.locator('div').filter({ has: head }).filter({ has: page.locator(chatBox) }).last().locator(chatBox).first()
     await waitFor(async () => (await input.count()) > 0, 10000)
     await input.fill(text); await input.press('Enter')
   }
@@ -378,7 +382,7 @@ try {
   await chatOn('vela', 'Change the example please')
   check(await waitFor(async () => (await page.getByText(/Card not changed: a line I'd change has formatting/).count()) > 0, 30000), 'S: the receipt says the card was not changed, and why')
   check(backOf(idS) === BACK_S && !writes.get(idS), 'S: the line with an italic word was refused, the card not written')
-  const chatCopy = page.locator('[data-copy-suggestion]').last()
+  const chatCopy = page.locator('[data-copy-suggestion]').filter({ hasText: 'la vela es blanca' }).first()
   check(/la vela es blanca/.test(await chatCopy.innerText().catch(() => '')), 'S: the suggestion is in the chat to copy')
   await chatCopy.scrollIntoViewIfNeeded().catch(() => {})
   await shot(page, 'chat-refused-desktop-light')
