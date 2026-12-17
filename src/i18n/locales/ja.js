@@ -559,6 +559,7 @@ export default {
   hdr_deckLabelNamed: 'デッキ：{deck}、デッキを変更',
   hdr_deckNow: 'デッキ {deck} に切り替えました',
   deck_noDeckLabel: 'デッキ未選択',
+  deck_defaultName: 'マイデッキ',
   deck_settingsCopy: 'コピー {n}',
   deck_heldOtherReview: 'ほかのウィンドウで {deck} が選ばれました。画面の提案を承認するか消すまで、このウィンドウは今のデッキのままです。',
   deck_noDeckEntry: 'デッキ未選択',

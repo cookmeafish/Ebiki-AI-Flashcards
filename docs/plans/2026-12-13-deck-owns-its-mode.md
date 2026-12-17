@@ -41,7 +41,11 @@ and offline copies; C: the lookup table ruled out).
   "Spanish (LatAm)" keeps it (chats, map, level); "Language Learning" (only a level) is deleted after the backup;
   "American English" (map + level) gets its own new empty deck "American English" (decided 2026-12-13, relayed by the orchestrator: lose nothing). Rule for other installs:
   oldest record with the most data keeps a shared deck, the rest are listed in the deck's settings (Merge / Delete).
-  A record with no deck: linked to a deck named after it only when the user picks it, never auto-created in Anki.
+  EVERY CHOSEN DECK EXISTS (owner review 2026-12-13, 058e29fc8; this line said the opposite until 2026-12-17): a
+  chosen deck Anki lacks is created in Anki, EMPTY, under the same name, at connect, and shows as a normal deck with 0
+  cards, never "(missing)" or "No deck". When NO record has a deck at all (first run), the active record gets a default
+  deck named in the app language ("My deck"), made the same way (`defaultDeckPlan`). Considered and not taken
+  (2026-12-17, branch missing-deck-empty): creating the deck only at its first card; the owner keeps create-at-connect.
 
 ## User journey (merged from four angle agents, each without the code; angle in brackets)
 1. First launch after the update shows decks only; one quiet "Ebi now keeps each deck's settings with the deck" note,

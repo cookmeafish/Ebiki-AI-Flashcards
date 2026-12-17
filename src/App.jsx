@@ -86,7 +86,7 @@ import { recordAiEdit } from './utils/aiEditCounts'
 import CopySuggestion from './features/kit/CopySuggestion'
 import { flattenConfig, diffConfig } from './utils/configDiff'
 import { modePatch } from './utils/modePatch'
-import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries } from './utils/deckRecords'
+import { recordForDeck, newDeckRecord, deckTypePatch, deckEntries, defaultDeckPlan } from './utils/deckRecords'
 import { deckTreeLabel } from './utils/deckTree'
 import { planDeckMigration } from './utils/deckMigration' // one-time (2026-12-13): see runDeckMigration
 import { readBlob, readBlobChecked, writeBlob, setBlobWritesPaused, storageKey as blobStoreKey, DEFAULT_LEDGER } from './discover/storage'
@@ -14153,6 +14153,15 @@ Your output keeps: the same method, the same language (${explainLang}), the same
       if (Array.isArray(d)) { ankiDecksRef.current = d; setAnkiDecks(d) }
     })()
   }, [configLoaded, ankiConnected, ankiDecks, modes, deckEnsureTick]) // eslint-disable-line react-hooks/exhaustive-deps
+  // FIRST RUN WITH NO DECK AT ALL (no record names a deck): the active record gets a default deck named in the app
+  // language ("My deck"), never "No deck"; the effect above then makes it in Anki, empty. Only after a real modes read
+  // and the one-time deck move, never on the placeholder, while the data folder switches or in the overlay; a name
+  // another computer saved is never re-derived (it runs only while EVERY record has no deck).
+  useEffect(() => {
+    if (isOverlay || !configLoaded || !modesLoadedRef.current || !deckMigrationSettledRef.current || dataSwitchingRef.current) return
+    const plan = defaultDeckPlan(modesRef.current.filter((m) => m !== defaultMode), activeModeIdRef.current, tLiveRef.current('deck_defaultName'))
+    if (plan) updateModeById(plan.recordId, { ankiDeck: plan.deck })
+  }, [configLoaded, modes, activeModeId, deckEnsureTick]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // EVERY active-mode change (delete, create, Studio, "+ Default mode" too, not only the switcher) moves the
   // start screen to the new mode's deck: otherwise Start quizzed the previous subject's cards under the new

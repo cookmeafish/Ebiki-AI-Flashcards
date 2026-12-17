@@ -1,7 +1,7 @@
 // Spec for deckRecords.js (pure). Written as failing tests first (2026-12-13).
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { recordForDeck, duplicateRecords, nearestAncestorRecord, seedRecord, deckEntries } from './deckRecords.js'
+import { recordForDeck, duplicateRecords, nearestAncestorRecord, seedRecord, deckEntries, defaultDeckPlan } from './deckRecords.js'
 
 const R = (id, name, ankiDeck, extra = {}) => ({ id, name, ankiDeck, type: 'general', studyRules: { cardsAtOnce: 3 }, ...extra })
 const recs = [
@@ -84,4 +84,16 @@ test('deckEntries: Anki list unknown = the decks in name order, not the order re
 })
 test('deckEntries: an empty Anki list is a real answer (every linked record missing)', () => {
   assert.equal(deckEntries([R(5, 'B', 'Botany')], [])[0].missing, true)
+})
+
+test('defaultDeckPlan: no record names a deck = the active record gets the default name', () => {
+  assert.deepEqual(defaultDeckPlan([R(4, 'a', ''), R(9, 'b', '')], 9, 'Invented Default'), { recordId: 9, deck: 'Invented Default' })
+  assert.deepEqual(defaultDeckPlan([R(4, 'a', '  ')], '4', ' Invented Default '), { recordId: 4, deck: 'Invented Default' })
+})
+test('defaultDeckPlan: nothing to do when any record has a deck, no records, no active record, or no name', () => {
+  assert.equal(defaultDeckPlan([R(4, 'a', ''), R(9, 'b', 'Botany')], 4, 'X'), null) // a deck exists: never a second default
+  assert.equal(defaultDeckPlan([], 1, 'X'), null) // the placeholder only (no records read): never written
+  assert.equal(defaultDeckPlan(null, 1, 'X'), null)
+  assert.equal(defaultDeckPlan([R(4, 'a', '')], 5, 'X'), null)
+  assert.equal(defaultDeckPlan([R(4, 'a', '')], 4, ''), null)
 })

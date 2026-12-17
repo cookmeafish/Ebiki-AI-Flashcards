@@ -559,6 +559,7 @@ export default {
   hdr_deckLabelNamed: 'Mazo: {deck}, cambiar de mazo',
   hdr_deckNow: 'Ahora en el mazo {deck}',
   deck_noDeckLabel: 'ningún mazo elegido',
+  deck_defaultName: 'Mi mazo',
   deck_settingsCopy: 'copia {n}',
   deck_heldOtherReview: 'Otra ventana eligió {deck}. Esta ventana sigue en su mazo hasta que aceptes o borres las sugerencias en pantalla.',
   deck_noDeckEntry: 'Ningún mazo elegido',

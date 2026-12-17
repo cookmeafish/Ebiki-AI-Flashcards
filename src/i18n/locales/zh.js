@@ -559,6 +559,7 @@ export default {
   hdr_deckLabelNamed: '卡组：{deck}，更换卡组',
   hdr_deckNow: '现在使用卡组 {deck}',
   deck_noDeckLabel: '未选择卡组',
+  deck_defaultName: '我的卡组',
   deck_settingsCopy: '副本 {n}',
   deck_heldOtherReview: '另一个窗口选择了 {deck}。在你接受或清除屏幕上的建议之前，此窗口保持当前卡组。',
   deck_noDeckEntry: '未选择卡组',

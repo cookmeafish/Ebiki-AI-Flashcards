@@ -609,6 +609,7 @@ export default {
   hdr_deckLabelNamed: 'Deck: {deck}, change deck',
   hdr_deckNow: 'Now on deck {deck}',
   deck_noDeckLabel: 'no deck chosen',
+  deck_defaultName: 'My deck',
   deck_settingsCopy: 'copy {n}',
   deck_heldOtherReview: 'Another window picked {deck}. This window stays on its deck until you accept or clear the suggestions on screen.',
   deck_noDeckEntry: 'No deck chosen',

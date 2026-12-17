@@ -116,3 +116,17 @@ export function deckEntries(records, ankiDecks) {
   for (const r of list) if (r && !r.ankiDeck) out.push({ deck: '', recordId: r.id, duplicates: 0, unlinked: true })
   return out
 }
+
+// FIRST RUN WITH NO DECK AT ALL (the owner, 2026-12-13: "it should default to having a deck with 0 cards"): when no
+// record names a deck, the active record gets a default deck (`name`, in the app language). App.jsx saves it in the
+// record; "every chosen deck exists" then makes it in Anki, empty. null = nothing to do: any record already has a deck
+// (a name another computer saved is never re-derived), no records (the placeholder before a real read), no active
+// record, no name.
+export function defaultDeckPlan(records, activeId, name) {
+  if (!Array.isArray(records) || !records.length) return null
+  if (records.some((r) => r && String(r.ankiDeck || '').trim())) return null
+  const active = records.find((r) => r && String(r.id) === String(activeId))
+  const deck = String(name || '').trim()
+  if (!active || !deck) return null
+  return { recordId: active.id, deck }
+}
