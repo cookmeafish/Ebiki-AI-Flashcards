@@ -397,5 +397,6 @@ try {
 }
 console.log(`\nshots: ${SHOTS}`)
 const failed = results.filter((r) => !r.ok).length
-console.log(failed ? `${failed} FAILED of ${results.length}` : `all ${results.length} passed`)
+// The summary names every failing case with its reason: a run read by its last line alone must not hide them.
+console.log(failed ? `${failed} FAILED of ${results.length}:\n${results.filter((r) => !r.ok).map((r) => `  - ${r.what}`).join('\n')}` : `all ${results.length} passed`)
 process.exit(failed ? 1 : 0)
