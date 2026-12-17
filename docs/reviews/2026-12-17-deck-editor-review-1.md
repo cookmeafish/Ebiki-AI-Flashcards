@@ -147,3 +147,14 @@ its scripts reads back as the typed text). **Verdict: not safe to merge yet**, f
 | C (low/medium) a picture moved below a replaced word | Confirmed, fixed | The in-place pairing of A1. Test cases `<img src="perro.jpg">perro` and two pictures. |
 | D (low) a renamed label was half bold | Confirmed, fixed | The kept bold needs the same label followed by its colon. Test "a renamed label is bolded whole". |
 | E (low) `<b>Nota:&nbsp;</b>` was no longer a label | Confirmed, fixed | `LABEL_BOLD` allows spaces after the colon. Test "a bold label ending in a space before </b>". |
+
+## Third pass on a12e599c0 (2026-12-17)
+
+A to E and the other review's blank-line refusal confirmed fixed. **Verdict: not safe to merge yet**:
+
+| Finding | Verdict | Fix and proof (each test fails on a12e599c0) |
+|---|---|---|
+| (medium, silent) pairing equal counts by position gave moved or rewritten lines another line's style, bold label or picture (five rows) | Confirmed, fixed by a design change | Three passes showed every guess (likeness, position) can be wrong, so a changed line now takes its original's formatting only when the pairing is certain: exactly one line rewritten in that stretch, or lines sharing a label (across moves, closest text after the label first). Every other line is a removal plus an addition: a removed line with style or formatting is refused, its picture kept in place. Test "lines moved or rewritten together never give one line another line's style, label or picture" (all five rows). |
+| (low) a credit after `w [sound:x.mp3]` refused when both are removed | Confirmed, fixed | The credit goes when the line before it holds a recording and that line is gone. Test "the credit goes with its recording wherever the recording sits on its line". |
+| (low) the same recording on two lines | Confirmed, fixed | Same rule (the line before the credit, not any line with that text). |
+| (low) styled or wrapped blank lines (`<div style><br></div>`) refused as layout | Accepted | Safe; rare. |

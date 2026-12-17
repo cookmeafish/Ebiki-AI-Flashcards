@@ -64,3 +64,14 @@ for finding 3:
 | N2 (low) an edited line that shares nothing with its original put its picture on a line of its own | Confirmed, fixed | The in-place pairing. Test case `<img src="x.png">uno<br>dos`. |
 | N3 emptying a field with an italic line is refused | Accepted | The rule: removing a formatted line is refused. |
 | Angle B again: 20 of 50 ordinary edits refused (18 before): the 2 extra are a whole-line bold heading with no colon, now refused instead of silently un-bolded; the 6 list refusals now name the layout. Anki-made blank lines were refused (N1, now fixed). | Accepted | Ebiki-made backs: 0 refusals apart from editing the credit text. |
+
+## Third pass on a12e599c0 (2026-12-17)
+
+N1 and N2 confirmed fixed; `deck_keepsCredit` read in all four locales (clear, no em dash). **Verdict: not safe to merge yet**:
+
+| Finding | Verdict | Fix and proof (each test fails on a12e599c0) |
+|---|---|---|
+| M1 (medium, regression) deleting a blank `<br>` line refused with the credit message | Confirmed, fixed | An empty piece is a blank line, never a credit. Test "deleting a blank line is never read as removing a credit" (its three rows). |
+| M2 (low) a label typed onto the unlabelled line of two rewritten ones lost the field's bold label | Confirmed, fixed | Labelled lines pair by label across moves (the design change in review 1's third pass). Test "a label typed onto the other line". |
+| (low) the recording removed, its credit left pointing at nothing | Accepted | Nothing lost; the learner removed the recording on purpose and the credit line is still visible to remove. |
+| Angle B with blank-line cards: 22 of 74 refused, 2 of them M1 (now fixed); Anki-made cards never refused | Accepted | No write failed to read back as typed. |

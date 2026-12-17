@@ -174,6 +174,33 @@ describe('confirm-pass cases', () => {
   })
 })
 
+// Third passes (2026-12-17): a line's formatting moves only where the pairing is certain.
+describe('third-pass cases', () => {
+  it('lines moved or rewritten together never give one line another line\'s style, label or picture', () => {
+    expect(save('<b>Ejemplo:</b> abre<br>Nota: común', () => 'Nota: rara\nEjemplo: cierra').html).toBe('Nota: rara<br><b>Ejemplo:</b> cierra')
+    expect(save('<div style="text-align: center;">Título</div><div>cuerpo</div>', () => 'cuerpo editado\nnueva')).toEqual({ refuse: 'formatting' })
+    const pic = save('<img src="p.jpg">perro<br>una frase', () => 'una frase larga\ngato').html
+    expect(pic).not.toMatch(/<img[^>]*>una frase/)
+    expect(pic).toContain('<img src="p.jpg">')
+    expect(save('<div style="color:red">rojo</div><div>azul</div>', () => 'azul oscuro\nrojo vivo')).toEqual({ refuse: 'formatting' })
+    const moved = save('A<br><img src="i.jpg">B<br>C', () => 'B2\nA2\nC').html
+    expect(moved).not.toMatch(/<img[^>]*>A2/)
+    expect(moved).toContain('<img src="i.jpg">')
+  })
+  it('a label typed onto the other line of two rewritten ones keeps the field\'s bold label', () => {
+    expect(save('<b>A:</b> a<br>plain', () => 'plain2\nA: a2').html).toBe('plain2<br><b>A:</b> a2')
+  })
+  it('deleting a blank line is never read as removing a credit', () => {
+    expect(save('uno<br><br>dos', () => 'uno\ndos').html).toBe('uno<br>dos')
+    expect(save('<b>A:</b> a<br><br><b>B:</b> b', () => 'A: a\nB: b').html).toBe('<b>A:</b> a<br><b>B:</b> b')
+    expect(save('uno<br><br>dos<br>tres', () => 'uno\ndos\ntres').html).toBe('uno<br>dos<br>tres')
+  })
+  it('the credit goes with its recording wherever the recording sits on its line', () => {
+    expect(save('w [sound:x.mp3]<div>\u{1F50A} <a href="u">S · CC</a></div>', () => '').html ?? '').toBe('')
+    expect(save('w<br>w [sound:x.mp3]<div>\u{1F50A} <a href="u">S · CC</a></div>', () => 'w').html).toBe('w')
+  })
+})
+
 // Whatever is written reads back as exactly the text the learner typed (would have caught the fused lines).
 describe('round trip: the written field reads back as the typed text', () => {
   const edits = (p) => {

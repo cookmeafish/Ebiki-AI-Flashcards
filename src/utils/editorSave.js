@@ -81,7 +81,6 @@ function likeness(a, b) {
   let q = 0; while (q < x.length - p && q < y.length - p && x[x.length - 1 - q] === y[y.length - 1 - q]) q++
   return (p + q) / max
 }
-const PAIR_MIN = 0.3
 
 // Line diff (LCS): ops 'eq' (orig i = new j), 'chg' (orig i became new j), 'del' (orig i), 'ins' (new j), in order.
 function diffLines(a, b) {
@@ -103,37 +102,33 @@ function diffLines(a, b) {
     if (ops[k].op === 'eq') { out.push(ops[k++]); continue }
     const dels = [], ins = []
     while (k < ops.length && ops[k].op !== 'eq') (ops[k].op === 'del' ? dels : ins).push(ops[k++])
-    const pairOf = new Map()
-    // As many removed as added lines: each line was rewritten in place (a word replaced by another shares nothing,
-    // and as a removal plus an addition its line's style and picture were lost or moved).
-    if (dels.length === ins.length) dels.forEach((d, x) => pairOf.set(d, x))
+    // A changed line takes its original's style, label and picture only when the pairing is CERTAIN (three reviews
+    // found every guess, by likeness or by position, giving a line another line's formatting): exactly one line
+    // rewritten here, or lines sharing a "Label:" (wherever they moved, the closest text after the label first).
+    // Anything else is a removal plus an addition: a removed line with formatting is refused, its picture is kept.
+    const pairOf = new Map() // del index -> ins index
+    if (dels.length === 1 && ins.length === 1) pairOf.set(0, 0)
     else {
-      // Otherwise the in-order pairing with the most likeness in total (only pairs at least PAIR_MIN alike): a
-      // first-come pick paired a line with the first one sharing its label, not the one the learner edited.
-      const sc = (p, q) => { const s = likeness(a[dels[p].i], b[ins[q].j]); return s >= PAIR_MIN ? s : -1 }
-      const P = dels.length, Q = ins.length
-      const best = Array.from({ length: P + 1 }, () => new Array(Q + 1).fill(0))
-      for (let p = P - 1; p >= 0; p--) for (let q = Q - 1; q >= 0; q--) {
-        const s = sc(p, q)
-        best[p][q] = Math.max(best[p + 1][q], best[p][q + 1], s >= 0 ? s + best[p + 1][q + 1] : -Infinity)
-      }
-      let p = 0, q = 0
-      while (p < P && q < Q) {
-        const s = sc(p, q)
-        if (s >= 0 && best[p][q] === s + best[p + 1][q + 1]) { pairOf.set(dels[p], q); p++; q++ } else if (best[p][q] === best[p + 1][q]) p++
-        else q++
-      }
+      const cand = []
+      dels.forEach((d, p) => ins.forEach((s, q) => {
+        const la = splitCardLabel(a[d.i]), lb = splitCardLabel(b[s.j])
+        if (la && lb && la.label.trim().toLowerCase() === lb.label.trim().toLowerCase()) cand.push({ p, q, s: likeness(la.rest, lb.rest), dist: Math.abs(p - q) })
+      }))
+      cand.sort((x, y) => y.s - x.s || x.dist - y.dist || x.p - y.p)
+      const usedQ = new Set()
+      for (const c of cand) if (!pairOf.has(c.p) && !usedQ.has(c.q)) { pairOf.set(c.p, c.q); usedQ.add(c.q) }
     }
-    // Emit in the new text's order; an unpaired removed line goes before the next paired one.
-    let di = 0
-    const usedIns = new Set(pairOf.values())
-    for (let x = 0; x < ins.length; x++) {
-      if (usedIns.has(x)) {
-        while (di < dels.length && pairOf.get(dels[di]) !== x) { if (!pairOf.has(dels[di])) out.push(dels[di]); di++ }
-        out.push({ op: 'chg', i: dels[di].i, j: ins[x].j }); di++
-      } else out.push(ins[x])
-    }
-    for (; di < dels.length; di++) if (!pairOf.has(dels[di])) out.push(dels[di])
+    // New lines in the new text's order; a removed line (it leaves only a kept picture) goes before the first changed
+    // line that came after it in the original, the rest at the end.
+    const delOf = new Map([...pairOf].map(([p, q]) => [q, p]))
+    const done = new Set()
+    const flush = (upTo) => dels.forEach((d, p) => { if (p < upTo && !pairOf.has(p) && !done.has(p)) { done.add(p); out.push(d) } })
+    ins.forEach((s, q) => {
+      if (!delOf.has(q)) { out.push(s); return }
+      flush(delOf.get(q))
+      out.push({ op: 'chg', i: dels[delOf.get(q)].i, j: s.j })
+    })
+    flush(dels.length)
   }
   return out
 }
@@ -187,7 +182,9 @@ export function planFieldWrite({ html, before, after }) {
   // Each part: its HTML and, when it is an original piece, its index (its separator is kept only beside its
   // original neighbour; anywhere else it is worked out: none next to a block, else a <br>).
   const parts = []
-  for (const d of diffLines(plains.slice(0, end), newLines)) {
+  const ops = diffLines(plains.slice(0, end), newLines)
+  const kept = new Set(ops.filter((o) => o.op === 'eq' || o.op === 'chg').map((o) => o.i)) // original lines still there
+  for (const d of ops) {
     if (d.op === 'eq') parts.push({ idx: d.i, html: editable[d.i].html })
     else if (d.op === 'chg') {
       const h = changedLine(editable[d.i].html, newLines[d.j])
@@ -197,9 +194,8 @@ export function planFieldWrite({ html, before, after }) {
       const seg = editable[d.i]
       // The audio credit line goes with its recording when the learner removes both (audio deleted stays deleted).
       // Alone, it is refused ('credit'): a recording kept without its credit link would break its CC-BY-SA attribution.
-      if (seg.html.replace(CREDIT, '') === '') {
-        const sound = d.i > 0 ? plains[d.i - 1] : ''
-        if (/^\[sound:/.test(sound) && !newLines.includes(sound)) continue
+      if (seg.html !== '' && seg.html.replace(CREDIT, '') === '') { // (an empty piece is a blank line, not a credit)
+        if (d.i > 0 && /\[sound:[^\]]+\]/.test(plains[d.i - 1]) && !kept.has(d.i - 1)) continue
         return { refuse: 'credit' }
       }
       const w = seg.html.match(WRAP)
