@@ -5,7 +5,8 @@
 //      byte for byte, in place;
 //   B. a back with italic and underlined words: editing a plain line keeps them; editing the formatted line is
 //      refused with a message saying what to do, and the card in Anki is not changed;
-//   C. a field left untouched while only the tags change is not written.
+//   C. a field left untouched while only the tags change is not written (writes are counted in the fake);
+//   D. a line added above the first line stays its own line.
 // Screens at desktop (light) and phone width (dark). Exit 1 on a FAIL.
 //   node dev/fake-anki/deck-editor-check.mjs [--port 3007] [--anki-port 8797] [--shots dir]
 // Never port 3000 or 3001 (the owner's app and the agent server).
@@ -66,6 +67,16 @@ const anki = fake.anki
 const add = (front, back) => anki.act('addNote', { note: { deckName: DECK, modelName: 'Basic', fields: { Front: front, Back: back }, tags: ['invented'] } })
 const idA = add('ventana', BACK_A), idB = add('puerta', BACK_B), idC = add('escalera', BACK_C)
 const backOf = (id) => anki.notes.get(id).fields.Back
+// Every field write per note (a write of the same bytes would pass a content check, so writes are counted).
+const writes = new Map()
+const act0 = anki.act.bind(anki)
+anki.act = (action, p = {}) => {
+  if (action === 'updateNoteFields') { const id = Number(p.note?.id); writes.set(id, [...(writes.get(id) || []), Object.keys(p.note?.fields || {})]) }
+  if (action === 'multi') for (const a of p.actions || []) if (a.action === 'updateNoteFields') { const id = Number(a.params?.note?.id); writes.set(id, [...(writes.get(id) || []), Object.keys(a.params?.note?.fields || {})]) }
+  return act0(action, p)
+}
+const BACK_D = 'Traducción: boat<br><b>Ejemplo</b>: el barco navega'
+const idD = add('barco', BACK_D)
 let server = null, browser = null, folders = null
 
 async function startApp(theme) {
@@ -154,6 +165,15 @@ try {
   await tagsInput.fill('invented extra-tag').catch(() => {})
   await save(page)
   check(backOf(idC) === BACK_C, 'C: the untouched back is byte-identical')
+  check(!(writes.get(idC) || []).some((f) => f.includes('Back')), `C: the back was never written (writes ${JSON.stringify(writes.get(idC) || [])})`)
+
+  // D: a line added ABOVE the first line stays its own line (a review found it fused into the old first line).
+  box = await openEditor(page, 'barco')
+  await box.fill('Nota: común\n' + (await box.inputValue()))
+  await save(page)
+  // A labelled back: the new line's label is bolded like a new card back's; the old lines are kept byte for byte.
+  check(await waitFor(() => backOf(idD) === '<b>Nota:</b> común<br>' + BACK_D, 8000), `D: the new top line is its own line (got ${JSON.stringify(backOf(idD))})`)
+  check(!(writes.get(idD) || []).some((f) => f.includes('Front')), 'D: the untouched front was not written')
   check(await waitFor(() => anki.notes.get(idC).tags.includes('extra-tag'), 6000), `C: the tag change itself went in (tags ${JSON.stringify(anki.notes.get(idC).tags)}, mod ${modBefore})`)
   void tagBox
   check(!errors.length, `no page errors (${errors.join(' | ')})`)

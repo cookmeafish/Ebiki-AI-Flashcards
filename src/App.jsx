@@ -5580,7 +5580,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       })
       return { out, bad }
     }
-    const refuseText = (kind) => t(kind === 'markup' ? 'deck_keepsMarkup' : 'deck_keepsFormatting')
+    const refuseText = (kind) => t(kind === 'markup' ? 'deck_keepsMarkup' : kind === 'layout' ? 'deck_keepsLayout' : 'deck_keepsFormatting')
     let { out: htmlFields, bad: unkeepable } = buildHtml(editedNote)
     // The status belongs to the card whose editor is open (saveStatusOwnerRef): a slower save of ANOTHER card
     // used to re-enable this card's Save mid-save, or show its "Save failed" here.
@@ -5598,8 +5598,11 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         // A field whose Anki copy already holds the edited text (a save that failed after writing, then Save again;
         // the same fix made in Anki) is not "moved": it is dropped from the write, and the rest goes through.
         const freshPlain = (k) => fieldHtmlToPlain(fresh.fields?.[k]?.value).trim()
-        const already = Object.keys(htmlFields).filter((k) => freshPlain(k) === String(editedVals[k] ?? '').trim())
-        const moved = Object.keys(htmlFields).some((k) => !already.includes(k) && freshPlain(k) !== String(origFields[k] ?? '').trim())
+        // Over EVERY field the learner changed, not only those the list copy would write: the plan on the fresh copy
+        // can write a field whose list-copy plan wrote nothing, and that field must pass the same check.
+        const changedNames = Object.keys(editedVals).filter((k) => editedVals[k] !== origFields[k])
+        const already = changedNames.filter((k) => freshPlain(k) === String(editedVals[k] ?? '').trim())
+        const moved = changedNames.some((k) => !already.includes(k) && freshPlain(k) !== String(origFields[k] ?? '').trim())
         // Refresh the list, so reopening the editor (what the message advises) starts from Anki's current copy.
         if (moved) { setMyStatus('error'); setAiErrorNotice(t('deck_changedSinceEdit')); loadDeckNotes(deckBrowserDeckRef.current, { quiet: true }); return }
         ;({ out: htmlFields, bad: unkeepable } = buildHtml(fresh, already))

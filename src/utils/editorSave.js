@@ -6,26 +6,33 @@
 // 1. A field whose text did not change is never written (byte-identical in Anki).
 // 2. A changed field is merged LINE BY LINE: every line whose text is unchanged keeps its original HTML exactly
 //    (bold, italic, images, sound, in place); only changed and new lines are built from the plain text. A changed
-//    line keeps its leading bold label (either form) and its images.
-// 3. Never a silent loss: a changed or removed line holding other formatting (italic, a colored span, a link...),
-//    or a field whose HTML lines cannot be matched to its plain lines while it holds such formatting, is refused
-//    ('formatting'). Furigana, tables, formulas and embeds stay refused as before ('markup').
-// Returns { write: false } | { write: true, html } | { refuse: 'markup' | 'formatting' }.
+//    line keeps its leading bold label (a bold run ending in, or followed by, a colon) and its images.
+// 3. Never a silent loss: a changed or removed line holding other formatting (any other bold, italic, a colored
+//    span, a link...), or a field whose HTML lines cannot be matched to its plain lines while it holds such
+//    formatting, is refused ('formatting'). Furigana, tables, formulas and embeds stay refused as before ('markup').
+// The text of what is written always reads back as exactly what the learner typed (tested).
+// Returns { write: false } | { write: true, html } | { refuse: 'markup' | 'formatting' | 'layout' } ('layout': a list or
+// nested blocks whose lines cannot be matched, holding formatting).
 import { fieldHtmlToPlain, escapePlainHtml, hasUnkeepableMarkup, keepFieldImages, fieldImages } from './fieldHtml.js'
 import { splitCardLabel } from './cardLabel.js'
 
 const IMG = /<img\b[^>]*>/gi
 const CREDIT = /<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>/gu
-const BOLD_LEAD = /^(\s*<(b|strong)>([^<]{1,30})<\/\2>)/i
+// A bold LABEL: "<b>Ejemplo:</b>" or "<b>Ejemplo</b>:" (also <strong>, full-width colon). Any other bold is formatting.
+const LABEL_BOLD = String.raw`<(b|strong)>(?:[^<]{1,30}[:：]<\/\2>|[^<]{1,30}<\/\2>(?=\s*[:：]))`
+const BOLD_LEAD = new RegExp(String.raw`^(\s*${LABEL_BOLD})`, 'i')
 const WRAP = /^(<(div|p)\b[^>]*>)([\s\S]*)(<\/\2>)$/i
+const isBlock = (html) => WRAP.test(html)
 
 // A plain line with its leading "Label:" bolded (the line is already HTML-escaped), as cardBackToHtml does.
 const labelize = (line) => { const m = splitCardLabel(line); return m ? `<b>${m.label}${m.sep}</b>${m.rest}` : line }
 const plainOf = (html) => fieldHtmlToPlain(html).replace(/\n$/, '')
 const linesOf = (plain) => String(plain ?? '').split('\n')
+const hasTag = (html) => /<[a-z!/]/i.test(String(html || ''))
 
 // The field's HTML cut into one piece per line: on top-level <br>, and around top-level <div>/<p> blocks.
 // `sep` is what stood before the piece ('' or the <br> tag). Nested blocks stay inside their piece.
+// `open`: a block was never closed (the cut is not trusted).
 export function fieldSegments(html) {
   const s = String(html || '')
   const out = []
@@ -50,17 +57,31 @@ export function fieldSegments(html) {
   }
   cur += s.slice(last)
   if (cur !== '' || sep) push()
+  out.open = depth > 0
   return out
 }
 
-// Formatting a plain-text rebuild would lose: any tag left after the images, the audio credit, a leading bold
-// label and plain line structure (<br>, attribute-free <div>/<p>) are taken out.
-export const hasRichFormatting = (html) => /<[a-z!/]/i.test(String(html || '')
+// Formatting a plain-text rebuild would lose: any tag left after the images, the audio credit, bold LABELS at a
+// line start and plain line structure (<br>, attribute-free <div>/<p>) are taken out.
+export const hasRichFormatting = (html) => hasTag(String(html || '')
   .replace(CREDIT, '').replace(IMG, '')
-  .replace(/(^|<br\s*\/?>|<(?:div|p)>)\s*<(b|strong)>[^<]{1,30}<\/\2>/gi, '$1')
+  .replace(new RegExp(String.raw`(^|<br\s*\/?>|<(?:div|p)>)(\s*)${LABEL_BOLD.replace('\\2', '\\3').replace('\\2', '\\3')}`, 'gi'), '$1$2')
   .replace(/<br\s*\/?>|<\/?(?:div|p)>/gi, ''))
 
-// Line diff (LCS): ops 'eq' (orig i = new j), 'del' (orig i), 'ins' (new j).
+// How alike two lines are (0..1): the same "Label:" counts as alike; else the shared start and end.
+function likeness(a, b) {
+  const la = splitCardLabel(a), lb = splitCardLabel(b)
+  if (la && lb && la.label.trim().toLowerCase() === lb.label.trim().toLowerCase()) return 1
+  const x = a.toLowerCase(), y = b.toLowerCase()
+  const max = Math.max(x.length, y.length)
+  if (!max) return 1
+  let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++
+  let q = 0; while (q < x.length - p && q < y.length - p && x[x.length - 1 - q] === y[y.length - 1 - q]) q++
+  return (p + q) / max
+}
+const PAIR_MIN = 0.3
+
+// Line diff (LCS): ops 'eq' (orig i = new j), 'chg' (orig i became new j), 'del' (orig i), 'ins' (new j), in order.
 function diffLines(a, b) {
   const n = a.length, m = b.length
   const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
@@ -73,25 +94,39 @@ function diffLines(a, b) {
   }
   while (i < n) ops.push({ op: 'del', i: i++ })
   while (j < m) ops.push({ op: 'ins', j: j++ })
-  // A run of removed lines followed by added ones (or the reverse) is a CHANGE, paired in order.
+  // Between unchanged lines, a removed line and an added one are a CHANGE only when they are alike (the same label, or
+  // most of the text), paired in order: paired by position, an edit took another line's bold label or picture.
   const out = []
   for (let k = 0; k < ops.length;) {
     if (ops[k].op === 'eq') { out.push(ops[k++]); continue }
     const dels = [], ins = []
     while (k < ops.length && ops[k].op !== 'eq') (ops[k].op === 'del' ? dels : ins).push(ops[k++])
-    const pairs = Math.min(dels.length, ins.length)
-    for (let p = 0; p < pairs; p++) out.push({ op: 'chg', i: dels[p].i, j: ins[p].j })
-    for (let p = pairs; p < dels.length; p++) out.push(dels[p])
-    for (let p = pairs; p < ins.length; p++) out.push(ins[p])
+    const pairOf = new Map()
+    let from = 0
+    for (const d of dels) {
+      let best = -1, bestScore = PAIR_MIN
+      for (let x = from; x < ins.length; x++) { const s = likeness(a[d.i], b[ins[x].j]); if (s >= bestScore && (best < 0 || s > bestScore)) { best = x; bestScore = s } }
+      if (best >= 0) { pairOf.set(d, best); from = best + 1 }
+    }
+    // Emit in the new text's order; an unpaired removed line goes before the next paired one.
+    let di = 0
+    const usedIns = new Set(pairOf.values())
+    for (let x = 0; x < ins.length; x++) {
+      if (usedIns.has(x)) {
+        while (di < dels.length && pairOf.get(dels[di]) !== x) { if (!pairOf.has(dels[di])) out.push(dels[di]); di++ }
+        out.push({ op: 'chg', i: dels[di].i, j: ins[x].j }); di++
+      } else out.push(ins[x])
+    }
+    for (; di < dels.length; di++) if (!pairOf.has(dels[di])) out.push(dels[di])
   }
   return out
 }
 
 // A changed line built on its original piece: wrapper, leading bold label and images kept; null = refuse.
-function changedLine(seg, line) {
-  const w = seg.html.match(WRAP)
+function changedLine(html, line) {
+  const w = html.match(WRAP)
   const open = w ? w[1] : '', close = w ? w[4] : ''
-  const inner = w ? w[3] : seg.html
+  const inner = w ? w[3] : html
   const imgs = inner.match(IMG) || []
   const lead = (inner.match(/^(?:\s*<img\b[^>]*>)+/i) || [''])[0]
   const leadImgs = lead.match(IMG) || []
@@ -99,13 +134,13 @@ function changedLine(seg, line) {
   const body = inner.replace(IMG, '')
   const bold = body.match(BOLD_LEAD)
   const rest = bold ? body.slice(bold[1].length) : body
-  if (hasRichFormatting(rest)) return null
+  if (hasTag(rest)) return null // any other tag (a second bold, italic, a span...) would be lost
   let text
   if (bold) {
     const label = fieldHtmlToPlain(bold[1]).trimStart()
     text = line.startsWith(label) ? bold[1] + escapePlainHtml(line.slice(label.length)) : labelize(escapePlainHtml(line))
   } else text = escapePlainHtml(line) // a line that had no bold label keeps its plain look
-  return { sep: seg.sep, html: open + leadImgs.join('') + text + tailImgs.join('') + close }
+  return open + leadImgs.join('') + text + tailImgs.join('') + close
 }
 
 export function planFieldWrite({ html, before, after }) {
@@ -113,45 +148,55 @@ export function planFieldWrite({ html, before, after }) {
   const edited = String(after ?? '')
   if (edited === String(before ?? '')) return { write: false }
   if (hasUnkeepableMarkup(orig)) return { refuse: 'markup' }
-  const labeled = /<(b|strong)>[^<]{1,30}(?:[:：]<\/\1>|<\/\1>\s*[:：])/i.test(orig)
+  const labeled = new RegExp('()' + LABEL_BOLD, 'i').test(orig) // '()' makes the tag group number 2, as LABEL_BOLD refers to it
   const segs = fieldSegments(orig)
   const plains = segs.map((s) => plainOf(s.html))
   // Trailing pieces with no text (a picture or an empty line at the end) are not in the editor: kept as they are.
   let end = segs.length
   while (end > 0 && plains[end - 1] === '') end--
-  const editable = segs.slice(0, end), tail = segs.slice(end)
   const base = String(fieldHtmlToPlain(orig)).replace(/\n+$/, '')
-  const aligned = plains.slice(0, end).every((p) => !p.includes('\n')) && plains.slice(0, end).join('\n') === base
+  const aligned = !segs.open && plains.slice(0, end).every((p) => !p.includes('\n')) && plains.slice(0, end).join('\n') === base
   if (!aligned) {
-    // Lines that cannot be matched: the whole-field rebuild, only when it loses nothing.
-    if (hasRichFormatting(orig)) return { refuse: 'formatting' }
+    // Lines that cannot be matched (a list, nested blocks): the whole-field rebuild, only when it loses nothing.
+    if (hasRichFormatting(orig) || segs.open) return { refuse: 'layout' }
     const rebuilt = labeled ? linesOf(edited).map((l) => labelize(escapePlainHtml(l))).join('<br>') : escapePlainHtml(edited).replace(/\n/g, '<br>')
     const out = keepFieldImages(rebuilt, [orig], { sounds: false })
     return out === orig ? { write: false } : { write: true, html: out }
   }
-  const divStyle = editable.some((s) => WRAP.test(s.html)) && !editable.some((s) => /^<br/i.test(s.sep))
-  const newLines = linesOf(edited)
+  const editable = segs.slice(0, end)
+  const divStyle = editable.some((s) => isBlock(s.html)) && !editable.some((s) => /^<br/i.test(s.sep))
+  const newLines = edited === '' ? [] : linesOf(edited) // an emptied field has no lines (not one empty one)
+  // Each part: its HTML and, when it is an original piece, its index (its separator is kept only beside its
+  // original neighbour; anywhere else it is worked out: none next to a block, else a <br>).
   const parts = []
   for (const d of diffLines(plains.slice(0, end), newLines)) {
-    if (d.op === 'eq') parts.push(editable[d.i])
+    if (d.op === 'eq') parts.push({ idx: d.i, html: editable[d.i].html })
     else if (d.op === 'chg') {
-      const p = changedLine(editable[d.i], newLines[d.j])
-      if (!p) return { refuse: 'formatting' }
-      parts.push(p)
+      const h = changedLine(editable[d.i].html, newLines[d.j])
+      if (h == null) return { refuse: 'formatting' }
+      parts.push({ idx: d.i, html: h })
     } else if (d.op === 'del') {
       const seg = editable[d.i]
+      // The audio credit line goes with its recording when the learner removes them (audio deleted stays deleted).
+      if (seg.html.replace(CREDIT, '') === '') continue
       const w = seg.html.match(WRAP)
-      const inner = w ? w[3] : seg.html
-      if (hasRichFormatting(inner.replace(BOLD_LEAD, ''))) return { refuse: 'formatting' }
+      const inner = (w ? w[3] : seg.html).replace(IMG, '')
+      if (hasTag(inner.replace(BOLD_LEAD, ''))) return { refuse: 'formatting' }
       const imgs = fieldImages(seg.html)
       // A picture stays (the editor cannot show it, so removing its line is not removing it).
-      if (imgs.length) parts.push({ sep: seg.sep, html: (w ? w[1] : '') + imgs.join('') + (w ? w[4] : '') })
+      if (imgs.length) parts.push({ idx: null, html: (w ? w[1] : '') + imgs.join('') + (w ? w[4] : '') })
     } else {
       const text = labeled ? labelize(escapePlainHtml(newLines[d.j])) : escapePlainHtml(newLines[d.j])
-      parts.push(divStyle ? { sep: '', html: `<div>${text || '<br>'}</div>` } : { sep: '<br>', html: text })
+      parts.push({ idx: null, html: divStyle ? `<div>${text || '<br>'}</div>` : text })
     }
   }
-  if (parts.length) parts[0] = { ...parts[0], sep: '' }
-  const out = [...parts, ...tail].map((p, k) => (k === 0 && !parts.length ? p.html : p.sep + p.html)).join('')
+  segs.slice(end).forEach((s, k) => parts.push({ idx: end + k, html: s.html }))
+  let out = ''
+  parts.forEach((p, k) => {
+    if (k === 0) { out += p.html; return }
+    const prev = parts[k - 1]
+    const sep = prev.idx != null && p.idx === prev.idx + 1 ? segs[p.idx].sep : (isBlock(prev.html) || isBlock(p.html) ? '' : '<br>')
+    out += sep + p.html
+  })
   return out === orig ? { write: false } : { write: true, html: out }
 }

@@ -100,16 +100,76 @@ describe('formatting that plain text cannot keep is refused, never dropped', () 
   })
   it('lines that cannot be matched to the HTML are rebuilt only when nothing would be lost', () => {
     const nested = '<div>uno<br><i>dos</i></div>'
-    expect(save(nested, swapLine(0, 'UNO'))).toEqual({ refuse: 'formatting' })
+    expect(save(nested, swapLine(0, 'UNO'))).toEqual({ refuse: 'layout' })
+    expect(save('Usos:<ul><li>uno</li><li>dos</li></ul>', swapLine(0, 'Usos del verbo:'))).toEqual({ refuse: 'layout' })
+    expect(save('a<div>b', swapLine(1, 'B'))).toEqual({ refuse: 'layout' }) // a block never closed
     const nestedPlain = '<div>uno<br>dos</div>'
     expect(save(nestedPlain, swapLine(0, 'UNO'))).toEqual({ write: true, html: 'UNO<br>dos' })
   })
+})
+
+// The two independent reviews (2026-12-16): lines fused at the top, a bold that was not a label, wrong pairing.
+describe('review cases', () => {
+  it('a line added above the first line stays its own line (it was fused into it)', () => {
+    expect(save('ventana', (p) => 'nueva\n' + p).html).toBe('nueva<br>ventana')
+    expect(save('a<br>b', (p) => 'z\n' + p).html).toBe('z<br>a<br>b')
+    expect(save(FIELDS.boldLabelInside, (p) => 'Nota: x\n' + p).html).toBe('<b>Nota:</b> x<br><b>Traducción:</b> window<br><b>Ejemplo:</b> abre la ventana')
+    expect(save('a<br>b<br>c', () => 'c\na\nb').html).toBe('c<br>a<br>b')
+    expect(save('perro<br>dog', (p) => '\n' + p)).toEqual({ write: true, html: '<br>perro<br>dog' })
+  })
+  it('removing the middle of three lines keeps the other two apart', () => {
+    expect(save('a<div>b</div>c', () => 'a\nc').html).toBe('a<br>c')
+  })
+  it('a line added after a block in a mixed field adds no blank line', () => {
+    expect(save('a<br>b<div>c</div>', (p) => p + '\nd').html).toBe('a<br>b<div>c</div>d')
+  })
+  it('a bold run that is not a label is formatting: changing its line is refused', () => {
+    expect(save('<b>Verbos</b><br>comer', swapLine(0, 'Sustantivos'))).toEqual({ refuse: 'formatting' })
+    expect(save('<b>perro</b> grande', () => 'el perro grande')).toEqual({ refuse: 'formatting' })
+    expect(save('<b>Ejemplo:</b> <b>abre</b> la ventana', () => 'Ejemplo: abre la puerta')).toEqual({ refuse: 'formatting' })
+    expect(save('<div><b>Verbos</b><br>comer</div>', swapLine(1, 'comida'))).toEqual({ refuse: 'layout' })
+  })
+  it('an edit pairs with the line it is like, never takes another line\'s label or picture', () => {
+    expect(save('uno<br>dos<br><b>Ejemplo:</b> abre', () => 'UNO\nEjemplo: cierra').html).toBe('UNO<br><b>Ejemplo:</b> cierra')
+    expect(save('<b>Traducción:</b> window<br>Ejemplo: abre', () => 'Ejemplo: cierra').html).toBe('Ejemplo: cierra')
+    expect(save('uno<br><img src="a.jpg"><br><b>Ejemplo</b>: abre', () => 'UNO\nEjemplo: cierra').html).toBe('UNO<br><img src="a.jpg"><br><b>Ejemplo</b>: cierra')
+  })
+  it('removing the recording and its credit line removes both (audio deleted stays deleted)', () => {
+    expect(save(FIELDS.soundCredit, () => 'window')).toEqual({ write: true, html: 'window' })
+  })
+  it('emptying a field with a picture at the end keeps only the picture', () => {
+    expect(save(FIELDS.image, () => '')).toEqual({ write: true, html: '<img src="ventana.jpg">' })
+  })
+})
+
+// Whatever is written reads back as exactly the text the learner typed (would have caught the fused lines).
+describe('round trip: the written field reads back as the typed text', () => {
+  const edits = (p) => {
+    const ls = p.split('\n')
+    const out = [(x) => x + '\nnueva línea', (x) => 'primera\n' + x, (x) => '\n' + x, () => ls.slice().reverse().join('\n'), () => [ls[ls.length - 1], ...ls.slice(0, -1)].join('\n')]
+    ls.forEach((l, i) => {
+      out.push(() => ls.map((x, k) => (k === i ? x + ' editado' : x)).join('\n'))
+      out.push(() => ls.filter((_, k) => k !== i).join('\n'))
+      out.push(() => [...ls.slice(0, i), 'insertada: sí', ...ls.slice(i)].join('\n'))
+    })
+    return out
+  }
+  for (const [kind, html] of Object.entries(FIELDS)) {
+    if (/<img/.test(html)) continue // a picture keeps a line of its own the editor does not show
+    it(kind, () => {
+      for (const edit of edits(plain(html))) {
+        const before = plain(html), after = edit(before)
+        const r = planFieldWrite({ html, before, after })
+        if (r.write) expect(plain(r.html), `${JSON.stringify(after)} -> ${r.html}`).toBe(after.replace(/\n+$/, ''))
+      }
+    })
+  }
 })
 
 describe('fieldSegments', () => {
   it('one piece per line', () => {
     expect(fieldSegments('a<br>b').map((s) => s.html)).toEqual(['a', 'b'])
     expect(fieldSegments('a<div>b</div><div>c</div>').map((s) => s.html)).toEqual(['a', '<div>b</div>', '<div>c</div>'])
-    expect(fieldSegments('x<br><div>y</div>')).toEqual([{ sep: '', html: 'x' }, { sep: '<br>', html: '<div>y</div>' }])
+    expect([...fieldSegments('x<br><div>y</div>')]).toEqual([{ sep: '', html: 'x' }, { sep: '<br>', html: '<div>y</div>' }])
   })
 })

@@ -1,0 +1,52 @@
+# Deck editor save rule: independent review 2 (2026-12-17)
+
+Commit reviewed: 8b95f42a5 (1.107.8). The reviewer was given the code and the requirement, not the author's
+conclusions. It could not write its report file, so its report is recorded here from its hand-back, finding by
+finding. Its scratch scripts were outside the repo.
+
+**Verdict: safe to merge: NO** (one high finding). The move into src/utils/fieldHtml.js was confirmed exact, the tests
+and build passed, and the real-app check passed 15/15.
+
+## Findings
+
+1. **HIGH: a new line at the top of a `<br>` field is fused with the old first line.** `perro<br>dog` saved as
+   `nuevo\nperro\ndog` wrote `nuevoperro<br>dog`; a labelled back with `Nota: x` added on top wrote
+   `<b>Nota:</b> x<b>Traducción:</b> window...`; `a<br>b<br>c` saved as `c\na\nb` wrote `ca<br>b`; a blank line added
+   at the top wrote nothing while the editor said saved. Cause: the first original piece has an empty separator and a
+   new line before it lost its own. Suggested: set separators after the diff, and assert that every write reads back
+   as the edited text.
+2. **MEDIUM: deleting the audio line (sound and credit) is refused with a misleading message.** The delete branch
+   stripped the `<div>` and the bare credit link counted as formatting. The old code deleted it on purpose.
+3. **MEDIUM: a short bold word starting a line loses its bold, with no warning, when that word is edited**
+   (`<b>perro</b><br>dog` to `gato` wrote `gato<br>dog`). Any leading bold of up to 30 characters was read as a label.
+   Suggested: a label only with a colon.
+4. **LOW to MEDIUM: an extra blank line when a line is added after a `<div>` in a mixed field**
+   (`a<br>b<div>c</div>` plus a line wrote `...</div><br>new`).
+5. **LOW: list cards refuse edits to plain lines, and the message blames formatting** (bold or italic words) instead of
+   the layout. Refusing is the safe side; the wording misleads.
+6. **LOW: the "changed in Anki since you opened it" check covered only fields the list copy would write**; a changed
+   field whose list-copy plan wrote nothing skipped it, and the plan on the fresh copy could then write it.
+7. **LOW: the real-app check's case C did not prove "not written"** (a write of the same bytes would pass).
+
+Small UI note, not caused by this change: on a phone the error message covers the Save row until it is dismissed.
+
+Checked and fine (from the report): the move is byte-exact; lines whose text did not change keep their HTML byte for
+byte across Anki's div lines, blank divs, `<p>`, spans and fonts on untouched lines, `<strong>` and full-width-colon
+labels, entities, duplicate and swapped labelled lines, trailing pictures, sound and credit, escaped text; refusals
+for italic, underline, span, font, lists; 50 ordinary single-line edits on 11 field shapes: no refusal on Ebiki-made
+backs, plain Anki div cards, picture backs; both refusal points write nothing and show "Not saved", never "Is Anki
+open?"; four locales have the keys; the real-app check ran 15/15 and its screenshots were looked at.
+Not verified by the reviewer: named entities decoded by the browser's DOMParser (it ran the node fallback).
+
+## Verdicts (fixed in the follow-up commit; each fix has a test that fails on 8b95f42a5)
+
+| Finding | Verdict | Fix and proof |
+|---|---|---|
+| 1 (high) lines fused at the top; blank line at the top not written | Confirmed, fixed | Separators worked out at the join (see review 1, finding 1). Tests "a line added above the first line stays its own line" (incl. the blank top line, now written as `<br>perro<br>dog`) and the round-trip suite. Real-app check case D. |
+| 2 (medium) removing the recording and its credit refused | Confirmed, fixed | A removed piece that is exactly the credit goes with its recording. Test "removing the recording and its credit line removes both". |
+| 3 (medium) a leading bold word lost on edit | Confirmed, fixed | A label needs a colon; any other bold is formatting and its changed line is refused. Test "a bold run that is not a label is formatting". |
+| 4 (low/medium) extra blank line after a block | Confirmed, fixed | Separator rule. Test "a line added after a block in a mixed field". |
+| 5 (low) list refusal blames formatting | Confirmed, fixed | New refusal kind `layout` with its own message (`deck_keepsLayout`, four locales): "This card is laid out in a way (a list, or lines inside other lines) that Ebiki can only edit as plain text, so it was not changed. Edit it in Anki itself." Test in "lines that cannot be matched". |
+| 6 (low) changed-since check covered only the list copy's writes | Confirmed, fixed | `already` and `moved` are computed over every field the learner changed (App.jsx `saveEditNoteNow`). Not unit tested (App wiring); covered by reading and the real-app check. |
+| 7 (low) case C did not prove "not written" | Confirmed, fixed | The check counts `updateNoteFields` per note in the fake Anki; case C asserts the back was never written, case D that the untouched front was not. 18/18. |
+| UI note: the message covers Save on a phone | Accepted (not this change) | The app's shared message placement; unchanged here. |
