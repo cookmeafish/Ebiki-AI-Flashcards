@@ -79,4 +79,11 @@ light and dark, plus a black silhouette.
 | notch-ribbon | C | 8/7/6/7/9/6/8 | yes | Strong shrimp, own notched look; face too small for emotes at 46 px. |
 | outline-plump | C | 6/7/7/6/9/6/7 | yes | Warm and appealing; bean silhouette, outline vanishes on dark. |
 
+2026-12-17: moon-crescent, notch-ribbon and outline-plump finished with all 14 emotes, each built on its own default's
+body (only face, antennae and one prop change), and moved from drafts to styles. Before the emotes, all three got a bigger
+eye (notch-ribbon's became white with a pupil), and outline-plump got a solid light sticker edge so it reads on dark. A
+fresh Opus judge per style per round, 3 rounds, gave a yes each time: consistency 9, emote clarity at 46 px 7 for all
+three. Still close at 46 px: happy and laughing or sleep, sad and crying. The first scores are kept, and the emote notes
+are in verdicts.json.
+
 Designer B's rows were re-judged independently on 2026-12-16 (contact sheet: docs/reviews/2026-12-16-ebi-v2-designer-b-sheet.png); designer C's too (docs/reviews/2026-12-16-ebi-v2-designer-c-sheet.png).

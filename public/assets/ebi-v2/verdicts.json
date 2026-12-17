@@ -91,9 +91,7 @@
         "Top fix: give the curl a few legs and a wider fan tail so the shape says shrimp alone, and a lighter outline (or none) on dark.",
         "Re-judged with all 14 emotes: the same body in every pose, now with legs and a wider tail; every emote reads at 46 px, the best set here; book and camera read, the mic is small at 46 px. The light-pink edge on dark is a solid 1 px sticker-cut line (no blur, gradient or fade), not a halo or glow, and it keeps the figure off the dark background. Pass."
       ]
-    }
-  },
-  "drafts": {
+    },
     "moon-crescent": {
       "name": "Moon Crescent",
       "idea": "A plump crescent body with a fan tail, a big round eye and short legs under the curl.",
@@ -113,7 +111,8 @@
         "Clear curled shrimp at 46 px and filled black: rostrum, crescent body, leg strokes and a fan tail.",
         "Emotes change eye, mouth and antennae (drooping antennae plus tear for sad); readable at 64 px, only just at 46 px.",
         "Closest of the five to the current Ebi in structure, so originality is middling; calm and friendly but little personality.",
-        "Top fix: a bigger eye and one personal trait (a brow, a tilt) so it is a character, not a clean icon. Fine on dark, no glow."
+        "Top fix: a bigger eye and one personal trait (a brow, a tilt) so it is a character, not a clean icon. Fine on dark, no glow.",
+        "Re-judged with all 14 emotes (3 rounds, a fresh judge each, 2026-12-17): consistency 9, clarity at 46 px 7; the same crescent body in every pose, a bigger eye than the first draft, every prop reads at 46 px on light and dark. Still weak at 46 px: happy and laughing, sad and crying, and default and camera faces are close (props and tears carry them); thin antennae fade at 46 px. Pass."
       ]
     },
     "notch-ribbon": {
@@ -135,7 +134,8 @@
         "Strong shrimp read: the notched segments make the plates obvious and the outline holds at 46 px and filled black.",
         "The notches are its own look; on dark they open to the background and read as separate plates, which still works.",
         "Emotes read at 64 px; at 46 px happy and default differ only by the eye shape.",
-        "Top fix: a bigger eye and mouth so the face carries emotes at 46 px, and fewer notches near the tail so it does not look broken."
+        "Top fix: a bigger eye and mouth so the face carries emotes at 46 px, and fewer notches near the tail so it does not look broken.",
+        "Re-judged with all 14 emotes (3 rounds, a fresh judge each, 2026-12-17): consistency 9, clarity at 46 px 7; the eye is larger with a white so the face carries emotes, antenna tips kept inside the frame, props read at 46 px. Still weak at 46 px: happy and sleep, sad and crying are close, and the shades are small on dark; the notches are busier than the current Ebi. Pass."
       ]
     },
     "outline-plump": {
@@ -157,10 +157,12 @@
         "Friendly and warm with real appeal; the cream belly stripe and stubby legs say shrimp at 46 px.",
         "Filled black it is a round bean with a nub of tail, so the outline depends on the inner detail.",
         "The dark outline vanishes on the dark theme (the same issue ink-badge had); the figure still reads.",
-        "Top fix: a longer fan tail and rostrum so the outline says shrimp alone, and a bigger eye for emotes at 46 px."
+        "Top fix: a longer fan tail and rostrum so the outline says shrimp alone, and a bigger eye for emotes at 46 px.",
+        "Re-judged with all 14 emotes (3 rounds, a fresh judge each, 2026-12-17): consistency 9, clarity at 46 px 7; a solid light sticker edge (no blur or fade, like ink-badge) now keeps the outline and antennae off the dark theme. Still weak at 46 px: sad and crying, happy and sleep are close; the cream belly is the loudest feature and props float with no claw to hold them. Pass."
       ]
     }
   },
+  "drafts": {},
   "rejected": {
     "bean-buddy": {
       "name": "Bean Buddy",
