@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 10,
+ "rev": 11,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -1152,6 +1152,120 @@
      "sig": "eap95c",
      "slots": "d1--s1s1d1S1A1S1S1S1",
      "short": "Protected management frames are asked as the defense in .6; a second question naming the attack 802.11w stops repeats it."
+    }
+   }
+  },
+  "2.5": {
+   "file": "q-2-5.json",
+   "rev": 1,
+   "cards": {
+    "i2-5-05529a99": {
+     "sig": "ubhzeh",
+     "slots": "d1s1s1--S1----------",
+     "short": "Read versus change rights, separation of duties, rights through groups and authorization after sign in are asked elsewhere: its decisions are asked by i3-3-00111565.2, i3-3-00111565.8, i1-2-218c54fb.2 and i1-2-0a8d33e2.3; rights piling up across job moves by i2-1-5d300acf.9."
+    },
+    "i2-5-14e52b8f": {
+     "sig": "1rkxycf",
+     "slots": "d1d1s1s1--S1--------",
+     "short": "Asks what isolation is, sandboxes, what an air gap still needs, VM isolation and EDR isolation (i2-5-14e52b8f.0, i2-5-14e52b8f.1, i2-5-14e52b8f.2, i2-5-14e52b8f.3, i2-5-14e52b8f.5); its decisions are asked by i2-4-3a55667f.9 (isolating a compromised host) and i2-2-27f7e27b.6 (sandboxing a browser until a patch ships)."
+    },
+    "i2-5-3f5b5320": {
+     "sig": "onk7ek",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "HIPS has six distinct decisions (what it is, prevent versus detect, blocking a startup change, a shell through an allowed port, rollout order, anomaly false positives); a seventh would repeat the HIPS versus host firewall split of i2-5-3f5b5320.3 or the detect versus prevent split of i2-5-3f5b5320.1."
+    },
+    "i2-5-426252aa": {
+     "sig": "1n8ijur",
+     "slots": "d1d1--s1S1----------",
+     "short": "Its decisions are kept to four because the rest are asked earlier: secure baselines checked automatically against drift by i2-3-ad6a05c1.5, one baseline enforced across two clouds by i3-4-08d9118e.3, and a failed device health check read by i1-2-11f54fd8.8; its decisions are asked by i2-3-ad6a05c1.5, i3-4-08d9118e.3 and i1-2-11f54fd8.8."
+    },
+    "i2-5-4942a7f7": {
+     "sig": "huj22e",
+     "slots": "d1------------------",
+     "shared": [
+      "i1-4-75d0df84"
+     ]
+    },
+    "i2-5-62e91e64": {
+     "sig": "1ultque",
+     "slots": "d1--s1s1S1A1--------",
+     "short": "Asks monitoring as proof that controls work, tuning noisy rules, detecting versus stopping, blocking mode and alert routing (i2-5-62e91e64.0, i2-5-62e91e64.2, i2-5-62e91e64.3, i2-5-62e91e64.4, i2-5-62e91e64.5); its decisions are asked by i2-4-00db4edb.8 (forwarding logs off the host), i2-4-00db4edb.4, i2-4-cf13f8ad.8 and i2-4-fb7f69a2.6."
+    },
+    "i2-5-683f8625": {
+     "sig": "1rgs6db",
+     "slots": "d1d1s1s1A1S1--------",
+     "short": "Asks processing order, implicit deny, entry order, ACLs on objects, the interface an ACL is applied to and stateless replies (i2-5-683f8625.0 to i2-5-683f8625.5); a stale allow list entry and a permit any rule are asked by i1-3-e75812c9.6 and i1-3-e75812c9.3."
+    },
+    "i2-5-7397fe38": {
+     "sig": "1mrynrl",
+     "slots": "d1d1s1s1S1----------",
+     "short": "Least privilege for help desk, service, vendor and database accounts and its limit against flaws are asked earlier: its decisions are asked by i2-1-5d300acf.5, i1-2-380bde66.4, i1-2-380bde66.6, i2-2-7ed0784b.5, i2-3-974dbcd5.3 and i2-4-82e4104a.9."
+    },
+    "i2-5-a552e057": {
+     "sig": "tui6ed",
+     "slots": "d1s1S1S1------------",
+     "short": "The default credentials card in 2.2 already asks this step ten ways: changing every factory password at setup by i2-2-d05d1d80.6, the best fix for cameras still on defaults by i2-2-d05d1d80.8, a built-in guest account by i2-2-d05d1d80.3, and the vector itself by i2-2-d05d1d80.0; its decisions are asked by i2-2-d05d1d80.6, i2-2-d05d1d80.8, i2-2-d05d1d80.3 and i2-2-d05d1d80.0."
+    },
+    "i2-5-a7bcfccc": {
+     "sig": "14umppc",
+     "slots": "d1--s1--S1S1--------",
+     "short": "Asks what segmentation is, VLANs with no filtering, filtering between servers on one subnet and physical versus logical segments (i2-5-a7bcfccc.0, i2-5-a7bcfccc.2, i2-5-a7bcfccc.4, i2-5-a7bcfccc.5); its decisions are asked by i3-3-a3ea2955.1 (what segmentation limits), i2-4-2b3c7b1d.3 (a worm's spread), i2-2-7ed0784b.4 (vendor equipment on a flat network) and i2-2-52b7c44c.4 (a segment limits access but the flaws remain)."
+    },
+    "i2-5-a9fb6900": {
+     "sig": "1tqxi6t",
+     "slots": "d1d1s1--S1A1s1------",
+     "short": "A host-based firewall has six distinct decisions (what it is, what it does not do, off-site laptops, outbound rules, profile rules, central management); traffic inside one subnet is asked by i2-5-a7bcfccc.4, and a seventh would repeat the profile reading of i2-5-a9fb6900.5 or the travel point of i2-5-a9fb6900.2."
+    },
+    "i2-5-af93322a": {
+     "sig": "1wyp2rr",
+     "slots": "d1s1S1--S1----------",
+     "short": "Uninstalling unused and preinstalled programs was asked with bloatware and vulnerable software: trial software on new laptops by i2-4-2110785a.2, a hidden preinstalled updater by i2-4-2110785a.6, unused programs on workstations by i2-2-4037b670.2, and a closed port that leaves the flaw by i2-2-0ea4ef17.5; its decisions are asked by i2-4-2110785a.2, i2-4-2110785a.6, i2-2-4037b670.2 and i2-2-0ea4ef17.5."
+    },
+    "i2-5-b183af4f": {
+     "sig": "1u7tm7w",
+     "slots": "d1s1S1--------------",
+     "short": "Hardening techniques is an overview whose decisions its child cards ask: its decisions are asked by i2-5-4942a7f7.0, i2-5-b497771e.0, i2-5-a9fb6900.0, i2-5-3f5b5320.0, i2-5-d4212de4.0, i2-5-a552e057.0 and i2-5-af93322a.0."
+    },
+    "i2-5-b497771e": {
+     "sig": "1xbemj2",
+     "slots": "d1--s1S1S1----------",
+     "short": "What signatures miss and what behavior detection adds were asked in 2.3 and 2.4: fileless code that file scanning misses by i2-4-c38bb400.1, EDR spotting process injection by i2-3-61f00942.2, anti-malware on a host checklist by i2-4-c096651a.8, and behavior detection for unpatched flaws by i2-3-0a880ba1.7; its decisions are asked by i2-4-c38bb400.1, i2-3-61f00942.2, i2-4-c096651a.8 and i2-3-0a880ba1.7."
+    },
+    "i2-5-b8a28279": {
+     "sig": "oo2cr6",
+     "slots": "d1d1S1--------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by i2-5-683f8625.3, i2-5-683f8625.4, i2-5-05529a99.0 and i2-5-05529a99.4."
+    },
+    "i2-5-c3f3ba2e": {
+     "sig": "vpei30",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Asks path rules, audit mode, approved script hosts, hash versus publisher rules, upkeep and pairing publisher and hash rules (i2-5-c3f3ba2e.0 to i2-5-c3f3ba2e.5); default deny, kiosks, deny list weakness and abuse of trusted tools are asked by i1-3-e75812c9.0, i1-3-e75812c9.4, i1-3-e75812c9.5, i2-4-018cc75e.1 and i2-4-c38bb400.8."
+    },
+    "i2-5-c983ca0e": {
+     "sig": "1gnvb8c",
+     "slots": "d1s1s1s1--S1S1------",
+     "short": "Asks what patching removes, the step after ranking, priority, pending restarts, settings versus code and skipped updates (i2-5-c983ca0e.0, i2-5-c983ca0e.1, i2-5-c983ca0e.2, i2-5-c983ca0e.3, i2-5-c983ca0e.5, i2-5-c983ca0e.6); its decisions are asked by i2-2-4037b670.4 (an inventory first), i2-2-0ea4ef17.5 (closing a port is not patching) and i2-3-ad6a05c1.4 (turning off a flawed feature instead of waiting for a patch)."
+    },
+    "i2-5-cd941dca": {
+     "sig": "17buk6j",
+     "slots": "d1s1----------------",
+     "shared": [
+      "i1-4-e6e8fe7f",
+      "i1-4-bc32a6d5",
+      "i1-4-75d0df84"
+     ]
+    },
+    "i2-5-d4212de4": {
+     "sig": "1bppsq2",
+     "slots": "d1----S1S1----------",
+     "shared": [
+      "i2-2-0ea4ef17"
+     ]
+    },
+    "i2-5-decaf6ec": {
+     "sig": "155b651",
+     "slots": "d1d1s1s1S1A1S1S1----",
+     "short": "Decommissioning has eight distinct decisions (what it is, the risk it reduces, a forgotten server, leased printers, the sanitization level, a leftover account, the first step, keys for cloud data); a ninth would repeat the deletion is not sanitization point of i2-5-decaf6ec.3 and i2-5-decaf6ec.7."
     }
    }
   },
