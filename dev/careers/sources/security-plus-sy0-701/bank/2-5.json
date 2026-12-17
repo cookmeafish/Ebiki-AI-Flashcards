@@ -311,7 +311,7 @@
     "item": "i2-5-14e52b8f",
     "obj": "2.5",
     "slot": 2,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "1rkxycf",
     "kind": "scenario",
     "level": 1,
@@ -326,7 +326,7 @@
       {
         "t": "Encrypting each USB stick the technician carries",
         "ok": false,
-        "item": null,
+        "item": "i1-4-e6e8fe7f",
         "why": "Encryption keeps the stick private; malware copied onto it still arrives and runs."
       },
       {
@@ -872,7 +872,7 @@
     "item": "i2-5-426252aa",
     "obj": "2.5",
     "slot": 3,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "1n8ijur",
     "kind": "scenario",
     "level": 1,
@@ -897,10 +897,10 @@
         "why": "Change approval reviews a change before it is made; it does not undo a change a user makes on a PC."
       },
       {
-        "t": "Hardening of each PC",
+        "t": "Monitoring of each PC's settings",
         "ok": false,
-        "item": null,
-        "why": "Hardening sets the secure value in the first place; putting it back again and again after users change it is enforcement over time."
+        "item": "i2-5-62e91e64",
+        "why": "Monitoring would report the changed timer; putting the approved value back at every refresh is enforcement."
       },
       {
         "t": "Configuration enforcement",
@@ -1025,7 +1025,7 @@
     "item": "i2-5-62e91e64",
     "obj": "2.5",
     "slot": 0,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1ultque",
     "kind": "definition",
     "level": 1,
@@ -1044,22 +1044,22 @@
         "why": "Monitoring reveals controls that have failed or drifted."
       },
       {
-        "t": "Which data each system must encrypt",
+        "t": "Whether a stolen laptop's disk can be read",
         "ok": false,
         "item": null,
-        "why": "That is decided by classifying data, not by watching activity."
+        "why": "That depends on encryption, which no activity log shows."
       },
       {
-        "t": "Whether a program is approved to run",
+        "t": "Whether an unknown program is malicious before it runs",
         "ok": false,
         "item": null,
-        "why": "Approval is set by an allow list; monitoring watches what happens."
+        "why": "Judging code before it runs is endpoint protection or an allow list."
       },
       {
-        "t": "Which rights each account should hold",
+        "t": "Whether a password is strong enough",
         "ok": false,
         "item": null,
-        "why": "That is set by least privilege and access reviews; monitoring watches how rights are used."
+        "why": "Password strength is set by policy; monitoring watches how accounts are used."
       }
     ],
     "detail": "",
@@ -1127,7 +1127,7 @@
     "item": "i2-5-62e91e64",
     "obj": "2.5",
     "slot": 3,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1ultque",
     "kind": "scenario",
     "level": 1,
@@ -1152,16 +1152,16 @@
         "why": "Monitoring is detective: it shortens the time an attacker goes unnoticed."
       },
       {
-        "t": "Monitoring stops only attacks it has seen before",
+        "t": "Its signatures were too old to catch a new attack",
         "ok": false,
         "item": null,
-        "why": "Monitoring by itself stops nothing, known or new."
+        "why": "It caught this attack within minutes; the issue is that monitoring detects and does not block."
       },
       {
-        "t": "Alerts only work once a baseline is a year old",
+        "t": "Its alert threshold was set too high for it to block",
         "ok": false,
         "item": null,
-        "why": "A baseline helps spot anomalies, but no age is needed for an alert to fire."
+        "why": "A threshold decides when an alert fires; monitoring blocks nothing at any threshold, preventive controls do."
       }
     ],
     "detail": "raised an alert within minutes",
@@ -2130,7 +2130,7 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 2,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 1,
@@ -2155,10 +2155,10 @@
         "why": "A password controls who joins the guest network, not where a guest can go once joined."
       },
       {
-        "t": "Rename the VLANs so guests cannot find them",
+        "t": "Give each of the VLANs its own DHCP server",
         "ok": false,
         "item": null,
-        "why": "Names hide nothing; traffic still flows between VLANs that can all reach each other."
+        "why": "Separate address handouts do not stop traffic between VLANs; only filtering does."
       },
       {
         "t": "Block all but the needed flows between VLANs",
@@ -2232,47 +2232,47 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 5,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security manager at a dental group explains the new network zones to the practice owners. The patient records servers now sit in their own zone, and only the scheduling application may reach them.",
+    "stem": "A plant engineer at a bottling company keeps the line controllers apart from the office network on two VLANs of one shared switch. Production reports must still reach the office. An auditor warns that one wrong setting on that switch could join the two networks.",
     "bullets": [],
-    "ask": "Which statement about the new zones is accurate?",
+    "ask": "Which change answers the auditor's concern?",
     "artifact": null,
     "options": [
       {
-        "t": "The records can still be attacked through the scheduling app",
+        "t": "Split the controllers across more VLANs on the same switch",
+        "ok": false,
+        "item": "i2-5-a7bcfccc",
+        "why": "More VLANs still live on the one switch whose setting worries the auditor."
+      },
+      {
+        "t": "Put the controllers on their own switches behind a firewall",
         "ok": true,
         "item": "i2-5-a7bcfccc",
-        "why": "Segmentation leaves the allowed flow open, so a flaw reachable through it is still exposed."
+        "why": "Separate hardware does not depend on one switch's settings, and the firewall still lets the reports through."
       },
       {
-        "t": "The scheduling app's traffic into the zone is now encrypted",
+        "t": "Cut every link between the line and the office",
         "ok": false,
-        "item": null,
-        "why": "Zones decide which flows cross; they do not encrypt the flows they allow."
+        "item": "i2-5-14e52b8f",
+        "why": "An air gap would stop the reports the office needs."
       },
       {
-        "t": "Known flaws on the records servers are now fixed",
+        "t": "Add filtering rules between the two VLANs on that switch",
         "ok": false,
-        "item": null,
-        "why": "The flaws stay until they are patched; the zone only limits who can reach them."
-      },
-      {
-        "t": "Malware already on a records server has been removed",
-        "ok": false,
-        "item": null,
-        "why": "Segmentation contains malware but removes nothing; cleanup is a separate step."
+        "item": "i2-5-683f8625",
+        "why": "Rules on the shared switch help, but one wrong setting there can still undo them."
       }
     ],
-    "detail": "only the scheduling application may reach them",
+    "detail": "one wrong setting on that switch could join the two networks",
     "runner": null,
     "edge": null,
-    "explain": "Segmentation limits reach: systems outside the allowed flows cannot get to the records zone. It does not fix flaws, remove malware or encrypt traffic, and an attack that travels through an allowed flow still arrives.",
+    "explain": "Segmentation can be physical (separate hardware), logical (VLANs and subnets) or virtual. Logical segments share hardware, so a single configuration mistake can join them; physical segments do not depend on that one device.",
     "source": {
       "card": "keyPoints",
       "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
@@ -2861,47 +2861,47 @@
     "item": "i2-5-b183af4f",
     "obj": "2.5",
     "slot": 1,
-    "rev": 3,
+    "rev": 4,
     "cardSig": "1u7tm7w",
     "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A network engineer at a regional dairy unpacks a new branch router with every factory setting. His plan: connect it to the live network today so its newest firmware downloads, then change the factory admin password and turn off unused services at next week's maintenance window.",
+    "stem": "A network engineer at a regional dairy finds that a new branch router went live on the network last week with its factory admin password and every factory service still on.",
     "bullets": [],
-    "ask": "What should the engineer change in this plan?",
+    "ask": "What should the engineer do now?",
     "artifact": null,
     "options": [
       {
-        "t": "Remove its defaults before it connects",
+        "t": "Wait for next month's maintenance window to harden it",
+        "ok": false,
+        "item": "i2-5-b183af4f",
+        "why": "Every day the defaults stay, they can be used; hardening cannot wait for the window."
+      },
+      {
+        "t": "Change its defaults now and check its logs for misuse",
         "ok": true,
         "item": "i2-5-b183af4f",
-        "why": "Removing the factory defaults first leaves no week in which they are exposed; the firmware update can follow."
+        "why": "Every day the defaults stay they can be used; the logs show whether they already were."
       },
       {
-        "t": "Add the router to log monitoring before it connects",
-        "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Monitoring would report an attack on the defaults; it does not remove them."
-      },
-      {
-        "t": "Run an enforcement check after next week's window",
-        "ok": false,
-        "item": "i2-5-426252aa",
-        "why": "Enforcement keeps an approved baseline; until the defaults change there is no hardened baseline to keep, and the week of exposure stays."
-      },
-      {
-        "t": "Load the firmware from a file before it connects",
+        "t": "Update its firmware and leave the settings",
         "ok": false,
         "item": "i2-5-c983ca0e",
-        "why": "That avoids the download, but the factory password and unused services still stay exposed for a week."
+        "why": "New firmware fixes code flaws; it leaves the factory password and services exposed."
+      },
+      {
+        "t": "Add it to configuration enforcement as it is",
+        "ok": false,
+        "item": "i2-5-426252aa",
+        "why": "Enforcement would keep the factory settings as the baseline."
       }
     ],
-    "detail": "then change the factory admin password and turn off unused services at next week's maintenance window",
+    "detail": "went live on the network last week with its factory admin password and every factory service still on",
     "runner": null,
     "edge": null,
-    "explain": "A common mistake is putting a system on the network first and removing its defaults later. That leaves a window in which the defaults can be attacked, so default passwords and unused services are dealt with before the first connection.",
+    "explain": "Hardening belongs before a system first connects. When a system is already live with its defaults, they are changed at once, and its logs are checked for signs the defaults were already used.",
     "source": {
       "card": "keyPoints",
       "chapter": "Hardening techniques overview (attack surface reduction)"
@@ -3885,14 +3885,14 @@
     "item": "i2-5-c983ca0e",
     "obj": "2.5",
     "slot": 6,
-    "rev": 1,
+    "rev": 2,
     "cardSig": "1gnvb8c",
     "kind": "scenario",
     "level": 2,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An emergency fix for an actively exploited server flaw installs on most servers at a shipping firm but fails on twelve. Those twelve skipped the last six monthly updates.",
+    "stem": "An emergency fix for an actively exploited server flaw installs on most servers at a shipping firm but fails on twelve. Those twelve skipped the last six monthly updates. The install log on each of the twelve ends with a missing prerequisite error.",
     "bullets": [],
     "ask": "Which step lets the fix install?",
     "artifact": null,
@@ -3916,10 +3916,10 @@
         "why": "A restart does not add the updates the fix depends on."
       },
       {
-        "t": "Turn off endpoint protection during the install",
+        "t": "Install the fix from a local copy, not the share",
         "ok": false,
         "item": null,
-        "why": "Endpoint protection is not what blocks the fix."
+        "why": "Where the file comes from does not supply the updates it depends on."
       }
     ],
     "detail": "Those twelve skipped the last six monthly updates.",
