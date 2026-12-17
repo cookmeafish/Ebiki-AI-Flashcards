@@ -293,21 +293,30 @@ function EbiDrafts({ t, stepRef, onPick }) {
       })()}
       {pick === EBI_ALL ? (
         // A STYLE PICKER (the owner): one tile per style showing its default pose; a click opens that style's set.
-        <div data-ebi-picker="" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 12 }}>
-          {[EBI_CURRENT, ...(v2 || []).map((st) => EBI_V2_PREFIX + st.id)].map((id) => {
-            const st = v2Of(id)
-            const avg = st ? ebiV2Average(st.scores) : null
-            return (
-              <button key={id} type="button" onClick={() => setPick(id)} data-ebi-style={id} className="ui-card ui-lift"
-                style={{ display: 'grid', gap: 6, justifyItems: 'center', padding: '12px 8px', borderRadius: RADIUS.md, cursor: 'pointer',
-                  border: `2px solid ${st ? C.purple : C.border}`, background: C.surface, color: C.ink, font: 'inherit' }}>
-                {st ? <img src={ebiV2Url(st.id, 'default')} alt="" width={80} height={80} draggable={false} style={{ display: 'block', width: 80, height: 80 }} />
-                  : current(DEFAULT_SHRIMP, 80)}
-                <span style={{ fontWeight: 800, fontSize: 13.5, textAlign: 'center', overflowWrap: 'anywhere' }}>{label(id)}</span>
-                {avg != null ? <span style={{ fontSize: 11.5, fontWeight: 700, color: C.inkDim }}>{t('lg_ebiV2Average', { n: avg })}</span> : null}
-              </button>
-            )
-          })}
+        // EVERY style (the owner: "I DONT SEE ALL THE PREVIOUS STYLES"): Current, the v2 styles, then every older draft
+        // under its own small heading, all the same tile size in one scrollable picker.
+        <div data-ebi-picker="" style={{ display: 'grid', gap: 12 }}>
+          {[[EBI_CURRENT, ...(v2 || []).map((st) => EBI_V2_PREFIX + st.id)], EBI_DRAFTS.candidates.map((c) => c.id)].map((ids, gi) => (
+            <div key={gi} style={{ display: 'grid', gap: 8 }}>
+              {gi ? <div data-ebi-older-heading="" style={h}>{t('lg_ebiDraftsOlder', { n: ids.length })}</div> : null}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 12 }}>
+                {ids.map((id) => {
+                  const st = v2Of(id)
+                  const avg = st ? ebiV2Average(st.scores) : null
+                  return (
+                    <button key={id} type="button" onClick={() => setPick(id)} data-ebi-style={id} className="ui-card ui-lift"
+                      style={{ display: 'grid', gap: 6, justifyItems: 'center', alignContent: 'start', padding: '12px 8px', borderRadius: RADIUS.md, cursor: 'pointer',
+                        border: `2px solid ${st ? C.purple : C.border}`, background: C.surface, color: C.ink, font: 'inherit' }}>
+                      {st ? <img src={ebiV2Url(st.id, 'default')} alt="" width={80} height={80} draggable={false} style={{ display: 'block', width: 80, height: 80 }} />
+                        : id === EBI_CURRENT ? current(DEFAULT_SHRIMP, 80) : img(id, 'default', 80)}
+                      <span style={{ fontWeight: 800, fontSize: 13.5, textAlign: 'center', overflowWrap: 'anywhere' }}>{label(id)}</span>
+                      {avg != null ? <span style={{ fontSize: 11.5, fontWeight: 700, color: C.inkDim }}>{t('lg_ebiV2Average', { n: avg })}</span> : null}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       )
         : v2Of(pick) ? v2Card(v2Of(pick)) : chosen ? draftCard(chosen) : currentCard()}
