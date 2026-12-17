@@ -191,3 +191,9 @@ corrupts text or formatting or moves a style, label or picture onto another line
 | Finding | Verdict | Fix and proof |
 |---|---|---|
 | (low/medium) `movedIn` un-paired ordinary one-line edits when a similar line elsewhere was deleted (refusals, a picture leaving its caption, a label changing form; six rows) | Confirmed, fixed after the pass | A new line counts as moved in only when it is more like the line removed elsewhere than like its own removed line. Test "editing a line while deleting a similar line elsewhere keeps its style, picture and label" (five of the rows; the italic row is refused by the italic rule itself, as intended). Fails on 44b36f9f5; the fifth-pass moved-line test still passes. |
+
+## Confirm on 92e749e53 (2026-12-17)
+
+**Verdict: safe to merge: yes.** The six sixth-pass rows are edited in place (the italic row refused, correctly); the
+fifth-pass moved-line fixes still hold; attempts to undo them through the new comparison failed (a moved-in line never
+took the picture or style of the line it landed beside).
