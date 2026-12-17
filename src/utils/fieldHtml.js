@@ -82,7 +82,7 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
       // Only when the line IS the original credit, word for word: a line the learner added to or edited is theirs
       // (it was swapped for the original and their words were lost); left as text, the write paths refuse it.
       const flat = (s) => s.replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ').trim()
-      const line = flat(m.slice(`[sound:${n}]`.length).replace(/^(?:<br\s*\/?>|\n)/i, ''))
+      const line = flat(decodeEntities(m.slice(`[sound:${n}]`.length).replace(/^(?:<br\s*\/?>|\n)/i, '')))
       const orig = origSounds.find((x) => x.startsWith(`[sound:${n}]`) && x.length > `[sound:${n}]`.length)
       return orig && flat(fieldHtmlToPlain(orig.slice(`[sound:${n}]`.length))) === line ? orig : m
     }) // no linked original: keep the credit TEXT (it was deleted)
@@ -113,9 +113,11 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
   // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.
   // The recording comes with its credit link in either layout; a credit the field already shows is not added again.
   const bring = [...new Set(origHtmls.flatMap((h) => fieldSounds(h, { blocks: true })))][0]
-  const sounds = keepSounds && !/\[sound:/.test(text) && bring
-    ? [text.includes(bring.replace(/^\[sound:[^\]]+\]/, '')) && bring.length > bring.indexOf(']') + 1 ? bring.slice(0, bring.indexOf(']') + 1) : bring]
-    : []
+  // "Already shows" compares what a reader sees: the same credit written with &nbsp; or a trailing <br> is the same.
+  const tag = bring ? bring.slice(0, bring.indexOf(']') + 1) : ''
+  const creditOf = (h) => [...String(h).matchAll(/<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*(<a[^>]*>[^<]*<\/a>)/gu)].map((m) => fieldHtmlToPlain(m[1]).trim())
+  const shown = bring && bring.length > tag.length && creditOf(text).includes(creditOf(bring)[0])
+  const sounds = keepSounds && !/\[sound:/.test(text) && bring ? [shown ? tag : bring] : []
   let out = add.length ? text + (text ? '<br>' : '') + add.join('') : text
   if (sounds.length) out = out + (out ? '<br>' : '') + sounds.join('<br>')
   return out

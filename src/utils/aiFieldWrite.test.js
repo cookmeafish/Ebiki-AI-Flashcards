@@ -212,6 +212,20 @@ describe('item 6 review: div fields the rebuild would get wrong are still refuse
     const out = keepFieldImages(keep, [keep, `<div>[sound:a.mp3]</div><div>\u{1F50A} <a href="https://example.org/o">Other · CC BY</a></div>`], { oneSound: true })
     expect(out).toBe(keep)
   })
+  it('a credit naming "Ana & Luis" is restored with its link, not refused (the line is compared decoded)', () => {
+    const f = '<div><div>uno</div><div>dos</div></div>[sound:a.mp3]<div>\u{1F50A}&nbsp;<a href="https://example.org/x">Ana &amp; Luis · CC BY-SA</a></div>tres'
+    const before = fieldPlain(f), after = before.replace('dos', 'DOS')
+    const r = planFieldWrite({ html: f, before, after })
+    expect(r.write).toBe(true)
+    expect(r.html).toContain('<a href="https://example.org/x">Ana &amp; Luis · CC BY-SA</a>')
+  })
+  it('merge: the same credit written another way (&nbsp;, a trailing <br>) is not added twice', () => {
+    const keep = `<div>perro</div>${C}`
+    const dupCredit = '<div>\u{1F50A}&nbsp;<a href="https://example.org/x">A · CC BY-SA 4.0</a><br></div>'
+    const out = keepFieldImages(keep, [keep, `<div>perro</div><div>[sound:a.mp3]</div>${dupCredit}`], { oneSound: true })
+    expect(out.split('example.org/x').length - 1).toBe(1)
+    expect(out).toContain('[sound:a.mp3]')
+  })
   it('merge: a credit the survivor already shows is not added twice', () => {
     const keep = `<div>perro</div>${C}`
     const out = keepFieldImages(keep, [keep, `<div>perro</div><div>[sound:a.mp3]</div>${C}`], { oneSound: true })
