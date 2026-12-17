@@ -146,7 +146,8 @@ function EbiDrafts({ t, stepRef, onPick }) {
   const setPick = (id) => { setPickState(id); platform.kv.set(EBI_PICK_KEY, id) }
   // ← and → in the asset view step through the variations on this tab.
   if (stepRef) stepRef.current = (d) => {
-    const list = ebiChoices(v2 || [])
+    // An open idea steps through the ideas (← → compares them one by one); otherwise the usual list.
+    const list = pick.startsWith(EBI_IDEA_PREFIX) && ideas?.length ? ideas.map((s) => EBI_IDEA_PREFIX + s.id) : ebiChoices(v2 || [])
     const i = Math.max(0, list.indexOf(pick))
     setPick(list[(i + d + list.length) % list.length])
   }
@@ -294,6 +295,7 @@ function EbiDrafts({ t, stepRef, onPick }) {
               {(v2 || []).map((st) => btn(EBI_V2_PREFIX + st.id))}
               {v2 && !v2.length ? <span style={{ fontSize: 12.5, color: C.inkDim, fontWeight: 600 }}>{t('lg_ebiV2Empty')}</span> : null}
               {btn(EBI_ALL)}
+              {ideaOf(pick) ? btn(pick) : null}
             </div>
             <div>
               <button type="button" aria-expanded={open} disabled={olderPicked} data-ebi-older=""

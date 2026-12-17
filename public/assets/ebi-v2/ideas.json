@@ -1,0 +1,52 @@
+{
+  "ideas": {
+    "h-g-tiger": {
+      "name": "Tiger Prawn",
+      "idea": "Dark tiger bands wrap the curled body, with an amber eye.",
+      "family": "pattern",
+      "designer": "H"
+    },
+    "h-candy-stripe": {
+      "name": "Candy Stripe",
+      "idea": "A plump cooked-prawn C with pale bands across the tail.",
+      "family": "pattern",
+      "designer": "H"
+    },
+    "h-halftone": {
+      "name": "Pop-art Halftone",
+      "idea": "Bold black outline with dot-screen shading, comic-print style.",
+      "family": "drawing media",
+      "designer": "H"
+    },
+    "h-stained-glass": {
+      "name": "Stained Glass",
+      "idea": "Red, coral and amber panes held in thick dark leading.",
+      "family": "drawing media",
+      "designer": "H"
+    },
+    "h-neon": {
+      "name": "Neon Sign",
+      "idea": "Bent pink tubes with a cyan eye, mounted on a dark sign board.",
+      "family": "drawing media",
+      "designer": "H"
+    },
+    "h-blueprint": {
+      "name": "Blueprint",
+      "idea": "White technical lines and dashed construction guides on blueprint paper, red review mark on the eye.",
+      "family": "drawing media",
+      "designer": "H"
+    },
+    "h-16bit": {
+      "name": "16-bit Pixel",
+      "idea": "A 48-pixel sprite with five shades and a dark pixel outline.",
+      "family": "drawing media",
+      "designer": "H"
+    },
+    "h-embroidery": {
+      "name": "Embroidered Patch",
+      "idea": "Satin-stitched shrimp with a chain-stitch outline on a round navy patch with a merrowed edge.",
+      "family": "drawing media",
+      "designer": "H"
+    }
+  }
+}
