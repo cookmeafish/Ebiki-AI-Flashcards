@@ -62,9 +62,13 @@ export const hasUnkeepableMarkup = (html) => {
 }
 // A card's audio too: a rewrite that dropped the "[sound:...]" line left the card silent, so a missing sound
 // tag comes back WITH its credit link (the CC-BY-SA attribution must stay a link).
-// In div layout the recording is its own block ("<div>[sound:x]</div>") and the credit the next one: paired too,
-// returned without that block's closing tag (a merge brought the recording over and dropped its credit link).
-export const fieldSounds = (html) => [...String(html || '').matchAll(/(\[sound:[^\]]+\])(?:(?:<\/div>)?(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>))?/gu)]
+// `{ blocks: true }`: in div layout the recording is its own block ("<div>[sound:x]</div>") and the credit the next
+// one: paired too, returned without that block's closing tag. ONLY for bringing a duplicate's recording over (it
+// arrived without its credit link): the flattened-credit restore keeps the plain pairing, since on a div field it
+// turned safe refusals into writes the rebuild got wrong (recording moved, a blank line, the credit twice).
+export const fieldSounds = (html, { blocks = false } = {}) => [...String(html || '').matchAll(blocks
+  ? /(\[sound:[^\]]+\])(?:(?:<\/div>)?(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>))?/gu
+  : /(\[sound:[^\]]+\])(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu)]
   .map((m) => m[1] + (m[2] || ''))
 export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true, oneSound = false } = {}) => {
   const have = new Set(fieldImages(newHtml))
@@ -74,7 +78,14 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
   // its ORIGINAL sound + credit link back, in place: saved as text, the CC-BY-SA link was lost. Real HTML (the
   // credit is a <div> with a link) never matches, so an untouched field stays byte-identical.
   let text = String(newHtml || '').replace(/\[sound:([^\]]+)\](?:<br\s*\/?>|\n)?\u{1F50A} (?!<a)[^<\n]*/gu,
-    (m, n) => origSounds.find((x) => x.startsWith(`[sound:${n}]`) && x.length > `[sound:${n}]`.length) || m) // no linked original: keep the credit TEXT (it was deleted)
+    (m, n) => {
+      // Only when the line IS the original credit, word for word: a line the learner added to or edited is theirs
+      // (it was swapped for the original and their words were lost); left as text, the write paths refuse it.
+      const flat = (s) => s.replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ').trim()
+      const line = flat(m.slice(`[sound:${n}]`.length).replace(/^(?:<br\s*\/?>|\n)/i, ''))
+      const orig = origSounds.find((x) => x.startsWith(`[sound:${n}]`) && x.length > `[sound:${n}]`.length)
+      return orig && flat(fieldHtmlToPlain(orig.slice(`[sound:${n}]`.length))) === line ? orig : m
+    }) // no linked original: keep the credit TEXT (it was deleted)
   // A MERGE keeps one recording: both notes' audio lines used to play back to back.
   if (oneSound) {
     let seen = false
@@ -100,7 +111,11 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
     })
   }
   // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.
-  const sounds = keepSounds && !/\[sound:/.test(text) ? origSounds.slice(0, 1) : []
+  // The recording comes with its credit link in either layout; a credit the field already shows is not added again.
+  const bring = [...new Set(origHtmls.flatMap((h) => fieldSounds(h, { blocks: true })))][0]
+  const sounds = keepSounds && !/\[sound:/.test(text) && bring
+    ? [text.includes(bring.replace(/^\[sound:[^\]]+\]/, '')) && bring.length > bring.indexOf(']') + 1 ? bring.slice(0, bring.indexOf(']') + 1) : bring]
+    : []
   let out = add.length ? text + (text ? '<br>' : '') + add.join('') : text
   if (sounds.length) out = out + (out ? '<br>' : '') + sounds.join('<br>')
   return out

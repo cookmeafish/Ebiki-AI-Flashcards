@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { restoreAudioLines, planAiFieldWrite, planMergeField, fieldPlain, copyableText } from './aiFieldWrite'
-import { keepFieldImages } from './fieldHtml'
+import { keepFieldImages, fieldHtmlToPlain } from './fieldHtml'
+import { planFieldWrite } from './editorSave'
 
 // Invented cards (never the owner's).
 const CREDIT = '<div>\u{1F50A} <a href="https://example.org/f">Speaker · CC BY-SA</a></div>'
@@ -163,6 +164,59 @@ describe('STATUS item 6: a duplicate recording brought over keeps its credit lin
   it('<br> layout keeps working', () => {
     const r = planMergeField({ keepHtml: 'uno<br>dos', dupHtmls: [`uno<br>[sound:d.mp3]${credit}`], after: 'uno\ndos\nmas' })
     expect(r.html).toContain(`[sound:d.mp3]${credit}`)
+  })
+})
+
+// A credit LINE the learner added words to or edited is theirs: the credit restore never swaps it for the original
+// (their words were lost); it is written as they typed it with the link, or refused, on every write path.
+describe('item 6 review: words on a credit line are never thrown away', () => {
+  const C = '<div>\u{1F50A} <a href="https://example.org/x">A · CC BY-SA 4.0</a></div>'
+  const html = `<div>perro<br>gato</div><div>[sound:a.mp3]</div>${C}`
+  for (const after of [
+    'perro\ngato\n[sound:a.mp3]\n\u{1F50A} A · CC BY-SA 4.0 plus my note',
+    'perro\ngato\n[sound:a.mp3]\n\u{1F50A} A edited credit',
+    'perro\ngato\n[sound:a.mp3]\u{1F50A} A · CC BY-SA 4.0 my words',
+  ]) {
+    const words = after.split('\u{1F50A} ')[1]
+    const keeps = (r) => !!r.refuse || (r.write === false) || fieldPlain(r.html).includes(words)
+    it(`editor: ${words}`, () => {
+      const before = fieldHtmlToPlain(html).replace(/\n+$/, '')
+      expect(keeps(planFieldWrite({ html, before, after }))).toBe(true)
+    })
+    it(`AI: ${words}`, () => expect(keeps(planAiFieldWrite({ html, after }))).toBe(true))
+    it(`merge: ${words}`, () => expect(keeps(planMergeField({ keepHtml: html, dupHtmls: [], after }))).toBe(true))
+  }
+})
+
+// The div pairing is for bringing a duplicate's recording over only: elsewhere a div field still refuses what the
+// whole-field rebuild would get wrong (each of these was written wrong while the restore used the div pairing).
+describe('item 6 review: div fields the rebuild would get wrong are still refused', () => {
+  const C = '<div>\u{1F50A} <a href="https://example.org/x">A · CC BY-SA 4.0</a></div>'
+  const plainOk = (r, want) => !r.write || fieldPlain(r.html) === want
+  it('AI edit: a recording inside a line never moves to the top', () => {
+    const r = planAiFieldWrite({ html: `<div>perro<br>gato [sound:a.mp3]</div>${C}`, after: 'perro\ngato' })
+    expect(!r.write || !r.html.startsWith('[sound:')).toBe(true)
+  })
+  const O = '<div><div>uno</div><div>dos</div></div><div>[sound:a.mp3]</div><div style="font-size:smaller">\u{1F50A}&nbsp;<a href="https://example.org/A">A · CC BY-SA</a></div><div>tres</div>'
+  it('editor: no blank line appears after a restored credit', () => {
+    const before = fieldPlain(O)
+    const after = before.replace('dos', 'DOS')
+    expect(plainOk(planFieldWrite({ html: O, before, after }), after)).toBe(true)
+  })
+  it('merge: no blank line appears after a restored credit', () => {
+    const after = fieldPlain(O) + '\nmas'
+    expect(plainOk(planMergeField({ keepHtml: O, dupHtmls: [], after }), after)).toBe(true)
+  })
+  it("merge: the survivor's own credit text is never swapped for a duplicate's", () => {
+    const keep = '[sound:a.mp3]<br>\u{1F50A} Keeper · CC0'
+    const out = keepFieldImages(keep, [keep, `<div>[sound:a.mp3]</div><div>\u{1F50A} <a href="https://example.org/o">Other · CC BY</a></div>`], { oneSound: true })
+    expect(out).toBe(keep)
+  })
+  it('merge: a credit the survivor already shows is not added twice', () => {
+    const keep = `<div>perro</div>${C}`
+    const out = keepFieldImages(keep, [keep, `<div>perro</div><div>[sound:a.mp3]</div>${C}`], { oneSound: true })
+    expect(out.split('example.org/x').length - 1).toBe(1)
+    expect(out).toContain('[sound:a.mp3]')
   })
 })
 
