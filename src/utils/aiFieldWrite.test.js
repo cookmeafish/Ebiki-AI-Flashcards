@@ -152,6 +152,20 @@ describe('review round 2 (reviewer 2)', () => {
   })
 })
 
+describe('STATUS item 6: a duplicate recording brought over keeps its credit link', () => {
+  const credit = '<div style="font-size:smaller">\u{1F50A} <a href="https://example.org/d">D · CC BY-SA 4.0</a></div>'
+  it('div layout: the recording and its credit arrive together', () => {
+    const r = planMergeField({ keepHtml: '<div>uno</div><div>dos</div>', dupHtmls: [`<div>uno</div><div>[sound:d.mp3]</div>${credit}`], after: 'uno\ndos\nmas' })
+    expect(r.html).toContain('[sound:d.mp3]')
+    expect(r.html).toContain('<a href="https://example.org/d">D · CC BY-SA 4.0</a>')
+    expect(r.html).not.toMatch(/\[sound:d\.mp3\]<\/div>/) // no stray closing tag carried over
+  })
+  it('<br> layout keeps working', () => {
+    const r = planMergeField({ keepHtml: 'uno<br>dos', dupHtmls: [`uno<br>[sound:d.mp3]${credit}`], after: 'uno\ndos\nmas' })
+    expect(r.html).toContain(`[sound:d.mp3]${credit}`)
+  })
+})
+
 describe('STATUS item 5: a merge dropping a second recording', () => {
   const c = (n) => `<div>\u{1F50A}&nbsp;<a href="https://example.org/${n}">Sp${n}</a></div>`
   it('(a) div layout: the dropped recording goes WITH its credit, and leaves no empty line', () => {

@@ -62,7 +62,10 @@ export const hasUnkeepableMarkup = (html) => {
 }
 // A card's audio too: a rewrite that dropped the "[sound:...]" line left the card silent, so a missing sound
 // tag comes back WITH its credit link (the CC-BY-SA attribution must stay a link).
-export const fieldSounds = (html) => String(html || '').match(/\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu) || []
+// In div layout the recording is its own block ("<div>[sound:x]</div>") and the credit the next one: paired too,
+// returned without that block's closing tag (a merge brought the recording over and dropped its credit link).
+export const fieldSounds = (html) => [...String(html || '').matchAll(/(\[sound:[^\]]+\])(?:(?:<\/div>)?(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>))?/gu)]
+  .map((m) => m[1] + (m[2] || ''))
 export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true, oneSound = false } = {}) => {
   const have = new Set(fieldImages(newHtml))
   const add = [...new Set(origHtmls.flatMap(fieldImages))].filter((m) => !have.has(m))
