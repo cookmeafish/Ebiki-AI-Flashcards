@@ -79,9 +79,9 @@ import { cardGoal, goalLine, goalField, shapeGoal } from './utils/questionGoal'
 import { deckStyleInfo, deckTeachStyle, styleCatalogue, creationStylePatch, studioStylePatch, needsStylePick, buildStylePickPrompt, parseStylePick, styleGradingRule, styleAppealRule, styleSignature, teachStylePatch, styleOptionsLine, styleChoiceForm, patchStyle, styleGoalFallback, styleGrading } from './utils/teachStyle'
 import { prefixHint, hintAnswer, hintTokens, longerPrefix, seamlessBlank, choicePromptFor } from './utils/prefixHint'
 import { srs, hasCapability, activeBackend, sanitizeCardHtml, isHtmlTagName, cardHtmlForText, setTranslator as setCardTranslator, CHANGE_MAYBE_APPLIED } from './cards'
-import { decodeEntities, fieldHtmlToPlain, escapePlainHtml, fieldImages, hasUnkeepableMarkup, fieldSounds, keepFieldImages } from './utils/fieldHtml'
+import { decodeEntities, fieldHtmlToPlain, escapePlainHtml, fieldImages, fieldSounds, keepFieldImages } from './utils/fieldHtml'
 import { planFieldWrite } from './utils/editorSave'
-import { planAiFieldWrite, planMergeField, restoreAudioLines } from './utils/aiFieldWrite'
+import { planAiFieldWrite, planMergeField, restoreAudioLines, copyableText } from './utils/aiFieldWrite'
 import { recordAiEdit } from './utils/aiEditCounts'
 import CopySuggestion from './features/kit/CopySuggestion'
 import { flattenConfig, diffConfig } from './utils/configDiff'
@@ -6088,6 +6088,8 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
   // integrity guard stays intact). Recs the reviewer marks "drop" — or that it reverts to the
   // current card — are removed, unless allowDrop is false (the Refine path: the user explicitly
   // asked for that change). Fail-soft: any error returns the first-pass recs unchanged.
+  // A suggestion's text with the card's recording put back (the model drops it): the review shows what Accept saves.
+  const withCardRecordings = (noteId, k, text) => restoreAudioLines(deckBrowserNotes.find((n) => n.noteId === noteId)?.fields?.[k]?.value || '', text)
   const verifyDeckRecs = async (recs, { kind = 'custom', instruction = '', refineRequest = '', allowDrop = true } = {}) => {
     if (!recs.length || !apiKey) return recs
     try {
@@ -6113,7 +6115,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         // Only fields the first pass actually CHANGED: a tags-only Tag audit (or a Dialect audit's untouched
         // lines) sends every field as "proposed", and the reviewer's clarity step then reworded card backs
         // the request never covered, which accepting the tag change wrote to Anki.
-        if (v.proposedFields && typeof v.proposedFields === 'object') Object.entries(v.proposedFields).forEach(([k, val]) => { if (k in fields && String(r.recommendedFields[k] ?? '') !== String(r.currentFields?.[k] ?? '')) fields[k] = stripAiDashes(cardText(val)) })
+        if (v.proposedFields && typeof v.proposedFields === 'object') Object.entries(v.proposedFields).forEach(([k, val]) => { if (k in fields && String(r.recommendedFields[k] ?? '') !== String(r.currentFields?.[k] ?? '')) fields[k] = withCardRecordings(r.noteId, k, stripAiDashes(cardText(val))) })
         // Same canonicalization mapRecs applies to the first pass (fold invented usage tags,
         // collapse a language-spanning region set, never touch a tag the card already has),
         // or the reviewer could reintroduce exactly what that step removed.
@@ -6178,7 +6180,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       const newFields = { ...rec.recommendedFields }
       // cardText, not String(): a field returned as a list of lines became "a,b,c" (or "[object Object]"), and
       // saving wrote that to Anki.
-      Object.entries(updated).forEach(([k, v]) => { if (k in newFields) newFields[k] = cardText(v) })
+      Object.entries(updated).forEach(([k, v]) => { if (k in newFields) newFields[k] = withCardRecordings(rec.noteId, k, cardText(v)) })
       const rawTags = Array.isArray(updated.tags)
         ? [...new Set(updated.tags.map((tg) => String(tg).trim().replace(/\s+/g, '-')).filter(Boolean))]
         : null
@@ -6191,7 +6193,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // request rides along, and the reviewer may not drop the rec — the user explicitly asked for it.
       // The tags AS THE USER LEFT THEM (typed into the Tags box), not the list from the analyze pass.
       const userTags = parseRecTags(rec)
-      let candidate = { ...rec, recommendedFields: newFields, recommendedTags: newTags || userTags }
+      let candidate = { ...rec, recommendedFields: newFields, recommendedTags: newTags || userTags, refused: null } // new text: an old refusal no longer applies
       candidate = (await verifyDeckRecs([candidate], { refineRequest: rec.refineInput.trim(), allowDrop: false }))[0] || candidate
       // The Tag audit's contract holds on a Refine too: other tags kept, fields unchanged (see analyzeDeck).
       if (deckAnalyzeTagsOnly) {
@@ -6259,8 +6261,10 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
         return
       }
       Object.entries(changed).forEach(([k, v]) => {
-        const wasPopulated = String(rec.currentFields[k] ?? '').trim() !== ''
-        if (wasPopulated && String(v).trim() === '') {
+        // Judged on the TEXT, without recording and credit lines: the review puts the card's recording back into the
+        // suggestion, so a suggestion that wiped the field no longer read as empty and was saved.
+        const wasPopulated = copyableText(rec.currentFields[k]) !== ''
+        if (wasPopulated && copyableText(v) === '') {
           issues.push(t('deck_issueFieldWiped', { id: rec.noteId, field: k }))
         }
       })
@@ -6334,8 +6338,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
             failures.push({ noteId: rec.noteId, error: t(`doc_status_${refusedKind}`) })
             continue
           }
-          if (Object.keys(htmlFields).length) { await srs.updateNoteFields(rec.noteId, htmlFields); markDeckEdited(rec.noteId) }
-          recordAiEdit('bulk', 'applied')
+          if (Object.keys(htmlFields).length) { await srs.updateNoteFields(rec.noteId, htmlFields); markDeckEdited(rec.noteId); recordAiEdit('bulk', 'applied') }
         }
         if (tagsChanged) await srs.setNoteTags(rec.noteId, rec.currentTags || [], finalTags)
         successes.push(rec.noteId)
@@ -6951,6 +6954,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
     const mergedKeys = new Set()
     const mergeDeletedIds = new Set() // notes the merges deleted (an editor open on one of them closes)
     const refusedGroups = new Map() // dupGroupKey -> refusal kind (the group stays, with its merged text to copy)
+    const triedKeys = new Set(toCommit.map(dupGroupKey)) // a retried group loses an old refusal mark
 
     for (const g of toCommit) {
       try {
@@ -7017,8 +7021,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
           failures.push({ noteIds: g.noteIds, error: t(`doc_status_${refused}`) })
           continue
         }
-        if (Object.keys(htmlFields).length) { await srs.updateNoteFields(keepId, htmlFields); markDeckEdited(keepId) }
-        recordAiEdit('merge', 'applied')
+        if (Object.keys(htmlFields).length) { await srs.updateNoteFields(keepId, htmlFields); markDeckEdited(keepId); recordAiEdit('merge', 'applied') }
         // Carry every duplicate's tags onto the survivor (leech, marked, region-*, the user's own):
         // only fields were merged, so the deleted notes' tags vanished with them.
         const groupNotes = g.noteIds.map((id) => noteById.get(id)).filter(Boolean)
@@ -7058,7 +7061,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       setDeckDupError(t('deck_mergeResult', { n: merged, m: toCommit.length, failures: failures.map((f) => `[${f.noteIds.join(',')}] (${f.error})`).join('; ') }))
       await loadDeckNotes(deckBrowserDeckRef.current, { quiet: true }).catch(() => {})
       // A refused group stays, marked: its row shows why and the merged text with a Copy button.
-      setDeckDupGroups((prev) => prev.filter((g) => !mergedKeys.has(g.noteIds[0])).map((g) => (refusedGroups.has(dupGroupKey(g)) ? { ...g, refused: refusedGroups.get(dupGroupKey(g)) } : g)))
+      setDeckDupGroups((prev) => prev.filter((g) => !mergedKeys.has(g.noteIds[0])).map((g) => (refusedGroups.has(dupGroupKey(g)) ? { ...g, refused: refusedGroups.get(dupGroupKey(g)), accepted: false } : triedKeys.has(dupGroupKey(g)) && g.refused ? { ...g, refused: null } : g)))
     } else {
       await loadDeckNotes(deckBrowserDeckRef.current, { quiet: true })
       // Only the merged groups leave the list: groups not reviewed yet stay.
@@ -14866,16 +14869,22 @@ Respond in 1-2 sentences max, written ENTIRELY in ${studyLang} (the language the
                   if (r.refuse) refused = r.refuse
                   else if (r.write) updates[fields[i][0]] = r.html
                 }
-                plan(0, side(action.newFront))
-                plan(1, side(action.newBack))
+                // A side the reply only ECHOED (equal to the text the model was shown) is not an edit: planned, a front
+                // read with its lines fused ("perronoun" for a two-line front) was refused, and the back edit with it.
+                const shown = (v) => String(v ?? '').replace(/\s+/g, ' ').trim()
+                const asked = (v, was) => { const s = side(v); return s != null && shown(s) !== shown(was) ? s : null }
+                plan(0, asked(action.newFront, cs.front))
+                plan(1, asked(action.newBack, cs.back))
                 // App-written receipt either way: the reply says "I updated your card" on its own, and a
                 // failure (Anki closed) used to be swallowed silently.
                 if (refused) {
                   recordAiEdit('chat', refused)
                   cardEditReceipt = t(refused === 'markup' ? 'fbr_cardKeepsMarkup' : refused === 'credit' ? 'fbr_cardKeepsCredit' : 'fbr_cardKeepsFormatting')
                   // The suggestion is kept, with a Copy button, to apply in Anki by hand.
-                  cardEditSuggestion = [{ label: t('doc_front'), text: side(action.newFront) || '' }, { label: t('doc_backSide'), text: side(action.newBack) || '' }]
-                } else if (Object.keys(updates).length) {
+                  cardEditSuggestion = [{ label: t('doc_front'), text: copyableText(asked(action.newFront, cs.front)) }, { label: t('doc_backSide'), text: copyableText(asked(action.newBack, cs.back)) }]
+                } else if (!Object.keys(updates).length) {
+                  cardEditReceipt = t('fbr_cardUnchanged') // the reply's "I updated your card" never stands unchecked
+                } else {
                   await srs.updateNoteFields(card.note, updates); srs.syncSoon(); cardEditReceipt = t('fbr_cardUpdated')
                   recordAiEdit('chat', 'applied')
                   // The session takes the card's NEW text: the next message's prompt still showed the old back, and
@@ -17605,7 +17614,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           {rec.refused && (
                             <div data-rec-refused style={{ marginBottom: 8 }}>
                               <div style={{ fontSize: 11, color: 'var(--c-warning)', fontWeight: 600 }}>{t(`doc_status_${rec.refused}`)}</div>
-                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: rec.recommendedFields[f] !== rec.currentFields?.[f] ? rec.recommendedFields[f] : '' }))} />
+                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: rec.recommendedFields[f] !== rec.currentFields?.[f] ? copyableText(rec.recommendedFields[f]) : '' }))} />
                             </div>
                           )}
 
@@ -17764,7 +17773,7 @@ Rules: Answer in ${userLangName()}, in 1-2 short sentences. Be direct. No filler
                           {group.refused && (
                             <div data-dup-refused style={{ marginBottom: 8 }}>
                               <div style={{ fontSize: 11, color: 'var(--c-warning)', fontWeight: 600 }}>{t(`doc_status_${group.refused}`)}</div>
-                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: group.mergedFields[f] }))} />
+                              <CopySuggestion t={t} parts={fieldNames.map((f) => ({ label: f, text: copyableText(group.mergedFields[f]) }))} />
                             </div>
                           )}
 

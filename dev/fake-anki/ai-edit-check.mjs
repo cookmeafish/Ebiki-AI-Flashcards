@@ -68,8 +68,10 @@ const fake = await startFakeAnki({ port: ANKI_PORT })
 const anki = fake.anki
 const add = (front, back) => anki.act('addNote', { note: { deckName: DECK, modelName: 'Basic', fields: { Front: front, Back: back }, tags: ['invented'] } })
 const idA = add('ventana', BACK_A), idB = add('puerta', BACK_B), idL = add('nudo', BACK_L), idM = add('cuerda', BACK_M)
-// L and M are leeches: reviewed cards that lapsed often.
-for (const c of anki.cards.values()) if (c.note === idL || c.note === idM) Object.assign(c, { type: 2, queue: 2, interval: 3, reps: 12, lapses: 6, factor: 1300 })
+// P: a recording on the SAME line as text (shared and listening decks); the Doctor's AI never sees the tag.
+const idP = add('ancla', 'anchor[sound:ancla-invented.mp3]<br>el ancla pesa')
+// L, M and P are leeches: reviewed cards that lapsed often.
+for (const c of anki.cards.values()) if (c.note === idL || c.note === idM || c.note === idP) Object.assign(c, { type: 2, queue: 2, interval: 3, reps: 12, lapses: 6, factor: 1300 })
 const backOf = (id) => anki.notes.get(id).fields.Back
 const writes = new Map()
 const act0 = anki.act.bind(anki)
@@ -89,6 +91,7 @@ const BULK = JSON.stringify([
 const LEECH = JSON.stringify({ diagnoses: [
   { noteId: idL, cause: 'confusable', confusedWith: 'lazo', explanation: 'The sense is not pinned down.', mentor: 'Picture a sailor tying it.', fix: { front: '', back: 'Traducción: knot (in a rope)\nun nudo fuerte' } },
   { noteId: idM, cause: 'confusable', confusedWith: 'cable', explanation: 'Too close to another word.', mentor: 'Think of a ship tied to the dock.', fix: { front: '', back: 'Traducción: rope, cord\nla cuerda' } },
+  { noteId: idP, cause: 'thin', explanation: 'The example is too short.', mentor: 'Feel its weight.', fix: { front: '', back: 'anchor\nel ancla pesa mucho' } },
 ] })
 function aiReply(body) {
   if (body.includes('You analyze flashcard quality')) return BULK
@@ -207,21 +210,20 @@ try {
   await waitFor(async () => (await tile.count()) > 0, 30000)
   await shot(page, 'practice-hub')
   await tile.click()
-  check(await waitFor(async () => (await page.getByRole('button', { name: 'Diagnose' }).count()) > 0, 30000), 'the Leech Doctor finds the two leeches')
+  check(await waitFor(async () => (await page.getByRole('button', { name: 'Diagnose' }).count()) > 0, 30000), 'the Leech Doctor finds the three leeches')
   await page.getByRole('button', { name: 'Diagnose' }).click()
-  check(await waitFor(async () => (await page.getByRole('button', { name: 'Fix the card' }).count()) === 2, 30000), 'both get a fix')
-  await page.getByRole('button', { name: 'Fix the card' }).first().click()
-  await sleep(1500)
-  await page.getByRole('button', { name: 'Fix the card' }).first().click()
+  check(await waitFor(async () => (await page.getByRole('button', { name: 'Fix the card' }).count()) === 3, 30000), 'all three get a fix')
+  for (let k = 0; k < 3; k++) { await page.getByRole('button', { name: 'Fix the card' }).first().click(); await sleep(1500) }
   await waitFor(async () => (await page.locator('[data-copy-suggestion]').count()) > 0, 15000)
   await sleep(800)
   check(backOf(idL) === 'Traducción: knot (in a rope)<br>un <i>nudo</i> fuerte', `L: fixed line written, the italic kept (got ${JSON.stringify(backOf(idL))})`)
   check(backOf(idM) === BACK_M && !writes.get(idM), 'M: the line with an italic word was refused, the card not written')
+  check(backOf(idP) === 'anchor[sound:ancla-invented.mp3]<br>el ancla pesa mucho', `P: a recording on a text line keeps its place, the text not doubled (got ${JSON.stringify(backOf(idP))})`)
   check(/rope, cord/.test(await page.locator('[data-copy-suggestion]').first().innerText()), 'M: the suggestion is shown to copy')
   await page.locator('[data-copy-suggestion]').first().scrollIntoViewIfNeeded()
   await shot(page, 'leech-refused-desktop-light')
   const c2 = await counts(page)
-  check(c2.leech?.applied === 1 && c2.leech?.formatting === 1, `leech counts: 1 applied, 1 refused (${JSON.stringify(c2.leech)})`)
+  check(c2.leech?.applied === 2 && c2.leech?.formatting === 1, `leech counts: 2 applied, 1 refused (${JSON.stringify(c2.leech)})`)
   check(errors.length === 0, `no page errors in the Leech Doctor (${errors.join(' | ')})`)
   await context.close()
 

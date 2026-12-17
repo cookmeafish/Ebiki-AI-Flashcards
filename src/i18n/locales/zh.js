@@ -1369,7 +1369,7 @@ export default {
   doc_status_skipped: '保持原样',
   doc_status_changed: '检查之后卡片已被修改，因此没有改动',
   doc_status_failed: '无法更新卡片（Anki 是否已打开？）',
-  doc_status_markup: "这张卡片含有注音、表格或链接，纯文本会丢失它们，所以没有修改",
+  doc_status_markup: "这张卡片含有注音、表格或链接，纯文本会丢失它们，所以没有修改。请复制下面的修改，在 Anki 中自行应用",
   doc_status_formatting: "这个修正会改动一行带格式的内容（粗体或斜体、颜色、下划线），而 Ebiki 只能以纯文本写入，所以卡片没有修改。请复制下面的修正，在 Anki 中自行应用",
   doc_status_layout: "这张卡片的排版（列表，或嵌套的行）Ebiki 只能以纯文本写入，所以没有修改。请复制下面的修正，在 Anki 中自行应用",
   doc_status_credit: "这个修正会在保留录音的同时删除它的署名行，所以卡片没有修改。请复制下面的修正，在 Anki 中自行应用",
@@ -1377,9 +1377,11 @@ export default {
   ai_copySuggestion: '复制',
   ai_copied: '已复制',
   ai_copyFailed: '无法复制，请手动选择文字',
+  doc_status_unchanged: '卡片内容已与这个修改一致，没有任何改动',
+  fbr_cardUnchanged: '（卡片未修改：它已经是我建议的内容。）',
   fbr_cardKeepsFormatting: '（卡片未修改：我要改的那一行带有格式，例如粗体或斜体、颜色或列表，而我只能以纯文本写入。请复制下面的建议，在 Anki 中自行应用。）',
   fbr_cardKeepsCredit: '（卡片未修改：我的修改会在保留录音的同时删除它的署名行。请复制下面的建议，在 Anki 中自行应用。）',
-  doc_status_audio: '这张卡片有多段录音，修改会丢失其中一段，所以没有修改',
+  doc_status_audio: '这张卡片有多段录音，修改会丢失其中一段，所以没有修改。请复制下面的修改，在 Anki 中自行应用',
 
   // ── Ebi Call (src/features/ebi-call/) ──
   call_title: 'Ebi 通话',

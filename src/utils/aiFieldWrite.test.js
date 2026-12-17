@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { restoreAudioLines, planAiFieldWrite, planMergeField, fieldPlain } from './aiFieldWrite'
+import { restoreAudioLines, planAiFieldWrite, planMergeField, fieldPlain, copyableText } from './aiFieldWrite'
 
 // Invented cards (never the owner's).
 const CREDIT = '<div>\u{1F50A} <a href="https://example.org/f">Speaker · CC BY-SA</a></div>'
@@ -76,5 +76,48 @@ describe('a duplicate merge (the survivor is the base)', () => {
   it('one recording at most: a duplicate\'s second recording does not come over', () => {
     const r = planMergeField({ keepHtml: BACK, dupHtmls: ['ship<br>[sound:ebiki-ship.mp3]'], after: 'Traducción: boat\nEjemplo: el barco navega\nship' })
     expect((r.html.match(/\[sound:/g) || []).length).toBe(1)
+  })
+  it("a duplicate's credit text and recording tag in the merged text do not displace the survivor's", () => {
+    const keep = 'boat<br>[sound:a.mp3]' + CREDIT
+    const r = planMergeField({ keepHtml: keep, dupHtmls: ['ship<br>[sound:b.mp3]<div>\u{1F50A} <a href="u2">Other · CC</a></div>'], after: 'boat, ship\n[sound:b.mp3]\n\u{1F50A} Other · CC' })
+    expect(r.html).toBe('boat, ship<br>[sound:a.mp3]' + CREDIT)
+  })
+})
+
+// The review rounds' inputs (docs/reviews/2026-12-17-ai-edit-paths-review-*.md).
+describe('recordings the AI never saw go back without harm', () => {
+  const write = (html, after) => planAiFieldWrite({ html, after })
+  it('a recording on a text line: the line takes its tag back, its text is never doubled', () => {
+    expect(write('perro[sound:perro.mp3]', 'perro')).toEqual({ write: false })
+    expect(write('perro[sound:perro.mp3]', 'el perro').html).not.toMatch(/perro<br>.*perro/)
+    expect(write('perro[sound:perro.mp3]', 'el perro').html).toContain('[sound:perro.mp3]')
+    expect(write('dog[sound:d.mp3]<br>Ejemplo: el perro', 'dog\nEjemplo: el perro ladra').html).toBe('dog[sound:d.mp3]<br>Ejemplo: el perro ladra')
+    expect(write('<div>perro [sound:p.mp3]</div><div>dog</div>', 'perro\nhound').html).toBe('<div>perro [sound:p.mp3]</div><div>hound</div>')
+    expect(write('[sound:a.mp3]perro<br>dog', '[sound:a.mp3]perro\nhound').html).toBe('[sound:a.mp3]perro<br>hound')
+  })
+  it('an unchanged suggestion over a credit Anki wrapped in a div writes nothing', () => {
+    const html = '<div>uno</div><div><b>Ej:</b> dos</div><div>[sound:a.mp3]</div><div>\u{1F50A}&nbsp;<a href="u">Sp</a><br></div>'
+    expect(write(html, 'uno\nEj: dos')).toEqual({ write: false })
+    expect(write('uno<br>dos<br>[sound:a.mp3]<div>\u{1F50A}&nbsp;<a href="u">Sp</a><br></div>', 'uno\ndos')).toEqual({ write: false })
+  })
+  it('the recording is anchored on the nearest kept line after it when the lines before changed', () => {
+    expect(write('a<br>b<br>[sound:x.mp3]' + CREDIT + '<i>c</i>', 'B\nc').html).toBe('B<br>[sound:x.mp3]' + CREDIT + '<i>c</i>')
+    expect(restoreAudioLines('a<br>[sound:x.mp3]<br>c', 'new1\nnew2\nA\nc')).toBe('new1\nnew2\nA\n[sound:x.mp3]\nc')
+  })
+  it('equal lines are matched by position, not the first copy', () => {
+    expect(restoreAudioLines('a<br>x<br>b<br>x<br>[sound:s.mp3]<br>c', 'a\nx\nb\nx\nC')).toBe('a\nx\nb\nx\n[sound:s.mp3]\nC')
+  })
+  it('the blank the AI was shown in place of the recording is reused, not doubled', () => {
+    expect(write('uno<br>[sound:a.mp3]' + CREDIT + 'dos', 'UNO\n\ndos').html).toBe('UNO<br>[sound:a.mp3]' + CREDIT + 'dos')
+  })
+  it('a kept credit line keeps its recording before it; a reworded credit is not kept twice', () => {
+    expect(restoreAudioLines('a<br>[sound:x.mp3]' + CREDIT, 'A\n\u{1F50A} Speaker · CC BY-SA')).toBe('A\n[sound:x.mp3]\n\u{1F50A} Speaker · CC BY-SA')
+    expect(restoreAudioLines('a<br>[sound:x.mp3]' + CREDIT, 'A\n[sound:x.mp3]\n\u{1F50A} Speaker, CC')).toBe('A\n[sound:x.mp3]\n\u{1F50A} Speaker · CC BY-SA')
+  })
+})
+
+describe('copyableText', () => {
+  it('leaves out recording tags and credit lines', () => {
+    expect(copyableText('perro[sound:p.mp3]\nEjemplo: x\n[sound:a.mp3]\n\u{1F50A} Sp · CC')).toBe('perro\nEjemplo: x')
   })
 })

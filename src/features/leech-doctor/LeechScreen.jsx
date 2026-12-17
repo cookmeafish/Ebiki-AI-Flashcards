@@ -16,7 +16,7 @@ import { aiErrorText } from '../kit/aiError'
 import CopySuggestion from '../kit/CopySuggestion'
 
 // Fix statuses where the suggestion was not written because it would lose the card's formatting.
-const REFUSED = new Set(['markup', 'formatting', 'layout', 'credit'])
+const REFUSED = new Set(['markup', 'formatting', 'layout', 'credit', 'audio'])
 
 const INFO_BATCH = 300        // cardsInfo per request
 const NOTES_BATCH = 100
@@ -163,7 +163,9 @@ export default function LeechScreen({ onExit }) {
       // The Deck editor's rule: a fix that would lose formatting is refused (its kind names why), never flattened;
       // the card then shows the suggestion with a Copy button.
       let refused = null
+      let planned = 0 // sides the fix really asked to change
       const put = (name, text) => {
+        planned += 1
         const r = ctx.cards.rewriteField(orig(name), text)
         if (r.refuse) { refused = r.refuse; return false }
         if (r.write) fields[name] = r.html
@@ -173,9 +175,10 @@ export default function LeechScreen({ onExit }) {
       if (d.fix.front && d.fix.front !== p.front && !put(p.fieldNames[0], d.fix.front)) return refuse()
       if (d.fix.back && d.fix.back !== p.back && p.fieldNames[1] && !put(p.fieldNames[1], d.fix.back)) return refuse()
       // Every recording must survive: the rewrite brings back only ONE lost [sound:] (a card with two lost the other).
-      if (Object.entries(fields).some(([name, html]) => soundTags(orig(name)).some((x) => !html.includes(x)))) { setDone((x) => ({ ...x, [p.noteId]: 'audio' })); return }
-      // Nothing writable (a back fix on a one-field note): "applied" would be a lie, and treating it hid the leech.
-      if (!Object.keys(fields).length) { setDone((x) => ({ ...x, [p.noteId]: 'failed' })); return }
+      if (Object.entries(fields).some(([name, html]) => soundTags(orig(name)).some((x) => !html.includes(x)))) { refused = 'audio'; return refuse() }
+      // Nothing writable: the card already reads like the fix ("unchanged"), or a back fix on a one-field note
+      // ("failed"). "Applied" would be a lie either way, and treating it hid the leech.
+      if (!Object.keys(fields).length) { setDone((x) => ({ ...x, [p.noteId]: planned ? 'unchanged' : 'failed' })); return }
       await srs.updateNoteFields(p.noteId, fields)
       ctx.cards.recordAiEdit?.('leech', 'applied')
       // Treated: not a patient again until it lapses after this fix. Filed under the mode it was loaded in.
@@ -244,7 +247,7 @@ export default function LeechScreen({ onExit }) {
                       <div style={{ display: 'flex', gap: 8, marginTop: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                         {/* A failed write (Anki closed for a moment) keeps Fix and Keep: the paid diagnosis is not lost. */}
                         {status && (
-                          <span style={{ fontSize: 13, fontWeight: 800, color: status === 'applied' || status === 'appliedBack' ? C.success : status === 'skipped' ? C.inkDim : status === 'unsuspendFailed' ? C.warning : C.danger }}>{t(`doc_status_${status}`)}</span>
+                          <span style={{ fontSize: 13, fontWeight: 800, color: status === 'applied' || status === 'appliedBack' ? C.success : status === 'skipped' || status === 'unchanged' ? C.inkDim : status === 'unsuspendFailed' ? C.warning : C.danger }}>{t(`doc_status_${status}`)}</span>
                         )}
                         {REFUSED.has(status) && (
                           <div style={{ flexBasis: '100%' }}>

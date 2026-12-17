@@ -99,7 +99,7 @@ describe('text keys built at run time', () => {
 describe('Leech Doctor fix statuses have their text', () => {
   it('doc_status_<status>', () => {
     const src = fs.readFileSync(path.join(SRC, 'features/leech-doctor/LeechScreen.jsx'), 'utf8')
-    const set = [...src.matchAll(/\[p\.noteId\]: '(\w+)'|result = '(\w+)'/g)].map((m) => m[1] || m[2])
+    const set = [...src.matchAll(/\[p\.noteId\]: (?:\w+ \? )?'(\w+)'(?: : '(\w+)')?|result = '(\w+)'/g)].flatMap((m) => [m[1], m[2], m[3]]).filter(Boolean)
     const refused = [...(src.match(/const REFUSED = new Set\(\[([^\]]*)\]\)/)?.[1] || '').matchAll(/'(\w+)'/g)].map((m) => m[1])
     expect(refused.length).toBeGreaterThan(0)
     expect(missing([...new Set([...set, ...refused, 'appliedBack', 'unsuspendFailed'])].map((s) => `doc_status_${s}`))).toEqual([])
