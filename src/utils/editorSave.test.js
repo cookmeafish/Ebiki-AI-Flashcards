@@ -201,6 +201,29 @@ describe('third-pass cases', () => {
   })
 })
 
+// Fourth passes (2026-12-17).
+describe('fourth-pass cases', () => {
+  it('one label on several lines is never paired by a guess: a styled one is refused', () => {
+    expect(save('<div style="color:red">Ej: rojo</div><div>Ej: azul</div><div>x</div>', () => 'Ej: verde\nx')).toEqual({ refuse: 'formatting' })
+    expect(save('<b>Ej:</b> aaa<br><div style="color:red">Ej: bbb</div><b>Ej:</b> ccc', () => 'Ej: xxx\nEj: yyy')).toEqual({ refuse: 'formatting' })
+  })
+  it('a picture stays with the line that took its line\'s place (no extra blank line)', () => {
+    const f = 'dog<br><img src="a.jpg"> a picture caption<br>hound'
+    expect(save(f, () => 'dog x\n a picture caption x\nhound').html).toBe('dog x<br><img src="a.jpg"> a picture caption x<br>hound')
+    expect(save(f, () => 'dog\n a picture caption x\nhound x').html).toBe('dog<br><img src="a.jpg"> a picture caption x<br>hound x')
+    expect(save('<img src="perro.jpg">perro<br>un animal', () => 'gato\nun felino').html).toBe('<img src="perro.jpg">gato<br>un felino')
+    expect(save('<div><img src="p.jpg">perro</div><div>animal</div>', () => 'gato\nfelino').html).toBe('<div><img src="p.jpg">gato</div><div>felino</div>')
+  })
+  it('a picture never joins a line moved from elsewhere', () => {
+    const r = save('<img src="p.jpg">perro<br>una frase<br>fin', () => 'una frase larga\ngato\nfin').html
+    expect(r).not.toMatch(/<img[^>]*>una frase/)
+    expect(r).toContain('<img src="p.jpg">')
+  })
+  it('a credit stays while a copy of its recording stays', () => {
+    expect(save('[sound:x.mp3]<br>[sound:x.mp3]<div>\u{1F50A} <a href="u">S</a></div>', () => '[sound:x.mp3]')).toEqual({ refuse: 'credit' })
+  })
+})
+
 // Whatever is written reads back as exactly the text the learner typed (would have caught the fused lines).
 describe('round trip: the written field reads back as the typed text', () => {
   const edits = (p) => {

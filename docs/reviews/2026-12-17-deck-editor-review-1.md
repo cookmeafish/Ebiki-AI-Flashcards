@@ -158,3 +158,16 @@ A to E and the other review's blank-line refusal confirmed fixed. **Verdict: not
 | (low) a credit after `w [sound:x.mp3]` refused when both are removed | Confirmed, fixed | The credit goes when the line before it holds a recording and that line is gone. Test "the credit goes with its recording wherever the recording sits on its line". |
 | (low) the same recording on two lines | Confirmed, fixed | Same rule (the line before the credit, not any line with that text). |
 | (low) styled or wrapped blank lines (`<div style><br></div>`) refused as layout | Accepted | Safe; rare. |
+
+## Fourth pass on 56db14e61 (2026-12-17)
+
+All five third-pass rows confirmed fixed; crossing label pairs, three-line labels and the credit rule checked fine.
+**Verdict: not safe to merge yet** (finding 1):
+
+| Finding | Verdict | Fix and proof (each test fails on 56db14e61 unless marked) |
+|---|---|---|
+| 1 (medium) one label on several lines paired by a guess, passing on a style | Confirmed, fixed | A label pairs only when it is on exactly one removed and one added line of the stretch. Test "one label on several lines is never paired by a guess". |
+| 2 (low/medium) kept pictures moved to the end of the stretch | Confirmed, fixed | A removed line's picture joins the new line at its offset, unless that line is more like another removed line (moved text) or is paired; otherwise its own line at its place. Test "a picture stays with the line that took its line's place". |
+| 3 (low) a line moved past its picture leaves the picture behind | Accepted | The picture stays in place; nothing lost. Regression guard "a picture never joins a line moved from elsewhere" (passes on both). |
+| 4 (low) a 1x1 stretch is always a rewrite in place | Accepted, by design | One line replaced by one line in the same spot is that line rewritten; documented in the code comment. |
+| 5 (low) a duplicated recording lost its credit | Confirmed, fixed | The credit goes only when no copy of its recording is left. Test "a credit stays while a copy of its recording stays". |

@@ -75,3 +75,13 @@ N1 and N2 confirmed fixed; `deck_keepsCredit` read in all four locales (clear, n
 | M2 (low) a label typed onto the unlabelled line of two rewritten ones lost the field's bold label | Confirmed, fixed | Labelled lines pair by label across moves (the design change in review 1's third pass). Test "a label typed onto the other line". |
 | (low) the recording removed, its credit left pointing at nothing | Accepted | Nothing lost; the learner removed the recording on purpose and the credit line is still visible to remove. |
 | Angle B with blank-line cards: 22 of 74 refused, 2 of them M1 (now fixed); Anki-made cards never refused | Accepted | No write failed to read back as typed. |
+
+## Fourth pass on 56db14e61 (2026-12-17)
+
+**Verdict: safe to merge: yes.** M1, M2, N1, N2 confirmed. Single-line sweep: 74 edits, 20 intended refusals, 0 wrong,
+all read back. Multi-line sweep (81 edits, 2 or 3 lines): Ebiki-made and plain Anki cards 0 refusals and HTML equal
+to 8b95; 6 extra refusals, all a centred line edited with its neighbour (the documented trade-off, honest message).
+
+| Finding | Verdict | Fix and proof |
+|---|---|---|
+| P1 (medium) two lines edited at once moved a captioned picture onto a line of its own (an extra blank line on reopening) | Confirmed, fixed | The picture joins the new line that took its line's place (review 1, fourth pass, finding 2). Test "a picture stays with the line that took its line's place" (both of its rows; fails on 56db14e61). |

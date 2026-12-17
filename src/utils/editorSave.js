@@ -109,24 +109,33 @@ function diffLines(a, b) {
     const pairOf = new Map() // del index -> ins index
     if (dels.length === 1 && ins.length === 1) pairOf.set(0, 0)
     else {
-      const cand = []
-      dels.forEach((d, p) => ins.forEach((s, q) => {
-        const la = splitCardLabel(a[d.i]), lb = splitCardLabel(b[s.j])
-        if (la && lb && la.label.trim().toLowerCase() === lb.label.trim().toLowerCase()) cand.push({ p, q, s: likeness(la.rest, lb.rest), dist: Math.abs(p - q) })
-      }))
-      cand.sort((x, y) => y.s - x.s || x.dist - y.dist || x.p - y.p)
-      const usedQ = new Set()
-      for (const c of cand) if (!pairOf.has(c.p) && !usedQ.has(c.q)) { pairOf.set(c.p, c.q); usedQ.add(c.q) }
+      // A label pairs only when it is on ONE removed and ONE added line here (with more, which one was edited is
+      // a guess: a review found the guess giving a line another line's style).
+      const key = (t) => { const l = splitCardLabel(t); return l ? l.label.trim().toLowerCase() : null }
+      const count = (list, f) => list.reduce((m, x) => { const k = key(f(x)); if (k != null) m.set(k, (m.get(k) || 0) + 1); return m }, new Map())
+      const delKeys = count(dels, (d) => a[d.i]), insKeys = count(ins, (s) => b[s.j])
+      dels.forEach((d, p) => {
+        const k = key(a[d.i])
+        if (k == null || delKeys.get(k) !== 1 || insKeys.get(k) !== 1) return
+        pairOf.set(p, ins.findIndex((s) => key(b[s.j]) === k))
+      })
     }
-    // New lines in the new text's order; a removed line (it leaves only a kept picture) goes before the first changed
-    // line that came after it in the original, the rest at the end.
+    // New lines in the new text's order; a removed line (it leaves only a kept picture, on a line of its own) goes at
+    // its own place in the stretch: before the new line at its offset, and before any line changed from a later one.
     const delOf = new Map([...pairOf].map(([p, q]) => [q, p]))
+    // A removed line's picture joins the new line at its offset (its caption rewritten) unless that new line is more
+    // like another removed line (a moved line: the picture would land beside the wrong text) or is itself paired.
+    const unpaired = dels.map((_, p) => p).filter((p) => !pairOf.has(p))
+    unpaired.forEach((p) => {
+      if (p >= ins.length || delOf.has(p)) return
+      const mine = likeness(a[dels[p].i], b[ins[p].j])
+      if (unpaired.every((o) => o === p || likeness(a[dels[o].i], b[ins[p].j]) <= mine)) { dels[p] = { ...dels[p], into: ins[p].j }; ins[p] = { ...ins[p], from: dels[p].i } }
+    })
     const done = new Set()
     const flush = (upTo) => dels.forEach((d, p) => { if (p < upTo && !pairOf.has(p) && !done.has(p)) { done.add(p); out.push(d) } })
     ins.forEach((s, q) => {
-      if (!delOf.has(q)) { out.push(s); return }
-      flush(delOf.get(q))
-      out.push({ op: 'chg', i: dels[delOf.get(q)].i, j: s.j })
+      flush(Math.max(q + 1, delOf.has(q) ? delOf.get(q) : 0))
+      out.push(delOf.has(q) ? { op: 'chg', i: dels[delOf.get(q)].i, j: s.j } : s)
     })
     flush(dels.length)
   }
@@ -183,6 +192,7 @@ export function planFieldWrite({ html, before, after }) {
   // original neighbour; anywhere else it is worked out: none next to a block, else a <br>).
   const parts = []
   const ops = diffLines(plains.slice(0, end), newLines)
+  const carried = new Map() // new line index -> pictures of the removed line it replaced
   const kept = new Set(ops.filter((o) => o.op === 'eq' || o.op === 'chg').map((o) => o.i)) // original lines still there
   for (const d of ops) {
     if (d.op === 'eq') parts.push({ idx: d.i, html: editable[d.i].html })
@@ -195,7 +205,9 @@ export function planFieldWrite({ html, before, after }) {
       // The audio credit line goes with its recording when the learner removes both (audio deleted stays deleted).
       // Alone, it is refused ('credit'): a recording kept without its credit link would break its CC-BY-SA attribution.
       if (seg.html !== '' && seg.html.replace(CREDIT, '') === '') { // (an empty piece is a blank line, not a credit)
-        if (d.i > 0 && /\[sound:[^\]]+\]/.test(plains[d.i - 1]) && !kept.has(d.i - 1)) continue
+        // ...and only when no copy of that recording is left on the card.
+        const tags = d.i > 0 ? plains[d.i - 1].match(/\[sound:[^\]]+\]/g) || [] : []
+        if (tags.length && !kept.has(d.i - 1) && !tags.some((t) => edited.includes(t))) continue
         return { refuse: 'credit' }
       }
       const w = seg.html.match(WRAP)
@@ -205,9 +217,10 @@ export function planFieldWrite({ html, before, after }) {
       if (hasTag(inner.replace(BOLD_LEAD, '').replace(/<br\s*\/?>/gi, ''))) return { refuse: 'formatting' } // Anki's blank line is <div><br></div>
       const imgs = fieldImages(seg.html)
       // A picture stays (the editor cannot show it, so removing its line is not removing it).
-      if (imgs.length) parts.push({ idx: null, html: (w ? w[1] : '') + imgs.join('') + (w ? w[4] : '') })
+      if (imgs.length && d.into != null) carried.set(d.into, imgs.join('')) // to the start of the line that took its place
+      else if (imgs.length) parts.push({ idx: null, html: (w ? w[1] : '') + imgs.join('') + (w ? w[4] : '') })
     } else {
-      const text = labeled ? labelize(escapePlainHtml(newLines[d.j])) : escapePlainHtml(newLines[d.j])
+      const text = (carried.get(d.j) || '') + (labeled ? labelize(escapePlainHtml(newLines[d.j])) : escapePlainHtml(newLines[d.j]))
       parts.push({ idx: null, html: divStyle ? `<div>${text || '<br>'}</div>` : text })
     }
   }
