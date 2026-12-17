@@ -43,3 +43,20 @@ case only half fixed. Fixed in 1.108.3:
 
 Still open, not in this change: the Deck editor itself has the same trailing-`<br>` credit case (R2-2): an edit there
 takes the rebuild and loses the credit link. Pre-existing; a small follow-up (same normalization in the editor's save).
+
+## Round 3 (on 839fe2737)
+
+Both reviewers: **safe to merge: yes**. Every round 2 finding confirmed fixed by both, re-running all earlier inputs;
+the restore step gives the same result run once, twice or three times (30 inputs).
+
+Fixed anyway in 1.108.4 (reviewer 2, low-medium): a line holding two recordings where the AI kept one tag got BOTH
+back, so the kept one played twice (bulk edit only: the one path whose AI sees tags). Now only the tags the AI's text
+lacks are put back. Test added.
+
+Accepted as is (cosmetic, nothing lost, recorded for later):
+- Two adjacent lines that each hold text and a recording, both rewritten: each tag goes back on a line of its own
+  (a two-line field becomes four).
+- A 🔊 pronunciation line right after a recording line counts as a credit: an AI edit to it writes the old and the
+  new line.
+- A reworded credit whose speaker name is one letter is kept as a second plain line.
+- The Copy box leaves out a 🔊 text line right after a line holding a recording.

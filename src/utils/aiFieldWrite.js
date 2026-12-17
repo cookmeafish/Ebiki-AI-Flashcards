@@ -75,12 +75,19 @@ export function restoreAudioLines(html, after) {
   // Credit lines are keys too, so a recording whose credit the AI kept goes back BEFORE its credit.
   const map = alignLines(plains.map((p, i) => (credit[i] ? p : pure[i] ? '' : stripTags(p))), lines.map((l) => (/^\u{1F50A}/u.test(l) ? l : stripTags(l))))
   const out = [...lines]
-  const missing = (p) => (p.match(SOUND) || []).some((t) => !text.includes(t))
+  // Only the tags the AI's text LACKS go back: a tag it kept, put back again, played twice.
+  const lacking = (p) => (p.match(SOUND) || []).filter((t) => !text.includes(t))
+  const missing = (p) => lacking(p).length > 0
   // Mixed lines first: the kept text line takes its original form back.
   const stillMissing = new Set()
   plains.forEach((p, i) => {
     if (!tagged[i] || pure[i] || !missing(p)) return
-    if (map.has(i) && !HAS_SOUND.test(out[map.get(i)])) { out[map.get(i)] = p; return }
+    if (map.has(i)) {
+      const j = map.get(i)
+      if (!HAS_SOUND.test(out[j])) out[j] = p // the AI kept the text and dropped every tag: the original line
+      else out[j] = out[j] + lacking(p).join('') // it kept some tags: only the others are added
+      return
+    }
     // Its text was rewritten. When exactly ONE new line took its place (the kept neighbours around it are one AI line
     // apart, and nothing else of the field was between them), the tag goes onto that line, at the same end as before;
     // else the recording goes back as a line of its own.
@@ -90,8 +97,8 @@ export function restoreAudioLines(html, after) {
     const b = k1 < plains.length ? map.get(k1) : out.length
     const onlyThis = plains.every((q, k) => k <= k0 || k >= k1 || k === i || pure[k])
     const j = a + 1
-    if (onlyThis && b - a === 2 && !HAS_SOUND.test(out[j]) && out[j].trim() !== '') {
-      const tags = (p.match(SOUND) || []).join('')
+    if (onlyThis && b - a === 2 && out[j] !== undefined && out[j].trim() !== '') {
+      const tags = lacking(p).join('')
       const lead = p.trimStart().startsWith('[sound:')
       out[j] = lead ? tags + (/^\s*\[sound:[^\]]+\]\s/.test(p) ? ' ' : '') + out[j] : out[j] + (/\s\[sound:[^\]]+\]\s*$/.test(p) ? ' ' : '') + tags
     } else stillMissing.add(i)
@@ -107,7 +114,7 @@ export function restoreAudioLines(html, after) {
   plains.forEach((p, i) => {
     const restore = pure[i] ? (credit[i] ? !lines.includes(p) : missing(p)) : stillMissing.has(i)
     if (!restore) return
-    const line = pure[i] ? p : (p.match(SOUND) || []).join('')
+    const line = credit[i] ? p : lacking(p).join('')
     // A credit follows the recording it credits, wherever that went.
     if (credit[i] && placed.has(i - 1)) {
       const where = placed.get(i - 1)

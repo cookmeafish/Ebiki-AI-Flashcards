@@ -151,6 +151,15 @@ describe('review round 2 (reviewer 2)', () => {
   })
 })
 
+describe('review round 3 (reviewer 2)', () => {
+  it('a recording tag the AI kept is never written twice; only the lacking ones come back', () => {
+    const r = planAiFieldWrite({ html: 'perro [sound:a.mp3] [sound:b.mp3]<br>dog', after: 'Perro [sound:a.mp3]\ndog' }).html
+    expect((r.match(/\[sound:a\.mp3\]/g) || []).length).toBe(1)
+    expect((r.match(/\[sound:b\.mp3\]/g) || []).length).toBe(1)
+    expect(restoreAudioLines('uno<br>[sound:a.mp3][sound:b.mp3]<br>dos', 'UNO\n[sound:a.mp3]\ndos').match(/\[sound:a\.mp3\]/g).length).toBe(1)
+  })
+})
+
 describe('review round 2 (reviewer 1, minor)', () => {
   it('a 🔊 pronunciation line that is not a credit can be edited', () => {
     expect(planAiFieldWrite({ html: '\u{1F50A} /pe.ro/<br>dog', after: '\u{1F50A} /ˈpe.ro/\ndog' }).html).toBe('\u{1F50A} /ˈpe.ro/<br>dog')
