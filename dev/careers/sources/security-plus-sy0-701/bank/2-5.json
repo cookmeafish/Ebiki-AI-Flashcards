@@ -311,7 +311,7 @@
     "item": "i2-5-14e52b8f",
     "obj": "2.5",
     "slot": 2,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1rkxycf",
     "kind": "scenario",
     "level": 1,
@@ -324,10 +324,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "A separate VLAN for the tallying computers",
+        "t": "Encrypting each USB stick the technician carries",
         "ok": false,
         "item": null,
-        "why": "They have no network connection to place on a VLAN."
+        "why": "Encryption keeps the stick private; malware copied onto it still arrives and runs."
       },
       {
         "t": "Checking every piece of media on a scanning station first",
@@ -342,10 +342,10 @@
         "why": "It protects data if a computer is stolen, not against malware brought in."
       },
       {
-        "t": "Stronger passwords on each computer",
+        "t": "A log of which technician brought each stick",
         "ok": false,
         "item": null,
-        "why": "Passwords control who signs in; they do nothing about malware on a USB stick."
+        "why": "A log shows who brought a stick after the fact; it does not stop malware on it."
       }
     ],
     "detail": "Updates reach them on USB sticks a technician brings in.",
@@ -872,7 +872,7 @@
     "item": "i2-5-426252aa",
     "obj": "2.5",
     "slot": 3,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1n8ijur",
     "kind": "scenario",
     "level": 1,
@@ -897,10 +897,10 @@
         "why": "Change approval reviews a change before it is made; it does not undo a change a user makes on a PC."
       },
       {
-        "t": "An antivirus scan of each PC",
+        "t": "Hardening of each PC",
         "ok": false,
         "item": null,
-        "why": "Antivirus looks for malware; it does not put a changed setting back."
+        "why": "Hardening sets the secure value in the first place; putting it back again and again after users change it is enforcement over time."
       },
       {
         "t": "Configuration enforcement",
@@ -1178,7 +1178,7 @@
     "item": "i2-5-62e91e64",
     "obj": "2.5",
     "slot": 4,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1ultque",
     "kind": "scenario",
     "level": 2,
@@ -1200,10 +1200,10 @@
         "t": "Mark the alert critical so the SIEM blocks the process",
         "ok": false,
         "item": null,
-        "why": "A SIEM collects and alerts; it does not stop a process on the PC."
+        "why": "A SIEM collects and alerts; it does not stop a process on the PC unless an automated response is built for it."
       },
       {
-        "t": "Switch the EDR agent from alert only to blocking",
+        "t": "Set the EDR agent to block what it detects",
         "ok": true,
         "item": "i2-5-62e91e64",
         "why": "With prevention turned on, the tool acts on what it detects instead of only alerting."
@@ -2232,41 +2232,35 @@
     "item": "i2-5-a7bcfccc",
     "obj": "2.5",
     "slot": 5,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "14umppc",
     "kind": "scenario",
     "level": 2,
-    "pick": 2,
+    "pick": 1,
     "word": "",
     "neg": false,
     "stem": "A security manager at a dental group explains the new network zones to the practice owners. The patient records servers now sit in their own zone, and only the scheduling application may reach them.",
     "bullets": [],
-    "ask": "Which statements about the new zones are accurate? (Select TWO)",
+    "ask": "Which statement about the new zones is accurate?",
     "artifact": null,
     "options": [
       {
-        "t": "An audit of the records now covers far fewer systems",
+        "t": "The records can still be attacked through the scheduling app",
         "ok": true,
         "item": "i2-5-a7bcfccc",
-        "why": "Segmentation shrinks the set of systems that can reach the records, which narrows what an audit of them must cover."
+        "why": "Segmentation leaves the allowed flow open, so a flaw reachable through it is still exposed."
+      },
+      {
+        "t": "The scheduling app's traffic into the zone is now encrypted",
+        "ok": false,
+        "item": null,
+        "why": "Zones decide which flows cross; they do not encrypt the flows they allow."
       },
       {
         "t": "Known flaws on the records servers are now fixed",
         "ok": false,
         "item": null,
         "why": "The flaws stay until they are patched; the zone only limits who can reach them."
-      },
-      {
-        "t": "The app's traffic into the zone is now encrypted",
-        "ok": false,
-        "item": null,
-        "why": "Zones decide which flows cross; they do not encrypt the flows they allow."
-      },
-      {
-        "t": "The records can still be attacked through the scheduling app",
-        "ok": true,
-        "item": "i2-5-a7bcfccc",
-        "why": "Segmentation leaves the allowed flow open, so a flaw reachable through it is still exposed."
       },
       {
         "t": "Malware already on a records server has been removed",
@@ -2278,7 +2272,7 @@
     "detail": "only the scheduling application may reach them",
     "runner": null,
     "edge": null,
-    "explain": "Segmentation limits reach: systems outside the allowed flows cannot get to the records zone. It does not fix flaws, remove malware or stop phishing, and an attack that travels through an allowed flow still arrives.",
+    "explain": "Segmentation limits reach: systems outside the allowed flows cannot get to the records zone. It does not fix flaws, remove malware or encrypt traffic, and an attack that travels through an allowed flow still arrives.",
     "source": {
       "card": "keyPoints",
       "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
@@ -2340,7 +2334,7 @@
     "item": "i2-5-a9fb6900",
     "obj": "2.5",
     "slot": 1,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1tqxi6t",
     "kind": "definition",
     "level": 1,
@@ -2353,7 +2347,7 @@
     "artifact": null,
     "options": [
       {
-        "t": "It can allow or block traffic for each program on the device",
+        "t": "It filters traffic by program as well as by port and address",
         "ok": true,
         "item": "i2-5-a9fb6900",
         "why": "Running on the host, it sees which program owns a connection and can filter by program as well as by address and port."
@@ -2559,7 +2553,7 @@
     "item": "i2-5-a9fb6900",
     "obj": "2.5",
     "slot": 6,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1tqxi6t",
     "kind": "scenario",
     "level": 1,
@@ -2575,7 +2569,7 @@
         "t": "Set the rules centrally, with one that allows the tax tool",
         "ok": true,
         "item": "i2-5-a9fb6900",
-        "why": "Central rules stop staff loosening the firewall, and a rule for the tax tool fixes the real problem."
+        "why": "Central rules keep the firewall on and the tax tool's rule in place on every laptop, and can refuse rules staff add locally."
       },
       {
         "t": "Turn the firewall off only on laptops that run the tax tool",
@@ -2599,8 +2593,8 @@
     ],
     "detail": "keep turning off the firewall on laptops",
     "runner": 2,
-    "edge": "A local rule would let the tax tool connect, but only central rules stop staff loosening or turning off the firewall again.",
-    "explain": "Disabling the firewall to fix an application problem is a classic weakening of hardening. Rules managed centrally keep users from loosening them.",
+    "edge": "A local rule would let the tax tool connect, but central rules are what keep the firewall turned on and every laptop alike.",
+    "explain": "Disabling the firewall to fix an application problem is a classic weakening of hardening. Rules managed centrally make it much harder for staff to loosen them.",
     "source": {
       "card": "keyPoints",
       "chapter": "Host-based firewall as a hardening step"
@@ -2867,7 +2861,7 @@
     "item": "i2-5-b183af4f",
     "obj": "2.5",
     "slot": 1,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "1u7tm7w",
     "kind": "scenario",
     "level": 1,
@@ -2898,10 +2892,10 @@
         "why": "Enforcement keeps an approved baseline; until the defaults change there is no hardened baseline to keep, and the week of exposure stays."
       },
       {
-        "t": "Keep the plan: firmware first, hardening next week",
+        "t": "Load the firmware from a file before it connects",
         "ok": false,
         "item": "i2-5-c983ca0e",
-        "why": "New firmware fixes code flaws; it leaves the factory password and the unused services exposed for a week."
+        "why": "That avoids the download, but the factory password and unused services still stay exposed for a week."
       }
     ],
     "detail": "then change the factory admin password and turn off unused services at next week's maintenance window",
@@ -4453,7 +4447,7 @@
     "item": "i2-5-decaf6ec",
     "obj": "2.5",
     "slot": 5,
-    "rev": 2,
+    "rev": 3,
     "cardSig": "155b651",
     "kind": "artifact",
     "level": 2,
@@ -4467,7 +4461,7 @@
       "type": "log",
       "lines": [
         "drives: purged, certificate of sanitization filed",
-        "payroll records: copied to the archive server, retained 7 years",
+        "payroll records: archive copy status active, retained 7 years",
         "DNS name payroll-old.example: deleted",
         "service account svc_payroll_old: status active, password rotated"
       ],
@@ -4489,7 +4483,7 @@
         "t": "Line 2",
         "ok": false,
         "item": "i2-5-decaf6ec",
-        "why": "Keeping payroll records for a set period is a normal retention step when a system is retired."
+        "why": "An active archive copy kept for a set period is a normal retention outcome when a system is retired."
       },
       {
         "t": "Line 3",
