@@ -205,7 +205,11 @@ export function planFieldWrite({ html, before, after }) {
     // field: a recording the learner deleted takes its credit with it, as on the line-matched path.
     const need = new Map()
     for (const m of orig.matchAll(/(\[sound:[^\]]+\])?(?:\s|&nbsp;|<br\s*\/?>|<\/?div[^>]*>)*<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*(<a[^>]*>[^<]*<\/a>)/gu)) {
-      if (m[1] && !out.includes(m[1])) continue
+      // Let go only when the learner deleted BOTH: the recording AND the credit's own line (its text gone from the
+      // edited text). A kept credit line, or a recording still on the card, keeps the link required.
+      const creditText = fieldHtmlToPlain(m[2]).trim()
+      const creditLineKept = edited.split('\n').some((l) => /\u{1F50A}/u.test(l) && creditText && l.includes(creditText))
+      if (m[1] && !out.includes(m[1]) && !creditLineKept) continue
       need.set(m[2], (need.get(m[2]) || 0) + 1)
     }
     for (const [link, n] of need) if (out.split(link).length - 1 < n) return { refuse: 'credit' }

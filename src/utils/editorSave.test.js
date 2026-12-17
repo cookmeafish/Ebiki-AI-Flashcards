@@ -297,6 +297,18 @@ describe('a credit nested inside another block never loses its link', () => {
     const r = save(html, (p) => p.replace('tres', 'TRES'))
     expect(r.refuse === 'credit' || (r.write && r.html.split(link).length - 1 === 2)).toBe(true)
   })
+  // A credit is let go only when its recording AND its own line are deleted: never written as text otherwise.
+  const linkA = '<a href="https://example.org/a">Spa</a>'
+  for (const [name, html, drop] of [
+    ['a sound with no credit, then an unrelated credit: deleting the bare sound', `<div>uno<br>[sound:a.mp3]<br>texto<br>[sound:z.mp3]<br><div>\u{1F50A}&nbsp;${linkA}</div></div><div>tres</div>`, 'sound:z'],
+    ['a credit before its sound: deleting the sound before it', `<div>uno<br>[sound:b.mp3]<br><div>\u{1F50A}&nbsp;${linkA}</div>[sound:a.mp3]</div><div>tres</div>`, 'sound:b'],
+    ['deleting only the recording, keeping its credit line', `<div>uno<br>[sound:a.mp3]<div>\u{1F50A}&nbsp;${linkA}</div></div><div>tres</div>`, 'sound:a'],
+  ]) {
+    it(`${name}: link kept or refused`, () => {
+      const r = save(html, (p) => p.split('\n').filter((l) => !l.includes(drop)).join('\n').replace('tres', 'TRES'))
+      expect(r.refuse === 'credit' || (r.write && r.html.includes(linkA))).toBe(true)
+    })
+  }
   it('the learner deleting a nested recording AND its credit is written, as on the line-matched path', () => {
     const html = `<div>uno<br>[sound:a-invented.mp3]<div>\u{1F50A}&nbsp;${link}</div></div><div>tres</div>`
     const r = save(html, (p) => p.split('\n').filter((l) => !/sound:|\u{1F50A}/u.test(l)).join('\n'))
