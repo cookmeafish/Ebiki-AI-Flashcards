@@ -5,6 +5,8 @@
 // review pass stamped the text exactly as it is now (C21). Any failure fails the whole build: nothing is written, so a
 // question changed after a pass can never ship quietly.
 import crypto from 'crypto'
+import fs from 'fs'
+import path from 'path'
 import { canonicalQuestion, shapeExamQuestion, cardSig, slotCode, EXAM_FORMAT } from '../../src/features/legends/exam/examQuestion.js'
 import { courseIndex, checkQuestion, checkSet, checkOwnWords, checkStamps, checkForbidden, requiredPasses, shortReasonOk, cardNamedAcronyms } from '../../src/features/legends/exam/examChecks.js'
 
@@ -63,6 +65,26 @@ export function cardPathsFrom(cards) {
     out[`i${c.obj.replace('.', '-')}-${crypto.createHash('sha1').update(key).digest('hex').slice(0, 8)}`] = c.path
   }
   return out
+}
+// The course-side data C14 and C22 read beyond the questions (the source folder, not public/): card paths for the
+// overview exception (the newest review pass of each cards/<prefix>-cards[.rN].json) and bank/card-acronyms.json.
+// build-bank.mjs and the shipped-bank test both read it here, so the shipped check judges with what the build judged
+// (2026-12-17: the test passed neither, so the 3.3 overview cards and its card-named acronyms failed only there).
+// → { cardPaths, cardAcronyms }.
+export function courseSideData(srcDir) {
+  const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''))
+  const cardsDir = path.join(srcDir, 'cards')
+  const newest = new Map()
+  for (const f of fs.existsSync(cardsDir) ? fs.readdirSync(cardsDir) : []) {
+    const m = f.match(/^(\w+)-cards(?:\.r(\d+))?\.json$/); if (!m) continue
+    const pass = Number(m[2] || 0)
+    if (!newest.has(m[1]) || newest.get(m[1]).pass < pass) newest.set(m[1], { f, pass })
+  }
+  const acrFile = path.join(srcDir, 'bank', 'card-acronyms.json')
+  return {
+    cardPaths: cardPathsFrom([...newest.values()].flatMap((x) => read(path.join(cardsDir, x.f)))),
+    cardAcronyms: fs.existsSync(acrFile) ? read(acrFile).acronyms || {} : {},
+  }
 }
 // The short-card gate as one callback: a card may ship short only with --allow-short and a recorded reason; a preview
 // takes the switch alone (its stamps are info, not gates). → shortOk(cid) for checkSet.

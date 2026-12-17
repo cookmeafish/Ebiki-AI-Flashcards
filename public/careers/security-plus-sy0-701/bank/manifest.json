@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 9,
+ "rev": 10,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -1152,6 +1152,344 @@
      "sig": "eap95c",
      "slots": "d1--s1s1d1S1A1S1S1S1",
      "short": "Protected management frames are asked as the defense in .6; a second question naming the attack 802.11w stops repeats it."
+    }
+   }
+  },
+  "3.3": {
+   "file": "q-3-3.json",
+   "rev": 1,
+   "cards": {
+    "i3-3-00111565": {
+     "sig": "1hog5wc",
+     "slots": "d1d1s1------A1S2S1S1",
+     "short": "A second level 1 scenario repeats the read or change decision of i3-3-00111565.2, and least privilege for people is asked by the 2.1 bank (i2-1-5d300acf.5 and .9), so seven questions remain with one level 1 scenario. Level 1 scenario exception: oversight OK 2026-12-14."
+    },
+    "i3-3-009bbb13": {
+     "sig": "vivzqe",
+     "slots": "d1d1--s1----S1------",
+     "shared": [
+      "i1-4-75d0df84",
+      "i1-4-415b3a42"
+     ]
+    },
+    "i3-3-08b20131": {
+     "sig": "13p2tra",
+     "slots": "d1d1s1s1S1--S2------",
+     "short": "Phone enclave details are asked by the 1.4 secure enclave card (i1-4-75cb4b03), and malware copying card data from a running program's memory is the chapter's own point-of-sale scenario, so six questions remain."
+    },
+    "i3-3-0f30e211": {
+     "sig": "12mjc4k",
+     "slots": "D1d1d1--s1A1--------",
+     "short": "Five with the pilot .0: approval (.0), controls (.1, .5), example (.2) and the government name clash (.4); a scene picking the access log over encryption repeats .1, a second level 1 scenario repeats the approval decision of .0, and confidential against sensitive and critical is asked on those cards (i3-3-f1bfd4b1.5, i3-3-91773ec7.2, i3-3-91773ec7.3), so beyond these five its decisions are asked by the 3.3 bank."
+    },
+    "i3-3-20391df6": {
+     "sig": "iir6aa",
+     "slots": "d1d1s1s1------------",
+     "short": "What geolocation is (i3-3-20391df6.0), an act that counts (i3-3-20391df6.1), a location no policy acts on (i3-3-20391df6.2) and where copies sit (i3-3-20391df6.3) are asked here; its decisions are asked by i2-4-fb7f69a2.2 and i2-4-fb7f69a2.8 (impossible travel from geolocated sign-ins), i2-4-fb7f69a2.1 and i3-3-413e22f2.1 (VPNs fooling IP location), i3-3-413e22f2.0 and i3-3-413e22f2.8 (location-based access) and i3-3-d95f8fa0.5 (where data resides for sovereignty)."
+    },
+    "i3-3-261a4576": {
+     "sig": "pun6zf",
+     "slots": "d1--S2s1------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by i3-3-ce081e9d.0 and i3-3-ce081e9d.7 (data states), i3-3-08b20131.2 (the in-use gap), i3-3-d95f8fa0.2 (sovereignty) and i3-3-20391df6.0 (geolocation). Its own questions ask the three considerations, what a move abroad changes and laws first in a region choice; the gap a transit-only protection leaves is also asked on the 1.4 encryption card."
+    },
+    "i3-3-2670b1ac": {
+     "sig": "1b4hpxc",
+     "slots": "d1d1s1S1------------",
+     "short": "Four decisions: the meaning (i3-3-2670b1ac.0), examples (i3-3-2670b1ac.1), both forms holding sensitive data (i3-3-2670b1ac.2) and decoding before inspection (i3-3-2670b1ac.3); a binary file that looks like noise repeats i3-3-2670b1ac.2, which forms a text rule misses repeats i3-3-2670b1ac.1, and the emailed photo with character recognition is the chapter scenario; beyond these four, its decisions are asked by i1-4-e6e8fe7f.7 (encoding is not encryption)."
+    },
+    "i3-3-2d14d5c2": {
+     "sig": "110ozo9",
+     "slots": "d1d1s1s1------------",
+     "short": "What restricted means (i3-3-2d14d5c2.0), its impact (i3-3-2d14d5c2.1), named readers under NDAs (i3-3-2d14d5c2.2) and each organization's scheme (i3-3-2d14d5c2.3) are asked here; its decisions are asked by the neighbor label cards, which test restricted against confidential (i3-3-0f30e211.0), private (i3-3-e51fa856.0, i3-3-e51fa856.1), critical (i3-3-91773ec7.2, i3-3-91773ec7.3) and sensitive (i3-3-f1bfd4b1.5); a group entry on an access list or an NDA for a new reader would ask the named-people fact a third time."
+    },
+    "i3-3-3c9301a3": {
+     "sig": "19kuauy",
+     "slots": "d1d1s1s1s1s1s1------",
+     "short": "What a trade secret is is asked by .0, loss on disclosure by .1, independent discovery by .2, secrecy steps by .3, publication against patents by .4, a secret combination of public parts by .5 and value from not being known by .6; the espionage motive is asked by the 2.1 bank (i2-1-7441fae3.3), and a reverse engineering scene would repeat .2."
+    },
+    "i3-3-413e22f2": {
+     "sig": "aas29k",
+     "slots": "d1d1------A1S1s1s1--",
+     "short": "Impossible travel is asked by the 2.4 bank (i2-4-fb7f69a2), and the chapter's own location examples (a country sign-in block, extra checks from unusual places, a device unlocking data only inside a set area) are used here only with other decisions, so six questions remain."
+    },
+    "i3-3-441adeab": {
+     "sig": "1aijhbi",
+     "slots": "--d1--s1--A1--s1----",
+     "shared": [
+      "i1-4-a5317701"
+     ]
+    },
+    "i3-3-45097d84": {
+     "sig": "o7e4vg",
+     "slots": "d1s1d1s1S1--S1------",
+     "short": "Six decisions on labels in general (.0 to .4, .6): what a label is, who sets it, the government levels, what drives controls, type before label and review over time; sorting tags into labels and types repeats .0, what sets a type is asked by i3-3-82b44cee.2, each label's meaning on its own card and schemes differing by organization on the restricted card (i3-3-2d14d5c2.3), so its decisions are asked by the 3.3 bank beyond these six."
+    },
+    "i3-3-4e539371": {
+     "sig": "18452gd",
+     "slots": "--d1----------s1----",
+     "shared": [
+      "i1-4-27320b93"
+     ]
+    },
+    "i3-3-5cffdf3b": {
+     "sig": "1532qbz",
+     "slots": "--d1s1--------------",
+     "shared": [
+      "i1-4-95a8f79d"
+     ]
+    },
+    "i3-3-6e60aacd": {
+     "sig": "11asu3k",
+     "slots": "S1A1d1d1--s1S2------",
+     "short": "Law versus industry standard is asked by .0, spotting PII by .1, what regulated data is by .2, the health law pairing by .3, discovery first by .5 and breach costs by .6; the compliance-minimum decision resists a fair level-1 frame; 3 frames failed (logs r4-r6), and an action frame failed too (r7); scope cuts by tokenizing are asked by the 1.4 bank (i1-4-27320b93.7) and EU transfers by the sovereignty card (i3-3-d95f8fa0.0)."
+    },
+    "i3-3-82b44cee": {
+     "sig": "1wlpyu1",
+     "slots": "--S2S1--------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by each type card's definition (i3-3-6e60aacd.2, i3-3-3c9301a3.0, i3-3-d6b47324.0, i3-3-d41dd4fe.0, i3-3-c159a912.0, i3-3-2670b1ac.0). Its own questions ask one record of several types and what sets the type; what a type drives is left to those child definitions after its question was dropped after an oversight hold (logs bank-3-3b-review-r3, bank-3-3b-review-r8): two fixes still drew a second answer; type against label is asked on the classifications overview card. All of them sit at level 2: this is the first 3.3 lesson, and the only fair decoys for a type (labels, data states, permissions) are taught in later 3.3 lessons."
+    },
+    "i3-3-91773ec7": {
+     "sig": "fcdk30",
+     "slots": "d1d1s1s1--A1--------",
+     "short": "What critical means (i3-3-91773ec7.0), availability and integrity first (i3-3-91773ec7.1), the label for data work stops without (i3-3-91773ec7.2), backups and a standby copy (i3-3-91773ec7.3) and a setting that misses the label (i3-3-91773ec7.5) are asked here; its decisions are asked by i3-4-0c39a8dc.4 (restore order set by the business impact analysis) and i1-2-dddf60a9.4 (integrity harm from altered records)."
+    },
+    "i3-3-a017f61f": {
+     "sig": "ffeo41",
+     "slots": "--------------S1----",
+     "shared": [
+      "i1-4-6f84eadd"
+     ]
+    },
+    "i3-3-a3ea2955": {
+     "sig": "1iqq9sh",
+     "slots": "d1d1s1s1S1S1S1A1S2S1"
+    },
+    "i3-3-c159a912": {
+     "sig": "13xyyxv",
+     "slots": "d1d1----s1A2--------",
+     "short": "What financial information is (i3-3-c159a912.0), integrity under reporting law (i3-3-c159a912.1), SOX for reporting (i3-3-c159a912.4) and internal finances in an inventory (i3-3-c159a912.5) are asked here; its decisions are asked by i3-3-6e60aacd.0 (card data under a card industry standard), i3-3-82b44cee.1 (one record of two types) and i2-1-fe8ab197.3 (stolen card data sold for money); a second level 1 scenario would repeat i3-3-c159a912.4 or the card's own stolen-earnings example."
+    },
+    "i3-3-c9e2e81c": {
+     "sig": "1vctjhk",
+     "slots": "d1----s1----S1------",
+     "shared": [
+      "i1-4-bc32a6d5"
+     ]
+    },
+    "i3-3-ce081e9d": {
+     "sig": "1pr1y78",
+     "slots": "d1--s1--A1--S2S1----",
+     "shared": [
+      "i1-4-e6e8fe7f"
+     ]
+    },
+    "i3-3-d363f9b9": {
+     "sig": "x38s8b",
+     "slots": "d1d1--s1S1S1--------",
+     "short": "Five decisions: definition (.0), other name (.1), integrity controls (.3), type stays in place (.4) and no harm from disclosure (.5); the lowest-level ranking would only restate the definition, and integrity harm from altered values is asked by the 1.2 bank (i1-2-dddf60a9.4), so beyond these five its decisions are asked by the 1.2 bank."
+    },
+    "i3-3-d41dd4fe": {
+     "sig": "eryv63",
+     "slots": "d1d1s1s1A1S1--------",
+     "short": "What legal information is is asked by .0, what a hold requires by .1 and .3, when it starts by .2, public court records by .4 and privilege by .5; a routine purge during a lawsuit retells the chapter's legal hold scenario."
+    },
+    "i3-3-d6b47324": {
+     "sig": "16xzcoh",
+     "slots": "d1s1d1s1s1----------",
+     "short": "What IP is (i3-3-d6b47324.0), trademarks (i3-3-d6b47324.1), copyright (i3-3-d6b47324.2), patents (i3-3-d6b47324.3) and law plus controls (i3-3-d6b47324.4) are asked here; its decisions are asked by i2-1-7441fae3.3 and i2-1-7441fae3.6 (rivals and nation-states stealing IP for espionage) and by i3-3-3c9301a3.0 and i3-3-3c9301a3.4 (trade secrets, the IP kept by secrecy rather than a patent); a register check of each IP form would repeat the trademark, copyright and patent questions."
+    },
+    "i3-3-d95f8fa0": {
+     "sig": "1vwaabq",
+     "slots": "S1S1d1s1S1S1--------",
+     "short": "Recovery sites abroad are asked by the 3.4 bank (i3-4-381665e2.3) and encryption against a storage duty by i3-3-e4630a19.3, so its decisions are asked by the 3.4 bank and the rest of the 3.3 bank beyond these six."
+    },
+    "i3-3-e4630a19": {
+     "sig": "4qip94",
+     "slots": "------s1------------",
+     "shared": [
+      "i1-4-e6e8fe7f"
+     ]
+    },
+    "i3-3-e51fa856": {
+     "sig": "1hfff3m",
+     "slots": "d1d1s1s1------------",
+     "short": "The NDA, the meaning each organization sets, limiting reads to those who need them and the confidentiality goal are asked on the restricted and sensitive label cards (i3-3-2d14d5c2.0, .2 and .3, i3-3-f1bfd4b1.1 and .3), and not for public release by .3, so its decisions are asked by the 3.3 bank beyond these four."
+    },
+    "i3-3-f1bfd4b1": {
+     "sig": "1bj2xec",
+     "slots": "d1d1s1s1A1S1--------",
+     "short": "Six decisions: definition, concern, scope, access, sorting by harm and the approval contrast with confidential; schemes differing by organization is the restricted card's .3, and sensitive against private is left to the private card."
+    },
+    "i3-3-f3a5ad5d": {
+     "sig": "kh2d8x",
+     "slots": "d1d1--S2------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by each method card (i3-3-413e22f2.0, i3-3-e4630a19.3, i3-3-a017f61f.7, i3-3-5cffdf3b.1, i3-3-4e539371.1, i3-3-441adeab.1, i3-3-a3ea2955.0, i3-3-00111565.0). Its own questions ask which are methods, recovery of the original deciding among them and which methods protect a stolen copy; that stored encryption leaves moving data to other methods is also asked on the 1.4 encryption cards."
+    }
+   }
+  },
+  "3.4": {
+   "file": "q-3-4.json",
+   "rev": 1,
+   "cards": {
+    "i3-4-00a5e857": {
+     "sig": "8pbx8n",
+     "slots": "d1d1--s1S1S1s1------",
+     "short": "Meaning, the risk cross-training removes, surge staffing, succession for a leaving lead, an alternate team elsewhere and a named alternate for a short absence are asked; more would repeat these staffing decisions."
+    },
+    "i3-4-08d9118e": {
+     "sig": "slg1gm",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Meaning, lock-in, a provider-wide outage, settings drift, identity, the hybrid mix-up and transit plus logging are asked; another item would repeat these."
+    },
+    "i3-4-09c1e446": {
+     "sig": "5rgr69",
+     "slots": "d1d1s1s1S1----------",
+     "short": "What a warm site is (i3-4-09c1e446.0), where it sits on cost and speed (i3-4-09c1e446.1), how data volume sets its resume time (i3-4-09c1e446.2), covering only the urgent systems (i3-4-09c1e446.3) and keeping its servers matched to production (i3-4-09c1e446.4) are asked here; its decisions are asked by i3-4-cd363a96.2 (a minutes target needs a hot site) and i3-4-33c884d9.5 (a warm site as the middle ground by deadline and budget), so another question would repeat one."
+    },
+    "i3-4-0c39a8dc": {
+     "sig": "117gyz",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What recovery is, its two targets, test restores, containment before restoring, priority order and images with compatible equipment are asked; recovery exercises belong to the testing cards."
+    },
+    "i3-4-0dbb5d2d": {
+     "sig": "1sob6f3",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What a generator is, why it needs a UPS, a multi-day outage, refuelling contracts, testing under load and automatic start are asked; overheating when cooling loses power is asked by the 2.4 bank, and no neutral standard read gives start-up or test figures."
+    },
+    "i3-4-1b23bdb2": {
+     "sig": "h6ru85",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Meaning, recovery time, what its plan must add, the long-wait choice, an empty space as a cold site and where its cost lies are asked; more would repeat the site comparison."
+    },
+    "i3-4-2c74369a": {
+     "sig": "uuubnx",
+     "slots": "d1d1s1s1S1d1A1s1----",
+     "short": "Sizing for the peak plus growth (.1), elasticity for short peaks (.2), forecasting from trends (.3), autoscaling limits too high and too low (.4, .6), scaling up versus out (.5) and the single-instance database that can only scale up (.7) are asked; more would repeat these decisions."
+    },
+    "i3-4-33c884d9": {
+     "sig": "r8f6ft",
+     "slots": "d1d1s1s1S1A1--------",
+     "short": "The card is the frame for the site types: meaning, the two factors, what sets readiness, mixing site types and the mobile variant are asked, and the per-type decisions belong to the hot, warm and cold cards."
+    },
+    "i3-4-379545dc": {
+     "sig": "1ijgzbr",
+     "slots": "d1d1s1S1s1S1--------",
+     "short": "What a backup is, the 3-2-1 rule and its media part, labeling and tracking media, immutable copies against a stolen administrator login and test-restoring every copy are asked; offline copies against ransomware are asked by the 2.4 bank and the offsite card, and frequency, location and encryption have their own cards."
+    },
+    "i3-4-37be8c67": {
+     "sig": "14tulvv",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Meaning, infrastructure versus technology, a cloud quota, the longest lead time, what moves to a provider and bandwidth for a growing offsite copy are asked; more would repeat the technology card's sizing decisions."
+    },
+    "i3-4-381665e2": {
+     "sig": "115rmmb",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What dispersion is, what an availability zone is, backups sharing the main site's hazard, data sovereignty, latency for synchronous copies far away and zones against regions are asked; corruption and shared fault lines are asked by the replication and site cards."
+    },
+    "i3-4-48d966c0": {
+     "sig": "rf5vsn",
+     "slots": "d1d1s1S1s1S1--------",
+     "short": "What journaling is, the order of log and change, a fast consistent restart after a crash, replay to a chosen minute, a metadata-only journal that leaves file contents incomplete and a missing log ending the replay are asked; more items would repeat the backup comparison."
+    },
+    "i3-4-4a34f17a": {
+     "sig": "gea1f4",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What a snapshot is, that it usually stores only the changes, a snapshot before a risky update, snapshots lost because they rely on the failed array's data, patching after an old rollback and removing obsolete snapshots are asked; more items would repeat the backup and replication cards."
+    },
+    "i3-4-4d012c0f": {
+     "sig": "1u35ors",
+     "slots": "d1d1--s1A1S1S2------",
+     "short": "Meaning, cost, the accepted-pause choice, a log read, five nines and fault tolerant parts are asked; a second level 1 scenario repeats the no-pause decision the log in .4 asks, and more would repeat the high availability card. Level 1 scenario exception: oversight OK 2026-12-14."
+    },
+    "i3-4-51b563e0": {
+     "sig": "1iyh295",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What frequency is, that it sets data loss, which one-hour requirement a loss limit binds, that data growth does not change a frequency set by a time limit, that nightly incrementals keep a weekly-full plan inside a one-day limit, and that frequency cannot fix restore time are asked; the backup types have their own card."
+    },
+    "i3-4-596a4f90": {
+     "sig": "fsnfsv",
+     "slots": "d1d1s1s1S1S1d1------",
+     "short": "Meaning, the facilitator, what a discussion finds, who must take part, adding a failover for high impact, where a tabletop ends and its low cost are asked; more would repeat the comparison of test types."
+    },
+    "i3-4-61e60577": {
+     "sig": "klvtf1",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What sets the two apart, how each detects a failure, load balancing for stateless servers that must grow, clustering for one shared data set, quorum after a split and active/active against an idle standby are asked; more items would repeat the high availability, fault tolerance and load balancer cards."
+    },
+    "i3-4-627a7b0d": {
+     "sig": "9jf102",
+     "slots": "d1d1s1s1--S1--------",
+     "short": "What power resilience is (i3-4-627a7b0d.0), what a PDU does (i3-4-627a7b0d.1), a second supply for a failed one (i3-4-627a7b0d.2), supplies on separate circuits (i3-4-627a7b0d.3) and testing the UPS-to-generator hand-off (i3-4-627a7b0d.5) are asked here; its decisions are asked by i3-4-0dbb5d2d.2 (a generator for a multi-day loss of all utility power) and i3-4-0dbb5d2d.1 (the UPS bridging the generator's start), so a sixth would repeat one. A second utility feed would be the third question on adding a second path for one failure (i3-4-627a7b0d.2, i3-4-627a7b0d.3), so it is left out."
+    },
+    "i3-4-8d6ad6a0": {
+     "sig": "djc11q",
+     "slots": "d1d1s1s1D1D1S2------",
+     "short": "Meaning, why test, the low impact case, fixing the plan from findings, starting low and moving up, the risk order and which types run real work are asked; each test type's own decisions belong to its card."
+    },
+    "i3-4-8f93d34f": {
+     "sig": "1qy48q3",
+     "slots": "d1d1s1A1S1s1--------",
+     "short": "Redundancy as the meaning, its rising cost, choosing it for one failed server, spotting the remaining single point of failure and its limit against deletions are all asked; more items would repeat the clustering and fault tolerance cards."
+    },
+    "i3-4-95d90355": {
+     "sig": "13wofjq",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What backup encryption is, a lost key, disk encryption on servers not reaching the backups, keeping keys in a key management system, its limit against ransomware and encrypting before an FTP upload are asked; key escrow and key delivery are 1.4 decisions."
+    },
+    "i3-4-9f5839a4": {
+     "sig": "6z9mjs",
+     "slots": "d1------S1S1S1d1s1s1",
+     "short": "Meaning, its scope, succession, delegation of authority, the line with disaster recovery, return to normal and communications are asked; further items would repeat the chapter's hospital scenario."
+    },
+    "i3-4-a631748a": {
+     "sig": "1r0am93",
+     "slots": "d1d1s1s1D1S2--------",
+     "short": "Meaning, acting versus talking, picking it from a scene's limits, a missed time goal, its other name and what acting it out proves are asked; more would repeat the tabletop and failover cards."
+    },
+    "i3-4-adfa5a90": {
+     "sig": "1wey3sz",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "What a UPS is, its power conditioning, short dips, monitoring for a clean shutdown, ageing batteries and the online design are asked; runtime figures are left out since only a general NIST range was read."
+    },
+    "i3-4-af0a7705": {
+     "sig": "7ar7jv",
+     "slots": "d1d1s1s1A1S1--------",
+     "short": "What incremental and differential backups copy, the incremental restore chain, choosing incremental for a short window, an unreadable differential not blocking later ones and a growing differential are asked; more items would repeat the frequency card."
+    },
+    "i3-4-b37aeb7c": {
+     "sig": "ep9wlm",
+     "slots": "d1d1s1s1A1S1--------",
+     "short": "What offsite means, the speed against survival trade-off, offsite not meaning offline, adding an offsite copy while keeping the onsite one, a same-building vault that is not offsite and the offsite copy's age setting the loss are asked; more items would repeat the 3-2-1 rule on the backups card or the trade-off a third time."
+    },
+    "i3-4-c30cae00": {
+     "sig": "1yxnhea",
+     "slots": "d1d1s1s1--D1S1------",
+     "short": "Meaning, production staying in charge, spotting the test, what a mismatch shows, the computing sense and why a cold site cannot host it are asked; more would repeat the failover comparison."
+    },
+    "i3-4-cd363a96": {
+     "sig": "1pn0eav",
+     "slots": "d1d1s1A1S1s1--------",
+     "short": "Meaning, cost, the minutes-level choice, current data at a drill, replication as the feed and the need for another location are asked; further items would repeat the warm and cold comparisons."
+    },
+    "i3-4-ce262a1d": {
+     "sig": "5f65lj",
+     "slots": "d1d1d1s1s1A1s1------",
+     "short": "Meaning, the three areas, too little and too much both failing, headroom for one failure, measuring first, a recovery site sheet short on one resource and re-checking ahead of a major change are asked; the area cards hold the rest."
+    },
+    "i3-4-d282abd1": {
+     "sig": "4g2j3l",
+     "slots": "d1d1s1s1S1S1A1------",
+     "short": "Meaning, outage risk, proving the switch, a window and a way back, reading RTO and RPO, a timed result before a contract and a fail back log are asked; more would repeat these."
+    },
+    "i3-4-f4565630": {
+     "sig": "lt9vtt",
+     "slots": "d1d1s1s1S1----------",
+     "short": "What replication is (i3-4-f4565630.0), the failure it guards against (i3-4-f4565630.1), synchronous for zero loss (i3-4-f4565630.2), what asynchronous loses (i3-4-f4565630.3) and lag alerts (i3-4-f4565630.4) are asked here; its decisions are asked by i3-4-381665e2.4 (distance against synchronous mode), i3-4-cd363a96.4 (replication as a hot site's feed), i3-4-8f93d34f.4 (a mirror copies a deletion, so point-in-time backups stay) and i3-4-95d90355.5 (protecting copies on their way to another site), so a sixth would repeat one."
+    },
+    "i3-4-fe0bb8ca": {
+     "sig": "1o0ch3v",
+     "slots": "d1d1s1s1S1S1--------",
+     "short": "Meaning, the shared flaw, a common bug across identical servers, its management cost, redundancy versus diversity and where it pays most are asked; more would retell the chapter's update scenario."
     }
    }
   }
