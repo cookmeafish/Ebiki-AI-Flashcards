@@ -198,7 +198,12 @@ export function planFieldWrite({ html, before, after }) {
     if (hasRichFormatting(orig) || segs.open) return { refuse: 'layout' }
     const rebuilt = labeled ? linesOf(edited).map((l) => labelize(escapePlainHtml(l))).join('<br>') : escapePlainHtml(edited).replace(/\n/g, '<br>')
     const out = keepFieldImages(rebuilt, [orig], { sounds: false })
-    return out === orig ? { write: false } : { write: true, html: out }
+    if (out === orig) return { write: false }
+    // A recording's credit link (CC-BY-SA) the rebuild could not put back (a credit nested inside another block):
+    // refused, never written as plain text.
+    const links = orig.match(/<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*(<a[^>]*>[^<]*<\/a>)/gu) || []
+    if (links.some((piece) => !out.includes(piece.replace(/^[\s\S]*?(<a\b)/i, '$1')))) return { refuse: 'credit' }
+    return { write: true, html: out }
   }
   const editable = segs.slice(0, end)
   const divStyle = editable.some((s) => isBlock(s.html)) && !editable.some((s) => /^<br/i.test(s.sep))

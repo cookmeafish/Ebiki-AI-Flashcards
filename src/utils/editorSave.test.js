@@ -279,6 +279,21 @@ describe('fieldSegments', () => {
 
 // Anki writes a credit as <div>🔊&nbsp;<a>…</a><br></div>. That last <br> shows nothing, but it split the field's line
 // matching, so an edit took the whole-field rebuild: the credit lost its link and the div layout was flattened.
+// STATUS item 5 (b): a credit nested inside another block cannot be matched line by line; the whole-field rebuild
+// wrote it as plain text, so the license link was lost. It keeps its link or the save is refused, never written without.
+describe('a credit nested inside another block never loses its link', () => {
+  const link = '<a href="https://example.org/a">Sp</a>'
+  for (const html of [
+    `<div>uno<div>\u{1F50A}&nbsp;${link}</div></div><div>tres</div>`,
+    `<div>uno<br>[sound:a-invented.mp3]<div>\u{1F50A}&nbsp;${link}<br></div></div><div>tres</div>`,
+  ]) {
+    it(html, () => {
+      const r = save(html, (p) => p.replace('tres', 'TRES'))
+      expect(r.refuse === 'credit' || (r.write && r.html.includes(link))).toBe(true)
+    })
+  }
+})
+
 describe('a credit Anki wrapped with a trailing <br> keeps its link', () => {
   const html = '<div>uno</div><div><b>Ej:</b> dos</div><div>[sound:a-invented.mp3]</div><div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a><br></div>'
   it('an edit to another line writes only that line', () => {

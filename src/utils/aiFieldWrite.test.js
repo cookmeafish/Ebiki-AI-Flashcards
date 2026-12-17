@@ -151,6 +151,21 @@ describe('review round 2 (reviewer 2)', () => {
   })
 })
 
+describe('STATUS item 5: a merge dropping a second recording', () => {
+  const c = (n) => `<div>\u{1F50A}&nbsp;<a href="https://example.org/${n}">Sp${n}</a></div>`
+  it('(a) div layout: the dropped recording goes WITH its credit, and leaves no empty line', () => {
+    const keepHtml = `<div>uno</div><div>[sound:a.mp3]</div>${c(1)}<div>dos</div><div>[sound:b.mp3]</div>${c(2)}<div>tres</div>`
+    const r = planMergeField({ keepHtml, dupHtmls: ['uno'], after: 'uno\ndos\ntres' })
+    expect(r.html).toBe(`<div>uno</div><div>[sound:a.mp3]</div>${c(1)}<div>dos</div><div>tres</div>`)
+  })
+  it('(c) a recording glued between two words leaves them two words', () => {
+    const keepHtml = `uno<br>[sound:a.mp3]${c(1)}dos[sound:b.mp3]tres`
+    const r = planMergeField({ keepHtml, dupHtmls: ['uno'], after: 'uno\ndostres' })
+    expect(r.html).not.toContain('dostres')
+    expect(r.html).toContain('dos tres')
+  })
+})
+
 describe('a merge dropping a second recording never fuses the lines around it', () => {
   it('<br> layout: the words on either side stay on their own lines', () => {
     const c = (n) => `<div>\u{1F50A}&nbsp;<a href="https://example.org/${n}">Sp${n}</a><br></div>`
