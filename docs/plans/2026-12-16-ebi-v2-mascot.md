@@ -39,7 +39,18 @@ other emoji shrimp.
    writing the style's idea in one line before drawing. The default pose and 2 emotes come first, per style.
 2. **Pose variants**: once a style's default passes the judge, the remaining emotes are drawn from it
    (the local AI may draft them; Claude checks every one, since the local AI never QAs).
-3. **Nothing broken first** (owner 2026-12-17, docs/legends-art-guide.md "NOTHING BROKEN, AT FULL SIZE"): every
+3. **Mascot-grade, one pose each** (owner 2026-12-17: "lets make 1 varation of each artstyle/character style",
+   then "make me 100 each different", then "remember, this has to be modern and sleek yet effective like the current.
+   it will be a mascot that represents the app"): ideas are ONE default pose (`public/assets/ebi-v2/ideas.json` +
+   `ideas/<id>.svg`); only the owner's favourites get the 14 emotes. Every idea is modern, sleek, clean vector with
+   bold simple shapes, a strong silhouette, a friendly face, no clutter, and works as the app icon at 46 px. Variety
+   comes from CHARACTER design (body shape, proportions, face and eyes, curl, colour treatment, one signature
+   detail), never from gimmick media or food and material gags. The cheap gate (fresh Opus judge, the current Ebi
+   shown as the reference): nothing broken, reads as a shrimp, and "Would this work as a modern app's mascot and
+   icon, as well as the current Ebi?" Any no fails. Off-brief ideas kept only as `"group": "experiments"` (a
+   collapsed group). Lesson: a procedural generator re-skinning one segmented template gave notches at the joints
+   and look-alike ideas; draw each idea by hand as a few smooth closed paths, checked at 46 px first.
+4. **Nothing broken first** (owner 2026-12-17, docs/legends-art-guide.md "NOTHING BROKEN, AT FULL SIZE"): every
    drawing looked at full size and 2x; the judge lists every flaw before any score; any flaw = FAIL.
    **The judge (Opus, vision)**: rendered PNGs at 46/64/128 and the emote sheet, beside the current Ebi, on light and
    dark. Scores 1 to 10 on: silhouette, reads at 46 px, appeal / personality, originality, consistency across
