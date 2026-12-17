@@ -60,3 +60,16 @@ Accepted as is (cosmetic, nothing lost, recorded for later):
   new line.
 - A reworded credit whose speaker name is one letter is kept as a second plain line.
 - The Copy box leaves out a 🔊 text line right after a line holding a recording.
+
+## Oversight (on db9d7ec25)
+
+Conditions of the ruling met; one gap before merging: the duplicate merges (which DELETE a note) and the feedback
+chat were not checked in the real app. Added to `dev/fake-anki/ai-edit-check.mjs`, read back from the fake Anki:
+- Merge applied: survivor with a bold label, an italic word and a recording with its linked credit, the picture only
+  on the duplicate: the duplicate is deleted, the survivor keeps every piece (the new line takes the survivor's bold
+  label style; the duplicate's picture goes at the end), the recording once with its credit right after it, one write.
+- Merge refused (formatting on the duplicate): both notes kept, nothing written, the group stays with the reason and
+  the merged text to copy.
+- Chat applied: picture, bold label, recording and credit kept, only the edited line changed.
+- Chat refused (italic line): no write, the receipt says why, the suggestion with Copy in the chat.
+Result: 48/48; screenshots looked at (merge refusal, chat applied, chat refusal).

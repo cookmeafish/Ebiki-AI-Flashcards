@@ -24,7 +24,7 @@ must not touch a real Anki. Answer shapes follow AnkiConnect's `API_LEGACY.md`.
 node dev/fake-anki/mirror-check.mjs [--port 3004] [--anki-port 8799] [--shots <dir>]
 ```
 
-- `ai-edit-check.mjs`: the AI edit paths keep a card's formatting (plan `docs/plans/2026-12-17-ai-edit-paths.md`).
+- `ai-edit-check.mjs`: the AI edit paths keep a card's formatting (plan `docs/plans/2026-12-17-ai-edit-paths.md`): bulk edit Accept, the Leech Doctor, duplicate merges (read back: nothing lost, a refused merge deletes nothing) and the feedback chat's card update, each applied and refused.
   Stubs the AI by its system prompt and drives bulk edit Accept and the Leech Doctor: a rewritten plain line keeps
   the card's picture, bold label and recording; a change to a line holding formatting is refused, the card is not
   written (writes are counted in the fake), and the suggestion is shown with a Copy button; the per-path counts hold
