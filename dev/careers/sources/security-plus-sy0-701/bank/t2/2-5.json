@@ -6,32 +6,32 @@
     ],
     "decoys": {
       "Entries setting which packets may cross a network router": "a learner who mixes up network ACLs with permissions picks this",
-      "A list of programs approved to run on a device": "a learner who mixes up approved programs with rights picks this",
-      "Records of what each user did and when": "a learner who mixes up recording actions with allowing them picks this"
+      "Records of what each user did and when": "a learner who mixes up recording actions with allowing them picks this",
+      "Rules on which zones may send traffic to each other": "a learner who mixes up network zones with rights on a resource picks this"
     }
   },
   "i2-5-05529a99.1": {
-    "t2": "closest: none close; differs: no earlier bank asks which single right matches running a file.",
+    "t2": "closest: i3-3-00111565.2 (view versus change); differs: that limits a group to viewing, this picks the least right that still allows editing without changing permissions.",
     "facts": [
-      "Card lists read, write, modify, execute, full control",
-      "Chapter: give the minimum right needed"
+      "Card: read, write, modify, execute, full control; grant the minimum needed",
+      "Microsoft Learn, Access management and control: permissions such as Read, Modify, Change owner, Delete; full control includes changing permissions"
     ],
     "decoys": {
-      "Modify": "a learner who thinks running a file means changing it picks this",
-      "Write": "a learner who mixes up writing with running picks this",
-      "Full control": "a learner who grants the broadest right to be safe picks this"
+      "Read": "a learner who picks the smallest right without checking it can save picks this",
+      "Full control": "a learner who grants the broadest right to be safe picks this",
+      "Execute": "a learner who mixes up running a file with editing it picks this"
     }
   },
   "i2-5-05529a99.2": {
-    "t2": "closest: i1-2-218c54fb.3 (rights removed through a group); differs: that is rights flowing through group membership, this is rights flowing from a parent folder.",
+    "t2": "closest: i1-2-218c54fb.3 (rights removed through a group); differs: that is rights flowing through group membership, this is rights flowing from a parent folder into a sensitive subfolder.",
     "facts": [
-      "Microsoft Learn: objects within a container inherit the inheritable permissions of that container; files in a folder inherit the folder's permissions",
+      "Microsoft Learn, ACE Inheritance Rules: the system propagates inheritable ACEs to child objects",
       "Chapter: watch for inherited rights that give more access than intended"
     ],
     "decoys": {
-      "Every new folder starts open to all staff": "a learner who thinks new folders start open picks this",
-      "The administrator's own rights were copied to it": "a learner who thinks the creator's rights carry over picks this",
-      "The file server gave it the strictest rights it holds": "a learner who thinks servers choose rights by strictness picks this"
+      "Encrypt the drafts folder with the server key": "a learner who thinks encryption limits allowed users picks this",
+      "Log every opening of files in the drafts folder": "a learner who mixes up recording with preventing picks this",
+      "Move the paralegal into a group of her own": "a learner who blames the person instead of the folder rights picks this"
     }
   },
   "i2-5-05529a99.3": {
@@ -41,9 +41,9 @@
       "Chapter: review access regularly and remove rights people no longer need (permission creep)"
     ],
     "decoys": {
-      "A longer password for the account": "a learner who mixes up sign in strength with rights picks this",
       "Encryption of the billing records": "a learner who thinks encryption limits allowed users picks this",
-      "A log of every edit made": "a learner who mixes up recording with preventing picks this"
+      "A log of every edit made": "a learner who mixes up recording with preventing picks this",
+      "Granting only billing rights when the account was made": "a learner who thinks setting rights once is enough picks this"
     }
   },
   "i2-5-05529a99.4": {
@@ -65,8 +65,8 @@
     ],
     "decoys": {
       "Filtering the flows allowed between network zones": "a learner who mixes up isolation with segmentation picks this",
-      "Limiting each user account to the rights its job needs": "a learner who thinks isolation is about accounts picks this",
-      "Letting only approved programs start on a device": "a learner who mixes up blocking programs with cutting connections picks this"
+      "Letting only approved programs start on a device": "a learner who mixes up blocking programs with cutting connections picks this",
+      "Granting each account the rights its role needs": "a learner who thinks isolation is about accounts picks this"
     }
   },
   "i2-5-14e52b8f.1": {
@@ -82,14 +82,14 @@
     }
   },
   "i2-5-14e52b8f.2": {
-    "t2": "closest: chapter lab controller air gap scenario (pick an air gap over segmentation); differs: that chooses the air gap, this asks what an air gap leaves open.",
+    "t2": "closest: chapter lab controller scenario (choose an air gap over segmentation); differs: that picks the air gap, this asks which control an air gap still needs for media carried in.",
     "facts": [
       "Chapter: an air gap is not immune: removable media and insiders can still carry malware across; still needs controls on media and maintenance laptops"
     ],
     "decoys": {
-      "It was never complete, since malware got in": "a learner who thinks an air gap stops everything picks this",
-      "It blocks only outbound network traffic": "a learner who mixes up an air gap with an outbound filter picks this",
-      "It works only when the computers are fully patched": "a learner who ties every protection to patching picks this"
+      "A separate VLAN for the tallying computers": "a learner who reaches for network zones on a system with no network picks this",
+      "Full disk encryption on each computer": "a learner who mixes up theft protection with malware protection picks this",
+      "Stronger passwords on each computer": "a learner who thinks sign in strength stops malware on media picks this"
     }
   },
   "i2-5-14e52b8f.3": {
@@ -103,26 +103,16 @@
       "Application allow list": "a learner who mixes up program control with separation picks this"
     }
   },
-  "i2-5-14e52b8f.4": {
-    "t2": "closest: none close; differs: no earlier bank sorts the forms of isolation against segmentation.",
-    "facts": [
-      "Chapter: forms of isolation: quarantine network, endpoint isolation, sandbox, air gap, process and VM isolation; a VLAN is a segmentation tool, not isolation"
-    ],
-    "decoys": {
-      "Putting printers on their own filtered VLAN": "a learner who sees any VLAN as isolation picks this",
-      "Giving staff read rights on shared folders": "a learner who mixes up limiting rights with separating systems picks this",
-      "Approving programs by publisher signature": "a learner who mixes up program control with isolation picks this"
-    }
-  },
   "i2-5-14e52b8f.5": {
     "t2": "closest: chapter EDR scenario (isolate a laptop encrypting a share, kept powered on); i2-4-82e4104a.3 (isolate the server that spawned a shell); differs: those choose to isolate, this asks what link isolation leaves open.",
     "facts": [
-      "Chapter: endpoint isolation: EDR cuts a host off the network except for its link to the security console, while investigators work"
+      "Chapter: endpoint isolation keeps the link to the security console",
+      "Microsoft Learn, Defender for Endpoint response actions: isolation disconnects the device while retaining connectivity to the Defender service"
     ],
     "decoys": {
       "Isolation only blocks traffic to the internet": "a learner who thinks isolation is an internet block picks this",
       "The laptop was moved to another VLAN": "a learner who mixes up isolation with segmentation picks this",
-      "Isolation only starts after the laptop restarts": "a learner who assumes changes wait for a reboot picks this"
+      "The console reaches it over the analyst's VPN": "a learner who thinks some other path survives isolation picks this"
     }
   },
   "i2-5-3f5b5320.0": {
@@ -146,12 +136,14 @@
   "i2-5-3f5b5320.2": {
     "t2": "closest: i2-3-61f00942.2 (EDR behavior monitoring spots process injection); differs: that detects an injection sequence; this needs a change blocked as it happens, against detection and later correction.",
     "facts": [
-      "stop the change at the moment it tries"
+      "the abused program is approved",
+      "it adds tasks to the startup list",
+      "each change must be stopped as it is tried"
     ],
     "decoys": {
       "A host-based firewall": "a learner who sees any host blocker as the answer picks the firewall",
-      "Monitoring of the servers' logs": "a learner who equates seeing an attack with stopping it picks this",
-      "Configuration enforcement": "a learner who sees startup settings as configuration picks this"
+      "Configuration enforcement": "a learner who sees startup settings as configuration picks this",
+      "An application allow list on the servers": "a learner who answers every bad program with an allow list picks this, missing that the program is approved"
     }
   },
   "i2-5-3f5b5320.3": {
@@ -172,21 +164,21 @@
       "a custom booking application"
     ],
     "decoys": {
-      "Replace the HIPS with a HIDS for good": "a learner who avoids blocking by giving up prevention picks this",
-      "Turn prevention on for all 200 servers at once": "a learner who wants the protection as soon as possible picks this",
-      "Turn on only the anomaly rules, with prevention on": "a learner who thinks behavior rules are the safer half picks this"
+      "Run a HIDS beside it for a month, then turn prevention on": "a learner who confuses watching with a second tool with tuning the first picks this",
+      "Use only signature rules, with prevention on at once": "a learner who thinks signature rules never block normal work picks this",
+      "Turn prevention on for one server, then all 200 a day later": "a learner who thinks a one-day pilot counts as tuning picks this"
     }
   },
   "i2-5-3f5b5320.5": {
-    "t2": "closest: i2-3-0a880ba1.7 (behavior-based detection for flaws with no patch); differs: that picks a defense for unknown exploits; this reads a false block as the anomaly method at work.",
+    "t2": "closest: i2-3-0a880ba1.7 (behavior-based detection for flaws with no patch); differs: that picks a defense for unknown exploits; this handles a false positive from anomaly rules by tuning, against switching the method off.",
     "facts": [
-      "the program matched no known attack pattern",
-      "its actions differed from the recorded normal"
+      "a newly released program was blocked the first time it ran",
+      "staff need it from tomorrow"
     ],
     "decoys": {
-      "A host firewall port rule": "a learner who sees any block on a host as the firewall picks this",
-      "An application allow list": "a learner who sees a new program blocked and thinks of allow lists picks this",
-      "Signature matching": "a learner who thinks intrusion systems only use signatures picks this"
+      "Turn off anomaly detection and keep signatures only": "a learner who removes the source of false positives instead of tuning it picks this",
+      "Switch the HIPS to detect-only on every PC": "a learner who gives up prevention to fix one block picks this",
+      "Replace the HIPS with an application allow list": "a learner who sees a blocked program as an allow list matter picks this"
     }
   },
   "i2-5-426252aa.0": {
@@ -207,25 +199,12 @@
       "The enforcement tool learns it from the current settings": "a learner who confuses a baseline of normal behavior in monitoring with a configuration baseline picks this"
     }
   },
-  "i2-5-426252aa.2": {
-    "t2": "closest: i2-3-ad6a05c1.5 (baseline checks to keep settings from drifting); differs: here the drift comes from an attacker, so the decision is that enforcement also reverses attacker changes, set against monitoring that only reports them.",
-    "facts": [
-      "an intruder added a startup task and a remote desktop rule",
-      "400 servers",
-      "found and put back to the approved settings within hours"
-    ],
-    "decoys": {
-      "Patching of the servers": "a learner who treats every security fix as a patch picks this",
-      "Isolation of the server": "a learner who reacts to an intrusion by containing the host picks this",
-      "Monitoring of server logs": "a learner who sees any automatic check as monitoring picks this"
-    }
-  },
   "i2-5-426252aa.3": {
     "t2": "closest: i2-3-ad6a05c1.5 (baseline checks run automatically against drift, select TWO for a plan); differs: here the mechanism is already running, and the decision is to name it, against least privilege, which would remove the right to change the setting.",
     "facts": [
       "the policy is held by the directory",
-      "each PC applies it again at regular intervals",
-      "user changes to the timer are undone"
+      "it is applied again at every refresh, even when unchanged",
+      "a timer a user changes goes back to the approved value"
     ],
     "decoys": {
       "Least privilege for staff": "a learner who reads \"users cannot keep their change\" as missing rights picks least privilege",
@@ -246,80 +225,36 @@
     }
   },
   "i2-5-4942a7f7.0": {
-    "t2": "closest: i1-4-e6e8fe7f.0 (encryption as reversible ciphertext); differs: that defines what encryption is; this separates the per-device hardening step from the enterprise strategy and from other data methods.",
+    "t2": "closest: i1-4-e6e8fe7f.0 (what encryption is); differs: this separates the per-device hardening step from the enterprise policy, database field encryption and backup encryption.",
     "facts": [],
     "decoys": {
       "A company policy stating which data needs encryption": "a learner who does not separate the two encryption entries picks the enterprise one",
-      "Swapping values for tokens instead of encryption": "a learner who groups every data protection method together picks tokenization",
-      "Scrambling code to be hard to read, without encryption": "a learner who equates hiding data with encrypting it picks obfuscation"
-    }
-  },
-  "i2-5-4942a7f7.1": {
-    "t2": "closest: i1-4-6f2d42bd.4 (an escrow copy would have opened files after a lost smart card); differs: that is a user key pair and escrow; this is a disk recovery key after a hardware change replaced the TPM, with TPM-only storage as the tempting wrong answer.",
-    "facts": [
-      "the motherboard was replaced",
-      "the disk encryption was tied to the TPM",
-      "nobody has the recovery key"
-    ],
-    "decoys": {
-      "Tying the disk key to the TPM alone": "a learner who sees the TPM as the place keys are always safe picks this",
-      "Saving the recovery key on the encrypted disk": "a learner who keeps the key with the data picks this",
-      "Giving the user a longer startup code": "a learner who thinks a stronger code is the fix for any unlock problem picks this"
-    }
-  },
-  "i2-5-4942a7f7.2": {
-    "t2": "closest: i1-4-75d0df84.9 (which laptop incidents whole-drive encryption protected against); differs: that asks what encryption on a device covers; this asks which layer failed when the policy exists but devices were never configured.",
-    "facts": [
-      "the policy says all patient data on laptops is encrypted",
-      "40 laptops never encrypted at setup"
-    ],
-    "decoys": {
-      "The keys for the 40 laptops were lost by the key store": "a learner who links any encryption problem to key management picks this",
-      "The organization-wide encryption policy is missing": "a learner who does not separate the policy from the per-device step picks this",
-      "The laptops' encrypted web connections are outdated": "a learner who mixes the two halves of encryption hardening picks this"
-    }
-  },
-  "i2-5-4942a7f7.3": {
-    "t2": "closest: i1-4-e6e8fe7f.0 (what encryption is); differs: this names the two device settings the hardening step turns on, against data methods.",
-    "facts": [],
-    "decoys": {
-      "Tokens in place of stored card numbers": "a learner who groups every data protection method together picks tokenization",
-      "Code renamed so it is hard to read": "a learner who equates hiding with encrypting picks obfuscation",
-      "Masked values in reports shown to staff": "a learner who sees any hidden value as encryption picks masking"
+      "Encrypting chosen fields inside one database table": "a learner who sees any encryption choice as the device hardening step picks database field encryption",
+      "Encrypting single files a user picks": "a learner who sees any encryption a user turns on as the device step picks file encryption"
     }
   },
   "i2-5-62e91e64.0": {
     "t2": "closest: none close; differs: no earlier bank asks monitoring as proof that other controls work.",
     "facts": [
-      "Chapter: continuous monitoring also shows whether other controls still work as intended"
+      "Chapter: continuous monitoring also shows whether other controls still work as intended",
+      "NIST SP 800-53r5: continuous monitoring of systems to determine the ongoing effectiveness of controls"
     ],
     "decoys": {
-      "Whether a vendor will fix a flaw soon": "a learner who mixes up monitoring with vendor tracking picks this",
+      "Which data each system must encrypt": "a learner who thinks watching activity decides protection needs picks this",
       "Whether a program is approved to run": "a learner who mixes up watching with approving picks this",
-      "Whether a user plans to leave the company": "a learner who overrates monitoring picks this"
-    }
-  },
-  "i2-5-62e91e64.1": {
-    "t2": "closest: i2-4-00db4edb.4 and .7 (missing logs as an indicator and their harm); differs: those read missing logs as a sign of attack, this asks why monitoring forwards logs in the first place.",
-    "facts": [
-      "Chapter: logs must be protected (forwarded off the host) or attackers erase the evidence; collect logs centrally (a SIEM)"
-    ],
-    "decoys": {
-      "A host cannot record its own sign ins": "a learner who thinks hosts cannot log locally picks this",
-      "Forwarding makes the host run faster": "a learner who looks for a performance reason picks this",
-      "Local logs cannot hold timestamps": "a learner who misunderstands what local logs hold picks this"
+      "Which rights each account should hold": "a learner who mixes up watching rights in use with setting them picks this"
     }
   },
   "i2-5-62e91e64.2": {
     "t2": "closest: i2-4-fb7f69a2.6 (details that make an impossible travel alert a false positive); differs: that judges one alert, this fixes a noisy rule in the monitoring program.",
     "facts": [
-      "Chapter: write and tune alerts; balance false positives (benign activity flagged) against false negatives (attacks missed)",
-      "Card: SIEM is a monitoring tool"
+      "Chapter: tune alerts, balancing false positives against false negatives",
+      "NIST SP 800-94: altering the configuration of an IDPS to improve its detection accuracy is known as tuning; a false positive is benign activity identified as malicious"
     ],
     "decoys": {
-      "Turn off the SIEM until more staff are hired": "a learner who gives up on noisy tools picks this",
-      "Add more alert rules to the SIEM": "a learner who thinks more alerts mean more security picks this",
-      "Send every alert to every member of staff by text message": "a learner who thinks wider routing fixes noise picks this"
+      "Lower that rule severity to low": "a learner who thinks ranking alerts lower removes the noise picks this",
+      "Have analysts clear the backup alerts first each morning": "a learner who answers noise with more work picks this",
+      "Route that rule's alerts to an archive mailbox": "a learner who hides noise instead of tuning it picks this"
     }
   },
   "i2-5-62e91e64.3": {
@@ -337,18 +272,20 @@
   "i2-5-62e91e64.4": {
     "t2": "closest: i2-4-cf13f8ad.8 (EDR as a ransomware defense); differs: that picks defenses, this asks the mode that turns detection into prevention.",
     "facts": [
-      "Chapter: monitoring detects; an IPS or EDR in blocking mode also prevents"
+      "Chapter: monitoring detects; an IPS or EDR in blocking mode also prevents",
+      "NIST SP 800-94: an IPS has all the capabilities of an IDS and can also attempt to stop incidents; administrators can disable prevention features, making it function as an IDS"
     ],
     "decoys": {
-      "Forward the PC logs to the SIEM sooner": "a learner who thinks faster detection is prevention picks this",
-      "Build a baseline of normal activity on the PC": "a learner who mixes up better alerts with blocking picks this",
-      "Add an alert for files renamed in bulk": "a learner who answers a prevention need with detection picks this"
+      "Turn on outbound rules in the PC host firewall": "a learner who reaches for any blocking control picks this",
+      "Mark the alert critical so the SIEM blocks the process": "a learner who thinks a SIEM acts on endpoints picks this",
+      "Forward the PC's logs to the SIEM in real time": "a learner who thinks faster detection is prevention picks this"
     }
   },
   "i2-5-62e91e64.5": {
     "t2": "closest: chapter scenario (logs stored locally and never reviewed); differs: that picks monitoring as the missing mitigation, this finds the routing line that defeats an existing program.",
     "facts": [
-      "Chapter: route alerts to people and playbooks that act on them; collecting logs nobody reviews is the common failure"
+      "Chapter: route alerts to people and playbooks that act on them; collecting logs nobody reviews is the common failure",
+      "NIST SP 800-53r5 SI-4(5): alert organization-defined personnel or roles when indications of compromise occur"
     ],
     "decoys": {
       "Line 1": "a learner who flags the most sensitive rule picks this",
@@ -401,7 +338,7 @@
     "decoys": {
       "In each staff member's user account": "a learner who thinks rights live on the person picks this",
       "In the router's interface entries": "a learner who thinks ACLs exist only on network devices picks this",
-      "In a list of programs allowed to run": "a learner who mixes up any approved list with an ACL picks this"
+      "In the file server's audit log settings": "a learner who mixes up recording access with granting it picks this"
     }
   },
   "i2-5-683f8625.4": {
@@ -489,9 +426,9 @@
     "t2": "closest: i2-2-d05d1d80.0 (factory logins left unchanged after setup); differs: that defines the vector; this defines the hardening step, with the vector itself as a decoy.",
     "facts": [],
     "decoys": {
-      "Logins left as the vendor shipped them": "a learner who confuses the vector with its mitigation picks this",
       "Limiting each account to the rights its task needs": "a learner who sees all account controls as one picks this",
-      "Fixing flaws in a device's firmware": "a learner who expects updates to fix logins picks this"
+      "Fixing flaws in a device's firmware": "a learner who expects updates to fix logins picks this",
+      "Limiting which hosts may reach a device's admin login": "a learner who treats hiding a login as fixing it picks the ACL"
     }
   },
   "i2-5-a552e057.1": {
@@ -537,45 +474,22 @@
       "Isolation allows none or almost none (chapter comparison)"
     ],
     "decoys": {
-      "A system cut off so that no traffic passes to or from it": "a learner who mixes up segmentation with isolation picks this",
       "Data scrambled so only holders of a key can read it": "a learner who thinks any data protection splits a network picks this",
-      "Accounts limited to the rights each job needs": "a learner who confuses limiting accounts with limiting network paths picks this"
-    }
-  },
-  "i2-5-a7bcfccc.1": {
-    "t2": "closest: i2-4-2b3c7b1d.3 (which controls limit a worm's spread); differs: that picks defenses for one threat, this asks what segmentation itself limits and what it leaves alone.",
-    "facts": [
-      "Segmentation limits lateral movement and contains breaches (card key points)",
-      "A breach in one zone stays in that zone (chapter)"
-    ],
-    "decoys": {
-      "Whether the attacker could break into that first system": "a learner who thinks segmentation prevents the first compromise picks this",
-      "Whether the flaw used to get in is still there": "a learner who mixes up containment with patching picks this",
-      "Whether data the attacker copies can be read": "a learner who mixes up segmentation with encryption picks this"
+      "An area where every device trusts every other device": "a learner who thinks putting systems together in one area is segmentation picks this",
+      "Fewer entry points and the least access for each identity": "a learner who mixes up limiting identities with limiting network paths picks this"
     }
   },
   "i2-5-a7bcfccc.2": {
     "t2": "closest: none close; differs: no earlier bank asks the VLAN without filtering mistake; 3.3 .5 asks network segments enforcing data segmentation, not this.",
     "facts": [
       "Creating VLANs but allowing all traffic between them looks segmented but stops nothing (chapter)",
-      "A VLAN alone is not a security boundary unless traffic between VLANs is filtered (chapter)"
+      "A VLAN alone is not a security boundary unless traffic between VLANs is filtered (chapter)",
+      "Reading the stem: separate VLANs and still reachable means nothing filters between them"
     ],
     "decoys": {
       "Move the lab instruments to a fourth VLAN": "a learner who thinks a VLAN by itself is a security boundary picks this",
       "Give the guest wireless a stronger password": "a learner who mixes up joining a network with moving inside it picks this",
       "Rename the VLANs so guests cannot find them": "a learner who trusts hiding over filtering picks this"
-    }
-  },
-  "i2-5-a7bcfccc.3": {
-    "t2": "closest: i2-2-7ed0784b.4 (flat network shared with payment terminals, isolate vendor equipment); differs: that follows vendor guidance for serviced equipment, this asks what shrinks the audit scope.",
-    "facts": [
-      "Segmentation limits the scope of compliance audits, keeping card systems separate so fewer systems are in scope (chapter)",
-      "Card: improves compliance (PCI DSS)"
-    ],
-    "decoys": {
-      "Encrypting the card numbers that those systems store": "a learner who thinks encryption removes systems from a card audit picks this",
-      "Patching every server before the card audit": "a learner who mixes up passing an audit with its scope picks this",
-      "Logging every sign in to the card systems": "a learner who mixes up watching access with limiting it picks this"
     }
   },
   "i2-5-a7bcfccc.4": {
@@ -597,8 +511,8 @@
     ],
     "decoys": {
       "Known flaws on the records servers are now fixed": "a learner who thinks containment repairs flaws picks this",
-      "Staff can no longer be phished into giving passwords": "a learner who expects one control to stop every attack picks this",
-      "Malware already on a records server has been removed": "a learner who mixes up containing malware with removing it picks this"
+      "Malware already on a records server has been removed": "a learner who mixes up containing malware with removing it picks this",
+      "The app's traffic into the zone is now encrypted": "a learner who mixes up separating traffic with encrypting it picks this"
     }
   },
   "i2-5-a9fb6900.0": {
@@ -626,21 +540,9 @@
       "must refuse incoming connections from other devices there"
     ],
     "decoys": {
-      "An access control list on the agency's router": "a learner who reaches for the familiar network rule list picks this",
-      "Segmentation of the agency's office network": "a learner who answers every network risk with zones picks this",
-      "Endpoint protection on each laptop": "a learner who sees all host security software as one picks this"
-    }
-  },
-  "i2-5-a9fb6900.3": {
-    "t2": "closest: none close (2.3 and 1.3 ask firewall lists, not host versus network placement); differs: this decides by where the traffic flows.",
-    "facts": [
-      "the three servers share one subnet",
-      "the network firewall sits at the subnet's edge"
-    ],
-    "decoys": {
-      "Disabling the database service's port": "a learner who treats every exposed port as one to switch off picks this",
-      "A HIPS on the database server": "a learner who mixes host intrusion prevention with host firewalls picks this",
-      "A rule on the company's network firewall": "a learner who expects the network firewall to see all traffic picks this"
+      "Endpoint protection on each laptop": "a learner who sees all host security software as one picks this",
+      "Monitoring of each laptop's logs": "a learner who equates recording connections with refusing them picks monitoring",
+      "Configuration enforcement on each laptop": "a learner who sees any per-device control as enough picks enforcement"
     }
   },
   "i2-5-a9fb6900.4": {
@@ -672,9 +574,9 @@
       "staff turn the firewall off when the tax application cannot connect"
     ],
     "decoys": {
-      "Install endpoint protection and leave the firewall off": "a learner who sees endpoint protection as covering everything picks this",
-      "Remind staff to turn the firewall back on after tax work": "a learner who relies on training for a technical gap picks this",
-      "Put the laptops in their own network segment": "a learner who answers every network risk with zones picks this"
+      "Put the laptops in their own network segment": "a learner who answers every network risk with zones picks this",
+      "Turn the firewall off only on laptops that run the tax tool": "a learner who narrows the gap instead of closing it picks this",
+      "Let help desk staff add a local rule for the tax tool": "a learner who sees any rule for the tool as enough, wherever it is set, picks this"
     }
   },
   "i2-5-af93322a.0": {
@@ -690,7 +592,7 @@
     "t2": "closest: i2-4-2110785a.2 (uninstall unused trial software from each of 40 laptops); differs: that fixes PCs already delivered; this is a new rollout where a minimal image beats removing extras afterward.",
     "facts": [
       "500 new PCs",
-      "none of the extras on any PC at any point"
+      "removal by hand after setup missed about 40 PCs last time"
     ],
     "decoys": {
       "Patch the extras along with the rest of the build": "a learner who answers every software risk with patching picks this",
@@ -708,18 +610,6 @@
       "Tighten the allow list rules for the kiosks": "a learner who sees the allow list as the place to fix it picks this",
       "Move the kiosks onto their own network segment": "a learner who answers an unfixable flaw with segmentation picks this",
       "Add the player to a deny list as well": "a learner who stacks blocking controls instead of removing the program picks this"
-    }
-  },
-  "i2-5-af93322a.3": {
-    "t2": "closest: i2-2-0ea4ef17.5 (closing a port leaves the flaw in place); differs: that corrects a claim that closing a port patches; this picks uninstalling over a stopped service to take the code off.",
-    "facts": [
-      "nobody uses the tool",
-      "its network service is already off"
-    ],
-    "decoys": {
-      "Block the tool's old port in the host firewall": "a learner who answers every service with a firewall rule picks this",
-      "Restart the server so the change takes hold": "a learner who thinks a restart completes the hardening picks this",
-      "Add the tool to the monthly patching list": "a learner who keeps patching software nobody uses picks this"
     }
   },
   "i2-5-af93322a.4": {
@@ -743,14 +633,15 @@
     }
   },
   "i2-5-b183af4f.1": {
-    "t2": "closest: i2-2-d05d1d80.6 (change every factory password at setup, select TWO); differs: that question picks controls for one vector; this asks when the whole hardening of a device should happen.",
+    "t2": "closest: i2-2-d05d1d80.6 (change every factory password at setup, select TWO); differs: that picks controls for one vector; this judges the order of a whole plan, with patching first as the tempting wrong answer.",
     "facts": [
-      "the router still has every factory setting"
+      "the router has every factory setting",
+      "the plan connects it today and hardens it next week"
     ],
     "decoys": {
-      "Once monitoring flags an attack": "a learner who treats detection as the trigger for protection picks this",
-      "After a week of normal use": "a learner who wants to prove the device works first picks this",
-      "At the first quarterly review": "a learner who confuses upkeep with the first hardening picks this"
+      "Add the router to log monitoring before it connects": "a learner who treats detection as a substitute for hardening picks this",
+      "Run an enforcement check after next week's window": "a learner who confuses keeping a baseline with setting one picks this",
+      "Keep the plan: firmware first, hardening next week": "a learner who thinks updates come before everything else picks this"
     }
   },
   "i2-5-b183af4f.2": {
@@ -771,15 +662,6 @@
       "A central system that gathers alerts from many hosts": "a learner who mixes up endpoint agents with a central console picks monitoring",
       "Vendor fixes for flaws in each device's programs": "a learner who sees all device upkeep as one task picks patching",
       "A policy that lets only approved programs run": "a learner who sees both as stopping bad programs confuses the allow list with endpoint protection"
-    }
-  },
-  "i2-5-b497771e.1": {
-    "t2": "closest: i2-4-c38bb400.1 (why file-scanning antivirus misses fileless malware); differs: that asks why signatures miss one threat; this asks what EDR adds as a product, set against firewall and encryption features.",
-    "facts": [],
-    "decoys": {
-      "Encryption of the files stored on the device": "a learner who expects every endpoint product to protect data at rest picks this",
-      "Filtering of the traffic the device accepts": "a learner who lumps every host defense into one product picks this",
-      "Signature updates that arrive more often": "a learner who thinks EDR is faster antivirus picks this"
     }
   },
   "i2-5-b497771e.2": {
@@ -812,9 +694,9 @@
       "the manager wants a complete record of every event"
     ],
     "decoys": {
-      "EDR keeps only the network traffic of the device": "a learner who confuses EDR with network monitoring picks this",
-      "EDR keeps events only once its signatures match": "a learner who thinks EDR is signature antivirus picks this",
-      "EDR keeps every event, so it can stand alone": "a learner who reads \"detailed records\" as \"complete records\" picks this"
+      "It captures all network traffic; export that": "a learner who confuses EDR with network capture picks this",
+      "Its timeline is the full record; export it alone": "a learner who reads \"detailed records\" as \"complete records\" picks this",
+      "It records only after an alert, so little before it": "a learner who thinks EDR works like signature antivirus picks this"
     }
   },
   "i2-5-b8a28279.0": {
@@ -823,8 +705,8 @@
       "Card definition: controlling who or what can reach which resources and what they can do there, using ACLs and permissions"
     ],
     "decoys": {
-      "Which programs may start on each device in the company": "a learner who mixes up access to resources with control of programs picks this",
-      "Which software flaws must be fixed first": "a learner who thinks any mitigation is about flaws picks this",
+      "Which changes to production need approval first": "a learner who mixes up approving changes with granting access picks this",
+      "Which data must stay unreadable if stolen": "a learner who thinks encryption decides who gets in picks this",
       "Which events are kept for later review": "a learner who mixes up recording access with controlling it picks this"
     }
   },
@@ -856,12 +738,13 @@
     "t2": "closest: none close; differs: no earlier bank asks how allow lists identify programs.",
     "facts": [
       "Chapter: file path is easy to manage but weak alone, since anything placed in that folder runs; strong only if ordinary users cannot write there",
-      "NIST SP 800-167: file path alone is a weak attribute unless strict access controls stop changes in the path"
+      "NIST SP 800-167: file path alone is a weak attribute unless strict access controls stop changes in the path",
+      "Microsoft Learn, AppLocker path rule: ensure no subdirectories are writable by nonadministrators"
     ],
     "decoys": {
-      "Programs in the folder stop running after updates": "a learner who mixes up path rules with hash rules picks this",
-      "The rule lets programs in other folders run too": "a learner who thinks a path rule leaks to other folders picks this",
-      "The rule needs a new entry for each program": "a learner who mixes up path rules with per file rules picks this"
+      "The programs in the folder are updated monthly": "a learner who mixes up path rules with hash rules picks this",
+      "The folder holds programs from several vendors": "a learner who mixes up path rules with publisher rules picks this",
+      "The folder sits on the system drive": "a learner who blames the location instead of who can write there picks this"
     }
   },
   "i2-5-c3f3ba2e.1": {
@@ -912,14 +795,15 @@
     }
   },
   "i2-5-c3f3ba2e.5": {
-    "t2": "closest: none close; differs: no earlier bank asks the trade off of publisher based approval.",
+    "t2": "closest: i2-5-c3f3ba2e.3 (hash rules break on updates, move to publisher); differs: that loosens a hash rule for updates, this tightens a publisher rule that trusts old versions.",
     "facts": [
-      "Chapter: digital signature or publisher trusts everything the publisher signs, including old vulnerable versions; combining publisher and hash gives the best accuracy"
+      "Chapter: a publisher rule trusts everything the publisher signs, including old vulnerable versions; combining publisher and hash gives the best accuracy",
+      "Microsoft Learn, AppLocker publisher rule: version \"*\" represents any file version"
     ],
     "decoys": {
-      "It is blocked, since that version's hash is not listed": "a learner who mixes up publisher rules with hash rules picks this",
-      "It is blocked; the publisher rule refuses old signed copies": "a learner who thinks publisher rules accept only the newest release picks this",
-      "It runs, but only once an administrator approves it": "a learner who expects extra limits on old software picks this"
+      "Approve the reader by its folder path instead": "a learner who thinks any other rule type is stricter picks this",
+      "Approve the reader by its file name instead": "a learner who trusts names picks this",
+      "Move the teller PCs to a deny list": "a learner who trades protection for convenience picks this"
     }
   },
   "i2-5-c983ca0e.0": {
@@ -935,72 +819,64 @@
     }
   },
   "i2-5-c983ca0e.1": {
-    "t2": "closest: i2-4-2110785a.6 (nobody knew the program to patch it); differs: that is a bloatware risk, this asks the order of the patch process.",
+    "t2": "closest: i2-2-4037b670.4 (an inventory shows which systems run the flawed version); differs: that is the first step, this asks the step after ranking.",
     "facts": [
-      "Chapter process: 1 keep an inventory, 2 learn and prioritize, 3 test, 4 deploy in waves, 5 verify",
-      "NIST SP 800-40r4: asset inventory underpins patch management"
+      "Chapter process: inventory, learn and prioritize, test, deploy in waves, verify",
+      "NIST SP 800-40r4 2.3.1: test the patch before deployment to identify problems before production; 2.3.3 verify deployment"
     ],
     "decoys": {
-      "Testing each patch on a copy of production": "a learner who starts with testing picks this",
-      "Installing every patch on the same day it ships out": "a learner who thinks speed alone is the process picks this",
-      "Checking each system once the patch is in": "a learner who reverses the process picks this"
+      "Install it on every database server tonight": "a learner who thinks speed alone is the process picks this",
+      "Scan the servers to confirm the patch took effect": "a learner who skips to the last step picks this",
+      "Add the servers to the asset inventory": "a learner who restarts the process from the beginning picks this"
     }
   },
   "i2-5-c983ca0e.2": {
     "t2": "closest: chapter VPN scenario (emergency patching versus configuration enforcement); differs: that picks patching as the mitigation, this ranks three patches.",
     "facts": [
-      "Chapter: prioritize by severity, exposure and whether the flaw is being exploited now; emergency path for actively exploited flaws"
+      "Chapter: prioritize by severity, exposure and whether the flaw is being exploited now",
+      "NIST SP 800-40r4: emergency patching addresses a severe vulnerability or one being actively exploited"
     ],
     "decoys": {
-      "The first one listed": "a learner who picks the patch touching the most machines picks this",
-      "The third one listed": "a learner who picks the smallest change picks this",
+      "The first one listed": "a learner who ranks by the rating alone picks this",
+      "The third one listed": "a learner who ranks by the rating and the number of machines picks this",
       "All three in the next monthly window": "a learner who treats every patch alike picks this"
     }
   },
   "i2-5-c983ca0e.3": {
-    "t2": "closest: operating system card in 2.3, .3 (a bad patch breaks apps); differs: that is a patch side effect, this is verifying a patch took effect.",
+    "t2": "closest: none close; differs: no earlier bank asks why an installed patch has not taken effect.",
     "facts": [
-      "Chapter: verify the patch installed and took effect; a patch installed but not verified may not have taken effect (a pending reboot)",
-      "NIST SP 800-40r4: a reboot or restart may be needed for a patch to take effect; verify"
+      "Chapter: a patch installed but not verified may not have taken effect (a pending reboot)",
+      "NIST SP 800-40r4: making a patch take effect may require restarting patched software or rebooting; verify the patch was installed and has taken effect"
     ],
     "decoys": {
-      "Count the patch as done, since it installed": "a learner who trusts the install status picks this",
-      "Send the same patch to the 40 servers again": "a learner who thinks the install failed picks this",
-      "Roll the patch back on all 300 servers": "a learner who reads any gap as a bad patch picks this"
-    }
-  },
-  "i2-5-c983ca0e.4": {
-    "t2": "closest: i2-2-0ea4ef17.5 (closing a port is not patching); differs: that separates closing a port from patching, this picks a stopgap while a vendor fix is pending.",
-    "facts": [
-      "Chapter: when a patch is not possible (no vendor fix yet): use temporary mitigations (disable the vulnerable feature, block the port)",
-      "NIST SP 800-40r4: mitigation such as disabling a vulnerable feature"
-    ],
-    "decoys": {
-      "Leave the feature on and wait for the fix": "a learner who sees patching as the only answer picks this",
-      "Retire the whole imaging server": "a learner who reaches for the strongest step picks this",
-      "Watch the file sharing logs more closely": "a learner who mixes up detecting with reducing risk picks this"
+      "The patch is faulty on those 40": "a learner who reads any gap as a bad patch picks this",
+      "The scan tool is out of date": "a learner who distrusts the scan picks this",
+      "The 40 need the patch installed again": "a learner who thinks the install failed picks this"
     }
   },
   "i2-5-c983ca0e.5": {
     "t2": "closest: i2-3-ad6a05c1.5 (secure baselines against misconfiguration); differs: that picks controls for drift, this asks what patching does not cover.",
     "facts": [
-      "Chapter: patching cannot fix a misconfiguration; configuration cannot fix a coding flaw; a fully patched system with default passwords is still exposed"
+      "Chapter: patching cannot fix a misconfiguration; configuration cannot fix a coding flaw; a fully patched system with default passwords is still exposed",
+      "NIST SP 800-40r4: patching applies a change to installed software that corrects security or functionality problems",
+      "NIST SP 800-53r5 CM-6: configuration settings are parameters that can be changed in hardware, software or firmware"
     ],
     "decoys": {
-      "A missed patch must still be the cause": "a learner who blames every weakness on patching picks this",
       "The next vendor update will close the share": "a learner who expects patches to fix settings picks this",
-      "Monitoring would have stopped the share being opened up": "a learner who mixes up detecting with preventing picks this"
+      "Monitoring would have stopped the share being opened up": "a learner who mixes up detecting with preventing picks this",
+      "Endpoint protection should have closed the share": "a learner who expects security software to fix settings picks this"
     }
   },
   "i2-5-c983ca0e.6": {
-    "t2": "closest: none close; differs: no earlier bank asks how skipped routine patches affect urgent ones.",
+    "t2": "closest: none close; differs: no earlier bank asks how skipped routine patches block urgent ones.",
     "facts": [
-      "Chapter: skipping routine patches makes emergencies harder, because new patches may need old ones installed first"
+      "Chapter: skipping routine patches makes emergencies harder, because new patches may need old ones installed first",
+      "NIST SP 800-40r4: the missing patch will need to be installed in addition to all the preceding patches it is dependent upon"
     ],
     "decoys": {
-      "Emergency fixes should skip testing": "a learner who thinks testing caused the delay picks this",
-      "Monthly updates can safely be skipped on servers": "a learner who misreads the lesson picks this",
-      "The vendor's fix is faulty and should be refused": "a learner who blames the patch picks this"
+      "Run the fix again with administrator rights": "a learner who blames rights picks this",
+      "Restart the twelve and run the fix again": "a learner who thinks a restart fixes any install problem picks this",
+      "Turn off endpoint protection during the install": "a learner who blames security software picks this"
     }
   },
   "i2-5-cd941dca.0": {
@@ -1021,20 +897,20 @@
       "Card: key management is critical"
     ],
     "decoys": {
-      "Disable his account and change nothing else": "a learner who thinks access ends with the account picks this",
+      "Disable his account and remove his building access": "a learner who thinks access ends with the account picks this",
       "Back up the key to a second safe place in case it is lost": "a learner who mixes up key backup with key rotation picks this",
-      "Turn off the archive's encryption for now": "a learner who thinks a known key makes encryption useless picks this"
+      "Move the archive to a new server": "a learner who thinks moving data changes its key picks this"
     }
   },
   "i2-5-cd941dca.2": {
-    "t2": "closest: i1-4-e6e8fe7f.8 (which line shows data readable on the network); differs: that reads data in transit, this checks data at rest coverage across devices.",
+    "t2": "closest: i1-4-e6e8fe7f.8 (which line shows data readable on the network); differs: that reads data in transit, this compares an inventory with what the encryption tool protects at rest.",
     "facts": [
-      "Chapter: verify coverage: unencrypted devices or connections are findings to fix; laptops and removable media are listed where data must be encrypted"
+      "Chapter step 4: verify coverage; unencrypted devices or connections are findings to fix"
     ],
     "decoys": {
-      "Line 2": "a learner who reads the first device as a finding picks this",
-      "Line 5": "a learner who treats an older report as missing encryption picks this",
-      "Line 6": "a learner who expects servers to be the weak spot picks this"
+      "lt0412": "a learner who picks the first device listed picks this",
+      "lt0415": "a learner who guesses without comparing the lists picks this",
+      "srv02": "a learner who expects servers to be the weak spot picks this"
     }
   },
   "i2-5-cd941dca.3": {
@@ -1058,29 +934,6 @@
       "Keeping a system's settings at its approved baseline": "a learner who sees all setting work as one mitigation picks this"
     }
   },
-  "i2-5-d4212de4.1": {
-    "t2": "closest: i2-2-0ea4ef17.2 (disable an unused file transfer service on a print server); differs: there the choice was against alerts and renaming; here the deciding fact is that a firewall block already hides the service, and disabling still wins.",
-    "facts": [
-      "nobody uses the service",
-      "the host firewall blocks it from other subnets"
-    ],
-    "decoys": {
-      "Keep the host firewall block as it is": "a learner who equates a firewall block with removing the service picks this",
-      "Add an ACL entry for it on the router": "a learner who adds layers of blocking instead of removing the service picks this",
-      "Move the service to an unusual port number": "a learner who relies on hiding a service picks this"
-    }
-  },
-  "i2-5-d4212de4.2": {
-    "t2": "closest: i1-4-bc32a6d5.6 (SSH for an admin password sent readable); differs: that picks an encrypted protocol to adopt; here the secure one already runs, so the decision is to switch the plaintext duplicate off.",
-    "facts": [
-      "the switches accept both HTTP and HTTPS"
-    ],
-    "decoys": {
-      "Keep HTTP and HTTPS and log each sign-in": "a learner who equates watching with protecting picks this",
-      "Keep both and require longer admin passwords": "a learner who answers every sign-in risk with stronger passwords picks this",
-      "Move HTTP management to a different port": "a learner who equates moving a service with securing it picks this"
-    }
-  },
   "i2-5-d4212de4.3": {
     "t2": "closest: i2-2-0ea4ef17.6 (scan, identify the service, try exploits, as an attacker works); differs: that is the attacker's order; this is the defender rescanning to confirm after disabling.",
     "facts": [
@@ -1099,9 +952,9 @@
       "only the HR subnet may reach it"
     ],
     "decoys": {
-      "Disabling the file sharing service too": "a learner who keeps disabling after the unneeded services are gone picks this",
       "A HIPS on the file server": "a learner who sees any host protection as access control picks this",
-      "Removal of the file sharing software": "a learner who treats every program as one to strip picks this"
+      "Moving the service to an unusual port number": "a learner who relies on hiding a service picks this",
+      "Monitoring of connections to the share": "a learner who equates recording access with limiting it picks monitoring"
     }
   },
   "i2-5-decaf6ec.0": {

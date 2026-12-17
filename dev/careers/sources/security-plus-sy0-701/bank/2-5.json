@@ -25,14 +25,14 @@
       {
         "t": "Entries setting which packets may cross a network router",
         "ok": false,
-        "item": null,
+        "item": "i2-5-683f8625",
         "why": "That is a network ACL, which filters traffic rather than setting what a user may do."
       },
       {
-        "t": "A list of programs approved to run on a device",
+        "t": "Rules on which zones may send traffic to each other",
         "ok": false,
-        "item": null,
-        "why": "That is an application allow list."
+        "item": "i2-5-a7bcfccc",
+        "why": "That is segmentation, which filters traffic between zones, not what a user may do with a file."
       },
       {
         "t": "Records of what each user did and when",
@@ -57,47 +57,47 @@
     "slot": 1,
     "rev": 1,
     "cardSig": "ubhzeh",
-    "kind": "definition",
+    "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "",
+    "stem": "A payroll clerk must update the figures in a shared workbook but must never be able to change who may open it.",
     "bullets": [],
-    "ask": "Which right lets a user run a program file without being able to change it?",
+    "ask": "Which of these is the least right that allows this?",
     "artifact": null,
     "options": [
       {
-        "t": "Modify",
+        "t": "Read",
         "ok": false,
         "item": null,
-        "why": "Modify allows changing the file, more than running it needs."
-      },
-      {
-        "t": "Write",
-        "ok": false,
-        "item": null,
-        "why": "Write allows changing the file's contents."
+        "why": "Read lets her open the workbook but not save changes."
       },
       {
         "t": "Full control",
         "ok": false,
         "item": null,
-        "why": "Full control allows everything, including changing the file and its rights."
+        "why": "Full control also lets her change who may open the file, more than the task needs."
+      },
+      {
+        "t": "Modify",
+        "ok": true,
+        "item": "i2-5-05529a99",
+        "why": "Modify allows changing the contents without changing the file's permissions."
       },
       {
         "t": "Execute",
-        "ok": true,
-        "item": "i2-5-05529a99",
-        "why": "Execute allows running the file and nothing more."
+        "ok": false,
+        "item": null,
+        "why": "Execute is for running programs, not editing a workbook."
       }
     ],
-    "detail": "",
+    "detail": "must never be able to change who may open it",
     "runner": null,
     "edge": null,
-    "explain": "Execute lets a user run a program file; write, modify and full control also allow changing it, which running does not need.",
+    "explain": "Give the minimum right the task needs: modify instead of full control, which also allows changing permissions.",
     "source": {
-      "card": "definition",
+      "card": "keyPoints",
       "chapter": "Permissions as a mitigation (file, share and object rights)"
     }
   },
@@ -113,40 +113,40 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A file administrator at a law office creates a subfolder inside the Contracts folder. Without anyone setting them, the subfolder admits the same groups, with the same rights, as Contracts.",
+    "stem": "A file administrator at a law office creates a folder for merger drafts inside the Contracts folder, which every staff member may read, and saves the drafts there. The next day a paralegal opens them.",
     "bullets": [],
-    "ask": "Which of the following explains this?",
+    "ask": "Which step should the administrator have taken?",
     "artifact": null,
     "options": [
       {
-        "t": "Every new folder starts open to all staff",
+        "t": "Encrypt the drafts folder with the server key",
         "ok": false,
-        "item": null,
-        "why": "Then the subfolder would admit everyone, not exactly the groups Contracts admits."
+        "item": "i1-4-e6e8fe7f",
+        "why": "The paralegal is signed in and allowed to read, so encryption at rest does not stop her."
       },
       {
-        "t": "It inherited the permissions of its parent folder",
+        "t": "Log every opening of files in the drafts folder",
+        "ok": false,
+        "item": null,
+        "why": "A log shows the opening afterward; it does not stop it."
+      },
+      {
+        "t": "Move the paralegal into a group of her own",
+        "ok": false,
+        "item": null,
+        "why": "Her group membership is not the problem; every staff member can read the new folder."
+      },
+      {
+        "t": "Give the new folder its own rights instead of inherited ones",
         "ok": true,
         "item": "i2-5-05529a99",
-        "why": "Objects in a folder take on the folder's inheritable permissions."
-      },
-      {
-        "t": "The administrator's own rights were copied to it",
-        "ok": false,
-        "item": null,
-        "why": "The subfolder lists the groups Contracts names, not the administrator's personal rights."
-      },
-      {
-        "t": "The file server gave it the strictest rights it holds",
-        "ok": false,
-        "item": null,
-        "why": "The rights match the parent folder exactly; they were not picked as the strictest."
+        "why": "A new folder takes on its parent's inheritable rights, so it was open to all staff until its own rights replaced them."
       }
     ],
-    "detail": "the subfolder admits the same groups, with the same rights, as Contracts",
+    "detail": "which every staff member may read",
     "runner": null,
     "edge": null,
-    "explain": "Objects in a folder inherit the folder's inheritable permissions, which eases management but can give a new subfolder more access than intended. Inherited rights are worth checking when sensitive files land in a subfolder.",
+    "explain": "Objects in a folder inherit the folder's inheritable permissions. A sensitive subfolder needs its own rights, or it is as open as its parent.",
     "source": {
       "card": "keyPoints",
       "chapter": "Permissions as a mitigation (file, share and object rights)"
@@ -170,10 +170,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "A longer password for the account",
+        "t": "Granting only billing rights when the account was made",
         "ok": false,
         "item": null,
-        "why": "A password protects the sign in; it does not remove rights left over from old jobs."
+        "why": "It started with only billing rights; the extra rights came with later moves and were never removed."
       },
       {
         "t": "Reviewing rights at each job change",
@@ -184,7 +184,7 @@
       {
         "t": "Encryption of the billing records",
         "ok": false,
-        "item": null,
+        "item": "i1-4-e6e8fe7f",
         "why": "The rep is signed in and allowed, so encryption does not stop the edits."
       },
       {
@@ -275,14 +275,14 @@
       {
         "t": "Filtering the flows allowed between network zones",
         "ok": false,
-        "item": null,
+        "item": "i2-5-a7bcfccc",
         "why": "That is segmentation, which still lets defined traffic cross."
       },
       {
-        "t": "Limiting each user account to the rights its job needs",
+        "t": "Granting each account the rights its role needs",
         "ok": false,
-        "item": null,
-        "why": "That is least privilege, which limits identities, not connections."
+        "item": "i1-2-218c54fb",
+        "why": "That is an authorization model, which limits what accounts may do, not what a system can reach."
       },
       {
         "t": "Cutting a system off so it reaches little or nothing",
@@ -293,7 +293,7 @@
       {
         "t": "Letting only approved programs start on a device",
         "ok": false,
-        "item": null,
+        "item": "i2-5-c3f3ba2e",
         "why": "That is an application allow list."
       }
     ],
@@ -338,7 +338,7 @@
       {
         "t": "Scrambles it so that it cannot be read",
         "ok": false,
-        "item": null,
+        "item": "i1-4-e6e8fe7f",
         "why": "That is encryption; a sandbox does not hide code."
       },
       {
@@ -369,37 +369,37 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An elections office keeps its ballot tallying computers with no network connection at all. A technician's USB drive still carried malware onto one of them.",
+    "stem": "An elections office keeps its ballot tallying computers with no network connection at all. Updates reach them on USB sticks a technician brings in.",
     "bullets": [],
-    "ask": "Which statement about this setup is accurate?",
+    "ask": "Which control does this setup still need?",
     "artifact": null,
     "options": [
       {
-        "t": "It was never complete, since malware got in",
+        "t": "A separate VLAN for the tallying computers",
         "ok": false,
         "item": null,
-        "why": "The computers had no network link; the malware came by hand, a path an air gap does not cover."
+        "why": "They have no network connection to place on a VLAN."
       },
       {
-        "t": "It blocks only outbound network traffic",
-        "ok": false,
-        "item": null,
-        "why": "An air gap has no connection in either direction."
-      },
-      {
-        "t": "It works only when the computers are fully patched",
-        "ok": false,
-        "item": null,
-        "why": "Patch level does not affect whether network attacks can reach a system with no link."
-      },
-      {
-        "t": "It stops network attacks but not infected media",
+        "t": "Checking every piece of media on a scanning station first",
         "ok": true,
         "item": "i2-5-14e52b8f",
-        "why": "With no network link, malware can still arrive on removable media that people bring in."
+        "why": "With no network link, removable media is the path malware can still use."
+      },
+      {
+        "t": "Full disk encryption on each computer",
+        "ok": false,
+        "item": "i1-4-75d0df84",
+        "why": "It protects data if a computer is stolen, not against malware brought in."
+      },
+      {
+        "t": "Stronger passwords on each computer",
+        "ok": false,
+        "item": null,
+        "why": "Passwords control who signs in; they do nothing about malware on a USB stick."
       }
     ],
-    "detail": "A technician's USB drive still carried malware",
+    "detail": "Updates reach them on USB sticks a technician brings in.",
     "runner": null,
     "edge": null,
     "explain": "An air gap is an extreme form of isolation with no network connection at all, but it is not immune: removable media and people can still carry malware across, so media and maintenance laptops need controls too.",
@@ -460,63 +460,6 @@
     }
   },
   {
-    "id": "i2-5-14e52b8f.4",
-    "item": "i2-5-14e52b8f",
-    "obj": "2.5",
-    "slot": 4,
-    "rev": 1,
-    "cardSig": "1rkxycf",
-    "kind": "definition",
-    "level": 2,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "Which of the following are forms of isolation? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Opening unknown files in a sandbox",
-        "ok": true,
-        "item": "i2-5-14e52b8f",
-        "why": "A sandbox isolates a process or application from the rest of the system."
-      },
-      {
-        "t": "Putting printers on their own filtered VLAN",
-        "ok": false,
-        "item": "i2-5-a7bcfccc",
-        "why": "That is segmentation: defined, filtered traffic still flows."
-      },
-      {
-        "t": "Giving staff read rights on shared folders",
-        "ok": false,
-        "item": "i2-5-05529a99",
-        "why": "That is permissions, which limit actions, not connections."
-      },
-      {
-        "t": "Keeping a system with no network link at all",
-        "ok": true,
-        "item": "i2-5-14e52b8f",
-        "why": "An air gap is the most extreme form of isolation."
-      },
-      {
-        "t": "Approving programs by publisher signature",
-        "ok": false,
-        "item": "i2-5-c3f3ba2e",
-        "why": "That is an application allow list rule."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Forms of isolation include a quarantine network, endpoint isolation, a sandbox, an air gap and process or virtual machine isolation. A filtered VLAN is segmentation, because defined traffic still crosses.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Segmentation vs isolation vs air gap (separation comparison)"
-    }
-  },
-  {
     "id": "i2-5-14e52b8f.5",
     "item": "i2-5-14e52b8f",
     "obj": "2.5",
@@ -552,10 +495,10 @@
         "why": "A VLAN move would leave it talking to that VLAN; EDR isolation is a host level cut."
       },
       {
-        "t": "Isolation only starts after the laptop restarts",
+        "t": "The console reaches it over the analyst's VPN",
         "ok": false,
         "item": null,
-        "why": "Endpoint isolation takes effect without a restart."
+        "why": "Isolation cuts every path but the EDR agent's own link to its console; a VPN is not exempt."
       }
     ],
     "detail": "from the console",
@@ -681,7 +624,7 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security analyst at a grocery chain wants the point of sale servers to stop any program that tries to add itself to the list of programs that run at startup, at the moment it tries.",
+    "stem": "A security analyst at a grocery chain learns that attackers abuse an approved maintenance program on the point of sale servers to add tasks to the startup list. She wants each such change stopped at the moment it is tried.",
     "bullets": [],
     "ask": "Which mitigation meets this need?",
     "artifact": null,
@@ -693,10 +636,10 @@
         "why": "A host firewall filters network traffic; it does not watch changes to startup settings."
       },
       {
-        "t": "Monitoring of the servers' logs",
+        "t": "An application allow list on the servers",
         "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Monitoring can report the change, but it does not stop it at the moment it happens."
+        "item": "i2-5-c3f3ba2e",
+        "why": "The program doing this is already approved, so an allow list lets it run; a HIPS watches what it does."
       },
       {
         "t": "Configuration enforcement",
@@ -708,10 +651,10 @@
         "t": "A host-based intrusion prevention system",
         "ok": true,
         "item": "i2-5-3f5b5320",
-        "why": "A HIPS watches host activity, such as changes to startup settings, and blocks the change as it happens."
+        "why": "A HIPS watches host activity, such as an approved program changing startup settings, and blocks the change as it happens."
       }
     ],
-    "detail": "at the moment it tries",
+    "detail": "stopped at the moment it is tried",
     "runner": null,
     "edge": null,
     "explain": "A HIPS acts at the last point before damage, blocking the process or the change as it happens. Monitoring and configuration enforcement act after the change.",
@@ -789,10 +732,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Replace the HIPS with a HIDS for good",
+        "t": "Run a HIDS beside it for a month, then turn prevention on",
         "ok": false,
         "item": "i2-5-3f5b5320",
-        "why": "A HIDS never blocks, so the servers would lose the prevention the team wants."
+        "why": "Watching with a separate HIDS does not tune the HIPS's own rules before they block."
       },
       {
         "t": "Run it in detect-only mode and tune the rules",
@@ -801,22 +744,22 @@
         "why": "Watching what the HIPS would block, and tuning rules before prevention is on, avoids blocking legitimate work."
       },
       {
-        "t": "Turn prevention on for all 200 servers at once",
+        "t": "Turn prevention on for one server, then all 200 a day later",
         "ok": false,
         "item": "i2-5-3f5b5320",
-        "why": "Untuned rules may block the booking application across every server at the same time."
+        "why": "One day on one server is a short test; untuned rules can still block booking work across all 200."
       },
       {
-        "t": "Turn on only the anomaly rules, with prevention on",
+        "t": "Use only signature rules, with prevention on at once",
         "ok": false,
         "item": "i2-5-3f5b5320",
-        "why": "Anomaly rules raise more false positives than signatures, so blocking with them untuned is the riskiest start."
+        "why": "Signatures alone still block whatever the untuned rules match, and drop the anomaly coverage."
       }
     ],
     "detail": "The team fears it will block normal work.",
     "runner": null,
     "edge": null,
-    "explain": "Deploying a HIPS with prevention off first, then turning it on after tuning, avoids blocking legitimate work. Anomaly detection catches more but raises more false positives.",
+    "explain": "A new intrusion prevention deployment raises many false positives until it is tuned, so it starts with prevention off, watching what it would block, and prevention is turned on after tuning.",
     "source": {
       "card": "keyPoints",
       "chapter": "Host-based intrusion prevention system (HIPS)"
@@ -834,40 +777,40 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security analyst at a university sees that a HIPS blocked a newly released grading program the first time it ran. The program matched no known attack pattern, but its actions differed from anything the HIPS had recorded as normal on that host.",
+    "stem": "A security analyst at a university finds that a HIPS blocked a newly released grading program the first time it ran on a lab PC. Staff must use the program every day from tomorrow.",
     "bullets": [],
-    "ask": "Which method made the block?",
+    "ask": "What should the analyst do?",
     "artifact": null,
     "options": [
       {
-        "t": "A host firewall port rule",
-        "ok": false,
-        "item": "i2-5-a9fb6900",
-        "why": "A port rule filters traffic; the block was about what the program did on the host."
-      },
-      {
-        "t": "An application allow list",
-        "ok": false,
-        "item": "i2-5-c3f3ba2e",
-        "why": "An allow list blocks unlisted programs before they run; this block came from watching the program's actions."
-      },
-      {
-        "t": "Anomaly detection",
+        "t": "Tune the anomaly rules for it, keeping them on",
         "ok": true,
         "item": "i2-5-3f5b5320",
-        "why": "The program matched no signature; it was blocked because its behavior differed from the host's normal profile."
+        "why": "New legitimate programs differ from the learned normal behavior; tuning keeps anomaly detection for real new attacks."
       },
       {
-        "t": "Signature matching",
+        "t": "Turn off anomaly detection and keep signatures only",
         "ok": false,
         "item": "i2-5-3f5b5320",
-        "why": "No known attack pattern matched, so signatures did not make this block."
+        "why": "Signatures miss new attacks; dropping anomaly rules loses that coverage on every PC."
+      },
+      {
+        "t": "Switch the HIPS to detect-only on every PC",
+        "ok": false,
+        "item": "i2-5-3f5b5320",
+        "why": "That ends blocking everywhere to fix one false positive."
+      },
+      {
+        "t": "Replace the HIPS with an application allow list",
+        "ok": false,
+        "item": "i2-5-c3f3ba2e",
+        "why": "An allow list controls which programs run; it does not watch what approved programs do."
       }
     ],
-    "detail": "differed from anything the HIPS had recorded as normal",
+    "detail": "a newly released grading program the first time it ran",
     "runner": null,
     "edge": null,
-    "explain": "A HIPS uses signatures for known attacks and normal behavior profiles for anomalies. Anomaly detection catches some new attacks, but it also blocks new legitimate programs more often.",
+    "explain": "Anomaly detection catches some new attacks, but it also blocks new legitimate programs whose behavior differs from the learned normal. The fix is tuning, not turning it off.",
     "source": {
       "card": "keyPoints",
       "chapter": "Host-based intrusion prevention system (HIPS)"
@@ -976,57 +919,6 @@
     }
   },
   {
-    "id": "i2-5-426252aa.2",
-    "item": "i2-5-426252aa",
-    "obj": "2.5",
-    "slot": 2,
-    "rev": 1,
-    "cardSig": "1n8ijur",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A systems engineer at a power cooperative learns that an intruder on one file server had added a startup task and opened a remote desktop rule. She wants changes like these, on any of the cooperative's 400 servers, found and put back to the approved settings within hours.",
-    "bullets": [],
-    "ask": "Which of the following fits her goal?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Patching of the servers",
-        "ok": false,
-        "item": "i2-5-c983ca0e",
-        "why": "Patching installs vendor fixes for code flaws; a startup task and a firewall rule are settings, not code."
-      },
-      {
-        "t": "Isolation of the server",
-        "ok": false,
-        "item": "i2-5-14e52b8f",
-        "why": "Isolation would cut the one server off, but it does not find or reverse changes across 400 servers."
-      },
-      {
-        "t": "Configuration enforcement",
-        "ok": true,
-        "item": "i2-5-426252aa",
-        "why": "Enforcement compares each server with its baseline on a schedule and reverses changes it finds, including changes an attacker made."
-      },
-      {
-        "t": "Monitoring of server logs",
-        "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Monitoring could raise an alert about the change, but it does not put the server's settings back by itself."
-      }
-    ],
-    "detail": "put back to the approved settings",
-    "runner": null,
-    "edge": null,
-    "explain": "Unauthorized setting changes are drift, whether a person or an intruder made them. Configuration enforcement finds that drift and returns each system to its baseline.",
-    "source": {
-      "card": "definition",
-      "chapter": "Configuration enforcement (secure baselines, drift control, posture checks)"
-    }
-  },
-  {
     "id": "i2-5-426252aa.3",
     "item": "i2-5-426252aa",
     "obj": "2.5",
@@ -1038,9 +930,9 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A desktop lead at a call center sets the screen lock timer for every PC in a policy held by the directory. At regular intervals each PC applies that policy again, undoing any change a user made to the timer on that PC.",
+    "stem": "A desktop lead at a call center sets the screen lock timer for every PC in a policy held by the directory. She sets the policy to be applied again at every refresh, even when it has not changed, so a timer a user changes on a PC goes back to the approved value.",
     "bullets": [],
-    "ask": "Which of the following does this repeated policy apply?",
+    "ask": "Which of the following does this setting put in place?",
     "artifact": null,
     "options": [
       {
@@ -1065,13 +957,13 @@
         "t": "Configuration enforcement",
         "ok": true,
         "item": "i2-5-426252aa",
-        "why": "Applying the approved setting again and again, and undoing local changes, is enforcement of the baseline over time."
+        "why": "Applying the approved setting again at each refresh, and so undoing local changes, is enforcement of the baseline over time."
       }
     ],
-    "detail": "undoing any change a user made to the timer",
+    "detail": "so a timer a user changes on a PC goes back to the approved value",
     "runner": null,
     "edge": null,
-    "explain": "Configuration enforcement keeps settings at the approved baseline after the first setup. Policies that are applied again on a schedule undo drift, including changes users make.",
+    "explain": "Configuration enforcement keeps settings at the approved baseline after the first setup. A policy applied again at each refresh undoes drift, including changes users make.",
     "source": {
       "card": "definition",
       "chapter": "Configuration enforcement (secure baselines, drift control, posture checks)"
@@ -1152,16 +1044,16 @@
         "why": "The organization-wide strategy is encryption as an enterprise mitigation; the hardening step carries it out on each device."
       },
       {
-        "t": "Swapping values for tokens instead of encryption",
+        "t": "Encrypting chosen fields inside one database table",
         "ok": false,
-        "item": "i1-4-27320b93",
-        "why": "Swapping a value for a stand-in is tokenization, a data method, not configuring a device."
+        "item": "i1-4-415b3a42",
+        "why": "Choosing which fields a database encrypts is an encryption level for data, not a setting turned on for each device."
       },
       {
-        "t": "Scrambling code to be hard to read, without encryption",
+        "t": "Encrypting single files a user picks",
         "ok": false,
-        "item": "i1-4-a5317701",
-        "why": "Making something hard to read without a key is obfuscation, which is not encryption."
+        "item": "i1-4-c5a77381",
+        "why": "Encrypting files one by one is file encryption a user applies; the hardening step sets disk and protocol encryption on the device."
       },
       {
         "t": "Disk and protocol encryption set up on each device",
@@ -1174,165 +1066,6 @@
     "runner": null,
     "edge": null,
     "explain": "The enterprise mitigation sets the policy for which data is encrypted. The hardening step is the per-device configuration that carries it out: disk encryption and encrypted protocols.",
-    "source": {
-      "card": "definition",
-      "chapter": "Encryption as a hardening step (full disk encryption, encrypted protocols)"
-    }
-  },
-  {
-    "id": "i2-5-4942a7f7.1",
-    "item": "i2-5-4942a7f7",
-    "obj": "2.5",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "huj22e",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A desktop technician at a survey firm replaces the motherboard of a laptop whose disk uses full disk encryption tied to its TPM (Trusted Platform Module) chip. At the next start the laptop asks for its recovery key, and neither the user nor IT has a copy.",
-    "bullets": [],
-    "ask": "Which practice would have let IT unlock the disk?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Storing each recovery key centrally at setup",
-        "ok": true,
-        "item": "i2-5-4942a7f7",
-        "why": "Recovery keys kept in a central directory, separate from the device, let IT unlock a disk after hardware changes like a new motherboard."
-      },
-      {
-        "t": "Tying the disk key to the TPM alone",
-        "ok": false,
-        "item": "i1-4-2c8a9b3f",
-        "why": "The new motherboard brings a new TPM, so a key held only by the old TPM is gone with it."
-      },
-      {
-        "t": "Saving the recovery key on the encrypted disk",
-        "ok": false,
-        "item": "i2-5-4942a7f7",
-        "why": "A key stored on the locked disk cannot be read until the disk is unlocked."
-      },
-      {
-        "t": "Giving the user a longer startup code",
-        "ok": false,
-        "item": "i2-5-4942a7f7",
-        "why": "A startup code works together with the TPM; with the TPM replaced, the disk still asks for the recovery key."
-      }
-    ],
-    "detail": "neither the user nor IT has a copy",
-    "runner": null,
-    "edge": null,
-    "explain": "Hardware changes such as a new motherboard, and so a new TPM, make a disk with full disk encryption ask for its recovery key. Storing recovery keys centrally, apart from the device, before encryption is turned on keeps such disks recoverable.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Encryption as a hardening step (full disk encryption, encrypted protocols)"
-    }
-  },
-  {
-    "id": "i2-5-4942a7f7.2",
-    "item": "i2-5-4942a7f7",
-    "obj": "2.5",
-    "slot": 2,
-    "rev": 1,
-    "cardSig": "huj22e",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A compliance officer at a group of dental clinics reads a policy saying all patient data on laptops is encrypted. A scan then shows 40 laptops whose disks were never encrypted when they were set up.",
-    "bullets": [],
-    "ask": "Which gap does this finding show?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "The keys for the 40 laptops were lost by the key store",
-        "ok": false,
-        "item": "i2-5-4942a7f7",
-        "why": "Lost keys would block access to encrypted disks; these disks were never encrypted at all."
-      },
-      {
-        "t": "The per-device encryption step was skipped at setup",
-        "ok": true,
-        "item": "i2-5-4942a7f7",
-        "why": "The policy exists; the hardening step that configures encryption on each laptop was not carried out on these 40."
-      },
-      {
-        "t": "The organization-wide encryption policy is missing",
-        "ok": false,
-        "item": "i2-5-cd941dca",
-        "why": "The officer has the policy in hand; what is missing is its configuration on each device."
-      },
-      {
-        "t": "The laptops' encrypted web connections are outdated",
-        "ok": false,
-        "item": "i2-5-4942a7f7",
-        "why": "Protocol settings protect data in transit; the finding is about disks that were never encrypted."
-      }
-    ],
-    "detail": "whose disks were never encrypted when they were set up",
-    "runner": null,
-    "edge": null,
-    "explain": "Encryption appears twice in the objective: the enterprise mitigation sets the policy, and the hardening step configures it on each device. A policy with unconfigured devices is a gap in the hardening step.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Encryption as a hardening step (full disk encryption, encrypted protocols)"
-    }
-  },
-  {
-    "id": "i2-5-4942a7f7.3",
-    "item": "i2-5-4942a7f7",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "huj22e",
-    "kind": "definition",
-    "level": 1,
-    "pick": 2,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "Which two settings does encryption as a hardening step turn on for a device? (Select TWO)",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Full disk encryption for its storage",
-        "ok": true,
-        "item": "i2-5-4942a7f7",
-        "why": "Encrypting the whole disk protects the device's data if it is lost or stolen while shut down."
-      },
-      {
-        "t": "Encrypted protocols for management and data",
-        "ok": true,
-        "item": "i2-5-4942a7f7",
-        "why": "Using encrypted protocols, such as SSH and HTTPS, protects management and data traffic to and from the device."
-      },
-      {
-        "t": "Tokens in place of stored card numbers",
-        "ok": false,
-        "item": "i1-4-27320b93",
-        "why": "Swapping values for tokens is tokenization, a data method chosen for an application, not a device setting."
-      },
-      {
-        "t": "Code renamed so it is hard to read",
-        "ok": false,
-        "item": "i1-4-a5317701",
-        "why": "Making code hard to read is obfuscation; anyone can still run it and nothing is encrypted."
-      },
-      {
-        "t": "Masked values in reports shown to staff",
-        "ok": false,
-        "item": "i1-4-95a8f79d",
-        "why": "Masking hides part of a value on screen; it is a data handling method, not device hardening."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Encryption as a hardening step means full disk encryption on the device's storage and encrypted protocols for its management and data traffic.",
     "source": {
       "card": "definition",
       "chapter": "Encryption as a hardening step (full disk encryption, encrypted protocols)"
@@ -1362,10 +1095,10 @@
         "why": "Monitoring reveals controls that have failed or drifted."
       },
       {
-        "t": "Whether a vendor will fix a flaw soon",
+        "t": "Which data each system must encrypt",
         "ok": false,
         "item": null,
-        "why": "Vendor plans come from vendor notices, not from watching your own systems."
+        "why": "That is decided by classifying data, not by watching activity."
       },
       {
         "t": "Whether a program is approved to run",
@@ -1374,67 +1107,16 @@
         "why": "Approval is set by an allow list; monitoring watches what happens."
       },
       {
-        "t": "Whether a user plans to leave the company",
+        "t": "Which rights each account should hold",
         "ok": false,
         "item": null,
-        "why": "Monitoring watches activity, not staff plans."
+        "why": "That is set by least privilege and access reviews; monitoring watches how rights are used."
       }
     ],
     "detail": "",
     "runner": null,
     "edge": null,
     "explain": "Monitoring spots attacks and misuse, and continuous monitoring also shows whether other controls still work as intended, for example a log source that went silent or a rule that stopped firing.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Monitoring as a mitigation (logs, SIEM, EDR, network monitoring)"
-    }
-  },
-  {
-    "id": "i2-5-62e91e64.1",
-    "item": "i2-5-62e91e64",
-    "obj": "2.5",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "1ultque",
-    "kind": "definition",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "What is the reason logs are forwarded off the host that wrote them?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "A host cannot record its own sign ins",
-        "ok": false,
-        "item": null,
-        "why": "Hosts log their own sign ins; the risk is those logs being wiped."
-      },
-      {
-        "t": "Forwarding makes the host run faster",
-        "ok": false,
-        "item": null,
-        "why": "Speed is not the reason; protecting the evidence is."
-      },
-      {
-        "t": "Local logs cannot hold timestamps",
-        "ok": false,
-        "item": null,
-        "why": "Local logs carry timestamps; they are just easy for an intruder to erase."
-      },
-      {
-        "t": "An attacker on that host could erase them",
-        "ok": true,
-        "item": "i2-5-62e91e64",
-        "why": "A copy kept elsewhere survives an attacker who controls the host."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Logs must be protected, which means forwarded off the host to a central collector such as a SIEM, or attackers who take the host erase the evidence. Central logs also let alerts span many systems.",
     "source": {
       "card": "keyPoints",
       "chapter": "Monitoring as a mitigation (logs, SIEM, EDR, network monitoring)"
@@ -1458,10 +1140,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Turn off the SIEM until more staff are hired",
+        "t": "Lower that rule severity to low",
         "ok": false,
         "item": null,
-        "why": "That removes the monitoring altogether instead of fixing the noise."
+        "why": "The 900 alerts still arrive; only their rank changes."
       },
       {
         "t": "Tune the rule to skip the known nightly job",
@@ -1470,16 +1152,16 @@
         "why": "Tuning cuts false positives so real alerts get attention again."
       },
       {
-        "t": "Add more alert rules to the SIEM",
+        "t": "Have analysts clear the backup alerts first each morning",
         "ok": false,
         "item": null,
-        "why": "More rules add more noise; the problem is one rule firing on normal work."
+        "why": "That spends hours on known normal work and still buries real alerts."
       },
       {
-        "t": "Send every alert to every member of staff by text message",
+        "t": "Route that rule's alerts to an archive mailbox",
         "ok": false,
         "item": null,
-        "why": "Spreading the noise wider makes it easier, not harder, to ignore."
+        "why": "That hides every alert of the rule, including one a real attack would raise."
       }
     ],
     "detail": "900 alerts a day fire for staff's normal overnight backup jobs",
@@ -1560,28 +1242,28 @@
     "artifact": null,
     "options": [
       {
-        "t": "Forward the PC logs to the SIEM sooner",
+        "t": "Turn on outbound rules in the PC host firewall",
         "ok": false,
         "item": null,
-        "why": "Faster logs still only detect; nothing would stop the process."
+        "why": "A host firewall filters traffic; it does not stop a local process encrypting files."
       },
       {
-        "t": "Build a baseline of normal activity on the PC",
+        "t": "Mark the alert critical so the SIEM blocks the process",
         "ok": false,
         "item": null,
-        "why": "A baseline improves detection but blocks nothing."
-      },
-      {
-        "t": "Add an alert for files renamed in bulk",
-        "ok": false,
-        "item": null,
-        "why": "Another alert only detects; the need is to stop the process."
+        "why": "A SIEM collects and alerts; it does not stop a process on the PC."
       },
       {
         "t": "Switch the EDR agent from alert only to blocking",
         "ok": true,
-        "item": "i4-5-cde29d68",
-        "why": "EDR in blocking mode also prevents, not just detects."
+        "item": "i2-5-62e91e64",
+        "why": "With prevention turned on, the tool acts on what it detects instead of only alerting."
+      },
+      {
+        "t": "Forward the PC's logs to the SIEM in real time",
+        "ok": false,
+        "item": null,
+        "why": "Faster logs still only detect."
       }
     ],
     "detail": "let the process keep running",
@@ -1605,7 +1287,7 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A security analyst at a solar installer reviews how alerts are routed after a missed incident.",
+    "stem": "A security analyst at a solar installer reviews how alerts are routed after a missed incident. The security team works from its queue and its pager around the clock.",
     "bullets": [],
     "ask": "Which line most undermines the monitoring?",
     "artifact": {
@@ -1613,7 +1295,7 @@
       "lines": [
         "rule: admin_group_change      severity: high     route: soc_queue",
         "rule: vpn_login_new_country   severity: medium   route: soc_queue",
-        "rule: log_source_silent       severity: high     route: archive_mailbox (unread)",
+        "rule: log_source_silent       severity: high     route: archive_mailbox",
         "rule: malware_detected        severity: high     route: soc_queue, pager"
       ],
       "mark": [
@@ -1640,7 +1322,7 @@
         "t": "Line 3",
         "ok": true,
         "item": "i2-5-62e91e64",
-        "why": "High alerts sent to an unread mailbox reach nobody, so a silent log source goes unnoticed."
+        "why": "High alerts sent to an archive mailbox reach nobody who acts, so a silent log source goes unnoticed."
       },
       {
         "t": "Line 4",
@@ -1649,7 +1331,7 @@
         "why": "Malware alerts reach the queue and a pager, the strongest routing here."
       }
     ],
-    "detail": "archive_mailbox (unread)",
+    "detail": "route: archive_mailbox",
     "runner": null,
     "edge": null,
     "explain": "Alerts must be routed to people and playbooks that act on them; collecting signals nobody reviews is the common failure. A silent log source also means part of the monitoring has stopped working.",
@@ -1847,10 +1529,10 @@
         "why": "Router ACLs filter network traffic; they cannot tell which file a user opens."
       },
       {
-        "t": "In a list of programs allowed to run",
+        "t": "In the file server's audit log settings",
         "ok": false,
         "item": null,
-        "why": "That is an application allow list, which decides programs, not folder access."
+        "why": "Audit settings decide which access gets recorded, not who may open the folder."
       }
     ],
     "detail": "which staff groups may read or change files in the recipes folder",
@@ -1889,6 +1571,9 @@
         "  acl in: KIOSK_BLOCK"
       ],
       "mark": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
@@ -2007,19 +1692,19 @@
       {
         "t": "Each request is checked again before it is allowed",
         "ok": false,
-        "item": null,
+        "item": "i1-2-11f54fd8",
         "why": "That is continuous verification from zero trust, not the amount of access."
       },
       {
         "t": "Each program must be approved before it can run",
         "ok": false,
-        "item": null,
+        "item": "i2-5-c3f3ba2e",
         "why": "That is an application allow list."
       },
       {
         "t": "Each zone is walled off from the others",
         "ok": false,
-        "item": null,
+        "item": "i2-5-a7bcfccc",
         "why": "That is segmentation, which limits network paths, not identities."
       }
     ],
@@ -2254,16 +1939,16 @@
     "artifact": null,
     "options": [
       {
-        "t": "Replacing factory passwords with unique ones at setup",
+        "t": "Replacing factory logins with unique ones at setup",
         "ok": true,
         "item": "i2-5-a552e057",
         "why": "The hardening step replaces vendor default passwords with strong unique ones before the system goes into use."
       },
       {
-        "t": "Logins left as the vendor shipped them",
+        "t": "Limiting which hosts may reach a device's admin login",
         "ok": false,
-        "item": "i2-2-d05d1d80",
-        "why": "Logins left as shipped are the default credentials threat vector, the problem this step fixes."
+        "item": "i2-5-683f8625",
+        "why": "Deciding who may reach the login is an access control list; the factory password still works for anyone who can reach it."
       },
       {
         "t": "Limiting each account to the rights its task needs",
@@ -2458,15 +2143,15 @@
     "artifact": null,
     "options": [
       {
-        "t": "A system cut off so that no traffic passes to or from it",
+        "t": "An area where every device trusts every other device",
         "ok": false,
-        "item": null,
-        "why": "That is isolation, which allows no traffic; segmentation still lets defined flows cross between zones."
+        "item": "i1-2-0b9395bf",
+        "why": "That is an implicit trust zone, which segmentation removes by filtering between zones."
       },
       {
         "t": "Data scrambled so only holders of a key can read it",
         "ok": false,
-        "item": null,
+        "item": "i1-4-e6e8fe7f",
         "why": "That is encryption; it hides data but does not decide where traffic may go."
       },
       {
@@ -2476,10 +2161,10 @@
         "why": "Segmentation groups systems into zones and lets only the needed flows cross between them."
       },
       {
-        "t": "Accounts limited to the rights each job needs",
+        "t": "Fewer entry points and the least access for each identity",
         "ok": false,
-        "item": null,
-        "why": "That is least privilege, which limits identities, not the paths between parts of a network."
+        "item": "i1-2-380bde66",
+        "why": "That is threat scope reduction, which limits identities and entry points, not the paths between zones."
       }
     ],
     "detail": "",
@@ -2488,57 +2173,6 @@
     "explain": "Segmentation groups systems by role or risk into zones (VLANs, subnets, cloud networks) and allows only the flows each zone needs between them. A breach in one zone then stays in that zone.",
     "source": {
       "card": "definition",
-      "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
-    }
-  },
-  {
-    "id": "i2-5-a7bcfccc.1",
-    "item": "i2-5-a7bcfccc",
-    "obj": "2.5",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "14umppc",
-    "kind": "definition",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "What does segmentation mainly limit once an attacker controls one system?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Whether the attacker can reach other zones from it",
-        "ok": true,
-        "item": "i2-5-a7bcfccc",
-        "why": "Traffic out of the compromised zone meets filtering, so lateral movement and spread are limited."
-      },
-      {
-        "t": "Whether the attacker could break into that first system",
-        "ok": false,
-        "item": null,
-        "why": "Segmentation does not stop the first break in; it limits where the attacker can go next."
-      },
-      {
-        "t": "Whether the flaw used to get in is still there",
-        "ok": false,
-        "item": null,
-        "why": "The flaw stays until it is patched; segmentation only limits what the system can reach."
-      },
-      {
-        "t": "Whether data the attacker copies can be read",
-        "ok": false,
-        "item": null,
-        "why": "Whether copied data is readable depends on encryption, not on how the network is divided."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Segmentation contains a breach: traffic from the compromised zone to the others must pass filtering, which limits lateral movement and spread. It does not prevent the first compromise or fix the flaw that was used.",
-    "source": {
-      "card": "keyPoints",
       "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
     }
   },
@@ -2554,7 +2188,7 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A network administrator at a seed company puts office PCs, lab instruments and guest wireless on three separate VLANs. A test then shows a guest laptop can still open the lab instruments' web pages, since every VLAN can reach every other.",
+    "stem": "A network administrator at a seed company puts office PCs, lab instruments and guest wireless on three separate VLANs. A test then shows a guest laptop can still open the lab instruments' web pages.",
     "bullets": [],
     "ask": "Which change makes this segmentation work?",
     "artifact": null,
@@ -2563,7 +2197,7 @@
         "t": "Move the lab instruments to a fourth VLAN",
         "ok": false,
         "item": null,
-        "why": "A fourth VLAN that can reach every other VLAN is just as open as the third."
+        "why": "A fourth VLAN joined by the same unfiltered router is reached just as easily."
       },
       {
         "t": "Give the guest wireless a stronger password",
@@ -2584,61 +2218,10 @@
         "why": "VLANs separate traffic only when the device joining them lets the needed flows through and blocks the rest."
       }
     ],
-    "detail": "since every VLAN can reach every other",
+    "detail": "a guest laptop can still open the lab instruments' web pages",
     "runner": null,
     "edge": null,
     "explain": "A VLAN is a segmentation tool, but it only becomes a boundary when the router or firewall joining the VLANs filters what crosses, allowing the needed flows and denying the rest. VLANs that can all reach each other look segmented but stop nothing.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
-    }
-  },
-  {
-    "id": "i2-5-a7bcfccc.3",
-    "item": "i2-5-a7bcfccc",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "14umppc",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A payments lead at a ticket reseller learns that every server on the company's flat network falls under the yearly card security audit, because any of them can reach the systems that handle card numbers.",
-    "bullets": [],
-    "ask": "Which change would shrink the number of servers the audit covers?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Encrypting the card numbers that those systems store",
-        "ok": false,
-        "item": null,
-        "why": "Encryption protects the stored numbers, but every server that can reach those systems stays in the audit."
-      },
-      {
-        "t": "Moving the card systems into a zone of their own",
-        "ok": true,
-        "item": "i2-5-a7bcfccc",
-        "why": "Once only a few filtered paths reach the card systems, servers without such a path fall out of the audit."
-      },
-      {
-        "t": "Patching every server before the card audit",
-        "ok": false,
-        "item": null,
-        "why": "Patching may help pass the audit, but it does not change which servers it covers."
-      },
-      {
-        "t": "Logging every sign in to the card systems",
-        "ok": false,
-        "item": null,
-        "why": "Logging shows who used the card systems; it does not cut off the other servers' reach."
-      }
-    ],
-    "detail": "because any of them can reach the systems that handle card numbers",
-    "runner": null,
-    "edge": null,
-    "explain": "Segmentation limits the scope of compliance audits: with card systems in their own zone and filtered paths into it, servers that cannot reach them leave the audit. Encryption, patching and logging protect the systems but leave the reach, and so the scope, unchanged.",
     "source": {
       "card": "keyPoints",
       "chapter": "Segmentation as an enterprise mitigation (network zones, VLANs, microsegmentation)"
@@ -2713,7 +2296,7 @@
     "artifact": null,
     "options": [
       {
-        "t": "A device on the guest network cannot reach the records",
+        "t": "Direct connections from the guest network are filtered out",
         "ok": true,
         "item": "i2-5-a7bcfccc",
         "why": "The guest network is outside the allowed flow, so its traffic to the records zone is filtered out."
@@ -2725,10 +2308,10 @@
         "why": "The flaws stay until they are patched; the zone only limits who can reach them."
       },
       {
-        "t": "Staff can no longer be phished into giving passwords",
+        "t": "The app's traffic into the zone is now encrypted",
         "ok": false,
         "item": null,
-        "why": "Phishing targets people; network zones do nothing about it."
+        "why": "Zones decide which flows cross; they do not encrypt the flows they allow."
       },
       {
         "t": "The records can still be attacked through the scheduling app",
@@ -2872,10 +2455,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "An access control list on the agency's router",
+        "t": "Configuration enforcement on each laptop",
         "ok": false,
-        "item": "i2-5-683f8625",
-        "why": "The agency's router never sees traffic on a patient's home network."
+        "item": "i2-5-426252aa",
+        "why": "Enforcement keeps each laptop's settings at the baseline; refusing connections by address and port is the firewall's job."
       },
       {
         "t": "A host-based firewall on each laptop",
@@ -2884,10 +2467,10 @@
         "why": "A host firewall travels with the laptop and blocks unsolicited inbound connections on whatever network it joins."
       },
       {
-        "t": "Segmentation of the agency's office network",
+        "t": "Monitoring of each laptop's logs",
         "ok": false,
-        "item": "i2-5-a7bcfccc",
-        "why": "Office zones do not reach a patient's home network, where the laptops are exposed."
+        "item": "i2-5-62e91e64",
+        "why": "Monitoring would record the connections; it does not refuse them."
       },
       {
         "t": "Endpoint protection on each laptop",
@@ -2900,57 +2483,6 @@
     "runner": null,
     "edge": null,
     "explain": "A host-based firewall protects the device wherever it is, which network controls at the office cannot do. Blocking unsolicited inbound traffic is its usual default.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Host-based firewall as a hardening step"
-    }
-  },
-  {
-    "id": "i2-5-a9fb6900.3",
-    "item": "i2-5-a9fb6900",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "1tqxi6t",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A network engineer at a ticketing company runs two web servers and one database server on a single subnet. The database must accept connections only from the two web servers, and the company's network firewall sits between the subnet and the rest of the network.",
-    "bullets": [],
-    "ask": "Which control can enforce this rule?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Disabling the database service's port",
-        "ok": false,
-        "item": "i2-5-d4212de4",
-        "why": "Turning the service off would cut the web servers off too; the service is needed."
-      },
-      {
-        "t": "A HIPS on the database server",
-        "ok": false,
-        "item": "i2-5-3f5b5320",
-        "why": "HIPS watches host activity for attacks; deciding which hosts may connect is filtering by address."
-      },
-      {
-        "t": "A host-based firewall on the database server",
-        "ok": true,
-        "item": "i2-5-a9fb6900",
-        "why": "Traffic between hosts on one subnet does not pass the network firewall; a host firewall on the database server can allow only the two web servers."
-      },
-      {
-        "t": "A rule on the company's network firewall",
-        "ok": false,
-        "item": "i4-5-ffde23f3",
-        "why": "The network firewall sees traffic leaving the subnet, not traffic between hosts inside it."
-      }
-    ],
-    "detail": "on a single subnet",
-    "runner": null,
-    "edge": null,
-    "explain": "A network firewall protects a segment at its boundary, so it never sees traffic between hosts inside one subnet. A host-based firewall filters traffic on the device itself.",
     "source": {
       "card": "keyPoints",
       "chapter": "Host-based firewall as a hardening step"
@@ -3097,16 +2629,16 @@
         "why": "Central rules stop staff loosening the firewall, and a rule for the tax tool fixes the real problem."
       },
       {
-        "t": "Install endpoint protection and leave the firewall off",
-        "ok": false,
-        "item": "i2-5-b497771e",
-        "why": "Endpoint protection finds malware; it does not filter traffic in place of the firewall."
-      },
-      {
-        "t": "Remind staff to turn the firewall back on after tax work",
+        "t": "Turn the firewall off only on laptops that run the tax tool",
         "ok": false,
         "item": "i2-5-a9fb6900",
-        "why": "A reminder leaves the laptops unprotected whenever someone forgets."
+        "why": "Those laptops then have no filtering at all; a rule for the tool fixes the problem without that gap."
+      },
+      {
+        "t": "Let help desk staff add a local rule for the tax tool",
+        "ok": false,
+        "item": "i2-5-a9fb6900",
+        "why": "Local rules keep staff able to loosen the firewall, and each laptop drifts its own way."
       },
       {
         "t": "Put the laptops in their own network segment",
@@ -3187,9 +2719,9 @@
     "pick": 1,
     "word": "BEST",
     "neg": false,
-    "stem": "A desktop lead at a call center will roll out 500 new PCs. The vendor's standard build adds a music app, a weather widget and a photo editor, and the lead wants none of them on any PC at any point.",
+    "stem": "A desktop lead at a call center will roll out 500 new PCs. The vendor's standard build adds a music app, a weather widget and a photo editor. On the last rollout, technicians removed such extras by hand after setup, and an audit later found them on about 40 PCs.",
     "bullets": [],
-    "ask": "Which approach BEST meets this goal?",
+    "ask": "Which approach BEST keeps the extras off the new PCs?",
     "artifact": null,
     "options": [
       {
@@ -3218,9 +2750,9 @@
         "why": "An allow list stops the extras from running but leaves them installed."
       }
     ],
-    "detail": "none of them on any PC at any point",
+    "detail": "an audit later found them on about 40 PCs",
     "runner": 2,
-    "edge": "The lead wants the extras on no PC at any point; only an image without them achieves that, while removal after setup leaves them present for a time.",
+    "edge": "Removal by hand after setup missed PCs last time; an image without the extras never installs them, so nothing is left to miss.",
     "explain": "Building new systems from a minimal, hardened image keeps extras from ever appearing. Removing them afterward works but leaves a window and room for misses.",
     "source": {
       "card": "keyPoints",
@@ -3273,57 +2805,6 @@
     "runner": null,
     "edge": null,
     "explain": "An application allow list stops unapproved programs from running; removal takes them off the system entirely. Only removal removes the program's flaws.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Removal of unnecessary software (attack surface reduction)"
-    }
-  },
-  {
-    "id": "i2-5-af93322a.3",
-    "item": "i2-5-af93322a",
-    "obj": "2.5",
-    "slot": 3,
-    "rev": 1,
-    "cardSig": "1wyp2rr",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A systems administrator at a farm cooperative finds that a web server runs a remote admin tool that nobody uses. She has already turned off the tool's network service, so it no longer listens on any port.",
-    "bullets": [],
-    "ask": "Which further step takes the tool's flaws off the server as well?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Block the tool's old port in the host firewall",
-        "ok": false,
-        "item": "i2-5-a9fb6900",
-        "why": "A firewall block adds nothing for a service that no longer listens, and the code stays."
-      },
-      {
-        "t": "Restart the server so the change takes hold",
-        "ok": false,
-        "item": "i2-5-af93322a",
-        "why": "A restart leaves the program installed with its flaws."
-      },
-      {
-        "t": "Add the tool to the monthly patching list",
-        "ok": false,
-        "item": "i2-5-c983ca0e",
-        "why": "Patching keeps an unused program on the server, along with its future flaws."
-      },
-      {
-        "t": "Uninstall the tool",
-        "ok": true,
-        "item": "i2-5-af93322a",
-        "why": "Removing the program removes its code and its flaws, which a stopped service leaves on the server."
-      }
-    ],
-    "detail": "already turned off the tool's network service",
-    "runner": null,
-    "edge": null,
-    "explain": "Disabling a service stops it listening, but the program and its flaws stay installed. Removing the software removes the vulnerabilities themselves.",
     "source": {
       "card": "keyPoints",
       "chapter": "Removal of unnecessary software (attack surface reduction)"
@@ -3443,40 +2924,40 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A network engineer at a regional dairy unpacks a new branch router that still has every factory setting.",
+    "stem": "A network engineer at a regional dairy unpacks a new branch router with every factory setting. His plan: connect it to the live network today so its newest firmware downloads, then change the factory admin password and turn off unused services at next week's maintenance window.",
     "bullets": [],
-    "ask": "When should the engineer harden the router?",
+    "ask": "What should the engineer change in this plan?",
     "artifact": null,
     "options": [
       {
-        "t": "Once monitoring flags an attack",
-        "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Waiting for an attack means the defaults were already exposed and possibly used."
-      },
-      {
-        "t": "Before its first connection",
+        "t": "Do all the hardening before it connects",
         "ok": true,
         "item": "i2-5-b183af4f",
-        "why": "Hardening before connection leaves no window in which the factory defaults are exposed."
+        "why": "Hardening before connection leaves no window in which the factory defaults are exposed; firmware can follow."
       },
       {
-        "t": "After a week of normal use",
+        "t": "Add the router to log monitoring before it connects",
         "ok": false,
-        "item": "i2-5-b183af4f",
-        "why": "A week online exposes the factory defaults for that whole time."
+        "item": "i2-5-62e91e64",
+        "why": "Monitoring would report an attack on the defaults; it does not remove them."
       },
       {
-        "t": "At the first quarterly review",
+        "t": "Run an enforcement check after next week's window",
         "ok": false,
         "item": "i2-5-426252aa",
-        "why": "Reviews keep a hardened system in shape; they come after the device is first secured."
+        "why": "Enforcement keeps an approved baseline; until the defaults change there is no hardened baseline to keep, and the week of exposure stays."
+      },
+      {
+        "t": "Keep the plan: firmware first, hardening next week",
+        "ok": false,
+        "item": "i2-5-c983ca0e",
+        "why": "New firmware fixes code flaws; it leaves the factory password and the unused services exposed for a week."
       }
     ],
-    "detail": "still has every factory setting",
+    "detail": "then change the factory admin password and turn off unused services at next week's maintenance window",
     "runner": null,
     "edge": null,
-    "explain": "A common mistake is putting a system on the network first and hardening it later. That leaves a window in which the defaults can be attacked.",
+    "explain": "A common mistake is putting a system on the network first and hardening it later. That leaves a window in which the defaults can be attacked, so hardening comes before the first connection.",
     "source": {
       "card": "keyPoints",
       "chapter": "Hardening techniques overview (attack surface reduction)"
@@ -3579,57 +3060,6 @@
     "runner": null,
     "edge": null,
     "explain": "Endpoint protection is security software on each laptop, server or phone. It ranges from signature-based antivirus to EDR, which adds behavior detection, investigation and response.",
-    "source": {
-      "card": "definition",
-      "chapter": "Installation of endpoint protection (antivirus, anti-malware, EDR)"
-    }
-  },
-  {
-    "id": "i2-5-b497771e.1",
-    "item": "i2-5-b497771e",
-    "obj": "2.5",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "1xbemj2",
-    "kind": "definition",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "",
-    "bullets": [],
-    "ask": "What does EDR add beyond signature-based antivirus?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Encryption of the files stored on the device",
-        "ok": false,
-        "item": "i2-5-4942a7f7",
-        "why": "Encrypting stored files is the encryption hardening step, not a feature that sets EDR apart."
-      },
-      {
-        "t": "Filtering of the traffic the device accepts",
-        "ok": false,
-        "item": "i2-5-b497771e",
-        "why": "Filtering traffic by port and address is a host-based firewall's job, not what EDR adds."
-      },
-      {
-        "t": "Signature updates that arrive more often",
-        "ok": false,
-        "item": "i2-5-b497771e",
-        "why": "More frequent signatures still match only known code; EDR's difference is watching behavior."
-      },
-      {
-        "t": "Behavior detection and response on the device",
-        "ok": true,
-        "item": "i2-5-b497771e",
-        "why": "EDR records what processes do, flags suspicious behavior that signatures miss, and supports investigation and response such as isolating the device."
-      }
-    ],
-    "detail": "",
-    "runner": null,
-    "edge": null,
-    "explain": "Antivirus mainly matches files against known signatures. EDR adds behavior detection, a timeline of activity for investigation, and response actions on the device.",
     "source": {
       "card": "definition",
       "chapter": "Installation of endpoint protection (antivirus, anti-malware, EDR)"
@@ -3755,28 +3185,28 @@
     "artifact": null,
     "options": [
       {
-        "t": "EDR keeps only the network traffic of the device",
+        "t": "It captures all network traffic; export that",
         "ok": false,
         "item": "i2-5-b497771e",
-        "why": "EDR records processes, files and registry changes too, not just network traffic."
+        "why": "EDR records processes, files and registry changes as well as connections, and does not capture all traffic."
       },
       {
-        "t": "EDR keeps events only once its signatures match",
+        "t": "Its timeline is the full record; export it alone",
         "ok": false,
         "item": "i2-5-b497771e",
-        "why": "EDR records activity for investigation whether or not a signature matched."
+        "why": "The timeline is detailed, but it is selected activity, not every event."
       },
       {
-        "t": "EDR keeps selected activity, not every event",
+        "t": "It keeps selected activity; add the device's own logs",
         "ok": true,
         "item": "i2-5-b497771e",
-        "why": "EDR records detailed behavior such as processes, connections and file changes, but it is not a full audit log of every event."
+        "why": "EDR records processes, connections and file changes but is not a full audit log, so the system's own logs fill the gaps."
       },
       {
-        "t": "EDR keeps every event, so it can stand alone",
+        "t": "It records only after an alert, so little before it",
         "ok": false,
         "item": "i2-5-b497771e",
-        "why": "EDR records a great deal of activity, but not every event on the device."
+        "why": "EDR keeps activity whether or not an alert fired."
       }
     ],
     "detail": "as the complete record of every event on it",
@@ -3806,16 +3236,16 @@
     "artifact": null,
     "options": [
       {
-        "t": "Which programs may start on each device in the company",
+        "t": "Which changes to production need approval first",
         "ok": false,
         "item": null,
-        "why": "That is what an application allow list decides."
+        "why": "That is change management's approval process."
       },
       {
-        "t": "Which software flaws must be fixed first",
+        "t": "Which data must stay unreadable if stolen",
         "ok": false,
-        "item": null,
-        "why": "That is patch prioritization, part of patching."
+        "item": "i1-4-e6e8fe7f",
+        "why": "That is what encryption decides."
       },
       {
         "t": "Which events are kept for later review",
@@ -3824,7 +3254,7 @@
         "why": "That is part of monitoring, which records and reviews activity."
       },
       {
-        "t": "Which people or systems may reach a resource, and how",
+        "t": "Which people or systems reach a resource, and what they do",
         "ok": true,
         "item": "i2-5-b8a28279",
         "why": "Access control limits who or what can reach resources and what they can do there."
@@ -3884,7 +3314,7 @@
     "detail": "",
     "runner": null,
     "edge": null,
-    "explain": "The 2.5 list names two tools under access control: access control lists, which say who or what may reach a network path or object, and permissions, the specific rights such as read or write in those entries.",
+    "explain": "Access control works through two tools: access control lists, which say who or what may reach a network path or object, and permissions, the specific rights such as read or write in those entries.",
     "source": {
       "card": "keyPoints",
       "chapter": "ACL vs permissions vs least privilege (access control comparison)"
@@ -3953,34 +3383,34 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "",
+    "stem": "An allow list approves every program in the folder C:\\Tools with one path rule.",
     "bullets": [],
-    "ask": "Which weakness does an allow list rule have when it approves everything in a folder that ordinary users can save files to?",
+    "ask": "Which condition makes this rule weak?",
     "artifact": null,
     "options": [
       {
-        "t": "Anything placed there will be allowed to run",
+        "t": "The programs in the folder are updated monthly",
+        "ok": false,
+        "item": null,
+        "why": "A path rule keeps approving updated files; updates break hash rules."
+      },
+      {
+        "t": "The folder holds programs from several vendors",
+        "ok": false,
+        "item": null,
+        "why": "A path rule ignores the vendor; the risk is who can write to the folder."
+      },
+      {
+        "t": "Ordinary users can save files into that folder",
         "ok": true,
         "item": "i2-5-c3f3ba2e",
-        "why": "A path rule approves whatever sits in the folder, so a user can add a program and run it."
+        "why": "Anything placed in the folder is approved, so a user can add a program and run it."
       },
       {
-        "t": "Programs in the folder stop running after updates",
+        "t": "The folder sits on the system drive",
         "ok": false,
         "item": null,
-        "why": "A path rule keeps approving whatever is in the folder, updates included; that is a hash rule's problem."
-      },
-      {
-        "t": "The rule lets programs in other folders run too",
-        "ok": false,
-        "item": null,
-        "why": "A path rule approves only its own folder; the weakness is what users can put inside it."
-      },
-      {
-        "t": "The rule needs a new entry for each program",
-        "ok": false,
-        "item": null,
-        "why": "One path rule covers every file in the folder, which is exactly why it is loose."
+        "why": "Location alone is not the weakness; write access by ordinary users is."
       }
     ],
     "detail": "",
@@ -4053,11 +3483,11 @@
     "kind": "scenario",
     "level": 1,
     "pick": 1,
-    "word": "BEST",
+    "word": "",
     "neg": false,
     "stem": "An analyst at a bus company finds that an attacker ran a harmful script on a desktop protected by an application allow list. The script ran through PowerShell, which the list approves.",
     "bullets": [],
-    "ask": "Which change BEST closes this gap?",
+    "ask": "Which change closes this gap?",
     "artifact": null,
     "options": [
       {
@@ -4208,40 +3638,40 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An allow list at a credit union approves a PDF reader by its publisher's signature, for every version. An attacker copies an old signed version of the reader, with a known flaw, onto a teller PC and opens a crafted file with it.",
+    "stem": "An attacker copied an old signed version of a PDF reader, with a known flaw, onto a teller PC at a credit union, and the allow list let it run. The list approves the reader by its publisher's signature for any version.",
     "bullets": [],
-    "ask": "Which statement is accurate?",
+    "ask": "Which change keeps flawed old copies from running?",
     "artifact": null,
     "options": [
       {
-        "t": "The old version runs, since the publisher signed it",
+        "t": "Approve the reader by its folder path instead",
+        "ok": false,
+        "item": null,
+        "why": "Any file placed in that folder would run, old copies included."
+      },
+      {
+        "t": "Approve the reader by its file name instead",
+        "ok": false,
+        "item": null,
+        "why": "Anyone can give an old copy the same name."
+      },
+      {
+        "t": "Move the teller PCs to a deny list",
+        "ok": false,
+        "item": null,
+        "why": "A deny list lets the old reader run unless someone lists it."
+      },
+      {
+        "t": "Add a hash condition for the approved build",
         "ok": true,
         "item": "i2-5-c3f3ba2e",
-        "why": "A publisher rule trusts everything the vendor signed, old flawed versions included."
-      },
-      {
-        "t": "It is blocked, since that version's hash is not listed",
-        "ok": false,
-        "item": null,
-        "why": "A publisher rule does not compare hashes; any version the publisher signed matches it."
-      },
-      {
-        "t": "It is blocked; the publisher rule refuses old signed copies",
-        "ok": false,
-        "item": null,
-        "why": "A rule for every version refuses nothing the publisher signed, however old."
-      },
-      {
-        "t": "It runs, but only once an administrator approves it",
-        "ok": false,
-        "item": null,
-        "why": "Nothing here limits the old version to administrators; the teller account starts it."
+        "why": "The hash matches only the approved build, so an older signed copy no longer passes."
       }
     ],
-    "detail": "for every version",
+    "detail": "for any version",
     "runner": null,
     "edge": null,
-    "explain": "A publisher rule trusts everything the vendor signed, including old vulnerable versions. Setting a minimum version, or combining publisher and hash, closes that gap.",
+    "explain": "A publisher rule for any version trusts everything the vendor signed, old flawed versions included. Combining publisher and hash narrows it to the approved build.",
     "source": {
       "card": "keyPoints",
       "chapter": "Application allow list (allowlisting, application control)"
@@ -4305,45 +3735,45 @@
     "slot": 1,
     "rev": 1,
     "cardSig": "1gnvb8c",
-    "kind": "definition",
+    "kind": "scenario",
     "level": 1,
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "",
+    "stem": "A patch manager at a hospital has learned of a routine patch for its database servers and ranked it.",
     "bullets": [],
-    "ask": "What comes first in a patch management process?",
+    "ask": "Which step comes next?",
     "artifact": null,
     "options": [
       {
-        "t": "An inventory of systems and the software on them",
+        "t": "Install it on every database server tonight",
+        "ok": false,
+        "item": null,
+        "why": "Routine patches go out in planned waves after testing; only exploited flaws take the emergency path."
+      },
+      {
+        "t": "Scan the servers to confirm the patch took effect",
+        "ok": false,
+        "item": null,
+        "why": "Verifying is the last step, after deployment."
+      },
+      {
+        "t": "Install it on a test copy of a database server",
         "ok": true,
         "item": "i2-5-c983ca0e",
-        "why": "You cannot patch what you do not know you have."
+        "why": "Testing comes before deployment so a patch does not break production."
       },
       {
-        "t": "Testing each patch on a copy of production",
+        "t": "Add the servers to the asset inventory",
         "ok": false,
         "item": null,
-        "why": "Testing comes after learning which patches the known systems need."
-      },
-      {
-        "t": "Installing every patch on the same day it ships out",
-        "ok": false,
-        "item": null,
-        "why": "Patches are prioritized and tested first; and they can only go where systems are known."
-      },
-      {
-        "t": "Checking each system once the patch is in",
-        "ok": false,
-        "item": null,
-        "why": "Verifying is the last step of the process."
+        "why": "The inventory comes first; the servers were already known when the patch was ranked."
       }
     ],
-    "detail": "",
+    "detail": "has learned of a routine patch for its database servers and ranked it",
     "runner": null,
     "edge": null,
-    "explain": "Patch management starts with an inventory of assets and software, then learning of and prioritizing patches, testing, deploying in waves and verifying the result.",
+    "explain": "Patch management runs: keep an inventory, learn of and rank patches, test, deploy in waves, then verify. A ranked routine patch is tested next.",
     "source": {
       "card": "definition",
       "chapter": "Patching as a mitigation (patch management)"
@@ -4363,9 +3793,9 @@
     "neg": false,
     "stem": "A patch manager at a regional bank receives three new patches on the same day.",
     "bullets": [
-      "A printer driver flaw on staff PCs",
-      "A flaw in the internet facing mail server that attackers are exploiting now",
-      "A flaw in a reporting tool used once a month by two analysts"
+      "A flaw rated high in an internal reporting tool, with no known attacks",
+      "A flaw rated medium in the internet facing mail server that attackers are exploiting now",
+      "A flaw rated high in a printer driver on staff PCs, with no known attacks"
     ],
     "ask": "Which patch, in the order listed, should be deployed FIRST?",
     "artifact": null,
@@ -4374,19 +3804,19 @@
         "t": "The first one listed",
         "ok": false,
         "item": null,
-        "why": "An internal driver flaw is lower priority than an exploited flaw on an exposed server."
+        "why": "A higher rating with no attacks and no internet exposure ranks below an exploited flaw on an exposed server."
       },
       {
         "t": "The second one listed",
         "ok": true,
         "item": "i2-5-c983ca0e",
-        "why": "It is exposed to the internet and being exploited now, so it takes the emergency path."
+        "why": "It is exposed to the internet and being exploited now, so it takes the emergency path despite its medium rating."
       },
       {
         "t": "The third one listed",
         "ok": false,
         "item": null,
-        "why": "A rarely used internal tool is the lowest exposure of the three."
+        "why": "An internal driver flaw with no known attacks ranks below an exploited flaw on an exposed server."
       },
       {
         "t": "All three in the next monthly window",
@@ -4398,7 +3828,7 @@
     "detail": "that attackers are exploiting now",
     "runner": null,
     "edge": null,
-    "explain": "Patches are prioritized by severity, exposure and whether the flaw is being exploited now. An exploited flaw on an internet facing server takes the emergency path ahead of the routine schedule.",
+    "explain": "Patches are prioritized by severity, exposure and whether the flaw is being exploited now. An exploited flaw on an internet facing server takes the emergency path even when its rating is lower.",
     "source": {
       "card": "keyPoints",
       "chapter": "Patching as a mitigation (patch management)"
@@ -4416,92 +3846,40 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "A week after a patch went out to 300 servers, a scan finds 40 of them still running the flawed version. Each of the 40 shows the update installed but waiting for a restart.",
+    "stem": "A week after a patch went out to 300 servers at a freight broker, the patch tool reports it installed on all 300. A scan still finds 40 of them running the flawed version.",
     "bullets": [],
-    "ask": "What should the patch team do?",
+    "ask": "Which explains why the 40 still run the flawed version?",
     "artifact": null,
     "options": [
       {
-        "t": "Count the patch as done, since it installed",
+        "t": "The patch is faulty on those 40",
         "ok": false,
         "item": null,
-        "why": "The scan shows the flawed version still running, so the patch has not taken effect."
+        "why": "The same patch works on 260 servers; nothing points at a fault."
       },
       {
-        "t": "Send the same patch to the 40 servers again",
+        "t": "The scan tool is out of date",
         "ok": false,
         "item": null,
-        "why": "It is already installed; a second copy still waits for the same restart."
+        "why": "It finds the flaw only on 40 servers, so it reads the versions correctly."
       },
       {
-        "t": "Reboot those 40 servers and check them once more",
+        "t": "The 40 need the patch installed again",
+        "ok": false,
+        "item": null,
+        "why": "It is already installed; a second copy would wait for the same restart."
+      },
+      {
+        "t": "The 40 have not restarted since the install",
         "ok": true,
         "item": "i2-5-c983ca0e",
-        "why": "The new code takes effect at the restart, and a second scan verifies it."
-      },
-      {
-        "t": "Roll the patch back on all 300 servers",
-        "ok": false,
-        "item": null,
-        "why": "Nothing shows the patch is faulty; the 40 servers only need a restart."
+        "why": "Many patches take effect only at a restart; until then the old code runs."
       }
     ],
-    "detail": "installed but waiting for a restart",
+    "detail": "the patch tool reports it installed on all 300",
     "runner": null,
     "edge": null,
-    "explain": "A patch is not done until it is verified: an update waiting for a restart leaves the flawed code running. Restarting, then scanning again, confirms it took effect.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Patching as a mitigation (patch management)"
-    }
-  },
-  {
-    "id": "i2-5-c983ca0e.4",
-    "item": "i2-5-c983ca0e",
-    "obj": "2.5",
-    "slot": 4,
-    "rev": 1,
-    "cardSig": "1gnvb8c",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "BEST",
-    "neg": false,
-    "stem": "A vendor tells a hospital that a flaw in the file sharing feature of its imaging server will be fixed in three weeks. Attackers are not yet using it, and the hospital never uses that feature.",
-    "bullets": [],
-    "ask": "Which step BEST reduces the risk until the fix ships?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Leave the feature on and wait for the fix",
-        "ok": false,
-        "item": null,
-        "why": "Three weeks of a known, reachable flaw is avoidable when the feature is unused."
-      },
-      {
-        "t": "Retire the whole imaging server",
-        "ok": false,
-        "item": null,
-        "why": "Retiring a working server over a soon fixed flaw in an unused feature goes too far."
-      },
-      {
-        "t": "Watch the file sharing logs more closely",
-        "ok": false,
-        "item": "i2-5-62e91e64",
-        "partly": true,
-        "why": "It may spot an attack but leaves the flaw open."
-      },
-      {
-        "t": "Turn off the file sharing feature",
-        "ok": true,
-        "item": "i2-5-c983ca0e",
-        "why": "Disabling an unused vulnerable feature is a temporary mitigation until the patch arrives."
-      }
-    ],
-    "detail": "the hospital never uses that feature",
-    "runner": 2,
-    "edge": "Closer watching may spot an attack, but turning the feature off removes the target at no cost.",
-    "explain": "When no patch is available yet, temporary mitigations such as disabling the vulnerable feature or blocking its port reduce the risk until the fix arrives. Here the feature is unused, so turning it off costs nothing.",
+    "explain": "A patch is done only when verified: an update waiting for a restart leaves the flawed code running.",
     "source": {
       "card": "keyPoints",
       "chapter": "Patching as a mitigation (patch management)"
@@ -4525,10 +3903,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "A missed patch must still be the cause",
+        "t": "Endpoint protection should have closed the share",
         "ok": false,
         "item": null,
-        "why": "The servers are fully patched; the open share is a setting."
+        "why": "Endpoint protection looks for malicious code; a share an administrator opened is a setting."
       },
       {
         "t": "Patching fixes code, so this setting needs its own fix",
@@ -4570,37 +3948,37 @@
     "pick": 1,
     "word": "",
     "neg": false,
-    "stem": "An emergency fix for an actively exploited server flaw will not install on twelve servers at a shipping firm. They skipped the last six monthly updates, and the fix requires them.",
+    "stem": "An emergency fix for an actively exploited server flaw installs on most servers at a shipping firm but fails on twelve. Those twelve skipped the last six monthly updates.",
     "bullets": [],
-    "ask": "Which lesson does this show?",
+    "ask": "Which step lets the fix install?",
     "artifact": null,
     "options": [
       {
-        "t": "Emergency fixes should skip testing",
+        "t": "Run the fix again with administrator rights",
         "ok": false,
         "item": null,
-        "why": "The problem is missing earlier updates, not the testing step."
+        "why": "Rights are not the problem; the fix needs earlier updates."
       },
       {
-        "t": "Monthly updates can safely be skipped on servers",
-        "ok": false,
-        "item": null,
-        "why": "This case shows the opposite: skipping them blocked the urgent fix."
-      },
-      {
-        "t": "Skipped routine patches slow down urgent ones",
+        "t": "Bring the twelve up to date, then run the fix",
         "ok": true,
         "item": "i2-5-c983ca0e",
-        "why": "Patches build on earlier ones, so skipped updates must be caught up first."
+        "why": "Patches often build on earlier ones, so the missing updates come first."
       },
       {
-        "t": "The vendor's fix is faulty and should be refused",
+        "t": "Restart the twelve and run the fix again",
         "ok": false,
         "item": null,
-        "why": "The fix works as designed; it needs the earlier updates the servers never got."
+        "why": "A restart does not add the updates the fix depends on."
+      },
+      {
+        "t": "Turn off endpoint protection during the install",
+        "ok": false,
+        "item": null,
+        "why": "Endpoint protection is not what blocks the fix."
       }
     ],
-    "detail": "the fix requires them",
+    "detail": "Those twelve skipped the last six monthly updates.",
     "runner": null,
     "edge": null,
     "explain": "Patches often build on earlier ones, so systems that skip routine updates must catch up before an urgent fix can install. Keeping up with routine patching keeps the emergency path fast.",
@@ -4678,10 +4056,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Disable his account and change nothing else",
+        "t": "Disable his account and remove his building access",
         "ok": false,
         "item": null,
-        "why": "The key he memorized or copied still opens the archive without his account."
+        "why": "That stops him signing in, but the key he knows still opens the archive if he gets a copy."
       },
       {
         "t": "Back up the key to a second safe place in case it is lost",
@@ -4696,10 +4074,10 @@
         "why": "A replaced key means the one he knows no longer opens the archive."
       },
       {
-        "t": "Turn off the archive's encryption for now",
+        "t": "Move the archive to a new server",
         "ok": false,
         "item": null,
-        "why": "That exposes the archive to anyone, which is worse."
+        "why": "The data stays encrypted under the key he knows, wherever it is stored."
       }
     ],
     "detail": "knew the master key",
@@ -4723,63 +4101,60 @@
     "pick": 2,
     "word": "",
     "neg": false,
-    "stem": "An IT auditor at a home health agency checks the encryption report below for devices that hold client records.",
+    "stem": "An IT auditor at a home health agency compares the asset inventory with the encryption console to check that every device holding client records is protected.",
     "bullets": [],
     "ask": "Which devices need action? (Select TWO)",
     "artifact": {
       "type": "output",
       "lines": [
-        "device      type            data at rest    last report",
-        "lt0412      laptop          encrypted       today",
-        "lt0413      laptop          not encrypted   today",
-        "usb0091     backup drive    not encrypted   today",
-        "lt0415      laptop          encrypted       2 days ago",
-        "srv02       file server     encrypted       today"
+        "inventory: devices holding client records (3 Dec)",
+        "  lt0412  lt0413  lt0415  bk0091  srv02",
+        "encryption console: protected volumes (3 Dec)",
+        "  lt0412  lt0415  srv02"
       ],
       "mark": [
+        0,
         1,
         2,
-        3,
-        4,
-        5
+        3
       ]
     },
     "options": [
       {
-        "t": "Line 2",
+        "t": "lt0412",
         "ok": false,
         "item": null,
-        "why": "lt0412 is encrypted and reporting."
+        "why": "It is in the inventory and protected."
       },
       {
-        "t": "Line 3",
+        "t": "lt0413",
         "ok": true,
         "item": "i2-5-cd941dca",
-        "why": "lt0413 holds client records unencrypted, a coverage gap to fix."
+        "why": "It holds client records but has no protected volume, a coverage gap to fix."
       },
       {
-        "t": "Line 4",
+        "t": "lt0415",
+        "ok": false,
+        "item": null,
+        "why": "It is in the inventory and protected."
+      },
+      {
+        "t": "bk0091",
         "ok": true,
         "item": "i2-5-cd941dca",
-        "why": "The backup drive carries client records unencrypted, and removable media is easily lost."
+        "why": "It holds client records but has no protected volume, a coverage gap to fix."
       },
       {
-        "t": "Line 5",
+        "t": "srv02",
         "ok": false,
         "item": null,
-        "why": "lt0415 is encrypted; a report two days old is not a coverage gap."
-      },
-      {
-        "t": "Line 6",
-        "ok": false,
-        "item": null,
-        "why": "The file server is encrypted and reporting."
+        "why": "It is in the inventory and protected."
       }
     ],
-    "detail": "not encrypted",
+    "detail": "  lt0412  lt0415  srv02",
     "runner": null,
     "edge": null,
-    "explain": "Verifying coverage is part of the encryption mitigation: any device or connection carrying sensitive data unencrypted is a finding to fix, and removable media and laptops are where loss is most likely.",
+    "explain": "Verifying coverage is part of the encryption mitigation: compare what holds sensitive data with what is actually protected, and treat every device missing from the protected list as a finding to fix.",
     "source": {
       "card": "keyPoints",
       "chapter": "Encryption as an enterprise mitigation (data at rest and in transit)"
@@ -4810,7 +4185,7 @@
         "t": "P",
         "ok": true,
         "item": "i2-5-cd941dca",
-        "why": "A lost laptop exposes nothing if its data is encrypted and the key is not with it."
+        "why": "A laptop lost while powered off exposes nothing readable if its disk is encrypted and the key is not with it."
       },
       {
         "t": "Q",
@@ -4834,7 +4209,7 @@
     "detail": "leaves a laptop with survey files on a train",
     "runner": null,
     "edge": null,
-    "explain": "Encryption keeps data confidential if it is stolen or lost. It is not a defense against a signed in account that is allowed to read the data, and it does nothing for availability.",
+    "explain": "Encryption keeps lost or stolen data confidential while the key stays safe. It is not a defense against a signed in account that is allowed to read the data, and it does nothing for availability.",
     "source": {
       "card": "keyPoints",
       "chapter": "Choosing a mitigation (2.5 decision path)"
@@ -4888,108 +4263,6 @@
     "explain": "Disabling ports and protocols turns off every network service and protocol a system does not need. An ACL then controls who may reach the services that remain.",
     "source": {
       "card": "definition",
-      "chapter": "Disabling ports and protocols (least functionality)"
-    }
-  },
-  {
-    "id": "i2-5-d4212de4.1",
-    "item": "i2-5-d4212de4",
-    "obj": "2.5",
-    "slot": 1,
-    "rev": 1,
-    "cardSig": "1bppsq2",
-    "kind": "scenario",
-    "level": 1,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A systems engineer at a toy maker finds an old remote file service listening on a warehouse server. Nobody uses it, and the server's host firewall blocks it from other subnets.",
-    "bullets": [],
-    "ask": "Which step takes the service away as a target?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Disable the service itself",
-        "ok": true,
-        "item": "i2-5-d4212de4",
-        "why": "Turning the service off removes it; the firewall block only hides it from some hosts, and a rule change or a host on the same subnet still reaches it."
-      },
-      {
-        "t": "Keep the host firewall block as it is",
-        "ok": false,
-        "item": "i2-5-a9fb6900",
-        "why": "The block hides the service from other subnets, but it is still running and reachable where the rule does not apply."
-      },
-      {
-        "t": "Add an ACL entry for it on the router",
-        "ok": false,
-        "item": "i2-5-683f8625",
-        "why": "A router ACL is one more block; the service still runs behind it."
-      },
-      {
-        "t": "Move the service to an unusual port number",
-        "ok": false,
-        "item": "i2-5-d4212de4",
-        "why": "A new port number hides the service from casual scans only; it still listens."
-      }
-    ],
-    "detail": "the server's host firewall blocks it from other subnets",
-    "runner": null,
-    "edge": null,
-    "explain": "Blocking a port at a firewall hides a service; disabling the service removes it, which is stronger. Unused services should be turned off.",
-    "source": {
-      "card": "keyPoints",
-      "chapter": "Disabling ports and protocols (least functionality)"
-    }
-  },
-  {
-    "id": "i2-5-d4212de4.2",
-    "item": "i2-5-d4212de4",
-    "obj": "2.5",
-    "slot": 2,
-    "rev": 1,
-    "cardSig": "1bppsq2",
-    "kind": "scenario",
-    "level": 2,
-    "pick": 1,
-    "word": "",
-    "neg": false,
-    "stem": "A network engineer at a county library finds that its switches accept management sign-ins over both plain HTTP and HTTPS.",
-    "bullets": [],
-    "ask": "Which step fits this finding?",
-    "artifact": null,
-    "options": [
-      {
-        "t": "Keep HTTP and HTTPS and log each sign-in",
-        "ok": false,
-        "item": "i2-5-62e91e64",
-        "why": "Logging records the sign-ins but leaves the passwords exposed."
-      },
-      {
-        "t": "Turn off HTTP management and keep HTTPS",
-        "ok": true,
-        "item": "i2-5-d4212de4",
-        "why": "Turning off the plaintext protocol removes the way passwords cross the network readable, while HTTPS keeps management working."
-      },
-      {
-        "t": "Keep both and require longer admin passwords",
-        "ok": false,
-        "item": "i2-5-d4212de4",
-        "why": "A longer password sent over plain HTTP can still be read on the wire."
-      },
-      {
-        "t": "Move HTTP management to a different port",
-        "ok": false,
-        "item": "i2-5-d4212de4",
-        "why": "Moving the port leaves the protocol plaintext."
-      }
-    ],
-    "detail": "over both plain HTTP and HTTPS",
-    "runner": null,
-    "edge": null,
-    "explain": "Disabling ports and protocols includes turning off insecure protocols where a secure one does the same job. HTTP management sends passwords readable on the network.",
-    "source": {
-      "card": "keyPoints",
       "chapter": "Disabling ports and protocols (least functionality)"
     }
   },
@@ -5062,10 +4335,10 @@
     "artifact": null,
     "options": [
       {
-        "t": "Disabling the file sharing service too",
+        "t": "Moving the service to an unusual port number",
         "ok": false,
         "item": "i2-5-d4212de4",
-        "why": "The service is needed by HR, so turning it off would stop the work."
+        "why": "A new port hides the service from casual scans; every subnet can still reach it."
       },
       {
         "t": "A HIPS on the file server",
@@ -5074,10 +4347,10 @@
         "why": "A HIPS blocks attack activity on the host; it does not decide which subnet may connect."
       },
       {
-        "t": "Removal of the file sharing software",
+        "t": "Monitoring of connections to the share",
         "ok": false,
-        "item": "i2-5-af93322a",
-        "why": "Removing the software would end the service HR needs."
+        "item": "i2-5-62e91e64",
+        "why": "Monitoring records who connects; it does not refuse other subnets."
       },
       {
         "t": "An ACL on that service",
@@ -5327,7 +4600,7 @@
         "t": "Purge",
         "ok": true,
         "item": "i4-2-94c950af",
-        "why": "Purging defeats even laboratory recovery and leaves the drive usable, which fits sensitive data on drives that will be resold."
+        "why": "Purge methods such as a drive's own sanitize command defeat even laboratory recovery and can leave the drive usable, which fits sensitive data on drives that will be resold."
       },
       {
         "t": "Clear",
@@ -5345,7 +4618,7 @@
     "detail": "will sell them on as working drives",
     "runner": null,
     "edge": null,
-    "explain": "Clear protects against simple recovery, purge against laboratory recovery, and destroy leaves the media unusable. Sensitive data on drives that must stay usable calls for purge.",
+    "explain": "Clear protects against simple recovery, purge against laboratory recovery, and destroy leaves the media unusable. Sensitive data on drives that must stay usable calls for a purge method that keeps the drive working.",
     "source": {
       "card": "keyPoints",
       "chapter": "Decommissioning (secure retirement and media sanitization)"
@@ -5370,9 +4643,9 @@
       "type": "log",
       "lines": [
         "drives: purged, certificate of sanitization filed",
-        "payroll records: archived for 7 years, as the retention rule requires",
+        "payroll records: kept unchanged on the archive server for 7 years, as the retention rule requires",
         "DNS name payroll-old.example: deleted",
-        "service account svc_payroll_old: enabled, password unchanged"
+        "service account svc_payroll_old: password rotated, account still enabled"
       ],
       "mark": [
         0,
@@ -5392,7 +4665,7 @@
         "t": "Line 2",
         "ok": false,
         "item": "i2-5-decaf6ec",
-        "why": "Keeping records the retention rule requires is part of retiring a system correctly."
+        "why": "Keeping records unchanged for the retention period is part of retiring a system correctly."
       },
       {
         "t": "Line 3",
@@ -5404,10 +4677,10 @@
         "t": "Line 4",
         "ok": true,
         "item": "i2-5-decaf6ec",
-        "why": "Accounts tied to a retired system should be disabled or deleted; an enabled service account can still be used to sign in elsewhere."
+        "why": "Accounts tied to a retired system should be disabled or deleted; a new password still leaves an enabled account someone can sign in with."
       }
     ],
-    "detail": "service account svc_payroll_old: enabled, password unchanged",
+    "detail": "service account svc_payroll_old: password rotated, account still enabled",
     "runner": null,
     "edge": null,
     "explain": "Retiring a system also means disabling or deleting the accounts, keys and certificates tied to it. Data kept for a retention rule and sanitized drives are correct outcomes.",
