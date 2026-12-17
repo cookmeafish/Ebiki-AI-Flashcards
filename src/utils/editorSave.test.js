@@ -291,4 +291,18 @@ describe('a credit Anki wrapped with a trailing <br> keeps its link', () => {
   it('opened and saved unchanged, nothing is written', () => {
     expect(save(html, (p) => p).write).toBe(false)
   })
+  it('a credit in the middle: the editor shows no blank line, and an edit after it adds none', () => {
+    const mid = '<div>uno</div><div>[sound:a-invented.mp3]</div><div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a><br></div><div>dos</div>'
+    expect(plain(mid)).toBe('uno\n[sound:a-invented.mp3]\n\u{1F50A} Sp\ndos')
+    expect(save(mid, swapLine(3, 'DOS')).html).toBe('<div>uno</div><div>[sound:a-invented.mp3]</div><div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a></div><div>DOS</div>')
+    expect(save(mid, swapLine(0, 'UNO')).html).not.toMatch(/<div><br><\/div>/)
+  })
+  it('<br> lines around the credit, and a real blank line after it, keep their count', () => {
+    const br = 'uno<br>[sound:a-invented.mp3]<div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a><br></div>tres'
+    expect(plain(br)).toBe('uno\n[sound:a-invented.mp3]\n\u{1F50A} Sp\ntres')
+    expect(save(br, swapLine(0, 'UNO')).html).toBe('UNO<br>[sound:a-invented.mp3]<div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a></div>tres')
+    const blank = '<div>uno</div><div>[sound:a-invented.mp3]</div><div>\u{1F50A}&nbsp;<a href="https://example.org/a">Sp</a><br></div><div><br></div><div>tres</div>'
+    expect(plain(blank)).toBe('uno\n[sound:a-invented.mp3]\n\u{1F50A} Sp\n\ntres')
+    expect((save(blank, swapLine(0, 'UNO')).html.match(/<div><br><\/div>/g) || []).length).toBe(1)
+  })
 })

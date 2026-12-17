@@ -22,7 +22,13 @@ export const decodeEntities = (s) => {
     return s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
   }
 }
-export const fieldHtmlToPlain = (v) => decodeEntities(cardHtmlForText(String(v || '')) // script bodies, furigana, table cells: see cardHtmlForText
+// Anki writes a recording's credit as <div>🔊&nbsp;<a>…</a><br></div>. That last <br> shows nothing, but it read as a
+// blank line: the editor showed one Anki never does, and the save rule (utils/editorSave.js planFieldWrite) could not
+// match the field line by line. Both read the field through this.
+export const CREDIT_TRAILING_BR = /(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>)<br\s*\/?>(<\/div>)/giu
+export const dropCreditTrailingBr = (html) => String(html || '').replace(CREDIT_TRAILING_BR, '$1$2')
+
+export const fieldHtmlToPlain = (v) => decodeEntities(cardHtmlForText(dropCreditTrailingBr(v)) // script bodies, furigana, table cells: see cardHtmlForText
   .replace(/<(div|p)>\s*<br\s*\/?>\s*<\/\1>/gi, '<$1></$1>')
   // Lists and nested blocks ("<ul><li>", "</div></div><div>"): one break per run, not a blank line per tag.
   .replace(/(?:<\/(?:div|p|li|tr|ul|ol)>\s*){2,}/gi, '</div>')

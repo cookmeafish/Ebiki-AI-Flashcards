@@ -14,7 +14,7 @@
 // Returns { write: false } | { write: true, html } | { refuse: 'markup' | 'formatting' | 'layout' | 'credit' } ('layout':
 // a list or nested blocks whose lines cannot be matched, holding formatting; 'credit': a recording's credit line
 // removed while the recording stays).
-import { fieldHtmlToPlain, escapePlainHtml, hasUnkeepableMarkup, keepFieldImages, fieldImages } from './fieldHtml.js'
+import { fieldHtmlToPlain, escapePlainHtml, hasUnkeepableMarkup, keepFieldImages, fieldImages, dropCreditTrailingBr } from './fieldHtml.js'
 import { splitCardLabel } from './cardLabel.js'
 
 const IMG = /<img\b[^>]*>/gi
@@ -176,11 +176,9 @@ function changedLine(html, line) {
   return open + leadImgs.join('') + text + tailImgs.join('') + close
 }
 
-// Anki writes a recording's credit as <div>🔊&nbsp;<a>…</a><br></div>. That last <br> shows nothing but reads as a second
-// line, so the field failed line matching and an edit took the whole-field rebuild (the credit lost its link, the div
-// layout was flattened). It is dropped from credit pieces before planning; the card looks the same.
-export const CREDIT_TRAILING_BR = /(<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>)<br\s*\/?>(<\/div>)/giu
-export const dropCreditTrailingBr = (html) => String(html || '').replace(CREDIT_TRAILING_BR, '$1$2')
+// A credit's hidden trailing <br> (fieldHtml.js dropCreditTrailingBr) is dropped before planning: kept, it read as a second
+// line, the field failed line matching and an edit took the whole-field rebuild (credit link lost, layout flattened).
+export { dropCreditTrailingBr }
 
 export function planFieldWrite({ html, before, after }) {
   const orig = dropCreditTrailingBr(html)
