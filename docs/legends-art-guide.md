@@ -137,6 +137,18 @@ the reviewer and the coordinator, as the owner would, never as the maker; every 
 `lg-p3` groups, never painted over. Pivots, motion and headroom: "Motion" below. The fight half: "The owner's vision
 for the FIGHT" in `docs/raid-bosses-plan.md`.
 
+## ⭐ NOTHING BROKEN, AT FULL SIZE (every drawing: bosses, banners, raid art, Ebi mascots; owner 2026-12-17)
+The owner, after a knight reached him with no arms, two box hands floating on the chest, a loose crossguard, the blade
+coming out of the groin and a cut-out wolf head (every judge had scored it only at panel and tile size): "DO YOU EVEN
+HAVE THE AI AGENTS CHECK HOW IT ACTUALLY LOOKS LIKE?"
+1. Every drawing is looked at at FULL size and a 2x zoom, not only at tile sizes: arms join shoulders, hands hold
+   things believably (fingers round a grip, never boxes in front of the body), props attach where they belong (a
+   crossguard centred on the grip, a blade continuing from the hilt), heads join necks, nothing floats, clips through,
+   is cut by the frame, or reads as accidental or rude.
+2. Every judge prompt says: "List EVERY visible flaw first, at full size and 2x, before any score. Any flaw = FAIL,
+   whatever the other scores." The judge gets the full-size and 2x renders, not only the sheets.
+3. Any flaw fails the piece. A broken piece is never shown to the owner, not even as "the best version so far".
+
 ## Rules for every boss and banner (Legends and raid)
 
 Raid bosses: the RAID BOSSES section above wins where they differ.

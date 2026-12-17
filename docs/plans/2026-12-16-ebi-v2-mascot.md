@@ -39,7 +39,9 @@ other emoji shrimp.
    writing the style's idea in one line before drawing. The default pose and 2 emotes come first, per style.
 2. **Pose variants**: once a style's default passes the judge, the remaining emotes are drawn from it
    (the local AI may draft them; Claude checks every one, since the local AI never QAs).
-3. **The judge (Opus, vision)**: rendered PNGs at 46/64/128 and the emote sheet, beside the current Ebi, on light and
+3. **Nothing broken first** (owner 2026-12-17, docs/legends-art-guide.md "NOTHING BROKEN, AT FULL SIZE"): every
+   drawing looked at full size and 2x; the judge lists every flaw before any score; any flaw = FAIL.
+   **The judge (Opus, vision)**: rendered PNGs at 46/64/128 and the emote sheet, beside the current Ebi, on light and
    dark. Scores 1 to 10 on: silhouette, reads at 46 px, appeal / personality, originality, consistency across
    poses, emote clarity, brand fit. Verdict **"mascot material: yes/no"** with reasons. A no is redesigned (the
    reasons go back to that designer) until 20 styles pass; each verdict is kept in
