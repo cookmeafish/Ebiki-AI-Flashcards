@@ -1,6 +1,6 @@
 # Keeping card formatting on the four AI edit paths (plan, 2026-12-17)
 
-Status: PLAN, waiting for oversight's ruling on the refusal style (section 4). Nothing built.
+Status: RULED 2026-12-17 (oversight): Option A, with the two conditions in section 6. Building.
 
 Related: the Deck editor fix (`src/utils/editorSave.js` `planFieldWrite`, landed 1.107.14 at 16fd27927; reviews
 `docs/reviews/2026-12-17-deck-editor-review-1.md`, `-2.md`). STATUS item 3.
@@ -90,3 +90,19 @@ three.
 - The real-app check extended (`dev/fake-anki/`) for bulk Accept and Leech Doctor with write counting; screenshots
   of each refusal looked at, desktop and phone.
 - Two independent reviewers given the code (data safety), then oversight, before the merge.
+
+## 6. Ruling (oversight, 2026-12-17): Option A, with two conditions
+
+1. **A refused suggestion is never thrown away.** Beside the refusal message, the learner sees the AI's suggested text
+   with a Copy button, so they can apply it in Anki themselves. Every path: bulk Accept (in the rec's row), the
+   feedback chat receipt, the Leech Doctor card, the merge failure row.
+2. **Measured, locally, counts only.** Per path (`bulk`, `merge`, `chat`, `leech`): how many suggestions were applied
+   and how many refused (by kind: markup, formatting, layout, credit). Kept on this computer only
+   (`platform.kv('ebiki-ai-edit-counts')`), never card text, never sent anywhere. Shown nowhere in the UI for now;
+   readable for a report.
+   **Trigger for Option B:** when, on real use, more than 20% of bulk Accept suggestions are refused (over at least 50
+   suggestions), Option B for bulk Accept goes back to oversight. The same rule for any other path that reaches 50.
+
+Order of work: the recording step and its test land FIRST, before any path is switched over. Then the paths, each
+with its tests, the copy button and the count. Then two independent reviewers given the code (it rewrites card data),
+then oversight, before the merge.
