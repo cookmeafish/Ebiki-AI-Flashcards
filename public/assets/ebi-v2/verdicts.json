@@ -162,7 +162,56 @@
       ]
     }
   },
-  "drafts": {},
+  "drafts": {
+    "e-stalk": {
+      "name": "Stalk Scout",
+      "idea": "A long-backed shrimp facing left whose two eyes sit on short forward stalks that stand tall, droop and throw back with its mood.",
+      "designer": "E",
+      "replaces": "stalk-scholar",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 7,
+        "small": 7,
+        "appeal": 8,
+        "originality": 8,
+        "consistency": 6,
+        "emotes": 7,
+        "brand": 8
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Answers stalk-scholar: keeps acting stalk eyes but on a long side-view shrimp body (low head, arched back, fan tail tucked down), no upright tube, no arm pins.",
+        "Passed the default/happy/sad judge in round 2: the stalk eyes are its own hook, a clear shrimp at 46 px on light and dark.",
+        "All 14 emotes are drawn, but the full sheet failed 3 fix rounds under the any-flaw rule. Round 4 flaws: sad and crying lose the stalks and the drooped eyes cover the rostrum (a red stub shows); props (?, zzz, notes, hearts) cross the antennae; the idea bulb crosses the antenna roots and an eye.",
+        "Look-alike pairs at 46 px: default vs surprised, happy vs sleep, happy vs laughing.",
+        "Kept as a draft: the character passed; the emote set needs drooped stalks that keep the rostrum clear and props placed clear of the antennae."
+      ]
+    },
+    "e-mask": {
+      "name": "Masked Ace",
+      "idea": "A tall-headed curled shrimp facing right with a dark hero mask across its big single eye; the mask tilts and its ribbon flutters with each mood.",
+      "designer": "E",
+      "replaces": "facet-prawn",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 6,
+        "small": 8,
+        "appeal": 8,
+        "originality": 7,
+        "consistency": 9,
+        "emotes": 7,
+        "brand": 9
+      },
+      "verdict": "yes",
+      "reasons": [
+        "Answers facet-prawn (and comma-kid): their faces were a dot at 46 px. The dark mask makes one high-contrast face zone around a big eye, so the face reads at 46 px on light and dark.",
+        "Passed the default/happy/sad judge in round 3: a sly little-thief personality no other style has; same character in every pose.",
+        "Weakest point: filled black, the big round head and pointed rostrum read partly as a bird or tadpole; the C body is close to dash and ink-badge, and the mask is what sets it apart.",
+        "All 14 emotes are drawn, but the full sheet failed 3 fix rounds under the any-flaw rule. Round 4 flaws: the laughing mouth hangs below the head, the sad and confused brows sit above the head outline, the ? and the singer's note touch the rostrum, the surprised eye spills out of the mask, a second crying tear falls free.",
+        "Kept as a draft: the character passed; the emote set needs those six fixes and one more judge."
+      ]
+    }
+  },
   "rejected": {
     "bean-buddy": {
       "name": "Bean Buddy",
@@ -338,6 +387,247 @@
         "Head and tail look like two shapes, the tail detached behind the head.",
         "Expressive eyes and brows, so emotes differ, but on a body that does not say shrimp.",
         "Not mascot material as is."
+      ]
+    },
+    "candy-stripe": {
+      "name": "Candy Stripe",
+      "idea": "A chunky cooked-prawn look: a plump C body with three bold cream bands, a big round eye with a shine, a wide fan tail.",
+      "designer": "D",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 5,
+        "small": 5,
+        "appeal": 6,
+        "originality": 6,
+        "consistency": 8,
+        "emotes": 4,
+        "brand": 6
+      },
+      "verdict": "no",
+      "reasons": [
+        "Rejected after 2 rounds. Filled black it reads as a grub or seal, not a shrimp, and the head reads as a cat or seal head.",
+        "The cream bands break the one-red rule and read as a candy cane or a bee.",
+        "Flaws: the sad face read as angry, and default, happy and sad were hard to tell apart at 46 px."
+      ]
+    },
+    "brush-stroke": {
+      "name": "Brush Stroke",
+      "idea": "One calligraphy-brush stroke bent into a C: a thick round head thinning to a pointed tip with three brush-dab tail blades, one big almond eye.",
+      "designer": "D",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 4,
+        "small": 6,
+        "appeal": 5,
+        "originality": 6,
+        "consistency": 8,
+        "emotes": 5,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Rejected after 3 rounds. The silhouette reads as a tadpole, seahorse or comma, and the brush idea is not visible (no dry-brush feel).",
+        "Flaws in the last round: the legs read as floating sticks, the tail blades as loose leaves, the mouth sat on the outline and the tongue poked past it, the sad brow stuck up past the head, and the rostrum read as a beak or horn.",
+        "The files show the last judged design with later leg and face fixes; those fixes were never judged for this style."
+      ]
+    },
+    "fan-flourish": {
+      "name": "Fan Flourish",
+      "idea": "A compact shrimp with an oversized striped tail fan it shows off like a hand fan, and a confident eye under one heavy lid line.",
+      "designer": "D",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 4,
+        "small": 6,
+        "appeal": 5,
+        "originality": 4,
+        "consistency": 8,
+        "emotes": 6,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Rejected after 3 rounds. The signature fan never reads: at 46 px it is a red splat, and later a small fish tail under the curl.",
+        "Filled black it reads as a whale, tadpole or sea slug: one even sausage body with no head and body break.",
+        "Flaws in the last round: the lid line floats above the eye like a loose brow, the legs read as spines, and the antennae grow from the back like hairs.",
+        "Good: flat brand red with one darker accent, readable on light and dark, consistent across emotes."
+      ]
+    },
+    "swoop-prawn": {
+      "name": "Swoop Prawn",
+      "idea": "A slim, elegant prawn with a deep-red belly, a long rostrum and very long antennae sweeping in one big arc over its back; a bold black eye with a white shine.",
+      "designer": "D",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 6,
+        "small": 6,
+        "appeal": 6,
+        "originality": 6,
+        "consistency": 8,
+        "emotes": 5,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Rejected after 3 rounds. The thick C body and round head lose the slim, elegant idea; filled black it reads as a tadpole or curled whale.",
+        "Flaws in the last round: the sad tear spills past the snout outline, the legs read as loose dashes, the rostrum looks pinned on, the antennae start from different points, and the happy mouth sits on the chin edge.",
+        "Default, happy and sad are hard to tell apart at 46 px.",
+        "Good: bold red with one deeper belly red, readable on light and dark, same body in every emote."
+      ]
+    },
+    "gummy-jelly": {
+      "name": "Gummy Jelly",
+      "idea": "A soft candy-gummy shrimp: a glossy brand-red body with a darker jelly core showing through and two white shine marks, rounded everywhere, a big dark dot eye.",
+      "designer": "D",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 4,
+        "small": 5,
+        "appeal": 5,
+        "originality": 4,
+        "consistency": 8,
+        "emotes": 5,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Rejected after 2 rounds. A third round was not run: every round of every style in this set failed on the same body, so it would not change the outcome.",
+        "Filled black it reads as a tadpole, seahorse or question mark; the first version's light rim read as an outline.",
+        "Flaws in the last round: a lumpy outline along the back, a tail fan that looks stuck on, legs that read as loose specks, antennae with no clear root, the happy blush merges with the mouth, and the sad tear sits on the eye outline.",
+        "The face is a generic kawaii dot eye with blush; nothing ownable beyond the core stripe."
+      ]
+    },
+    "e-stripe": {
+      "name": "Stripe",
+      "idea": "A chunky curled shrimp with three pale bands across the tail like a cooked prawn and a broad three-blade fan.",
+      "designer": "E",
+      "replaces": "bead-curl",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 6,
+        "small": 6,
+        "appeal": 6,
+        "originality": 5,
+        "consistency": 8,
+        "emotes": 5,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Answers bead-curl (beads read as a caterpillar): one continuous tapering body with painted bands instead of beads.",
+        "Round 1 read as a tadpole or seahorse; round 2 (a straight diagonal swimmer) read as a carrot with leafy tops; round 3 curled it, but at 46 px it shrinks to a round blob with a spike and the rostrum reads as a narwhal horn.",
+        "Too close to ink-badge and outline-plump; the bands are the only own feature and are too thin at 46 px.",
+        "Sad differs from default mainly by a small tear and brow at 46 px. Three rounds used, rejected."
+      ]
+    },
+    "e-snap": {
+      "name": "Snap",
+      "idea": "A curled shrimp with one acting pac-man claw on an elbowed arm that waves, droops and holds the prop.",
+      "designer": "E",
+      "replaces": "mochi-ring",
+      "judge": "independent (Opus, vision), 2026-12-17",
+      "scores": {
+        "silhouette": 6,
+        "small": 6,
+        "appeal": 7,
+        "originality": 5,
+        "consistency": 8,
+        "emotes": 5,
+        "brand": 8
+      },
+      "verdict": "no",
+      "reasons": [
+        "Answers mochi-ring (tail read as a hand) by giving the hand job to a real claw, so the tail fan can stay a tail.",
+        "Round 1 judge: reads as a lobster or crayfish, the layout repeats ink-badge, sad reads angry, the face is small at 46 px.",
+        "Round 2 failed my own full-size and 2x flaw check before a judge saw it: the raised claw crowds into the mouth and touches the frame, and the drooped claw reads as a lollipop. Under the any-flaw rule it was not sent on; rejected."
+      ]
+    },
+    "f-brush": {
+      "name": "Brush Stroke",
+      "idea": "One solid brush stroke: a big round head where the brush pressed hardest, the body thinning as it hooks down and under, one darker stroke along the back.",
+      "designer": "F",
+      "judge": "independent (Opus, vision), 2026-12-17, round 3 of 3",
+      "scores": {
+        "silhouette": 4,
+        "small": 4,
+        "appeal": 6,
+        "originality": 7,
+        "consistency": 8,
+        "emotes": 4,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Filled black it reads as a bird head on a hook: the pointed snout beside a round head is a beak.",
+        "Antennae read as a hair tuft, and in happy one lies flat along the head like a stray line.",
+        "Joins look unfinished: the back stripe ends in a hard cut, the inner curl is a straight diagonal.",
+        "At 46 px default and sad differ only by a brow and a speck of blue; happy loses its face."
+      ]
+    },
+    "f-countershade": {
+      "name": "Countershade",
+      "idea": "A plump two-tone shrimp: red back, a cream belly band down the curled body, salmon legs under the head, a fan tail, almond eyes.",
+      "designer": "F",
+      "judge": "independent (Opus, vision), 2026-12-17, round 3 of 3",
+      "scores": {
+        "silhouette": 3,
+        "small": 4,
+        "appeal": 5,
+        "originality": 6,
+        "consistency": 8,
+        "emotes": 4,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "Reads as a letter C or a bird head with a beak before it reads as a shrimp.",
+        "The cream band looks like a hole in a thick C, not a belly, and stops in a sharp notch at the neck.",
+        "The body is a plain tube with legs stuck under the chin; the tail is a small smudge at 46 px.",
+        "Emotes are hard to tell apart at 46 px; the sad brow tangles with the antenna roots."
+      ]
+    },
+    "f-stencil": {
+      "name": "Paper Stencil",
+      "idea": "A paper-cut stencil: one solid red sheet with the segment seams, eye, mouth and tail seams cut clean through.",
+      "designer": "F",
+      "judge": "independent (Opus, vision), 2026-12-17, round 3 of 3",
+      "scores": {
+        "silhouette": 3,
+        "small": 4,
+        "appeal": 5,
+        "originality": 7,
+        "consistency": 8,
+        "emotes": 4,
+        "brand": 7
+      },
+      "verdict": "no",
+      "reasons": [
+        "The black silhouette reads as a pill bug or a chomping wedge, not a shrimp; the inner curl is a sharp notch.",
+        "Tail cuts read as a hand, leg tabs as teeth, the flat antenna in happy as a hat brim.",
+        "Pointed snout reads as a beak.",
+        "The three emotes look almost the same at 46 px."
+      ]
+    },
+    "f-lanky": {
+      "name": "Lanky",
+      "idea": "A big round head on a slim, banded body that hooks down and under, three long jointed legs, a ringed eye with an acting brow.",
+      "designer": "F",
+      "judge": "independent (Opus, vision), 2026-12-17, round 3 of 3",
+      "scores": {
+        "silhouette": 4,
+        "small": 4,
+        "appeal": 5,
+        "originality": 6,
+        "consistency": 8,
+        "emotes": 4,
+        "brand": 6
+      },
+      "verdict": "no",
+      "reasons": [
+        "The pointed snout next to a big round eye reads as a bird, in colour and filled black.",
+        "The head meets the body with a long flat diagonal that looks like a cut.",
+        "The legs end in the air above the tail, so the pose floats; the tail fan reads as a hand.",
+        "At 46 px default and happy are nearly the same blob and the tear is a speck."
       ]
     }
   }

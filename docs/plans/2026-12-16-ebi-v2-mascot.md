@@ -80,6 +80,19 @@ light and dark, plus a black silhouette.
 | peeper-chibi | C | 3/5/6/5/8/7/8 | no | Reads as a crab or frog with a detached tail at 46 px; blob filled black. |
 | notch-ribbon | C | 8/7/6/7/9/6/8 | yes | Strong shrimp, own notched look; face too small for emotes at 46 px. |
 | outline-plump | C | 6/7/7/6/9/6/7 | yes | Warm and appealing; bean silhouette, outline vanishes on dark. |
+| candy-stripe | D | 5/5/6/6/8/4/6 | no | After 2 rounds: grub or seal silhouette, cat-like head, cream bands break the one-red rule, sad reads angry. |
+| brush-stroke | D | 4/6/5/6/8/5/7 | no | After 3 rounds: tadpole or comma silhouette, brush idea not visible; floating legs, mouth and brow past the outline. |
+| fan-flourish | D | 4/6/5/4/8/6/8 | no | After 3 rounds: the signature fan never reads at 46 px; whale or tadpole silhouette; floating lid line. |
+| swoop-prawn | D | 6/6/6/6/8/5/8 | no | After 3 rounds: thick body loses the slim idea; tear past the snout, loose legs, pinned-on rostrum. |
+| gummy-jelly | D | 4/5/5/4/8/5/7 | no | After 2 rounds (third skipped, same failures each round): tadpole silhouette, lumpy outline, stuck-on tail. |
+| e-stalk | E | 7/7/8/8/6/7/8 | yes (draft) | Stalk eyes are its own hook, clear shrimp; the 14-emote sheet failed 3 fix rounds under the any-flaw rule (drooped eyes hide the rostrum, props cross the antennae). |
+| e-stripe | E | 6/6/6/5/8/5/8 | no | Three rounds: tadpole, then carrot, then a round blob with a narwhal horn at 46 px; bands too thin to be its own look. |
+| e-snap | E | 6/6/7/5/8/5/8 | no | Reads as a lobster, repeats ink-badge; round 2 failed the full-size flaw check (claw crowds the mouth, drooped claw reads as a lollipop). |
+| e-mask | E | 6/8/8/7/9/7/9 | yes (draft) | Dark hero mask gives a face that reads at 46 px and a sly personality; the 14-emote sheet failed 3 fix rounds (laughing mouth off the head, brows above the head, props touch the rostrum). |
+| f-brush | F | 4/4/6/7/8/4/7 | no | 3 rounds: a closed C, then a bird head on a hook (snout reads as a beak); emotes alike at 46 px. |
+| f-countershade | F | 3/4/5/6/8/4/7 | no | 3 rounds: letter C or grub, then a bird head; cream band reads as a hole, not a belly. |
+| f-stencil | F | 3/4/5/7/8/4/7 | no | 3 rounds: grub, then a pill bug or wedge; cut tail reads as a hand, leg tabs as teeth. |
+| f-lanky | F | 4/4/5/6/8/4/6 | no | 3 rounds: centipede C, then a bird (snout beside a big eye); legs float above the tail. |
 
 2026-12-17: moon-crescent, notch-ribbon and outline-plump finished with all 14 emotes, each built on its own default's
 body (only face, antennae and one prop change), and moved from drafts to styles. Before the emotes, all three got a bigger
