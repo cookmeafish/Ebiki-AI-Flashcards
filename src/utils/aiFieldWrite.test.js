@@ -151,6 +151,19 @@ describe('review round 2 (reviewer 2)', () => {
   })
 })
 
+describe('a merge dropping a second recording never fuses the lines around it', () => {
+  it('<br> layout: the words on either side stay on their own lines', () => {
+    const c = (n) => `<div>\u{1F50A}&nbsp;<a href="https://example.org/${n}">Sp${n}</a><br></div>`
+    const keepHtml = `uno<br>[sound:a.mp3]${c(1)}dos<br>[sound:b.mp3]${c(2)}tres`
+    for (const after of ['uno\ndos\ntres', 'uno\ndos\ntres\ncuatro']) {
+      const r = planMergeField({ keepHtml, dupHtmls: ['uno'], after })
+      expect(r.html).not.toContain('dostres')
+      expect(r.html).toMatch(/dos<br>tres/)
+      expect(r.html).toContain('<a href="https://example.org/1">Sp1</a>') // the kept recording keeps its credit
+    }
+  })
+})
+
 describe('review round 3 (reviewer 2)', () => {
   it('a recording tag the AI kept is never written twice; only the lacking ones come back', () => {
     const r = planAiFieldWrite({ html: 'perro [sound:a.mp3] [sound:b.mp3]<br>dog', after: 'Perro [sound:a.mp3]\ndog' }).html

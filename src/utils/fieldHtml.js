@@ -75,7 +75,16 @@ export const keepFieldImages = (newHtml, origHtmls, { sounds: keepSounds = true,
   // A MERGE keeps one recording: both notes' audio lines used to play back to back.
   if (oneSound) {
     let seen = false
-    text = text.replace(/(?:<br\s*\/?>)?\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu, (m) => { if (!seen) { seen = true; return m } return '' }) // credit matched as loosely as fieldSounds
+    // credit matched as loosely as fieldSounds. A removed recording that was a line of its own (a <br> before it, or its
+    // credit block after it) separated the text around it: that break is kept, else "dos" and "tres" fused into one word.
+    text = text.replace(/(?:<br\s*\/?>)?\[sound:[^\]]+\](?:<div[^>]*>\u{1F50A}(?:\s|&nbsp;)*<a[^>]*>[^<]*<\/a>(?:<br\s*\/?>)?<\/div>)?/gu, (m, at, s) => {
+      if (!seen) { seen = true; return m }
+      const before = s.slice(0, at), after = s.slice(at + m.length)
+      const separated = /^<br|<\/div>$/i.test(m)
+      const lineBefore = before !== '' && !/(?:<br\s*\/?>|<\/?(?:div|p)\b[^>]*>)$/i.test(before)
+      const lineAfter = after !== '' && !/^(?:<br\s*\/?>|<\/?(?:div|p)\b[^>]*>)/i.test(after)
+      return separated && lineBefore && lineAfter ? '<br>' : ''
+    })
   }
   // Only when the new text holds NO audio: a merge stacked the duplicate's own recording next to the survivor's.
   const sounds = keepSounds && !/\[sound:/.test(text) ? origSounds.slice(0, 1) : []
