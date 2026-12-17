@@ -26,3 +26,20 @@ only.
 
 Checks after the fixes: vitest 5687 passed; build ok; `dev/fake-anki/ai-edit-check.mjs` 27/27 (adds an inline-recording
 leech card).
+
+## Round 2 (on e7791d8d5)
+
+Reviewer 1: every round 1 finding fixed; `restoreAudioLines` gives the same result run twice (21 inputs); **safe to
+merge: yes**, with four minor items. Reviewer 2: **safe to merge: no**: one regression from the rewrite and one data
+case only half fixed. Fixed in 1.108.3:
+
+| # | Finding (who) | Severity | Fix |
+|---|---|---|---|
+| R2-1 | A credit was split from its recording when the lines around it were all rewritten (each fell back on its own index) (2, also 1) | wrong write (regression) | a credit follows the recording just placed before it, wherever that went |
+| R2-2 | A CHANGED suggestion still lost the link of a credit Anki wrote as `<div>🔊&nbsp;<a>…</a><br></div>` (the round 1 fix covered only an unchanged one; the record overstated it) (2) | data | that trailing `<br>`, which shows nothing, is dropped from credit pieces before planning, so the field matches line by line |
+| R2-3 | A rewritten line that held a recording got its tag on a line of its own (a one-line front became two) (both) | cosmetic | when exactly one new line took its place, the tag goes onto it, at the same end |
+| R2-4 | Refine set `refused: null` on a value the state update never read (2) | cosmetic | cleared in the state update |
+| R2-5 | Any 🔊 line counted as a credit, so a pronunciation line could not be edited; the AI's own 🔊 line was dropped beside a credit; a duplicate's 🔊 line was dropped in a merge; Copy left a double space; a real blank after a recording was removed (both) | low | a credit is the linked piece or a 🔊 line right after a recording; only a 🔊 line naming a credit's speaker counts as a reworded credit; Copy collapses spaces; the blank stays, after the recording |
+
+Still open, not in this change: the Deck editor itself has the same trailing-`<br>` credit case (R2-2): an edit there
+takes the rebuild and loses the credit link. Pre-existing; a small follow-up (same normalization in the editor's save).

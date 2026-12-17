@@ -117,7 +117,49 @@ describe('recordings the AI never saw go back without harm', () => {
 })
 
 describe('copyableText', () => {
-  it('leaves out recording tags and credit lines', () => {
+  it('leaves out recording tags and credit lines, no double space where a tag was', () => {
     expect(copyableText('perro[sound:p.mp3]\nEjemplo: x\n[sound:a.mp3]\n\u{1F50A} Sp · CC')).toBe('perro\nEjemplo: x')
+    expect(copyableText('perro [sound:p.mp3] dog')).toBe('perro dog')
+    expect(copyableText('\u{1F50A} /pe.ro/\ndog')).toBe('\u{1F50A} /pe.ro/\ndog') // a pronunciation line is text
+  })
+})
+
+describe('review round 2 (reviewer 2)', () => {
+  const write = (html, after) => planAiFieldWrite({ html, after }).html
+  it('a credit stays right after its recording when the lines around it are rewritten', () => {
+    expect(write('perro<br>[sound:a.mp3]' + CREDIT + 'dog', 'PERRO\ncan')).toBe('PERRO<br>[sound:a.mp3]' + CREDIT + 'can')
+    expect(write('[sound:a.mp3]' + CREDIT + 'uno<br>dos', 'UNO\nDOS')).toMatch(/^\[sound:a\.mp3\]<div>\u{1F50A}[^]*<\/div>UNO<br>DOS$/u)
+    const two = write('a<br>[sound:1.mp3]' + CREDIT + 'b<br>[sound:2.mp3]<div>\u{1F50A} <a href="u2">Other · CC</a></div>c', 'A\nB\nC')
+    expect(two).toMatch(/\[sound:1\.mp3\]<div>\u{1F50A} <a href="https:\/\/example\.org\/f">/u)
+    expect(two).toMatch(/\[sound:2\.mp3\]<div>\u{1F50A} <a href="u2">/u)
+  })
+  it('a CHANGED suggestion keeps a credit Anki wrapped with a trailing <br> as a link, layout kept', () => {
+    const html = '<div>uno</div><div><b>Ej:</b> dos</div><div>[sound:a.mp3]</div><div>\u{1F50A}&nbsp;<a href="u">Sp</a><br></div>'
+    const r = planAiFieldWrite({ html, after: 'UNO\nEj: dos' })
+    expect(r.html).toContain('<a href="u">Sp</a>')
+    expect(r.html).toContain('<div><b>Ej:</b> dos</div>')
+    expect(r.html.startsWith('<div>UNO</div>')).toBe(true)
+  })
+  it('a rewritten line that held a recording keeps its tag on that line', () => {
+    expect(write('perro [sound:perro.mp3]', 'Perro')).toBe('Perro [sound:perro.mp3]')
+    expect(write('uno<br>dos [sound:a.mp3]<br>tres', 'uno\nDOS\ntres')).toBe('uno<br>DOS [sound:a.mp3]<br>tres')
+    expect(write('[sound:a.mp3]perro<br>dog', 'el perro\ndog')).toBe('[sound:a.mp3]el perro<br>dog')
+  })
+  it("the AI's own 🔊 line is kept beside the field's credit; a real blank after a recording stays", () => {
+    expect(restoreAudioLines('uno<br>[sound:a.mp3]' + CREDIT, 'UNO\n\u{1F50A} escucha dos veces')).toBe('UNO\n\u{1F50A} escucha dos veces\n[sound:a.mp3]\n\u{1F50A} Speaker · CC BY-SA')
+    expect(restoreAudioLines('uno<br>[sound:a.mp3]' + CREDIT + '<br>dos', 'UNO\n\ndos')).toBe('UNO\n[sound:a.mp3]\n\u{1F50A} Speaker · CC BY-SA\n\ndos')
+  })
+})
+
+describe('review round 2 (reviewer 1, minor)', () => {
+  it('a 🔊 pronunciation line that is not a credit can be edited', () => {
+    expect(planAiFieldWrite({ html: '\u{1F50A} /pe.ro/<br>dog', after: '\u{1F50A} /ˈpe.ro/\ndog' }).html).toBe('\u{1F50A} /ˈpe.ro/<br>dog')
+  })
+  it('a credit stays beside its recording when every text line is rewritten', () => {
+    expect(restoreAudioLines('perro<br>[sound:p.mp3]' + CREDIT + 'dog', 'X\nY')).toBe('X\n[sound:p.mp3]\n\u{1F50A} Speaker · CC BY-SA\nY')
+  })
+  it("a merge keeps a duplicate's pronunciation line", () => {
+    const r = planMergeField({ keepHtml: 'boat', dupHtmls: ['\u{1F50A} /ʃɪp/<br>ship'], after: 'boat\n\u{1F50A} /ʃɪp/\nship' })
+    expect(r.html).toBe('boat<br>\u{1F50A} /ʃɪp/<br>ship')
   })
 })

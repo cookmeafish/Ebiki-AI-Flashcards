@@ -6193,7 +6193,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // request rides along, and the reviewer may not drop the rec — the user explicitly asked for it.
       // The tags AS THE USER LEFT THEM (typed into the Tags box), not the list from the analyze pass.
       const userTags = parseRecTags(rec)
-      let candidate = { ...rec, recommendedFields: newFields, recommendedTags: newTags || userTags, refused: null } // new text: an old refusal no longer applies
+      let candidate = { ...rec, recommendedFields: newFields, recommendedTags: newTags || userTags }
       candidate = (await verifyDeckRecs([candidate], { refineRequest: rec.refineInput.trim(), allowDrop: false }))[0] || candidate
       // The Tag audit's contract holds on a Refine too: other tags kept, fields unchanged (see analyzeDeck).
       if (deckAnalyzeTagsOnly) {
@@ -6206,7 +6206,7 @@ Keep any fields the user didn't ask to change. Output ONLY raw JSON, no markdown
       // one refined shifted the list, and the result (front included) landed on a DIFFERENT card's rec.
       setDeckAnalyzeRecs((prev) => prev.map((r) => r.noteId === rec.noteId && r.refining // still THIS refine: "Cancel all" + a new run makes a new suggestion for the card (refining:false)
         // accepted cleared: the content changed, so it is reviewed again before Save writes it.
-        ? { ...r, recommendedFields: candidate.recommendedFields, ...(tagsUpdated ? { recommendedTags: candidate.recommendedTags, recommendedTagsText: undefined } : {}), refineInput: '', refining: false, accepted: false }
+        ? { ...r, recommendedFields: candidate.recommendedFields, ...(tagsUpdated ? { recommendedTags: candidate.recommendedTags, recommendedTagsText: undefined } : {}), refineInput: '', refining: false, accepted: false, refused: null } // new text: an old refusal no longer applies
         : r))
     } catch (err) {
       console.error('[Deck] rec refine failed:', err.message)
