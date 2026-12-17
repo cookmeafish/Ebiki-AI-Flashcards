@@ -1,7 +1,7 @@
 {
  "course": "security-plus-sy0-701",
  "format": 1,
- "rev": 11,
+ "rev": 12,
  "package": "1",
  "objectives": {
   "1.1": {
@@ -1266,6 +1266,187 @@
      "sig": "155b651",
      "slots": "d1d1s1s1S1A1S1S1----",
      "short": "Decommissioning has eight distinct decisions (what it is, the risk it reduces, a forgotten server, leased printers, the sanitization level, a leftover account, the first step, keys for cloud data); a ninth would repeat the deletion is not sanitization point of i2-5-decaf6ec.3 and i2-5-decaf6ec.7."
+    }
+   }
+  },
+  "3.1": {
+   "file": "q-3-1.json",
+   "rev": 1,
+   "cards": {
+    "i3-1-12406f1e": {
+     "sig": "1l54fy2",
+     "slots": "d1s1s1d1A1S1--------",
+     "short": "Declarative meaning (.0), scanning before deployment (.1), editing the file instead of the server (.2), the template that spreads one flaw everywhere (.3), a risky line in review (.4) and IaC versus containers (.5) are asked; secrets kept out of code and templates for copied settings are asked by i2-3-01cada93.7 and i2-3-01cada93.9."
+    },
+    "i3-1-17ca7779": {
+     "sig": "www1d8",
+     "slots": "d1s1D3--------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by i3-1-72170fc6.0, i3-1-f0fa565c.0, i3-1-9d816ccd.0, i3-1-8d1baaea.0, i3-1-3c8bd353.0, i3-1-daf6e87f.0, i3-1-3c464e9d.0, i3-1-c846fcfa.0, i3-1-27b1cde0.0 and i3-1-32c73a1a.0, each consideration on its own card."
+    },
+    "i3-1-19342eec": {
+     "sig": "1tbvgao",
+     "slots": "d1s1S1s1S1d1--------",
+     "short": "Type 1 (.0), Type 2 (.1), a snapshot from after a breach (.2), virtual machines versus containers for isolation (.3), who may change a golden image (.4) and what a snapshot holds (.5) are asked; escape is asked by i2-3-751d05b0.0 and i2-3-751d05b0.3, resource reuse by i2-3-f980ec9a.0 and i2-3-f980ec9a.1, and sprawl and hypervisor patching by i2-3-d7ef2ed9.3, and patching an old saved copy before service is asked by i3-4-4a34f17a.4."
+    },
+    "i3-1-199c531a": {
+     "sig": "5eoqoe",
+     "slots": "d1s1A1s1------------",
+     "short": "Its decisions are asked by its own i3-1-199c531a.0 (definition), i3-1-199c531a.1 (uptime blocking a fix), i3-1-199c531a.2 (reading an exceptions register) and i3-1-199c531a.3 (documenting and reviewing the exception), by i1-3-14ab29d1.6 (redundancy lets one unit be changed while the service keeps running, the root fix for an uptime block), by i2-2-52b7c44c.4 and i1-1-e28fd41b.9 (what compensating controls do and do not do), and a missing fix by the patch availability card (i3-1-e1913e3f.4), so no further distinct decision exists."
+    },
+    "i3-1-228f9bbd": {
+     "sig": "a4y8g1",
+     "slots": "d1--s1S1s1S1d1------",
+     "short": "Meaning (.0), the service mesh (.6), service-to-service authentication (.2), the API gateway (.3), the circuit breaker (.4) and design versus hosting (.5) are asked; one service failing while the rest work is the card's and chapter's own worked example, so no question retells it."
+    },
+    "i3-1-27b1cde0": {
+     "sig": "100g2fp",
+     "slots": "d1s1S1S1------------",
+     "short": "Its decisions are asked by i3-4-627a7b0d.0, i3-4-627a7b0d.2, i3-4-627a7b0d.3 and i3-4-627a7b0d.5 (backup power and redundant supplies) and i3-4-37be8c67.0 and i3-4-37be8c67.4 (power capacity and what a cloud move removes); four distinct power decisions remain here."
+    },
+    "i3-1-32c73a1a": {
+     "sig": "1gykivc",
+     "slots": "d1A1s1S1------------",
+     "short": "Its decisions are asked by i3-4-2c74369a.2 and i3-4-2c74369a.7 (adding processing on demand or by a larger machine) and i3-1-27b1cde0.1 (a device limit that is power rather than compute); four distinct compute decisions remain here."
+    },
+    "i3-1-3c464e9d": {
+     "sig": "97eb2b",
+     "slots": "d1s1S1S1------------",
+     "short": "Its decisions are asked by i3-4-0c39a8dc.5 (golden images ready to deploy), i3-1-9d816ccd.1 (rebuilding from a template), i3-1-12406f1e.3 (easy deployment spreads one flawed template everywhere), i3-1-12406f1e.1 (scanning each change before it deploys) and i3-1-4b64ee9c.1 (industrial systems are hard to change); four distinct deployment decisions remain here."
+    },
+    "i3-1-3c8bd353": {
+     "sig": "7hhccf",
+     "slots": "d1s1S1S1------------",
+     "short": "Its decisions are asked by i3-4-2c74369a.2, i3-4-2c74369a.3, i3-4-2c74369a.5, i3-4-2c74369a.6 and i3-4-2c74369a.7 (elasticity, forecasting, scaling out and up, a maximum size) and i3-4-37be8c67.2 (cloud quotas); four distinct scalability decisions remain here, and putting security agents into the build image is not taught on this card."
+    },
+    "i3-1-4b64ee9c": {
+     "sig": "sx43dj",
+     "slots": "S1D2A1--------------",
+     "short": "An overview whose decisions its child cards ask: its decisions are asked by i3-1-d4d98b74.1, i3-1-c5b49b60.1, i3-1-73745bd6.2, i3-1-75118be2.0, i3-1-c20a9533.2, i3-1-19342eec.3 and i3-1-73745bd6.3; its own three cover the patching order across the service models, the effect of spreading a system out and of specialized systems, and a line-by-line model comparison."
+    },
+    "i3-1-59565207": {
+     "sig": "hd5l5i",
+     "slots": "d1s1S1d2A1s1--------",
+     "short": "Meaning (.0), central policy for many sites (.1), a standby copy that is not decentralization (.2), the drawbacks of spreading out (.3), spotting the decentralized layer (.4) and splitting one rich target (.5) are asked; further items would repeat these decisions."
+    },
+    "i3-1-72170fc6": {
+     "sig": "1nrxec9",
+     "slots": "d1S1S1s1------------",
+     "short": "Its decisions are asked by i1-2-dddf60a9.0, i1-2-dddf60a9.6 and i1-2-dddf60a9.8 (the A in the CIA triad), i3-4-8f93d34f.2 and i1-2-dddf60a9.3 (improved by redundancy and failover), i3-4-8f93d34f.1 (higher uptime costs more) and i3-1-e8980629.4 (ICS puts availability first, after safety); four distinct decisions remain here."
+    },
+    "i3-1-73745bd6": {
+     "sig": "1ksykg8",
+     "slots": "d1s1S2s1d1----------",
+     "short": "Meaning (.0), control versus security (.1), the duties added over IaaS (.2), control over patch timing (.3) and the whole duty split (.4) are asked; its decisions are asked by i3-1-d4d98b74.2 for a private cloud that is not on-premises; slower scaling and recovery and the upfront cost belong to the scalability, ease of recovery and cost cards."
+    },
+    "i3-1-75118be2": {
+     "sig": "hnvkc9",
+     "slots": "d1s1S1s1----d1------",
+     "short": "Meaning (.0), the short-lived run (.6), the event source (.1), input checks (.2) and invocation logs (.3) are asked; its decisions are asked by i2-5-7397fe38.4 and i2-5-05529a99.1 for least privilege for a service identity, an event-run choice repeats .0, and pay-per-use cost belongs to the cost card, so none is asked again."
+    },
+    "i3-1-80f0f7b9": {
+     "sig": "1nd27wf",
+     "slots": "d1--S1S1----s1------",
+     "short": "Its decisions are asked by i2-5-a7bcfccc.5 (shared switches fail on one wrong setting), i2-5-a7bcfccc.2 (VLANs need filtering between them), i2-5-683f8625.2 (a broader earlier rule shadowing a deny), i2-4-2b3c7b1d.3 (segmentation limits how far a worm spreads) and i3-1-db898bcf.2 (the cheapest option per zone); its own ask the definition (i3-1-80f0f7b9.0), tag hopping (i3-1-80f0f7b9.2), audit scope (i3-1-80f0f7b9.3) and grouping systems by trust (i3-1-80f0f7b9.6), and a second level 1 definition would restate i3-1-80f0f7b9.2."
+    },
+    "i3-1-8d1baaea": {
+     "sig": "130ey4p",
+     "slots": "d1S1s1S1------------",
+     "short": "Its decisions are asked by i3-4-2c74369a.2 and i3-4-2c74369a.4 (paying only for capacity used, a budget for scaling), i3-4-8f93d34f.1 (availability balanced against cost), i3-4-fe0bb8ca.3 (the running cost of a second product) and i3-1-72170fc6.3 (choosing low cost when downtime is acceptable); four distinct cost decisions remain here."
+    },
+    "i3-1-9d816ccd": {
+     "sig": "1vnpxgk",
+     "slots": "d1S1s1S1------------",
+     "short": "Its decisions are asked by i3-4-0c39a8dc.0, i3-4-0c39a8dc.1, i3-4-0c39a8dc.2, i3-4-0c39a8dc.3, i3-4-0c39a8dc.4 and i3-4-0c39a8dc.5 (restores, recovery targets, test restores, order and golden images) and i3-4-8f93d34f.4 (a backup beside high availability); four distinct ease of recovery decisions remain here."
+    },
+    "i3-1-bc669c02": {
+     "sig": "1csvcb6",
+     "slots": "S1A1S2s1d1----------",
+     "short": "Who counts as a vendor (.4), the right to audit (.0), the breach notice term (.1), the exit plan (.2) and small add-ons (.3) are asked here; its decisions are asked by i2-2-7ed0784b.3, i2-2-7ed0784b.5 and i2-2-de32c64f.3 for assessment before connecting, least privilege and monitoring of vendor access."
+    },
+    "i3-1-c06713e4": {
+     "sig": "1bozbew",
+     "slots": "d1--s1s1S1----------",
+     "short": "Its decisions are asked by its own i3-1-c06713e4.0, i3-1-c06713e4.2, i3-1-c06713e4.3 and i3-1-c06713e4.4 (definition, the line with the air gap, cost, a device on two networks), by i2-5-a7bcfccc.5 (separate switches when one wrong setting on a shared switch could join two networks), i3-1-ef2db9e6.0 (the air gap definition, with an isolated network that keeps an internet link as its trap), i2-5-14e52b8f.2 (media still cross an unconnected network) and i3-1-db898bcf.2 (choosing it per zone); a further question would repeat one of these."
+    },
+    "i3-1-c20a9533": {
+     "sig": "1qzv6tr",
+     "slots": "d1s1S1s1A1s1S1d1----",
+     "short": "Namespaces (.0), control groups (.1), the shared kernel (.2), rebuilding instead of patching (.3), privileged mode (.4), trusted scanned images (.5), a minimal host (.6) and the meaning (.7) are asked; secrets kept out of code are asked by i2-3-01cada93.7, and grouping containers on hosts by sensitivity is the chapter's worked scenario, so no question retells it."
+    },
+    "i3-1-c5b49b60": {
+     "sig": "5w6p74",
+     "slots": "d1s1s1S1--A1d1------",
+     "short": "What the matrix is (.0), shared rows (.6), the operating system row in PaaS (.1), the network row in IaaS (.2), the application row in PaaS (.5) and encryption choices (.3) are asked; the duties that stay with the customer in every model are asked by i2-3-01cada93.2, and the physical layer by i3-1-73745bd6.2."
+    },
+    "i3-1-c846fcfa": {
+     "sig": "2oxy5l",
+     "slots": "d1s1S1S1A1----------",
+     "short": "Its decisions are asked by i2-3-72607afc.4 (accountability for outsourced data stays with the organization), i3-1-bc669c02.0 and i3-1-bc669c02.1 (vendor contract terms: a right-to-audit clause and a breach notice deadline); five distinct transference decisions remain here."
+    },
+    "i3-1-d0a513de": {
+     "sig": "1nxls3u",
+     "slots": "d1s1A1S1s1d1--------",
+     "short": "Meaning (.5), the consistency challenge (.0), link encryption (.1), the weak cloud host at the seam (.2), one monitoring platform (.3) and the on-premises half staying the owner's (.4) are asked; one identity source across both sides is asked by i3-4-08d9118e.4."
+    },
+    "i3-1-d111e6ae": {
+     "sig": "fef3q3",
+     "slots": "d1s1S1--d1----------",
+     "short": "Its decisions are asked by its own i3-1-d111e6ae.0 (definition), i3-1-d111e6ae.1 (physical probing in public places), i3-1-d111e6ae.2 (one device can be both embedded and IoT) and i3-1-d111e6ae.4 (the typical long life), and by i2-2-0ea4ef17.2 and i2-3-ad6a05c1.3 (disabling unused interfaces and services), i2-3-e7fa81f3.3 (traffic monitoring), i2-3-8784cc77.0 (firmware flaws) and i3-1-e1913e3f.2 (the update period at purchase)."
+    },
+    "i3-1-d1864274": {
+     "sig": "199n9oy",
+     "slots": "d1s1--d1A1s1--------",
+     "short": "Its decisions are asked by its own i3-1-d1864274.0 (definition), i3-1-d1864274.1 (predictable rather than fast), i3-1-d1864274.3 (minimal built-in security), i3-1-d1864274.4 (the spec line that shows timing) and i3-1-d1864274.5 (verified command senders); testing an update on a lab copy before it reaches devices in use is asked by i2-5-c983ca0e.1, and isolation and outside monitoring of a device that cannot host an agent by i2-2-52b7c44c.9 and i2-3-e7fa81f3.3, so no further distinct decision exists."
+    },
+    "i3-1-d26e9140": {
+     "sig": "109hv53",
+     "slots": "d1s1d1S2s1----------",
+     "short": "Its decisions are asked by its own i3-1-d26e9140.0 (what SDN is), i3-1-d26e9140.1 (the management plane), i3-1-d26e9140.2 (SDN versus SD-WAN), i3-1-d26e9140.3 (protecting the controller) and i3-1-d26e9140.4 (traffic still flowing through the switches); SDN against separate hardware is asked by i3-1-db898bcf.1, and one central point keeping the rules of many devices the same by i3-1-59565207.1, so a further question would repeat one of these."
+    },
+    "i3-1-d4d98b74": {
+     "sig": "1gvl3iv",
+     "slots": "d1S1s1s1S1A1d1------",
+     "short": "The deployment models are asked by .0, .2 and .3, the service models by .1, .5 and .6, and pooled tenant isolation by .4; who patches each layer belongs to the responsibility matrix card, hybrid and multi-provider picks to their own cards, and misconfiguration as the leading cloud risk is asked by i2-3-01cada93.0, i2-3-01cada93.1 and i2-3-01cada93.6."
+    },
+    "i3-1-daf6e87f": {
+     "sig": "1z0twy2",
+     "slots": "d1S1s1S1S1----------",
+     "short": "Its decisions are asked by i3-4-2c74369a.2 and i3-4-2c74369a.7 (scaling to keep up with load) and i3-1-32c73a1a.2 (compute that scales with traffic); five distinct responsiveness decisions remain here, and a sixth would repeat the scaling questions."
+    },
+    "i3-1-db898bcf": {
+     "sig": "yn1p8o",
+     "slots": "d1S1S1--------------",
+     "short": "Network infrastructure is an overview whose decisions its child cards ask: its decisions are asked by i3-1-c06713e4.0 (physical isolation), i3-1-ef2db9e6.0 (the air gap), i3-1-80f0f7b9.0 (logical segmentation) and i3-1-d26e9140.0 (software-defined networking); its own questions ask what it covers (.0), that SDN runs segments rather than strengthening them (.1) and mixing the options by zone (.2)."
+    },
+    "i3-1-dc07a854": {
+     "sig": "1w7iq07",
+     "slots": "s1s1S1d1d1----------",
+     "short": "Its decisions are asked by i2-2-d05d1d80.8 (changing cameras' factory logins) and i2-4-51bdc35c.3 (default-credential devices as botnet recruits); its own ask the definition (i3-1-dc07a854.3), typical weaknesses (i3-1-dc07a854.4), inventory first (i3-1-dc07a854.0), a reboot without a password change (i3-1-dc07a854.1) and Universal Plug and Play (i3-1-dc07a854.2), and buying from vendors that publish an update period is the patch availability card's decision (i3-1-e1913e3f.2)."
+    },
+    "i3-1-e1913e3f": {
+     "sig": "7yqqjx",
+     "slots": "d1s1s1--S1A1--------",
+     "short": "Its decisions are asked by its own i3-1-e1913e3f.0 (definition), i3-1-e1913e3f.1 (fix speed), i3-1-e1913e3f.2 (the support lifecycle before buying), i3-1-e1913e3f.4 (replacing the product as the root fix) and i3-1-e1913e3f.5 (reading a support table), by i2-3-0a880ba1.0 (a flaw known before its fix), and fixes that exist but cannot be applied by the inability to patch card (i3-1-199c531a.0 to i3-1-199c531a.3), so no further distinct decision exists."
+    },
+    "i3-1-e8980629": {
+     "sig": "su5p8t",
+     "slots": "d1s1S1A1d1S1s1------",
+     "short": "Seven decisions: definition (i3-1-e8980629.0), field site units (i3-1-e8980629.1), passive monitoring (i3-1-e8980629.2), the OT DMZ (i3-1-e8980629.3), safety-first priorities (i3-1-e8980629.4), separate OT accounts (i3-1-e8980629.5) and SCADA as the wide-area type (i3-1-e8980629.6); one-way gateways are the air-gapped card's (i3-1-ef2db9e6.2) and controls for a system its vendor will not certify are asked by i2-2-52b7c44c.9, so no further distinct decision exists."
+    },
+    "i3-1-ed0f0cd2": {
+     "sig": "wwiyze",
+     "slots": "d1s1S1A1------------",
+     "short": "Its decisions are asked by i3-4-8f93d34f.0 and i3-4-8f93d34f.2 (redundancy and a second server), i3-4-8f93d34f.1 (more nines cost more), i3-4-8f93d34f.4 (redundancy does not replace backups), i3-4-4d012c0f.1 and i3-4-4d012c0f.3 (against fault tolerance) and i3-1-72170fc6.2 (one server sets the ceiling); this card keeps the build order, the health check, how uptime is measured and the nines arithmetic."
+    },
+    "i3-1-ef2db9e6": {
+     "sig": "til6d2",
+     "slots": "d1--s1d1A1----------",
+     "short": "Its decisions are asked by i3-1-c06713e4.2 (a cabled isolated network is not air-gapped), i2-5-14e52b8f.2 (checking media at the crossing point) and its own i3-1-ef2db9e6.0 (definition), i3-1-ef2db9e6.2 (one-way transfer), i3-1-ef2db9e6.3 (manual fixes) and i3-1-ef2db9e6.4 (which system suits a gap); the insider limit is plain once a scene shows a person carrying data out, so a question on it would give its key away, and any other question repeats the crossing-point or manual-transfer decision."
+    },
+    "i3-1-f0fa565c": {
+     "sig": "16cnewc",
+     "slots": "d1S1S1s1------------",
+     "short": "Its decisions are asked by i3-4-fe0bb8ca.1 and i3-4-fe0bb8ca.5 (which failure diversity guards against and how to use it), i3-4-08d9118e.2 (surviving one provider), i3-4-4d012c0f.0 (fault-tolerant design), i3-1-228f9bbd.4 (one service failing without stopping the rest) and i3-1-72170fc6.0 (outcome against capability); four distinct decisions remain here."
     }
    }
   },

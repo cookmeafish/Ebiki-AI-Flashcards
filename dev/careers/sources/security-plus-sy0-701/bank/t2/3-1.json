@@ -1,0 +1,1978 @@
+{
+  "i3-1-4b64ee9c.0": {
+    "t2": "closest: none close (no earlier bank orders the service models by customer duty); differs: this asks how the patching load moves across the three models, a cross-model comparison no child question asks.",
+    "facts": [
+      "infrastructure as a service",
+      "platform as a service",
+      "software as a service"
+    ],
+    "decoys": {
+      "Platform, infrastructure, software": "a learner who thinks a platform leaves the customer more to patch than rented machines picks this",
+      "Platform, software, infrastructure": "a learner who thinks renting raw machines leaves the provider all the patching picks this",
+      "Infrastructure, software, platform": "a learner who thinks a finished application still leaves the customer patching picks this"
+    }
+  },
+  "i3-1-4b64ee9c.1": {
+    "t2": "closest: none close; differs: this pairs two cross-model effects (attack surface grows with distribution, specialized systems patch poorly) that no child question asks together.",
+    "facts": [],
+    "decoys": {
+      "Software as a service leaves the customer patching the OS": "a learner who thinks every cloud model leaves the customer the operating system picks this",
+      "Containers each run their own operating system kernel": "a learner who confuses containers with virtual machines picks this",
+      "A cloud move hands accountability for data to the provider": "a learner who thinks outsourcing the hosting outsources the data duty picks this"
+    }
+  },
+  "i3-1-4b64ee9c.2": {
+    "t2": "closest: none close (no earlier bank compares the hosting models line by line); differs: this asks which party patches below serverless code, which the serverless card questions here do not ask.",
+    "facts": [
+      "the summary covers four hosting models"
+    ],
+    "decoys": {
+      "Line 1": "a learner who thinks virtual machines share one operating system like containers picks this",
+      "Line 2": "a learner who believes each container brings its own kernel picks this",
+      "Line 4": "a learner who thinks a vendor secures on-premises hardware picks this"
+    }
+  },
+  "i3-1-d4d98b74.0": {
+    "t2": "closest: i3-4-08d9118e.0 (what multi-cloud means); differs: this asks the public deployment model against private, community and hybrid, which no earlier row defines. C10 warn (cloud): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "Used by one organization, on or off its premises": "a learner who mixes up private and public deployment picks this",
+      "Shared only by organizations with the same concerns": "a learner who thinks any shared cloud is public picks this",
+      "Two or more cloud types linked so data can move": "a learner who confuses mixing types with open use picks this"
+    }
+  },
+  "i3-1-d4d98b74.1": {
+    "t2": "closest: none close (no earlier bank asks which service model hands over the operating system); differs: the deciding fact is control of the guest operating system, unlike the chapter's platform scenario.",
+    "facts": [
+      "the lab must run its own hardened operating system",
+      "its own monitoring agent loads at boot"
+    ],
+    "decoys": {
+      "Platform as a service": "a learner who thinks deploying to a platform includes choosing its operating system picks this",
+      "Software as a service": "a learner who thinks any paid cloud service can be customized fully picks this",
+      "Function as a service": "a learner who confuses serverless functions with rented servers picks this"
+    }
+  },
+  "i3-1-d4d98b74.2": {
+    "t2": "closest: none close; differs: the deciding fact is one organization as the only user while a third party hosts it, the private versus on-premises confusion.",
+    "facts": [
+      "a hosting company runs the environment in its own facility",
+      "only the bank's divisions use it"
+    ],
+    "decoys": {
+      "Public cloud": "a learner who thinks any cloud in a provider's building is public picks this",
+      "Community cloud": "a learner who reads several divisions as several organizations picks this",
+      "Hybrid cloud": "a learner who thinks a third party running it makes it a mix picks this"
+    }
+  },
+  "i3-1-d4d98b74.3": {
+    "t2": "closest: none close; differs: the deciding fact is several organizations sharing one cloud for a shared rule, the opposite of .2's single user.",
+    "facts": [
+      "four agencies share it",
+      "they follow the same health records rules",
+      "set up for those four alone"
+    ],
+    "decoys": {
+      "Public cloud": "a learner who thinks a cloud shared by several organizations must be public picks this",
+      "Hybrid cloud": "a learner who reads several members as a mix of clouds picks this",
+      "Private cloud": "a learner who thinks any closed membership makes a cloud private picks this"
+    }
+  },
+  "i3-1-d4d98b74.4": {
+    "t2": "closest: i2-3-f980ec9a.0 (leftover data in reused resources); differs: this asks who owns tenant isolation under resource pooling, not the leak itself. C10 warn (servers): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the hardware is shared with other customers",
+      "she asks her team to prove the shared hardware keeps other workloads out"
+    ],
+    "decoys": {
+      "Separation is her team's job, set in its own settings": "a learner who thinks the customer configures every isolation layer picks this",
+      "Separation is the provider's job, with nothing to verify": "a learner who thinks a provider duty needs no checking by the customer picks this",
+      "Separation is her team's job, proven by scanning servers": "a learner who thinks testing its own servers proves tenant isolation picks this"
+    }
+  },
+  "i3-1-d4d98b74.5": {
+    "t2": "closest: none close; differs: this reads a service summary for the split that identifies software as a service, a model no earlier bank asks.",
+    "facts": [
+      "the firm controls accounts, sharing options and data",
+      "the provider runs application code, servers, network and storage"
+    ],
+    "decoys": {
+      "Infrastructure as a service": "a learner who thinks any rented cloud service is infrastructure picks this",
+      "Platform as a service": "a learner who confuses using a hosted app with deploying one picks this",
+      "Function as a service": "a learner who reads provider-run servers as serverless picks this"
+    }
+  },
+  "i3-1-d4d98b74.6": {
+    "t2": "closest: i3-1-d4d98b74.1 (infrastructure as a service for a team that hardens its own OS); differs: this defines platform as a service against the other service models, not which model hands over the operating system.",
+    "facts": [],
+    "decoys": {
+      "Rented machines on which the customer runs its own OS": "a learner who thinks any hosted platform hands over the operating system picks this",
+      "A finished application the customer only configures": "a learner who mixes up deploying an app with using one picks this",
+      "Servers the customer owns, placed in a provider's racks": "a learner who thinks any server in a provider's building is a managed platform picks this"
+    }
+  },
+  "i3-1-c5b49b60.0": {
+    "t2": "closest: i2-3-01cada93.2 (data, identities and configuration stay with the team); differs: this asks what the matrix itself is, not which duties stay with the customer. C10 warn (cloud): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "A list of which customers share each physical host": "a learner who confuses resource pooling records with duty tables picks this",
+      "A record of who approved each change to a system": "a learner who thinks any table of responsibility is change approval picks this",
+      "A chart of the four cloud deployment models": "a learner who mixes up deployment models with the duty split picks this"
+    }
+  },
+  "i3-1-c5b49b60.1": {
+    "t2": "closest: none close (no earlier bank reads the operating system row for a platform); differs: the deciding fact is the service model, platform, that moves the operating system to the provider.",
+    "facts": [
+      "the application runs on platform as a service",
+      "the flaw is in the operating system under the platform"
+    ],
+    "decoys": {
+      "The insurer's app team": "a learner who thinks the customer patches everything it runs on picks this",
+      "Northgate Cloud and the insurer together": "a learner who thinks the shared application row covers the operating system picks this",
+      "The insurer's server team": "a learner who maps operating systems to the customer's server staff by habit picks this"
+    }
+  },
+  "i3-1-c5b49b60.2": {
+    "t2": "closest: i2-2-0ea4ef17 rows (open ports as a threat vector); differs: this asks which party owns the network control row in infrastructure as a service, not whether an open port is a risk.",
+    "facts": [
+      "the server is rented in an infrastructure as a service account",
+      "the port is reachable from the whole internet"
+    ],
+    "decoys": {
+      "The network team at Larkspan": "a learner who thinks anything network related belongs to the provider picks this",
+      "Both the agency and Larkspan": "a learner who reads shared rows as belonging to whoever acts first picks this",
+      "The data center staff at Larkspan": "a learner who thinks the physical host owner sets its network rules picks this"
+    }
+  },
+  "i3-1-c5b49b60.3": {
+    "t2": "closest: i2-3-01cada93.2 (data, identities and configuration stay with the team when someone says the provider handles all security); differs: the deciding fact here is a provider-supplied encryption feature, which leaves the encryption decision with the customer.",
+    "facts": [
+      "the provider offers built-in encryption",
+      "she assumes the provider decides what is encrypted"
+    ],
+    "decoys": {
+      "The provider makes that choice, as maker of the feature": "a learner who thinks whoever supplies a tool owns its use picks this",
+      "The provider makes that choice once data leaves campus": "a learner who ties the duty to where data sits picks this",
+      "Both parties share that choice file by file": "a learner who reads a provider feature as a shared row picks this"
+    }
+  },
+  "i3-1-c5b49b60.5": {
+    "t2": "closest: i3-1-c5b49b60.1 (operating system row in platform as a service); differs: this reads the application row of a platform as a service matrix, which is shared, not the operating system row; the physical layer is left to i3-1-73745bd6.2.",
+    "facts": [
+      "the account is platform as a service",
+      "the consultant drafted the matrix"
+    ],
+    "decoys": {
+      "Row 1": "a learner who thinks a managed platform takes over the customer's data and accounts picks this",
+      "Row 3": "a learner who thinks the customer keeps the operating system on any platform picks this",
+      "Row 4": "a learner who thinks physical duties stay with the customer in the cloud picks this"
+    }
+  },
+  "i3-1-c5b49b60.6": {
+    "t2": "closest: i2-3-01cada93.2 (data, identities and configuration stay with the team); differs: this asks what a Shared row means, the split of one layer between both parties, not which duties are the customer's alone.",
+    "facts": [],
+    "decoys": {
+      "The provider owns it, and the customer only reviews it": "a learner who reads shared as the provider's with customer oversight picks this",
+      "Both parties secure the whole layer, each fully": "a learner who reads shared as both sides doing everything picks this",
+      "Neither party owns it until the contract names one": "a learner who reads shared as unassigned picks this"
+    }
+  },
+  "i3-1-d0a513de.0": {
+    "t2": "closest: i3-4-08d9118e.5 (a setup named hybrid rather than multi-cloud); differs: this asks the main hybrid security challenge, not which name fits a setup. C10 warn (cloud): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "Isolating tenants on the provider's shared hardware": "a learner who thinks hybrid means sharing hardware with other tenants picks this",
+      "Patching the operating systems the provider runs": "a learner who thinks the customer takes on provider layers in hybrid picks this",
+      "Securing the physical site of the cloud provider": "a learner who thinks hybrid makes the customer guard both sites picks this"
+    }
+  },
+  "i3-1-d0a513de.1": {
+    "t2": "closest: none close (no earlier bank asks how to protect a hybrid link); differs: the deciding fact is that only encryption protects the content, even on a private circuit. C10 warn (cloud, hospital): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the link runs over the internet",
+      "records cross readable by anyone on the path"
+    ],
+    "decoys": {
+      "A dedicated private circuit to the provider": "a learner who thinks a private line is the same as an encrypted one picks this",
+      "A firewall rule allowing only the cloud's addresses": "a learner who confuses filtering connections with protecting content picks this",
+      "Address translation at the hospital's edge": "a learner who thinks hiding addresses hides the data picks this"
+    }
+  },
+  "i3-1-d0a513de.2": {
+    "t2": "closest: i3-4-08d9118e.3 (one policy baseline across two providers with different defaults); differs: this reads rules to find the weak cloud host that turns the trusted hybrid link into a path inward.",
+    "facts": [
+      "the attacker reached an on-premises file server",
+      "the on-premises firewall trusts the cloud network",
+      "remote login on web-prod is limited to the office VPN"
+    ],
+    "decoys": {
+      "Rule 1": "a learner who blames the trusted link itself rather than the weak side picks this",
+      "Rule 2": "a learner who sees port 22 and stops reading the source range picks this",
+      "Rule 4": "a learner who thinks any internet-facing rule is equally loose picks this"
+    }
+  },
+  "i3-1-d0a513de.3": {
+    "t2": "closest: i2-3-01cada93.8 (logging of cloud API activity to find who changed a setting); differs: this asks for one platform across both environments, not whether a cloud action is logged at all.",
+    "facts": [
+      "on-premises sign-ins sit in one tool",
+      "cloud sign-ins sit in the provider console in another format",
+      "building one timeline takes days"
+    ],
+    "decoys": {
+      "Keeping each environment's logs for longer": "a learner who treats any logging improvement as the fix picks this",
+      "Turning on more detailed logging in the cloud": "a learner who thinks the cloud side simply logs too little picks this",
+      "Exporting the cloud logs to a file each month": "a learner who thinks copying logs out is the same as joining them picks this"
+    }
+  },
+  "i3-1-d0a513de.4": {
+    "t2": "closest: i3-4-08d9118e.5 (naming a split of own data center and public cloud as hybrid); differs: this asks who keeps the on-premises half's duties in a hybrid, not the name of the setup. C10 warn (cloud, cover, patching): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the website moved to a cloud provider",
+      "the database stayed on a server in the building"
+    ],
+    "decoys": {
+      "Cloud security tools now cover it in place of patching": "a learner who thinks cloud tooling replaces on-premises upkeep picks this",
+      "The provider patches it under the shared duty split": "a learner who applies the cloud duty split to on-premises systems picks this",
+      "The museum patches its apps, the provider its OS": "a learner who carries a platform split onto an on-premises server picks this"
+    }
+  },
+  "i3-1-d0a513de.5": {
+    "t2": "closest: i3-4-08d9118e.5 (hybrid versus multi-cloud for an own data center plus one public cloud); differs: no option here is a many-provider setup, so the deciding fact is own systems joined with a cloud against rented servers, an off-site private cloud and a community cloud.",
+    "facts": [],
+    "decoys": {
+      "A cloud used only by organizations with shared rules": "a learner who reads any shared cloud as a mix picks this",
+      "Servers rented from a provider, in its building": "a learner who thinks renting cloud servers is already a mix picks this",
+      "A cloud run for one organization in a provider's site": "a learner who reads an off-site private cloud as a mix picks this"
+    }
+  },
+  "i3-1-bc669c02.0": {
+    "t2": "closest: i2-2-7ed0784b.3 (run a risk assessment of a vendor with no questionnaire); differs: this asks the contract term that keeps a right to check controls after signing, not an assessment before it. C10 warn (contract, service): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the security team wants to examine the vendor's controls during the contract"
+    ],
+    "decoys": {
+      "A service level agreement for uptime": "a learner who thinks any service agreement covers security checks picks this",
+      "A data return term for the end of the contract": "a learner who mixes up exit terms with oversight terms picks this",
+      "A breach notification deadline": "a learner who thinks being told of breaches is the same as checking controls picks this"
+    }
+  },
+  "i3-1-bc669c02.1": {
+    "t2": "closest: none close (no earlier bank reads contract terms for breach notification); differs: the deciding fact is a breach notice that waits for a quarterly report, with no short deadline.",
+    "facts": [
+      "the terms are a draft before signing",
+      "breach notice comes in the vendor's quarterly service report"
+    ],
+    "decoys": {
+      "Term 1": "a learner who reads any uptime figure under the usual as a security gap picks this",
+      "Term 3": "a learner who reads any exit clause as a risk picks this",
+      "Term 4": "a learner who thinks any vendor staff access to customer data is a gap picks this"
+    }
+  },
+  "i3-1-bc669c02.2": {
+    "t2": "closest: i2-2-7ed0784b.9 (disable a vendor account when unused); differs: this asks what a contract exit plan holds (data back and access removed), not an idle account during the contract. C10 warn (contract): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the contract ends next month",
+      "the company moves to another provider"
+    ],
+    "decoys": {
+      "Adding a breach notice deadline to the old contract": "a learner who mixes up contract terms set at signing with exit steps picks this",
+      "Running a vendor risk assessment of the old vendor": "a learner who mixes up onboarding steps with exit steps picks this",
+      "Keeping the old vendor's access open for a handover month": "a learner who puts a smooth handover above closing access picks this"
+    }
+  },
+  "i3-1-bc669c02.3": {
+    "t2": "closest: i2-2-7ed0784b.3 (risk assessment before a vendor is connected); differs: the deciding fact is that the add-on is its own vendor, not covered by the platform's checks or by what it lacks. C10 warn (ticket): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the add-on is small and free",
+      "it can read every ticket"
+    ],
+    "decoys": {
+      "Rely on the ticket provider's audit report instead": "a learner who thinks the main provider's audit covers connected apps picks this",
+      "Approve it, since it holds no admin rights": "a learner who equates risk only with administrator rights picks this",
+      "Allow it, since the tickets hold no payment data": "a learner who equates sensitive data only with payment data picks this"
+    }
+  },
+  "i3-1-bc669c02.4": {
+    "t2": "closest: i2-2-7ed0784b.0 (third parties whose access or software opens a path, asked as a supply chain vector); differs: this asks which outside parties count as vendors in a cloud design, against tenants, hybrid links and template authors. C10 warn (cloud): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "Other tenants whose workloads share the same hardware": "a learner who confuses fellow tenants with suppliers picks this",
+      "Clouds linked to on-premises systems so data can move": "a learner who reads any outside environment as a vendor picks this",
+      "Teams that write the templates the cloud is built from": "a learner who thinks whoever builds the cloud is a vendor picks this"
+    }
+  },
+  "i3-1-12406f1e.0": {
+    "t2": "closest: i2-3-01cada93.9 (infrastructure as code templates for copied settings); differs: this asks what a declarative definition is, not why templates beat copied settings.",
+    "facts": [],
+    "decoys": {
+      "It lists the commands to run, in order": "a learner who thinks every automation file is a script of steps picks this",
+      "It records the changes made by hand on live systems": "a learner who confuses a change record with a definition picks this",
+      "It holds the passwords the systems will need": "a learner who thinks the file must carry everything a server needs picks this"
+    }
+  },
+  "i3-1-12406f1e.1": {
+    "t2": "closest: i2-3-ad6a05c1.5 (secure baselines checked automatically against drift); differs: the deciding fact is when the check runs, on the template change before deployment rather than on live systems. C10 warn (environment): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the change was merged into the template",
+      "every environment built from it exposed the port within an hour"
+    ],
+    "decoys": {
+      "Scanning the environments after each deployment": "a learner who does not see that the order of scanning matters picks this",
+      "Snapshotting each environment before deployments": "a learner who mixes up recovery with prevention picks this",
+      "Blocking manual changes on the live environments": "a learner who confuses preventing drift with preventing a bad template picks this"
+    }
+  },
+  "i3-1-12406f1e.2": {
+    "t2": "closest: i2-3-01cada93.9 (templates for projects that start from copied settings); differs: the deciding fact is a hand fix on a live server that the next deployment reverts. C10 warn (deployment): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the fix was made by hand on a live server",
+      "the next deployment restored the old setting"
+    ],
+    "decoys": {
+      "Snapshotting the server right after the fix": "a learner who thinks preserving a state makes it permanent picks this",
+      "Repeating the hand fix after each deployment": "a learner who accepts manual upkeep as normal picks this",
+      "Leaving that server out of future deployments": "a learner who thinks avoiding the tool avoids the problem picks this"
+    }
+  },
+  "i3-1-12406f1e.3": {
+    "t2": "closest: i2-3-01cada93.9 (templates for projects that start from copied settings); differs: this asks the risk the practice itself brings, one bad template spread everywhere; secrets in templates are left to i2-3-01cada93.7.",
+    "facts": [],
+    "decoys": {
+      "Memory one tenant used is handed to the next": "a learner who mixes up shared hosting risks with the risks of defining infrastructure in files picks this",
+      "Another customer's workload shares the same host": "a learner who mixes up multi-tenancy with infrastructure as code picks this",
+      "An outside provider's access opens a path inward": "a learner who reads any cloud risk as an infrastructure as code risk picks this"
+    }
+  },
+  "i3-1-12406f1e.4": {
+    "t2": "closest: i3-1-d0a513de.2 (a remote login rule open to any source); differs: here remote admin is limited and the risky line is missing encryption, one of the settings the chapter says template scans look for.",
+    "facts": [
+      "the change is a pull request to a template",
+      "the template builds the claims admin servers"
+    ],
+    "decoys": {
+      "Line 1": "a learner who reads any \"false\" as a missing protection picks this",
+      "Line 3": "a learner who reads any remote admin line as exposure picks this",
+      "Line 4": "a learner who thinks a short backup window is a security hole picks this"
+    }
+  },
+  "i3-1-12406f1e.5": {
+    "t2": "closest: none close; differs: the deciding fact is the line between building infrastructure and packaging apps, a confusion no earlier bank asks.",
+    "facts": [
+      "the manager expects portable app packages from infrastructure as code"
+    ],
+    "decoys": {
+      "It packages the apps but only for one cloud provider": "a learner who thinks the manager is only wrong about portability picks this",
+      "It packages the apps once a hypervisor is added": "a learner who confuses virtual machines with app packaging picks this",
+      "It records changes; serverless packages the apps": "a learner who mixes up serverless with containers picks this"
+    }
+  },
+  "i3-1-75118be2.0": {
+    "t2": "closest: none close (no earlier bank asks about serverless); differs: this defines serverless against the three service models.",
+    "facts": [],
+    "decoys": {
+      "Rented virtual machines whose OS the customer runs": "a learner who thinks any cloud server is serverless picks this",
+      "An always-on platform the team deploys apps to": "a learner who confuses a managed platform with event-run functions picks this",
+      "A finished application used through a browser": "a learner who thinks no servers to manage means no code at all picks this"
+    }
+  },
+  "i3-1-75118be2.1": {
+    "t2": "closest: none close; differs: the deciding fact is that the event source decides who can trigger serverless code.",
+    "facts": [
+      "the function runs when a file lands in the bucket",
+      "anyone with the link can upload",
+      "the link is printed on flyers"
+    ],
+    "decoys": {
+      "Encrypting the files stored in the bucket": "a learner who reaches for encryption for any storage risk picks this",
+      "Installing a monitoring agent on the function host": "a learner who carries server habits into serverless picks this",
+      "Validating each file the function receives": "a learner who treats input checks as access control picks this"
+    }
+  },
+  "i3-1-75118be2.2": {
+    "t2": "closest: none close; differs: the deciding fact is that queue events from partners can carry hostile data, so the function validates input itself. C10 warn (messages, queue): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the queue is internal",
+      "partner firms can post to it"
+    ],
+    "decoys": {
+      "Encrypting the queue's messages at rest": "a learner who reaches for encryption for any data risk picks this",
+      "Relying on the provider to filter message content": "a learner who thinks the provider screens customer data picks this",
+      "Rotating the function's credentials each day": "a learner who treats credential hygiene as input safety picks this"
+    }
+  },
+  "i3-1-75118be2.3": {
+    "t2": "closest: i2-3-01cada93.8 (logging of cloud API activity); differs: this asks where the run record of a serverless function lives when no host exists, not who changed a setting. C10 warn (function): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the function issued odd refunds",
+      "a record of each run is needed"
+    ],
+    "decoys": {
+      "The web server log in front of the shop": "a learner who reaches for the nearest log picks this",
+      "The payment processor's daily refund report": "a learner who looks for refund records rather than run records picks this",
+      "A packet capture on the function's network interface": "a learner who reaches for network capture when host logs are missing picks this"
+    }
+  },
+  "i3-1-75118be2.6": {
+    "t2": "closest: none close; differs: this asks the short-lived run environment of a function, not who patches it (.0 defines the model). C10 warn (function): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "A long-running server that the customer patches": "a learner who thinks every function lives on a customer server picks this",
+      "An always-on platform that waits between requests": "a learner who mixes up a managed platform with event-run functions picks this",
+      "A shared host where each function stays loaded for good": "a learner who expects code to stay resident like a service picks this"
+    }
+  },
+  "i3-1-228f9bbd.0": {
+    "t2": "closest: none close (no earlier bank asks about microservices); differs: this defines the design against monolith, serverless and infrastructure as code.",
+    "facts": [],
+    "decoys": {
+      "One deployable unit that holds every function": "a learner who mixes up the design with its opposite picks this",
+      "Functions that run only when an event triggers them": "a learner who confuses an app design with a hosting model picks this",
+      "Files that define the servers an app runs on": "a learner who mixes up infrastructure files with app design picks this"
+    }
+  },
+  "i3-1-228f9bbd.2": {
+    "t2": "closest: none close; differs: the deciding fact is unchecked calls between internal services, which no earlier bank asks.",
+    "facts": [
+      "any internal service can call payroll",
+      "no credential is presented"
+    ],
+    "decoys": {
+      "Rate limiting calls to the payroll service": "a learner who treats volume limits as access control picks this",
+      "A circuit breaker in front of the payroll service": "a learner who confuses failure handling with access control picks this",
+      "Moving every service onto one subnet": "a learner who thinks closeness on the network is protection picks this"
+    }
+  },
+  "i3-1-228f9bbd.3": {
+    "t2": "closest: none close; differs: the deciding fact is outside clients calling many services directly, unlike .2 (calls between internal services). C10 warn (services): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the app calls 30 services directly over the internet",
+      "each service has its own sign-in check"
+    ],
+    "decoys": {
+      "A service mesh between the internal services": "a learner who mixes up the inside of the app with its entry point picks this",
+      "A load balancer in front of each service": "a learner who thinks any front-end device unifies access picks this",
+      "A circuit breaker on each service": "a learner who confuses resilience features with access features picks this"
+    }
+  },
+  "i3-1-228f9bbd.4": {
+    "t2": "closest: none close; differs: the deciding fact is a slow service dragging down its caller, unlike .1 (a fully failed service that others survive). C10 warn (bookstore, checkout): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "inventory became slow",
+      "checkout requests piled up waiting",
+      "checkout failed too"
+    ],
+    "decoys": {
+      "Rate limiting on calls from outside clients": "a learner who reads any overload as a flood picks this",
+      "An API gateway in front of the bookstore": "a learner who credits the gateway with every resilience job picks this",
+      "Mutual TLS between checkout and inventory": "a learner who mixes up securing a call with containing failure picks this"
+    }
+  },
+  "i3-1-228f9bbd.5": {
+    "t2": "closest: none close; differs: the deciding fact is that the design and the hosting are separate choices, a confusion no earlier bank asks. C10 warn (containers): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the manager links microservices to containers"
+    ],
+    "decoys": {
+      "The design requires containers to run": "a learner who equates the design with its most common host picks this",
+      "The design requires serverless functions instead": "a learner who thinks small services must be functions picks this",
+      "The design is itself a hosting model, like serverless": "a learner who confuses an app design with a hosting model picks this"
+    }
+  },
+  "i3-1-228f9bbd.6": {
+    "t2": "closest: i3-1-228f9bbd.3 (an API gateway for outside clients); differs: this defines the mesh, which secures traffic between services, with the gateway as a decoy rather than the key. C10 warn (service): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "One entry point that outside clients call": "a learner who mixes up the outside entry point with traffic between services picks this",
+      "A switch that stops calls to a failing service": "a learner who mixes up failure handling with securing traffic picks this",
+      "A cap on how many calls a client may make": "a learner who mixes up volume limits with access policy picks this"
+    }
+  },
+  "i3-1-73745bd6.0": {
+    "t2": "closest: none close (no earlier bank defines on-premises); differs: this defines on-premises against private cloud, infrastructure as a service and hybrid. C10 warn (premises): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "A cloud used by one organization, on or off its premises": "a learner who treats private cloud and on-premises as the same picks this",
+      "Servers rented from a provider in the provider's building": "a learner who thinks controlling the operating system means owning the site picks this",
+      "Own servers linked with a cloud so data can move": "a learner who mixes up keeping some systems in house with a hybrid picks this"
+    }
+  },
+  "i3-1-73745bd6.1": {
+    "t2": "closest: none close; differs: the deciding fact is control versus security, a confusion no earlier bank asks.",
+    "facts": [
+      "the board member claims own data center is more secure than any cloud"
+    ],
+    "decoys": {
+      "More controllable, and so more secure behind locked doors": "a learner who equates control and physical custody with security picks this",
+      "Less secure, unless it copies the provider's tools": "a learner who flips the board member's claim picks this",
+      "Equally secure, as long as both pass an audit": "a learner who thinks hosting changes nothing about duties picks this"
+    }
+  },
+  "i3-1-73745bd6.2": {
+    "t2": "closest: i3-1-c5b49b60.4 (duties that stay after a move to software as a service); differs: this asks which duties are added by staying on-premises compared with infrastructure as a service, the physical and hardware rows.",
+    "facts": [
+      "the choice is on-premises instead of infrastructure as a service"
+    ],
+    "decoys": {
+      "Patching the guest operating systems": "a learner who thinks infrastructure as a service hands over operating system patching picks this",
+      "Deciding who may open patient images": "a learner who thinks access control moves to the provider picks this",
+      "Classifying the images it stores": "a learner who thinks data duties follow the hardware picks this"
+    }
+  },
+  "i3-1-73745bd6.3": {
+    "t2": "closest: none close (the chapter scene is physical custody and location; batch B's patch availability asks whether a vendor ships fixes); differs: the deciding fact is control over when the hardware layer is patched.",
+    "facts": [
+      "the firmware and hypervisor version must stay fixed until a new validation"
+    ],
+    "decoys": {
+      "Rented servers on a host reserved for the lab": "a learner who equates a host reserved for one customer with owning it picks this",
+      "A managed platform the lab deploys its test code to": "a learner who thinks a platform hands over its lower layers picks this",
+      "A software as a service test platform": "a learner who thinks a specialist service gives more control picks this"
+    }
+  },
+  "i3-1-73745bd6.4": {
+    "t2": "closest: i3-1-73745bd6.2 (duties added compared with infrastructure as a service); differs: this asks the whole on-premises split as a definition against the three cloud splits, not which two named duties are added.",
+    "facts": [],
+    "decoys": {
+      "The provider secures the site; the organization runs the OS": "a learner who confuses owning servers with renting them picks this",
+      "The organization keeps only its data and its accounts": "a learner who reverses the two ends of the range picks this",
+      "The organization secures only the code it deploys": "a learner who thinks own hosting means only own code picks this"
+    }
+  },
+  "i3-1-59565207.0": {
+    "t2": "closest: none close (no earlier bank asks about decentralized designs); differs: this defines decentralized against centralized, hybrid and microservices.",
+    "facts": [],
+    "decoys": {
+      "Control held in one place that every site relies on": "a learner who mixes up the two ends of the trade-off picks this",
+      "Workloads split between an own data center and a cloud": "a learner who reads spreading across places as decentralization picks this",
+      "Small services that call each other over APIs": "a learner who equates many parts with spread authority picks this"
+    }
+  },
+  "i3-1-59565207.1": {
+    "t2": "closest: none close; differs: the deciding fact is inconsistent rules nobody can see, which central policy fixes; it asks only the policy layer, not where processing runs.",
+    "facts": [
+      "60 hotels set their own rules",
+      "headquarters cannot say which rules apply where"
+    ],
+    "decoys": {
+      "Each hotel's manager sets them, with a yearly review": "a learner who thinks oversight on top of local control is enough picks this",
+      "Each hotel copies the rules by hand from a template": "a learner who thinks a shared starting point keeps sites consistent picks this",
+      "A regional office per country holds the rules": "a learner who thinks fewer holders is the same as one picks this"
+    }
+  },
+  "i3-1-59565207.2": {
+    "t2": "closest: i3-4-8f93d34f rows (high availability designs); differs: the deciding fact is that a standby copy adds availability without spreading authority, the decentralization confusion.",
+    "facts": [
+      "the standby is a copy of the central ledger server"
+    ],
+    "decoys": {
+      "Decentralized, since two servers now hold the ledger": "a learner who counts copies as spread authority picks this",
+      "Decentralized only if the copy sits in another city": "a learner who thinks distance decides decentralization picks this",
+      "Hybrid, since the ledger now has two locations": "a learner who reads two locations as hybrid picks this"
+    }
+  },
+  "i3-1-59565207.3": {
+    "t2": "closest: none close; differs: this asks the costs of decentralizing, while .1 asks the fix for inconsistent rules and .2 the availability confusion.",
+    "facts": [],
+    "decoys": {
+      "Weaker encryption on the links between nodes": "a learner who thinks more links mean weaker links picks this",
+      "More data exposed by a single break-in": "a learner who reverses which design exposes more per break-in picks this",
+      "More downtime when one site goes down": "a learner who thinks spreading out makes each loss worse picks this"
+    }
+  },
+  "i3-1-59565207.4": {
+    "t2": "closest: none close; differs: this reads a design for the one decentralized layer, local sign-in, beside centrally run logs, sales and policy, which is not the chapter's offline store sales scene.",
+    "facts": [
+      "four layers of one ticketing design"
+    ],
+    "decoys": {
+      "Line 2": "a learner who reads data coming from many sites as decentralized picks this",
+      "Line 3": "a learner who reads sales at many cinemas as decentralized picks this",
+      "Line 4": "a learner who reads reaching all sites as spread control picks this"
+    }
+  },
+  "i3-1-59565207.5": {
+    "t2": "closest: i3-1-59565207.2 (a standby copy is availability, not decentralization); differs: the deciding fact is one rich target, so the data is spread to cut what a break-in reaches; unlike the chapter scene, the driver is breach exposure, not a failed link. C10 warn (central, department): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "one central server holds every department's records",
+      "one break-in there would expose all of them"
+    ],
+    "decoys": {
+      "Add a standby copy of the central server": "a learner who mixes up availability with spreading exposure picks this",
+      "Give each department its own login to that server": "a learner who mixes up user access limits with what a server holds picks this",
+      "Move that server to a provider's data center": "a learner who thinks moving to a provider splits the data picks this"
+    }
+  },
+  "i3-1-c20a9533.0": {
+    "t2": "closest: none close (no earlier bank asks about container isolation features); differs: this asks the visibility feature, namespaces.",
+    "facts": [],
+    "decoys": {
+      "Control groups": "a learner who mixes up the two kernel features picks this",
+      "A container image": "a learner who thinks the package defines isolation picks this",
+      "The container engine's registry": "a learner who confuses image storage with runtime isolation picks this"
+    }
+  },
+  "i3-1-c20a9533.1": {
+    "t2": "closest: none close; differs: the deciding fact is resource starvation, the opposite need from .0 (visibility). C10 warn (container): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "one container used most CPU and memory",
+      "the others stalled"
+    ],
+    "decoys": {
+      "Namespaces": "a learner who mixes up visibility limits with resource limits picks this",
+      "Image scanning": "a learner who reaches for scanning for any container problem picks this",
+      "Running the container as a non-root user": "a learner who equates less privilege with less resource use picks this"
+    }
+  },
+  "i3-1-c20a9533.2": {
+    "t2": "closest: i2-3-751d05b0.0 (a virtual machine escape breaks out to the host); differs: this asks the reach of a shared-kernel flaw across containers, not a hypervisor escape. C10 warn (built, images): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the flaw is in the Linux kernel",
+      "the host runs 80 containers from many images"
+    ],
+    "decoys": {
+      "The ones built from outdated images": "a learner who thinks image age decides a kernel risk picks this",
+      "Any that run as root": "a learner who thinks only privileged containers touch the kernel picks this",
+      "Ones with open network ports": "a learner who equates risk with network exposure picks this"
+    }
+  },
+  "i3-1-c20a9533.3": {
+    "t2": "closest: i2-3-d7ef2ed9.3 (patch the hypervisors); differs: the deciding fact is that a container is fixed by rebuilding its image, not patched in place. C10 warn (library): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the scan found a vulnerable library",
+      "the container serves public web pages"
+    ],
+    "decoys": {
+      "Open a shell in the container and update the library": "a learner who carries in-place patching habits into containers picks this",
+      "Restart the container from the same image": "a learner who thinks a restart refreshes the software picks this",
+      "Snapshot the container, then update it": "a learner who reaches for a snapshot before any change picks this"
+    }
+  },
+  "i3-1-c20a9533.4": {
+    "t2": "closest: none close (no earlier bank asks container run settings); differs: the deciding fact is privileged mode, not an open port.",
+    "facts": [
+      "four containers on one host",
+      "all run as user app"
+    ],
+    "decoys": {
+      "Line 1": "a learner who equates an internet port with host access picks this",
+      "Line 3": "a learner who mixes up a resource limit with host access picks this",
+      "Line 4": "a learner who guesses by the busiest service picks this"
+    }
+  },
+  "i3-1-c20a9533.5": {
+    "t2": "closest: i2-3-1e399052.2 (integrity checks on what arrives from suppliers); differs: the deciding fact is an unknown container image source, asked as a container practice.",
+    "facts": [
+      "the base image is on a public site",
+      "posted by an unknown account"
+    ],
+    "decoys": {
+      "Run it in its own namespace": "a learner who thinks isolation makes an unknown image safe picks this",
+      "Cap its processor and memory with control groups": "a learner who mixes up resource limits with image checks picks this",
+      "Choose it if its download count is high": "a learner who treats popularity as a sign of safety picks this"
+    }
+  },
+  "i3-1-c20a9533.6": {
+    "t2": "closest: none close; differs: the deciding fact is the choice of host operating system for containers.",
+    "facts": [
+      "the cluster is new and runs containers"
+    ],
+    "decoys": {
+      "A general-purpose OS with every update applied": "a learner who equates fully patched with smallest target picks this",
+      "A minimal install of a general-purpose OS": "a learner who equates a trimmed install with a container-specific host picks this",
+      "A full server OS with antivirus scanning all containers": "a learner who thinks more security software shrinks the attack surface picks this"
+    }
+  },
+  "i3-1-c20a9533.7": {
+    "t2": "closest: none close (no earlier bank defines containers); differs: this defines the package-on-a-shared-kernel model against serverless, infrastructure as code and microservices.",
+    "facts": [],
+    "decoys": {
+      "Code run on events, on servers the provider runs": "a learner who mixes up two light hosting models picks this",
+      "Files that define the servers an environment runs on": "a learner who mixes up building infrastructure with packaging apps picks this",
+      "One app split into small services that call each other": "a learner who equates the design with its common host picks this"
+    }
+  },
+  "i3-1-19342eec.0": {
+    "t2": "closest: i2-3-d7ef2ed9.0 (what virtualization vulnerabilities are); differs: this asks the Type 1 hypervisor, which no earlier bank asks.",
+    "facts": [],
+    "decoys": {
+      "It runs as an app on a normal host operating system": "a learner who mixes up the two hypervisor types picks this",
+      "It runs apps that share one kernel on the host": "a learner who confuses containers with virtual machines picks this",
+      "It runs inside a guest to host more guests": "a learner who mixes up nesting with the hypervisor types picks this"
+    }
+  },
+  "i3-1-19342eec.1": {
+    "t2": "closest: none close; differs: the deciding fact is guests beside the desktop's own apps, the opposite case from .0's bare metal definition.",
+    "facts": [
+      "three guest systems on the students' own laptops",
+      "the browser and email keep running"
+    ],
+    "decoys": {
+      "A Type 1 hypervisor": "a learner who thinks the server type fits every machine picks this",
+      "Containers on the laptop": "a learner who thinks containers carry their own systems picks this",
+      "Serverless functions": "a learner who thinks any cloud model replaces local guests picks this"
+    }
+  },
+  "i3-1-19342eec.2": {
+    "t2": "closest: none close (no earlier bank asks what to do with a snapshot taken after a compromise); differs: the deciding fact is the snapshot's timing after the breach. C10 warn (virtual): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "the snapshot was taken two days after the attacker got in"
+    ],
+    "decoys": {
+      "As the restore point to bring the service back": "a learner who sees any snapshot as a safe restore point picks this",
+      "As the base image for new virtual machines": "a learner who treats any saved image as a clean template picks this",
+      "As a test bed for the next patch release": "a learner who thinks an old copy is harmless for testing picks this"
+    }
+  },
+  "i3-1-19342eec.3": {
+    "t2": "closest: i2-3-751d05b0.5 (give a vault its own physical servers apart from public VMs); differs: this asks which of the shared-hardware options isolates most, virtual machines over containers. C10 warn (processor, server): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "two client firms on one physical server",
+      "strongest isolation wanted"
+    ],
+    "decoys": {
+      "Separate containers in their own namespaces": "a learner who thinks namespaces equal a hypervisor boundary picks this",
+      "Separate user accounts on one server OS": "a learner who thinks file permissions isolate whole workloads picks this",
+      "Separate processes with their own processor limits": "a learner who mixes up resource limits with isolation picks this"
+    }
+  },
+  "i3-1-19342eec.4": {
+    "t2": "closest: i3-3-d363f9b9.3 (public files still limited in who may change them); differs: that asks which control a public label calls for, this asks what fixes a golden image any staff member can alter, which every new server copies. C10 warn (share): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [
+      "every new server is built from the golden image",
+      "the image sits on a file share all 400 staff can write to"
+    ],
+    "decoys": {
+      "Patching the image before each build": "a learner who treats patching as the only duty an image has picks this",
+      "Encrypting the share that holds the image": "a learner who treats encryption as control over who may write picks this",
+      "Logging every change made to the image": "a learner who mixes up recording a change with preventing it picks this"
+    }
+  },
+  "i3-1-19342eec.5": {
+    "t2": "closest: i3-1-19342eec.2 (a snapshot taken after a compromise used for forensics); differs: this asks what a snapshot contains, not how to use one from after a breach. C10 warn (machine): the stem word recurs only in a wrong option, which draws a test-wise reader toward a decoy, never to the key, so it is not a tell.",
+    "facts": [],
+    "decoys": {
+      "The machine's settings, never its data": "a learner who thinks a snapshot is a small config file picks this",
+      "The changes since the last backup alone": "a learner who mixes up snapshots with backup types picks this",
+      "A list of the programs installed": "a learner who thinks a snapshot is an inventory picks this"
+    }
+  },
+  "i3-1-db898bcf.0": {
+    "t2": "closest: none close (no earlier bank asks what network infrastructure is as an architecture model); differs: this asks the definition, against other network-related controls (sign-in, encryption, monitoring).",
+    "facts": [],
+    "decoys": {
+      "How users prove who they are before using the network": "a learner who reads infrastructure as everything that touches the network picks this",
+      "How traffic is encrypted as it crosses the network": "a learner who confuses protecting traffic with separating networks picks this",
+      "How the network's traffic is watched for attacks": "a learner who takes infrastructure to mean any control applied to the network picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation vs logical segmentation vs SDN (comparison)\""
+  },
+  "i3-1-db898bcf.1": {
+    "t2": "closest: none close (no earlier bank compares SDN with separate hardware); differs: this corrects the belief that SDN is a stronger form of separation; no 3.1 question of this batch asks SDN's place on the strength scale.",
+    "facts": [
+      "claims network moves to SDN",
+      "archive network runs on its own switches and cables",
+      "claim: SDN will be more strongly separated"
+    ],
+    "decoys": {
+      "SDN is a stronger kind, since one controller sets every rule": "a learner who equates central control with stronger separation picks this",
+      "SDN is a weaker kind, since it removes the data plane": "a learner who thinks separating the planes removes the data plane picks this",
+      "SDN is a way to air-gap segments, only faster to change": "a learner who reads software control as a form of full isolation picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation vs logical segmentation vs SDN (comparison)\"; RFC 7426 section 3.1 (control, forwarding and management planes)"
+  },
+  "i3-1-db898bcf.2": {
+    "t2": "closest: none close; differs: this asks whether one site should use a single separation option everywhere, which no earlier bank asks; the chapter's utility scenario names the two options for two given systems, while this corrects a one-option-for-all policy.",
+    "facts": [
+      "one option for every network on site",
+      "children's hospital campus"
+    ],
+    "decoys": {
+      "Physical isolation, since a rule slip could expose any zone": "a learner who thinks the strongest option is always the safest choice picks this",
+      "Logical segmentation, since the switches can carry all zones": "a learner who chooses on cost alone picks this",
+      "A mix, since SDN suits the most critical zones best": "a learner who takes the newest, most central option for the strongest picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation vs logical segmentation vs SDN (comparison)\""
+  },
+  "i3-1-c06713e4.0": {
+    "t2": "closest: none close (no earlier bank asks what physical isolation is); differs: this asks the definition against other kinds of separation (application parts, cloud tenants, zones filtered on shared switches); i2-5-a7bcfccc asks segmentation as a mitigation, not this line.",
+    "facts": [],
+    "decoys": {
+      "Separate services that together make up one application": "a learner who reads any separation of parts as network isolation picks this",
+      "Separate customers on hardware a provider shares out": "a learner who confuses separate accounts on shared hardware with separate hardware picks this",
+      "Zones on shared switches, filtered between them": "a learner who reads any separation of zones as physical isolation picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-c06713e4.2": {
+    "t2": "closest: none close; differs: this separates physical isolation from its extreme form, the air gap, by a link between two isolated networks, which no earlier bank asks. The decoy naming the office side is a deliberate lure: it judges the air gap by the office network alone, the mistake under test.",
+    "facts": [
+      "own switches and cables",
+      "nothing on the office side connects",
+      "one maintenance cable to the burner control network"
+    ],
+    "decoys": {
+      "It is not isolated at all, since any cable ends isolation": "a learner who thinks any link at all ends physical isolation picks this",
+      "It is air-gapped, since no office device can reach it": "a learner who judges an air gap only by the office network picks this",
+      "It is air-gapped, since both linked networks are isolated": "a learner who thinks linking isolated networks keeps the gap picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-c06713e4.3": {
+    "t2": "closest: none close; differs: this asks the cost and management drawback of physical isolation, while this card's other questions ask its definition and its line with the air gap; i2-5-a7bcfccc.5 asks its strength against one wrong setting on a shared switch.",
+    "facts": [
+      "twelve departments",
+      "each its own physically isolated network"
+    ],
+    "decoys": {
+      "Crafted tags could still carry traffic between the networks": "a learner who carries a weakness of shared switches over to separate hardware picks this",
+      "One controller will become a target for every department": "a learner who expects every separation design to depend on one central device picks this",
+      "Every update will have to be carried in by hand on media": "a learner who treats every physically isolated network as air-gapped picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-c06713e4.4": {
+    "t2": "closest: i3-1-c06713e4.2 (a cable to another isolated network keeps isolation from the office but ends the air gap); differs: here a laptop on both the control network and the office Wi-Fi joins the network to the office itself, so it is not isolated at all; i2-5-a7bcfccc.5 asks a shared switch, not a device on two networks.",
+    "facts": [
+      "own switches and cables, none connect to the office network",
+      "one engineering laptop plugged into the kiln network",
+      "the laptop is also joined to the office Wi-Fi"
+    ],
+    "decoys": {
+      "It is not air-gapped, but its own hardware keeps it isolated": "a learner who judges isolation by the switches and cables alone picks this",
+      "It is isolated, since a laptop is not network equipment": "a learner who thinks only switches and cables can join networks picks this",
+      "It is air-gapped, since no cable runs to the office": "a learner who counts only cables as links picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-ef2db9e6.0": {
+    "t2": "closest: none close (2.2 asks unsecure networks and removable devices, not what an air gap is); differs: this asks the definition against connected neighbors, including physical isolation that keeps an outside link.",
+    "facts": [],
+    "decoys": {
+      "One on its own network switches that keeps an internet link": "a learner who equates any network on its own hardware with an air gap picks this",
+      "One whose services run on hardware a provider shares out": "a learner who confuses where systems are hosted with how they are cut off picks this",
+      "One split into zones whose traffic is filtered between them": "a learner who reads any separation between zones as an air gap picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-ef2db9e6.2": {
+    "t2": "closest: none close (no earlier bank asks one-way transfer); differs: the deciding fact is that traffic may only leave the isolated network.",
+    "facts": [
+      "control network on its own switches and cables, linked to nothing",
+      "readings must now reach the business network every hour",
+      "flow only away from the turbines"
+    ],
+    "decoys": {
+      "An access list allowing only outbound traffic": "a learner who equates outbound-only filter rules with one-way flow picks this",
+      "Monitoring the link for traffic toward the turbines": "a learner who confuses detecting a flow with preventing it picks this",
+      "Encryption of the readings as they cross the link": "a learner who confuses protecting the data with limiting its direction picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\"; NIST SP 800-82 Rev. 3 appendix E.1.2 (unidirectional gateways, data diodes)"
+  },
+  "i3-1-ef2db9e6.3": {
+    "t2": "closest: none close; differs: this asks the operational cost of an air gap (manual updates), while i2-5-14e52b8f.2 asks checking media at the crossing point.",
+    "facts": [],
+    "decoys": {
+      "It pulls fixes from an update server in the office": "a learner who forgets that an air gap removes every network path picks this",
+      "It is protected from malware on removable drives": "a learner who believes an air gap covers every way in picks this",
+      "It can be patched remotely over a one-way link": "a learner who thinks a one-way link lets fixes in picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-ef2db9e6.4": {
+    "t2": "closest: none close; differs: this asks which system can bear an air gap's manual transfer, by its links; .3 asks the update cost for any air-gapped network.",
+    "facts": [
+      "four systems",
+      "pharmacy robot needs live orders",
+      "archive read on site, loaded twice a year",
+      "nurse call alerts phones",
+      "analyzers post results"
+    ],
+    "decoys": {
+      "Line 1": "a learner who picks the most sensitive system without weighing its links picks this",
+      "Line 3": "a learner who picks a safety-related system for isolation regardless of its links picks this",
+      "Line 4": "a learner who thinks medical data must always be air-gapped picks this"
+    },
+    "src": "card and chapter d3 section \"Physical isolation and air-gapped networks\""
+  },
+  "i3-1-80f0f7b9.0": {
+    "t2": "closest: i3-3-a3ea2955.0 (data segmentation: keeping data of different sensitivity apart); differs: this asks the network form on shared hardware against physical isolation, air gap and SDN.",
+    "facts": [],
+    "decoys": {
+      "Separate networks, each built on its own switches and cables": "a learner who confuses logical with physical separation picks this",
+      "A network with no link to any other network at all": "a learner who takes segmentation to mean cutting a network off picks this",
+      "A controller that programs how every switch forwards traffic": "a learner who confuses managing segments centrally with the segments picks this"
+    },
+    "src": "card and chapter d3 section \"Logical segmentation (VLANs, subnets and access control lists)\""
+  },
+  "i3-1-80f0f7b9.2": {
+    "t2": "closest: none close (no earlier bank asks VLAN hopping); differs: this reads a test result as the shared-hardware weakness of logical segmentation; .1 asks the missing rules between VLANs, and the physical isolation card asks choosing separate hardware for a requirement.",
+    "facts": [
+      "tester on the visitor VLAN",
+      "crafted VLAN tags",
+      "frames arrive on the crew scheduling VLAN"
+    ],
+    "decoys": {
+      "Its zones depend on one central controller": "a learner who mixes up the weaknesses of SDN and logical segmentation picks this",
+      "Its zones run on software with no vendor support": "a learner who blames any crossing on missing patches picks this",
+      "Its zones share one address range across the airline": "a learner who blames addressing for traffic crossing between VLANs picks this"
+    },
+    "src": "card and chapter d3 section \"Logical segmentation (VLANs, subnets and access control lists)\""
+  },
+  "i3-1-80f0f7b9.3": {
+    "t2": "closest: i3-3-a3ea2955.6 (copying card data to test environments puts it outside the segment's controls); differs: that asks a copy escaping a segment, while this asks segmentation shrinking an audit's scope.",
+    "facts": [
+      "audit covers every system that can reach the payment servers",
+      "one flat network with the office computers"
+    ],
+    "decoys": {
+      "Encrypting the payment servers' disks": "a learner who thinks any strong control on the servers shrinks the audit picks this",
+      "Masking card numbers on staff screens": "a learner who confuses hiding data from staff with removing systems from scope picks this",
+      "Requiring a second sign-in before staff open the payment app": "a learner who confuses limiting who signs in with limiting what can reach the servers picks this"
+    },
+    "src": "card and chapter d3 section \"Logical segmentation (VLANs, subnets and access control lists)\""
+  },
+  "i3-1-80f0f7b9.6": {
+    "t2": "closest: i3-3-a3ea2955.5 (network segments enforce what data segmentation decides, a database moved to its own VLAN); differs: that applies a data decision to one database, while this asks the basis for grouping a whole campus into VLANs, which no question asks.",
+    "facts": [
+      "3,000 campus devices",
+      "colleague proposes one VLAN per building floor",
+      "to match the cabling"
+    ],
+    "decoys": {
+      "Group by floor, since that keeps the cabling simple": "a learner who segments by building layout picks this",
+      "Group by operating system, since it sets the patching": "a learner who borrows the patching groups for network separation picks this",
+      "Group by switch, since VLANs are set on each switch": "a learner who ties VLANs to the hardware they run on picks this"
+    },
+    "src": "card and chapter d3 section \"Logical segmentation (VLANs, subnets and access control lists)\""
+  },
+  "i3-1-d26e9140.0": {
+    "t2": "closest: none close in earlier banks (1.2 asks the Zero Trust planes of an access model, not SDN); differs: this asks what SDN is, against the network separation options.",
+    "facts": [],
+    "decoys": {
+      "Logical networks that share the same switches": "a learner who equates SDN with the segments it manages picks this",
+      "Networks built on their own switches and cables": "a learner who reads SDN as another way of separating hardware picks this",
+      "A network with no link to any other network": "a learner who confuses central control with cutting a network off picks this"
+    },
+    "src": "card and chapter d3 section \"Software-defined networking (SDN): control, data and management planes\"; RFC 7426 section 3.1"
+  },
+  "i3-1-d26e9140.1": {
+    "t2": "closest: i1-2-d7797bd7.6 (routers also have a control plane and a data plane, in a Zero Trust question); differs: this asks the SDN management plane, which no earlier bank asks, from a monitoring and maintenance task.",
+    "facts": [
+      "collects health data",
+      "applies firmware settings",
+      "keeps a network-wide record",
+      "works on a schedule of hours"
+    ],
+    "decoys": {
+      "Control plane": "a learner who thinks anything central in SDN is the control plane picks this",
+      "Data plane": "a learner who confuses the devices being managed with the plane managing them picks this",
+      "Application plane": "a learner who files any software tool under the application plane picks this"
+    },
+    "src": "card and chapter d3 section \"Software-defined networking (SDN): control, data and management planes\"; RFC 7426 sections 3.1 and 3.5.1 (management plane timescale of minutes, hours or days)"
+  },
+  "i3-1-d26e9140.2": {
+    "t2": "closest: none close (3.2 has an SD-WAN card, whose bank is not yet written); differs: this separates SDN from SD-WAN, which no earlier bank asks.",
+    "facts": [
+      "RFC 7426 section 1: SDN is \"the ability of software applications to program individual network devices dynamically\"",
+      "RFC 7426 section 2, Control Plane: \"pushing such decisions down to the network devices for execution\"",
+      "RFC 7426 section 2, Forwarding Plane: \"The collection of resources across all network devices responsible for forwarding traffic\""
+    ],
+    "decoys": {
+      "It is another name for SD-WAN between branch offices": "a learner who reads the shared words as the same technology picks this",
+      "It makes separation stronger than separate hardware": "a learner who equates central control with stronger separation picks this",
+      "It moves forwarding from the switches to the controller": "a learner who thinks separating the planes removes the data plane picks this"
+    },
+    "src": "card and chapter d3 section \"Software-defined networking (SDN): control, data and management planes\"; RFC 7426 sections 1 and 2 (SDN as programming network devices; forwarding stays on the devices). RFC 7426 says nothing on scope or SD-WAN: the site or data center scope and the SD-WAN contrast rest on the chapter."
+  },
+  "i3-1-d26e9140.3": {
+    "t2": "closest: none close; differs: this asks the protections for the SDN controller as a single point of failure and high-value target, which no earlier bank asks.",
+    "facts": [
+      "one controller",
+      "programs all 300 switches"
+    ],
+    "decoys": {
+      "A faster processor in the controller": "a learner who reads the controller risk as a performance problem picks this",
+      "A VLAN for each department's users": "a learner who answers every SDN question with more segmentation picks this",
+      "A second core switch in each building": "a learner who confuses data plane redundancy with protecting the controller picks this"
+    },
+    "src": "card and chapter d3 section \"Software-defined networking (SDN): control, data and management planes\""
+  },
+  "i3-1-d26e9140.4": {
+    "t2": "closest: i1-2-14edb9e6.0 (the Zero Trust data plane is where traffic flows, in the access model of 1.2); differs: this corrects the belief that SDN routes user traffic through the controller, with the controller's capacity at stake.",
+    "facts": [
+      "all user traffic through the controller",
+      "very large connections"
+    ],
+    "decoys": {
+      "The controller forwards every packet, so upgrade its links": "a learner who thinks moving the control plane moves the traffic picks this",
+      "The management plane carries packets for the switches": "a learner who confuses the management plane with forwarding picks this",
+      "The switches forward only while the controller is down": "a learner who sees the switches as a backup path picks this"
+    },
+    "src": "card and chapter d3 section \"Software-defined networking (SDN): control, data and management planes\""
+  },
+  "i3-1-dc07a854.0": {
+    "t2": "closest: i2-4-51bdc35c.3 (which devices are common botnet recruits: those with default credentials); differs: that asks what makes devices recruits, while this asks the first step in securing a mixed IoT estate, the inventory.",
+    "facts": [
+      "smart TVs, door sensors and climate controllers",
+      "added by staff over several years"
+    ],
+    "decoys": {
+      "Move all of the devices onto a segment of their own": "a learner who knows IoT belongs on its own segment but not the order picks this",
+      "Install endpoint protection on each device": "a learner who treats IoT devices like laptops picks this",
+      "Replace the devices with newer models": "a learner who answers every IoT risk with new hardware picks this"
+    },
+    "src": "card and chapter d3 section \"Internet of Things (IoT) devices\"; NISTIR 8259 (asset management: keep an inventory of IoT devices)"
+  },
+  "i3-1-dc07a854.1": {
+    "t2": "closest: i2-2-d05d1d80.8 (300 stadium cameras still on factory logins: change each default login); differs: that asks the fix for cameras found on factory logins, while the deciding fact here is that a restart cleared the malware and it came back, which no earlier bank asks.",
+    "facts": [
+      "40 smart cameras restarted",
+      "malware gone after the restart",
+      "back two days later"
+    ],
+    "decoys": {
+      "Encrypting the video the cameras send": "a learner who answers every camera risk with encryption picks this",
+      "Installing endpoint protection on each camera": "a learner who treats cameras like computers picks this",
+      "Restarting the cameras again every night": "a learner who thinks the restart was right but not repeated enough picks this"
+    },
+    "src": "card and chapter d3 section \"Internet of Things (IoT) devices\""
+  },
+  "i3-1-dc07a854.2": {
+    "t2": "closest: i2-2-0ea4ef17.2 (disable an unused file transfer service on a server); differs: that removes a service listening on a host, while this turns off the router feature that let an IoT device open ports itself.",
+    "facts": [
+      "smart TV set up a port forward",
+      "no one changed the router settings"
+    ],
+    "decoys": {
+      "Dynamic address assignment": "a learner who confuses automatic addressing with automatic port opening picks this",
+      "Network address translation": "a learner who confuses address translation with port forwards set up by devices picks this",
+      "Wireless encryption on the guest network": "a learner who answers every IoT network risk with Wi-Fi security picks this"
+    },
+    "src": "card and chapter d3 section \"Internet of Things (IoT) devices\""
+  },
+  "i3-1-dc07a854.3": {
+    "t2": "closest: none close (2.4 asks which devices become botnet recruits, not what IoT is); differs: this asks the definition against other 3.1 models taught by this lesson or earlier.",
+    "facts": [],
+    "decoys": {
+      "Guest systems that share one physical host": "a learner who confuses many systems on one box with many connected objects picks this",
+      "Apps packed with their libraries on a shared kernel": "a learner who confuses small software units with small devices picks this",
+      "Servers rented by the hour from a provider's data center": "a learner who links anything internet-connected to the cloud picks this"
+    },
+    "src": "card and chapter d3 section \"Internet of Things (IoT) devices\"; NISTIR 8259 (IoT devices: network interfaces plus sensors or actuators)"
+  },
+  "i3-1-dc07a854.4": {
+    "t2": "closest: i2-4-51bdc35c.3 (devices with default credentials are common botnet recruits); differs: that asks which devices attackers recruit, while this asks the typical traits of IoT devices against beliefs that they are tracked, patched and able to run agents.",
+    "facts": [],
+    "decoys": {
+      "Most can run the same security agents as laptops": "a learner who treats a connected device like a computer picks this",
+      "Nearly all are added to the inventory when installed": "a learner who assumes every networked device is tracked picks this",
+      "They get firmware fixes for as long as they are in use": "a learner who expects devices to be patched like phones picks this"
+    },
+    "src": "card and chapter d3 section \"Internet of Things (IoT) devices\""
+  },
+  "i3-1-e8980629.0": {
+    "t2": "closest: none close (2.1 and 2.4 questions mention controllers, but none asks what ICS are); differs: this asks the definition against the other specialized system types.",
+    "facts": [],
+    "decoys": {
+      "Everyday objects and sensors with network connections": "a learner who files all connected equipment under ICS picks this",
+      "An OS built to meet guaranteed response deadlines": "a learner who confuses the OS inside a controller with the control system picks this",
+      "A computer built into a device to do one dedicated job": "a learner who confuses one controller with the whole control system picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 abstract (OT monitors or controls physical processes)"
+  },
+  "i3-1-e8980629.1": {
+    "t2": "closest: none close (no earlier bank asks the parts of SCADA); differs: this asks which part runs the local process at a field site.",
+    "facts": [
+      "device at every compressor station",
+      "reads pressure sensors",
+      "opens and closes valves there",
+      "reports to the control center"
+    ],
+    "decoys": {
+      "A human-machine interface": "a learner who confuses the operator's screen with the field device picks this",
+      "The control server": "a learner who confuses the central server with the station device picks this",
+      "A separate safety system": "a learner who thinks anything that closes valves is the safety system picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 section 2.3.2 (control server at a control center; field sites of RTUs and/or PLCs control the local process)"
+  },
+  "i3-1-e8980629.2": {
+    "t2": "closest: none close; differs: this asks why OT favors passive monitoring over inline blocking, a safety and availability decision no earlier bank asks.",
+    "facts": [
+      "inline system on the controller network",
+      "drops any command scored as risky",
+      "control engineer objects"
+    ],
+    "decoys": {
+      "Hourly active scans of every controller": "a learner who brings office scanning habits to OT picks this",
+      "Automatic quarantine of any misbehaving controller": "a learner who thinks fast automatic response is always best picks this",
+      "The same blocker, tuned to drop fewer commands": "a learner who thinks tuning removes the risk of an inline blocker picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 (passive monitoring as a first step; consider IPS automated responses before deploying; security that impairs safety is unacceptable)"
+  },
+  "i3-1-e8980629.3": {
+    "t2": "closest: i3-3-a3ea2955.7 (a firewall line letting the whole corporate network reach a database); differs: that asks which line exposes sensitive data, while this asks which rule skips the OT DMZ between business and control networks.",
+    "facts": [
+      "business network, OT DMZ and control network",
+      "four rules"
+    ],
+    "decoys": {
+      "Rule 1": "a learner who thinks business traffic may not enter the DMZ at all picks this",
+      "Rule 2": "a learner who thinks the DMZ may not talk to OT at all picks this",
+      "Rule 4": "a learner who misreads the closing deny as too broad picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 (employ a DMZ to prevent direct traffic between corporate and OT networks)"
+  },
+  "i3-1-e8980629.4": {
+    "t2": "closest: none close; differs: this asks the priority order of ICS, which no earlier bank asks.",
+    "facts": [],
+    "decoys": {
+      "Confidentiality first, then integrity, availability last": "a learner who applies the office IT order to plants picks this",
+      "Safety first, then confidentiality, availability last": "a learner who knows safety leads but applies office IT's order after it picks this",
+      "Integrity first, then safety, confidentiality last": "a learner who thinks correct data matters most in a plant picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 section 2 (OT primary concerns include safety; any security measure that impairs safety is unacceptable)"
+  },
+  "i3-1-e8980629.5": {
+    "t2": "closest: none close; differs: this asks separate OT credentials, which no earlier bank asks.",
+    "facts": [
+      "operators use office domain accounts on SCADA screens",
+      "same accounts for email and intranet"
+    ],
+    "decoys": {
+      "Multifactor sign-in for the office accounts": "a learner who answers every account problem with MFA picks this",
+      "Longer passwords for the office accounts": "a learner who answers every account problem with password length picks this",
+      "A shared operator account at each console": "a learner who separates the accounts but gives up who did what picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\""
+  },
+  "i3-1-e8980629.6": {
+    "t2": "closest: none close; differs: this asks SCADA as the wide-area type of ICS; .1 asks the parts of a SCADA system.",
+    "facts": [
+      "claim: ICS and SCADA are two names for the same thing"
+    ],
+    "decoys": {
+      "ICS is one kind of SCADA, used inside one building": "a learner who has the two terms reversed picks this",
+      "SCADA is a kind of IoT, used in homes and offices": "a learner who files all connected sensors under IoT picks this",
+      "ICS is an operating system that meets fixed deadlines": "a learner who confuses the OS inside a controller with the system picks this"
+    },
+    "src": "card and chapter d3 section \"Industrial control systems (ICS) and supervisory control and data acquisition (SCADA)\"; NIST SP 800-82 Rev. 3 section 2.3.2 (SCADA controls dispersed assets)"
+  },
+  "i3-1-d1864274.0": {
+    "t2": "closest: none close (1.4 and 3.4 mention real-time only in passing); differs: this asks what an RTOS is, with the speed misconception as a neighbor.",
+    "facts": [],
+    "decoys": {
+      "An OS that runs several guest systems on one host": "a learner who confuses host software with timing guarantees picks this",
+      "An OS whose kernel is shared by many containers": "a learner who confuses a shared kernel with a real-time kernel picks this",
+      "An OS that gives the fastest answer on average": "a learner who reads real-time as simply fast picks this"
+    },
+    "src": "card and chapter d3 section \"Real-time operating system (RTOS) and deterministic timing\"; NIST SP 800-82 Rev. 3 section 2 (some systems require reliable, deterministic responses; RTOS)"
+  },
+  "i3-1-d1864274.1": {
+    "t2": "closest: none close; differs: this corrects real-time as average speed with a design choice at stake; .0 is the definition, and this one turns on an average versus a guaranteed deadline.",
+    "facts": [
+      "general-purpose operating system",
+      "quickest average response time",
+      "flight controller"
+    ],
+    "decoys": {
+      "More processor cores would make any OS real-time": "a learner who equates real-time with more computing power picks this",
+      "A faster clock speed would make any OS real-time": "a learner who reads real-time as simply fast picks this",
+      "Real-time means the OS may skip any late task": "a learner who confuses dropping late work with meeting deadlines picks this"
+    },
+    "src": "card and chapter d3 section \"Real-time operating system (RTOS) and deterministic timing\""
+  },
+  "i3-1-d1864274.3": {
+    "t2": "closest: none close; differs: this asks why an RTOS keeps its own security features minimal (timing), while the power and compute cards of this objective own devices too weak to run protection.",
+    "facts": [],
+    "decoys": {
+      "They usually match a desktop's, since the chips are alike": "a learner who assumes every operating system carries the same protections picks this",
+      "They rely on an antivirus agent checking each task": "a learner who brings desktop protection habits to timing-critical devices picks this",
+      "They are stronger, since strict timing blocks attacks": "a learner who reads strict timing as a security control picks this"
+    },
+    "src": "card and chapter d3 section \"Real-time operating system (RTOS) and deterministic timing\""
+  },
+  "i3-1-d1864274.5": {
+    "t2": "closest: none close; differs: this asks authenticating command and firmware senders for an RTOS device, which no earlier bank asks.",
+    "facts": [
+      "false commands or altered firmware",
+      "signal controllers run an RTOS"
+    ],
+    "decoys": {
+      "Install an antivirus agent to check all commands": "a learner who answers every device threat with endpoint software picks this",
+      "Scan each controller's firmware every hour while it runs": "a learner who confuses finding flaws with controlling who may send commands picks this",
+      "Add memory so each controller can log every command": "a learner who confuses recording an attack with preventing it picks this"
+    },
+    "src": "card and chapter d3 section \"Real-time operating system (RTOS) and deterministic timing\""
+  },
+  "i3-1-d1864274.4": {
+    "t2": "closest: none close; differs: this asks which spec line marks the RTOS among lines that fit the overlapping categories; the chapter's robotic arm scenario names only the time window, while this reads a mixed spec sheet.",
+    "facts": [
+      "one function",
+      "5 ms every time",
+      "fixed firmware",
+      "Bluetooth to phone"
+    ],
+    "decoys": {
+      "Line 1": "a learner who confuses embedded with real-time picks this",
+      "Line 3": "a learner who links fixed firmware to real-time picks this",
+      "Line 4": "a learner who confuses a connected device with a real-time one picks this"
+    },
+    "src": "card and chapter d3 section \"Specialized systems compared: IoT vs ICS/SCADA vs RTOS vs embedded\""
+  },
+  "i3-1-d111e6ae.0": {
+    "t2": "closest: i2-3-8784cc77.0 (a firmware vulnerability is a flaw in embedded code that controls hardware); differs: that defines a firmware flaw, while this defines the embedded system against IoT, ICS and RTOS.",
+    "facts": [],
+    "decoys": {
+      "Everyday objects and sensors with network connections": "a learner who confuses being built in with being connected picks this",
+      "Systems that control a physical industrial process": "a learner who confuses a single built-in computer with a control system picks this",
+      "An OS built to meet guaranteed response deadlines": "a learner who confuses the build with the timing trait picks this"
+    },
+    "src": "card and chapter d3 section \"Embedded systems (architecture model)\""
+  },
+  "i3-1-d111e6ae.1": {
+    "t2": "closest: none close; differs: this asks the physical exposure of embedded devices in public places, which no earlier bank asks.",
+    "facts": [
+      "street parking meter",
+      "cover pried off overnight",
+      "data copied from the chip"
+    ],
+    "decoys": {
+      "Logins left at the factory settings": "a learner who blames every device break-in on default passwords picks this",
+      "Software past its support period": "a learner who blames every device problem on missing patches picks this",
+      "Deadlines that leave no room for scanning": "a learner who confuses a timing limit with physical exposure picks this"
+    },
+    "src": "card and chapter d3 section \"Embedded systems (architecture model)\""
+  },
+  "i3-1-d111e6ae.2": {
+    "t2": "closest: i3-1-d1864274.4 (the timing line marks an RTOS); differs: this asks whether two categories can apply to one device, which no question asks.",
+    "facts": [
+      "a small board inside runs one fixed program",
+      "joins the home Wi-Fi",
+      "owners set the temperature from a phone"
+    ],
+    "decoys": {
+      "It is IoT and not embedded, since it joins the home Wi-Fi": "a learner who thinks a network link turns a device into something other than embedded picks this",
+      "It is embedded and not IoT, since it runs one fixed program": "a learner who treats the categories as exclusive the other way round picks this",
+      "It is embedded and real-time, since it controls the heat": "a learner who links any device that controls something to real-time timing picks this"
+    },
+    "src": "card and chapter d3 section \"Specialized systems compared: IoT vs ICS/SCADA vs RTOS vs embedded\""
+  },
+  "i3-1-d111e6ae.4": {
+    "t2": "closest: i2-3-8784cc77.0 (a firmware vulnerability is a flaw in embedded code that controls hardware); differs: that defines the flaw, while this asks the typical long life of an embedded device, running on after fixes stop; i3-1-dc07a854.4 asks IoT weaknesses (default logins, few updates).",
+    "facts": [],
+    "decoys": {
+      "They get firmware fixes as often as phones and laptops do": "a learner who expects every device to be patched like a phone picks this",
+      "They usually have spare memory to run security agents": "a learner who treats a built-in computer like a workstation picks this",
+      "They usually cannot be segmented from other systems": "a learner who thinks limited devices cannot be placed on their own segment picks this"
+    },
+    "src": "card and chapter d3 section \"Embedded systems (architecture model)\""
+  },
+  "i3-1-e1913e3f.0": {
+    "t2": "closest: i2-2-52b7c44c.0 (unsupported systems get no regular patches); differs: that defines a threat vector, while this defines the architecture consideration of whether and how fast fixes come, against other considerations.",
+    "facts": [],
+    "decoys": {
+      "How quickly a system can be restored after a failure": "a learner who confuses recovering a system with fixing its flaws picks this",
+      "How quickly new systems can be rolled out": "a learner who confuses deploying systems with deploying fixes picks this",
+      "How quickly a system reacts to user requests": "a learner who confuses system speed with fix speed picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-e1913e3f.1": {
+    "t2": "closest: none close (2.2 asks end of support, not release speed); differs: the deciding fact is the vendor's fix speed while both products are supported.",
+    "facts": [
+      "two badge systems",
+      "fix within a week",
+      "one release per year"
+    ],
+    "decoys": {
+      "Ease of deployment": "a learner who confuses rolling out a product with receiving its fixes picks this",
+      "Responsiveness": "a learner who reads vendor speed as system speed picks this",
+      "Ease of recovery": "a learner who confuses fixing flaws with restoring service picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-e1913e3f.2": {
+    "t2": "closest: i2-2-52b7c44c.3 (plan the upgrade before support ends in eight months); differs: that plans for a system already in use, while this compares support lifecycles before a purchase.",
+    "facts": [
+      "two warehouse systems",
+      "both meet business needs",
+      "before signing a contract"
+    ],
+    "decoys": {
+      "Each vendor's uptime report for last year": "a learner who confuses service uptime with support life picks this",
+      "Each vendor's release notes from last year": "a learner who reads a past fix record as a promise of future fixes picks this",
+      "Each vendor's hardware warranty terms": "a learner who confuses a hardware warranty with software support picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-e1913e3f.5": {
+    "t2": "closest: i2-2-52b7c44c.3 (plan the upgrade before support ends in eight months); differs: that plans for a system already running, while this reads a support table to pick a release whose fixes cover a planned five-year life; .2 asks which document to check, this asks reading it.",
+    "facts": [
+      "live January 2027",
+      "must run five years",
+      "four releases with support dates"
+    ],
+    "decoys": {
+      "Line 1": "a learner who picks the release already in use elsewhere picks this",
+      "Line 3": "a learner who equates the newest release with the longest support picks this",
+      "Line 4": "a learner who reads extended support as lasting support picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-e1913e3f.4": {
+    "t2": "closest: i2-2-52b7c44c.6 (a paid extended security update program while upgrades take a year); differs: that buys time for unsupported systems, while this asks the root fix for an availability problem against fixes for inability causes.",
+    "facts": [
+      "vendor stopped supporting the version last year",
+      "new flaw published"
+    ],
+    "decoys": {
+      "Scheduling a longer window for applying patches": "a learner who confuses patch availability with inability to patch picks this",
+      "Placing the historian on its own monitored segment": "a learner who takes a compensating control for the root fix picks this",
+      "Blocking the flawed service's port at the plant firewall": "a learner who treats closing one exposure as fixing an unsupported product picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-199c531a.0": {
+    "t2": "closest: i1-1-e28fd41b.1 (a required safeguard cannot be put in place, so a compensating control is needed); differs: that asks when a compensating control is called for, while this defines inability to patch against patch availability, compute and ease of recovery.",
+    "facts": [],
+    "decoys": {
+      "The vendor releases no fix for the system": "a learner who confuses the two patch considerations picks this",
+      "The device lacks processing power for security tools": "a learner who confuses a device limit with a patch limit picks this",
+      "A failed system cannot be restored quickly": "a learner who confuses restoring with patching picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-199c531a.1": {
+    "t2": "closest: none close; differs: the deciding fact is an uptime need blocking a released fix; .2 turns on vendor validation.",
+    "facts": [
+      "vendor fix is in hand",
+      "needs a restart",
+      "furnaces run without stopping until next year"
+    ],
+    "decoys": {
+      "Patch availability": "a learner who calls every unpatched system a patch availability problem picks this",
+      "Compute": "a learner who blames old controllers' hardware picks this",
+      "Ease of deployment": "a learner who confuses installing a fix with deploying a system picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\"; NIST SP 800-82 Rev. 3 section 2 (OT outages scheduled days or weeks ahead)"
+  },
+  "i3-1-199c531a.2": {
+    "t2": "closest: i2-2-52b7c44c.9 (the imaging vendor will not certify a newer OS, so segment and add compensating controls); differs: that chooses controls, while this reads a register to tell an inability case from availability cases and normal patching.",
+    "facts": [
+      "analyzer fix released, not validated",
+      "kiosk past support, no fixes",
+      "badge fix due next quarter",
+      "wiki fix scheduled Saturday"
+    ],
+    "decoys": {
+      "Line 2": "a learner who files every unsupported system under inability picks this",
+      "Line 3": "a learner who treats waiting for a vendor fix as inability picks this",
+      "Line 4": "a learner who treats a short scheduled wait as a blocked patch picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-199c531a.3": {
+    "t2": "closest: i1-1-e28fd41b.9 (a compensating control is used when the primary control is not feasible); differs: this asks the documentation and review step that keeps a temporary exception from becoming permanent, which no earlier bank asks.",
+    "facts": [
+      "instrument isolated two years ago",
+      "short-term until the maker certified an update",
+      "maker certified the update fourteen months ago",
+      "instrument still unpatched on the segment"
+    ],
+    "decoys": {
+      "Reviewing the segment's firewall rules every quarter": "a learner who takes any scheduled review for the review of the exception picks this",
+      "Monitoring the instrument's traffic on its segment": "a learner who reaches for a technical control instead of a process step picks this",
+      "Recording the move in the change log when it was made": "a learner who takes a one-time record for an exception that is reviewed picks this"
+    },
+    "src": "card and chapter d3 section \"Patch availability vs inability to patch (compensating controls)\""
+  },
+  "i3-1-ed0f0cd2.0": {
+    "t2": "closest: i3-4-8f93d34f.0 (high availability is keeping a service up through redundant components); differs: this asks how high availability is measured, uptime in nines, not what builds it.",
+    "facts": [],
+    "decoys": {
+      "It means a failed part causes no pause at all": "a learner who confuses high availability with fault tolerance picks this",
+      "It is reached by restoring from backups after each failure": "a learner who mixes up coming back after an outage with staying up through it picks this",
+      "It removes the need to keep backups of the data": "a learner who thinks redundant copies are backups picks this"
+    }
+  },
+  "i3-1-ed0f0cd2.1": {
+    "t2": "closest: i3-4-8f93d34f.3 (read a finished design for the one part that is still a single point of failure); differs: here nothing is mapped yet, and the decision is the order of the build, mapping before buying.",
+    "facts": [
+      "portal must become highly available",
+      "servers, switches and storage added by different teams over the years",
+      "budget covers only a few purchases"
+    ],
+    "decoys": {
+      "Buy a second web server for the portal": "a learner who equates high availability with \"add a server\" picks this before knowing where the weak point is",
+      "Set up automatic failover between two portal copies": "a learner who knows failover is part of high availability but not that it comes after redundancy picks this",
+      "Turn on monitoring of the portal's uptime each minute": "a learner who thinks measuring comes first, as in capacity planning, picks this"
+    }
+  },
+  "i3-1-ed0f0cd2.2": {
+    "t2": "closest: i1-3-14ab29d1.5 (test a failover to the second site before relying on it); differs: here failover exists and works, and the deciding fact is that the health check watched the machine instead of the service.",
+    "facts": [
+      "two servers with automatic failover",
+      "booking software on the primary froze",
+      "the server kept answering network checks",
+      "two hours until a clerk called",
+      "source, Kubernetes documentation (liveness, readiness and startup probes): \"liveness probes could catch a deadlock, where an application is running, but unable to make progress\"; a check of the service itself sees what a check of the machine misses"
+    ],
+    "decoys": {
+      "A heartbeat link between the pair": "a learner who knows heartbeats drive failover but not that they watch the machine, not the software, picks this",
+      "A third machine added to the booking pair": "a learner who equates high availability with more redundancy picks this",
+      "Active/active load balancing across the pair": "a learner who thinks using both servers at once removes the need to detect a failure picks this"
+    }
+  },
+  "i3-1-ed0f0cd2.3": {
+    "t2": "closest: i1-3-14ab29d1.7 (read how long customers could not reach a service from a log); differs: here the downtime is given, and the decision is turning each uptime percentage into allowed minutes to judge it.",
+    "facts": [
+      "30 day month",
+      "targets 99%, 99.99%, 99.9%, 99.9%",
+      "down 5 h, 3 min, 51 min, 38 min"
+    ],
+    "decoys": {
+      "Line 1": "a learner who picks the largest downtime without converting the lower target picks this",
+      "Line 2": "a learner who thinks four nines leaves no room for any downtime picks this",
+      "Line 4": "a learner who misreads three nines as about half an hour a month picks this"
+    }
+  },
+  "i3-1-17ca7779.0": {
+    "t2": "closest: none close; differs: this asks what the set of considerations is, against a responsibility matrix, high availability and segmentation.",
+    "facts": [],
+    "decoys": {
+      "A table of which party secures each layer": "a learner who mixes up comparing models with splitting duties inside one model picks this",
+      "Steps that keep a service up when one part fails": "a learner who reads \"considerations\" as the uptime design alone picks this",
+      "Rules that keep each network zone apart": "a learner who thinks architecture means network layout picks this"
+    }
+  },
+  "i3-1-17ca7779.1": {
+    "t2": "closest: none close; differs: no earlier bank asks that a model choice starts from the system's priority because every model is a trade-off.",
+    "facts": [
+      "cloud scores higher on cost and scaling",
+      "on-premises scores higher on patching control and data location",
+      "members disagree on which scores matter"
+    ],
+    "decoys": {
+      "Choose the model with the best total score": "a learner who treats every factor as equal weight picks this",
+      "Choose hybrid so each factor gets the better score": "a learner who thinks mixing two models keeps the best of both picks this",
+      "Have an outside consultant score both models again": "a learner who reads the split as a scoring mistake picks this"
+    }
+  },
+  "i3-1-17ca7779.2": {
+    "t2": "closest: none close; differs: this sorts the considerations into the staying up group, which no earlier bank asks.",
+    "facts": [],
+    "decoys": {
+      "Scalability": "a learner who links adding capacity with surviving a failure picks this",
+      "Responsiveness": "a learner who reads quick answers as coming back quickly picks this",
+      "Ease of deployment": "a learner who confuses setting up quickly with restoring quickly picks this"
+    }
+  },
+  "i3-1-72170fc6.0": {
+    "t2": "closest: i1-2-dddf60a9.0 (what the availability goal of the CIA triad protects); differs: this asks how availability relates to resilience, outcome against capability, not what availability protects.",
+    "facts": [],
+    "decoys": {
+      "Resilience is the uptime result; availability protects it": "a learner who knows the two are linked but not which is the result picks this",
+      "They are two names for one and the same property": "a learner who treats any staying up word as a synonym picks this",
+      "Availability covers attacks; resilience covers faults alone": "a learner who thinks resilience means hardware faults only picks this"
+    }
+  },
+  "i3-1-72170fc6.1": {
+    "t2": "closest: i1-2-dddf60a9.6 (a flood of requests harms availability); differs: here no attack, and the decision is naming the consideration an uptime requirement sets, against resilience, ease of recovery and responsiveness.",
+    "facts": [
+      "callers must get through whenever they call",
+      "yearly target of 99.95 percent of hours"
+    ],
+    "decoys": {
+      "Resilience": "a learner who mixes up the capability with the uptime result picks this",
+      "Ease of recovery": "a learner who links any uptime target with restoring quickly picks this",
+      "Responsiveness": "a learner who reads \"get through\" as answering fast picks this"
+    }
+  },
+  "i3-1-72170fc6.2": {
+    "t2": "closest: i3-4-8f93d34f.2 (add a second server that can carry the traffic); differs: here nothing is added; the decision is judging an uptime promise against what one server can reach at all.",
+    "facts": [
+      "99.99 percent uptime promised",
+      "one server in a rented rack",
+      "repair within eight hours"
+    ],
+    "decoys": {
+      "It falls short until the server gets a faster processor": "a learner who confuses speed with uptime picks this",
+      "Nightly backups are enough to make it hold": "a learner who thinks backups keep a service up picks this",
+      "It holds once the server has dual power supplies": "a learner who thinks removing one single point of failure makes one machine highly available picks this"
+    }
+  },
+  "i3-1-72170fc6.3": {
+    "t2": "closest: i3-4-8f93d34f.1 (a higher uptime target usually costs more); differs: here the decision runs the other way, choosing a low availability design because a day of downtime is acceptable.",
+    "facts": [
+      "opened a few times a month",
+      "a day of downtime is acceptable"
+    ],
+    "decoys": {
+      "Servers in three regions with automatic failover": "a learner who thinks more availability is always better picks this",
+      "Two servers in separate zones with failover": "a learner who applies the usual high availability pattern to every system picks this",
+      "One server with a hot standby kept in sync": "a learner who adds a standby to every system by habit picks this"
+    }
+  },
+  "i3-1-f0fa565c.0": {
+    "t2": "closest: none close; differs: this asks what resilience is, against availability, microservices and integrity.",
+    "facts": [],
+    "decoys": {
+      "Being up and usable whenever users need the system": "a learner who confuses the uptime result with the capability picks this",
+      "Splitting one app into small services that call each other": "a learner who takes the usual way to build resilience for the property picks this",
+      "Keeping data from changes by people without the right": "a learner who mixes the CIA goals with architecture considerations picks this"
+    }
+  },
+  "i3-1-f0fa565c.1": {
+    "t2": "closest: i3-1-228f9bbd.4 (a circuit breaker keeps one failing service from stopping checkout); differs: here the deciding fact is a planned degraded mode during an attack, and the decision names the consideration, resilience against availability, not a design feature.",
+    "facts": [
+      "floods of junk traffic",
+      "read-only mode under attack",
+      "search works, holds and renewals pause",
+      "full service returns afterwards"
+    ],
+    "decoys": {
+      "Scalability": "a learner who answers a flood of traffic with capacity picks this",
+      "Ease of recovery": "a learner who links any plan for returning to full service with restoring picks this",
+      "Availability": "a learner who sees the site staying up and stops there picks this"
+    }
+  },
+  "i3-1-f0fa565c.2": {
+    "t2": "closest: i3-4-fe0bb8ca.1 (which failure platform diversity guards against); differs: there the failure is asked; here neither the flaw nor its effect is given, and the decision is which architecture consideration diversity serves, against scalability, deployment and responsiveness.",
+    "facts": [
+      "service on two server groups",
+      "different operating systems from different vendors"
+    ],
+    "decoys": {
+      "Scalability": "a learner who reads two groups of servers as added capacity picks this",
+      "Ease of deployment": "a learner who thinks more choice of platform makes rollout easier picks this",
+      "Responsiveness": "a learner who thinks two groups answer approvals faster picks this"
+    }
+  },
+  "i3-1-f0fa565c.3": {
+    "t2": "closest: i3-1-228f9bbd.4 (a circuit breaker stops a failure spreading to checkout); differs: here the services are split but one failure stops all of them, and the decision is that a part they all share undoes the gain. C10 note: the storage and container decoys reuse stem words (storage, server, eight, split) on purpose (review round 3) so each tries to explain the simultaneous stop.",
+    "facts": [
+      "eight microservices",
+      "one storage server failed",
+      "all eight stopped at once"
+    ],
+    "decoys": {
+      "The storage server was too small for eight services": "a learner who reads the failure as a capacity problem picks this",
+      "The app was divided along the wrong set of features": "a learner who blames how the services were drawn rather than what they share picks this",
+      "The services were not split into separate containers": "a learner who thinks containers make services independent of everything they share picks this"
+    }
+  },
+  "i3-1-8d1baaea.0": {
+    "t2": "closest: none close; differs: this asks what the cost consideration covers, against scalability, ease of deployment and availability.",
+    "facts": [],
+    "decoys": {
+      "The ability to add or remove capacity as demand changes": "a learner who links pay as you go with cost itself picks this",
+      "How simply and quickly a system can be set up or changed": "a learner who thinks of cost as effort to set up picks this",
+      "How reliably a system is up and usable when needed": "a learner who knows uptime drives cost picks this"
+    }
+  },
+  "i3-1-8d1baaea.1": {
+    "t2": "closest: i3-4-2c74369a.2 (elasticity for a two-day peak each term); differs: here the load never changes, so the decision is that owned hardware can be cheaper than pay as you go.",
+    "facts": [
+      "five years",
+      "load steady all year, no growth",
+      "staffed data center with spare room already exists",
+      "source, NIST SP 800-146 Executive Summary, Economic Considerations paragraph: users \"need not pay large up-front acquisition costs\"; \"By using an elastic cloud, customers may be able to avoid excessive costs from over-provisioning, i.e., building enough capacity for peak demand and then not using the capacity in non-peak periods. Whether or not cloud computing reduces overall costs for an organization depends on a careful analysis of all the costs\"; the why is worded as likely, not certain, because no source states steady loads are always cheaper owned"
+    ],
+    "decoys": {
+      "Pay-as-you-go cloud servers sized for the load": "a learner who believes the cloud is always the cheapest choice picks this",
+      "Elastic cloud servers that scale with demand": "a learner who links elasticity with saving money in every case picks this",
+      "Private cloud servers a hosting firm runs for it": "a learner who thinks a private cloud gives owned-hardware costs without the work picks this"
+    }
+  },
+  "i3-1-8d1baaea.2": {
+    "t2": "closest: none close; differs: no earlier bank asks weighing a control's price against the loss it prevents. C10 note: the unspent budget is added on purpose (review round 2) so the budget decoy tempts; it does not decide the answer.",
+    "facts": [
+      "appliance costs 40,000 dollars",
+      "lab test server",
+      "only public sample data",
+      "rebuilt every week",
+      "60,000 dollars of budget unspent"
+    ],
+    "decoys": {
+      "Its price against the yearly security budget": "a learner who treats affordability as worth picks this",
+      "Its price against a cheaper product with the same features": "a learner who shops on price before asking whether the control is worth it picks this",
+      "Its price against last year's security spending": "a learner who plans from past spending picks this"
+    }
+  },
+  "i3-1-8d1baaea.3": {
+    "t2": "closest: none close; differs: no earlier bank asks the split between capital and operating expense as a reason to pick a hosting model.",
+    "facts": [
+      "costs must be operating expense, not capital",
+      "source, NIST SP 800-146 Executive Summary, Economic Considerations paragraph: \"users pay service charges while using a service but need not pay large up-front acquisition costs to build a computing infrastructure\"; AWS overview whitepaper, Six advantages: \"Trade fixed expense for variable expense ... pay only when you consume computing resources\""
+    ],
+    "decoys": {
+      "Servers bought for a new room at the office": "a learner who cannot tell capital spending from operating spending picks this",
+      "A perpetual license run on servers it buys up front": "a learner who thinks software licensing is always an operating cost picks this",
+      "Servers it buys and places in a provider's racks for a fee": "a learner who thinks hosting off site makes it a cloud cost picks this"
+    }
+  },
+  "i3-1-daf6e87f.0": {
+    "t2": "closest: none close; differs: this asks what responsiveness is, against availability, ease of deployment and cost.",
+    "facts": [],
+    "decoys": {
+      "How reliably a system is up and usable when needed": "a learner who reads \"responds when needed\" as being up picks this",
+      "How simply and quickly a system can be set up or changed": "a learner who links any speed with responsiveness picks this",
+      "The money to build and run a design, controls included": "a learner who guesses at an unfamiliar factor picks this"
+    }
+  },
+  "i3-1-daf6e87f.1": {
+    "t2": "closest: none close; differs: no earlier bank asks where to place delay-adding inspection so real-time traffic stays responsive.",
+    "facts": [
+      "gateway decrypts and inspects every packet in depth",
+      "live video lags since then",
+      "uploads and the scheduling site work as before",
+      "inspection must stay in place",
+      "source, NIST SP 800-41 Rev. 1 section 2.1.4: some application-proxy gateways can \"decrypt packets ... examine them, and re-encrypt them\"; \"the firewall spends much more time reading and interpreting each packet. Because of this, some of these gateways are poorly suited to high-bandwidth or real-time applications\"; \"a dedicated proxy server ... can be used to secure less time-sensitive services such as email and most web traffic\""
+    ],
+    "decoys": {
+      "A faster internet link for live video": "a learner who blames every lag on bandwidth picks this",
+      "Video servers hosted in a nearer region": "a learner who knows location affects responsiveness but misses that the delay started with the gateway picks this",
+      "A second gateway sharing the deep inspection load": "a learner who treats the lag as an overloaded gateway rather than per packet delay picks this"
+    }
+  },
+  "i3-1-daf6e87f.2": {
+    "t2": "closest: i3-4-381665e2 latency row (distance slows synchronous copies between sites); differs: here the delay is between users and the app, and low processor use rules out capacity.",
+    "facts": [
+      "slow all day for staff in Asian offices",
+      "app in one region in Europe",
+      "servers under a fifth of processor time"
+    ],
+    "decoys": {
+      "Adding more capacity in Europe to share the load": "a learner who treats every slowdown as a capacity problem picks this",
+      "Moving the app to one larger machine in Europe": "a learner who thinks a bigger machine fixes any slowness picks this",
+      "Splitting the app into microservices": "a learner who links modern design with speed picks this"
+    }
+  },
+  "i3-1-daf6e87f.3": {
+    "t2": "closest: i3-1-75118be2.6 (a function runs in a short-lived environment); differs: here the deciding fact is the slow first call after idle time, a responsiveness cost, not what the environment is.",
+    "facts": [
+      "handler moved to serverless functions",
+      "unlocks between 2 and 5 a.m. are slow",
+      "rush hour unlocks are instant",
+      "source, AWS Lambda Developer Guide, Cold starts and latency: the first two steps of downloading the code and setting up the environment \"are frequently referred to as a cold start. You are charged for this time, and it adds latency to your overall invocation duration.\"; \"After the invocation completes, the execution environment is frozen. To improve resource management and performance, Lambda retains the execution environment for a period of time. During this time, if another request arrives for the same function, Lambda can reuse the environment.\"; \"The duration of a cold start varies from under 100 ms to over 1 second.\""
+    ],
+    "decoys": {
+      "Heavy inspection of all incoming traffic": "a learner who knows inspection adds latency but misses that the delay comes only in quiet hours picks this",
+      "Too few function copies for the number of riders": "a learner who blames every slowdown on capacity picks this",
+      "Distance between riders and the hosting region": "a learner who knows location adds latency but misses the timing pattern picks this"
+    }
+  },
+  "i3-1-daf6e87f.4": {
+    "t2": "closest: none close; differs: this separates responsiveness from scalability by a slowdown at almost no load, which no earlier bank asks.",
+    "facts": [
+      "six seconds per price",
+      "only three people signed in at 7 a.m."
+    ],
+    "decoys": {
+      "Scalability": "a learner who confuses capacity with speed of answer picks this",
+      "Availability": "a learner who treats a slow tool as an unavailable one picks this",
+      "Ease of recovery": "a learner who links any service problem with restoring picks this"
+    }
+  },
+  "i3-1-3c8bd353.0": {
+    "t2": "closest: i3-4-2c74369a.5 (which of these is scaling out); differs: this asks what scalability is against responsiveness, resilience and ease of deployment, not which kind of scaling.",
+    "facts": [],
+    "decoys": {
+      "How quickly a system answers each request it gets": "a learner who confuses capacity with speed of answer picks this",
+      "Keeping working through failures or attacks, then recovering": "a learner who links extra servers with surviving failure picks this",
+      "How simply and quickly a system can be set up or changed": "a learner who links cloud scaling with fast setup picks this"
+    }
+  },
+  "i3-1-3c8bd353.1": {
+    "t2": "closest: i3-4-2c74369a.2 (elasticity fits a short peak); differs: here the deciding fact is that only growth is automatic, so the setup is scalable but not fully elastic. C10 note: the decoys reuse stem words (servers, holiday, removes) on purpose, so they read as real readings of the scene, not as outsiders.",
+    "facts": [
+      "servers added automatically before holidays",
+      "extra servers removed by hand weeks later"
+    ],
+    "decoys": {
+      "Elastic, since added servers arrive with no person": "a learner who thinks elasticity means automatic growth only picks this",
+      "Not scalable, since a person removes the capacity": "a learner who thinks any manual step means no scalability picks this",
+      "Scaled up, since capacity grows before each holiday": "a learner who mixes up scaling up and scaling out picks this"
+    }
+  },
+  "i3-1-3c8bd353.2": {
+    "t2": "closest: i3-1-228f9bbd.0 (what a microservices architecture is) and i3-4-2c74369a.5 (scaling out); differs: here the deciding fact is that only one part needs more capacity, so microservices fit because each service scales on its own.",
+    "facts": [
+      "only one part runs short at peaks",
+      "one monolithic application"
+    ],
+    "decoys": {
+      "Moving the application to one larger server": "a learner who thinks scaling up targets the busy part picks this",
+      "Placing the application behind a load balancer": "a learner who links load balancing with any capacity problem picks this",
+      "Packaging the application in fast-starting containers": "a learner who knows containers scale out fast but misses that each copy is still the whole application picks this"
+    }
+  },
+  "i3-1-3c8bd353.3": {
+    "t2": "closest: i3-4-2c74369a.3 (forecast when a steady trend will pass the limit); differs: here growth cannot be forecast, and the deciding fact is the six weeks it takes to buy and install hardware.",
+    "facts": [
+      "growth cannot be predicted",
+      "load can triple within a week",
+      "hardware takes about six weeks"
+    ],
+    "decoys": {
+      "A fixed set of cloud servers sized for today's peak": "a learner who picks the cloud but sizes it once like owned hardware picks this",
+      "Servers bought ahead for the largest expected load": "a learner who sizes for the peak by habit picks this",
+      "One larger server bought now and upgraded later": "a learner who thinks scaling up avoids buying hardware picks this"
+    }
+  },
+  "i3-1-3c464e9d.0": {
+    "t2": "closest: none close; differs: this asks what ease of deployment is, against responsiveness, scalability and availability.",
+    "facts": [],
+    "decoys": {
+      "How quickly a system answers each request it gets": "a learner who links any speed with deployment picks this",
+      "The ability to add or remove capacity as demand changes": "a learner who links adding servers with deploying picks this",
+      "How reliably a system is up and usable when needed": "a learner who guesses at an unfamiliar factor picks this"
+    }
+  },
+  "i3-1-3c464e9d.1": {
+    "t2": "closest: i2-3-01cada93.9 (environments copied by hand drift apart, so build them from templates); differs: here the deciding fact is the time limit, a whole set rebuilt overnight, not drift between copies.",
+    "facts": [
+      "40 lab networks of switches and servers",
+      "rebuilt overnight between courses",
+      "by hand from a written guide",
+      "takes about a week"
+    ],
+    "decoys": {
+      "Golden VM images loaded onto each lab host": "a learner who knows ready images speed setup but misses the network setup left picks this",
+      "Containers restarted from the course's own images": "a learner who thinks fast-starting containers rebuild a whole lab picks this",
+      "A remote console that reaches every lab from one desk": "a learner who thinks central access is the same as automation picks this"
+    }
+  },
+  "i3-1-3c464e9d.2": {
+    "t2": "closest: i3-1-c20a9533.7 (what containerization is); differs: here the deciding fact is releases that behave differently across hand built servers, a deployment consistency problem, not the definition.",
+    "facts": [
+      "12 servers",
+      "libraries installed by hand over the years",
+      "release works on some servers and fails on others"
+    ],
+    "decoys": {
+      "Installing the libraries from a checklist on each server": "a learner who fixes drift with written steps picks this",
+      "Running the app on each server in a Type 2 hypervisor": "a learner who thinks any virtualization layer gives consistency picks this",
+      "Reinstalling each server from the same OS install media": "a learner who thinks a clean OS fixes differences that live in the libraries picks this"
+    }
+  },
+  "i3-1-3c464e9d.3": {
+    "t2": "closest: none close; differs: this names the consideration a setup speed goal sets, against ease of recovery, scalability and availability.",
+    "facts": [
+      "new clinic ready on the day its lease starts",
+      "network, accounts and security settings",
+      "no specialist on site"
+    ],
+    "decoys": {
+      "Ease of recovery": "a learner who confuses setting up quickly with restoring quickly picks this",
+      "Scalability": "a learner who reads more clinics as more capacity picks this",
+      "Availability": "a learner who reads \"ready\" as being up picks this"
+    }
+  },
+  "i3-1-c846fcfa.0": {
+    "t2": "closest: none close; differs: this asks what transference is, against a responsibility matrix, cost and resilience.",
+    "facts": [],
+    "decoys": {
+      "A table of which party secures each cloud layer": "a learner who mixes up sharing duties with shifting impact picks this",
+      "The money to build and run a design, controls included": "a learner who links insurance with cost picks this",
+      "Keeping working, perhaps degraded, through attacks": "a learner who links any risk handling with resilience picks this"
+    }
+  },
+  "i3-1-c846fcfa.1": {
+    "t2": "closest: i3-1-c846fcfa.4 (which clause moves an outage's cost to the provider); differs: there the provider's own service fails, here the loss comes from an attack on the customer's own laptops, so provider credits do not apply and an insurer is the party able to carry it. Not i3-1-c846fcfa.2 (insurance leaves likelihood unchanged) nor i2-3-72607afc.4 (accountability stays).",
+    "facts": [
+      "bookings run in a hosted app",
+      "the laptops are the marina's own",
+      "worry: lost bookings and repair bill if malware locks the laptops",
+      "source, NIST SP 800-39 section 3.3, Risk Sharing or Transfer: \"Risk transfer shifts the entire risk responsibility or liability from one organization to another organization (e.g., using insurance to transfer risk from particular organizations to insurance companies).\""
+    ],
+    "decoys": {
+      "Service credits in the booking app's contract": "a learner who links any downtime with provider credits picks this",
+      "A hardware warranty on the office laptops": "a learner who reads any promise about the laptops as a transfer picks this",
+      "A responsibility matrix with the app's provider": "a learner who mixes up splitting duties with shifting cost picks this"
+    }
+  },
+  "i3-1-c846fcfa.2": {
+    "t2": "closest: none close (no earlier bank asks risk responses for architecture); differs: the deciding fact is that insurance leaves the chance of attack unchanged, so transference does not replace a mitigating control.",
+    "facts": [
+      "policy pays for ransomware recovery",
+      "committee wants to cut email filtering",
+      "claim that the policy makes an attack less likely"
+    ],
+    "decoys": {
+      "It mitigates the risk by making an incident less likely": "a learner who confuses insurance with mitigation, as the committee does, picks this",
+      "It avoids the risk by ending the risky activity": "a learner who thinks being covered means being out of the risk picks this",
+      "It accepts the risk by recording it as tolerable": "a learner who sees no new control and calls it acceptance picks this"
+    }
+  },
+  "i3-1-c846fcfa.3": {
+    "t2": "closest: i3-1-bc669c02.0 (a right-to-audit clause to examine a vendor); differs: here the terms already exist, and the deciding fact is that nobody tracked the provider's performance, so credits went unclaimed.",
+    "facts": [
+      "99.9 percent monthly uptime with fee credits",
+      "target missed in five of twelve months",
+      "full fee paid every month"
+    ],
+    "decoys": {
+      "A monthly check that invoices match the agreed fee": "a learner who sees the full fee on the invoices and checks billing instead of service levels picks this",
+      "A yearly review of the contract's terms with the provider": "a learner who thinks reviewing the terms is the same as checking delivery picks this",
+      "A yearly audit of the provider under a right-to-audit clause": "a learner who links any provider gap with an audit of its controls picks this"
+    }
+  },
+  "i3-1-c846fcfa.4": {
+    "t2": "closest: i3-1-bc669c02.1 (which vendor term to send back for a security change); differs: here every clause is acceptable, and the decision is spotting the one that transfers cost, against customer duties and notices.",
+    "facts": [
+      "four outage clauses",
+      "surcharge, provider insurance, credits, customer backups"
+    ],
+    "decoys": {
+      "Clause 1": "a learner who thinks paying for a standby moves the risk to the provider picks this",
+      "Clause 2": "a learner who hears insurance and thinks transference, without asking whose losses it covers, picks this",
+      "Clause 4": "a learner who thinks any outage clause in a contract is transference picks this"
+    }
+  },
+  "i3-1-9d816ccd.0": {
+    "t2": "closest: i3-4-0c39a8dc.0 (what recovery from backup is); differs: this asks for the architecture consideration against resilience, ease of deployment and availability, not the backup activity.",
+    "facts": [],
+    "decoys": {
+      "Keeping working, perhaps degraded, through faults": "a learner who confuses surviving with bouncing back picks this",
+      "How simply and quickly a system can be set up or changed": "a learner who confuses setting up with restoring picks this",
+      "How reliably a system is up and usable when needed": "a learner who confuses the result with the restore speed picks this"
+    }
+  },
+  "i3-1-9d816ccd.1": {
+    "t2": "closest: i3-4-0c39a8dc.3 (close the attackers' way in, then restore); differs: here the way in is already closed, and the deciding fact is a template that rebuilds the server quickly in a known good state.",
+    "facts": [
+      "attackers changed files",
+      "the hole is closed",
+      "server built from an IaC template in version control"
+    ],
+    "decoys": {
+      "Finding and undoing each edit by hand": "a learner who repairs instead of rebuilding picks this",
+      "Scanning the server and deleting what the scan flags": "a learner who trusts a scan to find every change picks this",
+      "Patching the server, then comparing it to the template": "a learner who repairs in place and uses the template only as a checklist picks this"
+    }
+  },
+  "i3-1-9d816ccd.2": {
+    "t2": "closest: none close; differs: this names the consideration a restore time limit sets, against resilience and availability.",
+    "facts": [
+      "working again within 20 minutes of any failure"
+    ],
+    "decoys": {
+      "Resilience": "a learner who links any failure requirement with resilience picks this",
+      "Availability": "a learner who reads a downtime limit as an uptime target picks this",
+      "Scalability": "a learner who guesses at a growth factor picks this"
+    }
+  },
+  "i3-1-9d816ccd.3": {
+    "t2": "closest: i3-4-8f93d34f.4 (a deletion copied to both nodes, so a backup is needed); differs: here nothing has happened yet, and the deciding fact is a slow restore despite fast failover, which names ease of recovery as the weak consideration.",
+    "facts": [
+      "two-node cluster",
+      "failover within seconds",
+      "tapes held by an outside vendor",
+      "full restore takes four days"
+    ],
+    "decoys": {
+      "Availability": "a learner who sees the cluster and stops at uptime picks this",
+      "Scalability": "a learner who links a cluster with capacity picks this",
+      "Responsiveness": "a learner who reads \"fails over within seconds\" as a speed concern picks this"
+    }
+  },
+  "i3-1-27b1cde0.0": {
+    "t2": "closest: i3-4-627a7b0d.0 (battery, generator and redundant supplies for uptime); differs: this asks power as a design constraint, against compute, responsiveness and cost, not the resilience equipment.",
+    "facts": [],
+    "decoys": {
+      "The processing and memory a system has to work with": "a learner who mixes the two hardware constraints picks this",
+      "How quickly a system answers each request it gets": "a learner who reads power as performance picks this",
+      "The money to build and run a design, controls included": "a learner who thinks of power only as an electricity bill picks this"
+    }
+  },
+  "i3-1-27b1cde0.1": {
+    "t2": "closest: none close; differs: the deciding fact is battery life drained by a security task, which separates power from compute.",
+    "facts": [
+      "small batteries meant to last two years",
+      "check-ins would drain them in about ten weeks"
+    ],
+    "decoys": {
+      "Compute": "a learner who blames every device limit on processing picks this",
+      "Responsiveness": "a learner who links frequent check-ins with speed picks this",
+      "Scalability": "a learner who reads many locks as a capacity question picks this"
+    }
+  },
+  "i3-1-27b1cde0.2": {
+    "t2": "closest: none close; differs: no earlier bank asks which network-side control still costs a battery device power; the deciding fact is that frequent scanning costs a battery device power, while the other controls use traffic it already sends. Against 2.5: i2-5-62e91e64 and i2-5-a7bcfccc ask monitoring and segmentation decisions; here both are wrong options and the key is the scan. C10 note: every decoy names a part of the stated plan, so each echoes the stem by design.",
+    "facts": [
+      "300 battery-powered panic buttons",
+      "own segment, passive monitoring, check-in alerts, hourly scan",
+      "source, RFC 7228 section 4.3: \"Especially when wireless transmission is used, the radio often consumes a big portion of the total energy consumed by the device.\" and \"the duration of transmission and reception (including potential reception) influence the total energy consumption.\"; a scan makes each button receive and answer, so it spends radio time and battery"
+    ],
+    "decoys": {
+      "Passive watching of the buttons' traffic from a switch": "a learner who thinks any monitoring costs the monitored device something picks this",
+      "The separate network segment for the buttons": "a learner who thinks segmentation needs work on each device picks this",
+      "Alerts when a button stops checking in": "a learner who links alerting with extra traffic to the device picks this"
+    }
+  },
+  "i3-1-27b1cde0.3": {
+    "t2": "closest: i3-4-37be8c67 rows (power, cooling and bandwidth as infrastructure capacity); differs: here the decision is naming power as the architecture consideration that blocks an on-premises plan, against compute and scalability.",
+    "facts": [
+      "rack of rendering servers planned",
+      "building supply to the room cannot carry the load",
+      "no backup generator"
+    ],
+    "decoys": {
+      "Compute": "a learner who thinks adding servers is always a processing question picks this",
+      "Scalability": "a learner who sees servers being added and stops there picks this",
+      "Cost": "a learner who reads any blocked purchase as a money problem picks this"
+    }
+  },
+  "i3-1-32c73a1a.0": {
+    "t2": "closest: none close; differs: this asks what compute is, against power, scalability and responsiveness.",
+    "facts": [],
+    "decoys": {
+      "The electricity a design draws and how dependable it is": "a learner who mixes the two hardware constraints picks this",
+      "The ability to add or remove capacity as demand changes": "a learner who links compute with cloud scaling picks this",
+      "How quickly a system answers each request it gets": "a learner who reads processing power as speed picks this"
+    }
+  },
+  "i3-1-32c73a1a.1": {
+    "t2": "closest: i3-1-d1864274.4 (a spec sheet line shows a pump needs an RTOS); differs: here the spec sheet is read for the limit that rules out an agent, compute against power.",
+    "facts": [
+      "customer wants a full agent on the device",
+      "building power",
+      "3 GB of flash free",
+      "48 MHz single core, 256 KB RAM",
+      "wired 100 Mb/s"
+    ],
+    "decoys": {
+      "Line 1": "a learner who blames small devices' limits on power by habit picks this",
+      "Line 2": "a learner who thinks an agent is blocked by lack of disk space picks this",
+      "Line 4": "a learner who thinks an agent needs a fast network link picks this"
+    }
+  },
+  "i3-1-32c73a1a.2": {
+    "t2": "closest: i3-4-2c74369a.2 (elasticity for a short, known peak); differs: here the deciding fact is a security function switched off when compute runs out under steady growth, and the decision keeps it on by scaling the compute it needs.",
+    "facts": [
+      "one inspection appliance",
+      "traffic doubled this year",
+      "processor maxes out at busy hours",
+      "inspection switched off at those times"
+    ],
+    "decoys": {
+      "One larger box sized for twice today's load": "a learner who scales up once instead of with demand picks this",
+      "Inspection spread across the web servers themselves": "a learner who thinks spreading the work over existing machines adds compute for free picks this",
+      "Lighter inspection rules at peak times": "a learner who trims security to fit the hardware picks this"
+    }
+  },
+  "i3-1-32c73a1a.3": {
+    "t2": "closest: i3-1-dc07a854.4 (many IoT devices ship with default logins and few updates); differs: here the decision is writing the compute needed for encryption into a purchase requirement.",
+    "facts": [
+      "200 bedside monitors",
+      "readings cross the ward network",
+      "captured traffic must be unreadable"
+    ],
+    "decoys": {
+      "A wired port on each unit instead of wireless": "a learner who thinks only wireless traffic can be captured picks this",
+      "Readings sent only on the ward's own VLAN": "a learner who thinks separating traffic makes it unreadable picks this",
+      "A ward gateway that encrypts readings sent onward": "a learner who knows encryption is needed but places it after the network it must protect picks this"
+    }
+  }
+}
